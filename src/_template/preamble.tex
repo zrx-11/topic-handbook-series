@@ -17,6 +17,11 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 
+% ---------- 宏单一真源（双轨，见 ADR-007） ----------
+% 取消下一行注释并删除本文件下方的内联宏副本，即改为引用共享宏真源；
+% 保留内联副本可保证单册脱离 src/_shared/ 后仍独立编译。两条路径均可。
+% \input{../_shared/macros.tex}
+
 % ---------- 配色 ----------
 \definecolor{ink}{HTML}{1B3A57}      % 主色：深墨蓝
 \definecolor{rust}{HTML}{8C4B2F}     % 辅色：赭石
