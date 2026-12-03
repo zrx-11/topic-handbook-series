@@ -57,10 +57,20 @@ def strip_quotes(s: str) -> str:
     return s
 
 
+def _flat(x):
+    if isinstance(x, list):
+        for i in x:
+            yield from _flat(i)
+    elif x:
+        yield str(x)
+
+
 def wikilinks(val):
-    if isinstance(val, list):
-        return [m for item in val for m in WIKI.findall(item)]
-    return WIKI.findall(str(val))
+    if val is None:
+        return []
+    if isinstance(val, str):
+        return WIKI.findall(val)
+    return [m for item in _flat(val) for m in WIKI.findall(item)]
 
 
 def main():

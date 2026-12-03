@@ -93,8 +93,8 @@ def main():
     }
     target = dump_json(result, "data/books.json", dry_run=args.dry_run)
     print(f"[books] {len(out_books)} 册 -> {target}")
-    if len(out_books) != 43:
-        die(f"books.json 册数 {len(out_books)} != 43")
+    if len(out_books) != len(slug_map):
+        die(f"books.json 册数 {len(out_books)} != slug-map {len(slug_map)}")
 
 
 if __name__ == "__main__":

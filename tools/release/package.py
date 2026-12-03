@@ -3,7 +3,7 @@
 """Release 资产打包预演（不正式发版）。
 
 三类资产（命名 ASCII）：
-  1. handbook-pdf-43.zip        分册 PDF + 目录版（可选保留项）
+  1. handbook-pdf-44.zip        分册 PDF + 目录版（可选保留项）
   2. handbook-md-vault.zip      星云 Markdown 包（含 .obsidian 最小配置）；
      handbook-md-only.zip       同内容去配置（第二类的两个变体，算一类）
   3. handbook-latex-src.zip      可复现源码包：src/ tools/ Makefile docs/ data/
@@ -22,7 +22,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common import ROOT, path, add_dry_run  # noqa: E402
 
-SRC_PACKAGE_MEMBERS = ["src", "tools", "docs", "data", "Makefile", "requirements.txt",
+SRC_PACKAGE_MEMBERS = ["src", "tools", "docs", "data", "prompts", "Makefile", "requirements.txt",
                        "README.md", "AGENTS.md", "PROGRESS.json", "LICENSE", ".gitattributes",
                        ".gitignore", ".github"]
 
@@ -87,7 +87,7 @@ def main():
 
     # 1. PDF 包（可选）
     pdf_members = zip_members("", [path("pdf"), path("catalog")])
-    assets.append(build_zip(os.path.join(out_dir, "handbook-pdf-43.zip"), pdf_members, args.dry_run))
+    assets.append(build_zip(os.path.join(out_dir, "handbook-pdf-44.zip"), pdf_members, args.dry_run))
 
     # 2. Markdown 星云包
     if os.path.isdir(args.vault_dir):
