@@ -98,16 +98,25 @@ def scan_book(slug: str, book_meta: dict, src_dir=None):
     p2 = sorted(glob.glob(os.path.join(src, "part2", "ch*.tex")))
     have_app1 = os.path.exists(os.path.join(src, "part1", "appendix.tex"))
     have_app2 = os.path.exists(os.path.join(src, "part2", "appendix.tex"))
-    expected_files = 21 + 2
+    # 分母按 main.tex 实际声明的章数 + 双附录，避免把 18–21 章册按 9+12 误判
+    _main = os.path.join(src, "main.tex")
+    _d1 = _d2 = 0
+    if os.path.exists(_main):
+        _mt = open(_main, encoding="utf-8", errors="ignore").read()
+        _d1 = len(set(re.findall(r"\\input\{part1/ch(\d+)\}", _mt)))
+        _d2 = len(set(re.findall(r"\\input\{part2/ch(\d+)\}", _mt)))
+    if not (_d1 or _d2):
+        _d1, _d2 = 9, 12
+    expected_files = _d1 + _d2 + 2
     have_files = len(p1) + len(p2) + int(have_app1) + int(have_app2)
     metric["chapter_completeness"]["numerator"] = min(have_files, expected_files)
     metric["chapter_completeness"]["denominator"] = expected_files
-    if len(p1) != 9:
+    if len(p1) != _d1:
         issues.append(issue("chapter_completeness", f"src/{slug}/part1", 0,
-                            f"part1 章数 {len(p1)} != 9"))
-    if len(p2) != 12:
+                            f"part1 章数 {len(p1)} != 声明 {_d1}"))
+    if len(p2) != _d2:
         issues.append(issue("chapter_completeness", f"src/{slug}/part2", 0,
-                            f"part2 章数 {len(p2)} != 12"))
+                            f"part2 章数 {len(p2)} != 声明 {_d2}"))
     if not have_app1:
         issues.append(issue("chapter_completeness", f"src/{slug}/part1/appendix.tex", 0, "缺部一附录"))
     if not have_app2:
