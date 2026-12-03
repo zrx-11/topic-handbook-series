@@ -58,15 +58,17 @@ make check
 make merge BOOKS=matrix-book,measure-book OUT=matrix-measure
 # 只生成工程不编译：
 python3 tools/build/merge.py --books matrix-book,measure-book --out matrix-measure --no-build
+# 不生成册/部部页，仅连续章节流：
+python3 tools/build/merge.py --books matrix-book,measure-book --out matrix-measure --no-build --no-parts
 ```
 
 **产物**：`build/merge/<out>/` 可编译 LaTeX 工程；**不产成品 PDF 进仓库**，对外仍不提供合并 PDF。
 
 **脚本已处理**
 
-- 章号册内各自重置；`\theHchapter` 加 slug 前缀保证书签锚点唯一；
+- 页码跨册连续（不再每册重置到 1）；章号册内各自重置；`\theHchapter` 加 slug 前缀保证书签锚点唯一；
 - `\label` / `\ref` / `\eqref` 按 slug 加前缀，避免跨册锚点撞名；
-- 单目录、合并书签；册页（`\part`）按册生成。
+- 单目录、合并书签；册页（`\part`）按册生成，可用 `--no-parts` 关闭。
 
 **仍需人工处理**
 
