@@ -1,6 +1,6 @@
 # 装配实跑报告（2026-12-03）
 
-对象：`vision-book`（66 计算机视觉）作为「加一册」样例，在 94 册台账上从头跑。
+对象：`vision-book`（66 计算机视觉）作为「加一册」样例，在 105 册台账上从头跑。
 命令：`make assemble SLUG=vision-book NO=66 NAME=计算机视觉`
 
 ## 每步退出码
@@ -9,14 +9,14 @@
 |---|---|---|---|
 | 1 | register_book | 0 | pages=99 marks=209 ch=31 sec=176 bytes=890789 |
 | 2 | sync_pdf_links | 0 | 72 条，修正 2 条（crypto / vision 重编后指纹过期） |
-| 3 | make data | 0 | 94 册 book.json + src_hash 更新 |
+| 3 | make data | 0 | 105 册 book.json + src_hash 更新 |
 | 4 | make catalog | 0 | 册 72 / 部 144 / 章 2221 / 节 11596 |
-| 5 | catalog PDF | 0 | `catalog/catalog-94.pdf`，95 页 |
-| 6 | make reader | 0 | 94 册 → `build/reader/index.html`，32,697,824 字节（全文版） |
+| 5 | catalog PDF | 0 | `catalog/catalog-105.pdf`，108 页 |
+| 6 | make reader | 0 | 105 册 → `build/reader/index.html`，27,896,535 字节（全文版） |
 | 7 | make vault | 0 | 星云库不存在，沿用已提交索引 2952 条（口径项，见下） |
 | 8 | make consistency | 0 | 抽样 6 册页数/书签/字数全一致（75/78/67/70/75/83 页） |
 | 9 | make deploy-dry | 0 | PDF 校验 72/72；交付物齐 |
-| — | make release --dry-run | 0 | 资产 2 个：`handbook-pdf-94.zip`（73 成员，73,952,291 字节）、`handbook-latex-src-72.zip`（3105 成员）；无合集 PDF |
+| — | make release --dry-run | 0 | 资产 2 个：`handbook-pdf-105.zip`（73 成员，83,668,730 字节）、`handbook-latex-src-72.zip`（3105 成员）；无合集 PDF |
 
 九步退出码全 0，根目录 `index.html` 与 `catalog/` 未被覆盖（仍为上一版 63 册），
 符合「dry-run 全绿后由人确认」的约束。
