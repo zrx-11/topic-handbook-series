@@ -117605,7 +117605,7 @@
       "category": "数学与形式",
       "pdf": "./pdf/harmonicanalysis-book.pdf",
       "positioning": "一部关于Fourier 变换、卷积与算子的手册",
-      "pages": 103,
+      "pages": 104,
       "bookmarks": 209,
       "parts": [
         {
@@ -117613,7 +117613,7 @@
           "page": 7,
           "chapters": [
             {
-              "title": "第一章  从函数到频率：Fourier 级数入门",
+              "title": "第一章  从函数到频率：三角展开入门",
               "is_appendix": false,
               "sections": [
                 {
@@ -117627,12 +117627,12 @@
                   "match": "title"
                 },
                 {
-                  "title": "1.3 正交性：三角基怎样配平",
+                  "title": "1.3 三角基怎样配平",
                   "page": 9,
                   "match": "title"
                 },
                 {
-                  "title": "1.4 算例：方波的前几项系数",
+                  "title": "1.4 算例：分段正负波的前几项系数",
                   "page": 9,
                   "match": "title"
                 },
@@ -117654,11 +117654,11 @@
               ]
             },
             {
-              "title": "第二章  级数收敛：Dirichlet 核与三种收敛",
+              "title": "第二章  级数收敛：求和核与三种收敛",
               "is_appendix": false,
               "sections": [
                 {
-                  "title": "2.1 部分和与 Dirichlet 核",
+                  "title": "2.1 部分和与求和核",
                   "page": 12,
                   "match": "title"
                 },
@@ -117695,7 +117695,7 @@
               ]
             },
             {
-              "title": "第三章  卷积：滑动平均与频率相乘",
+              "title": "第三章  滑动平均与频率相乘",
               "is_appendix": false,
               "sections": [
                 {
@@ -117736,7 +117736,7 @@
               ]
             },
             {
-              "title": "第四章  Fourier 变换：从周期到整条直线",
+              "title": "第四章  连续变换：从周期到整条直线",
               "is_appendix": false,
               "sections": [
                 {
@@ -117766,7 +117766,7 @@
                 },
                 {
                   "title": "4.6 三个常见误解",
-                  "page": 22,
+                  "page": 23,
                   "match": "title"
                 },
                 {
@@ -117777,7 +117777,7 @@
               ]
             },
             {
-              "title": "第五章  变换性质：平移、调制、伸缩与导数",
+              "title": "第五章  变换性质：四条频率规则",
               "is_appendix": false,
               "sections": [
                 {
@@ -117818,11 +117818,11 @@
               ]
             },
             {
-              "title": "第六章  卷积定理、乘子与滤波",
+              "title": "第六章  乘子与频域滤波",
               "is_appendix": false,
               "sections": [
                 {
-                  "title": "6.1 直线上的卷积定理",
+                  "title": "6.1 直线上的卷积对偶",
                   "page": 28,
                   "match": "title"
                 },
@@ -117863,38 +117863,38 @@
               "is_appendix": false,
               "sections": [
                 {
-                  "title": "7.1 Lp 空间与 Hölder 不等式",
-                  "page": 31,
+                  "title": "7.1 Lp 空间与两条不等式",
+                  "page": 32,
                   "match": "title"
                 },
                 {
-                  "title": "7.2 算子范数与强弱型",
-                  "page": 31,
+                  "title": "7.2 有界性范数与强弱型",
+                  "page": 32,
                   "match": "title"
                 },
                 {
                   "title": "7.3 Young 不等式",
-                  "page": 32,
+                  "page": 33,
                   "match": "title"
                 },
                 {
                   "title": "7.4 算例：指数衰减函数的范数与自卷积",
-                  "page": 32,
+                  "page": 33,
                   "match": "title"
                 },
                 {
                   "title": "7.5 深入：指数关系与插值的位置",
-                  "page": 33,
+                  "page": 34,
                   "match": "title"
                 },
                 {
                   "title": "7.6 三个常见误解",
-                  "page": 33,
+                  "page": 34,
                   "match": "title"
                 },
                 {
                   "title": "7.7 五道小练习",
-                  "page": 34,
+                  "page": 35,
                   "match": "title"
                 }
               ]
@@ -117905,37 +117905,37 @@
               "sections": [
                 {
                   "title": "8.1 局部平均与极大算子",
-                  "page": 35,
+                  "page": 36,
                   "match": "title"
                 },
                 {
                   "title": "8.2 弱型 (1,1) 与强型 (p,p)",
-                  "page": 35,
+                  "page": 36,
                   "match": "title"
                 },
                 {
-                  "title": "8.3 覆盖引理：估计的几何来源",
-                  "page": 36,
+                  "title": "8.3 覆盖归并：估计的几何来源",
+                  "page": 37,
                   "match": "title"
                 },
                 {
                   "title": "8.4 算例：阶跃指示函数的极大函数",
-                  "page": 36,
+                  "page": 37,
                   "match": "title"
                 },
                 {
                   "title": "8.5 深入：极大估计的适用边界",
-                  "page": 37,
+                  "page": 38,
                   "match": "title"
                 },
                 {
                   "title": "8.6 三个常见误解",
-                  "page": 37,
+                  "page": 38,
                   "match": "title"
                 },
                 {
                   "title": "8.7 五道小练习",
-                  "page": 37,
+                  "page": 38,
                   "match": "title"
                 }
               ]
@@ -117964,7 +117964,7 @@
         },
         {
           "title": "第II 部 第二部　谱系与判断",
-          "page": 47,
+          "page": 48,
           "chapters": [
             {
               "title": "第一章  1807：Fourier 的热传导论文",
@@ -117972,52 +117972,52 @@
               "sections": [
                 {
                   "title": "1.1 热传导方程里的级数假设",
-                  "page": 48,
+                  "page": 49,
                   "match": "title"
                 },
                 {
                   "title": "1.2 1807 年论文的接受方式",
-                  "page": 48,
+                  "page": 49,
                   "match": "title"
                 },
                 {
                   "title": "1.3 离散频率到连续频率的萌芽",
-                  "page": 48,
+                  "page": 49,
                   "match": "title"
                 },
                 {
                   "title": "1.4 算例：环上温度剖面的前三项",
-                  "page": 49,
+                  "page": 50,
                   "match": "title"
                 },
                 {
                   "title": "1.5 深入：1807 年能说什么、不能说什么",
-                  "page": 49,
+                  "page": 50,
                   "match": "title"
                 },
                 {
                   "title": "1.6 史料注：三处细节",
-                  "page": 50,
+                  "page": 51,
                   "match": "title"
                 },
                 {
                   "title": "1.7 格局判断",
-                  "page": 50,
+                  "page": 51,
                   "match": "title"
                 },
                 {
                   "title": "1.8 三个常见误解",
-                  "page": 50,
+                  "page": 51,
                   "match": "title"
                 },
                 {
                   "title": "1.9 五道小练习",
-                  "page": 50,
+                  "page": 51,
                   "match": "title"
                 },
                 {
                   "title": "1.10 在本册里的落点",
-                  "page": 51,
+                  "page": 52,
                   "match": "title"
                 }
               ]
@@ -118028,52 +118028,52 @@
               "sections": [
                 {
                   "title": "2.1 专著里的展开体系",
-                  "page": 52,
+                  "page": 53,
                   "match": "title"
                 },
                 {
                   "title": "2.2 函数定义之争的背景",
-                  "page": 52,
+                  "page": 53,
                   "match": "title"
                 },
                 {
                   "title": "2.3 从级数到积分公式的过渡",
-                  "page": 52,
+                  "page": 53,
                   "match": "title"
                 },
                 {
                   "title": "2.4 算例：锯齿波的正弦系数",
-                  "page": 53,
+                  "page": 54,
                   "match": "title"
                 },
                 {
                   "title": "2.5 深入：专著结论的适用边界",
-                  "page": 53,
+                  "page": 54,
                   "match": "title"
                 },
                 {
                   "title": "2.6 史料注：三处细节",
-                  "page": 54,
+                  "page": 55,
                   "match": "title"
                 },
                 {
                   "title": "2.7 格局判断",
-                  "page": 54,
+                  "page": 55,
                   "match": "title"
                 },
                 {
                   "title": "2.8 三个常见误解",
-                  "page": 54,
+                  "page": 55,
                   "match": "title"
                 },
                 {
                   "title": "2.9 五道小练习",
-                  "page": 54,
+                  "page": 55,
                   "match": "title"
                 },
                 {
                   "title": "2.10 在本册里的落点",
-                  "page": 55,
+                  "page": 56,
                   "match": "title"
                 }
               ]
@@ -118084,108 +118084,108 @@
               "sections": [
                 {
                   "title": "3.1 Dirichlet 的收敛充分条件",
-                  "page": 56,
+                  "page": 57,
                   "match": "title"
                 },
                 {
                   "title": "3.2 Riemann 对可积性与表示的梳理",
-                  "page": 56,
+                  "page": 57,
                   "match": "title"
                 },
                 {
                   "title": "3.3 1876 年前后：反例与条件的边界",
-                  "page": 56,
+                  "page": 57,
                   "match": "title"
                 },
                 {
                   "title": "3.4 算例：两段常数函数在断点的收敛值",
-                  "page": 57,
+                  "page": 58,
                   "match": "title"
                 },
                 {
                   "title": "3.5 深入：充分条件与反例的不对称",
-                  "page": 57,
+                  "page": 58,
                   "match": "title"
                 },
                 {
                   "title": "3.6 史料注：三处细节",
-                  "page": 58,
+                  "page": 59,
                   "match": "title"
                 },
                 {
                   "title": "3.7 格局判断",
-                  "page": 58,
+                  "page": 59,
                   "match": "title"
                 },
                 {
                   "title": "3.8 三个常见误解",
-                  "page": 58,
+                  "page": 59,
                   "match": "title"
                 },
                 {
                   "title": "3.9 五道小练习",
-                  "page": 58,
+                  "page": 59,
                   "match": "title"
                 },
                 {
                   "title": "3.10 在本册里的落点",
-                  "page": 59,
+                  "page": 60,
                   "match": "title"
                 }
               ]
             },
             {
-              "title": "第四章  1904：Fejér 平均与正求和核",
+              "title": "第四章  1904：算术平均与非负求和核",
               "is_appendix": false,
               "sections": [
                 {
                   "title": "4.1 部分和的 Cesàro 平均",
-                  "page": 60,
+                  "page": 61,
                   "match": "title"
                 },
                 {
                   "title": "4.2 Fejér 核的非负性",
-                  "page": 60,
+                  "page": 61,
                   "match": "title"
                 },
                 {
                   "title": "4.3 连续函数的一致逼近",
-                  "page": 61,
+                  "page": 62,
                   "match": "title"
                 },
                 {
                   "title": "4.4 算例：方波的 Fejér 平均与过冲对照",
-                  "page": 61,
+                  "page": 62,
                   "match": "title"
                 },
                 {
                   "title": "4.5 深入：平均求和的边界与代价",
-                  "page": 61,
+                  "page": 62,
                   "match": "title"
                 },
                 {
                   "title": "4.6 史料注：三处细节",
-                  "page": 61,
+                  "page": 62,
                   "match": "title"
                 },
                 {
                   "title": "4.7 格局判断",
-                  "page": 62,
+                  "page": 63,
                   "match": "title"
                 },
                 {
                   "title": "4.8 三个常见误解",
-                  "page": 62,
+                  "page": 63,
                   "match": "title"
                 },
                 {
                   "title": "4.9 五道小练习",
-                  "page": 62,
+                  "page": 63,
                   "match": "title"
                 },
                 {
                   "title": "4.10 在本册里的落点",
-                  "page": 62,
+                  "page": 64,
                   "match": "title"
                 }
               ]
@@ -118196,164 +118196,164 @@
               "sections": [
                 {
                   "title": "5.1 从级数平均到极大算子",
-                  "page": 64,
+                  "page": 65,
                   "match": "title"
                 },
                 {
                   "title": "5.2 弱型与强型估计的原始形式",
-                  "page": 64,
+                  "page": 65,
                   "match": "title"
                 },
                 {
                   "title": "5.3 覆盖论证的几何雏形",
-                  "page": 64,
+                  "page": 65,
                   "match": "title"
                 },
                 {
-                  "title": "5.4 算例：指示函数的极大水平集",
-                  "page": 65,
+                  "title": "5.4 算例：指示函数的极大大值集",
+                  "page": 66,
                   "match": "title"
                 },
                 {
                   "title": "5.5 深入：原始定理的适用范围与后续推广",
-                  "page": 65,
+                  "page": 66,
                   "match": "title"
                 },
                 {
                   "title": "5.6 史料注：三处细节",
-                  "page": 65,
+                  "page": 66,
                   "match": "title"
                 },
                 {
                   "title": "5.7 格局判断",
-                  "page": 66,
+                  "page": 67,
                   "match": "title"
                 },
                 {
                   "title": "5.8 三个常见误解",
-                  "page": 66,
+                  "page": 67,
                   "match": "title"
                 },
                 {
                   "title": "5.9 五道小练习",
-                  "page": 66,
+                  "page": 67,
                   "match": "title"
                 },
                 {
                   "title": "5.10 在本册里的落点",
-                  "page": 66,
+                  "page": 67,
                   "match": "title"
                 }
               ]
             },
             {
-              "title": "第六章  1927–1972：权重不等式与 Ap 条件",
+              "title": "第六章  1927–1972：权重不等式与配比条件",
               "is_appendix": false,
               "sections": [
                 {
                   "title": "6.1 加权范数不等式的问题形式",
-                  "page": 68,
+                  "page": 69,
                   "match": "title"
                 },
                 {
                   "title": "6.2 前身线索：1927 年前后的加权估计",
-                  "page": 68,
+                  "page": 69,
                   "match": "title"
                 },
                 {
                   "title": "6.3 Ap 条件的定型",
-                  "page": 68,
+                  "page": 69,
                   "match": "title"
                 },
                 {
                   "title": "6.4 算例：幂权重 |x| 的 A2 范围",
-                  "page": 69,
+                  "page": 70,
                   "match": "title"
                 },
                 {
                   "title": "6.5 深入：加权理论的边界与退化情形",
-                  "page": 69,
+                  "page": 70,
                   "match": "title"
                 },
                 {
                   "title": "6.6 史料注：三处细节",
-                  "page": 70,
+                  "page": 71,
                   "match": "title"
                 },
                 {
                   "title": "6.7 格局判断",
-                  "page": 70,
+                  "page": 71,
                   "match": "title"
                 },
                 {
                   "title": "6.8 三个常见误解",
-                  "page": 70,
+                  "page": 71,
                   "match": "title"
                 },
                 {
                   "title": "6.9 五道小练习",
-                  "page": 70,
+                  "page": 71,
                   "match": "title"
                 },
                 {
                   "title": "6.10 在本册里的落点",
-                  "page": 71,
+                  "page": 72,
                   "match": "title"
                 }
               ]
             },
             {
-              "title": "第七章  1939–1952：插值方法与 Calderón–Zygmund 分解",
+              "title": "第七章  1939–1952：插值方法与奇异积分分解",
               "is_appendix": false,
               "sections": [
                 {
                   "title": "7.1 奇异积分与主值问题",
-                  "page": 72,
+                  "page": 73,
                   "match": "title"
                 },
                 {
                   "title": "7.2 插值定理：从两端到内部",
-                  "page": 72,
+                  "page": 73,
                   "match": "title"
                 },
                 {
                   "title": "7.3 Calderón–Zygmund 分解",
-                  "page": 72,
+                  "page": 73,
                   "match": "title"
                 },
                 {
                   "title": "7.4 算例：Hilbert 变换在指示函数上的显式输出",
-                  "page": 73,
+                  "page": 74,
                   "match": "title"
                 },
                 {
                   "title": "7.5 深入：分解的条件与适用边界",
-                  "page": 73,
+                  "page": 74,
                   "match": "title"
                 },
                 {
                   "title": "7.6 史料注：三处细节",
-                  "page": 73,
+                  "page": 74,
                   "match": "title"
                 },
                 {
                   "title": "7.7 格局判断",
-                  "page": 74,
+                  "page": 75,
                   "match": "title"
                 },
                 {
                   "title": "7.8 三个常见误解",
-                  "page": 74,
+                  "page": 75,
                   "match": "title"
                 },
                 {
                   "title": "7.9 五道小练习",
-                  "page": 74,
+                  "page": 75,
                   "match": "title"
                 },
                 {
                   "title": "7.10 在本册里的落点",
-                  "page": 75,
+                  "page": 76,
                   "match": "title"
                 }
               ]
@@ -118364,108 +118364,108 @@
               "sections": [
                 {
                   "title": "8.1 Riesz–Thorin 凸性定理",
-                  "page": 76,
+                  "page": 77,
                   "match": "title"
                 },
                 {
                   "title": "8.2 Marcinkiewicz 弱型插值",
-                  "page": 76,
+                  "page": 77,
                   "match": "title"
                 },
                 {
                   "title": "8.3 Stein 解析族插值",
-                  "page": 76,
+                  "page": 77,
                   "match": "title"
                 },
                 {
                   "title": "8.4 算例：凸性估计的端点数值",
-                  "page": 77,
+                  "page": 78,
                   "match": "title"
                 },
                 {
                   "title": "8.5 深入：插值常数与条件边界",
-                  "page": 77,
+                  "page": 78,
                   "match": "title"
                 },
                 {
                   "title": "8.6 史料注：三处细节",
-                  "page": 77,
+                  "page": 78,
                   "match": "title"
                 },
                 {
                   "title": "8.7 格局判断",
-                  "page": 78,
+                  "page": 79,
                   "match": "title"
                 },
                 {
                   "title": "8.8 三个常见误解",
-                  "page": 78,
+                  "page": 79,
                   "match": "title"
                 },
                 {
                   "title": "8.9 五道小练习",
-                  "page": 78,
+                  "page": 79,
                   "match": "title"
                 },
                 {
                   "title": "8.10 在本册里的落点",
-                  "page": 78,
+                  "page": 79,
                   "match": "title"
                 }
               ]
             },
             {
-              "title": "第九章  Hilbert 变换：共轭函数与 Lp 有界性",
+              "title": "第九章  Hilbert 变换：相位错位与 Lp 有界性",
               "is_appendix": false,
               "sections": [
                 {
                   "title": "9.1 共轭函数与变换定义",
-                  "page": 80,
-                  "match": "title"
-                },
-                {
-                  "title": "9.2 频率乘子形式",
-                  "page": 80,
-                  "match": "title"
-                },
-                {
-                  "title": "9.3 Lp 有界性与端点失败",
-                  "page": 80,
-                  "match": "title"
-                },
-                {
-                  "title": "9.4 算例：指示函数的 Hilbert 输出与乘子核对",
                   "page": 81,
                   "match": "title"
                 },
                 {
-                  "title": "9.5 深入：约定、反直觉与适用边界",
+                  "title": "9.2 频率乘子形式",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 Lp 有界性与端点失败",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：指示函数的 Hilbert 输出与乘子核对",
                   "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：约定、反直觉与适用边界",
+                  "page": 83,
                   "match": "title"
                 },
                 {
                   "title": "9.6 史料注：三处细节",
-                  "page": 82,
+                  "page": 83,
                   "match": "title"
                 },
                 {
                   "title": "9.7 格局判断",
-                  "page": 82,
+                  "page": 83,
                   "match": "title"
                 },
                 {
                   "title": "9.8 三个常见误解",
-                  "page": 82,
+                  "page": 83,
                   "match": "title"
                 },
                 {
                   "title": "9.9 五道小练习",
-                  "page": 83,
+                  "page": 84,
                   "match": "title"
                 },
                 {
                   "title": "9.10 在本册里的落点",
-                  "page": 83,
+                  "page": 84,
                   "match": "title"
                 }
               ]
@@ -118476,52 +118476,52 @@
               "sections": [
                 {
                   "title": "10.1 从物理原型到数学不等式",
-                  "page": 84,
+                  "page": 85,
                   "match": "title"
                 },
                 {
                   "title": "10.2 局部化的定量含义",
-                  "page": 84,
+                  "page": 85,
                   "match": "title"
                 },
                 {
                   "title": "10.3 窗口信号与时频线索",
-                  "page": 84,
+                  "page": 85,
                   "match": "title"
                 },
                 {
                   "title": "10.4 算例：高斯函数达到等式",
-                  "page": 85,
+                  "page": 86,
                   "match": "title"
                 },
                 {
                   "title": "10.5 深入：不等式的条件与常见推广",
-                  "page": 85,
+                  "page": 86,
                   "match": "title"
                 },
                 {
                   "title": "10.6 史料注：三处细节",
-                  "page": 86,
+                  "page": 87,
                   "match": "title"
                 },
                 {
                   "title": "10.7 格局判断",
-                  "page": 86,
+                  "page": 87,
                   "match": "title"
                 },
                 {
                   "title": "10.8 三个常见误解",
-                  "page": 86,
+                  "page": 87,
                   "match": "title"
                 },
                 {
                   "title": "10.9 五道小练习",
-                  "page": 86,
+                  "page": 87,
                   "match": "title"
                 },
                 {
                   "title": "10.10 在本册里的落点",
-                  "page": 87,
+                  "page": 88,
                   "match": "title"
                 }
               ]
@@ -118532,52 +118532,52 @@
               "sections": [
                 {
                   "title": "11.1 小波前身：Haar 正交基",
-                  "page": 88,
+                  "page": 89,
                   "match": "title"
                 },
                 {
                   "title": "11.2 多分辨分析的尺度嵌套",
-                  "page": 88,
+                  "page": 89,
                   "match": "title"
                 },
                 {
                   "title": "11.3 1984 年 Meyer 小波与框架定型",
-                  "page": 88,
+                  "page": 89,
                   "match": "title"
                 },
                 {
                   "title": "11.4 算例：线性函数的 Haar 系数",
-                  "page": 89,
+                  "page": 90,
                   "match": "title"
                 },
                 {
                   "title": "11.5 深入：小波构造的条件与代价",
-                  "page": 89,
+                  "page": 90,
                   "match": "title"
                 },
                 {
                   "title": "11.6 史料注：三处细节",
-                  "page": 90,
+                  "page": 91,
                   "match": "title"
                 },
                 {
                   "title": "11.7 格局判断",
-                  "page": 90,
+                  "page": 91,
                   "match": "title"
                 },
                 {
                   "title": "11.8 三个常见误解",
-                  "page": 90,
+                  "page": 91,
                   "match": "title"
                 },
                 {
                   "title": "11.9 五道小练习",
-                  "page": 90,
+                  "page": 91,
                   "match": "title"
                 },
                 {
                   "title": "11.10 在本册里的落点",
-                  "page": 91,
+                  "page": 92,
                   "match": "title"
                 }
               ]
@@ -118588,52 +118588,52 @@
               "sections": [
                 {
                   "title": "12.1 1990s：稀疏逼近与阈值收缩",
-                  "page": 92,
+                  "page": 93,
                   "match": "title"
                 },
                 {
                   "title": "12.2 2004–2006：压缩感知入口",
-                  "page": 92,
+                  "page": 93,
                   "match": "title"
                 },
                 {
                   "title": "12.3 2020s：观测事实与未评审边界",
-                  "page": 92,
+                  "page": 93,
                   "match": "title"
                 },
                 {
                   "title": "12.4 算例：三稀疏频率信号的测量计数",
-                  "page": 93,
+                  "page": 94,
                   "match": "title"
                 },
                 {
                   "title": "12.5 深入：恢复保证的适用边界",
-                  "page": 93,
+                  "page": 94,
                   "match": "title"
                 },
                 {
                   "title": "12.6 史料注：三处细节",
-                  "page": 93,
+                  "page": 94,
                   "match": "title"
                 },
                 {
                   "title": "12.7 格局判断",
-                  "page": 94,
+                  "page": 95,
                   "match": "title"
                 },
                 {
                   "title": "12.8 三个常见误解",
-                  "page": 94,
+                  "page": 95,
                   "match": "title"
                 },
                 {
                   "title": "12.9 五道小练习",
-                  "page": 94,
+                  "page": 95,
                   "match": "title"
                 },
                 {
                   "title": "12.10 在本册里的落点",
-                  "page": 94,
+                  "page": 95,
                   "match": "title"
                 }
               ]
@@ -121866,38 +121866,38 @@
               ]
             },
             {
-              "title": "第一章  方法与估算路径",
-              "is_appendix": false,
+              "title": "附录 E  方法与估算路径",
+              "is_appendix": true,
               "sections": []
             },
             {
-              "title": "第二章  参数与工况对照",
-              "is_appendix": false,
+              "title": "附录 F  参数与工况对照",
+              "is_appendix": true,
               "sections": []
             },
             {
-              "title": "第三章  概念—章节谱系对照",
-              "is_appendix": false,
+              "title": "附录 G  概念—章节谱系对照",
+              "is_appendix": true,
               "sections": []
             },
             {
-              "title": "第四章  练习参考答案",
-              "is_appendix": false,
+              "title": "附录 H  练习参考答案",
+              "is_appendix": true,
               "sections": []
             },
             {
-              "title": "第五章  延伸阅读书目",
-              "is_appendix": false,
+              "title": "附录 I  延伸阅读书目",
+              "is_appendix": true,
               "sections": []
             },
             {
-              "title": "第六章  缩写与符号表",
-              "is_appendix": false,
+              "title": "附录 J  缩写与符号表",
+              "is_appendix": true,
               "sections": []
             },
             {
-              "title": "第七章  案例复盘",
-              "is_appendix": false,
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
               "sections": []
             }
           ]
