@@ -1,42 +1,139 @@
 % @part1 @ch6  《电动力学》第 6 章
-\chapter{TODO 第 6 章标题}
-\markboth{第 6 章\quad TODO 页眉标题}{第 6 章\quad TODO 页眉标题}
+\chapter{电磁波：波动方程、相速与能流}
+\markboth{第 6 章\quad 电磁波}{第 6 章\quad 电磁波}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+第 4 章给出两对耦合：变化的磁生电，变化的电生磁。本章追踪这对耦合在没有源的空间中如何运行：场的扰动不再依附于源，而以波的形式自行传播。要解决的问题是，麦克斯韦方程组在真空无源区域如何化成波动方程，波以什么速度传播，携带多少能量与动量。光学中成像与光路的内容由《光学》一册处理，本册只给场方程层面的波结构。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{真空中的波动方程}
 
-\section{TODO 第二节}
-TODO 正文。
+在真空无源区域，$\rho=0$、$\vec J=0$，麦克斯韦方程组化为
+\[
+\nabla\cdot\vec E=0,\quad \nabla\cdot\vec B=0,\quad
+\nabla\times\vec E=-\frac{\partial\vec B}{\partial t},\quad
+\nabla\times\vec B=\mu_0\varepsilon_0\frac{\partial\vec E}{\partial t}.
+\]
+对法拉第定律取旋度，利用矢量恒等式 $\nabla\times(\nabla\times\vec E)=\nabla(\nabla\cdot\vec E)-\nabla^2\vec E$，并代入另两条方程，得到
+\[
+\nabla^2\vec E=\mu_0\varepsilon_0\frac{\partial^2\vec E}{\partial t^2}.
+\]
+磁场满足同样形式的方程：
+\[
+\nabla^2\vec B=\mu_0\varepsilon_0\frac{\partial^2\vec B}{\partial t^2}.
+\]
+这是标准的三维波动方程，传播速度
+\[
+c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}.
+\]
+代入常数数值，$c\approx2.998\times10^8\,\mathrm{m/s}$，与实测光速吻合。
+
+波动方程说明：电场与磁场的扰动在真空中互相激发，形成自持传播。源的作用是在波源附近提供初始扰动；波一旦离开源，后续演化由方程自身决定，这是「场可以独立存在」立场最直接的证据。
+
+\section{平面波解、相速与偏振}
+
+最简单的波解是\textbf{平面波}（plane wave）：等相位面为平面，形式写成
+\[
+\vec E=\vec E_0 e^{i(\vec k\cdot\vec r-\omega t)},\qquad
+\vec B=\vec B_0 e^{i(\vec k\cdot\vec r-\omega t)}.
+\]
+其中 $\vec k$ 为波矢，方向沿传播方向，大小 $k=2\pi/\lambda$；$\omega$ 为角频率，与频率 $f$ 满足 $\omega=2\pi f$。代入波动方程得到色散关系
+\[
+\omega=ck,\qquad \lambda f=c.
+\]
+\textbf{相速}（phase velocity）是等相位面移动的速度，真空平面波相速即 $c$。
+
+由 $\nabla\times\vec E=-\partial\vec B/\partial t$ 可推出波中三方向关系：$\vec E$、$\vec B$ 与传播方向 $\vec k$ 两两垂直，$\vec E\times\vec B$ 沿传播方向，且
+\[
+\frac{E}{B}=c.
+\]
+电场矢量在垂直于传播方向的平面内振动，其方向状态称为\textbf{偏振}（polarization）：线偏振、圆偏振是两种基本形态。电磁波是横波，没有沿传播方向的场分量。
+
+平面波是理想化模型：实际波从有限源发出，在远处局部可近似为平面波；球面波、柱面波的几何衰减由波前扩张给出，本册只在算例中量级对照。
+
+\section{能流与坡印廷矢量}
+
+电磁场携带能量，能量在空间中输运的速率由\textbf{坡印廷矢量}（Poynting vector）描述：
+\[
+\vec S=\vec E\times\vec H=\frac{1}{\mu_0}\vec E\times\vec B.
+\]
+单位为 $\mathrm{W/m^2}$；方向沿能流方向，大小为单位时间穿过单位面积的电磁能量。$\vec H=\vec B/\mu_0$ 是磁场强度，写成 $\vec E\times\vec H$ 与 $\vec E\times\vec B/\mu_0$ 等价。
+
+场的\textbf{能量密度}（energy density）为
+\[
+u=\frac{1}{2}\varepsilon_0 E^2+\frac{1}{2\mu_0}B^2.
+\]
+平面波中 $E/B=c$，两项能量密度相等；一个周期内平均能流密度（波的强度）为
+\[
+I=\langle S\rangle=\frac{E_0B_0}{2\mu_0}=\frac{E_0^2}{2\mu_0 c}.
+\]
+能流守恒与场的能量守恒对应：区域内场能减少，等于从边界流出的坡印廷通量加上场对电荷做的功。
+
+坡印廷矢量不只是辐射工具的功率口径。在恒定电路中，能量由导线周围的电磁场送入负载，导线本身只约束电流；这一图像把「能量沿导线传输」的日常说法修正为：能量经场传输，导线是场的边界条件。
+
+\section{电磁波的动量与谱段}
+
+电磁场不仅携带能量，也携带动量。平面波的动量密度为 $\vec g=\vec S/c^2$；波被表面吸收或反射时施加辐射压强，完全吸收时压强 $p=I/c$，完全反射时 $p=2I/c$。光压虽小，在卫星轨道、恒星大气与天体物理环境中是可测量。
+
+按频率（或波长）划分，电磁波覆盖从无线电波、微波、红外、可见光、紫外、X 射线到 $\gamma$ 射线的连续谱段。各段产生与探测方式不同，但场方程与真空传播速度一致；可见波段的成像、颜色与光路属于《光学》一册的分工范围，本册不展开。
+
+波在介质中相速下降、波长缩短，频率由源决定不变；介质色散使不同频率相速不同，这是棱镜分光与光纤色散的物理根源。波与介质的相互作用归入第 7 章的本构关系。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{真空无源区的方程组化成波动方程，波以光速传播并携带能流与动量}
+\textbf{波动方程由旋度耦合推出}：$\nabla^2\vec E=\mu_0\varepsilon_0\,\partial^2\vec E/\partial t^2$，磁场同形。
+\textbf{波速由电磁常数组合给出}：$c=1/\sqrt{\mu_0\varepsilon_0}\approx2.998\times10^8\,\mathrm{m/s}$，与光速吻合。
+\textbf{平面波是横波}：$\vec E,\vec B,\vec k$ 两两垂直，$E/B=c$，振动方向状态即偏振。
+\textbf{坡印廷矢量给能流密度}：$\vec S=\vec E\times\vec H=\vec E\times\vec B/\mu_0$，平均强度 $I=E_0^2/(2\mu_0c)$。
+\textbf{场能密度电项磁项各半}：$u=\tfrac12\varepsilon_0E^2+B^2/(2\mu_0)$，平面波中两项相等。
+\textbf{场携带动量并产生光压}：动量密度 $\vec g=\vec S/c^2$，吸收压强 $I/c$，反射 $2I/c$。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：射频平面波与地面阳光的场强对照}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+取一个频率 $f=100\,\mathrm{MHz}$ 的射频平面波在真空中传播；另取地面附近阳光，平均强度 $I=1.36\times10^3\,\mathrm{W/m^2}$（太阳常数量级）。
+
+口径写明：平面波、真空、线偏振；取 $c=3.00\times10^8\,\mathrm{m/s}$，$\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}$。射频波波长
+\[
+\lambda=\frac{c}{f}=\frac{3.00\times10^8}{1.00\times10^8}=3.00\,\mathrm{m},
+\]
+角频率 $\omega=2\pi f\approx6.28\times10^8\,\mathrm{rad/s}$，波矢 $k=2\pi/\lambda\approx2.09\,\mathrm{rad/m}$。若其电场振幅 $E_0=1.0\,\mathrm{V/m}$，磁场振幅
+\[
+B_0=E_0/c\approx3.33\times10^{-9}\,\mathrm{T},
+\]
+平均能流
+\[
+I=\frac{E_0^2}{2\mu_0 c}\approx\frac{1.0}{2\times4\pi\times10^{-7}\times3.00\times10^8}\approx1.33\times10^{-3}\,\mathrm{W/m^2}.
+\]
+阳光反推电场振幅：由 $I=E_0^2/(2\mu_0c)$，
+\[
+E_0=\sqrt{2\mu_0 c I}\approx\sqrt{2\times4\pi\times10^{-7}\times3.00\times10^8\times1.36\times10^3}
+\approx1.01\times10^3\,\mathrm{V/m}.
+\]
+对照可见：射频波场强伏每米量级、能流毫瓦每平方米；阳光场强千伏每米、能流千瓦每平方米，两者谱段不同而方程形式一致。阳光辐射压强按完全吸收估算 $p=I/c\approx4.5\times10^{-6}\,\mathrm{Pa}$，确实是微压强级。
+
+\section{深入：平面波假设与波前几何}
+
+平面波假设振幅在整个等相位面上恒定，这在无限空间中是理想化的。有限距离处的实际波有球面几何衰减：点源辐射的场振幅随 $1/r$ 下降，能流密度随 $1/r^2$ 下降；把远处局部当成平面波，只是因为小范围内波前曲率可以忽略。离开这一近似，振幅的空间分布要由具体源的推迟势积分给出，第 9 章处理。
+
+波动方程只描述线性传播。遇到波导、谐振腔时，边界条件把允许的波矢分成离散模式；遇到各向异性介质，$\vec E$ 与 $\vec D$ 方向不一致，偏振行为复杂化。本册主体讨论自由空间传播，边界约束只作概念提示。
+
+电磁波的相速与群速在色散介质中不相等：相速是单频等相位面速度，群速是波包能量传播速度。真空无色散，两者同为 $c$；在介质中若把相速当成信号速度，会在色散问题上出错。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「电磁波靠介质传播，没有介质就不能传递」。}麦克斯韦方程的波动方程在真空中成立，不需要以太或其他弹性介质；波是场自身的扰动，不是机械振动在物质中的传递。
+
+\noindent\textbf{二、「电场与磁场在波中轮流先后产生」。}平面波中 $\vec E$ 与 $\vec B$ 同相位、同时达到峰值；耦合方程保证两者同步，不存在先有电后有磁的时间次序。
+
+\noindent\textbf{三、「光的颜色由频率决定，所以介质中颜色随相速改变」。}频率由源决定，穿过介质时不变；介质中缩短的是波长与相速，人眼感知对应频率。把颜色挂在波长上，在跨介质比较时会出错。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 由 $\mu_0$、$\varepsilon_0$ 写出波速公式并算出数值；说明它与光速的关系。提示：$c=1/\sqrt{\mu_0\varepsilon_0}$。
+  \item 频率 $f=2.4\,\mathrm{GHz}$ 的微波，求真空波长。提示：$\lambda=c/f$。
+  \item 平面波 $E_0=30\,\mathrm{V/m}$，求 $B_0$ 与平均能流 $I$。提示：$B_0=E_0/c$，$I=E_0^2/(2\mu_0c)$。
+  \item 写出坡印廷矢量表达式，说明其方向与单位。提示：$\vec S=\vec E\times\vec H$。
+  \item 完全反射面受到的辐射压强与完全吸收面差几倍？写出两者表达式。提示：反射动量反转，压强为 $2I/c$。
 \end{enumerate}
 
 \needspace{15\baselineskip}

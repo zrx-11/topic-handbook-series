@@ -1,5 +1,7 @@
 {
   "title": "力学",
   "subtitle": "一部关于牛顿力学与分析力学的手册",
-  "category": "科学与方法"
+  "group": "new",
+  "category": "科学与方法",
+  "note": "标题页正文现内联于 main.tex（legacy）；封面元数据以本文件为准。"
 }

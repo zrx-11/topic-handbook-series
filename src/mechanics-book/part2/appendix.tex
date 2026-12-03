@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,15 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、自由体受力分解。}输入：待分析的质点或刚体。做法：隔离研究对象，逐一列出重力、接触力与约束力，按方向分解到所选坐标系。边界：作用力与反作用力不可画进同一受力图；约束力方向由约束类型确定。代价：分解后每一分量须对应一个真实施力物体，不能为补齐方程凭空添力。
+
+\noindent\textbf{二、守恒量判别。}输入：系统与外力条件。做法：外力和为零判动量守恒，外力矩和为零判角动量守恒，边界无做功传热且为保守力时判机械能守恒。边界：守恒条件先于方程写出；有耗散时须扩大系统边界计入热与其他能量。代价：守恒量只给初末关系，不提供中间过程细节。
+
+\noindent\textbf{三、广义坐标降维。}输入：带约束的质点系。做法：按自由度选取独立广义坐标，写出动能与势能的二次型，再代入拉格朗日方程。边界：约束须完整且稳定；约束反力不进入方程，需要时另求。代价：坐标选择影响方程简洁程度，但不改变解的集合。
+
+\noindent\textbf{四、小振动线性化。}输入：平衡位置附近的振动系统。做法：确认平衡稳定，把势能、动能展开到二阶，化成质量矩阵与刚度矩阵，求本征频率与本征模。边界：扰动必须小到高阶项可略；非线性项使周期依赖振幅。代价：线性化只在平衡邻域内成立，发散行为不能由线性模型外推。
+
+\noindent\textbf{五、稳定性判据判别。}输入：平衡位置或运动状态。做法：势能极小（或线性化特征值全在稳定侧）判稳定，势能极大判不稳定；一般系统可按 Lyapunov 函数或邻域不越界口径判断。边界：局部稳定不等于全局稳定；临界情形须保留高阶项。代价：判据给出邻域结论，不指明扰动放大后的具体轨迹。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +45,15 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+重力加速度 & $g\approx 9.8\,\mathrm{m/s^2}$ & 地面附近自由落体加速度，随纬度与高度小幅变化。\\
+单摆（摆长 $1.0\,\mathrm{m}$） & 周期 $T\approx 2.0\,\mathrm{s}$ & $T=2\pi\sqrt{l/g}$，小角度近似，$g=9.8$ 代入。\\
+弹簧振子（$m=0.20\,\mathrm{kg}$，$k=20\,\mathrm{N/m}$） & $\omega=\sqrt{k/m}\approx 10\,\mathrm{s^{-1}}$ & 角频率由质量与劲度系数决定，与振幅无关。\\
+细杆绕端轴惯量 & $I=\tfrac13 ml^2$ & 质量均匀分布、转轴过杆一端且垂直于杆。\\
+圆盘绕中心垂直轴惯量 & $I=\tfrac12 mR^2$ & 薄圆盘，转轴过圆心且垂直盘面。\\
+质点绕轴惯量 & $I=mr^2$ & 质点到转轴垂直距离 $r$，刚体惯量的基本单元。\\
+傅科摆摆长 & $l=67\,\mathrm{m}$ & Foucault 1851 年先贤祠实验，长摆放大可观测的偏转。\\
+热功当量 & $1\,\mathrm{cal}\approx 4.18\,\mathrm{J}$ & Joule 1843–1849 年实验测定，机械能与热的换算常数。\\
+质量与重量对照 & 质量 $m$，重量 $mg$ & 质量是惯性量度，重量是所受重力，随引力环境变化。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +74,44 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1687 & Newton《原理》质点定律体系 & 地面与天体运动纳入同一套 $\vec F=m\vec a$ 框架，惯性、作用反作用定型。\\
+1743 & d'Alembert 惯性力平衡框架 & 加速度项包装为惯性力，动力学被纳入平衡式写法，为分析力学铺路。\\
+1765 & Euler 刚体运动理论 & 质点系约束固化为刚体，定点转动方程与惯量概念建立。\\
+1788 & Lagrange《分析力学》 & 广义坐标取代直角坐标，虚功与 d'Alembert 原理合流，约束力从方程消去。\\
+1834–1835 & Hamilton 正则体系与作用量原理 & 正则方程与作用量驻值原理建立，动力学进入相空间表述。\\
+1835 & Coriolis 转动参考系理论 & 相对运动分拆出与相对速度成正比的横向项，非惯性系记账完整化。\\
+1821–1845 & Navier–Cauchy–Stokes 连续介质方程 & 应力张量与粘性流体方程先后建立，质点力学推广到可形变物质。\\
+1877 & Rayleigh 振动理论与 Routh 刚体稳定性 & 本征模、共振与小扰动判据在声学与刚体问题中相互印证。\\
+1892 & Lyapunov 稳定性一般理论 & 稳定性从刚体翻倒问题推广到一般动力系统的邻域行为分析。\\
+1918 & Noether 对称—守恒量定理 & 动量、角动量、能量守恒被归到连续对称性的同一来源之下。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 20 条（20 章各选一题），verify 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章（质点、参考系与运动学）：匀速直线运动 $x=x_0+vt$，加速度为零；加速运动须区分速度与加速度，参考系选惯性系后再写坐标。
+  \item 第 2 章（牛顿三定律与力）：水平拉木块，竖直方向支持力与重力平衡，水平方向 $F-f=ma$；第三定律成对出现、不互相抵消。
+  \item 第 3 章（动量、角动量与守恒定律）：人船模型中系统水平方向外力为零，动量守恒，位移按质量反比分配；质心水平位置不变。
+  \item 第 4 章（功、能量与势能）：斜面滑块下滑，重力势能转为动能，摩擦做功扣减机械能；弹簧压缩量由 $\tfrac12 kx^2$ 与动能平衡求出。
+  \item 第 5 章（约束、广义坐标与拉格朗日方程）：单摆取 $\theta$ 为广义坐标，$L=\tfrac12 ml^2\dot\theta^2-mgl(1-\cos\theta)$，代入拉格朗日方程得摆动方程。
+  \item 第 6 章（刚体运动与转动惯量）：圆盘绕中心 $I=\tfrac12 mR^2$，细杆绕端轴 $I=\tfrac13 ml^2$；转动动能 $\tfrac12 I\omega^2$，角动量定理给出 $\dot L=M$。
+  \item 第 7 章（振动与小振动）：弹簧振子 $\omega=\sqrt{k/m}$，$T=2\pi\sqrt{m/k}$；阻尼使振幅衰减，共振发生在驱动力频率接近本征频率时。
+  \item 第 8 章（稳定性与连续介质入口）：碗底势能极小为稳定平衡，山顶势能极大为不稳定平衡；连续介质用密度、应力、应变等场量描述物质元。
+  \item 部二第 1 章（1687：牛顿《原理》）：三定律在原书已具备现代骨架；绝对时空是内置假设，惯性系判据是后出的分析框架，不能把后出概念回写到 Newton 文本。
+  \item 部二第 2 章（1743：d'Alembert 原理）：惯性力 $-m\vec a$ 与主动力按平衡条件记账；真实力有施力物体，惯性力只在非惯性系或动静法包装中出现。
+  \item 部二第 3 章（1788：拉格朗日《分析力学》）：广义坐标把约束吸收进坐标选择，拉格朗日方程不含约束力；循环坐标不显含于 $L$，对应广义动量守恒。
+  \item 部二第 4 章（1834–1835：Hamilton 正则方程与作用量）：正则方程 $\dot q=\partial H/\partial p$、$\dot p=-\partial H/\partial q$；$H$ 不显含时间时守恒，循环坐标对应动量守恒。
+  \item 部二第 5 章（1835：Coriolis 力与转动参考系）：科里奥利力 $\propto 2\vec\omega\times\vec v_{\rm rel}$，静止时该项为零；气流偏转由压力梯度驱动，科里奥利项只改变方向。
+  \item 部二第 6 章（18 世纪：Euler 与刚体力学）：定点转动由 Euler 方程描述，惯量张量在主轴方向对角化；一般刚体运动分解为质心平动与绕质心转动。
+  \item 部二第 7 章（19 世纪：陀螺理论与稳定性）：对称陀螺无外力矩时角动量守恒、对称轴匀速进动；自转角动量低于临界值时直立平衡失稳，章动幅度发散。
+  \item 部二第 8 章（19 世纪：能量守恒原理的形成）：机械能守恒只是总能量守恒的特例；孤立系统总能量不变，开放系统须计入做功与传热的能量交换。
+  \item 部二第 9 章（18 世纪：虚功原理与约束消去）：平衡条件为主动力沿虚位移虚功之和为零；独立虚位移个数等于自由度，每个位移系数给出一条方程。
+  \item 部二第 10 章（19 世纪：小振动与本征频率）：线性化后得到质量矩阵与刚度矩阵，本征频率为特征值的平方根；Rayleigh 商可在不解全矩阵时估计基频上界。
+  \item 部二第 11 章（19 世纪：连续介质力学的成形）：连续介质把牛顿方程推广为应力散度与体力的平衡；流体元加速度含局部变化与对流变化两项，对象是场中物质元。
+  \item 部二第 12 章（1918：Noether 定理——对称性与守恒量）：时间平移不变给能量守恒，空间平移给动量守恒，转动不变给角动量守恒；守恒量是连续对称性的代数表达。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +120,28 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Isaac Newton，《Philosophiæ Naturalis Principia Mathematica》，1687 年。
+  \item Jean le Rond d'Alembert，《Traité de dynamique》，1743 年。
+  \item Joseph-Louis Lagrange，《Mécanique Analytique》，1788 年。
+  \item William Rowan Hamilton，《On a General Method in Dynamics》，1834 年；《Second Essay on a General Method in Dynamics》，1835 年。
+  \item Gaspard-Gustave Coriolis，《Sur les équations du mouvement relatif des systèmes de corps》，1835 年。
+  \item Leonhard Euler，《Theoria motus corporum solidorum seu rigidorum》，1765 年。
 \end{itemize}
 
-\noindent\textbf{二、综述}
+\noindent\textbf{二、综述与历史研究}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item René Dugas，《A History of Mechanics》，1955 年，力学概念与方法的通史叙述。
+  \item Clifford Truesdell，《Essays in the History of Mechanics》，1968 年，连续介质与刚体力学史论文集。
+  \item Ernst Mach，《The Science of Mechanics》，1883 年，对经典力学概念的历史与批判考察。
+  \item Emmy Noether，《Invariante Variationsprobleme》，1918 年，对称性与守恒量对应的原始论文。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Herbert Goldstein，《Classical Mechanics》，第三版，分析力学标准教材。
+  \item Lev Landau，Evgeny Lifshitz，《Mechanics》（理论物理教程第一卷），分析力学简洁表述。
+  \item John R. Taylor，《Classical Mechanics》，含振动、刚体与守恒律的入门教材。
+  \item 周衍柏，《理论力学教程》，中文教材，覆盖质点、刚体与分析力学基础。
 \end{itemize}
 
 % @appendix J
@@ -129,30 +162,46 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$m$ & 质量，质点惯性的量度，首现部一第 1 章。\\
+$\vec F$ & 合力（force），矢量，首现部一第 2 章。\\
+$\vec a$ & 加速度，速度对时间的导数，首现部一第 1 章。\\
+$\vec v$ & 速度，位置对时间的导数，首现部一第 1 章。\\
+$\vec r$ & 位置矢量，首现部一第 1 章。\\
+$\vec p$ & 动量 $m\vec v$，首现部一第 3 章。\\
+$\vec L$ & 角动量 $\vec r\times\vec p$，首现部一第 3 章。\\
+$\vec M$ & 力矩 $\vec r\times\vec F$，首现部一第 3 章。\\
+$T$ & 动能，首现部一第 4 章。\\
+$V$ & 势能，首现部一第 4 章。\\
+$L$ & 拉格朗日量 $T-V$，首现部一第 5 章。\\
+$H$ & Hamilton 量，首现部二第 4 章。\\
+$q_j$ & 广义坐标，首现部一第 5 章。\\
+$p_j$ & 广义动量，首现部一第 5 章。\\
+$\omega$ & 角频率或角速度，首现部一第 7 章。\\
+$I$ & 转动惯量，首现部一第 6 章。\\
+$k$ & 劲度系数，首现部一第 7 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：平方反比力与行星轨道（1687）}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：Kepler 1609–1619 年由观测归纳出行星三定律；Newton 1687 年在《原理》中证明平方反比力给出圆锥曲线轨道，椭圆、抛物线、双曲线对应不同总能量，地面落体与天体运动纳入同一方程。
+  \item 根因：观测规律先于动力机制出现；把轨道形状翻译成力的形式，需要把位置、速度与力写成可计算的矢量量，再由运动方程反推力的定律。
+  \item 可迁移教训：经验曲线只能给出现象描述，力学解释必须落到力、质量与运动的定量关系；同一套方程可以覆盖尺度差别很大的对象。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：傅科摆与地球自转证据（1851）}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：Coriolis 1835 年给出转动参考系中的横向惯性力；Foucault 1851 年在先贤祠用 $67\,\mathrm{m}$ 长摆演示摆面随地球自转偏转，偏转方向与纬度进动口径一致，成为地球自转的直观公众证据。
+  \item 根因：地面参考系并非严格惯性系；自转的效应平时被尺度掩盖，长摆与长时间观测把微小横向累积成可辨偏转。惯性力是参照系记账，不是物体间相互作用。
+  \item 可迁移教训：微小效应需要放大装置与足够长的观测时间才能显现；参考系选择改变记账方式，不改变物体在惯性系中的真实运动。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：陀螺进动与稳定性（18 世纪至 1852）}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：Euler 1765 年系统化刚体定点转动方程；Foucault 1852 年设计陀螺演示自转指向保持；19 世纪陀螺理论把自转角动量、重力矩与惯量组合成进动与章动判据，稳定性结论由 Euler 方程线性化得到。
+  \item 根因：陀螺不倒不是离心力支撑，而是自转角动量在重力矩作用下方向缓慢改变；自转速率低于临界值时角动量不足以压住倾覆趋势，直立平衡由稳定转为不稳定。
+  \item 可迁移教训：稳定性由动量储备与外力矩的对比决定，不能只看物体形状；临界情形附近的行为须保留高阶项，线性判据只在邻域内可靠。
 \end{itemize}

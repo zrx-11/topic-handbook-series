@@ -1,42 +1,119 @@
 % @part1 @ch8  《电动力学》第 8 章
-\chapter{TODO 第 8 章标题}
-\markboth{第 8 章\quad TODO 页眉标题}{第 8 章\quad TODO 页眉标题}
+\chapter{势与规范：标势、矢势与规范选择}
+\markboth{第 8 章\quad 势与规范}{第 8 章\quad 势与规范}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+第 2 章已经用标势描述静电场；本章把势的表示推广到时变电磁场，引入矢势，并讨论势表示中固有的自由度。要解决的问题是：给定同一组场量，为什么可以写出不止一组势，不同选择如何改变方程的形态，以及势本身是否具有独立物理地位。这一章为部二讨论规范场与相对论电磁学准备记号。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{标势与矢势}
 
-\section{TODO 第二节}
-TODO 正文。
+由磁场无源 $\nabla\cdot\vec B=0$，矢量分析给出 $\vec B$ 可以写成一个矢量场的旋度：
+\[
+\vec B=\nabla\times\vec A,
+\]
+$\vec A$ 称为\textbf{矢势}（vector potential）。代入法拉第定律 $\nabla\times\vec E=-\partial\vec B/\partial t$，移项得
+\[
+\nabla\times\left(\vec E+\frac{\partial\vec A}{\partial t}\right)=0,
+\]
+无旋场可写为标量场的负梯度，于是
+\[
+\vec E=-\nabla\varphi-\frac{\partial\vec A}{\partial t},
+\]
+$\varphi$ 为\textbf{标势}（scalar potential）。静场下 $\partial\vec A/\partial t=0$，退回到第 2 章的 $\vec E=-\nabla\varphi$。
+
+势的表示把六个场分量换成四个势分量：$\varphi$ 一个、$\vec A$ 三个。方程在势形式下常更容易求解：给定源分布，先解势的波动方程，再取旋度与梯度得到场量。矢势在量子效应中还表现出可观测的相位效应，这一点在本章末尾讨论。
+
+\section{规范变换与规范自由度}
+
+同一组 $\vec E,\vec B$ 可以对应多组势。取任意标量函数 $\chi(\vec r,t)$，作\textbf{规范变换}（gauge transformation）：
+\[
+\vec A\to\vec A'=\vec A+\nabla\chi,\qquad
+\varphi\to\varphi'=\varphi-\frac{\partial\chi}{\partial t}.
+\]
+代入场量表达式，旋度项消去梯度、时间导数项抵消，$\vec E$ 与 $\vec B$ 完全不变。势表示中这种不改变场量的自由度，称为\textbf{规范自由度}（gauge freedom）。
+
+规范自由度不是表示上的瑕疵，而是场结构的一部分。它意味着讨论势时必须先声明所用规范；脱离规范谈「矢势的数值」没有物理意义。场量由势的组合给出，单看势分量可以任意调整。
+
+不同规范选择改变方程的求解难度，不改变物理预言。同一源分布在不同规范下势的形态不同，但辐射场、受力、能流全部一致。规范一词在这里指测量或描述的约定框架，与日常「合乎规范」的含义不同。
+
+\section{Lorentz 规范与 Coulomb 规范}
+
+为固定自由度，常对势附加辅助条件。\textbf{Lorentz 规范}（Lorenz gauge）取
+\[
+\nabla\cdot\vec A+\mu_0\varepsilon_0\frac{\partial\varphi}{\partial t}=0.
+\]
+在这一规范下，标势与矢势各自满足形式对称的波动方程：
+\[
+\nabla^2\varphi-\mu_0\varepsilon_0\frac{\partial^2\varphi}{\partial t^2}=-\frac{\rho}{\varepsilon_0},
+\qquad
+\nabla^2\vec A-\mu_0\varepsilon_0\frac{\partial^2\vec A}{\partial t^2}=-\mu_0\vec J.
+\]
+推迟势解与相对论协变形式在 Lorentz 规范下最简洁，第 9 章的辐射计算沿用这一规范。
+
+\textbf{Coulomb 规范}（Coulomb gauge）取
+\[
+\nabla\cdot\vec A=0.
+\]
+此时标势瞬时满足静电泊松方程 $\nabla^2\varphi=-\rho/\varepsilon_0$，矢势处理横场部分。静电与静磁问题常用 Coulomb 规范；在辐射问题中，Lorentz 规范的对称性更便于书写。
+
+两种规范之间可通过适当的 $\chi$ 互相转换。选择哪一种，取决于问题需要：要协变形式与推迟势用 Lorentz 规范，要分离纵场横场用 Coulomb 规范。规范条件本身不引入新物理，只固定表示的分支。
+
+\section{势的实在性与电磁作用}
+
+经典电磁学中，直接可测的是场量；势作为求解工具，数值依赖规范。量子层面出现了相反的证据：Aharonov–Bohm 效应表明，在 $\vec E=\vec B=0$ 的区域，矢势可以使带电粒子的波函数产生可测相位差。这说明势在量子理论中具有超出辅助记号的地位，但效应通过相位与场的圈积分表现，仍不违反「单势分量无规范不变意义」的结论。
+
+势与规范的思路后来从电磁学推广到其他相互作用：相互作用场由规范对称性约束，规范场本身就是基本对象。这一推广在部二谱系一章中追溯；本册只在电磁范围内给出定义与两类常用规范。
+
+电磁作用的完整链条至此闭合：源建立势，势导出场，场对电荷以洛伦兹力施力。势是连接源与场的中间层，规范自由度是这一层固有的冗余；理解势的地位，有助于区分「可测场量」与「描述约定」。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{势是场的表示层，规范变换不改变场量，规范选择只改变方程形态}
+\textbf{矢势给磁场}：$\vec B=\nabla\times\vec A$；标势补全电场 $\vec E=-\nabla\varphi-\partial\vec A/\partial t$。
+\textbf{规范变换保持场量不变}：$\vec A\to\vec A+\nabla\chi$，$\varphi\to\varphi-\partial\chi/\partial t$，$\vec E,\vec B$ 不变。
+\textbf{规范自由度是固有冗余}：脱离规范谈势的数值没有意义，讨论势必须先声明规范。
+\textbf{Lorentz 规范给出对称波动方程}：$\nabla\cdot\vec A+\mu_0\varepsilon_0\partial\varphi/\partial t=0$，势各自满足推迟势方程。
+\textbf{Coulomb 规范固定矢势散度}：$\nabla\cdot\vec A=0$，标势瞬时满足泊松方程，适合静场问题。
+\textbf{量子层面势有可观测效应}：Aharonov–Bohm 效应显示矢势影响粒子相位，但效应仍由规范不变的圈积分表达。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：均匀磁场的矢势与规范变换}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+取均匀磁场 $\vec B=B_0\hat z$，$B_0=0.50\,\mathrm{T}$。一组常用矢势为
+\[
+\vec A=\frac12\vec B\times\vec r
+=\frac12 B_0(-y\,\hat x+x\,\hat y).
+\]
+口径写明：真空、静场、二维平面问题；验证 $\vec A$ 的旋度给出给定磁场；取规范函数 $\chi=axy$，演示变换后势的改变与场量不变。
+
+先算旋度：$\nabla\times\vec A$ 的 $z$ 分量为 $\partial A_y/\partial x-\partial A_x/\partial y=\tfrac12B_0-(-\tfrac12B_0)=B_0$，其余分量为零，与 $\vec B=B_0\hat z$ 一致。再取 $\chi=axy$（$a$ 为常数），规范变换后
+\[
+\vec A'=\vec A+(ay,ax,0),\qquad \varphi'=\varphi.
+\]
+新矢势分量变为 $A'_x=-\tfrac12B_0y+ay$、$A'_y=\tfrac12B_0x+ax$；重算旋度，梯度项在旋度中相消，$\vec B$ 仍为 $B_0\hat z$。若改用 Coulomb 规范条件 $\nabla\cdot\vec A=0$，可验证原矢势散度为零，本身已在 Coulomb 规范中；Lorentz 规范在静场下退化为 $\nabla\cdot\vec A=0$，两者在此例重合。这个算例说明：写出的矢势可以相差一个任意梯度，只有旋度部分决定磁场。
+
+\section{深入：规范条件与方程的可解性}
+
+附加规范条件是为消除冗余，而不是补充物理定律。条件本身可以任意选取，只要能唯一确定势的分支；选错规范不会改变场，只会让方程更难解。Lorentz 规范方程对称但含时变耦合，Coulomb 规范标势瞬时但矢势方程带非局部项，各有取舍。
+
+势的波动方程在有源区域成立；边界上势的连续条件由场的边界条件导出。求解辐射问题时，推迟条件（场只由较早时刻的源决定）需要单独施加，它不是规范条件，而是因果性要求。把推迟条件混进规范选择，会误判方程约束的性质。
+
+经典教材中有时把「标势」与「电势」当作同义词，时变情形下两者不同：标势是势表示的一部分，电场还要减去矢势的时间导数。沿用静电直觉写 $\vec E=-\nabla\varphi$，在辐射场中会漏掉矢势贡献。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「矢势是为计算方便编造的数学符号，没有物理内容」。}经典层面势依赖规范，量子层面 Aharonov–Bohm 效应给出可观测相位差；势不是纯虚构，只是其物理内容必须用规范不变的组合表达。
+
+\noindent\textbf{二、「规范变换会改变电磁场」。}规范变换只改势的表示，$\vec E$ 与 $\vec B$ 逐项抵消保持不变；改变场量的是物理源或边界条件，不是规范函数。
+
+\noindent\textbf{三、「选哪种规范得到的势越简单越接近真实」。}规范只决定方程形态，简单与复杂不对应真实程度；同一组场量在所有规范下等价，不存在「更正确的规范」。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出 $\vec B$ 与 $\vec E$ 用势表示的公式，指出静场下哪一项消失。提示：对照标势与矢势一节。
+  \item 完成一次规范变换：由 $\vec A,\varphi$ 与任意 $\chi$ 写出 $\vec A',\varphi'$，并说明场量为何不变。提示：旋度消梯度，时间导数抵消。
+  \item 写出 Lorentz 规范条件，并说明它使势满足什么形式的方程。提示：对照 Lorentz 规范一节。
+  \item Coulomb 规范条件是什么？静电问题为何常用它？提示：$\nabla\cdot\vec A=0$，标势瞬时满足泊松方程。
+  \item 均匀场 $\vec B=B_0\hat z$，验证 $\vec A=\tfrac12\vec B\times\vec r$ 的旋度等于 $\vec B$。提示：分别算 $x,y$ 分量的偏导。
 \end{enumerate}
 
 \needspace{15\baselineskip}

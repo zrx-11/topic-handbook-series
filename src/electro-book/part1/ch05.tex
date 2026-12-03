@@ -1,42 +1,133 @@
 % @part1 @ch5  《电动力学》第 5 章
-\chapter{TODO 第 5 章标题}
-\markboth{第 5 章\quad TODO 页眉标题}{第 5 章\quad TODO 页眉标题}
+\chapter{麦克斯韦方程组：场的完整约束}
+\markboth{第 5 章\quad 麦克斯韦方程组}{第 5 章\quad 麦克斯韦方程组}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+前四章分别建立了电场与磁场的源、散度、旋度关系。本章把这些归并为一组完整方程，即麦克斯韦方程组，要回答的问题是：在给定电荷与电流分布时，场受到哪些局域约束，方程之间如何相容。方程组是本册的主干：后续电磁波、辐射、相对论各章都在这组约束上展开。本章只整理真空形式，介质中的本构关系留到第 7 章。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{四个方程的积分形式}
 
-\section{TODO 第二节}
-TODO 正文。
+真空情形下，麦克斯韦方程组由四条积分关系组成。电场的通量方程（高斯定理）：
+\[
+\oint_S \vec E\cdot\,\mathrm{d}\vec A=\frac{Q}{\varepsilon_0}.
+\]
+磁场的通量方程（磁高斯定理）：
+\[
+\oint_S \vec B\cdot\,\mathrm{d}\vec A=0.
+\]
+电场的环量方程（法拉第定律）：
+\[
+\oint_C \vec E\cdot\,\mathrm{d}\vec l=-\frac{\mathrm{d}}{\mathrm{d}t}\iint_S \vec B\cdot\,\mathrm{d}\vec A.
+\]
+磁场的环量方程（安培–Maxwell 定律）：
+\[
+\oint_C \vec B\cdot\,\mathrm{d}\vec l=\mu_0 I+\mu_0\varepsilon_0\frac{\mathrm{d}}{\mathrm{d}t}\iint_S \vec E\cdot\,\mathrm{d}\vec A.
+\]
+
+四条方程按散度、旋度成对排列：两条通量方程规定场从哪里发出，两条环量方程规定场如何环绕。积分形式直接对应可测量：闭合面的通量、闭合回路的环量；在处理界面跃变、整体对称性问题时，积分形式比微分形式更便于使用。
+
+积分形式中的源有两类：电荷 $Q$ 是电场的源，传导电流 $I$ 是磁场的涡旋源；变化的通量分别充当另一类场的源。方程不假设源与场之间有超距作用，场的行为由局域微分关系决定。
+
+\section{微分形式与场量}
+
+对积分形式取无穷小曲面与回路极限，得到微分形式，这是场论计算的标准写法：
+\[
+\begin{aligned}
+\nabla\cdot\vec E&=\frac{\rho}{\varepsilon_0},\\
+\nabla\cdot\vec B&=0,\\
+\nabla\times\vec E&=-\frac{\partial\vec B}{\partial t},\\
+\nabla\times\vec B&=\mu_0\vec J+\mu_0\varepsilon_0\frac{\partial\vec E}{\partial t}.
+\end{aligned}
+\]
+四个方程中，$\rho$ 为电荷密度，$\vec J$ 为电流密度，$\varepsilon_0$ 为真空介电常数，$\mu_0$ 为真空磁导率。
+
+微分形式把约束写在空间每一点：某点的散度只由该点源密度决定，旋度由相邻场的方向变化与时间变化率决定。配合连续性方程
+\[
+\frac{\partial\rho}{\partial t}+\nabla\cdot\vec J=0,
+\]
+方程组闭合：源的演化受守恒律约束，场的演化受四个方程约束。
+
+方程组的未知量是六个场分量：$\vec E$ 三个分量与 $\vec B$ 三个分量；源 $\rho,\vec J$ 通常作为给定输入，或由带电粒子的运动方程耦合进来。方程是线性的：两个场解叠加仍为解，这一线性结构与第 1 章叠加原理一脉相承。
+
+\section{真空与介质中的方程对照}
+
+在介质内部，电荷与电流分为自由部分与束缚部分。束缚电荷由介质极化产生，束缚电流由磁化产生；把这两部分并入源项后，方程组常改用辅助场量 $\vec D$ 与 $\vec H$ 书写：
+\[
+\nabla\cdot\vec D=\rho_f,\qquad
+\nabla\cdot\vec B=0,
+\]
+\[
+\nabla\times\vec E=-\frac{\partial\vec B}{\partial t},\qquad
+\nabla\times\vec H=\vec J_f+\frac{\partial\vec D}{\partial t}.
+\]
+下标 $f$ 表示自由电荷与自由电流。$\vec D$ 称为电位移，$\vec H$ 称为磁场强度；它们与 $\vec E,\vec B$ 的关系由介质的本构方程给出，第 7 章展开。
+
+真空形式可以看作介质形式在 $\vec D=\varepsilon_0\vec E$、$\vec H=\vec B/\mu_0$ 时的特例。两种写法描述同一批宏观现象，差别只是源项与场量的归并方式：真空形式把全部电荷都计入 $\rho$，介质形式把束缚部分藏进 $\vec D,\vec H$。
+
+对照时要避免一种混淆：$\vec B$ 是基本磁感应强度，$\vec H$ 是辅助量；历史上名称先后不同，容易让人误以为两者地位对等。在真空里 $\vec H=\vec B/\mu_0$，在磁介质里两者由磁化强度联系。
+
+\section{方程给出的约束与自由度}
+
+麦克斯韦方程组不是八个独立方程。两个散度方程可以由两个旋度方程加上连续性方程推出：对旋度方程取散度，再利用守恒律，散度关系随时间保持。因此独立的演化约束集中在两个旋度方程上，散度方程给出初始条件必须满足的约束。
+
+方程组留给场的自由度由规范与边界条件确定：同一组源可以对应不同的势表示，而场量本身唯一。边界条件决定有限区域内解的形态；无限空间中，辐射解还要求场在远处满足适当的衰减与传播条件。
+
+方程组没有写入力与运动。场对电荷的作用由洛伦兹力公式 $\vec F=q(\vec E+\vec v\times\vec B)$ 给出；电荷如何运动，又反过来改变 $\rho$ 与 $\vec J$。完整的电磁问题是方程组、洛伦兹力与粒子运动方程的耦合，本册前半处理场的约束，后半处理辐射与场的力学地位。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{麦克斯韦方程组以散度与旋度成对约束电场与磁场，配合守恒律闭合}
+\textbf{四条积分方程对应通量与环量}：两条通量管源，两条环量管涡旋。
+\textbf{微分形式写在每一点}：$\nabla\cdot\vec E=\rho/\varepsilon_0$，$\nabla\cdot\vec B=0$，$\nabla\times\vec E=-\partial\vec B/\partial t$，$\nabla\times\vec B=\mu_0\vec J+\mu_0\varepsilon_0\partial\vec E/\partial t$。
+\textbf{连续性方程使方程组闭合}：$\partial\rho/\partial t+\nabla\cdot\vec J=0$，源的演化受守恒律约束。
+\textbf{介质形式用 $\vec D,\vec H$ 归并束缚源}：真空形式是 $\vec D=\varepsilon_0\vec E$、$\vec H=\vec B/\mu_0$ 的特例。
+\textbf{散度方程是约束而非独立演化律}：由旋度方程与守恒律可推出，初始时刻满足即可。
+\textbf{方程组不含力的定律}：场对电荷的作用由洛伦兹力补充，粒子运动再反作用于源。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：由方程组核对量纲与常数组合}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+取真空情形，核对两个常数组合的量纲与数值。$\varepsilon_0=8.854\times10^{-12}\,\mathrm{F/m}$，$\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}$。
+
+口径写明：只做量纲核对与常数乘积计算，不涉及具体装置；单位制为 SI。乘积
+\[
+\mu_0\varepsilon_0=4\pi\times10^{-7}\times8.854\times10^{-12}
+\approx1.113\times10^{-17}\,\mathrm{s^2/m^2},
+\]
+其平方根
+\[
+\sqrt{\mu_0\varepsilon_0}\approx3.336\times10^{-9}\,\mathrm{s/m},
+\]
+倒数
+\[
+\frac{1}{\sqrt{\mu_0\varepsilon_0}}\approx2.998\times10^8\,\mathrm{m/s},
+\]
+与实测光速一致。这一数值对应第 6 章将推出的电磁波传播速度；在方程组中，$\mu_0$ 与 $\varepsilon_0$ 分别来自磁现象与电现象的经验测量，它们的组合给出光速，是电磁统一的第一个定量证据。
+
+再核对安培–Maxwell 定律两项源的量纲：$\mu_0\vec J$ 与 $\mu_0\varepsilon_0\partial\vec E/\partial t$ 都具有 $\mathrm{T/m}$ 的量纲；传导电流密度与位移电流密度在方程中地位并列。若板间 $\mathrm{d}E/\mathrm{d}t=1.0\times10^{11}\,\mathrm{V/(m\,s)}$，位移电流密度约 $0.885\,\mathrm{A/m^2}$，与同量级传导电流密度可比。
+
+\section{深入：方程的历史层次与适用尺度}
+
+方程组不是一次写成的。高斯、安培、法拉第各给出静场或感应定律，位移电流与统一形式由 Maxwell 在 1865 年补全；方程组的现代微分形式是后人整理的结果。理解这一层次有助于区分：哪些项来自实验归纳，哪些项来自理论相容性要求。位移电流属于后者，它先由方程与守恒律的一致性推出，再由实验证实。
+
+经典方程组适用宏观与低速经典尺度。在原子内部，场的量子涨落需要量子电动力学描述；在强引力场附近，时空几何本身参与耦合，需要广义相对论与电磁理论结合。本册给出的是经典场论框架，越出经典尺度时结论要按相应理论改写。
+
+方程组的线性假设在强场下也有边界。真空本身在极强光场中表现出非线性耦合，经典麦克斯韦方程把真空当作线性背景；这一效应在日常电磁现象中可忽略，在激光与天体物理极端条件下需要另作修正。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「麦克斯韦方程组一共八个独立方程」。}两个散度方程可由旋度方程加连续性方程推出，独立演化约束是两个旋度方程；散度关系是初始约束，不是逐条独立的演化律。
+
+\noindent\textbf{二、「$\vec H$ 与 $\vec B$ 是同一种场的两个名字」。}$\vec B$ 是基本磁感应强度，$\vec H$ 是为归并磁化源引入的辅助量；真空中两者差一个常数因子，磁介质中由磁化强度联系，地位并不对等。
+
+\noindent\textbf{三、「方程组已经包含电荷受力的规律」。}方程组约束场如何分布与演化，力的作用由洛伦兹力公式补充；没有力的定律，无法由场方程推出粒子运动，反之亦然。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出真空麦克斯韦方程组的四条微分形式，并标注每条方程的源项。提示：对照本章微分形式一节。
+  \item 由 $\mu_0$ 与 $\varepsilon_0$ 的数值计算 $1/\sqrt{\mu_0\varepsilon_0}$，说明它对应什么物理速度。提示：先算乘积再开方取倒数。
+  \item 介质形式中 $\rho_f$ 与 $\vec J_f$ 的下标 $f$ 指什么？束缚电荷藏在哪两个辅助场量里？提示：对照介质对照一节。
+  \item 为什么说散度方程是约束条件而非独立演化方程？提示：对旋度方程取散度并代入连续性方程。
+  \item 方程组与洛伦兹力公式各负责什么？完整电磁问题需要哪几部分耦合？提示：对照约束与自由度一节。
 \end{enumerate}
 
 \needspace{15\baselineskip}

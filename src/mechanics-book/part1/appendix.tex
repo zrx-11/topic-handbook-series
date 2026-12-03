@@ -26,9 +26,106 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+质点 & particle & 不计大小与形状、只保留质量的力学对象，是最简单的模型。\\
+参考系 & reference frame & 用来测量位置与运动的坐标基准与时钟安排。\\
+惯性系 & inertial frame & 牛顿第一定律成立、不受外力的物体保持静止或匀速直线运动的参考系。\\
+位置 & position & 质点在参考系中的空间坐标，是随时间变化的矢量。\\
+位移 & displacement & 末位置矢量减去初位置矢量，只与起止点有关。\\
+速度 & velocity & 位置矢量对时间的导数，描述位置变化的快慢与方向。\\
+加速度 & acceleration & 速度对时间的导数，描述速度变化的快慢与方向。\\
+轨迹 & trajectory & 质点位置随时间描出的空间曲线。\\
+矢量 & vector & 既有大小又有方向、按平行四边形法则合成的量。\\
+坐标系 & coordinate system & 给位置编号的一组有序坐标方向与刻度。\\
+直角坐标 & Cartesian coordinates & 沿三个正交坐标轴投影得到的坐标 $(x,y,z)$。\\
+极坐标 & polar coordinates & 平面上用距离 $r$ 与方位角 $\varphi$ 表示位置的坐标。\\
+惯性定律 & law of inertia & 不受外力时物体保持静止或匀速直线运动状态，即牛顿第一定律。\\
+牛顿第二定律 & Newton's second law & 动量变化率等于所受合力，写为 $\vec F=m\vec a$。\\
+牛顿第三定律 & Newton's third law & 两物体间作用力与反作用力大小相等、方向相反、分别作用在不同物体上。\\
+作用力 & action & 物体甲对物体乙施加的力。\\
+反作用力 & reaction & 物体乙对物体甲的反作用，与作用力成对出现。\\
+质量 & mass & 物体惯性大小的量度，也是引力相互作用的承载量。\\
+重力 & gravity & 地球附近物体所受地球引力的分量，方向竖直向下。\\
+摩擦 & friction & 接触面阻碍相对运动的接触力，分静摩擦与滑动摩擦。\\
+张力 & tension & 柔性绳、杆沿轴线传递的拉力。\\
+支持力 & normal force & 接触面垂直于表面、阻止物体陷入的接触力。\\
+动量 & momentum & 质点质量与速度的乘积 $\vec p=m\vec v$。\\
+冲量 & impulse & 力对时间的积分，等于动量的改变量。\\
+角动量 & angular momentum & 位置矢量叉乘动量 $\vec L=\vec r\times\vec p$。\\
+力矩 & torque & 位置矢量叉乘作用力 $\vec M=\vec r\times\vec F$，引起角动量变化。\\
+动量守恒 & conservation of momentum & 外力和为零时系统总动量保持不变。\\
+角动量守恒 & conservation of angular momentum & 外力矩和为零时系统总角动量保持不变。\\
+孤立系统 & isolated system & 与外界没有物质交换、也不受外力的系统。\\
+质心 & center of mass & 按质量加权的位置平均点，其运动只由总外力决定。\\
+功 & work & 力沿位移的累积 $W=\int\vec F\cdot d\vec r$，能量转移的量度。\\
+功率 & power & 单位时间内做的功，$P=\vec F\cdot\vec v$。\\
+动能 & kinetic energy & 物体因运动具有的能量，$T=\tfrac12 m v^2$。\\
+动能定理 & work–energy theorem & 合力做功等于动能的改变量。\\
+势能 & potential energy & 保守力场中由位置决定的能量，力为势能梯度的负值。\\
+势能零点 & reference level of potential & 人为选定势能取零的参考位置，势能差值与选取无关。\\
+机械能 & mechanical energy & 系统动能与势能之和。\\
+机械能守恒 & conservation of mechanical energy & 只有保守力做功时动能与势能之和保持不变。\\
+保守力 & conservative force & 做功与路径无关、只由起止位置决定的力。\\
+耗散力 & dissipative force & 把机械能转化为其他形式能量、使机械能耗散的力。\\
+约束 & constraint & 限制质点或系统位形与运动的条件。\\
+自由度 & degrees of freedom & 确定系统位形所需独立坐标的个数。\\
+广义坐标 & generalized coordinate & 描述系统位形的独立坐标，可取长度、角度等任意参数。\\
+广义速度 & generalized velocity & 广义坐标对时间的导数。\\
+广义动量 & generalized momentum & 拉格朗日量对广义速度的偏导 $p_j=\partial L/\partial\dot q_j$。\\
+拉格朗日量 & Lagrangian & 动能减势能 $L=T-V$，承载系统的力学信息。\\
+拉格朗日方程 & Lagrange's equation & $\frac{d}{dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=0$，广义坐标下的运动方程。\\
+约束力 & constraint force & 约束条件对物体施加的力，方向由约束限制。\\
+虚功 & virtual work & 主动力在虚位移上做的功之和，静力学平衡条件为零。\\
+虚位移 & virtual displacement & 满足约束条件的假想无限小位移。\\
+刚体 & rigid body & 内部各点距离保持不变的理想物体模型。\\
+平动 & translation & 刚体各点轨迹平行、姿态不变的运动。\\
+转动 & rotation & 刚体绕某一轴线或固定点改变姿态的运动。\\
+角速度 & angular velocity & 转角对时间的导数，描述转动的快慢与轴方向。\\
+转动惯量 & moment of inertia & 质量到转轴距离平方的积分 $I=\int r^2\,dm$。\\
+平行轴定理 & parallel-axis theorem & 绕平行轴的惯量等于绕质心轴惯量加 $md^2$。\\
+角动量定理 & theorem of angular momentum & 外力矩等于角动量的时间变化率。\\
+主轴 & principal axis & 惯量张量的本征方向，绕该轴转动时角动量与角速度同向。\\
+惯量张量 & inertia tensor & 描述质量分布在三维方向上二阶矩的张量。\\
+简谐振动 & simple harmonic oscillation & 回复力与位移成正比、运动为正弦形式的振动。\\
+振动周期 & period & 完成一次完整振动所需的时间。\\
+振幅 & amplitude & 振子偏离平衡位置的最大距离。\\
+频率 & frequency & 单位时间内完成振动的次数。\\
+角频率 & angular frequency & 频率乘以 $2\pi$，$\omega=2\pi f$。\\
+阻尼 & damping & 阻碍振动、使振幅随时间衰减的作用。\\
+受迫振动 & forced vibration & 在外加周期驱动力作用下发生的振动。\\
+共振 & resonance & 驱动力频率接近系统本征频率时振幅显著增大的现象。\\
+耦合振动 & coupled oscillation & 多个振子通过相互作用连接在一起的振动。\\
+本征频率 & eigenfrequency & 线性化系统自由振动的固有频率。\\
+本征模 & normal mode & 各坐标按同一频率、固定相位关系振动的整体模式。\\
+弹簧振子 & spring oscillator & 弹簧与质量块组成的一维振动系统。\\
+单摆 & simple pendulum & 不可伸长轻绳悬挂质点、在竖直平面内摆动的理想摆。\\
+平衡位置 & equilibrium position & 合力与合力矩为零、系统可以静止的位形。\\
+稳定性 & stability & 平衡位置受小扰动后是否保持在邻域内的性质。\\
+稳定性判据 & stability criterion & 判断平衡位置稳定或不稳定的定量条件。\\
+非惯性系 & non-inertial frame & 相对惯性系加速或转动、牛顿定律需补入惯性力才成立的参考系。\\
+惯性力 & inertial force & 在非惯性系中为保留牛顿形式而补入的假想力。\\
+离心力 & centrifugal force & 转动参考系中沿径向向外的惯性力。\\
+科里奥利力 & Coriolis force & 转动参考系中与相对速度成正比的横向惯性力。\\
+转动参考系 & rotating frame & 相对惯性系绕固定轴匀速或变速转动的参考系。\\
+陀螺 & top & 绕自身对称轴高速自转的对称刚体。\\
+进动 & precession & 陀螺对称轴绕固定角动量方向缓慢回转的运动。\\
+章动 & nutation & 陀螺在进动之上叠加的小幅上下摆动。\\
+连续介质 & continuum & 把可形变物质视为连续分布场的模型，忽略分子离散结构。\\
+密度 & density & 单位体积内的质量 $\rho=dm/dV$。\\
+应力 & stress & 单位面元上的内力，连续介质内力的场量表示。\\
+应变 & strain & 连续介质元形变的相对度量。\\
+碰撞 & collision & 两物体短时间内强相互作用、运动状态突变的过程。\\
+弹性碰撞 & elastic collision & 碰撞中动能也守恒的碰撞。\\
+完全非弹性碰撞 & perfectly inelastic collision & 碰撞后两物体粘在一起、以共同速度运动的碰撞。\\
+作用量 & action & 拉格朗日量对时间的积分，变分原理在其上取驻值。\\
+循环坐标 & cyclic coordinate & 拉格朗日量中不显式出现的广义坐标，对应动量守恒。\\
+对称性 & symmetry & 系统在某种连续变换下保持不变的性质。\\
+相空间 & phase space & 广义坐标与广义动量张成的状态空间。\\
+外力 & external force & 系统之外的物体对系统内质点施加的力。\\
+内力 & internal force & 系统内部质点之间相互作用的力。\\
+合力 & net force & 作用于同一质点的所有力的矢量和。\\
+自由落体 & free fall & 只受重力、初速度任意的下落运动。\\
+重力加速度 & gravitational acceleration & 地面附近自由落体的加速度 $g\approx 9.8\,\mathrm{m/s^2}$。\\
+运动学 & kinematics & 只描述运动的几何特征、不追究力与原因的力学分支。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +146,28 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+牛顿第二定律 & $\vec F=m\vec a$，质量不变时合力与加速度成正比。\\
+动量 & $\vec p=m\vec v$。\\
+角动量 & $\vec L=\vec r\times\vec p$。\\
+动能 & $T=\tfrac12 m v^2$。\\
+动能定理 & $T_2-T_1=W_{12}=\int_1^2\vec F\cdot d\vec r$。\\
+重力势能 & $V=mgh$，$h$ 相对势能零点的高度。\\
+弹性势能 & $V=\tfrac12 kx^2$，$x$ 为弹簧形变量。\\
+机械能守恒 & $T+V=\text{const}$（只有保守力做功）。\\
+自由度 & 质点系 $n$ 个质点、$k$ 个约束时自由度 $=3n-k$。\\
+拉格朗日量 & $L=T-V$。\\
+拉格朗日方程 & $\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot q}-\dfrac{\partial L}{\partial q}=0$。\\
+广义动量 & $p_j=\dfrac{\partial L}{\partial\dot q_j}$。\\
+转动惯量 & $I=\int r^2\,dm$。\\
+平行轴定理 & $I=I_c+md^2$。\\
+转动动能 & $T_{\rm rot}=\tfrac12 I\omega^2$。\\
+角动量定理 & $\dfrac{d\vec L}{dt}=\vec M$。\\
+简谐振动方程 & $\ddot q+\omega^2 q=0$。\\
+角频率 & $\omega=\sqrt{k/m}$。\\
+振动周期 & $T=2\pi/\omega=2\pi\sqrt{m/k}$。\\
+单摆周期 & $T=2\pi\sqrt{l/g}$（小角度近似）。\\
+Hamilton 量 & $H=\sum_j p_j\dot q_j-L$。\\
+正则方程 & $\dot q_j=\dfrac{\partial H}{\partial p_j},\quad \dot p_j=-\dfrac{\partial H}{\partial q_j}$。\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +175,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{力学大事年表}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,8 +188,28 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+前 4 世纪 & Aristotle《物理学》按自然位置与受迫运动分类运动 & 古代运动观念的分类框架。\\
+前 3 世纪 & Archimedes 研究杠杆、浮力与静力学平衡 & 静力学最早的定量成果。\\
+1609–1619 & Kepler 发表行星运动三定律 & 为引力与天体运动定律提供观测依据。\\
+1638 & Galileo《两门新科学》记录落体与抛体运动 & 落体加速度与惯性观念的早期论证。\\
+1687 & Newton《自然哲学的数学原理》出版，建立三大定律与万有引力 & 经典力学体系的奠基文本。\\
+1717 & Johann Bernoulli 致 Varignon 信件提出虚位移与虚功条件 & 静力学平衡的变分表述前驱。\\
+1743 & d'Alembert《Traité de dynamique》提出惯性力平衡原理 & 动力学纳入平衡框架的关键一步。\\
+1765 & Euler 系统化刚体定点转动方程与惯量概念 & 质点力学扩展到有形状物体。\\
+1788 & Lagrange《Mécanique Analytique》建立广义坐标与拉格朗日方程 & 分析力学的成型文本。\\
+1821 & Navier 提出粘性流体运动方程 & 连续介质流体力学的早期方程。\\
+1822 & Cauchy 建立应力张量与面元内力表示 & 弹性力学与连续介质的数学基础。\\
+1834 & Hamilton 发表动力学论文，给出正则方程形式 & 相空间动力学的开端。\\
+1835 & Hamilton 发表作用量驻值原理论文；Coriolis 发表相对运动论文 & 变分原理与转动参考系理论定型。\\
+1842 & Mayer 提出热与机械运动可相互转化 & 能量守恒观念的概念前驱。\\
+1843–1849 & Joule 以桨轮等实验逐步测定热功当量 & 守恒原理获得可重复测量依据。\\
+1845 & Stokes 完善粘性流体运动方程（Navier–Stokes 方程） & 现代流体力学标准控制方程。\\
+1847 & Helmholtz《Über die Erhaltung der Kraft》统一能量守恒原理 & 能量守恒的理论表述。\\
+1851 & Foucault 在先贤祠用长摆演示摆面随地球自转偏转 & 地球自转与科里奥利效应的公众实验。\\
+1852 & Foucault 设计陀螺演示自转指向保持 & 陀螺稳定性与回转效应的实验展示。\\
+1877 & Rayleigh《The Theory of Sound》整理振动模；Routh 出版刚体动力学 & 小振动与稳定性理论的综合阶段。\\
+1892 & Lyapunov 出版《运动稳定性一般问题》 & 稳定性理论推广到一般动力系统。\\
+1918 & Noether 证明连续对称性与守恒量的对应定理 & 守恒律获得统一的对称性来源。\\
 \end{longtable}
 
 % @appendix D
@@ -81,24 +218,24 @@
 
 % 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 「速度越大，加速度就越大。」加速度是速度的变化率，与速度大小无关；匀速高速运动加速度可以为零。
+  \item 「静止不动就是稳定平衡。」静止只表示合力为零；山顶平衡也静止，却是不稳定平衡，扰动后会偏离。
+  \item 「力是维持运动的原因。」力改变运动状态，维持匀速直线运动不需要力；这是惯性定律的结论。
+  \item 「质量就是重量。」质量是惯性量度，重量是所受重力；同一物体在不同引力环境下重量不同而质量不变。
+  \item 「作用力与反作用力可以互相抵消。」两者分别作用在不同物体上，不能在同一质点的受力图里合成抵消。
+  \item 「牛顿定律在任何速度下都成立。」经典力学在低速宏观范围有效，高速情形须由相对论力学修正。
+  \item 「角动量就是转动的动量，等于 $mv$ 乘半径。」角动量是 $\vec r\times\vec p$，有方向且依赖参考点，不是标量乘积。
+  \item 「碰撞中动量守恒，动能也就守恒。」动量守恒只要求外力为零；动能守恒是弹性碰撞的额外条件。
+  \item 「摩擦把机械能消耗掉，能量减少了。」机械能转为热等其他形式，总能量仍守恒；减少的只是机械能。
+  \item 「守恒量由力的平衡产生。」守恒量来自孤立系统的对称性或外力条件，平衡力系本身不产生守恒量。
+  \item 「约束越多，系统自由度越高。」约束减少独立坐标个数，约束越多自由度越低。
+  \item 「广义坐标只是直角坐标换个名字。」广义坐标可以是角度等任意参数，维度等于自由度，不保留直角坐标的几何意义。
+  \item 「拉格朗日方程能直接读出约束力。」约束力在方程中消去；要求约束反力须回到牛顿方程或补充乘子。
+  \item 「拉格朗日量就是总能量。」$L=T-V$，保守系统总能量为 $T+V$；二者一般不同，只在特殊口径下数值相关。
+  \item 「转动惯量只跟质量有关。」惯量是质量分布到轴的距离平方积分，与质量、形状和转轴位置都有关。
+  \item 「刚体就是很硬、不变形的质点集合。」刚体模型要求内部距离固定，运动是整体平动加绕质心转动，不能拆成各质点独立轨迹。
+  \item 「振动周期跟振幅有关，振幅大周期就长。」简谐振动周期与振幅无关，由 $\sqrt{m/k}$ 决定；周期依赖振幅是非线性振动的特征。
+  \item 「耦合系统的振动频率随初始振幅变化。」线性耦合系统的本征频率由质量与刚度矩阵决定，与初始振幅无关。
+  \item 「陀螺不倒因为转得快，离心力把它撑住。」陀螺稳定来自角动量守恒与进动效应；离心力是转动系中的假想项，不是支撑力。
+  \item 「连续介质就是把很多质点堆在一起。」连续介质是忽略分子离散结构的场模型，应力、应变定义在物质元上，不是质点集合的直接叠加。
 \end{enumerate}

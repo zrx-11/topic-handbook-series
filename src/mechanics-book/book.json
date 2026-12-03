@@ -4,20 +4,13 @@
   "subtitle": "一部关于牛顿力学与分析力学的手册",
   "category": "科学与方法",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "从牛顿到拉格朗日：质点与刚体、约束与广义坐标、能量与动量守恒、振动与稳定性、以及连续介质的入口。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "力学",
-  "sub": "牛顿力学与分析力学",
-  "order": 93,
-  "boundary": {
-    "with": [
-      "微分几何",
-      "热力学与统计物理"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 102,
+    "bookmarks": 209,
+    "cjk_chars": 54662
+  },
+  "src_hash": "01c4b07a4bf541028a6313dee588aaa254606ccf44d5bfacd7aa310f4340b31f"
 }

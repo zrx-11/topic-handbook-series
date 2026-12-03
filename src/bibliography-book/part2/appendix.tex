@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（18 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,14 +17,39 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+本附录给出目录学编目与辨析中可套用的六条口径。每条先写适用条件与输入，再给判别步骤，最后标明失效边界；数字为口径演示，不构成某一馆藏的实测结论。
+
+\section{著录单位切分口径}
+
+\textbf{口径}：先把文献切成可独立辨识的著录单位，再归条目。\textbf{输入假设}：馆藏清点以物理单位为准，主题检索以内容单位为准；多卷本、合订书与析出篇目分别判断是否立条。\textbf{判别步骤}：看是否有独立题名、可单独流通、责任者与版本可分；三者齐备可独立著录，否则作为整体或析出项处理。\textbf{失效边界}：同一文献在不同场景下单位口径不同，切分口径随使用场景改变，不能套用单一标准。
+
+\section{归类判定口径}
+
+\textbf{口径}：先定主要内容所属大类，再逐级落到子目，跨类著作按写作目的与主要读者归属。\textbf{输入假设}：文献内容、题名与序言可核，分类表类目注释完整。\textbf{判别步骤}：辨主要内容，查详表定位，用索引核对邻类，相关方向设参见或互见。\textbf{失效边界}：主题边界不清、题名比喻化时，字面归类会误归；新主题无现成子目时只能挂靠旧类，等待表体修订。
+
+\section{名称规范归并口径}
+
+\textbf{口径}：同一责任者的本名、笔名、译名、字号归入一个规范检索点，其余形式作入口词参见。\textbf{输入假设}：时代、国别、职业、生卒年与主要著作可核。\textbf{判别步骤}：先判断同人异名还是同名异人；同人归并并列出变体，同名加区分信息，信息不足并列存疑。\textbf{失效边界}：史料缺载时不能强行合流或拆分；跨语言同名实体尤其需要附加区分项。
+
+\section{版本与异本区分口径}
+
+\textbf{口径}：同版同印次多册为复本，源流或形态不同的传本为异本，不能共用一条记录。\textbf{输入假设}：版式行款、序跋牌记、纸张墨色与避讳字等外部证据可查。\textbf{判别步骤}：比对篇目卷次、版本说明与刻印源流；证据一致为复本，篇目形态或源流不同为异本。\textbf{失效边界}：古本牌记缺失时只能据版式推定时段，证据矛盾处并列存疑，不下断语。
+
+\section{标识符校验口径}
+
+\textbf{口径}：编号录入后按加权和复核校验位。\textbf{输入假设}：号码为十位或十三位标准书号，权重与模值按对应标准。\textbf{判别步骤}：十位号按权重 10 至 1 加权、模 11；十三位号按 1、3 交替加权、模 10；余数为 0 视为通过。\textbf{失效边界}：校验只发现录入与抄录错误，不能证明号码真实分配或题名对应；真实性另查在版书目与版权页。
+
+\section{实体层级归并口径}
+
+\textbf{口径}：把多条记录按作品、内容表达、载体表现、单件层级归并。\textbf{输入假设}：责任者、题名、版本与源流信息可核。\textbf{判别步骤}：先归并同一作品，再分语言编次为表达层，出版产品为载体表现层，藏地复本记为单件。\textbf{失效边界}：仅凭题名相似不能并为同一作品；译本、修订本、节选本的层级须按文本形态分别判断。
 
 % @appendix F
 \chapter{参数与对照表}
 \markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
 
+{\tabcolsep=4pt\tabfont
 \begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
-\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\caption{对象、参数与口径对照}\label{tab:paramF}\\
 \toprule
 \theadrow
 \textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
@@ -37,16 +62,24 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
-\end{longtable}
+文献类型 & 图书 / 连续出版物 / 乐谱 / 电子资源 & 各配 ISBN、ISSN、ISMN 等编号体系。\\
+著录层级 & 题名责任者 / 版本 / 出版 / 载体 / 丛编 / 附注 / 编号 & 对应 ISBD 著录大纲分组。\\
+分类层级 & 上位类 / 下位类 / 子目 / 复分项 & 上位从属下位，复分号挂主类号后。\\
+标记制度 & 纯数字小数 / 字母数字混合 & 小数位数字数表层级，混合记号兼记类义。\\
+主题入口 & 叙词 / 关键词 / 叙词表组配 & 叙词规范入表，关键词取自题名正文。\\
+规范层级 & 规范检索点 / 变体入口词 / 参见 & 名称与主题词固定词形，变体作入口。\\
+检索途径 & 分类途径 / 字顺途径 / 主题途径 & 分类浏览、名称词面、对象词族三路并行。\\
+记录层级 & 作品 / 内容表达 / 载体表现 / 单件 & FRBR 四层实体，BIBFRAME 简化为三层。\\
+著录详略 & 完全著录 / 简要著录 & 交换馆藏偏重完整，流通目录偏重检索速度。\\
+标准节点 & MARC 1966 / ISBN 1970 / FRBR 1998 / BIBFRAME 2012 & 谱系年份见附录 C 与 G。\\
+\end{longtable}}
 
 % @appendix G
 \chapter{进程与谱系对照}
 \markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
 
 \begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
-\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\caption{标准、流派与版本演进对照（带年份）}\label{tab:lineageG}\\
 \toprule
 \theadrow
 \textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
@@ -59,37 +92,44 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+公元前 1 世纪 & 《七略》《汉志》 & 校书编目定型，叙录小序承担辨源功能。\\
+6–7 世纪 & 四部分类成型 & 经史子集取代六艺诸略，史部集部独立。\\
+12 世纪 & 郑樵《通志·校雠略》 & 类例、编次、搜求成为目录方法议题。\\
+18 世纪 & 章学诚《校雠通义》 & 互著别裁与辨章学术宗旨系统化。\\
+16 世纪 & 格斯纳《书目大全》 & 作者字顺汇编书目，近代书目先驱。\\
+1876 & 杜威十进分类法 & 等级列举与小数标记形成现代分类骨架。\\
+1901 & LC 印刷卡片 & 集中编目与记录分发，合作目录成形。\\
+1966 & MARC 先导计划 & 卡片条目编码为机读交换格式。\\
+1970 & ISBN 国际标准 & 出版产品获得机器可读标识符。\\
+1970 年代 & ISBD 著录大纲 & 项目分组与标识符号国际对齐。\\
+1998 & FRBR 实体模型 & 作品表达载体单件分层建模。\\
+2012 前后 & BIBFRAME 关联数据模型 & 书目记录向实体关系与可互联结构演进。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录恰 18 条（18 章各选一题），verify_book 按章数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：著录单位先按可辨识的文献对象固定，题名、责任者、版本可分才可独立立条；复本与异本分开处理。
+  \item 第 2 章选题：版本记同一著作的特定制作形态，异本指源流或形态不同的传本；版本项字样取自题署名款，无据不臆造。
+  \item 第 3 章选题：著录项目按题名责任、版本、出版、载体、附注、编号分组；责任者按署名顺序著录，团体取规范名称。
+  \item 第 4 章选题：类目层级先定大类再落子目，下位类继承上位类归属；跨类著作主类取一，相关方向设参见。
+  \item 第 5 章选题：叙词是规范入表的主题词，关键词取自题名正文；复合主题由叙词组配表达，先对象后方面。
+  \item 第 6 章选题：规范检索点固定词形，同人异名归并，同名异人加区分信息；索书号由分类号、著者号与卷次年份号组成。
+  \item 第 7 章选题：辑佚从引文古注类书钩沉佚书片段，辑本须注明辑者与取材；辨伪判断归属与年代，证据不足并列存疑。
+  \item 第 8 章选题：《七略》分辑略与六艺等六略，小序总论源流；《汉志》据《七略》删取，是现存最早史志目录。
+  \item 第 9 章选题：郑樵主张编次必谨类例，分类与校雠合一；图谱金石单列类目，条目记篇目卷帙与存亡。
+  \item 第 10 章选题：互著为整部书跨类双向著录，别裁为单篇析出另归类目；辨章学术靠类目、类序、互见三层配合。
+  \item 第 11 章选题：四部由六艺诸略经甲乙丙丁过渡定型；小序说明源流范围，官藏重清点、私家附提要版本。
+  \item 第 12 章选题：早期馆藏以排架清单按位置登记，印刷术催生出版书目；19 世纪规则协商统一项目次序以利交换。
+  \item 第 13 章选题：DDC 十大类逐级列举，小数记号位数表从属；复分表补地区时代形式，主类号定学科位置。
+  \item 第 14 章选题：印刷卡片是合作编目的可交换记录；分类目录与字顺目录并行，著者标目先行固定名称词形。
+  \item 第 15 章选题：MARC 记录由头、目次区、数据区组成，三位标签定位字段；100、245、250、260、300、650 各对应著录项目。
+  \item 第 16 章选题：ISBN 分段为组号、出版者号、书名号、校验位；十位号模 11、十三位号模 10，校验通过只防录入错误。
+  \item 第 17 章选题：ISBD 统一七大项与标识符号；版本项取题署名款，责任者按顺序著录，分歧信息入附注。
+  \item 第 18 章选题：FRBR 分作品、表达、载体表现、单件四层；存量 MARC 记录多落载体表现层，作品层靠归并多条记录建立。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +138,25 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item 班固，《汉书·艺文志》，据《七略》删取编成，现存最早史志目录。
+  \item 郑樵，《通志·校雠略》，二十篇，类例、编次与搜亡的方法论论述。
+  \item 章学诚，《校雠通义》，1779 年初稿，辨章学术、互著别裁的体系总结。
+  \item Melvil Dewey, \textit{A Classification and Subject Index for Cataloguing and Arranging the Books and Pamphlets of a Library}, 1876.
+  \item 姚名达，《中国目录学史》，1936 年初版，中国目录学史专著代表作。
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item 王重民，《中国目录学史论丛》，目录学与史志目录研究论文汇编。
+  \item IFLA, \textit{Functional Requirements for Bibliographic Records (FRBR)}, 1998.
+  \item Library of Congress, \textit{Overview of the BIBFRAME 2.0 Model}, 2016.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Arlene G. Taylor, Daniel N. Joudrey, \textit{Wynar's Introduction to Cataloging and Classification}, 9th ed., ABC-CLIO.
+  \item 刘国钧，《图书馆目录》，图书馆目录组织与著录分类教材。
+  \item 姚名达，《中国目录学史》，可作为中国目录学源流的通史入门读物。
 \end{itemize}
 
 % @appendix J
@@ -116,7 +164,7 @@
 \markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
 
 \begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
-\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\caption{缩写、符号 → 全称与说明}\label{tab:abbrJ}\\
 \toprule
 \theadrow
 \textbf{缩写 / 符号} & \textbf{全称与说明}\\
@@ -129,30 +177,47 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+ISBN & International Standard Book Number，国际标准书号，标识图书出版产品。\\
+ISSN & International Standard Serial Number，连续出版物标准编号。\\
+ISMN & International Standard Music Number，乐谱标准编号。\\
+ISBD & International Standard Bibliographic Description，国际标准书目著录框架。\\
+MARC & Machine-Readable Cataloging，机读目录格式，1966 年先导计划起步。\\
+DDC & Dewey Decimal Classification，杜威十进分类法，1876 年初版。\\
+LCCN & Library of Congress Control Number，国会图书馆控制号。\\
+LCSH & Library of Congress Subject Headings，国会图书馆主题词表。\\
+FRBR & Functional Requirements for Bibliographic Records，书目记录功能需求。\\
+FRAD & Functional Requirements for Authority Data，规范数据功能需求。\\
+FRSAD & Functional Requirements for Subject Authority Data，主题规范数据功能需求。\\
+LRM & Library Reference Model，IFLA 图书馆参考模型，整合 FRBR/FRAD/FRSAD。\\
+BIBFRAME & Bibliographic Framework，LC 推动的后 MARC 关联数据书目模型。\\
+RDF & Resource Description Framework，资源描述框架，三元组关联数据模型。\\
+URI & Uniform Resource Identifier，统一资源标识，关联数据实体标识。\\
+IFLA & International Federation of Library Associations，国际图书馆协会联合会。\\
+ISO & International Organization for Standardization，国际标准化组织。\\
+ANSI & American National Standards Institute，美国国家标准学会。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：史志存目到辑佚重建的链条}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：先秦至汉代典籍著录入《七略》《汉志》；部分典籍后世散佚，目录存其名目与类目；清代辑佚者从类书引文、古注与笔记中钩沉片段，编成辑本。
+  \item 根因：写本传抄易致散佚，目录承担存目与辨源双重职能；佚书文本只能凭他书引文重建，辑本不等于完帙。
+  \item 可迁移教训：目录条目先提供可追溯的对象线索，重建文本必须标注取材来源与辑者；引用分级处理，存目不可当传世本使用。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：从印刷卡片到 MARC 记录的编码迁移}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1898 年 LC 自印卡片，1901 年分发合作编目卡片；1965–1966 年 MARC 先导计划把卡片条目拆成带标签字段；1971 年成美国标准，1973 年成国际标准。
+  \item 根因：集中编目成果需要跨机构机器传输，版面次序让位于字段标签；项目分组沿用著录规则，交换方式改变。
+  \item 可迁移教训：格式迁移先固定项目与检索点分工，再改编码载体；字段表随资源类型扩张，兼容与回溯是长期维护负担。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：ISBN 校验位防止流通环节录错}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1960 年代英国书业编号起步，1970 年成 ISO 2108 标准；2007 年切换十三位号，前缀 978、979 等；校验位随号码结构一同施行。
+  \item 根因：采购编目需要机器可读的唯一抓手，录入与抄录环节需要可机算的错误发现手段；编号定位产品层级，复本另由藏地项登记。
+  \item 可迁移教训：标识符只能解决定位与交换，著录区分仍靠版本与责任者字段；校验通过不等于题名对应，真实性须另核在版书目。
 \end{itemize}

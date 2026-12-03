@@ -4,20 +4,13 @@
   "subtitle": "一部关于知觉、记忆与判断的手册",
   "category": "科学与方法",
   "group": "new",
-  "chapters": 21,
+  "chapters": 32,
   "parts": 2,
-  "positioning": "把心智当成可测量的对象：感知与注意、记忆与学习、判断与偏差、发展与个体差异、以及测量效度与可重复性危机。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "心理学",
-  "sub": "知觉、记忆与判断",
-  "order": 90,
-  "boundary": {
-    "with": [
-      "统计",
-      "神经科学"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 100,
+    "bookmarks": 217,
+    "cjk_chars": 65730
+  },
+  "src_hash": "33be6bba9ad4caca289f21cf59254aa5e9884f4ce677fbe86a14457506366577"
 }

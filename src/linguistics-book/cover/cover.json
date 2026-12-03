@@ -1,5 +1,7 @@
 {
   "title": "语言学",
   "subtitle": "一部关于音系、句法与语义的手册",
-  "category": "语言与符号"
+  "group": "new",
+  "category": "语言与符号",
+  "note": "标题页正文现内联于 main.tex（legacy）；封面元数据以本文件为准。"
 }

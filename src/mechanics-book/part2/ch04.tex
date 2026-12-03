@@ -1,61 +1,138 @@
 % @part2 @ch4  《力学》第 4 章（部二）
-\chapter{TODO 第 4 章标题}
-\markboth{第 4 章\quad TODO 页眉标题}{第 4 章\quad TODO 页眉标题}
+\chapter{1834–1835：Hamilton 正则方程与作用量}
+\markboth{第 4 章\quad Hamilton 正则方程}{第 4 章\quad Hamilton 正则方程}
 
-TODO 引言：2–4 句，交代本章要解的问题与代价。
+1834 至 1835 年，William Rowan Hamilton 发表动力学方法论文，把 Lagrange 的二阶方程组换成以坐标与动量为对等变量的一阶方程组，并把运动规律表述为作用量取驻值。本章梳理正则变量、正则方程、哈密顿原理与相空间口径。这套写法与拉格朗日体系等价，但为后续场论、量子力学提供了现成的语言骨架。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{正则变量与正则方程}
 
-\section{TODO 第二节}
-TODO 正文。
+拉格朗日方程是关于 $q_i$ 的二阶方程组；Hamilton 引入广义动量
+
+\[
+p_i=\frac{\partial L}{\partial\dot q_i},
+\]
+
+并把变量从 $(q,\dot q)$ 换成 $(q,p)$。\textbf{Hamilton 量}（Hamiltonian）定义为 Legendre 变换
+
+\[
+H(q,p,t)=\sum_i p_i\dot q_i-L.
+\]
+
+定常保守系统中 $H=T+V$，即总机械能；非定常或含势能与速度耦合时，$H$ 不直接等于总能量，需按定义计算。
+
+以 $(q,p)$ 为正则变量，运动方程写成一阶\textbf{正则方程}（canonical equations）：
+
+\[
+\dot q_i=\frac{\partial H}{\partial p_i},\qquad
+\dot p_i=-\frac{\partial H}{\partial q_i}.
+\]
+
+坐标与动量在方程中地位对等：$\dot q$ 由 $H$ 对 $p$ 的导数给出，$\dot p$ 由 $H$ 对 $q$ 的负导数给出。$2n$ 个一阶方程替代 $n$ 个二阶方程，形式对称，便于相空间几何分析。
+
+\section{作用量与 Hamilton 原理}
+
+\textbf{作用量}（action）是拉格朗日量沿运动轨迹对时间的积分：
+
+\[
+S=\int_{t_1}^{t_2} L(q,\dot q,t)\,dt.
+\]
+
+\textbf{哈密顿原理}（Hamilton's principle）是指：在固定端点的所有可能轨迹中，真实运动使作用量取驻值，
+
+\[
+\delta S=0.
+\]
+
+对 $S$ 作变分并分部积分，每个独立变分 $\delta q_i$ 的系数为零，即导出拉格朗日方程。这条原理把「运动服从定律」改写成「轨迹在端点之间使作用量驻定」，是分析力学变分路线的标准表述。
+
+作用量口径在 Hamilton 之前已有先驱：Maupertuis 1744 年提出最小作用量观念，Lagrange 1788 年用广义坐标处理作用量；Hamilton 1834–1835 年把驻值条件与正则方程成套给出。最小作用量不是「作用量最小」的笼统说法，而是端点固定下的驻值，二阶变化可以是极小、极大或鞍点。
+
+\section{相空间与守恒量}
+
+\textbf{相空间}（phase space）是以 $(q_1,\dots,q_n,p_1,\dots,p_n)$ 为坐标的 $2n$ 维空间。系统每一时刻的状态对应相空间一点，运动轨迹是相空间中的一条曲线；与位形空间相比，相空间同时记录位置与动量，演化规则完整。
+
+Hamilton 量的时间导数给出系统能量变化：
+
+\[
+\frac{dH}{dt}=-\frac{\partial L}{\partial t}.
+\]
+
+$H$ 不显含时间时 $H$ 守恒；不显式出现的坐标 $q_j$ 是循环坐标，对应 $p_j$ 守恒。动量、角动量守恒在相空间中表现为轨迹沿相应方向保持不变；第 3 章讲的守恒条件，在 Hamilton 体系中有了对称变量的直接对应。
+
+正则方程的对称性使守恒量与相空间几何相互对应：守恒量是相空间轨迹保持不变的函数。这一联系经 Poisson 括号、辛几何发展为现代哈密顿力学的主干，本册只立住变量、方程与守恒量的基本口径。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{Hamilton 体系以 $(q,p)$ 对等变量与作用量驻值重写动力学}
+\textbf{广义动量 $p_i=\partial L/\partial\dot q_i$}：经 Legendre 变换得到 Hamilton 量。
+\textbf{正则方程 $\dot q_i=\partial H/\partial p_i$、$\dot p_i=-\partial H/\partial q_i$}：$2n$ 个一阶方程替代二阶方程组。
+\textbf{作用量 $S=\int L\,dt$}：哈密顿原理 $\delta S=0$ 导出拉格朗日方程。
+\textbf{相空间由 $q,p$ 张成}：状态点记录位置与动量，轨迹是完整演化。
+\textbf{不显含时间则 $H$ 守恒}：循环坐标对应动量守恒，对称性与不变量直接对应。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：谐振子的 Hamilton 量与频率}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+一维谐振子质量 $m=0.50$ 千克，弹簧 $k=50.0\ \mathrm{N/m}$，取位移 $q$、动量 $p=m\dot q$。口径：定常保守系统，无阻尼，国际单位制。动能 $T=p^2/(2m)$，势能 $V=\tfrac12kq^2$，Hamilton 量
+
+\[
+H=\frac{p^2}{2m}+\tfrac12kq^2.
+\]
+
+正则方程给出 $\dot q=p/m$，$\dot p=-kq$，合并得 $m\ddot q=-kq$，角频率 $\omega=\sqrt{k/m}=10.0\ \mathrm{rad/s}$，周期 $T=2\pi/\omega\approx0.628$ 秒。能量 $H=\tfrac12kA^2=0.25\ \mathrm{J}$（振幅 $A=0.10$ 米），在相空间轨迹为椭圆：$q$ 与 $p$ 同步循环，椭圆面积正比于作用量。
+
+若系统含与速度有关的势能项，$H$ 不再是 $T+V$；需按 $H=\sum p_i\dot q_i-L$ 重新构造。定常保守条件满足时，$H$ 守恒与机械能守恒是同一件事的两种写法。
+
+\section{深入：等价性、驻值与非定常边界}
+
+正则方程与拉格朗日方程在完整保守系统内等价：变量替换是 Legendre 变换，运动轨迹相同。Hamilton 写法的优势在对称性分析与相空间几何，不改变物理结论；工程上解单自由度问题，拉格朗日方程往往更直接。
+
+「最小作用量」需要限定口径。哈密顿原理是驻值条件，$\delta S=0$；在固定端点与给定时间段内，作用量可以取极小，长轨迹上也可能是鞍点。把原理读成「作用量处处最小」，会在多路径、约束系统中得出错误判断。
+
+Hamilton 量等于总能量有条件：系统定常、势能不含速度、变换不显含时间。非定常约束、随时间变化的场中，$H$ 与总能量分离，守恒判断要分别核算。含耗散的系统不能写成标准保守 Hamilton 量，需引入开放系统或广义作用量表述。
 
 \section{史料注：三处细节}
-\noindent\textbf{一、TODO 年份 / 人名 / 文献。}TODO 注记。
-\noindent\textbf{二、TODO 年份 / 人名 / 文献。}TODO 注记。
-\noindent\textbf{三、TODO 年份 / 人名 / 文献。}TODO 注记。
+
+\noindent\textbf{一、1834 年动力学论文。}W. R. Hamilton，《On a General Method in Dynamics》，Philosophical Transactions of the Royal Society, 1834；论文给出广义动量变换与正则方程，把动力学纳入统一的变分框架。1835 年续篇在同一期刊发表，补充作用量与特征函数方法。
+
+\noindent\textbf{二、1744 年 Maupertuis 作用量观念。}Pierre-Louis Moreau de Maupertuis 1744 年提出最小作用量原理，以质量、速度、路程的乘积作为作用量；其表述粗糙，未完成变分推导，是 Hamilton 原理的前驱而非定型形式。
+
+\noindent\textbf{三、1788 年 Lagrange 分析力学。}Lagrange《Mécanique Analytique》1788 年用广义坐标处理动能与势能，提供了 Hamilton 变换的对象；Hamilton 在 1834 年论文中明确引用 Lagrange 的动力学体系。
 
 \section{格局判断}
-TODO 一段判断，标明是判断，不做趋势预言。
+
+Hamilton 1834–1835 年的工作发生在分析力学已成熟、多体问题与天体力学需要更强分析工具的背景下。正则变量把二阶方程对称化，作用量驻值把运动规律纳入变分语言；这两项不改变牛顿力学的物理内核，却为后续把力学推广到场、量子与复杂系统留出了对称的数学结构。
+
+本书判断：Hamilton 体系的长远价值是变量语言与几何骨架。$q,p$ 对等、相空间轨迹、守恒量对应不变函数这套结构，后来直接进入分析力学专著与量子力学教程；相比之下，具体方程的推导路径选择只是技术细节。评判这一阶段的贡献，应看重其提供的通用框架，而非它与 Lagrange 体系的形式差异。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「Hamilton 量在任何系统中都等于总能量」。}$H=T+V$ 只在定常、保守、变换不显含时间时成立；一般情形按 Legendre 变换定义。含速度相关势能或非定常约束时，$H$ 与机械能分离。
+
+\noindent\textbf{二、「哈密顿原理就是作用量取最小值」。}原理是驻值条件 $\delta S=0$，作用量可以极小、极大或鞍点。固定端点与时段是前提；脱离这些条件谈「最小」没有确定含义。
+
+\noindent\textbf{三、「正则方程只适用于天体力学」。}正则方程是通用分析力学形式，谐振子、刚体、场系统都可写成 $(q,p)$ 方程。天体力学只是历史上最早的应用场景之一。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出广义动量定义与 Hamilton 量 Legendre 变换式。提示：$p_i=\partial L/\partial\dot q_i$，$H=\sum p_i\dot q_i-L$。
+  \item 写出正则方程一对，说明坐标与动量地位为何对等。提示：$\dot q=\partial H/\partial p$，$\dot p=-\partial H/\partial q$。
+  \item 谐振子 $m=0.20$ 千克、$k=40\ \mathrm{N/m}$，求 $\omega$ 与周期。提示：$\omega=\sqrt{k/m}$，$T=2\pi/\omega$。
+  \item 写出作用量与哈密顿原理的表达式。提示：$S=\int L\,dt$，$\delta S=0$。
+  \item 说明 $H$ 守恒的条件，以及循环坐标对应什么守恒量。提示：$H$ 不显含时间；$q_j$ 不显式出现则 $p_j$ 守恒。
 \end{enumerate}
 
 \section{在本册里的落点}
+
 \begin{center}
 \begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
 \toprule
 \theadrow
 \textbf{本部节} & \textbf{部一节} & \textbf{需要什么}\\
 \midrule
-4.1TODO 本部节标题 & 部一 1.1TODO 节标题 & TODO 承接什么\\
-4.2TODO 本部节标题 & 部一 2.1TODO 节标题 & TODO 承接什么\\
+4.1 正则变量与方程 & 部一 5.3 拉格朗日方程及其应用 & 承接二阶方程组，经变量替换得到一阶对称形式\\
+4.2 作用量与驻值原理 & 部一 4.3 势能与机械能守恒 & 以 $T,V$ 构造 $L$ 与 $H$，区分能量口径\\
+4.3 相空间与守恒量 & 部一 3.2 角动量及其变化 & 守恒量在相空间表现为轨迹不变函数\\
 \bottomrule
 \end{tabular}
 \end{center}

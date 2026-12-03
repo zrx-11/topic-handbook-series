@@ -1,42 +1,85 @@
 % @part1 @ch4  《热力学与统计物理》第 4 章
-\chapter{TODO 第 4 章标题}
-\markboth{第 4 章\quad TODO 页眉标题}{第 4 章\quad TODO 页眉标题}
+\chapter{热力学势与化学势}
+\markboth{第 4 章\quad 热力学势与化学势}{第 4 章\quad 热力学势与化学势}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+第一、第二定律给出了内能与熵，但直接用它们判断平衡并不方便：熵判据要求孤立系统，自由能判据则按不同约束条件改写。这一章要解决的问题是：在温度固定、压强固定等常见实验条件下，构造可以直接取极值的势函数，并把多组分体系的平衡条件写成化学势相等。代价是每个势函数只在特定约束下充当判据，换约束就要换势。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{Helmholtz 自由能与 Gibbs 自由能}
 
-\section{TODO 第二节}
-TODO 正文。
+\textbf{Helmholtz 自由能}（Helmholtz free energy）定义为 $F=U-TS$，\textbf{Gibbs 自由能}（Gibbs free energy）定义为 $G=H-TS=U+pV-TS$。二者都是状态函数，合称\textbf{热力学势}（thermodynamic potential）。把第一定律与熵的定义代入，可得微分形式
+\[
+\mathrm dF=-S\,\mathrm dT-p\,\mathrm dV,\qquad
+\mathrm dG=-S\,\mathrm dT+V\,\mathrm dp.
+\]
+
+势函数的价值在于直接给出极值判据。\textbf{自由能判据}（free-energy criterion）是指：等温等容且无非体积功时，平衡态使 Helmholtz 自由能 $F$ 取极小；等温等压且无非体积功时，平衡态使 Gibbs 自由能 $G$ 取极小。\textbf{平衡判据}（equilibrium criterion）的一般形式是：在给定约束下，允许变化方向上的势函数不再下降。
+
+为什么需要两个势？实验条件决定哪个量固定。密封钢瓶升温对应定容，用 $F$；敞口烧杯或大气环境中的反应对应定压，用 $G$。判据选错会得到相反结论：在定压条件下拿 $F$ 取极小，忽略了体积功对能量账的贡献，不能代表真实平衡。
+
+\section{Maxwell 关系}
+
+由状态函数的全微分性质，混合偏导数与求导次序无关。从 $\mathrm dU=T\,\mathrm dS-p\,\mathrm dV$、$\mathrm dF=-S\,\mathrm dT-p\,\mathrm dV$ 等微分式可推出一组交叉导数等式，称为\textbf{Maxwell 关系}（Maxwell relations），例如
+\[
+\left(\frac{\partial S}{\partial V}\right)_T=\left(\frac{\partial p}{\partial T}\right)_V,\qquad
+\left(\frac{\partial S}{\partial p}\right)_T=-\left(\frac{\partial V}{\partial T}\right)_p.
+\]
+
+这些关系的作用是把难以直接测量的熵导数，换成可由状态方程测量的力学导数。熵随体积、压强的变化无法用量热计直接读出，但压强随温度、体积随温度的变化可以从 $p(V,T)$ 求出；Maxwell 关系在两者之间搭桥，使热力学量之间可以互相换算。
+
+关系本身不引入新假设，只来自全微分的可积性。使用时要认准偏导固定的变量：同一偏导数在不同约束下是不同的量，漏掉下标会把关系用错。后续章节计算热容差、相平衡斜率时，都会回到这组等式。
+
+\section{化学势与多组分平衡}
+
+多组分体系中，改变某一组元的物质的量会改变自由能。\textbf{化学势}（chemical potential）定义为恒温恒压下 Gibbs 自由能对该组元物质的量的偏导，
+\[
+\mu_i=\left(\frac{\partial G}{\partial n_i}\right)_{T,p,n_{j\ne i}}.
+\]
+化学势是强度量，描述组元 $i$ 在体系中「逸出倾向」的大小。
+
+相平衡与\textbf{化学反应平衡}（chemical equilibrium）都由化学势条件刻画。同一组分在两相中达到平衡时，它在两相的化学势相等：$\mu_i^{\alpha}=\mu_i^{\beta}$；化学反应达平衡时，各反应物与生成物化学势按计量数加权之和为零。化学势不等，物质就会从化学势高的相或反应方向流向低的一侧，直到拉平。
+
+化学势把第 1 章的强度量概念推进到组分层面：温度决定热流方向，压强决定机械流方向，化学势决定物质流方向。三者分别对应热平衡、力学平衡与化学平衡。本册第 5 章用化学势写相平衡条件，第 11 章把同一判据用到跨膜梯度与反应耦合上。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{按约束选势函数，平衡条件写成势取极小或化学势相等}
+\textbf{两个自由能定义}：$F=U-TS$，$G=H-TS$，都是状态函数。
+\textbf{判据随约束改变}：定容用 $F$ 极小，定压用 $G$ 极小。
+\textbf{Maxwell 关系换导数}：把熵的难测导数换成状态方程的可测导数。
+\textbf{化学势是组分的逸出倾向}：$\mu_i=(\partial G/\partial n_i)_{T,p}$。
+\textbf{相平衡要求化学势相等}：$\mu_i^{\alpha}=\mu_i^{\beta}$。
+\textbf{三类平衡各有强度量判据}：温度管热流，压强管机械流，化学势管物质流。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：等温等压下的相变方向}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+口径设定：在 $1.00\,\mathrm{atm}$、$0.00\,^\circ\mathrm C$ 附近比较冰与水的摩尔 Gibbs 自由能。$1\,\mathrm{mol}$ 水的熔化焓约 $\Delta H_{\rm fus}=6.01\,\mathrm{kJ\,mol^{-1}}$，熔化熵约 $\Delta S_{\rm fus}=\Delta H_{\rm fus}/T_{\rm m}\approx22.0\,\mathrm{J\,mol^{-1}\,K^{-1}}$，熔点 $T_{\rm m}=273.15\,\mathrm K$。
+
+在熔点处两相化学势相等，$\mu_{\rm 冰}=\mu_{\rm 水}$，两相共存。温度高于熔点时，$G_{\rm 水}=H_{\rm 水}-TS_{\rm 水}$ 下降得更快（水的熵更大），故 $G_{\rm 水}<G_{\rm 冰}$，冰自发熔化；温度低于熔点则相反，水自发凝固。以 $T=278.15\,\mathrm K$ 估算，两相自由能差 $\Delta G=\Delta H-T\Delta S\approx6010-278.15\times22.0\approx-110\,\mathrm{J\,mol^{-1}}$，水相更稳。模型与区间写明：常压、忽略压强对化学势的修正，结论只在该温区成立。
+
+\section{深入：势函数的适用条件与广延性}
+
+自由能判据的前提是「无非体积功」。若系统对外做电功或表面功，平衡极值条件要把这份功计入，$G$ 极小不再是唯一判据；电池体系的电动势正是由化学势差与电功平衡给出。脱离前提套用势判据，会把有非体积功的过程误判为不能自发。
+
+热力学势的\textbf{广延性}（extensivity）要求：系统加倍，$U$、$F$、$G$、$S$ 等广延量加倍，而 $T$、$p$、$\mu$ 等强度量不变。小系统因表面效应显著，广延性近似失效；相变临界点附近涨落很大，势函数的光滑性也要重新检查。这些边界在第 5 章相变与第 8 章涨落处分别展开。
+
+化学势在多组分体系中不是常数，它随浓度、温度、压强与其他组元的配比变化。理想混合物中化学势取 $\mu_i=\mu_i^\circ(T,p)+RT\ln x_i$ 的形式，真实溶液需加活度修正；把理想式直接套到浓溶液或电解质体系，会定量偏离实验。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「自由能就是可以自由使用的能量」。}自由能是势函数，$F$ 与 $G$ 分别衡量给定约束下可转化为功的部分；它不是「免费能量」，其变化仍受第一定律与第二定律共同约束。把自由能当成存量能源，会忽略对应的熵代价。
+
+\noindent\textbf{二、「任何条件下平衡态都使 Gibbs 自由能最小」。}$G$ 极小只在等温等压、无非体积功条件下成立；定容体系应看 $F$ 极小，孤立体系应看总熵极大。约束变了，充当判据的势函数也要换。
+
+\noindent\textbf{三、「化学势就是一种压强」。}化学势描述物质流方向，压强描述机械流方向，两者是不同强度量。相平衡条件是化学势相等，不是压强相等；同一容器内压强处处一致，组分却可以因化学势差而扩散。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出 $F$ 与 $G$ 的定义式及各自的微分形式。提示：$F=U-TS$，$G=H-TS$。
+  \item 说明定容与定压条件下分别用哪个势函数取极小，并写出前提。提示：定容 $F$ 极小，定压 $G$ 极小，均无非体积功。
+  \item 由 $\mathrm dF=-S\,\mathrm dT-p\,\mathrm dV$ 写出一条 Maxwell 关系。提示：混合偏导相等，$(\partial S/\partial V)_T=(\partial p/\partial T)_V$。
+  \item 写出化学势定义式，并说明两相平衡时化学势应满足什么条件。提示：$\mu_i=(\partial G/\partial n_i)_{T,p}$，平衡时 $\mu_i^\alpha=\mu_i^\beta$。
+  \item $T=268.15\,\mathrm K$ 时用 $\Delta G=\Delta H-T\Delta S$ 判断水与冰哪一相更稳，取 $\Delta H_{\rm fus}=6.01\,\mathrm{kJ\,mol^{-1}}$、$\Delta S_{\rm fus}=22.0\,\mathrm{J\,mol^{-1}\,K^{-1}}$。提示：低于熔点时 $\Delta G>0$，熔化方向不利。
 \end{enumerate}
 
 \needspace{15\baselineskip}

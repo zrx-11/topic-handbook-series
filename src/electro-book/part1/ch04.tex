@@ -1,42 +1,126 @@
 % @part1 @ch4  《电动力学》第 4 章
-\chapter{TODO 第 4 章标题}
-\markboth{第 4 章\quad TODO 页眉标题}{第 4 章\quad TODO 页眉标题}
+\chapter{电磁感应与位移电流：变化怎样产生场}
+\markboth{第 4 章\quad 感应与位移电流}{第 4 章\quad 感应与位移电流}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+前三章分别处理静电场与静磁场，源与场都不随时间变化。本章把时间变量引入：磁场变化会在周围建立电场，电场变化也会充当磁场的源。要解决的问题是，静场方程中哪两条在变化情形下必须修改，修改后方程如何与电荷守恒保持一致。这一章是通往麦克斯韦方程组与电磁波的桥梁；代价是必须放弃「电场只由电荷产生、磁场只由电流产生」的静场直觉。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{法拉第电磁感应定律}
 
-\section{TODO 第二节}
-TODO 正文。
+1831 年 Faraday 发现：穿过闭合回路的磁通量发生变化时，回路中出现感应电动势。\textbf{法拉第电磁感应定律}（Faraday's law of induction）写成
+\[
+\mathcal E=-\frac{\mathrm{d}\Phi_B}{\mathrm{d}t},
+\]
+负号由 Lenz 定律确定：感应电流产生的磁场总是阻碍原磁通的变化。电动势沿回路的线积分为
+\[
+\oint_C \vec E\cdot\,\mathrm{d}\vec l=-\frac{\mathrm{d}}{\mathrm{d}t}\iint_S \vec B\cdot\,\mathrm{d}\vec A.
+\]
+若回路本身运动，通量变化可来自场强变化或回路面积、取向变化；场论形式把两类变化分开处理。
+
+写成微分形式，对静止回路交换求导与积分次序，得到
+\[
+\nabla\times\vec E=-\frac{\partial\vec B}{\partial t}.
+\]
+这是静电场无旋性 $\nabla\times\vec E=0$ 在变化情形下的推广：磁场随时间变化的地方，电场是有旋的。感应电动势不依赖回路是否存在——即使没有导线，变化磁场周围的空间中照样建立有旋电场；导线只是让这个电场表现为可测的电流。
+
+感应有两类常见来源。一类是磁场本身随时间强弱变化，称为感生；另一类是导体在静磁场中运动切割磁力线，称为动生，动生电动势的微观来源是洛伦兹力的磁场项。两类在通量变化的统一表达式中合流，但微观机制不同。
+
+\section{感生电场}
+
+\textbf{感生电场}（induced electric field）是指由变化磁场建立的有旋电场。它与静电场的关键差别在于旋度：静电场线起于正电荷止于负电荷，感生电场线环绕变化磁场闭合；感生电场对电荷做功，正是感应电流的动力。
+
+感生电场不需要源电荷。在螺线管内部磁场随时间均匀增强的情形中，管内外都出现环绕管轴的同心圆状电场；管内场强与半径成正比，管外场强与半径成反比，由法拉第定律的环量积分给出。这一图像说明：电场的源有两种，电荷与变化的磁场；第 2 章的 $\nabla\times\vec E=0$ 只是源为零时的特例。
+
+有旋电场不能写成标势的负梯度。仍然沿用 $\vec E=-\nabla\varphi$ 会丢掉涡旋部分；完整描述需要同时使用标势与矢势，第 8 章给出势的框架。在工程层面，变压器、感应加热、电磁阻尼都建立在感生电场之上。
+
+\section{位移电流与安培–Maxwell 定律}
+
+静磁学的安培环路定律 $\nabla\times\vec B=\mu_0\vec J$ 在变化情形下遇到矛盾。考察一个给平行板电容器充电的回路：导线中有传导电流，板间没有电荷流动；取一个包围导线、不截到板间区域的回路，与另一个穿过板间的回路，按原定律给出的环量不一致。矛盾的根源是静磁定律只承认传导电流这一种源。
+
+Maxwell 引入\textbf{位移电流}（displacement current）的概念：变化的电场本身等效于一种电流密度，
+\[
+\vec J_d=\varepsilon_0\frac{\partial\vec E}{\partial t}.
+\]
+板间虽无传导电流，电场随充电过程增强，位移电流恰好接续导线中的电流，使环量保持一致。扩充后的安培定律，即\textbf{安培–Maxwell 定律}：
+\[
+\nabla\times\vec B=\mu_0\vec J+\mu_0\varepsilon_0\frac{\partial\vec E}{\partial t},
+\]
+积分形式为
+\[
+\oint_C\vec B\cdot\,\mathrm{d}\vec l=\mu_0\left(I+\varepsilon_0\frac{\mathrm{d}\Phi_E}{\mathrm{d}t}\right).
+\]
+位移电流不是电荷在流动，而是电场的时间变化率；它与传导电流在方程中的地位并列，都是磁场的涡旋源。
+
+\section{电荷守恒在场方程中的位置}
+
+把扩充后的安培方程取散度，左端 $\nabla\cdot(\nabla\times\vec B)=0$，右端散度为
+\[
+\mu_0\nabla\cdot\vec J+\mu_0\varepsilon_0\frac{\partial}{\partial t}(\nabla\cdot\vec E)=0.
+\]
+代入高斯定理 $\nabla\cdot\vec E=\rho/\varepsilon_0$，得到
+\[
+\nabla\cdot\vec J+\frac{\partial\rho}{\partial t}=0,
+\]
+正是第 1 章的连续性方程。这条推演说明：位移电流项不是人为添加的补丁，它保证安培方程与电荷守恒相容；若去掉位移电流，场方程的散度就会违反局域电荷守恒。
+
+至此，电场与磁场的源各自出现两个：电场由电荷与变化磁场产生，磁场由传导电流与变化电场产生。两对耦合在第 5 章合成完整的麦克斯韦方程组；两者相互耦合之后，扰动不再依附于源，而能在空间中自行传播，第 6 章的电磁波正是这一结构的产物。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{变化的磁生电、变化的电生磁，两对耦合由位移电流补齐}
+\textbf{法拉第定律给感生电动势}：$\mathcal E=-\mathrm{d}\Phi_B/\mathrm{d}t$，微分形式 $\nabla\times\vec E=-\partial\vec B/\partial t$。
+\textbf{感生电场是有旋场}：电场线闭合环绕变化磁场，不需要源电荷，不能写成标势梯度。
+\textbf{位移电流是变化的电场}：$\vec J_d=\varepsilon_0\partial\vec E/\partial t$，接续电容器板间电流。
+\textbf{安培–Maxwell 定律扩充磁场源}：$\nabla\times\vec B=\mu_0\vec J+\mu_0\varepsilon_0\partial\vec E/\partial t$。
+\textbf{位移电流保证电荷守恒}：对扩充方程取散度恰好得到连续性方程，相容而非补丁。
+\textbf{静场两条无旋/无涡等式只是特例}：变化情形下电场有旋、磁场源增加，方程必须改写。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：充电电容器与变化螺线管}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+取一个平行板电容器，板面积 $A=0.020\,\mathrm{m^2}$，充电时板间电场以 $\mathrm{d}E/\mathrm{d}t=5.0\times10^{10}\,\mathrm{V/(m\,s)}$ 变化。另取一根长螺线管，内部磁场 $B(t)=B_0+\alpha t$，$\alpha=0.20\,\mathrm{T/s}$，管内半径 $R=0.050\,\mathrm{m}$。
+
+口径写明：板间为真空，边缘效应忽略；螺线管内部磁场均匀，求管内半径 $r=0.020\,\mathrm{m}$ 处的感生电场；$\varepsilon_0=8.854\times10^{-12}\,\mathrm{F/m}$。板间位移电流密度
+\[
+J_d=\varepsilon_0\frac{\partial E}{\partial t}
+=8.854\times10^{-12}\times5.0\times10^{10}\approx0.443\,\mathrm{A/m^2},
+\]
+总位移电流
+\[
+I_d=J_dA=0.443\times0.020\approx8.9\times10^{-3}\,\mathrm{A},
+\]
+与导线中的传导电流相等。螺线管内取半径 $r$ 的圆形回路，由法拉第定律
+\[
+E\cdot 2\pi r=-\frac{\mathrm{d}B}{\mathrm{d}t}\pi r^2,
+\]
+因此
+\[
+E=\frac{\alpha r}{2}=\frac{0.20\times0.020}{2}=2.0\times10^{-3}\,\mathrm{V/m}.
+\]
+对照两个量级：电容器板间没有可测电流，位移电流却已接近毫安级；螺线管磁场每秒变化 $0.20\,\mathrm{T}$，管内感生电场仍只有毫伏每米，工程上感应加热需要更强的变化率或更大半径。
+
+\section{深入：感应定律的适用范围与符号约定}
+
+法拉第定律的微分形式 $\nabla\times\vec E=-\partial\vec B/\partial t$ 在宏观尺度普遍成立；它不依赖回路、导线或介质。动生电动势的洛伦兹力解释只在低速经典情形适用，相对论情形下电场与磁场按参考系变换统一描述，这一问题留到部二相对论一章再展开。
+
+位移电流名称中的「电流」容易引起误解：它不是电荷定向运动，$\vec J_d$ 与载流子漂移无关；在介质内部，位移电流还包含介质极化强度的变化，本册只写真空形式。把位移电流当成「漏电流」去寻找板间的电荷运动，是对 Maxwell 原意的误读。
+
+感应现象的因果方向值得分清：变化磁场产生电场，电场再驱动电荷；反过来变化电场产生磁场。方程中两对耦合对称，但实测史上先由 Faraday 发现磁生电，位移电流与电磁波是 Maxwell 从方程相容性推出的理论结果，Hertz 二十多年后才在实验上证实。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「感应电动势必须有导线回路才存在」。}法拉第定律的场形式建立在空间之上；导线回路只是把感生电场显现为电流。没有导体的区域，变化磁场周围照样存在有旋电场，环量与回路形状无关。
+
+\noindent\textbf{二、「位移电流就是电容器板间漏过去的电荷」。}板间介质或真空中没有电荷穿越；位移电流是电场变化率的等效电流。真正流过导线的传导电流在板处中断，由板间位移电流接续，保证电流闭合。
+
+\noindent\textbf{三、「变化电场产生磁场，所以静止电荷周围也有磁场」。}静止电荷周围电场恒定，$\partial\vec E/\partial t=0$，位移电流为零；磁场源只来自变化电场或传导电流。恒定点电荷周围只有静电场，套上位移电流项会得到错误结论。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 回路面积 $A=0.05\,\mathrm{m^2}$，垂直穿过回路的磁场以 $\mathrm{d}B/\mathrm{d}t=0.40\,\mathrm{T/s}$ 变化，求感应电动势大小。提示：$\mathcal E=A|\mathrm{d}B/\mathrm{d}t|$。
+  \item 写出安培–Maxwell 定律的微分形式，指出两项源密度分别是什么。提示：对照本章位移电流一节。
+  \item 电容器板面积 $0.01\,\mathrm{m^2}$，$\mathrm{d}E/\mathrm{d}t=1.0\times10^{11}\,\mathrm{V/(m\,s)}$，求位移电流。提示：$I_d=\varepsilon_0A\,\mathrm{d}E/\mathrm{d}t$。
+  \item 为什么去掉位移电流项后，场方程会违反电荷守恒？提示：对安培方程取散度并代入高斯定理。
+  \item 感生电场与静电场在旋度上有何差别？为什么感生电场不能写成 $-\nabla\varphi$？提示：对照有旋场与无旋场的势表示。
 \end{enumerate}
 
 \needspace{15\baselineskip}

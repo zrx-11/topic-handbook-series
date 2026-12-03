@@ -656,5 +656,40 @@
     "slug": "microbio-book",
     "file": "microbio-book.pdf",
     "group": "new"
+  },
+  {
+    "order": "89",
+    "name": "生态学",
+    "slug": "ecology-book",
+    "file": "ecology-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "90",
+    "name": "心理学",
+    "slug": "psych-book",
+    "file": "psych-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "91",
+    "name": "语言学",
+    "slug": "linguistics-book",
+    "file": "linguistics-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "92",
+    "name": "目录学",
+    "slug": "bibliography-book",
+    "file": "bibliography-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "93",
+    "name": "力学",
+    "slug": "mechanics-book",
+    "file": "mechanics-book.pdf",
+    "group": "new"
   }
 ]

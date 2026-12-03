@@ -1,42 +1,102 @@
 % @part1 @ch7  《热力学与统计物理》第 7 章
-\chapter{TODO 第 7 章标题}
-\markboth{第 7 章\quad TODO 页眉标题}{第 7 章\quad TODO 页眉标题}
+\chapter{系综与配分函数}
+\markboth{第 7 章\quad 系综与配分函数}{第 7 章\quad 系综与配分函数}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+宏观热力学给出状态函数与判据，却不解释这些量从微观哪里来。统计物理的任务是：把大量微观态的计数与平均，对应到宏观的内能、熵与自由能。这一章要解决的问题是：用系综描述同一宏观条件下的全体可能微观态，再用配分函数把微观信息压缩成一个可求导的生成函数。代价是计算对象从单个分子换成分布，结论以概率平均形式出现。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{从宏观态到微观态计数}
 
-\section{TODO 第二节}
-TODO 正文。
+\textbf{宏观态}（macrostate）是指由少数宏观状态变量规定的处境，如给定 $T,V,N$；\textbf{微观态}（microstate）是指系统所有粒子的位置、速度等微观量的一组具体取值。一个宏观态对应许多个微观态，对应个数称\textbf{微观态数}（multiplicity），也叫\textbf{统计权重}（statistical weight）。在给定宏观约束下所有可能实现的微观态称\textbf{可及态}（accessible state）。
+
+统计物理的基本假设是：孤立系统的每个可及微观态在平衡时等概率出现。宏观量是对应微观量在全体可及态上的\textbf{概率}平均；热力学平衡所对应的宏观态，就是微观态数最多、因而概率最大的宏观态。这样，宏观方向问题被翻译成计数问题：哪个宏观态包含的微观态更多，哪个就更可几。
+
+微观态数与熵的联系由 Boltzmann 公式给出
+\[
+S=k_B\ln W,
+\]
+$W$ 为微观态数，$k_B$ 为\textbf{玻尔兹曼常数}（Boltzmann constant）。对数把广延的熵与可相乘的微观态数对应起来：系统加倍，$W$ 相乘，$\ln W$ 相加。这条公式把第 3 章的宏观熵锚定到微观计数，其历史成形过程在部二第 6 章展开。
+
+\section{正则系综与配分函数}
+
+\textbf{系综}（ensemble）是指同一宏观约束下全体可能微观态及其概率的集合，是统计描述的工具而非实际样品的复制。三类常用系综：\textbf{微正则系综}（microcanonical ensemble）固定 $U,V,N$，对应孤立系统；\textbf{正则系综}（canonical ensemble）固定 $T,V,N$，系统与热源接触达到热平衡；\textbf{巨正则系综}（grand canonical ensemble）固定 $T,V,\mu$，允许粒子数涨落。
+
+正则系综中，系统处于微观态 $i$ 的概率为
+\[
+P_i=\frac{1}{Z}e^{-\beta E_i},\qquad \beta=\frac{1}{k_BT},
+\]
+其中 $\beta$ 称\textbf{逆温度}（inverse temperature），$e^{-\beta E_i}$ 是玻尔兹曼因子。归一化常数
+\[
+Z=\sum_i e^{-\beta E_i}
+\]
+称\textbf{配分函数}（partition function）。$Z$ 把所有微观态的权重汇总在一起，是连接微观能级与宏观热力学量的枢纽。
+
+\textbf{正则分布}（canonical distribution）即上述按玻尔兹曼因子加权的概率律。能级简并时，同一能量 $E$ 对应 $g(E)$ 个微观态，配分函数写成 $Z=\sum_E g(E)e^{-\beta E}$。配分函数本身不是可测宏观量，但所有平衡态热力学量都由它派生。
+
+\section{配分函数与热力学势的换算}
+
+正则系综最直接的换算给出自由能：
+\[
+F=-k_BT\ln Z.
+\]
+有了 $F$，内能、熵、压强等可按第 4 章的势函数关系取导数。平均能量为
+\[
+\langle E\rangle=-\frac{\partial \ln Z}{\partial \beta},
+\]
+定容热容由平均能量对温度求导得到；熵可由 $S=(U-F)/T$ 写出。配分函数的对数承担了生成函数的角色：各阶导数依次给出平均能量、涨落与响应函数。
+
+独立子系的配分函数可分解。若系统由 $N$ 个彼此独立、近可辨的子系组成，$Z=z^N$，$z$ 为单子系配分函数；计入全同粒子的交换修正后，需除以 $N!$ 一类因子，这一点与吉布斯佯谬直接相关，将在部二第 8 章处理。\textbf{配分函数分解}（factorization of partition function）使多体问题拆成单体问题求和，是统计计算可操作的关键。
+
+由配分函数还可直接得到宏观量的表达式：压强 $p=k_BT(\partial\ln Z/\partial V)_T$，化学势 $\mu=(\partial F/\partial N)_{T,V}$。至此第 2 章的内能、第 3 章的熵、第 4 章的化学势，都从同一个 $Z$ 导出；热力学与统计物理在配分函数这里合上口径。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{配分函数把微观态计数压缩成可求导的生成函数}
+\textbf{宏观态对应大量微观态}：平衡假设可及微观态等概率出现。
+\textbf{熵由计数定义}：$S=k_B\ln W$，对数匹配广延性。
+\textbf{三类系综按固定约束分}：微正则固定 $U$，正则固定 $T$，巨正则固定 $\mu$。
+\textbf{正则概率 $P_i=e^{-\beta E_i}/Z$}：配分函数 $Z=\sum_i e^{-\beta E_i}$ 为归一化权重和。
+\textbf{自由能 $F=-k_BT\ln Z$}：各热力学量由 $\ln Z$ 取导数得到。
+\textbf{独立子系配分函数可分解}：$Z=z^N$，全同粒子另加交换修正。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：二能级系统的配分函数}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+口径设定：$N=1$ 的子系有两个能级 $E_1=0$、$E_2=\varepsilon$，简并度均为 1，与温度 $T$ 的热源接触。逆温度 $\beta=1/(k_BT)$，配分函数
+\[
+Z=e^{0}+e^{-\beta\varepsilon}=1+e^{-\varepsilon/(k_BT)}.
+\]
+平均能量
+\[
+\langle E\rangle=-\frac{\partial\ln Z}{\partial\beta}
+=\frac{\varepsilon e^{-\beta\varepsilon}}{1+e^{-\beta\varepsilon}}
+=\frac{\varepsilon}{e^{\varepsilon/(k_BT)}+1}.
+\]
+
+低温极限 $k_BT\ll\varepsilon$：$e^{-\beta\varepsilon}\to0$，$Z\to1$，平均能量趋于 0，子系基本停在基态。高温极限 $k_BT\gg\varepsilon$：$e^{-\beta\varepsilon}\to1$，$Z\to2$，两态等概率，平均能量趋于 $\varepsilon/2$。自由能 $F=-k_BT\ln Z$ 随温度下降而升高；熵在两极限下都趋于零，中间温度取极大。模型假设：无外场作用、能级固定、子系之间不相关。
+
+\section{深入：系综等价与模型层次}
+
+三类系综在热力学极限（粒子数趋于无穷、密度固定）下给出相同的状态方程与平衡量；有限系统中，不同系综的涨落形态不同：正则系综能量可涨落，微正则能量固定。判读结果时要认准系综约束，不能拿正则的能量分布去对照孤立系统。
+
+配分函数可解的前提是能级可枚举或可积分。连续自由度下求和换成相空间积分，$Z$ 写成对坐标与动量的积分，配普朗克常数尺度的相空间元以消除量纲。真实相互作用体系的能级不可枚举，配分函数只能近似求解，平均场、展开法与数值模拟各有适用边界。
+
+统计物理给出的是平衡态平均，不自动描述趋向平衡的过程。配分函数算得出平衡分布，却不说明系统按什么路径、用多长时间达到平衡；不可逆过程的统计起源留到第 8 章与部二第 10 章。这是统计方法本身的层次，不是计算精度问题。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「系综就是把大量样品堆在一起做实验」。}系综是描述工具，规定给定约束下微观态的概率分布；实际实验只接触一个宏观体系，系综平均是对概率分布的数学平均，不要求复制出一堆样品。
+
+\noindent\textbf{二、「配分函数是系统的一种能量」。}$Z$ 是归一化权重和，不是能量也不是熵；宏观量由 $\ln Z$ 的导数导出。把 $Z$ 当存量物理量，会误读它在公式里的位置。
+
+\noindent\textbf{三、「统计物理能从分子力学直接预言一切宏观现象」。}平衡统计由微观模型与等概率假设导出热力学量；非平衡过程、涨落时间尺度与路径依赖，超出平衡配分函数的能力范围。分子运动方程提供起点，不等于自动得到宏观结论。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出正则配分函数定义与单态概率公式，说明 $\beta$ 的含义。提示：$Z=\sum_i e^{-\beta E_i}$，$\beta=1/(k_BT)$。
+  \item 由 $F=-k_BT\ln Z$ 写出平均能量与压强的导数表达式。提示：$\langle E\rangle=-(\partial\ln Z/\partial\beta)_T$，$p=k_BT(\partial\ln Z/\partial V)_T$。
+  \item 三能级系统 $E=0,\varepsilon,2\varepsilon$，简并度各为 1，写出配分函数与高温极限概率。提示：高温下三态等概率。
+  \item 说明微正则、正则、巨正则系综各固定什么宏观量。提示：分别固定 $U$、$T$、$\mu$。
+  \item 写出 Boltzmann 熵公式，并解释为什么用对数而不是直接用微观态数。提示：对数使熵可加，匹配广延量。
 \end{enumerate}
 
 \needspace{15\baselineskip}

@@ -1,42 +1,138 @@
 % @part1 @ch3  《电动力学》第 3 章
-\chapter{TODO 第 3 章标题}
-\markboth{第 3 章\quad TODO 页眉标题}{第 3 章\quad TODO 页眉标题}
+\chapter{电流与磁场：毕奥–萨伐尔定律}
+\markboth{第 3 章\quad 电流与磁场}{第 3 章\quad 电流与磁场}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+静电场回答了静止电荷周围的状态；本章转向第二类现象：运动的电荷，也就是电流，如何在周围空间建立磁场。要解决的问题是：一段电流元在空间某点产生多大、朝哪个方向的磁场，以及置于磁场中的电流或电荷受到什么力。本章先处理恒定电流，磁场随时间变化的情形留到第 4 章；与电场相同，磁场也被当作空间中的独立场来描述。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{电流与电流密度}
 
-\section{TODO 第二节}
-TODO 正文。
+\textbf{电流}（electric current）是指电荷定向移动形成的输运，记作 $I$，单位为安培（A）；\textbf{电流密度}（current density）$\vec J$ 是指空间一点单位横截面上的电流，方向沿电荷流动方向，单位 $\mathrm{A/m^2}$。两者的关系为
+\[
+I=\iint_S \vec J\cdot\,\mathrm{d}\vec A.
+\]
+恒定电流要求导线各截面电流相等，电荷不在局部堆积；局域上仍由连续性方程 $\partial\rho/\partial t+\nabla\cdot\vec J=0$ 约束，第 1 章已给出。
+
+金属导体中载流子是自由电子，电子漂移方向与电流方向相反；电解液与等离子体中正负电荷都参与输运。电流可以是传导电流，也可以是运流电流（带电整体机械运动）。恒定条件下，$\partial\rho/\partial t=0$，于是 $\nabla\cdot\vec J=0$：电流线闭合，不中断。
+
+宏观电路把电流当成导线中的标量，场论则把电流密度当成空间分布的矢量场。这一区分在介质问题中是必需的：导体表面、介质分界面上电流可以只在薄层内流动，必须用面电流密度 $\vec K$（单位 $\mathrm{A/m}$）描述。
+
+\section{毕奥–萨伐尔定律}
+
+1820 年 Oersted 发现电流的磁效应之后，Biot 与 Savart 通过实验测定了恒定电流元产生磁场的规律，即\textbf{毕奥–萨伐尔定律}（Biot–Savart law）：真空中一段电流元 $I\,\mathrm{d}\vec l$ 在距离 $\vec r$ 处产生的磁场为
+\[
+\mathrm{d}\vec B=\frac{\mu_0}{4\pi}\frac{I\,\mathrm{d}\vec l\times\hat{\vec r}}{r^2},
+\]
+其中 $\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}$ 称为真空磁导率，磁场单位为特斯拉（T）。磁场方向由叉积确定：右手四指沿电流，指向场点的方向参与叉积，拇指给出 $\vec B$ 的方位。
+
+连续电流分布的总磁场为各电流元贡献的矢量积分：
+\[
+\vec B(\vec r)=\frac{\mu_0}{4\pi}\int\frac{I\,\mathrm{d}\vec l\times\hat{\vec R}}{R^2}.
+\]
+与电场相同，磁场叠加也是线性的。直线电流周围距导线 $r$ 处的磁场为
+\[
+B=\frac{\mu_0 I}{2\pi r},
+\]
+方向沿以导线为轴的圆周；密绕长螺线管内部磁场近似均匀，
+\[
+B=\mu_0 n I,
+\]
+$n$ 为单位长度匝数。
+
+毕奥–萨伐尔定律只适用于恒定电流。随时间变化的电流元产生的场不能直接套用：扰动以有限速度传播，场点感受到的是较早时刻源的状态，推迟效应将在第 9 章展开。
+
+\section{磁场的通量与环量}
+
+\textbf{磁通量}（magnetic flux）记作 $\Phi_B$，定义为
+\[
+\Phi_B=\iint_S \vec B\cdot\,\mathrm{d}\vec A,
+\]
+单位为韦伯（Wb）。磁场没有与电荷对应的「磁荷」：磁力线始终闭合，进入闭合面的通量等于穿出的通量，因此
+\[
+\oint_S \vec B\cdot\,\mathrm{d}\vec A=0,
+\qquad
+\nabla\cdot\vec B=0.
+\]
+这是麦克斯韦方程组中关于磁场散度的方程，称为磁高斯定理；它表明磁场是无源场。
+
+恒定磁场的环量由\textbf{安培环路定律}（Ampère's law）给出：
+\[
+\oint_C \vec B\cdot\,\mathrm{d}\vec l=\mu_0 I_{\mathrm{穿过}},
+\]
+微分形式为
+\[
+\nabla\times\vec B=\mu_0\vec J.
+\]
+环量只与回路所包围的电流有关，回路外部的电流对总环量无贡献。与高斯定理在静电场中的用法类似，安培环路定律在轴对称、平移对称情形下可以直接解出磁场强度。
+
+对比静电场与静磁场：电场有源无旋，磁场无源有旋。电场线起于电荷止于电荷，磁力线环绕电流闭合。这一对称差别决定了两类场在介质中的行为：电介质可以被极化出束缚电荷，磁介质则被磁化出束缚电流。
+
+\section{磁力：洛伦兹力与安培力}
+
+\textbf{洛伦兹力}（Lorentz force）是指带电粒子在电磁场中受到的力：
+\[
+\vec F=q(\vec E+\vec v\times\vec B).
+\]
+电场力沿场方向，对运动电荷做功；磁场力垂直于速度与磁场，只改变速度方向，不做功。带电粒子在均匀磁场中做螺旋运动：垂直于 $\vec B$ 的分量形成圆周，平行分量保持匀速；回旋角频率为 $\omega_c=qB/m$。
+
+电流在磁场中受到的力称为\textbf{安培力}（Ampère force），电流元 $I\,\mathrm{d}\vec l$ 受力
+\[
+\mathrm{d}\vec F=I\,\mathrm{d}\vec l\times\vec B.
+\]
+一段直导线在均匀磁场中所受合力为 $\vec F=I\vec l\times\vec B$。安培力本质上是导线内载流子所受洛伦兹力的宏观表现；电动机、电流计、扬声器的力矩都来自这一作用。
+
+磁力的相互作用通过磁场传递：电流建立磁场，磁场对置于其中的电流或运动电荷施力。两段电流之间不存在直接拉力，与第 1 章电场的两段式链条结构相同。磁场在这里是独立媒介，而不是描述电流关系的辅助记号。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{磁场由恒定电流建立，无源有旋，力是场对运动电荷与电流的作用}
+\textbf{电流密度刻画输运的空间分布}：$I=\iint\vec J\cdot\mathrm{d}\vec A$，恒定条件下 $\nabla\cdot\vec J=0$。
+\textbf{毕奥–萨伐尔定律给电流元的磁场}：$\mathrm{d}\vec B=\mu_0 I\mathrm{d}\vec l\times\hat r/(4\pi r^2)$，方向由叉积确定。
+\textbf{磁场无源}：$\oint\vec B\cdot\mathrm{d}\vec A=0$，$\nabla\cdot\vec B=0$，磁力线闭合不发出。
+\textbf{安培环路定律给出有旋性}：$\oint\vec B\cdot\mathrm{d}\vec l=\mu_0 I$，微分形式 $\nabla\times\vec B=\mu_0\vec J$。
+\textbf{洛伦兹力含电与磁两项}：$\vec F=q(\vec E+\vec v\times\vec B)$，磁力垂直速度、不做功。
+\textbf{安培力是宏观洛伦兹力}：$\mathrm{d}\vec F=I\mathrm{d}\vec l\times\vec B$，电机力矩由此而来。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：长直导线与运动电子的受力}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+取真空中一根长直导线，电流 $I=10\,\mathrm{A}$ 沿 $+z$ 方向。在距导线 $r=0.05\,\mathrm{m}$ 处有一个电子以速度 $v=2.0\times10^6\,\mathrm{m/s}$ 平行于导线运动，电子电荷大小 $e=1.602\times10^{-19}\,\mathrm{C}$。
+
+口径写明：导线视为无限长直导线，忽略回路与电源影响；电子运动距离在毫米量级，磁场近似恒定；取 $\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}$。该处磁场大小
+\[
+B=\frac{\mu_0 I}{2\pi r}
+=\frac{4\pi\times10^{-7}\times10}{2\pi\times0.05}
+=4.0\times10^{-5}\,\mathrm{T},
+\]
+约为地磁场水平分量的十倍。电子受到的磁场力大小
+\[
+F=evB=1.602\times10^{-19}\times2.0\times10^6\times4.0\times10^{-5}
+\approx1.28\times10^{-17}\,\mathrm{N}.
+\]
+方向由 $\vec v\times\vec B$ 给出，垂直于导线与径向；该力不做功，电子沿平行导线方向的速度分量保持不变。对照导线旁一段长 $l=0.10\,\mathrm{m}$ 的载流导线，若处在此磁场中且电流方向垂直 $\vec B$，安培力 $F=IlB=10\times0.10\times4.0\times10^{-5}=4.0\times10^{-5}\,\mathrm{N}$；宏观导线的力虽小，方向由叉积统一确定。
+
+\section{深入：恒定条件的边界}
+
+毕奥–萨伐尔定律与安培环路定律的静磁形式，都建立在恒定电流之上：源不随时间变化，场也不随时间变化。恒定条件在局域上等价于电荷分布不变、$\partial\rho/\partial t=0$。一旦电流随时间变化，$\nabla\times\vec B=\mu_0\vec J$ 就漏掉了一项：变化电场也会充当磁场的源，这一项由位移电流补上，第 4 章给出完整方程。
+
+静磁问题的另一条边界是介质。本章公式以真空或空气中的场为对象；在磁性材料内部，磁场与磁化强度耦合，源项要换成束缚电流的贡献，第 7 章再处理。把真空公式直接用到铁磁体内部，会把材料自身的磁化作用漏掉。
+
+安培环路定律与静电高斯定理地位对应：一个给旋度，一个给散度。静磁场的旋度由电流决定，散度恒为零；这两条约束共同确定静磁场。变化情形下，磁场的散度方程保持不变，旋度方程则被位移电流扩充，第 5 章组装方程组时会逐条对照。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「磁场是由磁体产生的，与电流无关」。}永磁体的磁性根源仍是内部微观电流（电子自旋与轨道运动）；磁场的源在方程中是电流与运动电荷。把磁体与电流分成两类源，会漏掉两者统一的场论图像。
+
+\noindent\textbf{二、「磁力可以对电荷做功」。}洛伦兹力的磁项 $\vec q\vec v\times\vec B$ 始终垂直于速度，功率 $\vec F\cdot\vec v=0$。磁场只能改变速度方向，能量交换只能由电场项完成；电动机中对外输出的功，归根到底来自供电电源的电场。
+
+\noindent\textbf{三、「安培环路定律对任意回路都能直接解出 $\vec B$」。}环路定律是普遍成立的积分关系，但只有在对称分布下，才能把 $\vec B$ 从环量中提到积分号外。不对称电流分布中，环路定律只给出环量约束，给不出每点场强。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 长直导线电流 $I=5\,\mathrm{A}$，求距导线 $r=0.10\,\mathrm{m}$ 处的磁感应强度。提示：用 $B=\mu_0I/(2\pi r)$。
+  \item 密绕螺线管长 $0.20\,\mathrm{m}$、共 400 匝、通电流 $2.0\,\mathrm{A}$，求内部近似磁场。提示：$n=400/0.20\,\mathrm{匝/m}$，代入 $B=\mu_0nI$。
+  \item 写出洛伦兹力表达式，说明哪一项做功、哪一项不做功及其理由。提示：检查 $\vec v\times\vec B$ 与 $\vec v$ 的点积。
+  \item 为什么磁力线闭合而不发出？写出对应的散度方程并解释其物理含义。提示：对照磁高斯定理 $\nabla\cdot\vec B=0$。
+  \item 一段导线长 $l=0.25\,\mathrm{m}$，电流 $I=2\,\mathrm{A}$，垂直放入 $B=0.08\,\mathrm{T}$ 的均匀磁场，求安培力大小。提示：直导线合力 $F=IlB$。
 \end{enumerate}
 
 \needspace{15\baselineskip}

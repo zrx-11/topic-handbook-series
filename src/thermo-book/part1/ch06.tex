@@ -1,42 +1,99 @@
 % @part1 @ch6  《热力学与统计物理》第 6 章
-\chapter{TODO 第 6 章标题}
-\markboth{第 6 章\quad TODO 页眉标题}{第 6 章\quad TODO 页眉标题}
+\chapter{理想气体与分子速度分布}
+\markboth{第 6 章\quad 理想气体与分子速度分布}{第 6 章\quad 理想气体与分子速度分布}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+理想气体是热力学中最干净的可解模型：状态方程简单，过程公式可积，分子速度分布可由统计假设写出。这一章要解决的问题是：从宏观状态方程过渡到微观速度分布，为第 7 章的系综配分函数搭好桥梁。代价是模型假设分子间无相互作用、自身无体积，真实气体在高压低温下要逐项修正。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{理想气体状态方程}
 
-\section{TODO 第二节}
-TODO 正文。
+\textbf{理想气体}（ideal gas）是指分子间无相互作用力、分子自身不占体积的气体模型；\textbf{理想气体状态方程}（ideal gas equation of state）为
+\[
+pV=nRT,
+\]
+其中 $p$ 为压强，$V$ 为体积，$n$ 为物质的量，$R$ 为气体常数，$T$ 为\textbf{热力学温度}（thermodynamic temperature），单位开尔文。气体常数 $R=N_Ak_B$，$k_B$ 为玻尔兹曼常数，$N_A$ 为阿伏伽德罗常数。
+
+由状态方程可推出阿伏伽德罗定律：同温同压同体积的气体含同数分子。标准状况（$273.15\,\mathrm K$、$1.013\times10^5\,\mathrm{Pa}$）下，$1.00\,\mathrm{mol}$ 理想气体体积约 $22.4\,\mathrm L$。状态方程也把宏观可观测量 $p,V,T$ 与微观粒子数 $N$ 连成一线：$pV=Nk_BT$。
+
+\textbf{理想气体模型}（ideal gas model）是真实气体在稀薄、常温条件下的近似。分子平均间距远大于分子直径时，相互作用势能可忽略；若分子靠近到相互吸引显著，或液化临近，理想方程的偏差就开始出现。范德瓦尔斯方程在模型里加入体积排除与吸引修正，是偏离理想性的第一条经验修正路线。
+
+\section{等温、等压、绝热过程}
+
+\textbf{等温过程}（isothermal process）中温度固定，理想气体内能只随温度变，故 $\Delta U=0$，由第一定律 $Q=W=nRT\ln(V_2/V_1)$。$p$ 与 $V$ 的乘积在等温线上为常数，$pV=\text{const}$，等温线在 $p$–$V$ 图上是双曲线。
+
+\textbf{绝热过程}（adiabatic process）中系统与环境无热交换，$\delta Q=0$，由第一定律 $\mathrm dU=-p\,\mathrm dV$。结合热容定义可推出绝热关系
+\[
+pV^\gamma=\text{const},\qquad TV^{\gamma-1}=\text{const},
+\]
+其中 $\gamma=C_p/C_V$ 称\textbf{热容比}（heat capacity ratio）。绝热曲线比等温曲线更陡：压缩同一比例体积，绝热升温更显著。
+
+等压过程中体积随温度线性变化，$V/T=\text{const}$；定压吸热 $Q_p=nC_p\Delta T$。三条过程线把第 2 章的功、热公式与本章状态方程合在一起：功由 $p\,\mathrm dV$ 积分，热由热容乘温差，内能变对理想气体只看温度差。
+
+\section{Maxwell–Boltzmann 速度分布}
+
+分子无规则运动的速度不是同一值，而按一定概率分布。\textbf{Maxwell–Boltzmann 分布}（Maxwell–Boltzmann distribution）给出平衡气体分子速率在 $v$ 附近的概率密度
+\[
+f(v)=4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2}v^2\exp\left(-\frac{mv^2}{2k_BT}\right),
+\]
+$m$ 为分子质量，指数项是动能对应的玻尔兹曼因子。分布由速率平方项与指数衰减项竞争决定，曲线在中间速率处出现峰值。
+
+由分布可直接求典型速率。\textbf{最概然速率}（most probable speed）是分布峰值对应的速率，$v_p=\sqrt{2k_BT/m}$；\textbf{方均根速率}（root-mean-square speed）为
+\[
+v_{\rm rms}=\sqrt{\langle v^2\rangle}=\sqrt{\frac{3k_BT}{m}}.
+\]
+温度升高，分布整体向高速端移动并展宽；分子质量增大，分布向低速端收拢。这一宏观温度与微观速度宽度的对应，是把热力学与统计力学连接的第一座桥。
+
+\textbf{分子速率分布}（molecular speed distribution）只在平衡理想气体上严格成立。分布之外的输运性质，如扩散、黏滞，要用\textbf{平均自由程}（mean free path）刻画分子两次碰撞间走过的平均距离；平均自由程由分子直径与数密度决定，是连接平衡分布与非平衡输运的量，将在部二第 10 章接触。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{理想气体把宏观状态方程与微观速度分布连成一线}
+\textbf{状态方程 $pV=nRT$}：宏观 $p,V,T$ 与粒子数 $N$ 由 $pV=Nk_BT$ 相连。
+\textbf{模型假设无相互作用无自身体积}：稀薄常温气体近似成立，高压低温需修正。
+\textbf{绝热关系 $pV^\gamma=\text{const}$}：$\gamma=C_p/C_V$，绝热线比等温线陡。
+\textbf{MB 分布由平方项与指数项竞争}：$f(v)$ 含 $v^2\exp(-mv^2/2k_BT)$。
+\textbf{典型速率由温度与分子质量决定}：$v_{\rm rms}=\sqrt{3k_BT/m}$。
+\textbf{温度对应微观分布宽度}：升温使分布展宽并向高速端移动。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：标准状况下的气体与分子速率}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+口径设定：取氮气 $1.00\,\mathrm{mol}$，$T=298.15\,\mathrm K$，压强 $1.013\times10^5\,\mathrm{Pa}$。由状态方程，体积 $V=nRT/p=1.00\times8.314\times298.15/(1.013\times10^5)\approx2.45\times10^{-2}\,\mathrm{m^3}$，即约 $24.5\,\mathrm L$。氮气摩尔质量 $28.0\,\mathrm{g\,mol^{-1}}$，分子质量 $m=28.0\times10^{-3}/N_A\approx4.65\times10^{-26}\,\mathrm{kg}$。
+
+方均根速率
+\[
+v_{\rm rms}=\sqrt{\frac{3k_BT}{m}}=\sqrt{\frac{3\times1.381\times10^{-23}\times298.15}{4.65\times10^{-26}}}\approx515\,\mathrm{m\,s^{-1}}.
+\]
+最概然速率 $v_p=\sqrt{2k_BT/m}\approx421\,\mathrm{m\,s^{-1}}$。模型假设：理想气体、平衡态、仅作热运动；未计分子内部转动振动对热容的贡献。
+
+绝热压缩算例：空气 $\gamma=1.40$，初始 $V_1=10.0\,\mathrm L$、$T_1=298.15\,\mathrm K$，可逆绝热压缩到 $V_2=5.00\,\mathrm L$。由 $TV^{\gamma-1}=\text{const}$，
+\[
+T_2=T_1(V_1/V_2)^{\gamma-1}=298.15\times2^{0.40}\approx395\,\mathrm K,
+\]
+即约 $122\,^\circ\mathrm C$。区间与单位写明：可逆绝热、双原子气体、忽略漏气与摩擦。
+
+\section{深入：理想模型的偏差与能量均分}
+
+理想气体状态方程在压强趋近零、温度远离沸点时最准；接近液化或分子显著抱团，方程两边不再闭合。真实气体的 $pV/(nRT)$ 称压缩因子，在不同温压区偏离 1，修正方向由分子吸引与体积排除共同决定。把理想方程外推到稠密流体，会定量高估可压缩性。
+
+热容方面，经典能量均分定理给出每个自由度贡献 $k_BT/2$ 内能，单原子气体 $C_V=3R/2$，双原子常温 $C_V\approx5R/2$。低温下转动自由度「冻结」、振动自由度不激发，实验热容低于经典估计；这一现象无法在纯热力学框架内解释，必须等待量子统计，将在第 7 章配分函数与部二第 8 章交代。
+
+速度分布的推导依赖两个统计假设：速度各分量相互独立、各向同性。分子间碰撞只在分子间重新分配速度，不改变平衡分布。若体系存在整体流动或温度梯度，平衡分布不再适用，需要用输运方程描述偏离平衡的分布。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「理想气体就是看不见摸不着的假想气体，与真实气体无关」。}理想气体是稀薄真实气体的一阶近似，空气在常温常压下行为与理想方程偏差很小。模型是起点，真实气体修正在此基础上逐项加入，而不是凭空虚构。
+
+\noindent\textbf{二、「气体分子速度都差不多，温度只决定平均速度大小」。}平衡气体存在速率分布，同一时刻快慢分子并存；温度决定分布宽度与典型速率，不是把所有分子绑在同一速度上。
+
+\noindent\textbf{三、「绝热压缩升温是因为外界做功变成热留在气体里」。}绝热过程 $\delta Q=0$，升温来自外界对气体做功转化为内能，不是外界传入热量。把绝热升温归为「传热」，混淆了功与热两条通道。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出理想气体状态方程与 $pV=Nk_BT$ 形式，说明 $R$ 与 $k_B$ 的关系。提示：$R=N_Ak_B$。
+  \item $2.50\,\mathrm{mol}$ 气体在 $300\,\mathrm K$、$1.50\times10^5\,\mathrm{Pa}$ 下求体积。提示：$V=nRT/p$。
+  \item 推导并写出绝热过程的 $pV^\gamma=\text{const}$，说明 $\gamma$ 是什么。提示：$\gamma=C_p/C_V$。
+  \item 写出 MB 速率分布函数，指出哪一项造成分布峰值、哪一项造成高速端衰减。提示：$v^2$ 项与玻尔兹曼指数项。
+  \item 求氧气在 $300\,\mathrm K$ 的方均根速率，摩尔质量 $32.0\,\mathrm{g\,mol^{-1}}$。提示：$v_{\rm rms}=\sqrt{3RT/M}$，注意单位换算。
 \end{enumerate}
 
 \needspace{15\baselineskip}

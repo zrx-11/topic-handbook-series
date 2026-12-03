@@ -1,42 +1,129 @@
 % @part1 @ch7  《电动力学》第 7 章
-\chapter{TODO 第 7 章标题}
-\markboth{第 7 章\quad TODO 页眉标题}{第 7 章\quad TODO 页眉标题}
+\chapter{介质中的场：极化、磁化与本构关系}
+\markboth{第 7 章\quad 介质中的场}{第 7 章\quad 介质中的场}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+前面各章以真空为背景。本章进入物质内部：外场作用下，介质的电荷与磁矩重新取向，反过来影响场。要解决的问题是，介质内部哪些源是自由的、哪些是被束缚的，方程如何用辅助场量重新归并，界面上场满足什么衔接条件。本章不涉及材料微观结构的完整理论，只给宏观电磁学的框架。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{电介质与极化强度}
 
-\section{TODO 第二节}
-TODO 正文。
+\textbf{电介质}（dielectric）是指内部自由载流子很少、以极化方式响应电场的绝缘介质。外场作用下，分子正负电荷中心发生相对位移，或固有电偶极矩沿场取向，这一现象称为\textbf{极化}（polarization）。\textbf{极化强度}（polarization）$\vec P$ 定义为单位体积内电偶极矩的矢量和，单位 $\mathrm{C/m^2}$。
+
+极化在介质表面与不均匀处出现\textbf{束缚电荷}（bound charge）：体束缚电荷密度 $\rho_b=-\nabla\cdot\vec P$，面束缚电荷密度 $\sigma_b=\vec P\cdot\hat n$。束缚电荷与自由电荷同样按库仑定律贡献电场，但不能整体移动。
+
+引入辅助场量\textbf{电位移}（electric displacement）
+\[
+\vec D=\varepsilon_0\vec E+\vec P.
+\]
+在各向同性线性介质中，$\vec P=\varepsilon_0\chi_e\vec E$，于是
+\[
+\vec D=\varepsilon_0\varepsilon_r\vec E=\varepsilon\vec E,
+\]
+其中 $\chi_e$ 为电极化率，$\varepsilon_r=1+\chi_e$ 为相对介电常数，$\varepsilon$ 为介电常数。线性、各向同性、均匀是三条独立假设；晶体中 $\vec D$ 与 $\vec E$ 方向可以不一致，铁电体中关系非线性。
+
+\section{磁化与磁化强度}
+
+\textbf{磁化}（magnetization）是指外磁场作用下介质内部磁矩取向或排列的变化。\textbf{磁化强度}（magnetization）$\vec M$ 定义为单位体积内磁矩的矢量和，单位 $\mathrm{A/m}$。磁化在介质内部与表面产生\textbf{束缚电流}（bound current）：体束缚电流密度 $\vec J_b=\nabla\times\vec M$，面束缚电流密度 $\vec K_b=\vec M\times\hat n$。
+
+引入辅助场量\textbf{磁场强度}
+\[
+\vec H=\frac{\vec B}{\mu_0}-\vec M.
+\]
+在各向同性线性介质中，$\vec M=\chi_m\vec H$，于是
+\[
+\vec B=\mu_0\mu_r\vec H=\mu\vec H,
+\]
+$\chi_m$ 为磁化率，$\mu_r=1+\chi_m$ 为相对磁导率。顺磁介质 $\chi_m>0$，抗磁介质 $\chi_m<0$，两者数值都很小；铁磁介质 $\vec B$ 与 $\vec H$ 非线性且有磁滞，不满足线性关系。
+
+磁化的微观来源是电子自旋与轨道磁矩；永磁体的剩余磁化来自内部磁畴排列。本册只在宏观 $\vec M$ 层面描述，微观机制属于固体物理与原子物理的范围。
+
+\section{本构关系与束缚源}
+
+\textbf{本构关系}（constitutive relation）是指描述介质对场响应的方程，即 $\vec D(\vec E)$、$\vec B(\vec H)$ 一类关系。真空本构最简单：$\vec D=\varepsilon_0\vec E$，$\vec H=\vec B/\mu_0$；介质本构把材料属性装进系数或函数。
+
+含介质的麦克斯韦方程组用自由源书写：
+\[
+\nabla\cdot\vec D=\rho_f,\qquad \nabla\cdot\vec B=0,
+\]
+\[
+\nabla\times\vec E=-\frac{\partial\vec B}{\partial t},\qquad
+\nabla\times\vec H=\vec J_f+\frac{\partial\vec D}{\partial t}.
+\]
+束缚电荷与束缚电流已被归入 $\vec P$、$\vec M$，不再出现在源项中。两条散度方程与两条旋度方程的结构与真空形式对应，差别只在源项与场量的归并方式。
+
+本构关系必须与场方程配套使用。只列场方程而不指定介质响应，问题没有唯一解；不同材料的系数、对称性与非线性行为，决定波在介质中的相速、损耗与折射行为。
+
+\section{介质界面的边界条件}
+
+在两种介质的分界面上，场量可以跃变，由积分方程取薄层极限得到四条边界条件。电场切向分量连续：
+\[
+E_{1t}=E_{2t}.
+\]
+电位移法向分量的跃变等于自由面电荷密度：
+\[
+D_{2n}-D_{1n}=\sigma_f.
+\]
+磁感应法向分量连续：
+\[
+B_{1n}=B_{2n}.
+\]
+磁场强度切向分量的跃变等于自由面电流密度：
+\[
+H_{2t}-H_{1t}=K_f.
+\]
+无自由面电荷、面电流时，$D_n$ 与 $H_t$ 分别连续。
+
+边界条件是求解介质问题的衔接规则：每侧区域内解场方程，界面上按四条条件匹配。导体表面是一类特殊边界：静电平衡下内部场为零，表面场强垂直表面，电荷分布在外侧。
+
+界面两侧波的反射、折射由边界条件与本构关系共同决定；波在介质中的相速 $v=1/\sqrt{\mu\varepsilon}$，折射率与介电常数相联系。这些应用层面的结论在《光学》一册展开，本册只给场量衔接的根据。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{介质响应由极化与磁化刻画，辅助场量把束缚源归并进本构关系}
+\textbf{极化强度是单位体积偶极矩}：$\vec P$ 产生束缚电荷 $\rho_b=-\nabla\cdot\vec P$、$\sigma_b=\vec P\cdot\hat n$。
+\textbf{电位移归并极化源}：$\vec D=\varepsilon_0\vec E+\vec P=\varepsilon\vec E$，线性介质 $\varepsilon_r=1+\chi_e$。
+\textbf{磁化强度是单位体积磁矩}：$\vec M$ 产生束缚电流 $\vec J_b=\nabla\times\vec M$、$\vec K_b=\vec M\times\hat n$。
+\textbf{磁场强度归并磁化源}：$\vec H=\vec B/\mu_0-\vec M$，线性介质 $\vec B=\mu_0\mu_r\vec H$。
+\textbf{介质方程组用自由源书写}：束缚部分藏进 $\vec P,\vec M$，方程结构与真空形式对应。
+\textbf{界面四条条件衔接两侧解}：$E_t$ 连续、$B_n$ 连续，$D_n$ 与 $H_t$ 的跃变由自由面源决定。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：介质电容器与磁性材料中的场}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+取平行板电容器，真空时电容 $C_0=\varepsilon_0A/d$。板面积 $A=0.040\,\mathrm{m^2}$，间距 $d=0.0020\,\mathrm{m}$，充电后板间电压 $V=100\,\mathrm{V}$。另取一段线性磁介质棒，$\mu_r=1000$，内部 $\vec H=80\,\mathrm{A/m}$。
+
+口径写明：介质各向同性线性，边缘效应忽略；真空 $\varepsilon_0=8.854\times10^{-12}\,\mathrm{F/m}$，$\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}$。真空板间场强 $E=V/d=5.0\times10^4\,\mathrm{V/m}$，电位移 $D=\varepsilon_0E\approx4.43\times10^{-7}\,\mathrm{C/m^2}$。若板间填满 $\varepsilon_r=2.5$ 的电介质，同一电压下 $E$ 不变，$D$ 与电容均增大为 $2.5$ 倍：
+\[
+C=\varepsilon_r C_0,\qquad C_0=\frac{8.854\times10^{-12}\times0.040}{0.0020}\approx1.77\times10^{-10}\,\mathrm{F},
+\]
+填满后 $C\approx4.43\times10^{-10}\,\mathrm{F}$。磁介质内部
+\[
+B=\mu_0\mu_rH=4\pi\times10^{-7}\times1000\times80\approx0.101\,\mathrm{T},
+\]
+约为 $H$ 单独对应真空磁场 $1.0\times10^{-4}\,\mathrm{T}$ 的一千倍。对照两个结果：电介质以束缚电荷削弱内部场、提升电容；磁介质以束缚电流加强内部磁感应，两者响应方向不同。
+
+\section{深入：线性假设与材料非线性}
+
+本章系数关系建立在线性、各向同性、均匀三条假设之上。实际材料至少在一个方向上偏离：晶体各向异性使 $\varepsilon$ 成为张量，$\vec D$ 不必平行 $\vec E$；铁电、铁磁材料存在回滞，同一场强对应多个状态；电解质与生物组织在交变场下还表现出频率依赖的复介电常数。超出线性介质范围时，必须按材料模型重新写出本构关系，不能套用 $\vec D=\varepsilon\vec E$ 的标量形式。
+
+介质损耗没有进入本章公式。交变场下极化跟随场变化需要时间，滞后部分以热形式耗散；损耗用复介电常数或复磁导率描述，是微波工程与绝缘设计的专门内容。宏观方程只给无耗响应骨架，损耗由本构参数的频率依赖补充。
+
+边界条件与材料定义配合使用。同一组边界条件在导体、理想介质、损耗介质上给出不同解；把理想介质条件套到导体表面，会漏掉表面电阻与趋肤效应。本册在概念层面区分理想与实际材料，工程细节留待专门课程。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「介质里的电场比真空弱，所以 $\vec D$ 也变小」。}电位移归并了极化束缚电荷，线性介质中 $\vec D=\varepsilon_r\varepsilon_0\vec E$；同一电压下 $E$ 不变时，$\vec D$ 随 $\varepsilon_r$ 增大。场强弱化的是极化反作用，不代表 $\vec D$ 同步下降。
+
+\noindent\textbf{二、「$\mu_r$ 越大材料导电性越好」。}磁导率描述磁化响应，与导电率是两类参数；铁磁材料可以是绝缘体（如铁氧体），高磁导率不提供自由载流子。把磁性与导电性混为一谈，会误判材料在电路中的作用。
+
+\noindent\textbf{三、「束缚电荷与自由电荷在方程中地位相同」。}介质方程组源项只列自由电荷；束缚电荷被收进 $\vec P$ 与 $\vec D$。若把束缚电荷再计入 $\rho_f$，会在散度方程中重复计算源项。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出 $\vec D$ 与 $\vec H$ 的定义式，说明各自归并了哪类束缚源。提示：对照极化与磁化两节。
+  \item 线性各向同性介质中 $\varepsilon_r=4.0$、$E=2.0\times10^5\,\mathrm{V/m}$，求 $\vec D$ 的大小。提示：$D=\varepsilon_0\varepsilon_rE$。
+  \item 磁介质 $\mu_r=500$、$H=120\,\mathrm{A/m}$，求内部磁感应强度 $B$。提示：$B=\mu_0\mu_rH$。
+  \item 写出界面四条边界条件，指出哪两条的跃变由自由面源决定。提示：对照界面边界条件一节。
+  \item 什么是本构关系？为什么只给场方程不给本构关系，介质问题没有唯一解？提示：对照本构关系一节。
 \end{enumerate}
 
 \needspace{15\baselineskip}

@@ -17,7 +17,15 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、差别阈限与韦伯分数估算。}输入：标准刺激强度 $I$ 与多次配对试验的正确分辨比例。做法：取 50\% 正确分辨对应的差值为 $\Delta I$，计算 $k=\Delta I/I$。边界：比例关系只在中等强度附近稳定，接近绝对阈限或感官上限时偏离；$k$ 随感觉通道变化。代价：单次试验波动大，需重复试次；被试练习会使分数下降。
+
+\noindent\textbf{二、判别力 $d'$ 估算。}输入：信号试验数 $S$、噪声试验数 $N$、击中数与虚报数。做法：算 $H$ 与 $FA$，查标准正态逆函数后按 $d'=z(H)-z(FA)$ 计算。边界：假设两条内部分布等方差正态；比率为 0 或 1 时 $z$ 不可算，需连续性校正或增加试次。代价：必须同时安排信号与噪声试次，只找目标拿不到虚报率。
+
+\noindent\textbf{三、保持量与衰减常数估算。}输入：初次学习水平、事后各时间点的回忆或重学节省数据。做法：拟合 $R(t)=e^{-t/S}$，由保持下降速度估计时间常数 $S$。边界：$S$ 随材料意义度、学习次数与测量口径变化，不是跨材料固定常数；提取失败与干扰会压低保持率。代价：自我实验样本单一，绝对水平不能跨人群照搬。
+
+\noindent\textbf{四、效应量与检验力估算。}输入：两组均值、样本量与标准差，预期效应量级与目标检验力。做法：按 $d=(M_1-M_2)/S_p$ 算标准化效应量，再依效应量、样本量与 $\alpha$ 估计检验力；设计阶段可反推所需样本。边界：小样本下 $d$ 波动大，分布偏态或方差不齐时需稳健口径；测量信度不足会压低效应量。代价：样本过大时微小无实际意义的差异也能显著。
+
+\noindent\textbf{五、量表常模位置估算。}输入：参照群体样本分布与受测者原始分。做法：把原始分放到常模累计分布上读百分位置，同时核对信度与效度证据。边界：常模只对应参照群体，跨语言、教育与文化背景需重新标准化；题目文化偏向会污染位置解释。代价：细分群体常模不足时，位置结论只能限定在现有样本范围内。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +45,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+绝对阈限 & 50\% 觉察概率 & 多次重复试验的统计水平，部一第 2 章。\\
+韦伯分数（重量） & 约 $0.02$–$0.03$ & 通道专属经验常数，不能跨通道借用，部一第 2 章。\\
+短时容量 & $7\pm2$ 个组块 & 数字广度经验区间；纯净注意对象约 4 个，部二第 6 章。\\
+显著性界限 & $\alpha=0.05$ & 第一类错误概率的常用判断界限，部二第 11 章。\\
+目标检验力 & $1-\beta=0.80$ & 设计阶段常用目标，依效应量级与样本量调整，部二第 11 章。\\
+Cohen's $d$ 档位 & 0.2 / 0.5 / 0.8 & 小 / 中等 / 大效应的粗略参照，非固定门槛。\\
+比率智商 & $\mathrm{IQ}=\mathrm{MA}/\mathrm{CA}\times100$ & 儿童期口径，成年后改用离差智商，部二第 8 章。\\
+Cronbach $\alpha$ & 内部一致性系数 & 随题数与题目同向程度变化，阈值随用途变化，部一第 9 章。\\
+发展阶段年龄 & 0–2 / 2–7 / 7–11 / 11+ 岁 & 大致区间，次序固定，表现受训练与文化影响，部二第 7 章。\\
+守恒任务 & 液体、数量、质量、长度 & 不同年龄依次通过，任务材料影响通过率，部二第 7 章。\\
 \end{longtable}
 
 % @appendix G
@@ -59,8 +75,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1860–1879 & 心理物理学与实验室传统 & 刺激强度与反应概率建立对应，受控反应记录成为学科入口。\\
+1885–1950s & 记忆实验路线 & 自我实验与无意义音节起步，发展出三阶段模型与衰减函数。\\
+1904–1930s & 智力测验与因子分析 & 两因素分解到群因素与多因素修正，因子划分依赖题目范围。\\
+1905–1916 & 量表标准化 & 鉴别量表到年龄分组与比率智商，常模参照逐步成形。\\
+1913–1938 & 行为主义与操作分析 & 拒绝内省到刺激—反应纲领，再到单被试行为频率连续记录。\\
+1936–1958 & 发展阶段研究 & 临床访谈与守恒任务归纳四阶段，后续训练与跨文化证据收紧年龄分界。\\
+1956–2001 & 短时容量概念 & $7\pm2$ 组块估计到控制复述后的约 4 个对象修正。\\
+1974–1979 & 判断与决策纲领 & 三类启发式偏差对照规范模型，前景理论延伸到风险决策。\\
+1935 起 & 实验设计传统 & 随机化、重复与对照成为原则，被试间与被试内安排各自成熟。\\
+2015 起 & 开放复核实践 & 大规模独立复核推动预注册、材料共享与效应量报告。\\
 \end{longtable}
 
 % @appendix H
@@ -69,27 +93,27 @@
 
 % 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：内省作为唯一证据不可靠，但结构化主观报告仍是信心与主观难度的直接线索；正确做法是配合反应时、正确率等外部行为指标，并标注其局限。
+  \item 第 2 章选题：已知重量韦伯分数约 0.023、标准砝码 300 克，代入 $\Delta I=kI$ 得最小可觉差约 6.9 克；分数只在重量通道内成立。
+  \item 第 3 章选题：$H=72/100=0.72$，$FA=18/100=0.18$，漏报率 $1-H=0.28$，正确否定率 $1-FA=0.82$；$H$ 与 $FA$ 必须成对报告。
+  \item 第 4 章选题：双任务范式比较同一被试单任务与双任务条件的绩效差；干扰大小随任务通道相似性变化，视觉与言语搭配干扰较小。
+  \item 第 5 章选题：工作记忆包含临时存储与对信息的操作、调度，短时记忆只是被动存放部分；组块是按熟悉模式打包的记忆单位，容量限制针对组块数目。
+  \item 第 6 章选题：衰减模型 $R(t)=e^{-t/S}$ 中 $S$ 为时间常数，随材料意义度、学习次数与测量口径变化；换材料必须重新估计，不能把 $S$ 当通用常数。
+  \item 第 7 章选题：强化与惩罚只按行为频率升降定义；负强化撤除厌恶刺激以增加行为，仍是强化，不按日常褒贬用词判断。
+  \item 第 8 章选题：按新闻画面 vivid 程度估计犯罪频率属于可得性启发，鲜活近期案例被高估；判断方向是高估该类事件频率。
+  \item 第 9 章选题：代入 $\alpha=\frac{k}{k-1}(1-\sum\sigma_i^2/\sigma_X^2)$，$k=8$、$\sum\sigma_i^2=6.0$、$\sigma_X^2=18.0$，得 $\alpha\approx0.67$。
+  \item 第 10 章选题：1879 年实验室留下的遗产是研究姿势——心理问题转写成实验任务，刺激条件固定，反应可记录，结果可重复；具体结论不沿用早期内省口径。
+  \item 第 11 章选题：节省法用重学相对初次学习节省的次数度量残留保持；绝对水平来自单人自我实验，跨材料跨人群只借用下降趋势，不照搬数值。
+  \item 第 12 章选题：两因素模型把测验成绩分解为一般因素贡献与特殊因素贡献；因子载荷高表示测验与该因子共变多，$g$ 是统计成分而非脑中实体。
+  \item 第 13 章选题：行为主义把内在状态排除在可研究证据之外，不等于断言体验不存在；证据规范与本体立场应分开评价，后世认知研究重新接手内在过程。
+  \item 第 14 章选题：可变比率程式反应稳定而高频、消退抵抗较强；固定比率程式每次强化后出现段落式停顿，两者曲线形态可在累积记录上辨认。
+  \item 第 15 章选题：$7\pm2$ 是特定任务与材料下的经验区间；组块方式依赖已有知识，材料熟悉度、呈现速度与分心条件改变后广度数值不能直接照搬。
+  \item 第 16 章选题：同化把新对象纳入已有图式，顺应在图式容纳不下时改组图式；守恒任务通过意味着思维能同时兼顾两个维度并理解外观改变不改变总量。
+  \item 第 17 章选题：常模把原始分数放到参照群体分布上读百分位置；标准化要求程序与评分一致，跨人群使用需对应常模或重新标准化，比率智商不适合成年段。
+  \item 第 18 章选题：代表性按相似归类并压低基线权重，可得性按提取容易度估频率，锚定从起点调整且不充分；核心任务效应重复稳定，社会外推效应按复核状态分级。
+  \item 第 19 章选题：被试间设计靠随机分配平衡个体差异，避免顺序迁移；被试内设计自身对照但需平衡顺序效应；迁移强烈的问题应采用被试间安排。
+  \item 第 20 章选题：$d=(11.4-9.2)/3.00\approx0.73$，介于中等与大效应之间；检验力约 0.75–0.80，效应更小时同等样本检验力明显不足。
+  \item 第 21 章选题：预注册在数据收集前登记假设、设计、样本量与分析方案，限制事后挑选分析；复核未达显著不等于原始结果为假，需条件匹配的独立样本补充检验。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +122,28 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item H. Ebbinghaus, \emph{Über das Gedächtnis}. Leipzig: Duncker \& Humblot, 1885.
+  \item C. Spearman, General Intelligence, Objectively Determined and Measured. \emph{American Journal of Psychology}, 15(2), 1904.
+  \item A. Binet, T. Simon, Sur la nécessité d'établir un diagnostic scientifique des états inférieurs de l'intelligence. \emph{L'Année Psychologique}, 11, 1905.
+  \item G. A. Miller, The Magical Number Seven, Plus or Minus Two. \emph{Psychological Review}, 63(2), 1956.
+  \item A. Tversky, D. Kahneman, Judgment under Uncertainty: Heuristics and Biases. \emph{Science}, 185(4157), 1974.
+  \item Open Science Collaboration, Estimating the Reproducibility of Psychological Science. \emph{Science}, 349(6251), 2015.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item N. Cowan, The Magical Number 4 in Short-Term Memory. \emph{Behavioral and Brain Sciences}, 24(1), 2001.
+  \item G. Gigerenzer, How to Make Cognitive Illusions Disappear: Beyond Heuristics and Biases. \emph{European Review of Social Psychology}, 2, 1991.
+  \item H. Pashler, E.-J. Wagenmakers, Editors' Introduction to the Special Section on Replicability. \emph{Perspectives on Psychological Science}, 7(6), 2012.
+  \item D. Kahneman, \emph{Thinking, Fast and Slow}. Farrar, Straus and Giroux, 2011.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item J. Cohen, \emph{Statistical Power Analysis for the Behavioral Sciences}, 2nd ed. Lawrence Erlbaum, 1988.
+  \item A. Anastasi, S. Urbina, \emph{Psychological Testing}, 7th ed. Macmillan, 1997.
+  \item D. G. Myers, \emph{Psychology}. Worth Publishers（通行心理学教材版本）.
+  \item L. B. Christensen, R. B. Johnson, L. A. Turner, \emph{Research Methods, Design, and Analysis}. Pearson（实验方法教材版本）.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +164,47 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+SDT & signal detection theory，信号检测论；首现部一第 3 章。\\
+UCS & unconditioned stimulus，无条件刺激；首现部一第 7 章。\\
+UCR & unconditioned response，无条件反应；首现部一第 7 章。\\
+CS & conditioned stimulus，条件刺激；首现部一第 7 章。\\
+CR & conditioned response，条件反应；首现部一第 7 章。\\
+JND & just noticeable difference，最小可觉差；首现部一第 2 章。\\
+ROC & receiver operating characteristic curve，ROC 曲线；首现部一第 3 章。\\
+$H$ & 命中率，击中数 / 信号试验数；首现部一第 3 章。\\
+$FA$ & 虚报率，虚报数 / 噪声试验数；首现部一第 3 章。\\
+$d'$ & 判别力，$z(H)-z(FA)$；首现部一第 3 章。\\
+$g$ & general factor，一般因素；首现部二第 3 章。\\
+MA & mental age，智力年龄；首现部二第 8 章。\\
+CA & chronological age，实足年龄；首现部二第 8 章。\\
+IQ & intelligence quotient，比率智商；首现部二第 8 章。\\
+S–R & stimulus–response，刺激—反应框架；首现部二第 4 章。\\
+$\alpha$ & 第一类错误概率，亦为 Cronbach 内部一致性系数；分部二第 11 章、部一第 9 章。\\
+$\beta$ & 第二类错误概率；首现部二第 11 章。\\
+OSF & Open Science Framework，开放科学平台；首现部二第 12 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：小阿尔伯特条件作用案例（1920）}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：Watson 与 Rayner 1920 年报告一名幼儿在条件作用下对白鼠产生恐惧反应；案例在方法记录与伦理安排上长期受批评，原始样本记录不完整。
+  \item 根因：直接原因是实验记录样本量小、事后追踪不足；结构性原因是早期行为研究尚未形成被试保护与事后解除条件作用的规范。
+  \item 可迁移教训：个案条件作用现象不能直接当作稳定证据引用；涉及人类被试的实验必须同时报告伦理安排、后续追踪与局限，方法证据与历史宣传分开评价。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：刻板印象威胁效应的复核争议}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：该效应最初报告为身份线索影响群体相关任务表现；后续复核在不同样本与任务上得到的效应量不一致，部分条件依赖更强，目前处于复现争议中。
+  \item 根因：直接原因是效应对任务设定、群体身份线索与样本构成敏感；结构性原因是简短社会判断题材的外部效度有限，小样本研究倾向高估效应量。
+  \item 可迁移教训：社会判断类结论必须标注原始研究、复核状态与边界条件；未稳定复现的效应不写成定论，引用时不挑选有利样本结果。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：2015 年可重复性项目}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：Open Science Collaboration 组织约 270 名研究者，对 100 项已发表研究按公开方案独立复核；项目结果在 *Science* 发表，复核显著率与平均效应量均低于原始研究。
+  \item 根因：直接原因是部分原始研究检验力不足、发表偏差抬高已发表效应；结构性原因是单次显著作为证据标准、材料与分析方案缺少公开登记。
+  \item 可迁移教训：可重复性是证据的正式一环；预注册、材料数据共享与效应量报告能提高后续研究的可检验性，但复核失败不等于原始结果为假，结论强度仍需多次复核方向一致来支撑。
 \end{itemize}
