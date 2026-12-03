@@ -3,7 +3,7 @@
 """目录版重建：先出目录数据 build/catalog/catalog.json，PDF 编译可选。
 
 输入只依赖 data/ 与 tools/catalog/catalog_paged.json 快照；
-PDF 版（catalog/catalog-43.pdf）沿用 tools/catalog/build_catalog43.py，
+PDF 版（catalog/catalog-44.pdf）沿用 tools/catalog/build_catalog43.py，
 需要 xelatex；本脚本默认只重建目录数据，不覆盖已发布 catalog/ 产物。
 
 用法：

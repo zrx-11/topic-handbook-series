@@ -56,7 +56,7 @@ def main():
 
     # 首页与目录版
     extra = []
-    for rel in ("", "index.html", "catalog/catalog-43.pdf", "data/pdf-links.json"):
+    for rel in ("", "index.html", "catalog/catalog-44.pdf", "data/pdf-links.json"):
         status, c, length = head(f"{args.base}/{rel}")
         extra.append({"path": rel or "/", "status": status, "content_type": c})
 
