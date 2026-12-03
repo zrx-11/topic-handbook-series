@@ -1,0 +1,9 @@
+# 源码统一 UTF-8 / LF
+*.tex    text eol=lf
+*.json   text eol=lf
+*.md     text eol=lf
+*.py     text eol=lf
+*.sh     text eol=lf
+*.pdf    binary
+*.png    binary
+*.zip    binary

@@ -1,0 +1,27 @@
+# 构建过程产物（仅仓库根）
+/build/
+/dist/
+tex2html-out/
+tex2html-clean/
+
+# TeX 中间文件
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# 截图 / 过程压缩包
+截图*/
+pages-home.png
+仓库发布报告.md
+*.zip
+!dist/.gitkeep
+
+# 挂载与临时
+.fuse*
+_tmp.tex
+__pycache__/
+*.pyc

@@ -1,0 +1,7 @@
+# 固定版本（本机实测；干净机器 `make setup` 按此安装）
+# PDF 解析 / 成品比对（必需：一致性抽检、Release 校验）
+pymupdf==1.28.2
+# EPUB 兼容库（当前合集 EPUB 已下线，保留为可选；不装不影响 make check）
+ebooklib==0.20
+# 注：pandoc 为系统工具，不在此列；版本要求见 docs/REQUIREMENTS.md
+# 注：XeLaTeX / TeX Live 为系统工具，不在此列。
