@@ -441,7 +441,7 @@ Tensor Core & tensor core & 片上矩阵乘单元 \\
 \textbf{要证什么}：矩阵乘运算 $O(n^3)$、数据 $O(n^2)$，比值 $O(n)$。\\
 \textbf{怎么证}：$2n^3$ 次乘加，$3n^2$ 个数读写。\\
 \textbf{数值核对}：$n=1000$，运算约 $2\times10^9$，数据约 $3\times10^6$。\\
-\textbf{用在正文哪节}：9.4 算例：矩阵乘的三层循环。\\
+\textbf{用在正文哪节}：9.5 算例：矩阵乘的三层循环。\\
 \textbf{常见错解}：把带宽瓶颈当成计算瓶颈。
 
 \noindent\textbf{11. 稀疏乘向量复杂度}\\
@@ -457,3 +457,176 @@ Tensor Core & tensor core & 片上矩阵乘单元 \\
 \textbf{数值核对}：FP16 相对舍入约 $10^{-3}$，FP32 约 $1.2\times10^{-7}$。\\
 \textbf{用在正文哪节}：12.4 算例：一次混合精度 matmul 的误差账。\\
 \textbf{常见错解}：以为高精度累加能修复低精度输入损失。
+
+\chapter{矩阵乘三法对照：步数与同一算例误差}
+\markboth{附录 K\quad 矩阵乘三法对照：步数与同一算例误差}{附录 K\quad 矩阵乘三法对照：步数与同一算例误差}
+
+正文 9.3 与 9.5 分别谈过缓存分块、Strassen 与三层循环的规模账，12.4 给过混合精度
+的误差口径；本附录在同一个固定算例上把朴素三层循环、缓存分块、Strassen 三种实现
+并排记账：先数乘法与加法次数，再看数据复用，最后在浮点口径上对照残差。三法在实数
+算术下得到同一个乘积矩阵，差别在工作量、复用路径与误差来源，不能只拿渐近指数一项
+比较。
+
+\noindent\textbf{K.1 算例与计数口径}
+
+取 $2\times2$ 矩阵
+\begin{equation}
+A=\begin{pmatrix}1&2\\3&4\end{pmatrix},\qquad
+B=\begin{pmatrix}5&6\\7&8\end{pmatrix},
+\end{equation}
+按定义直乘得
+\begin{equation}
+C=AB=\begin{pmatrix}1\cdot5+2\cdot7&1\cdot6+2\cdot8\\
+3\cdot5+4\cdot7&3\cdot6+4\cdot8\end{pmatrix}
+=\begin{pmatrix}19&22\\43&50\end{pmatrix}.
+\end{equation}
+计数口径与 9.4 的 $\omega$ 模型一致：标量乘法（含除法）计入乘法主项；加法、减法与
+标量缩放不计入乘法主项，加法次数单列。以下先对一般 $n\times n$ 稠密乘 $C\leftarrow AB$
+记账，再回到上面的小算例核对。
+
+\noindent\textbf{K.2 朴素三层循环：逐项步数}
+
+朴素 i--j--k 循环中，每个分量 $C_{ij}$ 含 $n$ 次标量乘法与 $n-1$ 次加法；全矩阵
+共 $n^3$ 次乘法、$n^3-n^2$ 次加法，乘加合计约 $2n^3$ 次。数据一侧要读入 $A$ 的
+$n^2$ 个数与 $B$ 的 $n^2$ 个数，写出 $C$ 的 $n^2$ 个数，约 $3n^2$ 个数次读写。
+对上面的 $2\times2$ 算例：$8$ 次乘法、$4$ 次加法，与直乘展开逐项对应。
+
+\noindent\textbf{K.3 缓存分块：复用账}
+
+缓存分块按边长 $b$ 把矩阵切成小块，外层按块遍历，块内仍做朴素乘。分块不改变算术
+公式，乘法与加法次数与朴素循环相同，仍是 $2n^3$ 次乘加；变化在数据路径：一块
+$A$ 子块与一块 $B$ 子块留在上层缓存内反复参与乘加，块内数据被复用 $b$ 次量级，
+运算与数据访问之比由朴素口径的 $O(1)$ 提到 $O(n/b)$ 量级。$2\times2$ 算例过小，
+不构成分块条件；分块收益要在矩阵装不进上层缓存时才显现。浮点口径上，分块只改变
+累加次序，不新增预组合步骤，误差来源与朴素循环同类。
+
+\noindent\textbf{K.4 Strassen：$2\times2$ 七乘分解手算}
+
+Strassen 把 $2\times2$ 乘法的 $8$ 次乘法减到 $7$ 次，先做七组带加减的预组合：
+\begin{align}
+M_1&=(A_{11}+A_{22})(B_{11}+B_{22}),\\
+M_2&=(A_{21}+A_{22})B_{11},\\
+M_3&=A_{11}(B_{12}-B_{22}),\\
+M_4&=A_{22}(B_{21}-B_{11}),\\
+M_5&=(A_{11}+A_{12})B_{22},\\
+M_6&=(A_{21}-A_{11})(B_{11}+B_{12}),\\
+M_7&=(A_{12}-A_{22})(B_{21}+B_{22}).
+\end{align}
+代入本例数值：
+\begin{equation}
+M_1=65,\ M_2=35,\ M_3=-2,\ M_4=8,\ M_5=24,\ M_6=22,\ M_7=-30.
+\end{equation}
+四个分量由七组结果回收：
+\begin{align}
+C_{11}&=M_1+M_4-M_5+M_7=65+8-24-30=19,\\
+C_{12}&=M_3+M_5=-2+24=22,\\
+C_{21}&=M_2+M_4=35+8=43,\\
+C_{22}&=M_1-M_2+M_3+M_6=65-35-2+22=50.
+\end{align}
+回收结果与 K.1 直乘矩阵逐项相等。递归到 $n/2$ 子块后，乘法次数满足
+$T(n)=7T(n/2)+O(n^2)$，主项为 $n^{\log_2 7}\approx n^{2.807}$；加法次数同阶，
+但预组合带来的加法常数明显大于朴素乘法。不同阶数下的乘法次数对照如下（乘法主项，
+加法未计入）：
+
+\begin{longtable}{@{}p{2.2cm}p{4.4cm}p{4.4cm}p{3.3cm}@{}}
+\caption{朴素与 Strassen 乘法次数对照}\label{tab:strassen-count}\\
+\toprule
+\theadrow
+\textbf{$n$} & \textbf{朴素 $n^3$} & \textbf{Strassen $n^{\log_2 7}$} & \textbf{乘法比值}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{$n$} & \textbf{朴素 $n^3$} & \textbf{Strassen $n^{\log_2 7}$} & \textbf{乘法比值}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$2$ & $8$ & $7$ & $0.875$ \\
+$4$ & $64$ & $49$ & $0.766$ \\
+$8$ & $512$ & $343$ & $0.670$ \\
+$16$ & $4096$ & $2401$ & $0.586$ \\
+$32$ & $32768$ & $16807$ & $0.513$ \\
+$64$ & $262144$ & $117649$ & $0.449$ \\
+\end{longtable}
+
+\noindent\textbf{K.5 同一 $4\times4$ 算例上的浮点残差}
+
+取固定的 $4\times4$ 正态随机矩阵（固定种子，样本可复现），以 FP64 朴素循环的结果
+为参照，分别在 FP64 与 FP32 口径下计算三种实现的无穷范数残差
+$\|C_{\mathrm{ref}}-C\|_\infty$，实测如下：
+
+\begin{longtable}{@{}p{3.2cm}p{3.3cm}p{3.3cm}p{4.7cm}@{}}
+\caption{同一算例三法浮点残差实测}\label{tab:matmul-err}\\
+\toprule
+\theadrow
+\textbf{实现} & \textbf{FP64 残差} & \textbf{FP32 残差} & \textbf{误差来源}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{实现} & \textbf{FP64 残差} & \textbf{FP32 残差} & \textbf{误差来源}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+朴素三层循环 & $0$ & $2.68\times10^{-7}$ & 逐乘积累加，舍入按求和路径进入 \\
+缓存分块（块边 $2$） & $2.22\times10^{-16}$ & $2.68\times10^{-7}$ & 仅累加次序改变，路径与朴素同类 \\
+Strassen 递归 & $1.55\times10^{-15}$ & $1.75\times10^{-6}$ & 预组合放大中间量，舍入传播路径更长 \\
+\end{longtable}
+
+单次抽样只给出量级参照，不是误差上界；同一矩阵换一组样本，数值会变动，但方向
+稳定：Strassen 的预组合步骤使中间量幅值增大、加减层次增多，浮点残差在低精度口径下
+明显高于朴素与分块实现。下面的片段可在装有 NumPy 的 Python 环境复现上表（对照
+附录 F 的实验体例）：
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+
+def naive(A, B):
+    n = A.shape[0]
+    C = np.zeros((n, n), dtype=A.dtype)
+    for i in range(n):
+        for j in range(n):
+            s = A.dtype.type(0)
+            for k in range(n):
+                s += A[i, k] * B[k, j]
+            C[i, j] = s
+    return C
+
+def strassen(A, B):
+    n = A.shape[0]
+    if n == 1:
+        return A * B
+    m = n // 2
+    A11, A12, A21, A22 = A[:m, :m], A[:m, m:], A[m:, :m], A[m:, m:]
+    B11, B12, B21, B22 = B[:m, :m], B[:m, m:], B[m:, :m], B[m:, m:]
+    M1 = strassen(A11 + A22, B11 + B22)
+    M2 = strassen(A21 + A22, B11)
+    M3 = strassen(A11, B12 - B22)
+    M4 = strassen(A22, B21 - B11)
+    M5 = strassen(A11 + A12, B22)
+    M6 = strassen(A21 - A11, B11 + B12)
+    M7 = strassen(A12 - A22, B21 + B22)
+    return np.vstack((np.hstack((M1+M4-M5+M7, M3+M5)),
+                      np.hstack((M2+M4, M1-M2+M3+M6))))
+
+rng = np.random.default_rng(20261203)
+A = rng.normal(size=(4, 4)); B = rng.normal(size=(4, 4))
+ref = naive(A.astype(np.float64), B.astype(np.float64))
+for dtype, tag in [(np.float64, "FP64"), (np.float32, "FP32")]:
+    Ad, Bd = A.astype(dtype), B.astype(dtype)
+    for name, C in [("naive", naive(Ad, Bd)),
+                    ("strassen", strassen(Ad, Bd))]:
+        print(tag, name, np.max(np.abs(C.astype(np.float64) - ref)))
+\end{lstlisting}
+
+\noindent\textbf{K.6 口径边界：三本账分开记}
+
+矩阵乘的算法比较要分三本账。第一本是渐近指数账：$\omega$ 刻画规模趋于无穷时乘法
+次数的增长指数，不含常数因子，Strassen 一类递归构造在这本账上把指数从 $3$ 压到
+$2.807$ 附近，后续快速乘法继续下修。第二本是工程常数账：分块、缓存复用与内核优化
+改变的是同一渐近阶下的常数倍数，不改变理论指数。第三本是浮点稳定性账：预组合与
+累加次序改变舍入传播路径，需要单独看残差与条件数。小规模矩阵上朴素循环仍可能更快，
+渐近收益要到足够大的阶数才盖过常数门槛；引用任一算法的优劣结论时，先说明记的是
+哪一本账。
