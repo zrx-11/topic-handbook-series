@@ -4,7 +4,7 @@
 
 ERM 在固定族内选经验最优，族的大小要事先选定；结构风险最小化（SRM）把族的嵌套结构本身纳入决策，按容量惩罚在嵌套层级间选择。本章梳理 SRM 的动机、嵌套族上的风险界形式，以及它与正则化路线的对应；代价是 SRM 假设族按复杂度排成已知嵌套序列，实际模型的层级构造常需要人为设计，层级选择的误差也要计入。
 
-\section{嵌套族与复杂度惩罚}
+\section{嵌套族与复杂度惩罚（定义）}
 
 \textbf{嵌套假设族序列}（nested hypothesis hierarchy）是指一族按复杂度递增排列的子族 $\mathcal{H}_1\subseteq\mathcal{H}_2\subseteq\cdots$，例如次数递增的多项式、节点数递增的分段线性族。每个子族有自己的容量度量（VC 维或复杂度项），随序号增大而上升。
 
@@ -22,7 +22,7 @@ R(h)\le \hat R_n(h)+\Omega(\mathcal{H}_k,n,\delta)
 
 SRM 给出的保证是嵌套序列口径下的：若真实规律由某一层子族逼近，样本量足够大时，高容量层的惩罚项下降，选择会偏向能拟合规律的层级；样本少时，惩罚项把选择压向低层。层级选择误差——选错子族——对应的是近似与估计之间的折中，不是优化不收敛。
 
-1980 年代末至 1990 年代，SRM 被写入 Vapnik 的统计学习理论著作，作为 ERM 的推广：ERM 对应固定一层族内选择，SRM 允许结构本身参与决策。支持向量机的间隔正则可以看作 SRM 思想在连续权重空间中的实现（部二第 6 章展开）。
+1980 年代末至 1990 年代，SRM 被写入 Vapnik 的统计学习理论著作：就关系而言，SRM 对 ERM 是的推广关系，ERM 对应固定一层族内选择，SRM 允许结构本身参与决策。大间隔分类器的间隔正则可以看作 SRM 思想在连续权重空间中的实现（部二大间隔一章展开）。
 
 \begin{keypoint}
 \kp{SRM 把复杂度层级一并纳入选择}
@@ -52,7 +52,7 @@ SRM 处理的是复杂度折中，不处理优化问题。每个子族内求经�
 
 \noindent\textbf{一、SRM 提出时段。}结构风险最小化原理在 1980 年代末由 Vapnik 等人在统计学习理论框架内提出，作为 ERM 的推广；嵌套族上按容量惩罚选择层级的表述见于 Vapnik 1995 年英文著作《The Nature of Statistical Learning Theory》（Springer）。
 
-\noindent\textbf{二、Vapnik 1995 年著作。}V. N. Vapnik, \emph{The Nature of Statistical Learning Theory}, Springer, 1995。该书汇总 VC 理论、ERM、SRM 与支持向量机的早期框架，SRM 章节以嵌套结构与风险上界折中为中心。
+\noindent\textbf{二、Vapnik 1995 年著作。}V. N. Vapnik, \emph{The Nature of Statistical Learning Theory}, Springer, 1995。该书汇总 VC 理论、ERM、SRM 与大间隔分类器的早期框架，SRM 章节以嵌套结构与风险上界折中为中心。
 
 \noindent\textbf{三、模型选择的并行路线。}1990 年代前后，统计建模领域发展出 AIC、交叉验证等模型选择准则，同样在拟合优度与复杂度之间折中；这些路线与 SRM 思想平行，口径分别基于似然估计与样本重抽样，与 SRM 的容量界不共用一套常数。
 

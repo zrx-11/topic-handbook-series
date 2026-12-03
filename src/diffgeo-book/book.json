@@ -4,20 +4,13 @@
   "subtitle": "一部关于曲线、曲面与曲率的手册",
   "category": "数学与形式",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "在弯曲的空间上做微积分：曲线与曲面、度量与联络、曲率如何决定形状，以及从局部到整体的那条通道。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "微分几何",
-  "sub": "曲线、曲面与曲率",
-  "order": 75,
-  "boundary": {
-    "with": [
-      "拓扑",
-      "力学"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 97,
+    "bookmarks": 210,
+    "cjk_chars": 52036
+  },
+  "src_hash": "fcdbfafaa0b5b2fdaa38fe0efd5586d345fc2548c97670987337dc25ee26bced"
 }

@@ -1,42 +1,105 @@
-% @part1 @ch7  《表示论》第 7 章
-\chapter{TODO 第 7 章标题}
-\markboth{第 7 章\quad TODO 页眉标题}{第 7 章\quad TODO 页眉标题}
+% @part1 @ch07  《表示论》第 7 章
+\chapter{诱导表示与限制表示}
+\markboth{第 7 章\quad 诱导与限制}{第 7 章\quad 诱导与限制}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+前面几章在同一个群内部比较表示；本章打通群与其子群之间的表示。把群 $G$ 的表示收窄到子群 $H$ 上是限制，把子群 $H$ 的表示扩张回 $G$ 上是诱导。二者是一对 adjoint 操作：Frobenius 互反律给出它们在交错映射层面的等价。诱导表示是构造高维表示、计算字符表的主要手段之一，其维数由子群指数直接决定。代价是诱导构造依赖陪集分解，子群选取不同，诱导出的表示也不同。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{限制表示}
 
-\section{TODO 第二节}
-TODO 正文。
+设 $H$ 是 $G$ 的子群，$(\rho,V)$ 是 $G$ 的表示。把 $\rho$ 的作用范围限制在 $H$ 上，就得到 $H$ 的表示
+\[
+\operatorname{Res}^{G}_{H}V,\qquad (\rho|_H)(h)=\rho(h)\quad(h\in H).
+\]
+这一操作称为\textbf{限制表示}（restriction，记作 Res）。空间不变，只是群元从 $G$ 换成 $H$；$G$ 表示里的不变子空间，限制后仍是 $H$ 的不变子空间。
+
+限制常用来从大群表示读出小群信息。例如 $S_3$ 的二维不可约表示限制到子群 $C_3=\{e,r,r^2\}$ 上，会分解为两个一维单位根表示；限制把高维表示在较小对称下的分裂显现出来。反过来，小群的表示能提供大群表示的局部样本。
+
+限制保持直和：$\operatorname{Res}(U\oplus W)=\operatorname{Res}U\oplus\operatorname{Res}W$，特征标也直接收窄：$\chi_{\operatorname{Res}V}(h)=\chi_V(h)$。它是信息只减不增的操作——去掉一部分群元，表示空间本身不变。
+
+\section{诱导表示与维数指数}
+
+与限制方向相反，给定 $H$ 的表示 $(\sigma,W)$，构造 $G$ 的表示称为\textbf{诱导表示}（induction，记作 Ind）。诱导空间可取为函数空间
+\[
+\operatorname{Ind}^{G}_{H}W
+=\{f:G\to W\mid f(hg)=\sigma(h)f(g),\ h\in H,\ g\in G\},
+\]
+$G$ 的作用按右平移：$(g_0\cdot f)(g)=f(gg_0)$。函数在每个 $H$ 左陪集上的取值由一个代表元处的值决定，因此空间由陪集数目与 $W$ 的维数共同决定。
+
+诱导表示的维数有简单公式：
+\[
+\dim\operatorname{Ind}^{G}_{H}W=[G:H]\,\dim W,
+\]
+其中 $[G:H]$ 是 $H$ 在 $G$ 中的\textbf{指数}（index），即左陪集的个数。陪集分解 $G=\bigsqcup_{i} g_i H$，每个陪集贡献一份 $W$ 的拷贝，故维数为指数乘子表示维数。这是诱导计算最常用的定量结论。
+
+诱导的特征标可用陪集代表元写出。设 $g\in G$，诱导特征标
+\[
+\chi_{\operatorname{Ind}W}(g)=\sum_{\substack{i\\ g_i^{-1}gg_i\in H}}
+\chi_W(g_i^{-1}gg_i),
+\]
+只对把 $g$ 共轭回 $H$ 的那些陪集代表元求和。公式要点是：$g$ 若不与 $H$ 中任何元素共轭，诱导特征标在 $g$ 处为零。
+
+\section{Frobenius 互反律}
+
+\textbf{Frobenius 互反律}（Frobenius reciprocity）是诱导与限制之间的对偶等式：对 $G$ 的表示 $V$ 与 $H$ 的表示 $W$，
+\[
+\operatorname{Hom}_G(\operatorname{Ind}^{G}_{H}W,\;V)
+\cong
+\operatorname{Hom}_H(W,\;\operatorname{Res}^{G}_{H}V).
+\]
+两边作为线性空间同构：从 $H$ 表示 $W$ 到限制后的 $V$ 的等变映射，与从诱导表示到 $V$ 的等变映射一一对应。
+
+互反律把「扩张」与「收窄」配成一对伴随操作。算特征标内积时，互反律写成特征标版本：
+\[
+\langle\chi_{\operatorname{Ind}W},\chi_V\rangle_G
+=
+\langle\chi_W,\chi_{\operatorname{Res}V}\rangle_H.
+\]
+即在 $G$ 上求内积，等于在子群 $H$ 上求对应内积。诱导表示中 $G$ 不可约分量的重数，等于该不可约表示限制到 $H$ 后含 $W$ 的重数。
+
+互反律是构造与拆解字符表的枢纽：先取子群的已知小表示，诱导上来，再用互反律读它含哪些大群不可约分量；反过来，把大群不可约表示限制下去，可对照子群表示表。诱导在表示环上给出一条加法到乘法的关系，Mackey 后来沿这条路线发展出系统的诱导理论（部二第 7 章）。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{限制与诱导是一对伴随操作，诱导维数等于指数乘子表示维数}
+\textbf{限制 Res 把 $G$ 表示收窄到子群 $H$}，空间不变、群元减少，特征标直接取原值。
+\textbf{诱导 Ind 把 $H$ 表示扩张到 $G$}，诱导空间由满足等变条件的函数组成。
+\textbf{诱导维数 $\dim\operatorname{Ind}W=[G:H]\dim W$}，指数是左陪集个数。
+\textbf{诱导特征标只对共轭回 $H$ 的代表元求和}，不共轭回 $H$ 时取值为零。
+\textbf{Frobenius 互反律给出 Hom 空间同构}：$\operatorname{Hom}_G(\operatorname{Ind}W,V)\cong\operatorname{Hom}_H(W,\operatorname{Res}V)$。
+\textbf{特征标版本内积在群与子群之间转移}，诱导重数可由限制对照读出。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：从子群诱导出 $S_3$ 表示}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+取 $H=C_2=\{e,(12)\}$，是 $S_3$ 的二阶子群，指数 $[G:H]=|G|/|H|=6/2=3$。$H$ 的平凡表示维数为 $1$，诱导到 $G$ 上维数为 $3\cdot1=3$，这正是第 2 章那个三维置换表示。口径写明：群 $S_3$，子群 $C_2$，域为复数域，陪集数按 $|G|/|H|$ 计算。
+
+用互反律核对分量。$S_3$ 不可约表示限制到 $C_2$：平凡表示限制为 $H$ 平凡表示；符号表示在 $H$ 上，对换为奇置换，限制为符号一维表示；二维不可约表示限制到 $C_2$ 分解为平凡与符号各一份。诱导 $H$ 平凡表示所得三维表示，其平凡分量重数为 $\langle\chi_{\operatorname{Ind}1},\chi_1\rangle_{S_3}=\langle 1,\operatorname{Res}\chi_1\rangle_{C_2}=1$，二维分量重数对应为 $1$，与第 5 章分解 $\chi_{\mathrm{perm}}=\chi_1+\chi_2$ 一致。
+
+再看符号分量：$\langle\chi_{\operatorname{Ind}1},\chi_{\mathrm{sgn}}\rangle=\langle 1,\operatorname{Res}\chi_{\mathrm{sgn}}\rangle_{C_2}=0$，故诱导表示不含符号表示。诱导一个子群小表示，并不自动把子群上的所有方向都带进大群，能带哪些分量由互反律逐算。
+
+\section{深入：诱导构造的约定与边界}
+
+诱导表示有等价的函数构造版本：左陪集函数空间、右陪集截面、张量积 $\mathbb{C}[G]\otimes_{\mathbb{C}[H]}W$。三者同构，但等变条件的方向（左等变还是右等变）写法不同，文献中约定常有差异；用字符表公式时必须先对齐陪集的左右约定，否则求和代表元会对错。
+
+诱导不是忠实性的保证。诱导表示的核是 $H$ 表示核在 $G$ 中的某种共轭交；若 $H$ 上表示不忠实，诱导上来一般也不忠实。维数按指数放大，却不自动增加新的对称信息，这一点与正则表示（诱导平凡表示到平凡子群）形成对照：正则表示维数虽大，仍忠实是因为群作用本身自由。
+
+边界方面，本章诱导针对有限群与复表示。紧群的诱导要配合齐性空间 $G/H$ 上的连续函数与积分；局部紧群的诱导表示是 Mackey 理论与酉表示论的对象，构造比有限群复杂。有限群公式 $\dim\operatorname{Ind}W=[G:H]\dim W$ 在紧群上对应的是齐性空间上的纤维维数，不能直接照搬到连续群。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「诱导表示的维数就是子群表示的维数」。}诱导维数要乘指数 $[G:H]$。子群越小指数越大，相同子表示诱导出的大群表示维数越高；漏掉指数是最常见的算错。
+
+\noindent\textbf{二、「诱导会把子群上的每个表示都带成大群不可约表示」。}诱导所得通常是可约表示，含哪些不可约分量要靠互反律逐算。它是构造工具，不保证输出不可约。
+
+\noindent\textbf{三、「限制会丢失表示空间，所以限制后维数变小」。}限制不改变空间与维数，只是群元减少；维数变小发生在分解重数上，不在空间规模上。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出限制表示 Res 的定义，并说明其特征标与原表示的关系。提示：$\chi_{\operatorname{Res}V}(h)=\chi_V(h)$。
+  \item 设 $|G|=12$，$|H|=3$，$W$ 是 $H$ 的二维表示，求 $\dim\operatorname{Ind}^{G}_{H}W$。提示：指数 $12/3=4$，维数 $4\cdot2=8$。
+  \item 陈述 Frobenius 互反律的 Hom 版本与特征标版本。提示：两边分别是 $G$ 上与 $H$ 上的 Hom/内积。
+  \item 说明诱导特征标在什么群元处取值为零。提示：$g$ 不与 $H$ 中任何元素共轭时求和为空。
+  \item 解释为什么诱导与限制互为伴随。提示：互反律把扩张上来的映射与限制下去的映射一一对应。
 \end{enumerate}
 
 \needspace{15\baselineskip}

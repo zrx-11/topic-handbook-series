@@ -4,20 +4,13 @@
   "subtitle": "一部在反馈中学习的决策史",
   "category": "智能与技术社会",
   "group": "new",
-  "chapters": 19,
+  "chapters": 30,
   "parts": 2,
-  "positioning": "在不知道模型时做序列决策：从 MDP 与动态规划、时序差分与策略梯度，到探索、离线学习与信用分配。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "order": 71,
-  "name": "强化学习",
-  "sub": "在试错中学会决策",
-  "boundary": {
-    "with": [
-      "智能体",
-      "最优化"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 94,
+    "bookmarks": 198,
+    "cjk_chars": 52351
+  },
+  "src_hash": "e1ea99051a5da74d5ad337f2e346e98e10270b3d1fbd37de33fdda71362492a4"
 }

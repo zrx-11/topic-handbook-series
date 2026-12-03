@@ -4,20 +4,13 @@
   "subtitle": "一部从价格到机制的模型史",
   "category": "科学与方法",
   "group": "new",
-  "chapters": 21,
+  "chapters": 32,
   "parts": 2,
-  "positioning": "把稀缺与激励写成模型：从供求与均衡、边际革命、一般均衡与福利，到博弈、信息不对称与机制设计。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "order": 72,
-  "name": "经济学",
-  "sub": "稀缺条件下的选择与均衡",
-  "boundary": {
-    "with": [
-      "博弈论",
-      "统计"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 106,
+    "bookmarks": 217,
+    "cjk_chars": 65779
+  },
+  "src_hash": "6690bbed5aca634429db8a47e4f4114f8d58c09eba12fe4607b4569417583d6d"
 }

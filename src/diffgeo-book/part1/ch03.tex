@@ -1,42 +1,131 @@
-% @part1 @ch3  《微分几何》第 3 章
-\chapter{TODO 第 3 章标题}
-\markboth{第 3 章\quad TODO 页眉标题}{第 3 章\quad TODO 页眉标题}
+% @part1 @ch03  《微分几何》第 3 章
+\chapter{曲面的局部参数化与第一基本形式}
+\markboth{第 3 章\quad 曲面参数化与第一基本形式}{第 3 章\quad 曲面参数化与第一基本形式}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+曲线是一维映射，曲面是二维映射。这一章把一块曲面写成两个参数的向量函数，先在每一点切出一个切平面，再把欧氏空间里的内积拉回到参数平面上，得到第一基本形式。代价是参数化只覆盖局部一块曲面，整体形状要靠多块参数片拼接，本章先处理局部。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{正则参数曲面与切平面}
 
-\section{TODO 第二节}
-TODO 正文。
+\textbf{参数曲面}（parametric surface）是指从参数区域 $D\subset\mathbb{R}^2$ 到 $\mathbb{R}^3$ 的映射
+\[
+\boldsymbol r:D\to\mathbb{R}^3,\qquad
+\boldsymbol r(u,v)=(x(u,v),y(u,v),z(u,v)),
+\]
+其中 $x,y,z$ 关于 $u,v$ 连续可微。固定 $v$ 让 $u$ 变化，得到曲面上一条 $u$-曲线；固定 $u$ 让 $v$ 变化，得到 $v$-曲线，两组曲线构成曲面上的参数坐标网。
+
+两个偏导向量
+\[
+\boldsymbol r_u=\frac{\partial\boldsymbol r}{\partial u},\qquad
+\boldsymbol r_v=\frac{\partial\boldsymbol r}{\partial v}
+\]
+分别沿两条坐标线的切线方向。\textbf{正则曲面}（regular surface）是指在每一点都满足
+\[
+\boldsymbol r_u\times\boldsymbol r_v\neq\boldsymbol 0
+\]
+的参数曲面；这等价于 $\boldsymbol r_u,\boldsymbol r_v$ 线性无关。它们张成的平面称为该点的\textbf{切平面}（tangent plane），切平面里的任一向量都可写成 $a\boldsymbol r_u+b\boldsymbol r_v$。
+
+正则性排除了参数片折叠、尖点与坐标网退化：若 $\boldsymbol r_u,\boldsymbol r_v$ 共线，两条坐标线在该点相切，切平面无法由这两个方向张出。与曲线的正则条件一样，曲面的正则性是局部定义，换一块参数片要重新检查。
+
+参数片的几何形象可以这样建立：参数区域 $D$ 是一张平直的坐标纸，映射 $\boldsymbol r$ 把纸上的格子贴到空间里的曲面上。纸上每个点对应曲面上一个位置，纸上的水平、竖直格子对应曲面上的 $u$-曲线与 $v$-曲线。贴的过程允许拉伸与弯折，但不能在某一点把两张格子叠成一条线；正则条件保证每个小格子在曲面上仍张出一个小面元。后面所有度量量，都是把这张坐标纸上的长度关系通过映射读回曲面。
+
+\section{法向量与定向}
+
+切平面的垂直方向由叉积给出。\textbf{单位法向量}（unit normal）定义为
+\[
+\boldsymbol n=\frac{\boldsymbol r_u\times\boldsymbol r_v}
+{|\boldsymbol r_u\times\boldsymbol r_v|}.
+\]
+法向量在每一点垂直于切平面，它指向曲面的哪一侧，由参数次序 $(u,v)$ 决定；交换 $u,v$，叉积反向，法向量跟着翻到另一侧。
+
+\textbf{定向}（orientation）是指在曲面上连续选取单位法向量的一侧。一块正则参数片上，$\boldsymbol n$ 随 $(u,v)$ 连续变化，因此自带一个定向；若曲面整体能选出连续的法向量场，就称为可定向曲面。球面、环面可定向；单侧曲面（如 Möbius 带）在全局选不出连续法向，本章只在可定向的参数片上讨论。
+
+法向量把曲面的局部几何分成两层：切平面内的方向由 $\boldsymbol r_u,\boldsymbol r_v$ 张出，垂直方向由 $\boldsymbol n$ 标出。下一章谈弯曲时，法向偏差要靠 $\boldsymbol n$ 度量；本章先把切平面内的长度与夹角算清楚。
+
+\section{第一基本形式}
+
+曲面上一条曲线 $\boldsymbol r(u(t),v(t))$ 的速度为
+\[
+\frac{\mathrm{d}\boldsymbol r}{\mathrm{d}t}
+=u'\boldsymbol r_u+v'\boldsymbol r_v.
+\]
+速度模长平方用欧氏内积展开：
+\[
+\left|\frac{\mathrm{d}\boldsymbol r}{\mathrm{d}t}\right|^2
+=E(u')^2+2F u'v'+G(v')^2,
+\]
+其中
+\[
+E=\boldsymbol r_u\cdot\boldsymbol r_u,\qquad
+F=\boldsymbol r_u\cdot\boldsymbol r_v,\qquad
+G=\boldsymbol r_v\cdot\boldsymbol r_v.
+\]
+二次型
+\[
+\mathrm{I}=E\,\mathrm{d}u^2+2F\,\mathrm{d}u\,\mathrm{d}v+G\,\mathrm{d}v^2
+\]
+称为曲面的\textbf{第一基本形式}（first fundamental form），系数 $E,F,G$ 称为第一基本量。
+
+第一基本形式记录切平面内的度量：沿方向 $(\mathrm{d}u,\mathrm{d}v)$ 的弧长平方、两方向的夹角、一小块参数区域的面积，都能由 $E,F,G$ 算出。它是欧氏内积在参数平面上的拉回，只依赖曲面在空间中的嵌入方式所诱导的长度，不涉及曲面弯向哪一侧。后续章节将用它逐项计算弧长、夹角与面积。
+
+把第一基本形式写成方阵 $(E,F;F,G)$，它在正则条件下正定：对任意非零切方向，二次型取值为速度模长平方，严格大于零。正定保证面积元根号内 $EG-F^2>0$，也保证夹角余弦公式分母不为零。这张矩阵是曲面局部度量的全部账目，后面联络符号、测地方程、高斯曲率公式都从它派生；记住这一点，后续各章的方程都可以回溯到 $E,F,G$ 三个量。
+
+坐标网的选取会影响 $E,F,G$ 的数值，但不改变二次型本身。换一套参数，矩阵按坐标变换作合同变换，弧长平方、夹角余弦与面积元跟着保持不变。谈论第一基本形式时，区分「形式」这个不变对象与某套坐标下的系数，是避免后续误读的关键。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{第一基本形式把欧氏长度拉回到曲面的参数平面上}
+\textbf{参数曲面是二元向量映射}：$\boldsymbol r(u,v)$，$u$-曲线与 $v$-曲线组成坐标网。
+\textbf{正则条件是叉积非零}：$\boldsymbol r_u\times\boldsymbol r_v\neq\boldsymbol 0$，两个偏导向量线性无关。
+\textbf{切平面由偏导向量张出}：任一切向量写成 $a\boldsymbol r_u+b\boldsymbol r_v$。
+\textbf{单位法向量由叉积单位化}：$\boldsymbol n=(\boldsymbol r_u\times\boldsymbol r_v)/|\boldsymbol r_u\times\boldsymbol r_v|$，参数次序决定定向。
+\textbf{第一基本形式为 $\mathrm{I}=E\mathrm{d}u^2+2F\mathrm{d}u\mathrm{d}v+G\mathrm{d}v^2$}：$E,F,G$ 是偏导向量的内积。
+\textbf{第一基本形式只管切平面内度量}：长度、夹角、面积可由它算出，弯曲方向留给第二基本形式。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：球面上的第一基本量}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+半径 $R$ 的球面取球坐标参数化
+\[
+\boldsymbol r(u,v)=(R\cos v\cos u,\ R\cos v\sin u,\ R\sin v),
+\]
+其中 $u\in[0,2\pi)$ 为经度，$v\in(-\pi/2,\pi/2)$ 为纬度。算得
+\[
+\boldsymbol r_u=(-R\cos v\sin u,\ R\cos v\cos u,\ 0),\quad
+\boldsymbol r_v=(-R\sin v\cos u,\ -R\sin v\sin u,\ R\cos v).
+\]
+于是
+\[
+E=\boldsymbol r_u\cdot\boldsymbol r_u=R^2\cos^2v,\qquad
+F=\boldsymbol r_u\cdot\boldsymbol r_v=0,\qquad
+G=\boldsymbol r_v\cdot\boldsymbol r_v=R^2.
+\]
+取单位球面 $R=1$：$E=\cos^2v$，$F=0$，$G=1$；取半径 $R=2$：$E=4\cos^2v$，$F=0$，$G=4$。口径：参数区域取 $u\in[0,2\pi)$、$v\in(-\pi/2,\pi/2)$，两极点不在参数片内；$F=0$ 表示经线与纬线处处正交，坐标网是正交网。在赤道 $v=0$ 处 $E=R^2$，到高纬度 $|v|$ 接近 $\pi/2$ 时 $E\to0$，对应经线在极点收拢。
+
+以 $R=1$ 的纬线为例，赤道 $v=0$ 处纬线周长为 $2\pi$；同一纬线在 $v=\pi/4$ 处纬向半径收缩为 $\cos(\pi/4)=\sqrt{2}/2$，周长相应减半。这组读数说明第一基本量随纬度变化，弧长与面积都要按局部度量逐点积分，不能直接拿平面坐标距离代替曲面上的长度。
+
+\section{深入：参数变换、退化坐标与适用边界}
+
+第一基本量在参数变换下按二次型规则变化。设新参数 $(u',v')$ 与 $(u,v)$ 互为光滑映射，Jacobi 行列式非零，则 $E,F,G$ 合成一个对称矩阵，随坐标变换作合同变换；弧长平方 $\mathrm{I}$ 本身不变。这正是把第一基本形式称为「形式」的原因：它的系数随坐标变，二次型度量不变。
+
+参数片有天然边界：球坐标在极点 $v=\pm\pi/2$ 处 $\boldsymbol r_u\to\boldsymbol 0$，正则条件失效，极点必须换另一套参数覆盖。整体可定向曲面由多张正则参数片粘接而成，本章的局部公式只在每张片内成立；片与片交界处的度量一致性，要靠两套第一基本量在公共区域互相吻合来检查。
+
+第一基本形式不含法向信息：把一块曲面在空间里弯曲而不拉伸、不压缩，切平面内的长度关系不变，$E,F,G$ 也不变。区分「弯向哪一侧」需要下一章的第二基本形式；只凭第一基本形式，无法判断曲面是凸是鞍。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「切平面就是曲面在该点贴住的平面，曲面整个躺在平面上」。}切平面只在一点与曲面相切，二者在该点有相同的切方向；离开该点，曲面一般偏离平面，偏离程度由法向曲率刻画，不等于零。
+
+\noindent\textbf{二、「$E,F,G$ 是曲面上的常数」。}它们是参数 $(u,v)$ 的函数，随点变化；只有在坐标网被特别选过的情形（如正交网 $F=0$），个别系数才保持简单。把 $E,F,G$ 当常数，会误算曲面上曲线的弧长。
+
+\noindent\textbf{三、「法向量朝哪一侧是曲面天生决定的」。}单侧的选取依赖参数次序与定向；同一张曲面换一套定向，法向量整体反向。几何形状不随定向改变，改变的只是「朝上」的称呼。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出平面 $\boldsymbol r(u,v)=(u,v,0)$ 的 $\boldsymbol r_u,\boldsymbol r_v$ 与单位法向量，并算出 $E,F,G$。提示：偏导向量为常向量，内积直接展开。
+  \item 对半径 $R$ 的球面参数化，验证 $F=0$，并说明这表示经线与纬线正交。提示：算 $\boldsymbol r_u\cdot\boldsymbol r_v$，交叉项逐项相消。
+  \item 写出正则条件 $\boldsymbol r_u\times\boldsymbol r_v\neq\boldsymbol 0$ 与「$\boldsymbol r_u,\boldsymbol r_v$ 线性无关」的等价性理由。提示：叉积为零当且仅当两向量共线。
+  \item 交换参数 $u,v$ 后，$\boldsymbol n$ 与 $E,F,G$ 各发生什么变化？提示：叉积反向，内积配对不变。
+  \item 柱面 $\boldsymbol r(u,v)=(R\cos u,R\sin u,v)$，求 $E,F,G$。提示：$\boldsymbol r_u$ 水平切向，$\boldsymbol r_v$ 竖直，两者垂直。
 \end{enumerate}
 
 \needspace{15\baselineskip}

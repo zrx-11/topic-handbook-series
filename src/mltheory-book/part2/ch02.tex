@@ -2,7 +2,7 @@
 \chapter{1968–1971：Vapnik–Chervonenkis 理论的成形}
 \markboth{第 2 章\quad VC 理论成形}{第 2 章\quad VC 理论成形}
 
-有限枚举的思路处理不了参数连续变化的函数族，1968 至 1971 年间，Vapnik 与 Chervonenkis 给出了第一套不依赖函数个数的容量刻画：先问样本平均能否在整个族上一致逼近期望，再用可被击碎的最大点数度量族的复杂度。本章梳理这套理论成形时的两个关键节点，以及它与部一第 4 章 VC 维定义之间的对应；代价是早期论文的表述以统计模式识别为背景，术语与今天的教材口径有出入，对读时要对齐概念而不是逐字套用。
+有限枚举的思路处理不了参数连续变化的函数族，1968 至 1971 年间，Vapnik 与 Chervonenkis 给出了第一套不依赖函数个数的容量刻画：先问样本平均能否在整个族上一致逼近期望，再用可被击碎的最大点数度量族的复杂度。本章梳理这套理论成形时的两个关键节点，以及它与部一 VC 维定义一章之间的对应；代价是早期论文的表述以统计模式识别为背景，术语与今天的教材口径有出入，对读时要对齐概念而不是逐字套用。
 
 \section{一致收敛的早期表述}
 
@@ -46,11 +46,11 @@ VC 理论成立的前提是二分类、有界损失与独立同分布样本。�
 
 \section{史料注：三处细节}
 
-\noindent\textbf{一、1968 年通报论文。}V. N. Vapnik, A. Ya. Chervonenkis, "On the uniform convergence of the frequencies of events to their probabilities", \emph{Doklady Akademii Nauk SSSR} 181(4), 1968, 页 781–784。该文提出事件频率在函数族上一致收敛的问题。
+\noindent\textbf{一、1968 年通报论文。}V. N. Vapnik, A. Ya. Chervonenkis, "On the uniform convergence of the frequencies of events to their probabilities", \emph{Doklady Akademii Nauk SSSR} 181(4), 1968, 页 781–784。该文提出事件频率在函数族上一致收敛的问题，把单个事件的大数定律升级为整族函数上的同时逼近，是 VC 路线的起点文献。
 
-\noindent\textbf{二、1971 年期刊论文。}V. N. Vapnik, A. Ya. Chervonenkis, "On the uniform convergence of events to their probabilities"（系列续篇），\emph{Theory of Probability and Its Applications} 16(2), 1971, 页 264–280。VC 维概念与模式计数的系统表述出自该刊论文。
+\noindent\textbf{二、1971 年期刊论文。}V. N. Vapnik, A. Ya. Chervonenkis, "On the uniform convergence of events to their probabilities"（系列续篇），\emph{Theory of Probability and Its Applications} 16(2), 1971, 页 264–280。VC 维概念与模式计数的系统表述出自该刊论文，文中给出可击碎集合的刻画与增长函数的临界行为，后被教材整理为今天的 VC 维定义。
 
-\noindent\textbf{三、Sauer 1972 年引理。}N. Sauer, "On the density of families of sets", \emph{Journal of Combinatorial Theory} 13(1), 1972, 页 145–147；S. Shelah 同年在集合论语境给出同类上界。引理把击碎维数与集合族规模联系起来，后称 Sauer–Shelah 引理。
+\noindent\textbf{三、Sauer 1972 年引理。}N. Sauer, "On the density of families of sets", \emph{Journal of Combinatorial Theory} 13(1), 1972, 页 145–147；S. Shelah 同年在集合论语境给出同类上界。引理把击碎维数与集合族规模联系起来，后称 Sauer–Shelah 引理，是连接组合计数与一致收敛的桥梁结果。
 
 \section{格局判断}
 

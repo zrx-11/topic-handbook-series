@@ -1,61 +1,113 @@
 % @part2 @ch10  《强化学习》第 10 章（部二）
-\chapter{TODO 第 10 章标题}
-\markboth{第 10 章\quad TODO 页眉标题}{第 10 章\quad TODO 页眉标题}
+\chapter{2015–2017：TRPO 到 PPO 的信赖域谱系}
+\markboth{第 10 章\quad 信赖域与 PPO}{第 10 章\quad 信赖域与 PPO}
 
-TODO 引言：2–4 句，交代本章要解的问题与代价。
+策略梯度直接沿梯度方向更新参数，步长稍大就可能把策略一步推到很差的区域，再难恢复。2015 年 TRPO 用信赖域约束限制每次更新的策略变化幅度，2017 年 PPO 把这套约束简化成可一阶优化的裁剪代理目标。这一章讲步长问题的由来、TRPO 的 KL 约束结构与 PPO 的裁剪形式；本部第 6.2 节的自然梯度已经提出「限制分布变化」的思路，这里看它在工程方法上的落地。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{策略更新的步长约束问题}
 
-\section{TODO 第二节}
-TODO 正文。
+策略参数更新后，轨迹分布随之改变；一次更新把概率比推得太极端，旧样本对新策略的评价就失效，策略可能进入回报骤降的区域且难以恢复。值方法的步长问题表现在值估计震荡，策略方法的步长问题表现在策略分布跳变，后者直接影响后续样本来源。
+
+策略更新可用\textbf{概率比}（probability ratio）衡量新旧策略在同一动作上的差别：
+\[
+r_t(\theta)=\frac{\pi_\theta(A_t\mid S_t)}{\pi_{\theta_{\text{old}}}(A_t\mid S_t)}.
+\]
+比值偏离 1 越远，策略在该动作上改动越大。无约束梯度上升只按目标方向走，不限制比值幅度；信赖域一路的出发点，就是在更新方向与幅度之间加约束。
+
+约束要衡量的是策略分布的变化，而不是参数向量的欧氏长度；本部第 6.2 节自然梯度按 Fisher 信息度量方向，思路一致：同等分布变化下取最有利方向，同等步长限制下控制分布漂移。
+
+\section{TRPO：信赖域策略优化}
+
+Schulman 等人 2015 年在 ICML 发表《Trust Region Policy Optimization》（TRPO），在策略优化中加入信赖域约束：每次更新在新旧策略的 KL 散度不超过阈值的区域内，最大化代理目标。代理目标用概率比加权优势，约束写成
+\[
+\max_\theta\;\mathbb E\Bigl[\frac{\pi_\theta(A_t\mid S_t)}{\pi_{\theta_{\text{old}}}(A_t\mid S_t)}A_t\Bigr]
+\quad\text{s.t.}\quad
+\mathbb E[\mathrm{KL}(\pi_{\theta_{\text{old}}}(\cdot\mid S_t)\,\|\,\pi_\theta(\cdot\mid S_t))]\le\delta.
+\]
+
+TRPO 用共轭梯度近似自然梯度方向，再做线搜索检查 KL 约束是否满足，不满足就缩小步长。约束保证每步策略变化在可控范围内，避免单步跳变；实现上需要二阶信息近似与线搜索，计算开销高于普通策略梯度。
+
+TRPO 的结论定位是工程稳定化方法：在高维策略网络上用约束压住更新幅度，改善训练连续性。它不改变目标非凸的性质，也不保证全局最优；约束阈值是稳定性与更新速度之间的权衡。
+
+\section{PPO：裁剪代理目标}
+
+Schulman 等人 2017 年发表《Proximal Policy Optimization Algorithms》（arXiv:1707.06347），把 TRPO 的显式约束换成可一阶优化的裁剪目标。代理目标按概率比与优势构造：
+\[
+L^{\text{CLIP}}(\theta)=\mathbb E_t\Bigl[\min\bigl(r_t(\theta)A_t,\ \mathrm{clip}(r_t(\theta),1-\epsilon,1+\epsilon)A_t\bigr)\Bigr],
+\]
+$\epsilon$ 为裁剪区间，通常取小常数。优势为正时，比值超过 $1+\epsilon$ 后目标不再上升；优势为负时，比值低于 $1-\epsilon$ 后目标不再下降。裁剪把过大的策略改动从目标里切掉，不需要二阶优化与线搜索。
+
+PPO 用一阶梯度下降即可实现，工程实现简单、并行适配方便；裁剪是软约束，不保证 KL 严格不超界，实际训练常配合 KL 监控或 early stop。TRPO 的硬信赖域约束与 PPO 的裁剪软约束在谱系上一脉相承，差别在约束实现方式与计算成本。
+
+这一路方法在 2017 年之后被广泛用于策略类深度训练；本册记录到论文公开形式为止，后续变体与基准排名属未评审议题，不在此下定论。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{信赖域一路用约束限制策略每步分布变化幅度}
+\textbf{概率比衡量新旧策略动作概率差别}：$r_t(\theta)=\pi_\theta/\pi_{\theta_{\text{old}}}$。
+\textbf{无约束更新可能使策略一步跳到差区域}：旧样本评价随之失效。
+\textbf{TRPO 在 KL 散度约束内最大化代理目标}：共轭梯度加线搜索保证约束满足。
+\textbf{TRPO 用二阶近似与线搜索}：稳定性代价是较高计算开销。
+\textbf{PPO 用裁剪区间限制概率比}：一阶可优化，实现简单。
+\textbf{裁剪是软约束}：不严格保证 KL 不超界，常配合监控使用。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：裁剪目标在正优势下的作用}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+口径写明：单动作样本，旧策略概率 $\pi_{\text{old}}(a\mid s)=0.5$，优势 $A=2>0$，裁剪区间 $\epsilon=0.2$。设新策略概率 $\pi_\theta(a\mid s)=0.65$，概率比 $r=0.65/0.5=1.3$。
+
+未裁剪目标项为 $rA=1.3\times2=2.6$；裁剪后比值 $\mathrm{clip}(1.3,0.8,1.2)=1.2$，裁剪项为 $1.2\times2=2.4$；取两者较小值 $2.4$。比值超过 $1+\epsilon=1.2$ 的部分被切掉，继续把概率从 $0.65$ 往上提，目标不再增加。口径写明：单样本、优势给定、未展开 Critic 估计；负优势情形下裁剪下界 $1-\epsilon=0.8$，比值低于下界后目标不再继续下降。
+
+对照 TRPO 口径：同一更新要先算 KL 散度，超过阈值 $\delta$ 就回退步长；PPO 在目标函数内裁掉过大比值，不做显式约束求解。两种方式都限制策略改动幅度，一个硬约束线搜索，一个软裁剪一阶优化。
+
+\section{深入：约束强度与训练代价}
+
+约束阈值直接影响训练节奏：阈值宽松，策略变化快但容易震荡；阈值严格，更新稳定但收敛慢。TRPO 的 KL 阈值与 PPO 的 $\epsilon$ 是同类权衡参数，取值依赖任务与网络规模，没有通用默认最优值。实际训练中监控 KL 散度变化，作为约束是否生效的观测指标。
+
+信赖域约束只限制每步变化幅度，不解决 Critic 估计偏差、样本相关与非凸目标这些问题。Actor-Critic 结构里 Critic 不稳，优势权重偏，策略更新方向随之偏；约束压住策略跳变，压不住 Critic 误差。两类问题要分别处理，不能用策略约束代替值估计的稳定化。
+
+PPO 裁剪目标的理论性质弱于 TRPO 的显式约束：裁剪是启发式软限制，代理目标与真实策略改进之间的对应在约束放松后不再严格。工程上 PPO 实现简便、并行友好，代价是理论保证较弱；本册引用时区分工程表现与理论结论，未评审的改进主张不在此当作定论。
 
 \section{史料注：三处细节}
-\noindent\textbf{一、TODO 年份 / 人名 / 文献。}TODO 注记。
-\noindent\textbf{二、TODO 年份 / 人名 / 文献。}TODO 注记。
-\noindent\textbf{三、TODO 年份 / 人名 / 文献。}TODO 注记。
+
+\noindent\textbf{一、2015 年 TRPO 论文。}Schulman、Levine、Moritz、Jordan、Abbeel《Trust Region Policy Optimization》发表于 ICML 2015 会议论文集；论文给出 KL 约束下的策略优化与共轭梯度实现，是信赖域一路的一手文献。
+
+\noindent\textbf{二、2017 年 PPO 论文。}Schulman、Wolski、Dhariwal、Radford、Klimov《Proximal Policy Optimization Algorithms》（arXiv:1707.06347，2017）；论文提出裁剪代理目标，给出一阶可优化的策略更新形式，是 PPO 的一手公开文献。
+
+\noindent\textbf{三、与自然梯度的承接。}TRPO 的信赖域思路承接本部第 6.2 节自然梯度的分布变化约束：Kakade 2002 年自然策略梯度按 Fisher 度量取方向，TRPO 把分布变化写成显式 KL 约束。承接关系的具体技术对应待核，本册按思路谱系描述。
 
 \section{格局判断}
-TODO 一段判断，标明是判断，不做趋势预言。
+
+从现有材料看，TRPO 到 PPO 的谱系，回应的是策略梯度在深度网络上「一步走太远」的工程痛点：2015 年先用二阶方法加显式 KL 约束把稳定性做出来，2017 年再把约束简化成一阶裁剪目标换取实现便利。本书判断，这条路线的取舍方向是用理论强度换工程可扩展性——TRPO 约束严格但实现重，PPO 实现轻但保证变软；两者在谱系上是同一问题的两种约束实现，不是先后取代关系。信赖域约束限制的是单步变化幅度，策略优化的非凸本质并未因此改变。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「PPO 裁剪保证新旧策略 KL 不超过阈值」。}裁剪是目标函数内的软限制，不构成显式 KL 约束；实际 KL 可能超出区间，常需额外监控或停止准则。严格 KL 约束由 TRPO 线搜索保证。
+
+\noindent\textbf{二、「信赖域约束解决了策略训练的所有不稳定」。}约束只压策略单步跳变，Critic 偏差、样本相关、非凸目标仍在；策略稳定不等于值估计稳定。
+
+\noindent\textbf{三、「PPO 取代了 TRPO，后者已无价值」。}两者约束实现不同，适用场景不同；TRPO 硬约束在需要严格分布控制的场合仍有位置。谱系上是简化与并行，不是单向淘汰。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出概率比 $r_t(\theta)$，说明它衡量什么。提示：新旧策略在同一动作上的概率比值。
+  \item 写出 TRPO 代理目标与 KL 约束式。提示：优势加权概率比，约束为期望 KL 不超阈值 $\delta$。
+  \item TRPO 用什么方法近似更新方向、怎样检查约束？提示：共轭梯度近似自然梯度，线搜索检查 KL。
+  \item 写出 PPO 裁剪目标，说明正优势下比值超出上界后目标为何不再上升。提示：$\mathrm{clip}(r,1-\epsilon,1+\epsilon)$ 切掉超出部分。
+  \item PPO 软约束与 TRPO 硬约束的差别是什么？提示：一阶裁剪不严格保证 KL，显式约束线搜索保证满足。
 \end{enumerate}
 
 \section{在本册里的落点}
+
 \begin{center}
 \begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
 \toprule
 \theadrow
 \textbf{本部节} & \textbf{部一节} & \textbf{需要什么}\\
 \midrule
-10.1TODO 本部节标题 & 部一 1.1TODO 节标题 & TODO 承接什么\\
-10.2TODO 本部节标题 & 部一 2.1TODO 节标题 & TODO 承接什么\\
+10.1 步长约束问题 & 部一 3.1 回报与折扣因子 & 策略变动影响后继轨迹分布，回报目标随之改变\\
+10.2 TRPO 信赖域 & 部一 8.2 逼近目标与样本更新 & 网络参数更新是约束施加的载体\\
+10.3 PPO 裁剪目标 & 部一 7.3 上置信界与探索的代价 & 概率比裁剪与探索约束同属更新幅度控制\\
 \bottomrule
 \end{tabular}
 \end{center}

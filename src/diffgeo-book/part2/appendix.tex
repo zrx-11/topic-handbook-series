@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,15 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、正则性检查。}输入：参数化 $\boldsymbol r(u,v)$ 或 $\boldsymbol r(t)$。做法：求偏导向量并检查叉积非零（曲面）或切向量非零（曲线）。边界：个别孤立退化点须换参数片，不能在原片套公式。代价：正则条件只保证局部切平面良定义，不保证整体无自交。
+
+\noindent\textbf{二、第一基本量计算。}输入：正则参数曲面。做法：算 $\boldsymbol r_u,\boldsymbol r_v$ 的两两内积得 $E,F,G$，再由 $\mathrm{I}$ 写弧长、夹角、面积元。边界：参数网退化处 $EG-F^2\to0$，面积元趋零。代价：第一基本量不含法向弯曲，不能单独读主曲率。
+
+\noindent\textbf{三、曲率读数判别。}输入：曲面上一点的两套基本量。做法：代入 $K=(LN-M^2)/(EG-F^2)$ 与 $H=(k_1+k_2)/2$，按 $K$ 符号分椭圆、抛物、双曲三类。边界：$EG-F^2>0$ 由正则性保证；脐点处主方向不唯一。代价：$K$ 内蕴而 $H$ 外在，两者不可互相替代。
+
+\noindent\textbf{四、联络与测地线求解。}输入：度量分量 $g_{ij}$。做法：先算 Christoffel 符号，再写协变导数分量与测地方程，按初始条件解二阶 ODE。边界：度量须至少一阶光滑，坐标网奇异处换片。代价：局部解存在唯一，能否整体延长属完备性问题。
+
+\noindent\textbf{五、局部到整体积分核对。}输入：闭曲面或带边界区域。做法：按 Gauss–Bonnet 公式配曲率积分、边界测地曲率与外角和，核对右端欧拉示性数。边界：非紧致曲面须补无穷远端项；定向与剖分须良定义。代价：总积分被拓扑锁定，不约束逐点曲率分布。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +45,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+半径 $R$ 球面 & $K=1/R^2,\ H=1/R$ & 两主曲率均为 $1/R$，部一第 4 章算例。\\
+半径 $R$ 圆柱面 & $k_1=1/R,\ k_2=0,\ K=0,\ H=1/(2R)$ & 可展曲面，部一第 4 章算例。\\
+单位球面 & $K=1$，面积 $4\pi$，经线为测地线 & 部一第 5、7 章算例。\\
+平面 & $K=0,\ H=0$，处处平点 & 度量为常数，联络符号全零。\\
+双曲抛物面 & $K<0$，鞍型双曲点 & 原点附近两主曲率异号，部一第 4 章。\\
+曲率符号分型 & $K>0$ 椭圆，$K=0$ 抛物，$K<0$ 双曲 & 部一第 4.3 节。\\
+常曲率空间 & $K\equiv c$，$R_{ij}=(n-1)c\,g_{ij}$ & 部二第 7 章公式。\\
+闭曲面示性数 & 球面 $\chi=2$，环面 $\chi=0$，亏格 $g$ 为 $2-2g$ & 部二第 6.3 节。\\
+测地线性质 & 局部最短，过共轭点后未必最短 & 部一第 7 章、部二第 9 章。\\
+完备性 & 度量完备等价测地完备 & Hopf–Rinow 定理，部二第 9 章。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +75,44 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1827 & Gauss 曲面论 & 第一基本形式、法曲率、高斯曲率与绝妙定理成形。\\
+1839–1868 & 常曲率与非欧模型 & Minding 等距分类，Beltrami 负曲率曲面模型。\\
+1854–1868 & Riemann 流形观念 & 度量推广到 $n$ 维，演讲讲稿 1868 年刊出。\\
+1869–1900 & 张量演算 & Christoffel 符号，Ricci 绝对微分，1900 年合著定型。\\
+1915–1919 & 相对论几何化 & 场方程使用黎曼度量，日食观测支持弯曲时空。\\
+1917 & 平行移动 & 联络从分量规则变为相邻切向量的比较规则。\\
+1925–1931 & 整体几何起步 & 整体 Gauss–Bonnet 定型，Hopf–Rinow 完备性定理。\\
+1944–1946 & 示性类通道 & 陈省身内蕴证明与陈类构造，曲率读出拓扑。\\
+1950 前后 & 丛上联络公理化 & 联络脱离度量，纤维丛与主丛框架成形。\\
+1950 以后 & 现代整体微分几何 & 指标定理、丛上示性类与规范场几何继续发展，本册不展开。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 20 条（20 章各选一题），verify 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：直线 $\boldsymbol r(t)=(1+t,2-3t,4t)$ 的 $\boldsymbol r''=\boldsymbol 0$，切向量方向恒定，故曲率为零。
+  \item 第 2 章选题：由 $|\boldsymbol T|=1$ 对 $s$ 求导得 $\boldsymbol T\cdot\boldsymbol T'=0$，主法向因此与切向垂直。
+  \item 第 3 章选题：平面 $\boldsymbol r(u,v)=(u,v,0)$ 的 $\boldsymbol r_u=(1,0,0)$、$\boldsymbol r_v=(0,1,0)$，$\boldsymbol n=(0,0,1)$，$E=1,F=0,G=1$。
+  \item 第 4 章选题：单位球面 $k_1=k_2=1$，$K=1$，$H=1$；代入 $K=(LN-M^2)/(EG-F^2)$ 分子分母约去公共因子。
+  \item 第 5 章选题：柱面 $E=R^2,F=0,G=1$，面积元 $\mathrm{d}A=R\,\mathrm{d}u\mathrm{d}v$；展开为平面后长度关系保持。
+  \item 第 6 章选题：平面度量为常数，偏导全消，$\Gamma^{k}_{ij}=0$，协变导数退化为普通偏导。
+  \item 第 7 章选题：圆柱面母线与圆周展开后分别为平面竖直线与水平线，故为测地线；一般斜曲线不满足测地方程。
+  \item 第 8 章选题：平面 $K=0,H=0$；单位球面 $K=1,H=1$；单位圆柱面 $K=0,H=0.5$，对照可见 $K$ 同而 $H$ 可不同。
+  \item 第 9 章选题：Gauss 公式 $K=(LN-M^2)/(EG-F^2)$，$E,F,G$ 来自一阶内积，$L,M,N$ 来自二阶法向投影。
+  \item 第 10 章选题：Riemann 长度元 $\mathrm{d}s^2=g_{ij}\mathrm{d}x^i\mathrm{d}x^j$，二维对应 $g_{11}=E,g_{12}=F,g_{22}=G$。
+  \item 第 11 章选题：Christoffel 符号定义 $\Gamma^{k}_{ij}=\tfrac12 g^{kl}(\partial_i g_{jl}+\partial_j g_{il}-\partial_l g_{ij})$，由度量一阶偏导构成。
+  \item 第 12 章选题：平行移动条件 $\nabla_{\dot\gamma}\boldsymbol v=0$，分量为 $\mathrm{d}v^k/\mathrm{d}t+\Gamma^{k}_{ij}\dot x^i v^j=0$。
+  \item 第 13 章选题：自由落体轨迹满足测地线条件 $\nabla_{\dot\gamma}\dot\gamma=0$；平直时空 $\Gamma\equiv0$，测地线为匀速直线。
+  \item 第 14 章选题：测地三角形公式 $\iint K\mathrm{d}A=\alpha+\beta+\gamma-\pi$；平面 $K=0$ 回到内角和 $\pi$。
+  \item 第 15 章选题：常曲率 $K\equiv c$ 时 $R_{ij}=(n-1)c\,g_{ij}$，标量曲率 $R=n(n-1)c$，$n=2$ 归为 $K=c$。
+  \item 第 16 章选题：绝妙定理指 $K$ 只由 $E,F,G$ 及偏导决定，与 $L,M,N$ 无关；证明借混合偏导消去第二基本量。
+  \item 第 17 章选题：挖去一点的平面不完备，可取趋于缺口的 Cauchy 序列，其极限不在流形内。
+  \item 第 18 章选题：1944 年证明为闭黎曼流形 Gauss–Bonnet 公式的内蕴证明，不借外围嵌入，只用度量、联络与曲率形式。
+  \item 第 19 章选题：曲率形式结构方程 $\Omega=\mathrm{d}\omega+\tfrac12[\omega,\omega]$，含外微分与李括号两项。
+  \item 第 20 章选题：本册认领度量与曲率；欧拉示性数归拓扑册，运动方程与变分归力学册，算子谱归算子册。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +121,27 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item C. F. Gauss, Disquisitiones generales circa superficies curvas. Göttingen, 1827（曲面论专著，第一基本形式与绝妙定理原始出处）。
+  \item B. Riemann, Über die Hypothesen, welche der Geometrie zu Grunde liegen. 1854 年就职演讲，1868 年由 Dedekind 整理刊于哥廷根科学院论文集。
+  \item E. B. Christoffel, Über die Transformation der homogenen Differentialausdrücke zweiten Grades. \emph{Journal für die reine und angewandte Mathematik} 70, 1869.
+  \item G. Ricci, T. Levi-Civita, Méthodes de calcul différentiel absolu et leurs applications. \emph{Mathematische Annalen} 54, 1900.
+  \item S.-S. Chern, A simple intrinsic proof of the Gauss-Bonnet formula for closed Riemannian manifolds. \emph{Annals of Mathematics} 45, 1944.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item M. Spivak, \emph{A Comprehensive Introduction to Differential Geometry}, Vols. 1–5. Publish or Perish, 1970 年代（古典与黎曼几何系统综述）。
+  \item D. J. Struik, \emph{Lectures on Classical Differential Geometry}. Dover, 1961（古典曲线曲面论综述）。
+  \item 陈省身、陈维桓，《微分几何讲义》。北京大学出版社（中文教材与讲稿体系）。
+  \item W. Klingenberg, \emph{A Course in Differential Geometry}. Springer, 1978（整体几何与曲面论综述）。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item M. P. do Carmo, \emph{Differential Geometry of Curves and Surfaces}. Prentice-Hall, 1976（曲线曲面论标准教材）。
+  \item M. P. do Carmo, \emph{Riemannian Geometry}. Birkhäuser, 1992（黎曼几何入门教材）。
+  \item J. M. Lee, \emph{Riemannian Manifolds}. Springer, 1997（联络与曲率的现代教材写法）。
+  \item R. S. Millman, G. D. Parker, \emph{Elements of Differential Geometry}. Prentice-Hall, 1977（古典几何基础教材）。
 \end{itemize}
 
 % @appendix J
@@ -129,30 +162,45 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$\kappa$ & 曲率，切向量转动速率；首现部一第 1 章。\\
+$\tau$ & 挠率，偏离密切平面的快慢；首现部一第 1 章。\\
+$\boldsymbol T,\boldsymbol N,\boldsymbol B$ & 单位切向量、主法向量、副法向量；首现部一第 2 章。\\
+$E,F,G$ & 第一基本量，偏导向量内积；首现部一第 3 章。\\
+$L,M,N$ & 第二基本量，二阶偏导法向投影；首现部一第 4 章。\\
+$K$ & 高斯曲率，两主曲率之积；首现部一第 4 章。\\
+$H$ & 平均曲率，两主曲率平均；首现部一第 4 章。\\
+$\mathrm{I},\mathrm{II}$ & 第一、第二基本形式；首现部一第 3、4 章。\\
+$\Gamma^{k}_{ij}$ & Christoffel 第二类符号；首现部一第 6 章。\\
+$\nabla$ & 协变导数 / 联络算子；首现部一第 6 章。\\
+$\boldsymbol n$ & 曲面单位法向量；首现部一第 3 章。\\
+$\chi$ & 欧拉示性数，$V-E+F$；首现部二第 6 章。\\
+$\omega,\Omega$ & 联络形式与曲率形式；首现部二第 11 章。\\
+$R_{ij}$ & Ricci 张量，曲率张量缩并；首现部二第 7 章。\\
+$k_g$ & 测地曲率，曲率向量切向投影；首现部一第 7 章。\\
+$g_{ij}$ & 度量张量分量；首现部二第 2 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：绝妙定理从外在公式到内蕴结论}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1827 年 Gauss 在曲面论专著中先用两套基本量写出 $K=(LN-M^2)/(EG-F^2)$；随后证明 $K$ 可借混合偏导消去第二基本量，只由第一基本量表示；这一结论被命名为 theorema egregium。后世曲面论把它作为内蕴几何的奠基定理。
+  \item 根因：高斯曲率对第二基本量的依赖，可由曲面偏导的微分关系消解；度量自身携带足够信息读出这一弯曲读数。表面上嵌入参与了计算，结论却不绑定嵌入。
+  \item 可迁移教训：判断一个几何量是否内蕴，要看它能否脱离外围空间由度量单独算出；公式表面含外在量，不等于结论外在。内蕴与外在的分界由可计算性决定，不由术语印象决定。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：平行移动从分量规则到几何对象}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1869 年 Christoffel 符号作为二次型变换的系数出现；1900 年 Ricci–Levi-Civita 把协变导数整理成张量演算；1917 年 Levi-Civita 提出沿曲线平行移动，联络获得相邻切向量比较规则的几何解释；1950 年代联络进一步公理化到纤维丛上。
+  \item 根因：分量规则长期缺少直观对象，平行移动补上了「搬动向量」的过程含义；协变导数成为这一规则的瞬时形式，曲率成为平移不可交换的环路读数。
+  \item 可迁移教训：一套形式化符号要成为几何概念，需要独立的直观定义承接；先有系数表后有对象，是数学中常见的抽象顺序。理解概念时应回到过程定义，而不是停在分量公式。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：Gauss–Bonnet 从局部三角形到整体示性数}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1827 年 Gauss 给出测地三角形内角与曲率积分的关系；1848 年 Bonnet 推广到一般带边界区域；1920 年代 Hopf 等整理闭曲面整体形式 $\iint K\mathrm{d}A=2\pi\chi(M)$；1944 年陈省身把内蕴证明推广到一般闭黎曼流形。
+  \item 根因：局部曲率沿区域积分后与边界偏转配对，最终被拓扑不变量锁定；局部微分量与整体拓扑量通过一条等式连接，使整体几何有了明确目标。
+  \item 可迁移教训：局部公式的累积可以产生全局约束；寻找「局部量积分等于整体不变量」的等式，是微分几何连接拓扑的基本范式。反过来，整体不变量不约束逐点读数，只锁定总量。
 \end{itemize}

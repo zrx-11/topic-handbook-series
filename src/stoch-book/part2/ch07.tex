@@ -1,61 +1,132 @@
 % @part2 @ch7  《随机过程》第 7 章（部二）
-\chapter{TODO 第 7 章标题}
-\markboth{第 7 章\quad TODO 页眉标题}{第 7 章\quad TODO 页眉标题}
+\chapter{1951：Itô 随机积分与引理}
+\markboth{第 7 章\quad Itô 随机积分与引理}{第 7 章\quad Itô 随机积分与引理}
 
-TODO 引言：2–4 句，交代本章要解的问题与代价。
+布朗轨道连续却处处不可微，普通黎曼–斯蒂尔杰斯积分没法沿它定义。Kiyoshi Itô 在 1940 至 1950 年代构造出沿布朗运动轨道的随机积分，并给出函数沿扩散轨道的微分法则，即\textbf{Itô 引理}。本章说明普通积分为何失效、随机积分怎样用阶梯逼近构造，以及引理中的二次变差项从何而来；代价是积分取左端值，微积分链式法则要补上二阶项。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{普通积分为何失效}
 
-\section{TODO 第二节}
-TODO 正文。
+黎曼积分要求被积轨道足够光滑，能按分割求和并取极限。布朗轨道的二次变差不为零（第 4 章 $[B]_t=t$），而普通光滑函数二次变差趋于零；沿布朗轨道作乘积求和时，分割加密不收敛到普通积分结果。差商发散、振荡反复，使轨道不构成有界变差函数，斯蒂尔杰斯积分的前提不成立。
+
+可行的出路是不把 $dB_t$ 当普通微分，而在均方意义下构造积分：先对阶梯被积函数定义有限和，再按 $L^2$ 极限推广到一类可积过程。被积函数必须是\textbf{可料}（predictable）的，即在每个分割点只使用此前已知信息，不能偷看区间末端的布朗增量。
+
+随机积分的对象是过程与过程相乘：被积过程 $H_t$ 与布朗增量 $dB_t$ 配对。积分结果仍是过程，其期望与鞅结构由构造保证。
+
+\section{Itô 积分的构造}
+
+对阶梯被积函数 $H$ 在分段点 $t_k$ 之间取常数 $H_{t_{k-1}}$，定义
+\[
+\int_0^t H_s\,\mathrm{d}B_s
+=\sum_{k}H_{t_{k-1}}\bigl(B_{t_k}-B_{t_{k-1}}\bigr).
+\]
+求和取分割左端值，这是 Itô 积分与其他随机积分约定的差别。满足可积平方条件的一般被积函数，由阶梯函数在 $L^2$ 中逼近得到积分极限。
+
+构造得到的随机积分是鞅：在过滤下条件期望不变，方差等于被积函数平方的时间积分，
+\[
+\mathbb{E}\Bigl[\Bigl(\int_0^t H_s\,\mathrm{d}B_s\Bigr)^2\Bigr]
+=\mathbb{E}\Bigl[\int_0^t H_s^2\,\mathrm{d}s\Bigr].
+\]
+这条等距关系把随机积分的方差折算成轨道平方的时间积分，是构造 $L^2$ 完备性的根据。
+
+被积过程可料、平方可积两条边界要写清：不可料的被积函数可能使用末端信息，积分不再是鞅；平方不可积时 $L^2$ 极限不存在，要换更弱的积分约定。
+
+\section{Itô 引理}
+
+设 $f(t,x)$ 关于 $t$ 可导、关于 $x$ 二阶可导，$X_t=B_t$ 为布朗运动。\textbf{Itô 引理}（Itô's lemma）给出
+\[
+\mathrm{d}f(t,B_t)
+=\frac{\partial f}{\partial t}\,\mathrm{d}t
++\frac{\partial f}{\partial x}\,\mathrm{d}B_t
++\frac12\frac{\partial^2 f}{\partial x^2}\,\mathrm{d}[B]_t.
+\]
+因 $[B]_t=t$，末项为 $\tfrac12 f_{xx}\,\mathrm{d}t$。普通链式法则只含前两项；多出的二阶项来自布朗轨道非零的二次变差。
+
+取 $f(x)=x^2$，得
+\[
+\mathrm{d}(B_t^2)=2B_t\,\mathrm{d}B_t+\mathrm{d}t,
+\]
+积分形式 $B_t^2=2\int_0^t B_s\,\mathrm{d}B_s+t$，从而
+\[
+\int_0^t B_s\,\mathrm{d}B_s=\frac{B_t^2-t}{2}.
+\]
+右端减去 $t/2$ 这一项正是二阶变差修正；普通微积分会给出 $B_t^2/2$，与随机积分结果差 $t/2$。
+
+引理推广到一般扩散过程 $X_t$ 后，是写随机微分方程与求扩散期望的基本工具，第 8 章接着使用。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{Itô 积分在均方意义下沿布朗轨道构造，引理补上二次变差二阶项}
+\textbf{布朗轨道不是有界变差函数}：普通斯蒂尔杰斯积分前提不成立。
+\textbf{阶梯和取分割左端}：可料被积函数只用此前信息，$L^2$ 极限推广到一般过程。
+\textbf{积分是鞅且满足等距}：方差等于被积平方的时间积分期望。
+\textbf{Itô 引理含二阶项}：$\tfrac12 f_{xx}\,\mathrm{d}[B]_t$，来自非零二次变差。
+\textbf{典型例 $B_t^2$}：$\int B\,\mathrm{d}B=(B_t^2-t)/2$，修正项 $t/2$ 不能省略。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：积分 $\int_0^t B_s\,\mathrm{d}B_s$}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+取 $t=1$，布朗运动 $B_0=0$。由 Itô 引理，
+\[
+\int_0^1 B_s\,\mathrm{d}B_s=\frac{B_1^2-1}{2}.
+\]
+口径写明：标准布朗运动，被积函数为 $B_s$ 本身，积分区间 $[0,1]$；结果是随机变量，不是确定数。$B_1\sim N(0,1)$，故 $B_1^2$ 期望为 1，积分期望为 $(1-1)/2=0$，符合鞅的零期望。积分方差由等距关系：
+\[
+\mathbb{E}\Bigl[\Bigl(\int_0^1 B_s\,\mathrm{d}B_s\Bigr)^2\Bigr]
+=\mathbb{E}\Bigl[\int_0^1 B_s^2\,\mathrm{d}s\Bigr]
+=\int_0^1\mathbb{E}[B_s^2]\,\mathrm{d}s
+=\int_0^1 s\,\mathrm{d}s=\frac12.
+\]
+
+对照普通微积分：$\int x\,\mathrm{d}x=x^2/2$，这里结果为 $(B_1^2-1)/2$，差额 $-1/2$ 来自二次变差。若取被积函数为常数 1，$\int_0^t 1\,\mathrm{d}B_s=B_t$，无二阶修正。
+
+\section{深入：积分约定与可积边界}
+
+左端取值是 Itô 约定；另一种对称中点约定得到 Stratonovich 积分，链式法则接近普通形式，但不再保持鞅性质。两种积分通过漂移修正互相转换，选用哪种取决于模型需求：金融与滤波多用 Itô，几何对称场合可用 Stratonovich。本书只按 Itô 口径叙述。
+
+被积过程的可料条件防止前视：在 $[t_{k-1},t_k)$ 上取值不能依赖 $B_{t_k}-B_{t_{k-1}}$。违反可料性的有限和可能不再是鞅，等距关系也失效。平方可积是 $L^2$ 构造的边界，弱于 $L^2$ 的积分需要局部化或更弱收敛。
+
+Itô 引理要求函数二阶光滑；粗糙函数或跳过程要换用更一般的半鞅公式。带跳过程的二次变差含跳跃平方项，扩散二阶项与跳跃项分开处理，本书不展开。
 
 \section{史料注：三处细节}
-\noindent\textbf{一、TODO 年份 / 人名 / 文献。}TODO 注记。
-\noindent\textbf{二、TODO 年份 / 人名 / 文献。}TODO 注记。
-\noindent\textbf{三、TODO 年份 / 人名 / 文献。}TODO 注记。
+
+\noindent\textbf{一、Itô 1944 年随机积分论文。}Kiyoshi Itô 1944 年在 Proceedings of the Imperial Academy 发表随机积分相关论文，给出沿布朗运动的积分构造；1951 年他在 Memoirs of the Faculty of Engineering, Kyoto University 发表《On Stochastic Processes》，系统整理过程与随机微分。卷期页码部分待核。
+
+\noindent\textbf{二、二次变差的早期认识。}Lévy 在 1930 年代研究布朗轨道的变差与徘徊；二次变差作为积分标尺的作用，在 Itô 积分框架中被明确使用。Lévy 与 Itô 工作的直接传承关系，正文列待核。
+
+\noindent\textbf{三、积分约定的后续分支。}Stratonovich 1960 年代提出对称中点积分；两种积分的转换公式后来成为扩散建模的常用工具。具体发表年份以随机过程史料为准。
 
 \section{格局判断}
-TODO 一段判断，标明是判断，不做趋势预言。
+
+从 1950 年代的数学条件看，随机积分能成立，靠的是公理化鞅与 $L^2$ 完备性已经齐备；Itô 的关键选择是取左端值、放弃普通链式法则，换来鞅性质与等距关系。本书判断：二次变差二阶项不是技术修饰，而是扩散轨道粗糙性的直接记账；省略它的模型会在期望与方差上系统偏误。历史上积分构造先于引理推广，引理先于扩散方程的大规模应用，顺序不应颠倒。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「随机积分就是沿曲线的普通积分」。}布朗轨道无有界变差，普通积分不收敛；Itô 积分是均方极限，被积与轨道都是随机过程。分割加密时乘积和的行为与光滑曲线不同。
+
+\noindent\textbf{二、「链式法则对 $B_t$ 照常成立」。}普通链式法则缺二阶项；$f(B_t)$ 的微分含 $\tfrac12 f_{xx}\,\mathrm{d}t$。忽略二次变差会把 $\int B\,\mathrm{d}B$ 错写成 $B_t^2/2$。
+
+\noindent\textbf{三、「被积函数可以用区间末端值」。}可料性要求左端信息；用末端值构造的积分不是鞅，等距关系不成立。积分约定与信息结构绑在一起，不是纯粹记号选择。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出阶梯被积函数的 Itô 有限和，并说明为何取分割左端。提示：可料性不使用末端增量。
+  \item 用等距关系计算 $\int_0^t 1\,\mathrm{d}B_s$ 的方差。提示：被积平方为 1，时间积分等于 $t$。
+  \item 对 $f(x)=x^2$ 写出 Itô 微分等式，并解出 $\int B\,\mathrm{d}B$。提示：$\mathrm{d}(B^2)=2B\,\mathrm{d}B+\mathrm{d}t$。
+  \item 说明 Itô 积分为何是鞅，引用条件期望与左端取值。提示：增量与左端已知信息独立。
+  \item 比较 Itô 与 Stratonovich 约定的取舍，各写一条。提示：鞅性质 vs 链式法则形式。
 \end{enumerate}
 
 \section{在本册里的落点}
+
 \begin{center}
 \begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
 \toprule
 \theadrow
 \textbf{本部节} & \textbf{部一节} & \textbf{需要什么}\\
 \midrule
-7.1TODO 本部节标题 & 部一 1.1TODO 节标题 & TODO 承接什么\\
-7.2TODO 本部节标题 & 部一 2.1TODO 节标题 & TODO 承接什么\\
+7.1 普通积分失效 & 部一 8.1 简单随机游走 & 离散游走的格点逼近是连续积分的离散原型\\
+7.2 Itô 积分构造 & 部一 6.1 鞅的定义 & 积分结果为鞅，条件期望不变是构造目标之一\\
+7.3 Itô 引理 & 部一 1.2 样本轨道与有限维分布 & 轨道二次变差性质决定引理二阶项是否存在\\
 \bottomrule
 \end{tabular}
 \end{center}

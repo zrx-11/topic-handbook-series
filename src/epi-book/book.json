@@ -4,20 +4,13 @@
   "subtitle": "一部从传染数到干预评估的方法史",
   "category": "科学与方法",
   "group": "new",
-  "chapters": 19,
+  "chapters": 30,
   "parts": 2,
-  "positioning": "在人群中测量病因与传播：从率与标准化、队列与病例对照、传染数与 SIR、混杂与因果推断，到监测与干预评估。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "order": 73,
-  "name": "流行病学",
-  "sub": "疾病在人群中的数与因",
-  "boundary": {
-    "with": [
-      "统计",
-      "生物学"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 93,
+    "bookmarks": 198,
+    "cjk_chars": 57624
+  },
+  "src_hash": "891b906b53a87ed884711263971b49d5739912e4ab5d794e3c4fd77ffa59af32"
 }

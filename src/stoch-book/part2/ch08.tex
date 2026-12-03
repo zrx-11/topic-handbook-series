@@ -1,61 +1,123 @@
 % @part2 @ch8  《随机过程》第 8 章（部二）
-\chapter{TODO 第 8 章标题}
-\markboth{第 8 章\quad TODO 页眉标题}{第 8 章\quad TODO 页眉标题}
+\chapter{扩散过程与随机微分方程}
+\markboth{第 8 章\quad 扩散过程与 SDE}{第 8 章\quad 扩散过程与 SDE}
 
-TODO 引言：2–4 句，交代本章要解的问题与代价。
+布朗运动是纯波动的基准过程；现实模型还要叠加定向漂移与状态相关的波动强度。\textbf{扩散过程}用随机微分方程写出「确定性漂移加随机扩散」的组合，Itô 引理是求解与变换的工具。本章给出方程形式、密度演化方程与几何布朗运动；代价是方程的存在唯一性依赖系数条件，金融模型的经验有效性不在数学定理保证范围内。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{随机微分方程}
 
-\section{TODO 第二节}
-TODO 正文。
+扩散过程 $\{X_t\}$ 满足\textbf{随机微分方程}（SDE）
+\[
+\mathrm{d}X_t=\mu(X_t,t)\,\mathrm{d}t+\sigma(X_t,t)\,\mathrm{d}B_t.
+\]
+$\mu$ 称为\textbf{漂移系数}（drift），记录平均方向；$\sigma$ 称为\textbf{扩散系数}（diffusion），记录波动强度。方程读作积分形式 $X_t=X_0+\int\mu\,\mathrm{d}s+\int\sigma\,\mathrm{d}B_s$，后一项是第 7 章的 Itô 积分。
+
+常系数情形 $\mu,\sigma$ 为常数时，解为带漂移布朗运动 $X_t=X_0+\mu t+\sigma B_t$，增量正态、轨道连续。系数依赖状态时，解一般不是正态过程；漂移把轨道推离或拉回当前位置，扩散项随状态改变波动幅度。
+
+存在唯一性要求系数满足线性增长与 Lipschitz 条件：系数增长不能过快，状态改变时系数不能陡变。条件不满足时可能出现多解、爆炸或轨道不连续，须逐条核对。
+
+\section{密度演化：Fokker–Planck 方程}
+
+若 $X_t$ 在时刻 $t$ 的密度为 $p(x,t)$，漂移 $\mu(x)$、扩散 $\sigma(x)$ 不显含时间，则密度满足\textbf{Fokker–Planck 方程}（亦称前向 Kolmogorov 方程）
+\[
+\frac{\partial p}{\partial t}
+=-\frac{\partial}{\partial x}\bigl(\mu(x)p\bigr)
++\frac12\frac{\partial^2}{\partial x^2}\bigl(\sigma(x)^2 p\bigr).
+\]
+第一项是漂移引起的密度搬运，第二项是扩散引起的展宽。方程描述分布随时间的演化，与轨道层面的 SDE 互为两种视角：一个看单条轨道，一个看整体密度。
+
+平稳密度对应 $\partial p/\partial t=0$，即漂移与扩散达到平衡；这是第 5 章平稳分布在连续状态的对应物。漂移为零、扩散常数的情形，密度按正态方式展宽，方差随时间线性增长。
+
+向后方程从给定终值倒推期望函数，生成元作用在状态函数上；两类方程在扩散理论中配对出现，本书只列前向形式。
+
+\section{几何布朗运动}
+
+\textbf{几何布朗运动}（geometric Brownian motion）满足
+\[
+\mathrm{d}S_t=\mu S_t\,\mathrm{d}t+\sigma S_t\,\mathrm{d}B_t,
+\]
+漂移与扩散都正比于当前水平。用 Itô 引理对 $\log S_t$ 求解，得
+\[
+S_t=S_0\exp\Bigl(\bigl(\mu-\tfrac12\sigma^2\bigr)t+\sigma B_t\Bigr),
+\]
+对数收益服从正态分布，价格保持非负，缓解了第 1 章 Bachelier 模型取负值的缺陷。其期望
+\[
+\mathbb{E}[S_t]=S_0 e^{\mu t},
+\]
+而中位水平按 $\mu-\sigma^2/2$ 漂移；对数漂移项中的 $-\sigma^2/2$ 来自二次变差修正。
+
+这一过程是金融价格模型的常用起点。公开文献中 Black 与 Scholes 1973 年发表期权定价模型，Merton 同年给出相关论证；模型假设包括常数漂移与波动、连续交易、对数收益正态等。模型在实际市场中的拟合程度、参数稳定性与危机时段表现，属经验与评审问题，本书标注「未评审」，不在这里下结论。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{SDE 把漂移与扩散分开记账，密度由 Fokker–Planck 演化}
+\textbf{方程形式为漂移加扩散}：$\mathrm{d}X=\mu\,\mathrm{d}t+\sigma\,\mathrm{d}B$，后项为 Itô 积分。
+\textbf{存在唯一性靠系数条件}：线性增长与 Lipschitz 是标准前提，失效则可能多解或爆炸。
+\textbf{Fokker–Planck 描述密度}：漂移搬运密度，扩散展宽分布，平稳密度对应时间导数为零。
+\textbf{几何布朗运动价格非负}：解为指数形式，对数收益正态，期望按 $e^{\mu t}$ 增长。
+\textbf{模型有效性是经验问题}：数学定理保证解的性质，不保证现实市场拟合。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：几何布朗运动的期望与对数漂移}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+设 $S_0=100$，漂移 $\mu=0.08$（每年），波动 $\sigma=0.20$（每年），区间 $t=1$ 年。由解式，
+\[
+S_1=100\exp\bigl((0.08-0.5\times0.04)\times1+0.20B_1\bigr)
+=100\exp(0.06+0.20B_1).
+\]
+
+口径写明：几何布朗运动，年尺度，参数常数，不跳空、不停牌；$B_1\sim N(0,1)$。期望 $\mathbb{E}[S_1]=100 e^{0.08}\approx108.33$；对数中位漂移为 $0.06$，即去掉扩散修正后的对数增长率。对数收益 $\log(S_1/S_0)\sim N(0.06,0.04)$，标准差 $0.20$。
+
+对照纯带漂移布朗运动：其取值可为负，期望为 $S_0+\mu t$；几何形式把变化率写成相对水平，价格恒正。参数 $\sigma$ 增大时，对数中位漂移被 $-\sigma^2/2$ 拉低，但价格期望仍按 $\mu$ 增长，两者口径不同，不能混用。
+
+\section{深入：系数条件与模型边界}
+
+扩散系数为零退化为常微分方程；漂移为零退化为纯扩散。系数状态依赖过强时，例如扩散在某些状态消失或爆炸，解的行为改变，需要分段处理。跳过程不能被扩散方程描述：价格跳跃、故障突变属于带跳半鞅结构，要用计数过程与跳 SDE。
+
+Fokker–Planck 方程的求解依赖初值密度与边界条件；无界域上密度归一化、平稳分布是否存在，要结合漂移回复力判断。均值回复模型（漂移把状态拉回长期水平）与无界漂移模型的长期行为差别很大，第 11 章遍历结论在扩散情形对应回复条件。
+
+应用层面，参数 $\mu,\sigma$ 通常由历史样本估计，估计误差与参数时变性不在 SDE 推导内；把常数参数模型套到结构变化的市场上，偏差需另行评估。
 
 \section{史料注：三处细节}
-\noindent\textbf{一、TODO 年份 / 人名 / 文献。}TODO 注记。
-\noindent\textbf{二、TODO 年份 / 人名 / 文献。}TODO 注记。
-\noindent\textbf{三、TODO 年份 / 人名 / 文献。}TODO 注记。
+
+\noindent\textbf{一、Fokker 与 Planck 的扩散方程。}Adriaan Fokker 1914 年在博士论文中研究辐射场中粒子的概率分布演化；Max Planck 1917 年整理相关密度方程。方程后称 Fokker–Planck 方程，连续时间概率密度的前向方程由此成形。
+
+\noindent\textbf{二、Black–Scholes 模型。}Fischer Black 与 Myron Scholes 1973 年在 Journal of Political Economy 发表期权定价论文；Robert Merton 同年发表相关定价论证。几何布朗运动是该模型的价格假设基础。
+
+\noindent\textbf{三、扩散过程的一般理论。}Kolmogorov 1931 年的连续时间过程方程论文为扩散理论提供前向后向框架；Itô 积分（第 7 章）使 SDE 的严格求解成为可能。各文献具体卷期页码，部分待核。
 
 \section{格局判断}
-TODO 一段判断，标明是判断，不做趋势预言。
+
+从理论结构看，扩散过程把第 4 章的纯布朗波动与确定性动力方程合并到同一框架：漂移来自常微分方程一侧，扩散来自随机积分一侧。本书判断：SDE 的价值是用两个系数分离「方向」与「幅度」，使密度演化与轨道模拟都能落地；代价是系数条件与模型假设必须逐条写明，现实拟合不能由存在唯一性定理担保。1973 年定价模型是这套工具的著名应用，但其经验表现属于评审议题，本书只记录公开发表这一事实。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「SDE 的解是普通可导函数」。}解轨道含布朗积分项，连续但不可微；$\mathrm{d}B_t$ 不是普通微分。把 SDE 当常微分方程求导，会漏掉随机项。
+
+\noindent\textbf{二、「几何布朗运动的对数增长率就是 $\mu$」。}对数中位漂移是 $\mu-\sigma^2/2$，$\mu$ 是价格期望增长率；二次变差修正使两者相差扩散项。对比对数收益与价格期望时必须分清口径。
+
+\noindent\textbf{三、「扩散模型可以描述价格跳空」。}扩散轨道连续，跳跃须用带跳模型；故障、突发公告导致的跳变不在 SDE 连续结构内，强行扩散拟合会低估尾部风险。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出常系数 SDE 的解，并说明增量分布。提示：$X_t=X_0+\mu t+\sigma B_t$，增量正态。
+  \item 写出 Fokker–Planck 方程两项，分别说明漂移与扩散的作用。提示：一为密度搬运一阶导，一为展宽二阶导。
+  \item 对 $S_0=50$、$\mu=0.10$、$\sigma=0.30$、$t=1$，写出 $\mathbb{E}[S_1]$ 与对数收益分布参数。提示：期望 $50e^{0.10}$，对数均值 $\mu-\sigma^2/2$。
+  \item 说明几何布朗运动为何保持价格非负，对照 Bachelier 线性模型的缺陷。提示：解为指数函数，线性模型可取负。
+  \item 列出 SDE 存在唯一性的两条系数条件，并举一个失效可能导致爆炸的例子。提示：线性增长、Lipschitz；扩散增长过快。
 \end{enumerate}
 
 \section{在本册里的落点}
+
 \begin{center}
 \begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
 \toprule
 \theadrow
 \textbf{本部节} & \textbf{部一节} & \textbf{需要什么}\\
 \midrule
-8.1TODO 本部节标题 & 部一 1.1TODO 节标题 & TODO 承接什么\\
-8.2TODO 本部节标题 & 部一 2.1TODO 节标题 & TODO 承接什么\\
+8.1 随机微分方程 & 部一 1.3 时间参数：离散与连续 & 连续时间框架与 Itô 积分是 SDE 的书写基础\\
+8.2 密度演化方程 & 部一 5.1 平稳分布方程 & 连续状态平稳密度与离散平稳分布方程相互对照\\
+8.3 几何布朗运动 & 部一 8.2 赌徒破产 & 边界命中与价格路径问题在扩散模型中另解\\
 \bottomrule
 \end{tabular}
 \end{center}

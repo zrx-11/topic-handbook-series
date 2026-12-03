@@ -1,42 +1,104 @@
-% @part1 @ch6  《微分几何》第 6 章
-\chapter{TODO 第 6 章标题}
-\markboth{第 6 章\quad TODO 页眉标题}{第 6 章\quad TODO 页眉标题}
+% @part1 @ch06  《微分几何》第 6 章
+\chapter{联络与协变导数：把方向导数投影回曲面}
+\markboth{第 6 章\quad 联络与协变导数}{第 6 章\quad 联络与协变导数}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+曲面上比较两个相邻点的向量，不能直接在欧氏空间里作差：差出来的向量一般离开切平面。这一章把欧氏方向导数投影回切平面，得到曲面上的协变导数，再用 Christoffel 符号把它写成坐标分量的方程。代价是联络的定义需要选定「投影回切平面」的规则，不同投影给出不同的联络。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{曲面上向量场的方向导数}
 
-\section{TODO 第二节}
-TODO 正文。
+设曲面上有一个切向量场 $\boldsymbol w$，在坐标基下写成
+\[
+\boldsymbol w=w^1\boldsymbol r_u+w^2\boldsymbol r_v.
+\]
+沿曲面上一个方向把 $\boldsymbol w$ 移动一点，在 $\mathbb{R}^3$ 中直接对坐标求偏导，得到欧氏方向导数 $D_{\boldsymbol x}\boldsymbol w$。这个导数可能含有垂直于切平面的分量；曲面自身只承认切平面内的变化，于是把法向分量去掉，只保留切向投影。
+
+\textbf{协变导数}（covariant derivative）记作 $\nabla_{\boldsymbol x}\boldsymbol w$，定义为欧氏方向导数在切平面上的正交投影。它仍是曲面上的切向量场，回答「向量场沿曲面方向怎么变」。法向分量被丢掉，正是联络区别于欧氏导数的地方；丢掉哪一部分，由曲面在该点的切平面决定。
+
+\section{Christoffel 符号}
+
+在坐标基下，协变导数对基向量自身的作用可以展开。记度量张量分量
+\[
+g_{11}=E,\quad g_{12}=g_{21}=F,\quad g_{22}=G,
+\]
+其逆矩阵记 $g^{ij}$。定义\textbf{Christoffel 符号}（Christoffel symbols）
+\[
+\Gamma^{k}_{ij}=\frac12 g^{kl}\left(\partial_i g_{jl}+\partial_j g_{il}-\partial_l g_{ij}\right).
+\]
+下标 $i,j$ 是求导方向与被导基向量，上标 $k$ 是展开分量。联络对基向量的作用为
+\[
+\nabla_{\partial_i}\partial_j=\Gamma^{k}_{ij}\partial_k.
+\]
+对一般向量场 $\boldsymbol w=w^j\partial_j$，协变导数的分量写成
+\[
+(\nabla_{\partial_i}\boldsymbol w)^k=\partial_i w^k+\Gamma^{k}_{ij}w^j.
+\]
+第一项是分量本身的偏导，第二项记录基向量沿曲面移动时发生的转动；两项合起来才是曲面上良定义的导数。
+
+Christoffel 符号不是张量：它在坐标变换下带非齐次项，数值随参数选择改变。但由它组成的协变导数是几何对象，不随坐标变。这一「符号本身非张量、联络是几何对象」的分层，是第 3 章第一基本形式之后第二层可计算结构。
+
+\section{联络的几何含义}
+
+联络（connection）是规定「相邻点之间如何平移与比较切向量」的一套规则。有了联络，才能谈向量场沿曲线的变化、切向量的平行移动（部二第 4 章展开），以及曲面上曲线的测地曲率。本章用的是由度量诱导的联络，即 Levi-Civita 联络，它满足两个条件：与度量相容（内积沿平移不变），且为无挠联络（坐标基次序交换对称）。
+
+联络不依赖第二基本形式。两个等距曲面第一基本形式相同，联络方程在对应坐标下也相同；曲面在空间里弯向哪一侧，不进入 Christoffel 符号的计算。这使得联络成为内蕴结构的一部分：只在曲面自身的度量上就能定义，不必回到 $\mathbb{R}^3$ 观察嵌入。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{协变导数是欧氏导数在切平面上的投影，Christoffel 符号把投影规则写成分量}
+\textbf{欧氏方向导数一般离开切平面}：法向分量不属于曲面，必须先投影回切平面。
+\textbf{协变导数 $\nabla_{\boldsymbol x}\boldsymbol w$ 仍是切向量场}：它只记录切向部分的变化率。
+\textbf{Christoffel 符号由度量张量及其偏导组成}：$\Gamma^{k}_{ij}=\tfrac12 g^{kl}(\partial_i g_{jl}+\partial_j g_{il}-\partial_l g_{ij})$。
+\textbf{联络对基向量的作用由符号表出}：$\nabla_{\partial_i}\partial_j=\Gamma^{k}_{ij}\partial_k$。
+\textbf{Christoffel 符号本身不是张量}：随坐标变换带非齐次项，协变导数却是几何对象。
+\textbf{度量联络与度量相容且无挠}：本章使用的 Levi-Civita 联络由第一基本形式唯一确定。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：平面与球面上的 Christoffel 符号}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+先看平面 $\boldsymbol r(u,v)=(u,v,0)$。度量为 $g_{11}=1,g_{12}=0,g_{22}=1$，全为常数，各偏导为零，因此全部
+\[
+\Gamma^{k}_{ij}=0.
+\]
+协变导数退化为普通偏导，平面上基向量不随位置转动。
+
+再取正交网下的球面局部参数，$E=R^2\cos^2v$，$F=0$，$G=R^2$。按 Christoffel 公式算得
+\[
+\Gamma^{1}_{11}=0,\quad
+\Gamma^{1}_{12}=\frac{E_v}{2E}=-\tan v,\quad
+\Gamma^{2}_{11}=-\frac{E_v}{2G}=\frac{\cos v\sin v}{R^2},
+\]
+\[
+\Gamma^{1}_{22}=0,\quad
+\Gamma^{2}_{12}=0,\quad
+\Gamma^{2}_{22}=0.
+\]
+口径：参数取 $u\in[0,2\pi)$、$v\in(-\pi/2,\pi/2)$，$F=0$ 为正交网；$R=1$ 时 $\Gamma^{2}_{11}=\cos v\sin v$。对照平面 $\Gamma\equiv0$，球面的非零符号反映经线、纬线的切向在球面上转动；这些转动只由 $E,G$ 的变化算出，没有调用法向量。
+
+取 $R=1$、$v=\pi/4$ 代入，$\Gamma^{1}_{12}=-1$，$\Gamma^{2}_{11}=1/2$；平面上对应位置这些符号全为零。对照可见，非零符号的大小随纬度与半径变化，$R$ 越大符号整体越小，度量局部越接近平面。
+
+\section{深入：联络的选择、非张量性与退化边界}
+
+由度量诱导的 Levi-Civita 联络在无挠与度量相容两条约束下唯一确定；若放弃其中一条，同一度量可以配上别的联络，协变导数读数随之改变。本书默认使用 Levi-Civita 联络，后文联络公理化之后更一般的联络概念。
+
+Christoffel 符号的非张量性是常见困惑来源。张量在坐标变换下齐次变换，符号却多出一项二阶导数项；所以不能问「Christoffel 符号的内蕴值是多少」，只能在指定坐标下写出分量。协变导数不同：它是投影规则给出的几何向量，换坐标后分量按向量规则变换。计算时不要把符号与联络混为一谈。
+
+联络公式要求度量分量足够光滑（至少一阶偏导存在），参数片正则。在坐标网退化、$g$ 矩阵奇异处，逆 $g^{ij}$ 不存在，Christoffel 符号无法定义；孤立退化点要换参数片。另外，投影回切平面的操作依赖曲面的局部嵌入，高维流形上没有现成的外围空间可投影，联络必须用公理定义，这一步在后文流形推广与联络公理化部分分别处理。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「Christoffel 符号是一种曲率」。}符号记录基向量的坐标转动，是联络系数；曲率由联络的不可交换性（曲率张量）导出，比符号高一层。平面符号全零，但符号非零的曲面不一定高斯曲率非零，圆柱面即是反例。
+
+\noindent\textbf{二、「协变导数就是普通偏导数」。}普通偏导把基向量当固定方向，曲面上基向量随点转动；协变导数含 Christoffel 修正项。在弯曲曲面上直接偏导，得到的差向量一般不是切向量。
+
+\noindent\textbf{三、「换一套参数，Christoffel 符号的值不变」。}符号随坐标非齐次变换，数值一般改变；不变的是联络作为比较规则。判断一个量是否内蕴，要看它对应的几何对象，而不是某套坐标下的符号分量。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 平面度量 $g_{11}=1,g_{12}=0,g_{22}=1$，验证所有 Christoffel 符号为零。提示：度量分量为常数，偏导项全消。
+  \item 写出正交网 $F=0$ 下 $\Gamma^{1}_{12}=E_v/(2E)$ 的推导要点。提示：逆矩阵 $g^{11}=1/E,g^{22}=1/G$，代入定义式取 $i=1,j=2,k=1$。
+  \item 说明协变导数为何仍是切向量场：投影操作丢掉了哪个分量。提示：欧氏导数分解为切向与法向，只保留切向投影。
+  \item 解释 Christoffel 符号为何不是张量：坐标变换时多出哪一类项。提示：基向量偏导含新坐标对旧坐标的二阶导数。
+  \item 度量联络的「与度量相容」指内积沿联络不变，写出 $\boldsymbol u\cdot\boldsymbol v$ 沿方向求导后应满足的等式。提示：$\nabla(\boldsymbol u\cdot\boldsymbol v)=(\nabla\boldsymbol u)\cdot\boldsymbol v+\boldsymbol u\cdot(\nabla\boldsymbol v)$。
 \end{enumerate}
 
 \needspace{15\baselineskip}

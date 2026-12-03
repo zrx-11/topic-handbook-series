@@ -5,7 +5,7 @@
     "data/pdf-links.json",
     "data/interref.json"
   ],
-  "count": 72,
+  "count": 81,
   "books": [
     {
       "order": "00-1",
@@ -220,9 +220,7 @@
       "pages": 73,
       "bookmarks": 189,
       "positioning": "从插线的电子管机器，到封装里的加速器",
-      "deps": [
-        "lang-book"
-      ],
+      "deps": [],
       "src_hash": "ad353a49f77117e73cedfc84799e350838131a557e226b8320469a74b43a07c1",
       "cjk_chars": 30629
     },
@@ -240,8 +238,7 @@
       "bookmarks": 189,
       "positioning": "从占满房间的一台机器，到桌面、机房与机柜",
       "deps": [
-        "cpu-book",
-        "logic-book"
+        "cpu-book"
       ],
       "src_hash": "a4b98661ad6f16bb3f016bf5c2e94a1d8bc7bb321c34d32e751643388a5aabbf",
       "cjk_chars": 36616
@@ -377,10 +374,7 @@
       "pages": 75,
       "bookmarks": 186,
       "positioning": "从一张系数表，到硅片上的矩阵乘指令",
-      "deps": [
-        "conv-book",
-        "cpu-book"
-      ],
+      "deps": [],
       "src_hash": "0b7335897d197b6e34f0915a090a9a4e7cd56035f3f802316ba5e1d4dcb00185",
       "cjk_chars": 26596
     },
@@ -398,9 +392,7 @@
       "bookmarks": 180,
       "positioning": "从赌桌上的分注，到测度公理，再到机器上的采样",
       "deps": [
-        "index-book",
-        "info-book",
-        "model-book"
+        "index-book"
       ],
       "src_hash": "d52617470aa37b284b3010c65184a9e84d7a092a31997ed51ee37f299c8f1782",
       "cjk_chars": 25957
@@ -443,8 +435,7 @@
       "deps": [
         "matrix-book",
         "model-book",
-        "nonlinear-book",
-        "prob-book"
+        "nonlinear-book"
       ],
       "src_hash": "a66e52138309414369634dc0ca69ce68a19acf36705a2b67b42fb838c2765a1e",
       "cjk_chars": 23716
@@ -463,7 +454,6 @@
       "bookmarks": 189,
       "positioning": "从把自然写成方程，到把方法本身做成制度",
       "deps": [
-        "measure-book",
         "model-book"
       ],
       "src_hash": "8b5ce619f9007fd8e06131f38e4aa6d1802092e79cba69ec249f37279e478105",
@@ -541,9 +531,7 @@
       "bookmarks": 191,
       "positioning": "从关联佯谬，到逻辑比特与有限边界",
       "deps": [
-        "info-book",
-        "logic-book",
-        "matrix-book"
+        "logic-book"
       ],
       "src_hash": "a4484dc8edfab0744b43677036f5bc2ee92ec9a3f0dcb7d87dedef56b9b37024",
       "cjk_chars": 29129
@@ -562,8 +550,6 @@
       "bookmarks": 190,
       "positioning": "从追问什么存在，到把世界切成可计算的类",
       "deps": [
-        "logic-book",
-        "method-book",
         "sign-book"
       ],
       "src_hash": "a86e72ff53cc99fe0b4422455594f4e32e04f36998d685c4d5f127a488f1b032",
@@ -624,7 +610,6 @@
       "bookmarks": 184,
       "positioning": "从三段论，到机器思维之争",
       "deps": [
-        "ontology-book",
         "sign-book",
         "tool-book"
       ],
@@ -645,8 +630,6 @@
       "bookmarks": 205,
       "positioning": "系统为什么自信地生成不存在的东西，人为什么把它当真",
       "deps": [
-        "index-book",
-        "prob-book",
         "think-book"
       ],
       "src_hash": "5beaf8f19db6528b72c8084d273441d680c6e7c8457fc9fdf4c65f9d15d7152e",
@@ -667,8 +650,6 @@
       "positioning": "从数词表上的条件概率，到用算力与对齐换来的系统",
       "deps": [
         "halluc-book",
-        "index-book",
-        "matrix-book",
         "sys-book",
         "think-book"
       ],
@@ -711,9 +692,7 @@
       "bookmarks": 180,
       "positioning": "从编译器把源码翻成机器码，到只管说想要什么",
       "deps": [
-        "agent-book",
-        "lang-book",
-        "method-book"
+        "agent-book"
       ],
       "src_hash": "01cfd5b88dd41ec78759af8ae1925b25f8ffc7f5afea504a9308f5bdeb014d4c",
       "cjk_chars": 42182
@@ -1009,9 +988,7 @@
       "pages": 101,
       "bookmarks": 220,
       "positioning": "",
-      "deps": [
-        "crypto-book"
-      ],
+      "deps": [],
       "src_hash": "5aa7ac63a4fa231a53599a6a6a189fdc7acc8f8183594f6be8b3f8bfd7b9a00f",
       "cjk_chars": 50059
     },
@@ -1089,8 +1066,7 @@
       "bookmarks": 200,
       "positioning": "",
       "deps": [
-        "combgraph-book",
-        "logic-book"
+        "combgraph-book"
       ],
       "src_hash": "ffe38f39053bd84e507b972beb1c19037b1c5d6fc9163de1ed7e1a27a09a2443",
       "cjk_chars": 19307
@@ -1403,6 +1379,159 @@
       "deps": [],
       "src_hash": "dd075a6aa7eb3aafca779afd372a46e3bd9f5742b75322b51bdca41ad26a6e34",
       "cjk_chars": 61804
+    },
+    {
+      "order": "67",
+      "no": "67",
+      "slug": "graphics-book",
+      "name": "图形学",
+      "category": "计算与机器",
+      "group": "new",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 176,
+      "pages": 100,
+      "bookmarks": 209,
+      "positioning": "一部从光栅到物理渲染的成像史",
+      "deps": [],
+      "src_hash": "b71b38a241bdecd3839ef8c201e76787bee9d9f1871fa04315efa50799077cf0",
+      "cjk_chars": 69021
+    },
+    {
+      "order": "68",
+      "no": "68",
+      "slug": "signal-book",
+      "name": "信号",
+      "category": "计算与机器",
+      "group": "new",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 177,
+      "pages": 99,
+      "bookmarks": 210,
+      "positioning": "一部从傅里叶到采样与滤波的表示史",
+      "deps": [],
+      "src_hash": "2c1efd44bf016764b65806161acf7e9af81e0f6527fd0bc7fad40ab22207461a",
+      "cjk_chars": 55752
+    },
+    {
+      "order": "69",
+      "no": "69",
+      "slug": "virtualization-book",
+      "name": "虚拟化",
+      "category": "计算与机器",
+      "group": "new",
+      "parts": 2,
+      "chapters": 29,
+      "sections": 164,
+      "pages": 98,
+      "bookmarks": 195,
+      "positioning": "一部把硬件切成多份的抽象史",
+      "deps": [],
+      "src_hash": "a1e8440c7b404196af7a40f9ef3cb1f33fe1721cc96cb1fee10a66c26489f6af",
+      "cjk_chars": 65872
+    },
+    {
+      "order": "70",
+      "no": "70",
+      "slug": "mltheory-book",
+      "name": "机器学习理论",
+      "category": "智能与技术社会",
+      "group": "new",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 164,
+      "pages": 95,
+      "bookmarks": 197,
+      "positioning": "一部关于泛化、优化与可学习性的边界史",
+      "deps": [],
+      "src_hash": "5cdc1b54dc13f1742669618849bd813e219f4e9d9d5c05340352fb02c8e45e66",
+      "cjk_chars": 52260
+    },
+    {
+      "order": "71",
+      "no": "71",
+      "slug": "rl-book",
+      "name": "强化学习",
+      "category": "智能与技术社会",
+      "group": "new",
+      "parts": 2,
+      "chapters": 30,
+      "sections": 166,
+      "pages": 94,
+      "bookmarks": 198,
+      "positioning": "一部在反馈中学习的决策史",
+      "deps": [],
+      "src_hash": "e1ea99051a5da74d5ad337f2e346e98e10270b3d1fbd37de33fdda71362492a4",
+      "cjk_chars": 52351
+    },
+    {
+      "order": "72",
+      "no": "72",
+      "slug": "econ-book",
+      "name": "经济学",
+      "category": "科学与方法",
+      "group": "new",
+      "parts": 2,
+      "chapters": 32,
+      "sections": 183,
+      "pages": 106,
+      "bookmarks": 217,
+      "positioning": "一部从价格到机制的模型史",
+      "deps": [],
+      "src_hash": "6690bbed5aca634429db8a47e4f4114f8d58c09eba12fe4607b4569417583d6d",
+      "cjk_chars": 65779
+    },
+    {
+      "order": "73",
+      "no": "73",
+      "slug": "epi-book",
+      "name": "流行病学",
+      "category": "科学与方法",
+      "group": "new",
+      "parts": 2,
+      "chapters": 30,
+      "sections": 166,
+      "pages": 93,
+      "bookmarks": 198,
+      "positioning": "一部从传染数到干预评估的方法史",
+      "deps": [],
+      "src_hash": "891b906b53a87ed884711263971b49d5739912e4ab5d794e3c4fd77ffa59af32",
+      "cjk_chars": 57624
+    },
+    {
+      "order": "74",
+      "no": "74",
+      "slug": "music-book",
+      "name": "音乐理论",
+      "category": "语言与符号",
+      "group": "new",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 176,
+      "pages": 96,
+      "bookmarks": 209,
+      "positioning": "一部从音程到调性与音色的记号史",
+      "deps": [],
+      "src_hash": "300e0a8f02eb87fefa8cfa36409703518eba9d56f27411e949f665e4421cd71a",
+      "cjk_chars": 56016
+    },
+    {
+      "order": "75",
+      "no": "75",
+      "slug": "diffgeo-book",
+      "name": "微分几何",
+      "category": "数学与形式",
+      "group": "new",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 177,
+      "pages": 97,
+      "bookmarks": 210,
+      "positioning": "一部关于曲线、曲面与曲率的手册",
+      "deps": [],
+      "src_hash": "fcdbfafaa0b5b2fdaa38fe0efd5586d345fc2548c97670987337dc25ee26bced",
+      "cjk_chars": 52036
     }
   ]
 }

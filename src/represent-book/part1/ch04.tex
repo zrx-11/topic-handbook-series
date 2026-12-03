@@ -1,42 +1,119 @@
-% @part1 @ch4  《表示论》第 4 章
-\chapter{TODO 第 4 章标题}
-\markboth{第 4 章\quad TODO 页眉标题}{第 4 章\quad TODO 页眉标题}
+% @part1 @ch04  《表示论》第 4 章
+\chapter{特征标：类函数与迹}
+\markboth{第 4 章\quad 特征标与类函数}{第 4 章\quad 特征标与类函数}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+矩阵随基改变，表示本身却不变；要比较表示，需要一组不随基改变的数。迹是矩阵最简单的基不变量，把它作用到表示的每个群元上，就得到特征标——一个定义在群上的函数。本章先讲迹为什么在相似下不变，再讲特征标为何在共轭类上取常值，最后归纳特征标的基本性质。特征标丢掉了表示的全部矩阵细节，但保留了分类所需的大部分信息，这是它在表示论中居于中心位置的原因。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{迹作为不变量}
 
-\section{TODO 第二节}
-TODO 正文。
+方阵 $A=(a_{ij})$ 的\textbf{迹}（trace）是主对角线元素之和，记作
+\[
+\operatorname{tr} A=\sum_i a_{ii}.
+\]
+迹的第一条基本性质是相似不变：对任意可逆矩阵 $P$，$\operatorname{tr}(P^{-1}AP)=\operatorname{tr}A$。这来自迹的循环性质 $\operatorname{tr}(AB)=\operatorname{tr}(BA)$：
+\[
+\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})=\operatorname{tr}A.
+\]
+正因为相似不改变迹，换基后矩阵整体变了，迹却保持不变，迹因此是表示的基无关量。
+
+迹还有两条常用线性性质：$\operatorname{tr}(A+B)=\operatorname{tr}A+\operatorname{tr}B$，$\operatorname{tr}(cA)=c\,\operatorname{tr}A$。迹对矩阵乘法不是乘法可乘的：$\operatorname{tr}(AB)$ 一般不等于 $\operatorname{tr}A\cdot\operatorname{tr}B$。这条限制意味着特征标不能简单地逐点相乘来表示直积或张量积，相关构造要另用对称函数处理。
+
+特征值视角下，迹等于矩阵全部特征值之和（计重数）。于是 $\rho(g)$ 的迹是它特征值的和；可逆矩阵的特征值都是非零复数，对角可分时迹就是对角元之和。$g$ 的阶有限时，$\rho(g)$ 满足 $g^n=e$，其特征值是 $n$ 次单位根，迹因而落在单位根的整数线性组合范围内。
+
+\section{类函数与共轭类}
+
+设 $(\rho,V)$ 是表示，它的\textbf{特征标}（character）是定义在 $G$ 上的函数
+\[
+\chi_\rho(g)=\operatorname{tr}\rho(g).
+\]
+一维表示的特征标就是表示本身：$\chi(g)=\rho(g)$；高维表示的特征标只记录迹，不记录矩阵的其余元素。
+
+特征标最重要的结构性性质是它在共轭下不变。对任意 $g,h\in G$，
+\[
+\chi_\rho(hgh^{-1})=\operatorname{tr}\rho(hgh^{-1})
+=\operatorname{tr}\bigl(\rho(h)\rho(g)\rho(h)^{-1}\bigr)
+=\operatorname{tr}\rho(g)=\chi_\rho(g).
+\]
+这里用的正是迹的相似不变性。满足 $f(hgh^{-1})=f(g)$ 的群上函数称为\textbf{类函数}（class function）；特征标是类函数。
+
+\textbf{共轭类}（conjugacy class）是指互相共轭的元素全体：$C(g)=\{hgh^{-1}:h\in G\}$。类函数在同一个共轭类的所有元素上取同一个值，因此类函数空间的维数等于共轭类的个数。有限群不可约表示的个数等于共轭类个数（第 5 章正交关系给出证明），这两条事实合起来，使字符表的行列规模相互对应。
+
+共轭类与群作用有对应：共轭作用 $h\triangleright g=hgh^{-1}$ 把群分成若干轨道，每个轨道就是一个共轭类。类函数只在轨道意义上记录群元，不区分同一轨道内的元素。
+
+\section{特征标的基本性质}
+
+先记几条可直接验算的性质。单位元处特征标等于表示维数：
+\[
+\chi_\rho(e)=\operatorname{tr}I=\dim V.
+\]
+逆元处特征标互为复共轭：若 $\rho(g)$ 的特征值为单位根 $\lambda_1,\dots,\lambda_d$，则 $\rho(g^{-1})=\rho(g)^{-1}$ 的特征值为 $\lambda_i^{-1}=\overline{\lambda_i}$，故
+\[
+\chi_\rho(g^{-1})=\overline{\chi_\rho(g)}.
+\]
+交换两端乘积不改变迹：$\chi_\rho(gh)=\chi_\rho(hg)$，这仍是循环性质的推论。
+
+直和的特征标可加：若 $V=U\oplus W$，则 $\rho_V(g)$ 是分块对角矩阵，迹为两块之和，
+\[
+\chi_V(g)=\chi_U(g)+\chi_W(g).
+\]
+反复使用这条，完全可约表示的特征标等于其不可约分量特征标的带重数和。反过来，特征标的可加性使分解能在函数层面做加减。
+
+等价表示有相同特征标：等价表示由可逆交错映射相连，对应矩阵相似，迹相同。这一命题的逆在复数域有限群上也成立——特征标相同的两个复表示等价，证明依赖第 5 章的正交关系。在那之前只能先记方向：等价必有同特征标；是否反向成立，留待正交关系之后回答。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{特征标是群上的类函数，用迹把表示压成一组基无关的数}
+\textbf{迹在相似下不变}，由循环性质 $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ 推出。
+\textbf{特征标定义为 $\chi_\rho(g)=\operatorname{tr}\rho(g)$}，一维时就是表示本身。
+\textbf{特征标是类函数}，在共轭类上取常值，由 $\chi(hgh^{-1})=\chi(g)$ 保证。
+\textbf{单位元处 $\chi(e)=\dim V$}，逆元处 $\chi(g^{-1})=\overline{\chi(g)}$。
+\textbf{直和特征标可加}：$\chi_{U\oplus W}=\chi_U+\chi_W$。
+\textbf{等价表示特征标相同}；复数域有限群上其逆由正交关系保证。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：$S_3$ 三个不可约表示的特征标}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+$S_3$ 有三个共轭类：恒等 $e$，三个对换（如 $(12)$），两个三阶轮换（如 $(123)$）。三个不可约表示分别为平凡表示 $1$、符号表示 $\operatorname{sgn}$、二维表示 $\rho_2$。
+
+按定义直接算特征标。平凡表示每个元素映 $1$，故特征标恒为 $1$。符号表示在偶置换上取 $1$、奇置换上取 $-1$；恒等与三阶轮换是偶置换，对换是奇置换。二维表示在恒等处迹为维数 $2$；它的矩阵可由第 1 章旋转、反射写出，对换对应反射（迹 $0$），三阶轮换对应 $120^\circ$ 与 $240^\circ$ 旋转（迹 $-1$）。字符表如下：
+
+\begin{center}\tabfont
+\begin{tabular}{@{}p{3.2cm}p{2.6cm}p{3.0cm}p{3.0cm}@{}}
+\toprule
+\theadrow 表示 & $e$ & 对换 $(12)$ & 轮换 $(123)$ \\
+\midrule
+平凡 $1$ & $1$ & $1$ & $1$ \\
+符号 $\operatorname{sgn}$ & $1$ & $-1$ & $1$ \\
+二维 $\rho_2$ & $2$ & $0$ & $-1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+口径写明：域为复数域，共轭类按代表元列出，特征标取矩阵迹；二维表示的旋转迹为两特征值 $\omega,\omega^2$ 之和 $\omega+\omega^2=-1$，反射两特征值为 $1,-1$，迹为 $0$。核对平方和：$1^2+1^2+2^2=6=|G|$，与第 3 章一致。
+
+\section{深入：迹丢掉了什么、保留了什么}
+
+特征标是迹，是矩阵对角线的和，因此它刻意丢掉了非对角元与基信息。一个一般的可逆线性变换，单凭迹无法重建：迹相同的矩阵可以有很不同的不变子空间结构。在表示论范围内，这个损失比表面上小得多——复数域有限群上，不可约表示由特征标唯一确定，可约表示的分解重数也由特征标读出；但跨到模表示、无穷维或非半单情形，特征标不再足以完全决定表示，需要补充其他不变量。
+
+要分清「特征标是类函数」与「类函数不止是特征标」。全体类函数构成一个向量空间，不可约特征标是其中一组正交基；一般类函数是特征标的线性组合，系数未必是正整数。把任意类函数都当成某个表示的特征标，是常见误判：表示的特征标须满足整性、可加与正交约束，普通类函数不受这些限制。
+
+还有一处口径：本书特征标在复数域取迹，$g^{-1}$ 处出现复共轭。实表示复化之后特征标仍为实数（共轭成对），但一般复表示的特征标可以是复数，例如循环群不可约表示的特征标是单位根本身。处理实型表示时要单独区分实特征标与可实现为实矩阵的表示，二者不等价。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「特征标就是表示矩阵本身」。}特征标只取迹，是对角线之和，不含非对角元与基信息。比较表示时用的是这组迹数，不是完整矩阵；矩阵细节在等价之下本就不唯一。
+
+\noindent\textbf{二、「特征标在群的每个元素上可以随意取值」。}特征标是类函数，同一共轭类必须取同值；它还满足 $\chi(e)=\dim$、$\chi(g^{-1})=\overline{\chi(g)}$ 与正交约束，取值不是自由的。
+
+\noindent\textbf{三、「迹可乘，所以特征标逐点相乘就对应表示乘积」。}迹对乘法不满足可乘性。直和特征标可加，张量积表示的特征标虽为逐点乘积，但那是由张量积变换的迹公式推出，并非迹的乘法性质本身。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 用循环性质证明相似矩阵迹相等：$\operatorname{tr}(P^{-1}AP)=\operatorname{tr}A$。提示：先写 $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})$。
+  \item 证明 $\chi_\rho(g^{-1})=\overline{\chi_\rho(g)}$，指出特征值在其中的作用。提示：有限阶元素的特征值是单位根，逆元特征值为共轭。
+  \item 设 $V=U\oplus W$，证明 $\chi_V=\chi_U+\chi_W$。提示：分块对角矩阵的迹为两块迹之和。
+  \item 数出 $S_3$ 的共轭类个数，并说明类函数空间维数为何等于该数。提示：恒等、对换、三阶轮换三类。
+  \item 对二维表示 $\rho_2$，由旋转的两个特征值 $\omega,\omega^2$ 验算其在轮换处的迹为 $-1$。提示：$\omega+\omega^2=-1$，$\omega=e^{2\pi i/3}$。
 \end{enumerate}
 
 \needspace{15\baselineskip}

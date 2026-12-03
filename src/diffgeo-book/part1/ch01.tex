@@ -1,42 +1,114 @@
-% @part1 @ch1  《微分几何》第 1 章
-\chapter{TODO 第 1 章标题}
-\markboth{第 1 章\quad TODO 页眉标题}{第 1 章\quad TODO 页眉标题}
+% @part1 @ch01  《微分几何》第 1 章
+\chapter{参数曲线：弧长、曲率与挠率}
+\markboth{第 1 章\quad 参数曲线：弧长、曲率与挠率}{第 1 章\quad 参数曲线：弧长、曲率与挠率}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+微分几何的第一条对象是曲线。把一段弯曲的路径写成一个随参数变化的向量函数之后，「弯得多厉害」「有没有拧出平面」这些直观说法才有可能变成可计算的量。这一章把参数化、弧长、曲率与挠率逐个钉成定义，代价是先放弃「曲线本身好不好看」的整体印象，只在局部每一点的邻域内说话。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{曲线的参数化与正则性}
 
-\section{TODO 第二节}
-TODO 正文。
+\textbf{参数曲线}（parametric curve）是指从实数区间 $I\subset\mathbb{R}$ 到三维欧氏空间 $\mathbb{R}^3$ 的一个映射
+\[
+\boldsymbol r:I\to\mathbb{R}^3,\qquad
+\boldsymbol r(t)=(x(t),y(t),z(t)),
+\]
+其中 $x,y,z$ 都是 $t$ 的可微函数。参数 $t$ 可以是时间、弧长，也可以只是一个遍历路径的编号；同一个几何形状可以由不同的参数化给出，例如单位圆可以写成 $(\cos t,\sin t)$，也可以写成 $(\cos 2u,\sin 2u)$，后者把参数区间压缩了一半。
+
+\textbf{正则曲线}（regular curve）是指在每一点都满足速度向量非零的曲线：
+\[
+\boldsymbol r'(t)=(x'(t),y'(t),z'(t))\neq \boldsymbol 0.
+\]
+速度向量 $\boldsymbol r'(t)$ 称为\textbf{切向量}（tangent vector），它同时给出方向与快慢。正则性排除了两类麻烦：参数在某点停住不动（速度为零），以及曲线在该点出现尖点或自叠。若只是个别点速度为零，曲线仍可能作为几何图形存在，但局部定义切向量时要另选参数，本章先在正则假设下展开。
+
+参数化有选择自由。同一个正则曲线可以重参数化：令 $t=t(u)$，$t'(u)\neq 0$，新曲线 $\tilde{\boldsymbol r}(u)=\boldsymbol r(t(u))$ 走的是同一条路径。因此本章定义的几何量，凡是只描述曲线本身的，都必须在重参数化下不变；依赖参数速度的中间计算，最后要消去 $t'$ 的因子才能成为结论。
+
+\section{弧长与自然参数}
+
+\textbf{弧长}（arc length）是指沿曲线从起点到当前点累积的距离，定义为速度模长的积分：
+\[
+s(t)=\int_{t_0}^{t}\bigl|\boldsymbol r'(u)\bigr|\,\mathrm{d}u,
+\qquad
+\bigl|\boldsymbol r'(u)\bigr|=\sqrt{x'(u)^2+y'(u)^2+z'(u)^2}.
+\]
+在正则曲线上，$s'(t)=|\boldsymbol r'(t)|>0$，所以 $s$ 是 $t$ 的严格增函数，可以反解 $t=t(s)$。用弧长本身作为参数，称为\textbf{自然参数}（arc-length parameter），记作 $\boldsymbol r(s)$。
+
+自然参数带来第一条简化：$|\boldsymbol r'(s)|=1$，切向量是单位向量，记作 $\boldsymbol T(s)=\boldsymbol r'(s)$。在任意参数 $t$ 下，单位切向量要先除以速度模长：
+\[
+\boldsymbol T(t)=\frac{\boldsymbol r'(t)}{|\boldsymbol r'(t)|}.
+\]
+弧长是一个纯粹的长度量，只依赖曲线的几何轨迹，与参数选取无关；把参数换成弧长，相当于给曲线装上一把沿路径展开的尺子。
+
+\section{曲率：弯曲程度的度量}
+
+直观上，直线不弯，圆均匀地弯，急转弯处弯得更厉害。把「弯得厉害」量化，要看切向量沿曲线转动的快慢。在自然参数下，\textbf{曲率}（curvature）定义为单位切向量的转动速率的模长：
+\[
+\kappa(s)=\bigl|\boldsymbol T'(s)\bigr|=\bigl|\boldsymbol r''(s)\bigr|.
+\]
+$\kappa\ge 0$；直线的切向量方向不变，故 $\kappa=0$。
+
+在任意参数 $t$ 下，曲率公式写成叉积的形式：
+\[
+\kappa(t)=\frac{|\boldsymbol r'(t)\times\boldsymbol r''(t)|}{|\boldsymbol r'(t)|^3}.
+\]
+分子是速度与加速度张成的平行四边形面积，分母是速度模长的三次方；重参数化时分子分母的参数因子恰好抵消，所以 $\kappa$ 是曲线的内蕴几何量。平面圆半径为 $R$ 时，切向量每走过弧长 $s$ 转过角度 $s/R$，故 $\kappa=1/R$：半径越小，曲率越大，这与日常直觉一致。
+
+曲率只记录方向转动的快慢，不记录曲线在哪个平面里弯。要描述空间曲线拧出平面的方式，还需要第二个量。
+
+\section{挠率：偏离平面的程度}
+
+空间曲线除了弯曲，还可能「拧出」所在的密切平面。\textbf{挠率}（torsion）是指曲线偏离平面曲线的快慢，在自然参数下由副法向量沿曲线的变化给出；在任意参数下，公式为
+\[
+\tau(t)=\frac{(\boldsymbol r'(t)\times\boldsymbol r''(t))\cdot\boldsymbol r'''(t)}
+{|\boldsymbol r'(t)\times\boldsymbol r''(t)|^2}.
+\]
+分子是速度、加速度、加加速度三个向量的混合积，分母是叉积模长的平方。挠率可正可负：$\tau>0$ 表示曲线按右手方向拧出平面，$\tau<0$ 表示左手方向；$\tau=0$ 的曲线落在某个固定平面内，即平面曲线。
+
+曲率与挠率合起来刻画一条正则空间曲线的局部形状。下一章会看到，$\kappa$ 与 $\tau$ 配上一个随曲线移动的标架，就组成 Frenet–Serret 方程；在那之前，本章先把两个量的计算公式与退化情形固定下来。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{曲线的局部形状由曲率与挠率两个数共同决定}
+\textbf{正则性是计算的前提}：切向量 $\boldsymbol r'(t)\neq\boldsymbol 0$，切向量才有良定义的方向。
+\textbf{弧长是参数无关的累积长度}：$s(t)=\int|\boldsymbol r'|\,\mathrm{d}u$，自然参数下 $|\boldsymbol r'(s)|=1$。
+\textbf{曲率度量切向量转动的快慢}：$\kappa=|\boldsymbol r''(s)|$，任意参数下写成叉积除以 $|\boldsymbol r'|^3$。
+\textbf{挠率度量偏离平面的快慢}：$\tau$ 可正可负，$\tau=0$ 对应平面曲线。
+\textbf{两个量都与参数选取无关}：重参数化只改中间速度与加速度，最终公式消去参数因子。
+\textbf{直线是曲率为零的退化情形}：$\kappa=0$ 时切向量方向恒定，曲率公式中的主法向量不再由曲线确定。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：圆与圆柱螺旋线的曲率、挠率}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+第一个对象是半径 $R=2$ 的圆，参数化为 $\boldsymbol r(t)=(2\cos t,2\sin t,0)$，$t\in[0,2\pi]$。算得 $\boldsymbol r'=(-2\sin t,2\cos t,0)$，$|\boldsymbol r'|=2$；$\boldsymbol r''=(-2\cos t,-2\sin t,0)$；叉积 $\boldsymbol r'\times\boldsymbol r''=(0,0,4)$，模长为 $4$。代入曲率公式：$\kappa=4/2^3=1/2$，与圆的一般结论 $1/R=1/2$ 一致；曲线在 $z=0$ 平面内，$\tau=0$。
+
+第二个对象是圆柱螺旋线 $\boldsymbol r(t)=(3\cos t,3\sin t,4t)$，半径 $a=3$，升距系数 $b=4$。算得 $|\boldsymbol r'|=\sqrt{3^2+4^2}=5$；$\boldsymbol r'\times\boldsymbol r''$ 的模长为 $a\sqrt{a^2+b^2}=3\cdot5=15$；于是
+\[
+\kappa=\frac{15}{5^3}=\frac{3}{25}=0.12,\qquad
+\tau=\frac{b}{a^2+b^2}=\frac{4}{25}=0.16.
+\]
+口径写明：曲线定义在 $\mathbb{R}$ 上，参数 $t$ 无区间限制，$a,b$ 为正实数，取上述具体数值；曲率恒为 $0.12$，挠率恒为 $0.16$，说明这条螺旋线每一段局部形状相同。作为对照，同半径 $a=3$ 的平面圆 $\kappa=1/3\approx0.333$、$\tau=0$；曲率与挠率的差别正好对应「留在平面」与「向上拧出」两种形状。
+
+\section{深入：退化情形、参数变换与适用条件}
+
+曲率公式在 $\kappa=0$ 的点附近出现退化。若某一点 $\boldsymbol r'\times\boldsymbol r''=\boldsymbol 0$，叉积为零，挠率公式的分母为零，主法向量无法由切向量的变化确定；直线整条都是这种情形。处理退化点要换一条邻近曲线观察，或者直接在自然参数下考察 $\boldsymbol r''(s)$ 是否为零，不能把叉积公式在分母为零处照写。
+
+本章的结论默认曲线足够光滑：$x,y,z$ 至少三阶连续可微，否则 $\boldsymbol r'''$ 不存在，挠率公式没有意义。连续曲线、分段光滑曲线不在本章范围内；分段曲线在拐点处的曲率要按左右极限分别谈。参数变换要求 $t'(u)>0$（保持定向）或 $t'(u)<0$（反向），且 $t'$ 处处非零；若变换在某点导数为零，新参数不再正则，前面的不变性结论也随之失效。
+
+还要区分「曲率大」与「曲线陡」。陡是斜率概念，属于平面坐标里的高度变化；曲率是切向转动速率，与坐标轴方向无关。一条很陡的直线曲率仍为零，一段平缓的圆弧曲率仍为正。把两者混在一起，会在斜坐标系或弯曲背景上判断错方向。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「曲率就是曲线的弯曲角度」。}曲率是切向量转动的\textbf{速率}，单位是长度的倒数；角度是转过的总量。沿半径 $R$ 的圆走过弧长 $s$，转过角度 $s/R$，而曲率恒为 $1/R$。把曲率当成角度，会误以为走得越远曲率越大。
+
+\noindent\textbf{二、「挠率为负说明曲线弯得反向」。}挠率的符号记录拧出平面的左右手方向，不记录弯曲方向；弯曲方向由曲率所在的法平面一侧刻画。$\tau$ 变号对应的是镜像螺旋，不是圆的左右翻转。
+
+\noindent\textbf{三、「参数取得越慢，曲率越小」。}曲率在重参数化下不变。把同一个圆用 $t=2u$ 慢放，速度与加速度同时变小，叉积与 $|\boldsymbol r'|^3$ 的比值不变；快慢只是参数节奏，不是几何形状。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出直线 $\boldsymbol r(t)=(1+t,2-3t,4t)$ 的切向量与速度模长，并说明其曲率为零。提示：验证 $\boldsymbol r''=\boldsymbol 0$，切向量方向恒定。
+  \item 对半径 $R$ 的圆 $\boldsymbol r(t)=(R\cos t,R\sin t,0)$，推导 $\kappa=1/R$。提示：算叉积模长与 $|\boldsymbol r'|^3$，约去 $R$。
+  \item 圆柱螺旋线 $\boldsymbol r(t)=(a\cos t,a\sin t,bt)$，验证 $|\boldsymbol r'|=\sqrt{a^2+b^2}$，并写出 $\kappa$ 与 $\tau$ 的一般表达式。提示：叉积第三个分量为 $a^2$，水平分量模长为 $ab$。
+  \item 判断：$\boldsymbol r(t)=(\cos t,\sin t,t^2)$ 是否为平面曲线？提示：算挠率，考察混合积是否恒为零。
+  \item 说明为什么自然参数下 $\boldsymbol T(s)$ 是单位向量，以及 $\kappa=|\boldsymbol T'(s)|$ 不依赖参数速度。提示：$|\boldsymbol r'(s)|=1$ 对 $s$ 求导得 $\boldsymbol T\cdot\boldsymbol T'=0$。
 \end{enumerate}
 
 \needspace{15\baselineskip}

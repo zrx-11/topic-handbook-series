@@ -26,9 +26,97 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+参数曲线 & parametric curve & 从实数区间到三维空间的一元向量映射。\\
+正则曲线 & regular curve & 每一点切向量都非零的曲线。\\
+切向量 & tangent vector & 位置函数对参数的导数，给出曲线前进方向与快慢。\\
+弧长 & arc length & 沿曲线累积的距离，定义为速度模长的积分。\\
+自然参数 & arc-length parameter & 以弧长本身作为曲线参数，此时速度模长为一。\\
+曲率 & curvature & 单位切向量沿曲线转动的速率，记为 $\kappa$。\\
+挠率 & torsion & 曲线偏离密切平面的快慢，记为 $\tau$，可正可负。\\
+主法向量 & principal normal & 由切向量变化方向单位化得到的法向单位向量。\\
+副法向量 & binormal & 切向量与主法向量的叉积，标出拧出平面的方向。\\
+Frenet 标架 & Frenet frame & 由切向、主法向、副法向组成的右手单位正交标架。\\
+密切平面 & osculating plane & 由切向量与主法向量张成、在一点最贴近曲线的平面。\\
+Frenet–Serret 公式 & Frenet–Serret formulas & 标架三基向量导数由 $\kappa,\tau$ 表出的方程组。\\
+参数曲面 & parametric surface & 从参数区域到三维空间的二元向量映射。\\
+正则曲面 & regular surface & 两个偏导向量处处线性无关、叉积非零的曲面。\\
+切平面 & tangent plane & 由两个偏导向量张成的曲面局部切向平面。\\
+单位法向量 & unit normal & 偏导向量叉积单位化后得到的曲面法向单位向量。\\
+定向 & orientation & 在曲面上连续选取单位法向量一侧的约定。\\
+第一基本形式 & first fundamental form & 切平面内长度平方的二次型，系数为 $E,F,G$。\\
+第二基本形式 & second fundamental form & 法向弯曲的二次型，系数为 $L,M,N$。\\
+法曲率 & normal curvature & 第二基本形式与第一基本形式之比，记为 $k_n$。\\
+主方向 & principal direction & 使法曲率取极值的两个正交切方向。\\
+主曲率 & principal curvature & 法曲率在主方向上的极值，记为 $k_1,k_2$。\\
+高斯曲率 & Gaussian curvature & 两主曲率之积 $K=k_1k_2$，内蕴曲率量。\\
+平均曲率 & mean curvature & 两主曲率的算术平均 $H=(k_1+k_2)/2$。\\
+脐点 & umbilic point & 两主曲率相等、各方向法曲率相同的点。\\
+平点 & flat point & 两主曲率皆为零的特殊脐点。\\
+正交坐标网 & orthogonal coordinate net & 两条坐标线处处垂直、满足 $F=0$ 的参数网。\\
+面积元 & area element & 参数小矩形在曲面上张成平行四边形的面积修正因子。\\
+等距 & isometry & 保持弧长、夹角与面积的曲面之间对应。\\
+方向导数 & directional derivative & 向量场沿指定方向在欧氏空间中的偏导数。\\
+协变导数 & covariant derivative & 欧氏方向导数在切平面上的正交投影。\\
+Christoffel 符号 & Christoffel symbols & 由度量张量偏导组合成的联络坐标分量。\\
+联络 & connection & 规定相邻点之间如何平移与比较切向量的规则。\\
+度量张量 & metric tensor & 给定长度元平方的对称正定二次型系数阵。\\
+测地曲率 & geodesic curvature & 曲线曲率向量在曲面切平面内的投影分量。\\
+测地线 & geodesic & 测地曲率处处为零、切向量自平行的曲线。\\
+曲率线 & line of curvature & 沿主方向在曲面上织出的正交曲线族。\\
+Dupin 标线 & Dupin indicatrix & 第二基本形式取值为 $\pm1$ 在切平面上的二次曲线。\\
+常曲率曲面 & surface of constant curvature & 高斯曲率在整张曲面上取常数的曲面。\\
+内蕴几何 & intrinsic geometry & 只由第一基本形式定义、不依赖嵌入的几何结构。\\
+外在几何 & extrinsic geometry & 依赖曲面在空间中嵌入方式的几何量与问题。\\
+流形 & manifold & 局部由若干坐标刻画、可光滑过渡的广延量对象。\\
+度量联络 & metric connection & 与度量相容且无挠、由度量诱导的联络。\\
+平行移动 & parallel transport & 沿曲线把切向量作协变导数为零的搬运。\\
+曲率环量 & holonomy & 沿闭合路径平行移动一圈后向量方向的偏差。\\
+可展曲面 & developable surface & 高斯曲率为零、局部可无拉伸铺成平面的曲面。\\
+曲面刚性 & rigidity of surfaces & 曲面之间任何等距对应都必为刚体运动的性质。\\
+截面曲率 & sectional curvature & 流形一点某二维切平面内截出曲面的曲率。\\
+Ricci 张量 & Ricci tensor & 曲率张量按一对指标缩并得到的对称二阶张量。\\
+标量曲率 & scalar curvature & Ricci 张量再次缩并得到的纯曲率读数。\\
+曲率张量 & curvature tensor & 联络两方向协变导数不可交换性构成的四阶张量。\\
+欧拉示性数 & Euler characteristic & 曲面剖分的顶点数减边数加面数，$\chi=V-E+F$。\\
+度量完备 & metric completeness & 度量空间中任何 Cauchy 序列都收敛于内一点。\\
+测地完备 & geodesic completeness & 任何测地线都可双向延长到参数区间全体。\\
+Hopf–Rinow 定理 & Hopf–Rinow theorem & 连通黎曼流形上度量完备与测地完备等价的定理。\\
+共轭点 & conjugate point & 测地线上邻近测地线重新汇聚的位置。\\
+陈类 & Chern classes & 由曲率形式行列式展开构造的一串上同调示性类。\\
+示性类 & characteristic class & 由联络曲率构造、不随联络改变的拓扑不变量。\\
+欧拉类 & Euler class & 与定向相配、其积分给出欧拉示性数的示性类。\\
+纤维丛 & fiber bundle & 局部形如底空间乘纤维、带投影映射的空间。\\
+主丛 & principal bundle & 纤维带群结构、结构群在纤维上作用的纤维丛。\\
+联络形式 & connection form & 主丛上取值于李代数、满足等变条件的 1-形式。\\
+曲率形式 & curvature form & 由联络形式按结构方程构造的取值李代数 2-形式。\\
+结构方程 & structure equation & 曲率形式等于联络形式外微分加李括号项的方程。\\
+李代数 & Lie algebra & 带李括号运算的向量空间，主丛纤维群的切结构。\\
+活动标架 & moving frame & 随流形逐点移动的标架系统，Cartan 方法的工具。\\
+测地三角形 & geodesic triangle & 三条测地线围成的曲面三角形区域。\\
+指数映射 & exponential map & 从一点切空间沿测地线映射到流形的映射。\\
+Jacobi 场 & Jacobi field & 邻近测地线之间的变分向量场，刻画共轭性。\\
+和乐群 & holonomy group & 绕闭路径平移得到的标架变换所成的群。\\
+向量丛 & vector bundle & 纤维为向量空间的纤维丛，切丛是其特例。\\
+拉回 & pullback & 把外围空间内积经参数映射带回参数平面的操作。\\
+坐标网 & coordinate net & 参数曲线在曲面上交织成的方向网格。\\
+缩并 & contraction & 张量上下指标配对求和得到低阶张量的操作。\\
+内蕴量 & intrinsic quantity & 可由第一基本形式单独算出的几何读数。\\
+示性数 & characteristic number & 示性类在基本周期上积分得到的整数。\\
+椭圆型点 & elliptic point & 两主曲率同号、高斯曲率为正的点。\\
+抛物型点 & parabolic point & 至少一主曲率为零、高斯曲率为零的点。\\
+双曲型点 & hyperbolic point & 两主曲率异号、高斯曲率为负的点。\\
+单位切向量 & unit tangent & 速度向量除以其模长得到的切向单位向量。\\
+从切平面 & rectifying plane & 由切向量与副法向量张成的曲线局部平面。\\
+法平面 & normal plane & 由主法向量与副法向量张成、垂直切向的平面。\\
+伪球面 & pseudosphere & 负常曲率曲面的代表样板。\\
+双曲抛物面 & hyperbolic paraboloid & 原点附近两主曲率异号的鞍形曲面。\\
+曲率测度 & curvature measure & Gauss 原始文献中刻画曲面弯曲程度的量。\\
+局部等距 & local isometry & 曲面邻域之间保持度量的一一对应。\\
+无挠联络 & torsion-free connection & 基向量次序交换对称的联络条件。\\
+度量相容 & metric compatibility & 联络保持向量内积沿平移不变的条件。\\
+测地极坐标 & geodesic polar coordinates & 以一点出发测地线为径向的曲面坐标。\\
+外微分 & exterior differentiation & 微分形式的反对称微分运算，Cartan 方法基础。\\
+示性类积分 & characteristic class integral & 曲率示性类在闭流形上的积分读数。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +137,28 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+曲线弧长 & $s(t)=\int_{t_0}^{t}|\boldsymbol r'(u)|\,\mathrm{d}u$\\
+曲率（任意参数） & $\kappa=|\boldsymbol r'\times\boldsymbol r''|/|\boldsymbol r'|^3$\\
+挠率 & $\tau=((\boldsymbol r'\times\boldsymbol r'')\cdot\boldsymbol r''')/|\boldsymbol r'\times\boldsymbol r''|^2$\\
+Frenet 第一式 & $\boldsymbol T'=\kappa\boldsymbol N$\\
+Frenet 第二式 & $\boldsymbol N'=-\kappa\boldsymbol T+\tau\boldsymbol B$\\
+Frenet 第三式 & $\boldsymbol B'=-\tau\boldsymbol N$\\
+第一基本形式 & $\mathrm{I}=E\,\mathrm{d}u^2+2F\,\mathrm{d}u\mathrm{d}v+G\,\mathrm{d}v^2$\\
+第一基本量 & $E=\boldsymbol r_u\cdot\boldsymbol r_u,\ F=\boldsymbol r_u\cdot\boldsymbol r_v,\ G=\boldsymbol r_v\cdot\boldsymbol r_v$\\
+第二基本形式 & $\mathrm{II}=L\,\mathrm{d}u^2+2M\,\mathrm{d}u\mathrm{d}v+N\,\mathrm{d}v^2$\\
+第二基本量 & $L=\boldsymbol r_{uu}\cdot\boldsymbol n,\ M=\boldsymbol r_{uv}\cdot\boldsymbol n,\ N=\boldsymbol r_{vv}\cdot\boldsymbol n$\\
+法曲率 & $k_n=\mathrm{II}/\mathrm{I}$\\
+Euler 公式 & $k_n(\theta)=k_1\cos^2\theta+k_2\sin^2\theta$\\
+高斯曲率 & $K=(LN-M^2)/(EG-F^2)$\\
+平均曲率 & $H=(k_1+k_2)/2=(EN+GL-2FM)/(2(EG-F^2))$\\
+面积元 & $\mathrm{d}A=\sqrt{EG-F^2}\,\mathrm{d}u\mathrm{d}v$\\
+Christoffel 符号 & $\Gamma^{k}_{ij}=\tfrac12 g^{kl}(\partial_i g_{jl}+\partial_j g_{il}-\partial_l g_{ij})$\\
+协变导数分量 & $(\nabla_{\partial_i}\boldsymbol w)^k=\partial_i w^k+\Gamma^{k}_{ij}w^j$\\
+测地方程 & $\ddot u^k+\Gamma^{k}_{ij}\dot u^i\dot u^j=0$\\
+区域 Gauss–Bonnet & $\iint_D K\,\mathrm{d}A+\oint_{\partial D}k_g\,\mathrm{d}s+\sum_i(\pi-\alpha_i)=2\pi\chi(D)$\\
+闭曲面总曲率 & $\iint_M K\,\mathrm{d}A=2\pi\chi(M)$\\
+曲率形式结构方程 & $\Omega=\mathrm{d}\omega+\tfrac12[\omega,\omega]$\\
+常曲率 Ricci 张量 & $R_{ij}=(n-1)c\,g_{ij}$，标量曲率 $R=n(n-1)c$\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +166,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表（1822–1950）}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,8 +179,27 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1822 & Gauss 应哥本哈根科学院悬赏研究地图投影与曲面表示 & 曲面度量研究的实际制图动机。\\
+1827 & Gauss 出版《关于弯曲曲面的一般研究》 & 第一基本形式、法曲率与高斯曲率公式定型。\\
+1827 & 绝妙定理表述于 Gauss 专著 & 高斯曲率可由第一基本形式单独决定。\\
+1839 & Minding 研究常曲率曲面的等距关系 & 同常曲率曲面局部可互相贴合。\\
+1848 & Bonnet 把曲率结论推广为一般区域公式 & Gauss–Bonnet 区域形式成形。\\
+1854 & Riemann 作就职演讲《论作为几何学基础的假设》 & 度量推广到 $n$ 维流形，曲率观念高维化。\\
+1868 & Riemann 演讲讲稿由 Dedekind 整理刊出 & 黎曼几何公开传播的起点。\\
+1868 & Beltrami 给出负常曲率曲面的几何模型 & 非欧双曲几何获得曲面表示。\\
+1869 & Christoffel 发表二次微分齐次式变换论文 & 定义两类 Christoffel 符号，联络系数成形。\\
+1880s & Ricci 在帕多瓦发展绝对微分法 & 协变导数与张量缩并整理成系统演算。\\
+1898 & Hadamard 研究正反曲率曲面的测地线走向 & 整体微分几何的早期工作。\\
+1900 & Ricci 与 Levi-Civita 合著绝对微分法论文 & 张量演算体系化，后被相对论采用。\\
+1915 & Einstein 提交引力场方程最终报告 & 黎曼度量获得弯曲时空的物理应用。\\
+1917 & Levi-Civita 发表平行移动概念论文 & 联络获得独立几何解释。\\
+1919 & Eddington 带队日食观测星光偏折 & 广义相对论预言获得公开观测支持。\\
+1925–1926 & Hopf 等整理整体 Gauss–Bonnet 定理 & 曲率积分与欧拉示性数的整体对应定型。\\
+1928 & Cartan 出版黎曼几何讲义 & 联络、曲率与测地线整体框架系统整理。\\
+1931 & Hopf 与 Rinow 发表完备性定理 & 度量完备与测地完备等价，最短测地线存在。\\
+1944 & 陈省身发表 Gauss–Bonnet 公式内蕴证明 & 一般闭黎曼流形局部到整体通道打通。\\
+1946 & 陈省身发表黎曼流形示性类论文 & 陈类由曲率形式构造，示性类理论成形。\\
+1950 & Ehresmann 前后给出丛上联络公理化表述 & 联络脱离度量，成为纤维丛一般结构。\\
 \end{longtable}
 
 % @appendix D
@@ -81,24 +208,24 @@
 
 % 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 「曲率就是曲线的弯曲角度」：曲率是切向量转动的速率，单位为长度倒数，不是转过的总量。
+  \item 「挠率为负表示曲线弯得反向」：挠率符号记录拧出平面的左右手方向，弯曲方向由主法向刻画。
+  \item 「参数取得越慢曲率越小」：曲率在重参数化下不变，速度快慢只是参数节奏。
+  \item 「主法向量是法平面内任意垂直切向的向量」：主法向由切向量变化方向唯一选定，必须落在密切平面内。
+  \item 「Frenet 标架是固定在空间里的直角坐标系」：标架逐点移动，基向量导数由曲率挠率给出。
+  \item 「挠率越大曲率也越大」：两者是独立系数，平面曲线挠率为零而曲率可任意大。
+  \item 「切平面贴住曲面后曲面整个躺在平面上」：切平面只在一点相切，离开该点曲面一般偏离平面。
+  \item 「$E,F,G$ 是曲面上的常数」：它们是参数的函数，随点变化，仅个别情形取简单值。
+  \item 「法向量朝哪一侧是曲面天生决定的」：定向依赖参数次序与约定，换定向法向整体反向。
+  \item 「法曲率就是曲面上曲线的曲率」：曲线曲率分法向与切向投影，法曲率只是法向部分。
+  \item 「高斯曲率为正说明曲面朝上弯」：$K$ 符号记录两主曲率同异号，不指定朝上朝下。
+  \item 「平均曲率为零就是平面」：$H=0$ 只要求两主曲率抵消，鞍形极小曲面并非平面。
+  \item 「曲面上两点直线距离就是弧长」：直线距离穿内部，弧长沿曲面路径量出，一般更大。
+  \item 「面积元就是参数平面小矩形面积」：曲面对应平行四边形被倾斜拉伸，需 $\sqrt{EG-F^2}$ 修正。
+  \item 「能贴在一起的曲面度量一定相同」：贴合可能伴随拉伸压缩，度量相同要求无拉伸的等距。
+  \item 「Christoffel 符号是曲率张量分量」：符号是联络系数，曲率由联络不可交换性构成，高一层。
+  \item 「协变导数就是普通偏导数」：曲面上基向量随点转动，协变导数含联络修正项。
+  \item 「测地线处处最短」：局部邻域最短，越过共轭点后原测地线可能绕远。
+  \item 「曲面上的圆都是测地线」：只有大圆满足 $k_g=0$，小圆有非零测地曲率。
+  \item 「内蕴几何就是曲面在自身上看到的一切」：内蕴只覆盖度量可定义部分，朝向与平均曲率看不到。
 \end{enumerate}

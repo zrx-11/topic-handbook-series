@@ -502,5 +502,68 @@
     "slug": "vision-book",
     "file": "vision-book.pdf",
     "group": "new"
+  },
+  {
+    "order": "67",
+    "name": "图形学",
+    "slug": "graphics-book",
+    "file": "graphics-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "68",
+    "name": "信号",
+    "slug": "signal-book",
+    "file": "signal-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "69",
+    "name": "虚拟化",
+    "slug": "virtualization-book",
+    "file": "virtualization-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "70",
+    "name": "机器学习理论",
+    "slug": "mltheory-book",
+    "file": "mltheory-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "71",
+    "name": "强化学习",
+    "slug": "rl-book",
+    "file": "rl-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "72",
+    "name": "经济学",
+    "slug": "econ-book",
+    "file": "econ-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "73",
+    "name": "流行病学",
+    "slug": "epi-book",
+    "file": "epi-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "74",
+    "name": "音乐理论",
+    "slug": "music-book",
+    "file": "music-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "75",
+    "name": "微分几何",
+    "slug": "diffgeo-book",
+    "file": "diffgeo-book.pdf",
+    "group": "new"
   }
 ]

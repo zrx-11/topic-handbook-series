@@ -7,9 +7,7 @@
   "chapters": 31,
   "parts": 2,
   "deps": [
-    "cpu-book",
-    "sys-book",
-    "vibe-book"
+    "sys-book"
   ],
   "metrics": {
     "pages": 78,

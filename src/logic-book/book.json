@@ -8,9 +8,6 @@
   "parts": 2,
   "deps": [
     "combgraph-book",
-    "computer-book",
-    "formal-book",
-    "ontology-book",
     "quantum-book"
   ],
   "metrics": {

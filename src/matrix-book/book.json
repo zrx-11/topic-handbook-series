@@ -7,13 +7,9 @@
   "chapters": 32,
   "parts": 2,
   "deps": [
-    "conv-book",
-    "cpu-book",
-    "llm-book",
     "measure-book",
     "nonlinear-book",
-    "optimization-book",
-    "quantum-book"
+    "optimization-book"
   ],
   "metrics": {
     "pages": 75,

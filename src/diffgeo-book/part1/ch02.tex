@@ -1,42 +1,97 @@
-% @part1 @ch2  《微分几何》第 2 章
-\chapter{TODO 第 2 章标题}
-\markboth{第 2 章\quad TODO 页眉标题}{第 2 章\quad TODO 页眉标题}
+% @part1 @ch02  《微分几何》第 2 章
+\chapter{Frenet–Serret 标架：沿曲线移动的直角坐标}
+\markboth{第 2 章\quad Frenet–Serret 标架}{第 2 章\quad Frenet–Serret 标架}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+第 1 章把曲率与挠率写成了两个数，但要让曲线在每一点的弯曲与拧转说清楚，还需要一组随曲线移动的方向。这一章构造 Frenet–Serret 标架：三个互相垂直的单位向量沿曲线依次排开，再用一组微分方程把它们的变化率与 $\kappa,\tau$ 联系起来。代价是这套标架在曲率为零的点会失稳，退化情形必须单独处理。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{单位切向量、主法向量与副法向量}
 
-\section{TODO 第二节}
-TODO 正文。
+在自然参数下，记单位切向量为
+\[
+\boldsymbol T(s)=\boldsymbol r'(s),\qquad |\boldsymbol T|=1.
+\]
+对 $|\boldsymbol T|^2=1$ 求导得 $\boldsymbol T\cdot\boldsymbol T'=0$，所以 $\boldsymbol T'$ 与切向垂直。在 $\kappa>0$ 的点，\textbf{主法向量}（principal normal）定义为
+\[
+\boldsymbol N(s)=\frac{\boldsymbol T'(s)}{|\boldsymbol T'(s)|}=\frac{\boldsymbol T'(s)}{\kappa(s)},
+\]
+它指向曲线弯曲的一侧。\textbf{副法向量}（binormal）由叉积定义：
+\[
+\boldsymbol B(s)=\boldsymbol T(s)\times\boldsymbol N(s).
+\]
+三个向量 $(\boldsymbol T,\boldsymbol N,\boldsymbol B)$ 两两垂直、各为单位长度，组成右手系，称为\textbf{Frenet 标架}（Frenet frame）。
+
+切向 $\boldsymbol T$ 沿路径前进；主法向 $\boldsymbol N$ 躺在弯曲所在的平面里，指向曲率中心一侧；副法向 $\boldsymbol B$ 同时与前两者垂直，标出「拧出平面」的方向。由 $\boldsymbol T,\boldsymbol N$ 张成的平面称为\textbf{密切平面}（osculating plane），它在一点处最贴近曲线；由 $\boldsymbol T,\boldsymbol B$ 张成的平面称为从切平面；由 $\boldsymbol N,\boldsymbol B$ 张成的平面称为法平面。
+
+三个平面把曲线在一点附近的邻域切成三块：前进方向由切向管，左右弯曲由主法向管，上下拧转由副法向管。Frenet 标架的好处正在于此：任何与曲线局部形状有关的向量，都可以分解到这三个方向上，分解式的系数就是曲率、挠率与各阶导数。与固定坐标系相比，标架随曲线走，描述弯曲时不必先选一组空间坐标轴。
+
+\section{Frenet–Serret 公式}
+
+标架沿曲线移动，三个基向量的导数都可以用标架自身线性表出。这组方程称为\textbf{Frenet–Serret 公式}（Frenet–Serret formulas）：
+\[
+\begin{aligned}
+\boldsymbol T'&=\kappa\boldsymbol N,\\
+\boldsymbol N'&=-\kappa\boldsymbol T+\tau\boldsymbol B,\\
+\boldsymbol B'&=-\tau\boldsymbol N.
+\end{aligned}
+\]
+第一式就是曲率定义的展开：切向量的变化率沿主法向，大小为 $\kappa$。第三式说副法向量只在主法向上转动，速率为 $\tau$；第二式是主法向量在切向与副法向上的分解，负号来自标架保持右手系的约束。
+
+公式的系数只有 $\kappa$ 与 $\tau$。这意味着标架沿曲线怎么转，完全由曲率与挠率两条曲线决定；反过来，给定一条区间上的 $\kappa(s)>0$ 与 $\tau(s)$，Frenet–Serret 方程组可以积分出一条曲线（相差刚体运动），这是曲线论的基本定理，将在第 8 章与曲面形状问题对照时再谈其整体版本。
+
+\section{标架的几何意义}
+
+把 Frenet 标架想成一辆沿曲线行驶的小车：$\boldsymbol T$ 是车头方向，$\boldsymbol N$ 是车厢侧向，$\boldsymbol B$ 是车顶方向。曲率 $\kappa$ 是车头方向在 $\boldsymbol T$–$\boldsymbol N$ 平面里转动的快慢；挠率 $\tau$ 是车顶方向绕车头轴摆动的快慢。平面曲线的 $\tau=0$，$\boldsymbol B$ 恒定，小车始终在同一平面内打方向；空间曲线 $\tau\neq0$，小车持续倾斜，路径离开原平面。
+
+密切平面在一点的贴近程度，由该点附近曲线与平面的偏差阶数刻画：曲线与密切平面在该点至少达到二阶相切。副法向量 $\boldsymbol B$ 不变，等价于曲线落在一个固定平面里；$\boldsymbol B$ 转动，正是挠率存在的几何表现。
+
+Frenet 标架还给出曲线局部形状的一组完备数据。在一段 $\kappa>0$ 的光滑曲线上，知道 $\kappa(s)$ 与 $\tau(s)$，就等于知道标架沿曲线如何转动；积分 Frenet–Serret 方程组，可在相差一个刚体运动的意义下恢复曲线本身。这一局部基本定理把「曲线是什么」压缩成两条一元函数，是曲线论与曲面论对照时常用的简化模型：曲面的局部数据换成第一、第二基本形式，恢复定理的整体版本要困难得多。
+
+标架各向的角色也可以反过来读。$\boldsymbol T$ 由位置函数求导得到，是最外层的运动方向；$\boldsymbol N$ 由 $\boldsymbol T$ 的变化方向选出，记录弯曲的指向；$\boldsymbol B$ 由前两者叉积得到，是派生出来的垂直方向。一旦 $\boldsymbol T,\boldsymbol N$ 确定，$\boldsymbol B$ 没有独立选择；反过来 $\boldsymbol B$ 的摆动速率 $\tau$ 携带的信息，与前两者的转动并不重复。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{Frenet 标架用三个单位正交向量把曲线的局部运动拆成切向、法向与副法向}
+\textbf{标架由切向量派生}：$\boldsymbol N$ 是 $\boldsymbol T'$ 的单位化方向，$\boldsymbol B=\boldsymbol T\times\boldsymbol N$。
+\textbf{Frenet 方程把导数表成标架组合}：三式系数只有 $\kappa,\tau$，无其他未知量。
+\textbf{曲率控制切向转动}：$\boldsymbol T'=\kappa\boldsymbol N$，转动发生在密切平面内。
+\textbf{挠率控制副法向摆动}：$\boldsymbol B'=-\tau\boldsymbol N$，$\tau=0$ 时密切平面恒定。
+\textbf{标架随曲线移动}：它不是固定坐标系，每到一点重新取方向；刚体运动不改变标架之间的夹角。
+\textbf{退化点由 $\kappa=0$ 触发}：主法向量无法单位化，标架在该点不存在良定义的方向。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：圆与螺旋线上的标架}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+半径 $R=2$ 的圆 $\boldsymbol r(t)=(2\cos t,2\sin t,0)$。单位切向量 $\boldsymbol T=(-\sin t,\cos t,0)$；求导得 $\boldsymbol T'=(-\cos t,-\sin t,0)$，模长 $1/2$ 对应 $\kappa=1/2$，故主法向 $\boldsymbol N=(-\cos t,-\sin t,0)$，指向圆心；副法向 $\boldsymbol B=\boldsymbol T\times\boldsymbol N=(0,0,1)$，恒定不变，$\tau=0$。整段圆的标架里只有 $\boldsymbol T,\boldsymbol N$ 在水平面内转圈。
+
+圆柱螺旋线 $\boldsymbol r(t)=(3\cos t,3\sin t,4t)$，$|\boldsymbol r'|=5$。单位切向量
+\[
+\boldsymbol T=\tfrac15(-3\sin t,3\cos t,4).
+\]
+按 Frenet 公式算得主法向 $\boldsymbol N=(-\cos t,-\sin t,0)$，水平指向圆柱轴线；副法向 $\boldsymbol B=\boldsymbol T\times\boldsymbol N=\tfrac15(4\sin t,-4\cos t,3)$。第 1 章已算出 $\kappa=3/25=0.12$、$\tau=4/25=0.16$。口径：曲线取 $a=3,b=4$，参数 $t\in\mathbb{R}$，标架处处正则；$\boldsymbol B$ 随 $t$ 水平转动并有固定的竖直分量，反映曲线一边绕轴一边上升。
+
+\section{深入：退化点、定向与公式的适用范围}
+
+Frenet 标架在 $\kappa=0$ 的点失效：$\boldsymbol T'=\boldsymbol 0$，主法向量没有方向可取，直线上任何一点都处于这种状态。空间曲线在某一孤立点曲率为零（拐点）时，该点前后的 $\boldsymbol N$ 可能翻转，连续延拓要借助邻近曲线的极限，不能直接套公式。工程上对临界曲线分段处理：每一段 $\kappa>0$ 的区间内使用完整标架，退化点单独标注。
+
+Frenet 公式依赖曲线三阶光滑；只到二阶可微时，$\tau$ 与 $\boldsymbol B'$ 无从定义。公式中的符号约定是右手系：$\boldsymbol B=\boldsymbol T\times\boldsymbol N$，若改用左手系约定，挠率符号整体翻转，但曲率不变。重参数化保持定向时标架方向不变；反向参数化会让 $\boldsymbol T$ 掉头，整套标架要重新取。
+
+还要注意标架不是「贴在曲线上的固体框架」：$\boldsymbol N,\boldsymbol B$ 的转动含曲率与挠率两种贡献，相邻两点的标架不能靠简单平移重合。把标架当成固定连杆，会误判曲线在空间中的扭转位置。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「主法向量就是法平面里随便一个垂直切向的向量」。}法平面是与 $\boldsymbol T$ 垂直的整个平面，里面有无穷多单位向量；主法向量被 $\boldsymbol T'$ 的方向唯一选定，它必须落在密切平面内。任选的垂直向量不满足 Frenet 方程。
+
+\noindent\textbf{二、「Frenet 标架是固定在 $\mathbb{R}^3$ 里的直角坐标系」。}标架逐点移动，$\boldsymbol N,\boldsymbol B$ 的方向沿曲线变化；固定坐标系的基向量导数为零，而 Frenet 基向量的导数由 $\kappa,\tau$ 给出。两者不能混用。
+
+\noindent\textbf{三、「挠率越大，曲率也越大」。}挠率与曲率是独立系数：螺旋线可以取小曲率大挠率，也可以取大曲率小挠率。平面曲线挠率恒为零而曲率可以任意大；两者只在 Frenet 方程里同时出现，数值上互不决定。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出圆 $\boldsymbol r(t)=(R\cos t,R\sin t,0)$ 的 $\boldsymbol T,\boldsymbol N,\boldsymbol B$，并验证 $\boldsymbol B$ 恒定。提示：先求单位切向量，再对 $t$ 求导并除以 $\kappa$。
+  \item 由 $|\boldsymbol T|=1$ 推出 $\boldsymbol T\cdot\boldsymbol T'=0$，说明主法向量为何与切向垂直。提示：对 $\boldsymbol T\cdot\boldsymbol T=1$ 逐项求导。
+  \item 对圆柱螺旋线 $\boldsymbol r(t)=(a\cos t,a\sin t,bt)$，验证 $\boldsymbol N=(-\cos t,-\sin t,0)$，并写出 $\boldsymbol B$ 的表达式。提示：$\boldsymbol T'$ 的竖直分量为零。
+  \item 解释为什么平面曲线的副法向量恒定，反过来为什么 $\boldsymbol B$ 恒定就意味着曲线是平面曲线。提示：用 $\boldsymbol B'=-\tau\boldsymbol N$。
+  \item 说明 Frenet 公式中 $\boldsymbol N'$ 的切向分量为什么带负号。提示：对 $\boldsymbol T\cdot\boldsymbol N=0$ 求导，得 $\boldsymbol T\cdot\boldsymbol N'=-\kappa$。
 \end{enumerate}
 
 \needspace{15\baselineskip}

@@ -10,7 +10,6 @@
     "agent-book",
     "halluc-book",
     "llm-book",
-    "ontology-book",
     "sign-book",
     "tool-book"
   ],

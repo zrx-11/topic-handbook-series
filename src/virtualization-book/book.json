@@ -4,20 +4,13 @@
   "subtitle": "一部把硬件切成多份的抽象史",
   "category": "计算与机器",
   "group": "new",
-  "chapters": 18,
+  "chapters": 29,
   "parts": 2,
-  "positioning": "把一台机器变成多台：从陷入与模拟、CPU 与内存虚拟化、I/O 与容器隔离，到安全与性能代价。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "order": 69,
-  "name": "虚拟化",
-  "sub": "一台机器怎么切成许多台",
-  "boundary": {
-    "with": [
-      "操作系统",
-      "架构"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 98,
+    "bookmarks": 195,
+    "cjk_chars": 65872
+  },
+  "src_hash": "a1e8440c7b404196af7a40f9ef3cb1f33fe1721cc96cb1fee10a66c26489f6af"
 }

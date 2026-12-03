@@ -1,42 +1,136 @@
-% @part1 @ch5  《表示论》第 5 章
-\chapter{TODO 第 5 章标题}
-\markboth{第 5 章\quad TODO 页眉标题}{第 5 章\quad TODO 页眉标题}
+% @part1 @ch05  《表示论》第 5 章
+\chapter{特征标正交关系}
+\markboth{第 5 章\quad 特征标正交关系}{第 5 章\quad 特征标正交关系}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+第 4 章把表示压成群上的类函数，但还没说两组特征标在什么意义下可比。本章给类函数空间配一个内积，使不可约特征标成为一组标准正交基。正交关系是连接「表示结构」与「函数计算」的枢纽：有了它，判定不可约、读出分量重数、核对字符表完整度都变成算内积。代价是这套内积以群上求和为基础，正交关系的证明依赖有限群与复数域，离开这一背景要另立版本。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{类函数内积}
 
-\section{TODO 第二节}
-TODO 正文。
+在群上全体类函数构成的复向量空间上，定义内积
+\[
+\langle f,\psi\rangle=\frac{1}{|G|}\sum_{g\in G} f(g)\,\overline{\psi(g)}.
+\]
+这是有限群版本的平均内积：先逐点乘共轭，再对群取平均。它满足复内积的标准性质：共轭对称 $\langle f,\psi\rangle=\overline{\langle\psi,f\rangle}$，对第一变量线性，且 $\langle f,f\rangle\ge 0$，等号只在 $f=0$ 时成立。
+
+由于类函数在共轭类上取常值，求和也可按共轭类分组。设共轭类 $C$ 大小为 $|C|$，代表元 $g_C$，则
+\[
+\langle f,\psi\rangle=\sum_{C}\frac{|C|}{|G|}f(g_C)\overline{\psi(g_C)}.
+\]
+按类分组减少了计算量：字符表上算内积时，每个共轭类贡献一项，权重是类大小除以群阶。
+
+内积给出类函数空间上的长度与夹角。两个类函数正交指 $\langle f,\psi\rangle=0$；不可约特征标在这个内积下两两正交，自身长度为 $1$。下一节先陈述这条关系，再说明它如何反过来说明不可约表示的个数等于共轭类个数。
+
+\section{不可约特征标的正交关系}
+
+设 $\chi_1,\chi_2,\dots$ 是群 $G$ 的全部两两不等价不可约表示的特征标。核心正交关系为
+\[
+\langle \chi_i,\chi_j\rangle=\delta_{ij}
+=
+\begin{cases}
+1,&i=j,\\
+0,&i\neq j.
+\end{cases}
+\]
+即不同不可约特征标彼此正交，每个不可约特征标的长度为 $1$。
+
+这条关系的证明分两步。先把内积 $\langle\chi_\rho,\chi_\sigma\rangle$ 写成交错映射空间的维数：在复数域上，
+\[
+\langle\chi_\rho,\chi_\sigma\rangle=\dim \operatorname{Hom}_G(V_\rho,V_\sigma)
+\]
+（复表示下取适当迹平均得到）。若两个不可约表示不等价，第 6 章 Schur 引理给出交错映射空间为零；若等价，交错映射空间是一维的。于是内积恰为 $\delta_{ij}$。这条链把第 2 章的交错映射与本章的函数内积接到一起。
+
+正交关系还有一条对群元的对偶版本：不可约特征标矩阵的行正交与列正交同时成立。行方向就是上面的类函数内积；列方向给出
+\[
+\sum_{\chi_i}\chi_i(g)\overline{\chi_i(h)}=
+\begin{cases}
+|G|/|C(g)|,&g,h\text{ 共轭},\\
+0,&\text{否则},
+\end{cases}
+\]
+它在核对字符表是否补齐时使用。不可约表示的个数因此等于共轭类个数：不可约特征标是类函数空间的正交基，基的规模等于空间维数，也就是共轭类个数。
+
+\section{用特征标判定不可约与分解}
+
+正交关系给出可直接操作的判据。一个表示 $\rho$ 不可约，当且仅当它的特征标满足
+\[
+\langle\chi_\rho,\chi_\rho\rangle=1.
+\]
+理由是把 $\rho$ 分解为不可约分量 $V\cong\bigoplus_i V_i^{\oplus m_i}$，特征标 $\chi_\rho=\sum_i m_i\chi_i$，代入内积并用正交性：
+\[
+\langle\chi_\rho,\chi_\rho\rangle=\sum_i m_i^2.
+\]
+这个平方和等于 $1$ 当且仅当恰有一个分量重数为 $1$、其余为 $0$，即 $V$ 不可约。
+
+分量重数由内积读出：不可约表示 $V_i$ 在 $\rho$ 中出现的次数
+\[
+m_i=\langle\chi_\rho,\chi_i\rangle.
+\]
+这是正交基下的坐标公式。给定一个表示的特征标，逐个与不可约特征标求内积，就得到分解重数，无需回到矩阵或子空间。
+
+正则表示的特征标提供基准例子。正则表示在单位元处维数为 $|G|$，在非单位元处迹为 $0$（左正则作用没有不动基向量），故
+\[
+\chi_{\mathrm{reg}}(g)=
+\begin{cases}
+|G|,&g=e,\\
+0,&g\neq e.
+\end{cases}
+\]
+与不可约特征标求内积，得 $m_i=\langle\chi_{\mathrm{reg}},\chi_i\rangle=\chi_i(e)=d_i$，即每个不可约分量按自身维数出现，与第 3 章的分解一致。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{正交关系使不可约特征标成为类函数空间的标准正交基}
+\textbf{类函数内积为 $\langle f,\psi\rangle=\frac1{|G|}\sum_g f(g)\overline{\psi(g)}$}，可按共轭类加权求和。
+\textbf{不可约特征标满足 $\langle\chi_i,\chi_j\rangle=\delta_{ij}$}，两两正交、长度为 $1$。
+\textbf{内积等于交错映射空间维数}，把函数正交性与 Schur 引理接到一起。
+\textbf{不可约判据是 $\langle\chi_\rho,\chi_\rho\rangle=1$}，平方和 $\sum_i m_i^2$ 为 $1$ 即不可约。
+\textbf{分量重数 $m_i=\langle\chi_\rho,\chi_i\rangle$}，分解可纯由特征标内积读出。
+\textbf{正则表示特征标在 $e$ 处为 $|G|$、其余为 $0$}，给出重数等于维数的核对。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：用内积分解 $S_3$ 置换表示}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+第 2 章把 $S_3$ 三维置换表示拆成平凡方向与二维平面，但那是靠找不变子空间。这里改用特征标内积复核。三维置换表示的特征标：恒等处迹为 $3$；对换作为置换矩阵，固定一个对象，迹为 $1$；三阶轮换没有不动对象，迹为 $0$。于是 $\chi_{\mathrm{perm}}=(3,1,0)$，对应三类 $e$、对换、轮换。
+
+与三个不可约特征标逐类求内积。平凡特征标 $\chi_1=(1,1,1)$：
+\[
+\langle\chi_{\mathrm{perm}},\chi_1\rangle=\frac{1}{6}(3\cdot1+3\cdot1\cdot1+2\cdot0\cdot1)=1.
+\]
+符号特征标 $\chi_{\mathrm{sgn}}=(1,-1,1)$：
+\[
+\frac{1}{6}(3\cdot1+3\cdot1\cdot(-1)+2\cdot0\cdot1)=0.
+\]
+二维特征标 $\chi_2=(2,0,-1)$：
+\[
+\frac{1}{6}(3\cdot2+3\cdot1\cdot0+2\cdot0\cdot(-1))=1.
+\]
+口径写明：类大小为 $1,3,2$，内积按 $|C|/|G|$ 加权。结论是置换表示含平凡表示 $1$ 次、二维不可约表示 $1$ 次，符号表示 $0$ 次，即 $\chi_{\mathrm{perm}}=\chi_1+\chi_2$，与第 2 章的直和分解一致。
+
+再判不可约性：$\langle\chi_{\mathrm{perm}},\chi_{\mathrm{perm}}\rangle=\frac16(9+3+0)=2$，等于 $1^2+1^2=2$，不是 $1$，故可约。二维分量自身的内积 $\frac16(4+0+2\cdot1)=1$，确为不可约。
+
+\section{深入：正交关系的依赖与误用}
+
+正交关系在有限群、复数域下成立，其内积形式是离散平均。推广到紧李群，群上求和换成 Haar 测度积分，不可约矩阵系数在连续正交关系下成为 $L^2$ 正交基（Peter–Weyl 定理，部二第 4 章）；形式相似，测度与归一化不同。推广到模表示，普通特征标不足以给出正交分解，需换 Brauer 特征标与分解矩阵。
+
+常见误用是把内积结果当成「重数可以是任意实数」。重数 $m_i=\langle\chi_\rho,\chi_i\rangle$ 必须是非负整数；算出来不是整数，说明特征标抄错、共轭类大小用错，或把不可约特征标漏列。$\langle\chi,\chi\rangle$ 也不是恒等于 $1$：可约表示的这个值是重数平方和，大于等于 $1$，可约时严格大于 $1$。
+
+还有一处边界：正交关系判定不可约依赖「已列全不可约特征标」。若字符表漏掉某个不可约分量，拿现有特征标去分解，残差可能无法归零，内积算出的重数只是相对于已列分量的投影。完整度要靠列正交关系与维数平方和交叉核对，不能只看一个内积。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「$\langle\chi,\chi\rangle=0$ 表示不可约」。}正好相反：不可约条件是 $\langle\chi,\chi\rangle=1$。长度为 $0$ 只对应零特征标；可约表示的平方和大于 $1$。
+
+\noindent\textbf{二、「特征标内积给出的重数可以是分数」。}重数必须是整数。内积算出分数，通常是共轭类权重、特征标取值或不可约基列错了，而不是重数真为分数。
+
+\noindent\textbf{三、「正交关系在任意群、任意域上都照用」。}离散群平均与复数域可对角化是前提。模表示特征标不满足这套正交分解，紧群要换 Haar 积分；直接照搬会得到错误的重数与不可约判断。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出类函数内积的定义，并按共轭类给出加权求和形式。提示：每类权重 $|C|/|G|$。
+  \item 证明不可约表示个数等于共轭类个数。提示：不可约特征标是类函数空间正交基，基规模等于空间维数。
+  \item 用 $\chi_{\mathrm{reg}}$ 与不可约特征标求内积，验证正则表示中分量重数等于其维数。提示：$\chi_{\mathrm{reg}}(e)=|G|$，其余为 $0$。
+  \item 若 $\langle\chi_\rho,\chi_\rho\rangle=3$，说明 $\rho$ 的分解可能是什么形式。提示：平方和为 $3$，如一个三重分量或三个单分量。
+  \item 对 $S_3$ 符号表示自求内积，验证其值为 $1$。提示：$\frac16(1+3\cdot1+2\cdot1)=1$。
 \end{enumerate}
 
 \needspace{15\baselineskip}

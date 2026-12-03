@@ -1,5 +1,7 @@
 {
   "title": "强化学习",
   "subtitle": "一部在反馈中学习的决策史",
-  "category": "智能与技术社会"
+  "group": "new",
+  "category": "智能与技术社会",
+  "note": "标题页正文现内联于 main.tex（legacy）；封面元数据以本文件为准。"
 }

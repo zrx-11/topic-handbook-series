@@ -1,5 +1,7 @@
 {
   "title": "机器学习理论",
   "subtitle": "一部关于泛化、优化与可学习性的边界史",
-  "category": "智能与技术社会"
+  "group": "new",
+  "category": "智能与技术社会",
+  "note": "标题页正文现内联于 main.tex（legacy）；封面元数据以本文件为准。"
 }

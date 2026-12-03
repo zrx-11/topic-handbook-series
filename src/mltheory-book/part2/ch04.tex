@@ -34,7 +34,7 @@ PAC 之后的概念细化包括：表示选择对可学习性的影响、概念�
 
 口径写明：可实现 PAC，有限概念类，二分类零一损失，$\varepsilon=0.05$，$\delta=0.05$。类大小 $|\mathcal{C}|=1000$ 时，样本复杂度下限量级为 $(\log 1000+\log 20)/0.05\approx(6.91+3.00)/0.05=198$。类扩大到 $10^6$，同口径为 $(\log 10^6+3.00)/0.05\approx(13.82+3.00)/0.05=336$，样本量只增加约 70\%。
 
-把误差目标收紧到 $\varepsilon=0.02$，$|\mathcal{C}|=1000$ 时样本量约 $9.91/0.02=496$；放宽到 $\delta=0.2$，$\log(1/\delta)=1.61$，样本量降到约 $(6.91+1.61)/0.05=170$。这组对照说明样本复杂度对 $1/\varepsilon$（可实现口径）与 $\log(1/\delta)$ 的依赖方向：精度要求升高主导样本量增长，置信要求次之。
+把误差目标收紧到 $\varepsilon=0.02$，$|\mathcal{C}|=1000$ 时样本量约 $9.91/0.02=496$；放宽到 $\delta=0.2$，$\log(1/\delta)=1.61$，样本量降到约 $(6.91+1.61)/0.05=170$。这组对照说明样本复杂度对 $1/\varepsilon$（可实现口径）与 $\log(1/\delta)$ 的依赖方向：精度要求升高主导样本量增长，置信要求次之。以上数字为有限类可实现 PAC 的下界量级口径，不含计算时间开销；实际算法能否在该样本量内找到假设，属于计算可学习性一侧的问题。
 
 \section{深入：PAC 定义的层次与常见混淆}
 
@@ -46,11 +46,11 @@ PAC 假设训练与测试同分布。放松该假设的在线学习、分布偏�
 
 \section{史料注：三处细节}
 
-\noindent\textbf{一、Valiant 1984 年论文。}L. G. Valiant, "A Theory of the Learnable", \emph{Communications of the ACM} 27(11), 1984, 页 1134–1142。论文提出 PAC 学习框架，把概念获取作为概率与计算双重约束下的可判定对象。
+\noindent\textbf{一、Valiant 1984 年论文。}L. G. Valiant, "A Theory of the Learnable", \emph{Communications of the ACM} 27(11), 1984, 页 1134–1142。论文提出 PAC 学习框架，把概念获取作为概率与计算双重约束下的可判定对象；「概率近似正确」两条限定——误差水平与失败概率——在该文中首次写成独立定义要件。
 
-\noindent\textbf{二、Blumer 等 1989 年对应定理。}A. Blumer, A. Ehrenfeucht, D. Haussler, M. K. Warmuth, "Learnability and the Vapnik–Chervonenkis Dimension", \emph{Journal of the ACM} 36(4), 1989, 页 929–965。该文建立固定表示下 PAC 可学习性与 VC 维有限性的对应关系。
+\noindent\textbf{二、Blumer 等 1989 年对应定理。}A. Blumer, A. Ehrenfeucht, D. Haussler, M. K. Warmuth, "Learnability and the Vapnik–Chervonenkis Dimension", \emph{Journal of the ACM} 36(4), 1989, 页 929–965。该文建立固定表示下 VC 维与可学习性的对应；VC 维与可学习性对应成立，即 PAC 可学习性与 VC 维有限性等价，把 1971 年的组合度量接入 1984 年的学习定义，是两条路线接通的关键文献。
 
-\noindent\textbf{三、PAC 教材整理。}M. J. Kearns, U. V. Vazirani, \emph{An Introduction to Computational Learning Theory}, MIT Press, 1994。该书系统整理 PAC、VC 维与计算学习理论的基本结果，是 1990 年代后的通行教材口径。
+\noindent\textbf{三、PAC 教材整理。}M. J. Kearns, U. V. Vazirani, \emph{An Introduction to Computational Learning Theory}, MIT Press, 1994。该书系统整理 PAC、VC 维与计算学习理论的基本结果，区分信息论可学习与计算可学习两个层次，是 1990 年代后的通行教材口径。
 
 \section{格局判断}
 

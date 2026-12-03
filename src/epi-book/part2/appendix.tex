@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,40 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、累积发病率估计}
+\begin{itemize}
+  \item 输入：期初无该病者人数 $N$，观察期内新发病例数 $I$，固定时间窗。
+  \item 边界：随访完整、失访少；成员随访时间不一致时应改用人时发病率。
+  \item 代价：不反映随访中途退出，暴露状态在期内改变时归类口径需另作说明。
+\end{itemize}
+
+\noindent\textbf{二、人时发病率与相对危险度}
+\begin{itemize}
+  \item 输入：各组新发病例数与累计人时 $\sum_i T_i$，两组同一率口径。
+  \item 边界：适用于随访长短不一的动态人群；两组不可一组用人年、一组用固定人数。
+  \item 代价：点估计不含抽样摆动解释，混杂未校正前只是粗比较。
+\end{itemize}
+
+\noindent\textbf{三、分层与 MH 合并比值比}
+\begin{itemize}
+  \item 输入：按可疑混杂因素分层的各层四格表，层内设计一致、来源可比。
+  \item 边界：层间效应方向一致、量级相近时才合并；存在明显交互应分层报告。
+  \item 代价：只校正纳入分析的可测混杂，未测量因素造成的残余混杂无法消除。
+\end{itemize}
+
+\noindent\textbf{四、直接与间接标准化}
+\begin{itemize}
+  \item 输入：各组年龄别率或标准年龄别率，标准人口构成权重。
+  \item 边界：别率稳定用直接法；别率不稳、样本小用间接法算 SMR。
+  \item 代价：结果随标准人口选择改变，报告必须注明标准；构成之外的干扰不被扣除。
+\end{itemize}
+
+\noindent\textbf{五、筛查试验效度与预测值}
+\begin{itemize}
+  \item 输入：金标准判定的四格表 $TP,FN,TN,FP$，目标人群患病率。
+  \item 边界：Se、Sp、似然比不随患病率变；PPV、NPV 必须结合患病率解释。
+  \item 代价：单次试验有误判，联合试验改变效度组合；筛查净收益还需硬结局证据。
+\end{itemize}
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +70,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+发病率口径 & 累积发病率 / 人时发病率 & 固定分母 vs 累计暴露时间，见部一第 2 章。\\
+患病率口径 & 时点患病率 / 期间患病率 & 时点存量 vs 时段曾患，见部一第 2 章。\\
+效应量 & RR / AR / OR & 相对倍数、绝对差值、暴露 odds 比，见部一第 4、5 章。\\
+研究设计 & 描述 / 分析 / 实验 & 产生假设、比较频率、主动分配干预，见部一第 3 章。\\
+偏倚类型 & 选择 / 信息 / 混杂 & 入组环节、测量环节、第三因素扭曲，见部一第 3 章。\\
+标准化方法 & 直接法 / 间接法 & 别率可靠与否分别选用，见部一第 7 章。\\
+试验分析 & ITT / 符合方案 & 保留随机平衡 vs 仅依从者，见部二第 10 章。\\
+筛查指标 & 效度 / 预测值 & Se、Sp、似然比 vs PPV、NPV，见部一第 8 章。\\
+传播参数 & $R_0$ / $R_t$ / $p_c$ & 基本再生数、有效再生数、免疫阈值，见部二第 4 章。\\
+证据强度 & 试验 / 队列 / 病例对照 / 描述 & 控制混杂条件由强到弱的设计排序。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +100,42 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1662 & 死亡表计数传统 & 行政记录转为人群健康描述，Graunt 汇总多年周表。\\
+1693 & 早期生命表 & 年龄别存活整理为表式，服务死亡率与精算。\\
+1836 起 & 全国登记制度 & 统一表格与口径，提供人群分母与连续年度序列。\\
+1854–1855 & 现场暴发比较 & 地图定位聚集，供水公司分组比较暴露与死亡。\\
+1927 & SIR 仓室模型 & 流行写成人群流转方程，再生数与阈值可计算。\\
+1950–1951 & 观察性队列与对照 & 病例对照先行，前瞻队列复核，多设计相互印证。\\
+1959 & MH 分层方法 & 混杂校正从手工分层固化为加权合并估计量。\\
+1965 & 因果准则清单 & 关联判断按强度、时序、一致性等条目整体权衡。\\
+1960 年代后 & 多因素回归调整 & 连续与多协变量校正扩展分层思路，解释仍回到层内可比。\\
+2010 年代 & 基因组现场测序 & 遗传序列与流调合流，增加传播关系分辨维度。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：工厂人群边界按在册职工、用工时段与随访口径划分，排除临时访客与家属。
+  \item 第 2 章选题：人时发病率为 16/760 人年，单位为每千人年；注意分母是累计人时而非固定人数。
+  \item 第 3 章选题：选择偏倚出自入组来源不一，信息偏倚出自两组询问或登记深度不同。
+  \item 第 4 章选题：RR=30/10=3.0，AR=15/1000−5/1000=1.0 每千人年。
+  \item 第 5 章选题：$OR=(90\times105)/(60\times45)=3.5$，两组暴露比例分别为 60\% 与 30\%。
+  \item 第 6 章选题：混杂因素须与暴露关联、与结局关联且非中介；分层按该因素拆层后层内比较。
+  \item 第 7 章选题：直接标化率为 $0.6\times2.0+0.4\times10.0=5.2$（另一地同理计算后比较）。
+  \item 第 8 章选题：$LR+=0.85/(1-0.90)=8.5$，$LR-=(1-0.85)/0.90\approx0.17$。
+  \item 第 9 章选题：Graunt 时代缺同期人口分母与发病记录，只能比较死亡构成，算不出现代发病率。
+  \item 第 10 章选题：Snow 比较属分析性研究，按供水暴露分组比较死亡频率，接近自然实验。
+  \item 第 11 章选题：职业粗死亡率受年龄构成干扰，需按年龄别率配统一构成标化后再比较。
+  \item 第 12 章选题：$R_0=0.5/0.2=2.5$，群体免疫阈值 $p_c=1-1/2.5=0.60$。
+  \item 第 13 章选题：吸烟研究的可能混杂包括年龄、职业与社会阶层，均需在分析中分层或调整。
+  \item 第 14 章选题：MH 按层内信息规模加权，小层摆动有限计入，不是各层 OR 简单平均。
+  \item 第 15 章选题：时序性是位置最硬的因果条目，暴露必须先于结局；其余条目提供支撑。
+  \item 第 16 章选题：Berkson 偏倚来自不同疾病入院倾向，医院样本暴露分布被入院机会改写。
+  \item 第 17 章选题：领先时间偏倚前移确诊时点，未推迟死亡；病程长短偏倚偏向慢进展病例。
+  \item 第 18 章选题：接种组 RR=0.25，AR 差 6.0 个百分点；人群减少发病需结合覆盖率线性外推。
+  \item 第 19 章选题：序列相近不等于直接接触，中间可能有未采样病例；传播链需流调证据合流校核。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +144,27 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Graunt, J. \emph{Natural and Political Observations made upon the Bills of Mortality}. London, 1662.
+  \item Snow, J. \emph{On the Mode of Communication of Cholera}. London, 1855.
+  \item Kermack, W. O., McKendrick, A. G. A contribution to the mathematical theory of epidemics. \emph{Proc. R. Soc. A}, 1927.
+  \item Doll, R., Hill, A. B. Smoking and carcinoma of the lung: preliminary report. \emph{British Medical Journal}, 1950, 2: 739–748.
+  \item Mantel, N., Haenszel, W. Statistical aspects of the analysis of data from retrospective studies of disease. \emph{JNCI}, 1959, 22: 719–748.
+  \item Hill, A. B. The environment and disease: association or causation? \emph{Proc. R. Soc. Med.}, 1965, 58: 295–300.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Gire, S. K. et al. Genomic surveillance elucidates Ebola virus origin and transmission during the 2014 outbreak. \emph{Science}, 2014, 345: 1369–1377.
+  \item Rothman, K. J. Epidemiologic methods in cohort and case-control studies. 方法学综述性章节，见现代流行病学教材相关部分。
+  \item 世界卫生组织. 疾病监测与暴发调查方法公开指南，现场流行病学流程章节。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Gordis, L. \emph{Epidemiology}. 5th ed., Elsevier, 2014.
+  \item Rothman, K. J., Greenland, S., Lash, T. L. \emph{Modern Epidemiology}. 3rd ed., Lippincott, 2008.
+  \item Hennekens, C. H., Buring, J. E. \emph{Epidemiology in Medicine}. Little, Brown, 1987.
+  \item Last, J. M. \emph{A Dictionary of Epidemiology}. 4th ed., Oxford University Press, 2001.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +185,49 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$CI$ & 累积发病率，见部一第 2 章。\\
+$ID$ & 人时发病率（发病密度），见部一第 2 章。\\
+$P$ & 时点患病率，见部一第 2 章。\\
+$RR$ & 相对危险度，见部一第 4 章。\\
+$AR$ & 归因危险度，见部一第 4 章。\\
+$OR$ & 比值比，见部一第 5 章。\\
+$OR_{MH}$ & Mantel-Haenszel 合并比值比，见部一第 6 章。\\
+$SMR$ & 标化死亡比，见部一第 7 章。\\
+$Se$ & 灵敏度，见部一第 8 章。\\
+$Sp$ & 特异度，见部一第 8 章。\\
+$LR+$ & 阳性似然比，见部一第 8 章。\\
+$LR-$ & 阴性似然比，见部一第 8 章。\\
+$PPV$ & 阳性预测值，见部一第 8 章。\\
+$NPV$ & 阴性预测值，见部一第 8 章。\\
+$R_0$ & 基本再生数，见部二第 4 章。\\
+$R_t$ & 有效再生数，见部二第 4 章。\\
+$p_c$ & 群体免疫阈值，见部二第 4 章。\\
+RCT & 随机对照试验，见部二第 10 章。\\
+ITT & 意向性分析，见部二第 10 章。\\
+$N$ & 人群规模或期初人数，见部一第 2 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：1854 年宽街霍乱暴发调查}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1854 年 8–9 月 Soho 区集中出现霍乱死亡；Snow 逐户走访记录住址、发病日期与供水来源，绘制病例地图，并比较南北两家供水公司用户死亡频率。
+  \item 根因：病例围绕可疑水泵聚集，自备水井作坊与不取用该泵的济贫院发病寥寥；分组比较提示被污染饮水与死亡相关，而非瘴气所致。
+  \item 可迁移教训：暴发调查先画时间与空间分布，再按暴露分组比较，并用例外病例检验假设；地图显示聚集不等于病因结论。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：1950 年代吸烟与肺癌证据链}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1948 年起 Doll 与 Hill 做病例对照，1950 年发表初步报告；1951 年建立英国医生前瞻队列，1954 年发表初步死亡报告，后续数十年持续随访。
+  \item 根因：病例对照与队列两类独立设计方向一致，叠加剂量梯度与后续机制研究，吸烟与肺癌的关联逐步被接受；年龄、职业等混杂在分析中校正。
+  \item 可迁移教训：不能随机分配的议题靠多设计复证与混杂控制积累证据；单项研究不承担因果证明，观察性结论保留残余混杂局限。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：低患病率人群中的大规模筛查}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：一项高 Se、Sp 的试验被用于患病率 1\% 的普通人群；阳性者中真患病比例很低，假阳性累积带来复查与焦虑成本，评估转而以死亡率等硬结局为准。
+  \item 根因：预测值随患病率改变，低患病率基数下假阳性占比抬高；领先时间与病程长短偏倚也会让「存活延长」显得优于实际获益。
+  \item 可迁移教训：筛查价值不能由检出数或灵敏度单独判断，需结合人群患病率、假阳性代价与硬结局改善；设计阶段即应规划可比对照与足够随访窗口。
 \end{itemize}

@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,27 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\begin{longtable}{@{}p{3.8cm}p{5.2cm}p{6.3cm}@{}}
+\caption{方法：适用条件、输入与边界}\label{tab:methodE}\\
+\toprule
+\theadrow
+\textbf{方法} & \textbf{输入与适用条件} & \textbf{边界与代价}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{方法} & \textbf{输入与适用条件} & \textbf{边界与代价}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+策略评估 & 模型已知、固定策略；输入转移与奖励函数 & 需全状态遍历；模型偏差会被迭代放大。\\
+MC 预测 & 模型未知、回合可终止；输入完整轨迹回报 & 回报方差高；持续任务缺终止节点。\\
+TD(0) 预测 & 平稳环境、状态反复访问；输入单步转移样本 & 自举引入后继估计偏差；固定步长只到邻域。\\
+Q-learning 控制 & 表格遍历、步长递减；输入离策略转移样本 & 逼近下离策略叠加自举可能不稳。\\
+策略梯度更新 & 策略可微；输入轨迹回报或优势估计 & 目标非凸；MC 权重大方差，需基线或 Critic。\\
+Actor-Critic & 可分策略与值部件；输入 TD 误差作优势样本 & 两部件互相牵动；Critic 偏差传给策略。\\
+\end{longtable}
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +57,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+折扣因子 $\gamma$ & $0.9$–$0.99$ 常见区间 & 本册算例取 $0.9$、$0.95$；取值按任务反馈延迟。\\
+步长 $\alpha$ & 递减或固定小常数 & 递减满足 $\sum\alpha=\infty$、$\sum\alpha^2<\infty$。\\
+探索概率 $\varepsilon$ & 初始偏高，随训练衰减 & $\varepsilon$-贪心口径；本册算例取 $0.1$。\\
+迹混合参数 $\lambda$ & $[0,1]$ & $0$ 近 TD(0)，趋近 $1$ 近 MC。\\
+PPO 裁剪区间 $\epsilon$ & 约 $0.2$ 量级 & Schulman 等 2017；实际按任务调节。\\
+批量大小 $B$ & 按并行 worker 数与显存定 & 本册算例示意 $B=2$、$4$。\\
+回放缓冲区容量 & 存近期转移样本 & DQN 路线；容量旧样本被替换。\\
+目标网络拷贝周期 & 周期性从在线网络拷贝 & 周期短则目标漂移，长则目标陈旧。\\
+KL 约束阈值 $\delta$ & 信赖域允许分布变化上限 & TRPO 口径；线搜索检查满足。\\
+资格迹衰减 & $\gamma\lambda$ & 迹按折扣与 $\lambda$ 双重衰减。\\
 \end{longtable}
 
 % @appendix G
@@ -46,50 +74,58 @@
 \markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
 
 \begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
-\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\caption{方法流派与版本演进对照（带年份）}\label{tab:lineageG}\\
 \toprule
 \theadrow
-\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\textbf{时段} & \textbf{名称版本} & \textbf{关键变化与动因}\\
 \midrule
 \endfirsthead
 \toprule
 \theadrow
-\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\textbf{时段} & \textbf{名称版本} & \textbf{关键变化与动因}\\
 \midrule
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1957 & 动态规划 & Bellman 把序贯决策写成值函数递推，模型已知求最优。\\
+1960 & 策略迭代 & Howard 把评估—改进循环用于随机 MDP。\\
+1972 & Rescorla–Wagner 模型 & 预测误差驱动关联学习，心理学侧动机来源。\\
+1988 & TD 预测 & Sutton 用后继估计作目标，样本替代模型期望。\\
+1989 & Q-learning & 行为与目标策略分离，离策略表格控制。\\
+1992 & REINFORCE & 似然比梯度直接更新策略参数。\\
+1995 & 残差算法与反例 & Baird 给出线性逼近离策略自举发散构造。\\
+1999 & 策略梯度定理 & 梯度权重表述为动作值，衔接策略与值两路。\\
+2002 & 自然策略梯度 & 按 Fisher 信息度量改造参数空间方向。\\
+2015 & TRPO / DQN & 信赖域约束策略更新；深度网络逼近动作值加回放与目标网络。\\
+2016 & A3C & 多 worker 并行采样，异步推 Actor-Critic 更新。\\
+2017 & PPO & 裁剪代理目标，信赖域约束简化为一阶可优化。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录恰 19 条（19 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：轨迹按 $S_0,A_0,R_1,S_1,\dots$ 排列；强化学习优化长期折扣回报，样本随策略改变。
+  \item 第 2 章选题：MDP 五元组为 $\mathcal S,\mathcal A,p,r,\gamma$；固定 $s,a$ 时所有 $(s',r)$ 概率之和为 1。
+  \item 第 3 章选题：回报递归 $G_t=R_{t+1}+\gamma G_{t+1}$；奖励有界时 $|G_t|\le R_{\max}/(1-\gamma)$。
+  \item 第 4 章选题：策略迭代为评估与改进交替；值迭代把贪心并进备份，单轮不做完整评估。
+  \item 第 5 章选题：首访每回合只计首次到访，每访计入全部到访；MC 回报是 $v_\pi$ 的无偏样本。
+  \item 第 6 章选题：TD 误差 $\delta_t=R_{t+1}+\gamma V(S_{t+1})-V(S_t)$；SARSA 后继项取实际动作值。
+  \item 第 7 章选题：后悔 $L_T=\sum_t(\mu^*-\mu_{A_t})$；UCB 按样本值加根号不确定度奖励选臂。
+  \item 第 8 章选题：致命三角为逼近、自举、离策略；泛化使误差经共享参数跨状态传播。
+  \item 部二第 1 章选题：最优性原理指最优策略的后继段仍最优；贝尔曼最优方程是其方程形式。
+  \item 部二第 2 章选题：TD 目标为奖励加折扣后继估计；RW 模型只在奖励时刻单层对照，不跨步传导。
+  \item 部二第 3 章选题：Q-learning 后继项取 $\max_{a'}Q(S_{t+1},a')$；表格遍历加递减步长收敛到 $q_*$。
+  \item 部二第 4 章选题：拆边稳定化——去自举用 MC，去离策略用同轨，去逼近回表格。
+  \item 部二第 5 章选题：REINFORCE 按 $G_t\nabla_\theta\log\pi_\theta$ 更新；定理权重为动作值 $q_\pi$。
+  \item 部二第 6 章选题：优势 $A=q-v$；基线与动作对数梯度乘积期望为零，扣基线不改梯度期望。
+  \item 部二第 7 章选题：$n=1$ 退化为 TD(0)，$n=T-t$ 退化为 MC；$\lambda$ 指数加权各 n-步回报。
+  \item 部二第 8 章选题：回放打散样本相关性并复用样本；目标网络固定后继值参数，压住自举漂移。
+  \item 部二第 9 章选题：并行多轨迹平均压低单轨迹方差；异步用过期参数换并行吞吐。
+  \item 部二第 10 章选题：概率比 $r_t=\pi_\theta/\pi_{\theta_{\rm old}}$；PPO 裁剪把超出 $[1-\epsilon,1+\epsilon]$ 的比值切掉。
+  \item 部二第 11 章选题：三条谱系为值函数、策略梯度、备份深度；本册结论限于离散时间单智能体标量奖励设定。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +134,26 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Bellman, R.《Dynamic Programming》, Princeton University Press, 1957.
+  \item Sutton, R. S.《Learning to Predict by the Methods of Temporal Differences》, Machine Learning 3(1), 1988.
+  \item Watkins, C.《Models of Delayed Reinforcement Learning》, PhD thesis, Cambridge, 1989.
+  \item Williams, R. J.《Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning》, Machine Learning 8, 1992.
+  \item Mnih, V. 等《Human-level Control through Deep Reinforcement Learning》, Nature 518, 2015.
+  \item Schulman, J. 等《Proximal Policy Optimization Algorithms》, arXiv:1707.06347, 2017.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Sutton, R. S.《Reinforcement Learning: Past and Future》, Machine Learning: Proceedings of the Eighth International Workshop, 1992.
+  \item Kaelbling, L. P., Littman, M. L., Moore, A. W.《Reinforcement Learning: A Survey》, Journal of Artificial Intelligence Research 4, 1996.
+  \item Baird, L.《Residual Algorithms: Reinforcement Learning with Function Approximation》, ICML, 1995.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Sutton, R. S., Barto, A. G.《Reinforcement Learning: An Introduction》, 第二版, MIT Press, 2018.
+  \item Bertsekas, D.《Dynamic Programming and Optimal Control》, 卷二, Athena Scientific.
+  \item Szepesvári, C.《Algorithms for Reinforcement Learning》, Morgan \& Claypool, 2010.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +174,54 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$\mathcal S$ & 状态集，首现部一 2.2。\\
+$\mathcal A$ & 动作集，首现部一 2.2。\\
+$R_{t+1}$ & 第 $t$ 步后收到的奖励，首现部一 1.1。\\
+$\gamma$ & 折扣因子，首现部一 3.1。\\
+$\pi$ & 策略，首现部一 1.1。\\
+$p(s',r\mid s,a)$ & 转移函数，首现部一 2.2。\\
+$r(s,a)$ & 期望奖励，首现部一 2.2。\\
+$v_\pi(s)$ & 状态值函数，首现部一 3.2。\\
+$q_\pi(s,a)$ & 动作值函数，首现部一 3.2。\\
+$G_t$ & 回报，首现部一 3.1。\\
+$\delta_t$ & TD 误差，首现部一 6.1。\\
+$\alpha$ & 步长（学习率），首现部一 6.1。\\
+$\theta$ & 策略参数，首现部二 5.1。\\
+$w$ & 值函数逼近参数，首现部一 8.1。\\
+$E_t(s)$ & 资格迹，首现部二 7.2。\\
+$\lambda$ & 迹混合参数，首现部二 7.2。\\
+$A(s,a)$ & 优势，首现部二 6.3。\\
+$r_t(\theta)$ & 概率比，首现部二 10.1。\\
+MDP & 马尔可夫决策过程，首现部一 2.2。\\
+MC & 蒙特卡洛，首现部一 5.1。\\
+TD & 时间差分，首现部一 6.1。\\
+DQN & 深度 Q 网络，首现部二 8.1。\\
+A3C & 异步优势 Actor-Critic，首现部二 9.2。\\
+TRPO & 信赖域策略优化，首现部二 10.2。\\
+PPO & 近端策略优化，首现部二 10.3。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：小网格上 MC 与 TD 的估计对照}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：先在两状态小环境按固定策略跑完整回合，用首访回报平均估状态值；再改用 TD(0) 走一步更新；对照两者在少量回合下的估计波动。
+  \item 根因：MC 目标是完整回报，后继步骤随机性全部压进单样本，方差高；TD 目标含后继估计，方差小但带自举偏差。环境回合短、反馈明确时两者差距小，长链稀疏反馈下差距拉大。
+  \item 可迁移教训：选目标口径先看回合长度与反馈噪声；高方差任务优先压方差，自举偏差风险高的任务优先保目标无偏。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：深度动作值训练的震荡与稳定化}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：用深度网络直接逼近动作值、单步自举更新，训练中值估计来回震荡甚至发散；加入经验回放打散样本相关，再加入目标网络固定后继值后，训练曲线趋于平稳。
+  \item 根因：在线网络每步变化，自举目标随参数同步漂移，连续样本相关叠加离策略历史样本，误差反馈回路太紧；回放与目标网络分别压样本相关与目标漂移。
+  \item 可迁移教训：逼近加自举的系统要分别检查样本相关性与目标稳定性，两类通道的约束不能互相替代；稳定化是加约束，不是消除三角风险。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：策略一步更新过远导致性能崩溃}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：策略网络按梯度上升大步长更新，单步把动作概率推到极端，旧样本评价失效，后续轨迹进入差区域难以恢复；改用信赖域约束或 PPO 裁剪限制概率比后，更新幅度受控，训练连续。
+  \item 根因：无约束策略更新不限制分布变化幅度，参数步长过大使轨迹分布漂移，旧优势估计对新策略失效；问题出在步长约束，不在策略梯度方向本身。
+  \item 可迁移教训：策略类方法要把「每步分布变化」作为显式约束对象；约束强度与更新速度权衡，监控 KL 或概率比越界情况。
 \end{itemize}

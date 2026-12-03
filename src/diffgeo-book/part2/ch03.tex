@@ -1,61 +1,109 @@
-% @part2 @ch3  《微分几何》第 3 章（部二）
-\chapter{TODO 第 3 章标题}
-\markboth{第 3 章\quad TODO 页眉标题}{第 3 章\quad TODO 页眉标题}
+% @part2 @ch03  《微分几何》第 3 章（部二）
+\chapter{1869–1880s：Christoffel 符号与 Ricci 张量}
+\markboth{第 3 章\quad Christoffel 符号与张量演算}{第 3 章\quad Christoffel 符号与张量演算}
 
-TODO 引言：2–4 句，交代本章要解的问题与代价。
+Riemann 给出度量张量之后，需要一套在坐标变换下可靠的计算工具。本章看 Christoffel 怎样从二次型的变换中抽出联络系数，Ricci 与 Levi-Civita 又怎样把这套符号整理成张量演算。代价是这一阶段的工作偏形式化：符号规则先于几何对象，联络的几何含义要到下一章平行移动才明确。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{二次型的坐标变换}
 
-\section{TODO 第二节}
-TODO 正文。
+度量张量 $g_{ij}$ 在坐标变换下按二次型规则变换：新坐标 $y$ 与旧坐标 $x$ 互为光滑映射，$g'_{kl}=g_{ij}\dfrac{\partial x^i}{\partial y^k}\dfrac{\partial x^j}{\partial y^l}$。长度元 $\mathrm{d}s^2$ 是不变量，系数矩阵随坐标合同变换。部一第 3 章已在二维情形见过这一规则：$E,F,G$ 换坐标后数值改变，弧长平方不变。
+
+求导之后出现新的变换项。度量分量的一阶偏导在换坐标时，除了齐次的张量部分，还含新坐标对旧坐标的二阶导数项；正是这一非齐次部分，使偏导数本身不能成为张量。Christoffel 的工作就是把这些二阶导数项分离出来，组合成一组确定的系数，供后续曲率与联络计算使用。
+
+\section{Christoffel 符号的提出}
+
+1869 年，Elwin Bruno Christoffel 在关于二次微分齐次式变换的论文中，定义了后来以他命名的两类符号。第一类 Christoffel 符号由度量偏导的对称组合给出，第二类即前一部使用的联络系数：
+\[
+\Gamma^{k}_{ij}=\frac12 g^{kl}\left(\partial_i g_{jl}+\partial_j g_{il}-\partial_l g_{ij}\right).
+\]
+符号记录基向量沿度量方向的转动，是联络在坐标基下的分量。
+
+Christoffel 符号的关键性质是非张量性：换坐标时它带非齐次项，本身不是几何量；但由它组成的协变导数与曲率张量，在坐标变换下规则明确。这一区分把「坐标系数」与「不变几何对象」分开，后续黎曼几何的分量计算都建立在这一分层上。
+
+\section{张量演算与 Ricci 曲率}
+
+1880 年代起，Gregorio Ricci-Curbastro 在帕多瓦发展「绝对微分法」，把 Christoffel 符号与协变导数整理成一套张量演算规则：张量的协变散度、协变导数顺序、指标升降都有固定公式。1900 年 Ricci 与 Tullio Levi-Civita 合著论文《绝对微分法及其应用》，系统陈述了这套计算体系，后世称 Ricci 演算。
+
+在曲率一侧，Ricci 张量由曲率张量缩并得到：$R_{ij}=R^{k}_{ikj}$，它记录度量在各方向上的平均弯曲；再缩并一次得到标量曲率 $R=g^{ij}R_{ij}$。前一部的二维高斯曲率是 $n=2$ 时的特例，高维则由 Ricci 张量与截面曲率分层记录。Ricci 演算提供了写这些量的标准语言，广义相对论后来使用的曲率方程，正是这套符号在物理时空上的版本。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{Christoffel 符号把度量偏导整理成联络系数，Ricci 演算使其成为可操作的张量工具}
+\textbf{度量张量按二次型规则变换}：$\mathrm{d}s^2$ 不变，系数矩阵合同变换。
+\textbf{偏导数含非齐次二阶导数项}：偏导本身不是张量，必须另作组合。
+\textbf{Christoffel 符号是联络的坐标分量}：$\Gamma^{k}_{ij}$ 由度量偏导对称组合而成。
+\textbf{符号非张量而联络是几何对象}：换坐标时符号带附加项，协变导数规则不变。
+\textbf{Ricci 演算统一了协变导数与缩并规则}：绝对微分法为高维曲率提供标准语言。
+\textbf{Ricci 张量由曲率张量缩并得到}：标量曲率是再次缩并的结果，二维归为高斯曲率。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：平面与正交网曲面的符号对照}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+平面度量 $g_{11}=1,g_{12}=0,g_{22}=1$ 为常数，所有偏导为零，$\Gamma^{k}_{ij}=0$，协变导数退化为普通偏导。正交网曲面 $F=0$，度量 $g_{11}=E,g_{22}=G$，写出非零符号：
+\[
+\Gamma^{1}_{11}=\frac{E_u}{2E},\quad
+\Gamma^{1}_{12}=\frac{E_v}{2E},\quad
+\Gamma^{2}_{11}=-\frac{E_v}{2G},
+\]
+\[
+\Gamma^{1}_{22}=-\frac{G_u}{2E},\quad
+\Gamma^{2}_{12}=\frac{G_u}{2G},\quad
+\Gamma^{2}_{22}=\frac{G_v}{2G}.
+\]
+口径：参数 $(u,v)$ 正则，$E,G>0$；球面 $E=R^2\cos^2v$、$G=R^2$ 代入即得前一部算例的非零符号。对照平面 $\Gamma\equiv0$，非零符号完全来自度量分量随位置的变化。
+
+这组公式显示 Christoffel 符号的纯度量出身：每个 $\Gamma$ 都由 $E,F,G$ 及其偏导构成，不出现法向量或第二基本量。Ricci 张量再从联络的不可交换性导出，整条计算链都在度量内部闭合。
+
+\section{深入：形式化阶段的局限与后续接口}
+
+Christoffel–Ricci 阶段的工具偏代数形式化。符号规则建立时，联络还没有被理解为「相邻点之间平移向量的规则」；几何直观落后于分量公式。这一局限直到 1917 年 Levi-Civita 平行移动提出才补齐：联络获得独立几何意义，曲率被解释为绕闭合路径平移后的差。
+
+符号的非张量性是初学者主要困惑点。判断一个量是否内蕴，要看它对应的几何对象在换坐标后是否按张量规则变换，而不是看某套坐标下的分量数值。Christoffel 符号本身随坐标变，协变导数与曲率张量不变；把符号当成张量，会在坐标变换推导中漏掉二阶导数项。
+
+年代归属上还要谨慎：Christoffel 1869 年的论文处理的是二次型变换，联络一词当时尚未出现；Ricci 的绝对微分法跨 1880 年代到 1900 年逐步成形，1900 年合著是体系化陈述而非单一发现。本章涉及的论文卷期与具体页码未逐条核对，记不准的条目按待核处理。
 
 \section{史料注：三处细节}
-\noindent\textbf{一、TODO 年份 / 人名 / 文献。}TODO 注记。
-\noindent\textbf{二、TODO 年份 / 人名 / 文献。}TODO 注记。
-\noindent\textbf{三、TODO 年份 / 人名 / 文献。}TODO 注记。
+
+\noindent\textbf{一、1869 年 Christoffel 论文。}E. B. Christoffel 发表《关于二阶齐次微分式的变换》（Über die Transformation der homogenen Differentialausdrücke zweiten Grades），刊于 Crelle 杂志第 70 卷，定义了两类 Christoffel 符号；论文处理度量二次型的坐标变换，是联络系数的原始出处。
+
+\noindent\textbf{二、1880 年代 Ricci 的绝对微分。}Gregorio Ricci-Curbastro 自 1880 年代起在帕多瓦讲授并撰写绝对微分法，把协变导数与张量缩并整理成系统演算；这套演算以指标升降、缩并与绝对微分规则为核心，后来成为广义相对论写曲率方程的标准语言。早期论文的具体年份与期刊卷次待核。
+
+\noindent\textbf{三、1900 年 Ricci–Levi-Civita 合著。}Ricci 与 Tullio Levi-Civita 合著《绝对微分法及其应用》（Méthodes de calcul différentiel absolu et leurs applications），刊于 Mathematische Annalen 第 54 卷，1900 年；这套符号后被广义相对论采用。
 
 \section{格局判断}
-TODO 一段判断，标明是判断，不做趋势预言。
+
+本书判断：Christoffel 与 Ricci 选择先做形式化整理，是计算工具发展的必经环节。Riemann 几何要能算，先得有换坐标不出错的分量规则；没有 Christoffel 符号，曲率表达式无法写出，Ricci 张量也无从缩并。形式化看似脱离几何，实际在为后续的联络概念与整体定理铺路。
+
+从当时的数学生态看，张量演算出现于分析学要求严格化的同一时期：偏导数、二次型与坐标变换已有成熟技术，缺的是把它们组合成不变量的规则。Ricci 完成的正是这一组合工作；他的体系在意大利学派内部传播多年，才经 Levi-Civita 与 Einstein 通道进入主流几何与物理。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「Christoffel 符号是曲率张量的分量」。}符号是联络系数，记录基向量转动；曲率由联络的不可交换性构成，比符号高一层。平面符号全零，但符号非零的曲面未必曲率非零，柱面即是例子。
+
+\noindent\textbf{二、「换坐标后 Christoffel 符号按张量变换」。}符号带非齐次二阶导数项，变换规则不是齐次张量式；不变的是联络本身。把符号当张量，推导换坐标公式会漏项。
+
+\noindent\textbf{三、「Ricci 张量就是高维高斯曲率」。}二维高斯曲率是单一标量；Ricci 张量是收缩后的二阶张量，含各方向平均弯曲信息，标量曲率才是其再次缩并。两者在 $n=2$ 对应，高维不能等同。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出 Christoffel 第二类符号的定义式，并指出它由度量的哪些偏导构成。提示：$\tfrac12 g^{kl}(\partial_i g_{jl}+\partial_j g_{il}-\partial_l g_{ij})$。
+  \item 说明 Christoffel 符号为什么不是张量：坐标变换时多出哪一项。提示：偏导变换含新坐标对旧坐标的二阶导数。
+  \item 平面度量下符号为何全零，协变导数退化成什么。提示：度量分量为常数，偏导项消去。
+  \item 写出 Ricci 张量由曲率张量缩并的记号，以及标量曲率的再次缩并。提示：$R_{ij}=R^{k}_{ikj}$，$R=g^{ij}R_{ij}$。
+  \item 区分联络系数与协变导数：哪一个随坐标非齐次变化，哪一个是不变几何对象。提示：符号是分量，联络/导数是对象。
 \end{enumerate}
 
 \section{在本册里的落点}
+
 \begin{center}
 \begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
 \toprule
 \theadrow
 \textbf{本部节} & \textbf{部一节} & \textbf{需要什么}\\
 \midrule
-3.1TODO 本部节标题 & 部一 1.1TODO 节标题 & TODO 承接什么\\
-3.2TODO 本部节标题 & 部一 2.1TODO 节标题 & TODO 承接什么\\
+3.1 二次型的坐标变换 & 部一 3.3 第一基本形式 & $E,F,G$ 的合同变换是度量张量二维版本\\
+3.2 Christoffel 符号的提出 & 部一 6.2 协变导数与 Christoffel 符号 & 联络系数公式已在部一给出，本章补其变换性质\\
+3.3 张量演算与 Ricci 曲率 & 部一 4.3 高斯曲率与平均曲率 & 二维 $K$ 是高维曲率缩并在 $n=2$ 的特例\\
 \bottomrule
 \end{tabular}
 \end{center}

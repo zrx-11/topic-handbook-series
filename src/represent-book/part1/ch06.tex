@@ -1,42 +1,83 @@
-% @part1 @ch6  《表示论》第 6 章
-\chapter{TODO 第 6 章标题}
-\markboth{第 6 章\quad TODO 页眉标题}{第 6 章\quad TODO 页眉标题}
+% @part1 @ch06  《表示论》第 6 章
+\chapter{Schur 引理与自同态代数}
+\markboth{第 6 章\quad Schur 引理与自同态}{第 6 章\quad Schur 引理与自同态}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+第 2 章引入了交错映射，第 5 章把内积归到交错映射空间的维数；本章正面处理这个空间。Schur 引理是表示论最基础的结构性定理：不可约表示上的自同态只有标量，两个不可约表示之间要么没有交错映射，要么交错映射空间是一维的。由这条结论可以推出交换群不可约表示全是一维的，也能理解群代数中心与类函数的对应。Schur 引理把「不可约」这个几何条件翻译成了「自同态代数最简」这个代数条件。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{表示的自同态}
 
-\section{TODO 第二节}
-TODO 正文。
+表示 $(V,\rho)$ 的\textbf{自同态}（endomorphism）是指 $V$ 到自身的交错映射，全体记作
+\[
+\operatorname{End}_G(V)=\operatorname{Hom}_G(V,V)=\{T:V\to V\mid T\rho(g)=\rho(g)T,\ \forall g\in G\}.
+\]
+它是一个线性空间，对加法与复合封闭，构成一个代数：两个自同态的复合仍是自同态。自同态刻画的是「与所有群作用都相容」的线性操作。
+
+普通线性自同态 $\operatorname{End}(V)$ 非常庞大，维度为 $(\dim V)^2$；加上等变约束后 $\operatorname{End}_G(V)$ 通常小得多。若 $V$ 可约，投影到各不变分量上的映射一般属于 $\operatorname{End}_G(V)$；若 $V$ 不可约，这个代数的结构由 Schur 引理限定。
+
+自同态的特征子空间仍是不变子空间。设 $T\in\operatorname{End}_G(V)$，$\lambda$ 是 $T$ 的一个特征值，特征子空间 $V_\lambda=\ker(T-\lambda I)$ 对群作用封闭：若 $Tv=\lambda v$，则 $T\rho(g)v=\rho(g)Tv=\lambda\rho(g)v$。这条性质是 Schur 引理证明的关键一步：自同态的特征方向本身也是对称方向。
+
+\section{Schur 引理}
+
+\textbf{Schur 引理}（Schur's lemma）有两条表述。第一，设 $V$ 是复数域上的不可约表示，则任何自同态 $T\in\operatorname{End}_G(V)$ 都是数乘：$T=\lambda I$。第二，设 $V,W$ 是两个不可约表示，则交错映射空间 $\operatorname{Hom}_G(V,W)$ 当 $V\not\cong W$ 时为零，当 $V\cong W$ 时为一维。
+
+第一条的证明用到复数域：$T$ 是有限维复线性变换，必有特征值 $\lambda$。由上一节，$V_\lambda$ 是不变子空间；$V$ 不可约，$V_\lambda$ 只能是 $\{0\}$ 或 $V$。它非零（含特征向量），故 $V_\lambda=V$，即 $T=\lambda I$。若不用复数域，$T$ 可能无特征值，自同态代数可以是一个除环而不止标量域；这正是复数域使 Schur 引理最干净的原因。
+
+第二表述直接用核与像：非零交错映射 $T:V\to W$ 的核是 $V$ 的不变子空间，像为 $W$ 的不变子空间；$V,W$ 不可约时核为零、像为全空间，故 $T$ 可逆，$V\cong W$。若 $V\cong W$，取一个同构 $T_0$，任何交错映射都是 $T_0$ 的标量倍，空间维数为 $1$。
+
+Schur 引理与第 5 章正交关系互证：$\langle\chi_V,\chi_W\rangle=\dim\operatorname{Hom}_G(V,W)$，不可约时这个维数是 $1$（等价）或 $0$（不等价），正是正交关系 $\delta_{ij}$ 的来源。
+
+\section{群代数中心与交换表示}
+
+\textbf{群代数的中心}（center of the group algebra）$Z(\mathbb{C}[G])$ 是与群代数中所有元素可交换的元素全体。群代数的基元是 $e_g$，一个元素 $z=\sum_g a_g e_g$ 属于中心，当且仅当它与每个 $h$ 共轭交换：$hzh^{-1}=z$，即系数 $a_g$ 在共轭类上取常值。中心因此与类函数空间一一对应，基可取为各共轭类的和。
+
+中心元素在任意表示下的像都与所有 $\rho(g)$ 交换，从而落在 $\operatorname{End}_G(V)$ 里。对不可约表示，Schur 引理说明这样的元素只能映成数乘；中心元素在不可约表示上的标量称为该表示的\textbf{中心特征}（central character）。中心特征按不可约表示取值，是区分不可约表示的又一组标记。
+
+\textbf{交换群}（abelian group）的不可约复表示都是一维的。证明走 Schur 引理：对交换群，每个 $\rho(g)$ 自身与所有群作用交换，因而属于 $\operatorname{End}_G(V)$；若 $V$ 不可约，Schur 引理给出 $\rho(g)=\lambda_g I$，即所有变换都是数乘，$V$ 必为一维。这条结论解释了循环群、交换群字符表的形态：不可约表示全是一维单位根函数，维数平方和 $|G|=\sum_i 1^2$，不可约个数等于群阶。
+
+非交换群则必有维数大于一的不可约表示：若全部不可约表示一维，平方和 $|G|=\sum_i 1$ 给出不可约个数等于群阶，但不可约个数只等于共轭类个数，非交换群共轭类少于群阶，矛盾。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{Schur 引理把不可约性翻译成自同态代数最简}
+\textbf{自同态是与全体群作用交换的 $V$ 到自身映射}，构成等变代数。
+\textbf{自同态的特征子空间仍是不变子空间}，这是 Schur 引理证明的关键。
+\textbf{不可约复表示上自同态皆为标量}，复数域保证特征值存在。
+\textbf{两不可约表示间交错映射要么为零、要么一维}，非零映射可逆故等价。
+\textbf{群代数中心与类函数空间对应}，中心元素在不可约表示上给出中心特征。
+\textbf{交换群不可约复表示全为一维}；非交换群必有高维不可约表示。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：循环群与对称群的自同态对照}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+取三阶循环群 $C_3=\{1,r,r^2\}$，交换。它的三个不可约表示全为一维，特征标分别为单位根：$\chi_k(r)=\omega^k$，$k=0,1,2$，$\omega=e^{2\pi i/3}$。任一不可约表示上自同态代数就是复数域本身，$\operatorname{End}_G(V)=\mathbb{C}$，维数 $1$。平方和 $1+1+1=3=|C_3|$，与交换群结论一致。
+
+对照 $S_3$ 的二维不可约表示。它非一维，自同态代数按 Schur 引理仍为一维标量；但它与平凡表示、符号表示之间的交错映射空间为零。口径写明：域为复数域，自同态按等变复合计数。于是 $\dim\operatorname{Hom}_G(\rho_2,\rho_2)=1$，$\dim\operatorname{Hom}_G(\rho_2,1)=0$，$\dim\operatorname{Hom}_G(\rho_2,\operatorname{sgn})=0$，与第 5 章正交内积的结果一一对应。
+
+这个对照显示出 Schur 引理的判别力：交换群靠「群元自身可交换」推出一维，非交换群的高维不可约表示虽自同态最简，却不能退成数乘；二者自同态代数同为一维标量，差别在表示本身维数，不在自同态大小。
+
+\section{深入：Schur 引理的域与非单情形}
+
+Schur 引理第一表述在代数闭域上才给出标量；在非代数闭域上，不可约表示的自同态代数是一个含该域的除环。例如实不可约表示的自同态代数可能是 $\mathbb{R}$、$\mathbb{C}$ 或四元数体，对应实型的三种类型。忽略这一点，把「自同态最简」一律说成「数乘」，在实表示分类中会出错。
+
+可约表示上 Schur 引理不直接适用。$V$ 分解为等价分量的直和时，$\operatorname{End}_G(V)$ 是各分量自同态代数的块矩阵；同一不可约分量复制 $m$ 份，其自同态空间是 $m\times m$ 矩阵代数，维度为 $m^2$。重数因此直接反映在自同态代数的大小上，这也是分解重数的一条代数侧记。
+
+还要区分「自同态为标量」与「表示可约」两件事。前者是 Schur 引理对不可约表示的结论；可约表示的自同态通常含非标量投影，但个别可约表示也可能自同态受限，不能反向由自同态大小反推不可约性。判不可约仍以特征标内积 $\langle\chi,\chi\rangle=1$ 为准。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「Schur 引理说不可约表示上的所有线性变换都是标量」。}引理只约束自同态，即与群作用交换的变换；普通线性变换不受此限。一般线性变换可以任意复杂，只是它不等变。
+
+\noindent\textbf{二、「两个不可约表示之间总有一维交错映射」。}不等价时交错映射空间为零；只有等价时才是一维。把所有不可约表示两两之间都连成一维映射，会高估表示之间的联系。
+
+\noindent\textbf{三、「交换群也有高维不可约表示」。}交换群的不可约复表示全为一维，证明用 Schur 引理：群元彼此可交换，故每个群元属于自同态代数，只能数乘。高维不可约表示是非交换群的特征。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出 $\operatorname{End}_G(V)$ 的定义，并说明它为何构成代数。提示：等变映射对加法与复合封闭。
+  \item 证明自同态 $T$ 的特征子空间是不变子空间。提示：由 $T\rho(g)=\rho(g)T$ 推出 $T\rho(g)v=\lambda\rho(g)v$。
+  \item 用 Schur 引理证明交换群不可约复表示一维。提示：每个 $\rho(g)$ 与全体作用交换，属自同态代数，只能数乘。
+  \item 说明非零交错映射在两不可约表示之间为何可逆。提示：核与像分别是两边的不变子空间。
+  \item 解释群代数中心为何与类函数空间对应。提示：中心元素系数须在共轭类上取常值。
 \end{enumerate}
 
 \needspace{15\baselineskip}

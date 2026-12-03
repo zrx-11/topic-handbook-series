@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,15 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\textbf{一、频率—音分换算。}适用条件：两音有稳定基频且可测频率。输入：基准频率 $f_0$ 与目标频率 $f$；口径：$\mathrm{cents}=1200\log_2(f/f_0)$，先折叠回八度再读数。边界：噪声与非周期声音无基频，不适用；音分只度量对数距离，不描述拍频与音色。
+
+\textbf{二、平均律频率推算。}适用条件：采用十二平均律与 A440 基准。输入：距基准的半音数 $n$；口径：$f_n=440\cdot2^{n/12}$。边界：纯律、中庸全音律下比值不同，推算结果不可通用；乐器个体偏差不计入。
+
+\textbf{三、拍频与粗糙区间判别。}适用条件：两个稳态纯音或近似纯音同时发声。输入：两分音频率 $f_1,f_2$；口径：拍频 $|f_2-f_1|$，每秒数次到数十次为粗糙区。边界：复音泛音众多时需逐对泛音估算；粗糙感叠加训练与习惯因素，不能只凭拍频定级协和。
+
+\textbf{四、功能归属判定。}适用条件：共同实践时期调性段落。输入：和弦根音、前后进行与终止位置；口径：先定级数，再按 T/S/D 功能组归类，灵活归属看上下文。边界：半音化离调与非调性段落功能归属勉强，应回到音高结构描述。
+
+\textbf{五、音级集合分析。}适用条件：后调性或局部组合片段。输入：片段音高，先去掉八度重复归为 pc 集合；口径：求移位倒影等价类与音程向量。边界：集合不含音区、节奏与音色；片段划分依赖分析判断，结论非唯一查表答案。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +45,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+标准音高 & A4 = 440 Hz & 现代通用约定，历史基准约 415–466 Hz 不等。\\
+可闻区间 & 约 20 Hz–20 kHz & 个体差异明显，超出区间无对应音高知觉。\\
+平均律半音 & $2^{1/12}$，100 音分 & 八度等分 12 份，半音频率比恒定。\\
+纯五度 & $3:2$，701.96 音分 & 纯律比值，平均律五度 700 音分。\\
+大三度 & $5:4$，386.31 音分 & 纯律，平均律大三度 400 音分。\\
+小三度 & $6:5$，315.64 音分 & 纯律，平均律小三度 300 音分。\\
+拍频粗糙区 & 每秒数次至数十次 & 落入区间产生摩擦感，拉开后音分离。\\
+速度标度 & BPM 每分钟拍数 & 每拍 $60/q$ 秒，须写明对应音符等级。\\
+力度档位 & ppp 至 fff 分档 & 整体序列可作离散序列，连续渐变另记。\\
+音级编号 & 0–11 模 12 & 0=C，等音在平均律下同音级。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +75,44 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1722 & Rameau 和声论 & 三和弦立为基本单位，和声从旋律附属转为独立对象。\\
+1739 & Euler 音网 & 五度三度关系几何化，调关系获得网格表示。\\
+1810s & 功能体系成形 & 级数与功能分组合并，T/S/D 角色进入教学。\\
+1863 & Helmholtz 音感论 & 协和度拆为泛音重叠物理层与习惯心理层。\\
+19c 后期 & 半音化扩张 & 延伸和弦、副属和弦与借用和弦扩充调性内部材料。\\
+1909 & 自由无调性 & 取消主音中心，不协和不再强制解决。\\
+1923 & 十二音技法 & 音列及 P/I/R/RI 变体替代调性音阶秩序。\\
+1935 & 申克背景分析 & 前景中景背景分层，基本线条与低音回归为骨架。\\
+1952 & 整体序列 & 序列推广到节奏、力度、演奏法等维度。\\
+1973 & 音级集合理论 & pc 集合、等价类与音程向量描述后调性材料。\\
+1987 & 转换理论 & 区间与转换一般化，三和弦邻接脱离功能归属。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：周期 $T=2.27\,\mathrm{ms}=0.00227\,\mathrm{s}$，$f=1/T\approx440.5\,\mathrm{Hz}$；注意毫秒换算为秒。
+  \item 第 2 章选题：纯律小三度 $6:5$，G4 上方小三度为 $392.45\times6/5\approx470.94\,\mathrm{Hz}$；大三度乘 $5/4$。
+  \item 第 3 章选题：$3:2$ 五度约 701.96 音分，$5:4$ 大三度约 386.31 音分，与平均律 700、400 音分分别相差 1.96 与 13.69 音分。
+  \item 第 4 章选题：D 大调两升（升 F、升 C），音阶 D–E–$\mathrm{F}\sharp$–G–A–B–$\mathrm{C}\sharp$–D，半音位置符合大调模式。
+  \item 第 5 章选题：C 大调 I–IV–V7–I 为 C–F–G7–C；移到 G 大调为 G–C–D7–G，级数不变。
+  \item 第 6 章选题：$q=90$ 时每拍 $60/90\approx0.667$ 秒，$4/4$ 小节长约 2.67 秒。
+  \item 第 7 章选题：三段体 A–B–A 的关键是第一段材料在中段后再现；二段体 A–B 无再现。
+  \item 第 8 章选题：基频 110 Hz 前 6 泛音为 110、220、330、440、550、660 Hz；第 3、5 泛音对应五度与大三度材料。
+  \item 第 9 章选题：数字低音记低音与数字标记，上方和声即兴填充；Rameau 理论研究根音与和弦归属，对象不同。
+  \item 第 10 章选题：ii 级 Dm 归入下属功能组，承担推进角色；功能归属按前后进行判定。
+  \item 第 11 章选题：C 大调近关系调为 G、F、a、d、e；共同和弦可在两调中各取级数身份作桥梁。
+  \item 第 12 章选题：440 与 446.5 Hz 拍频 6.5 Hz，属可辨颤拍区间；泛音重叠多少决定粗糙程度。
+  \item 第 13 章选题：V/II 的 A7 解决到 Dm，七音 G 下行到 F；副属仍是属功能，指向临时目标。
+  \item 第 14 章选题：不协和解放取消强制解决与等级排序，不取消协和与不协和的音响差异。
+  \item 第 15 章选题：原型前四音 0、2、4、6 的倒影以 0 为轴取反，为 0、10、8、6；音程绝对值不变、方向相反。
+  \item 第 16 章选题：C 大调背景骨架为线条 E–D–C（3–2–1），低音 C–G–C（I–V–I）。
+  \item 第 17 章选题：整体序列纳入节奏时值档、力度等级与演奏法；序列约束取值，音列顺序与切换仍是作曲判断。
+  \item 第 18 章选题：110 Hz 泛音集群前 8 分音为 110 至 880 Hz；第 7 分音比平均律 G5 偏低约 30 音分。
+  \item 第 19 章选题：集合 $\{0,2,5\}$ 的 $T_4$ 为 $\{4,6,9\}$；三对音程归 ic2、ic5、ic3，向量 $(0,1,1,0,1,0)$。
+  \item 第 20 章选题：C 大三和弦经 P 到 c 小三（共享 C、G），经 R 到 A 小三（共享 C、E）；节点共享两音、声部最小移动。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +121,28 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Jean-Philippe Rameau, \textit{Traité de l'harmonie réduite à ses principes naturels}, Paris, 1722.
+  \item Hermann von Helmholtz, \textit{Die Lehre von den Tonempfindungen als physiologische Grundlage für die Theorie der Musik}, Braunschweig, 1863.
+  \item Arnold Schoenberg, \textit{Harmonielehre}, Wien, 1911.
+  \item Heinrich Schenker, \textit{Der freie Satz}, Wien, 1935（身后出版）.
+  \item Allen Forte, \textit{The Structure of Atonal Music}, Yale University Press, 1973.
+  \item David Lewin, \textit{Generalized Musical Intervals and Transformations}, Yale University Press, 1987.
 \end{itemize}
 
-\noindent\textbf{二、综述}
+\noindent\textbf{二、综述与史论}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Leonard B. Meyer, \textit{Emotion and Meaning in Music}, University of Chicago Press, 1956.
+  \item Donald Cooke, \textit{The Language of Music}, Oxford University Press, 1959.
+  \item Richard Taruskin, \textit{The Oxford History of Western Music}, Oxford University Press, 2005.
+  \item Stanley Sadie 主编, \textit{The New Grove Dictionary of Music and Musicians}, 2nd ed., 2001.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Walter Piston \& Mark DeVoto, \textit{Harmony}, 5th ed., Norton.
+  \item Stefan Kostka \& Dorothy Payne, \textit{Tonal Harmony}, McGraw-Hill.
+  \item Edward Aldwell \& Carl Schachter, \textit{Harmony and Voice Leading}, Holt, Rinehart and Winston.
+  \item Bruce Benward \& Marilyn Saker, \textit{Music in Theory and Practice}, McGraw-Hill.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +163,42 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+Hz & 赫兹，频率单位，首现部一第 1 章。\\
+$f_0$ & 基频，复合音最低周期分量，首现部一第 1 章。\\
+W / H & 全音 / 半音，音阶模式记法，首现部一第 4 章。\\
+T / S / D & 主功能 / 下属功能 / 属功能，首现部一第 5 章。\\
+I–vii° & 罗马数字级数，大写大三、小写小三，首现部一第 5 章。\\
+BPM & 每分钟拍数，速度单位，首现部一第 6 章。\\
+ADSR & 起音、衰减、持续、释音时间包络四段，首现部一第 8 章。\\
+pc & pitch class 音级，忽略八度的音高类别，首现部二第 11 章。\\
+$T_n$ & 集合移位，各元素加 $n$ 模 12，首现部二第 11 章。\\
+P / I / R / RI & 原型 / 倒影 / 逆行 / 逆行倒影，序列四形态，首现部二第 7 章。\\
+P / R / L & 平行 / 关系 / 导音交换转换，首现部二第 12 章。\\
+ic1–ic6 & 音程类 1 至 6，音程向量分类，首现部二第 11 章。\\
+Tonnetz & 音网，五度三度构成的和声关系网格，首现部二第 3 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：十二平均律取代纯律的转调取舍}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：纯律小整数比融合度高但五度链不封闭；十六至十七世纪键盘转调需求扩大；十二等比律制在计算与调律实践中逐步通行，现代固定乐器按平均律调音。
+  \item 根因：纯律在有限调域内纯净，但不能自由转调；平均律以每个音程的微小音差为代价，换取任意调内等比例平移。
+  \item 可迁移教训：任何律制都是封闭性、纯净度与可调性之间的取舍；选择哪一套，要看乐器固定程度与 repertoire 的转调范围，不存在普遍最优。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：自由无调性到十二音的组织补缺}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1908 至 1920 年前后自由无调性取消主音与功能期待，一致性靠局部动机与音色维持；1921 至 1923 年十二音方法成形，音列及变体提供全局排列秩序。
+  \item 根因：旧调性期待拆除后缺少全局规则，材料统一难以保证；序列方法把十二个音级的分配与变体对应写成可复盘的规则。
+  \item 可迁移教训：拆除旧框架之后必须另建一致性来源；新规则约束的是材料分配，不自动保证表现力，节奏音色形式仍需独立安排。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：功能标签变薄与新里曼转换复兴}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：十九世纪半音化使 T/S/D 功能归属越来越勉强；1980 年代中期起转换理论复兴，1987 年 Lewin 专著给出一般框架，1990 年代三和弦网络研究系统化。
+  \item 根因：浪漫后期与部分流行爵士和声仍用三和弦音响，但功能标签说不清半音化邻接；共享两音与最小声部移动成为可直接计算的连接判据。
+  \item 可迁移教训：当旧分类标签压缩掉关键结构特征时，可以回到对象之间的直接关系重建描述工具；新工具是局部连接补充，不取代全局收束判断。
 \end{itemize}

@@ -1,104 +1,222 @@
 % ============================================================
-%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
-%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
-%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+%  part1/appendix.tex — 附录 A–E
 % ============================================================
 \appendix
 \def\CTEXthechapter{附录\ \thechapter}
 \appstyle
 
-% @appendix A
+% @appendix A  本册术语表
+\cleardoublepage
 \chapter{术语表}
 \markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
 
-{\renewcommand{\arraystretch}{1.03}
-\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
-\caption{术语中英对照}\label{tab:termA}\\
-\toprule
-\theadrow
-\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
-\midrule
-\endfirsthead
-\toprule
-\theadrow
-\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
-\midrule
-\endhead
-\bottomrule
-\endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
-\end{longtable}}
+下表收录本册正文出现的核心术语，释义按本册口径；外文对照仅供检索，不另立定义。
 
-% @appendix B
-\chapter{公式与记法速查}
-\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
-
-\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
-\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\begin{center}
+\begin{longtable}{@{}p{4.55cm}p{12.45cm}@{}}
 \toprule
-\theadrow
-\textbf{对象} & \textbf{写法}\\
+\textbf{术语} & \textbf{释义}\\
 \midrule
-\endfirsthead
-\toprule
-\theadrow
-\textbf{对象} & \textbf{写法}\\
-\midrule
-\endhead
+分布 & 样本生成所遵循的联合概率规则，记输入与标签的成对分布 $D$。\\
+独立同分布样本 & 各对样本相互独立且同取自分布 $D$ 的样本组，样本量记为 $n$。\\
+损失函数 & 把预测与真实标签的差异换算为非负数值的规则 $\ell$。\\
+零一损失 & 猜错记 1、猜对记 0 的分类损失，$\ell(\hat y,y)=\mathbf{1}\{\hat y\ne y\}$。\\
+代理损失 & 替代不可微分类误差的连续损失，如逻辑损失、合页损失、平方损失。\\
+期望风险 & 未知分布上的平均损失 $R(h)=\mathbb{E}\,\ell(h(x),y)$。\\
+经验风险 & 样本上的平均损失 $\hat R_n(h)=\frac1n\sum_i\ell(h(x_i),y_i)$。\\
+泛化差距 & 期望风险与经验风险之差 $R(h)-\hat R_n(h)$。\\
+风险分解 & 总误差拆为可改进的经验误差与需样本或容量控制的泛化差距。\\
+经验风险最小化 & 在假设族内挑选经验风险最低函数的决策规则，简称 ERM。\\
+分布偏移 & 训练分布与部署分布不一致的情形，同分布保证不再直接适用。\\
+假设族 & 候选预测函数的集合 $\mathcal{H}$，亦称模型类。\\
+参数化模型族 & 由有限参数 $\theta\in\Theta$ 表示的函数族 $\{h_\theta\}$。\\
+近似误差 & 族内最优函数与分布最优函数之间的风险差距。\\
+可实现性 & 族内存在在分布上零风险或达到最小风险的函数。\\
+可分性 & 训练样本能被族内某个函数完全正确分类的样本层面性质。\\
+拟合能力 & 假设族对给定样本标记的适配范围，以标记模式数目衡量。\\
+散列模式数 & 族内函数在一组样本上产生的不同标记向量个数。\\
+线性分类器 & 决策边界为超平面的分类器 $h(x)=\operatorname{sign}(w^\top x+b)$。\\
+参数向量 & 线性模型中与输入内积的权重向量 $w$。\\
+间隔 & 样本点到决策超平面的有符号距离。\\
+特征映射 & 把原输入变换到另一表示空间的映射 $\phi(x)$。\\
+有限假设空间 & 只含有限多个函数的假设族，个数记为 $|\mathcal{H}|$。\\
+一致偏离 & 族内全体函数上经验风险与风险之差的最大值。\\
+联合界 & 多个事件概率之和不超过并集概率的概率不等式。\\
+一致收敛 & 样本量增大时族上最大偏离依概率趋于零。\\
+样本复杂度 & 达到给定误差 $\varepsilon$ 与置信 $\delta$ 所需的样本量。\\
+泛化界 & 把风险写成经验误差加容量项与置信项的上界陈述。\\
+增长函数 & 族在全部 $m$ 点集上的最大标记模式数 $\Pi_\mathcal{H}(m)$。\\
+击碎 & 族在点集上实现全部 $2^{|S|}$ 种标记模式。\\
+VC 维 & 假设族能击碎的最大集合的基数，记 $\operatorname{VC}(\mathcal{H})$。\\
+Sauer–Shelah 引理 & VC 维为 $d$ 时增长函数不超过 $\sum_{i=0}^{d}\binom{m}{i}$ 的组合上界。\\
+阈值函数 & 形式为 $h_t(x)=\mathbf{1}\{x\ge t\}$ 的一维分类规则。\\
+半平面 & 由线性不等式 $w^\top x+b\ge0$ 定义的平面一侧区域。\\
+VC 泛化界 & 以 VC 维、样本量与置信参数写出的风险上界。\\
+Rademacher 变量 & 取 $+1$ 与 $-1$ 各以概率 $1/2$ 出现的独立随机符号。\\
+经验 Rademacher 复杂度 & 固定样本上对随机符号取期望的族内最大平均相关量。\\
+群体 Rademacher 复杂度 & 再对样本分布取一层期望的 Rademacher 复杂度。\\
+Rademacher 不等式 & 风险不超过经验风险加两倍复杂度加置信项的界。\\
+局部 Rademacher 复杂度 & 上确界限制在靠近经验最优的函数子集内的复杂度。\\
+留一稳定性 & 删除样本中一条后，算法输出风险变动的考察口径。\\
+一致稳定性 & 任意留一删除与新样本上损失差不超过常数 $\beta$ 的稳定性。\\
+稳定性界 & 以稳定性常数与样本收缩项组成的风险上界。\\
+正则化 & 在经验风险外附加结构约束、收缩输出函数子集的做法。\\
+正则项 & 目标函数中度量函数复杂度的惩罚项 $\Omega(h)$。\\
+岭回归 & 平方损失加 $L_2$ 权重正则项的回归方法。\\
+估计误差 & 经验最优解与分布最优解之间的差距，由样本波动与族容量决定。\\
+优化误差 & 算法输出与经验最优解之间的风险差距。\\
+偏差—方差分解 & 平方损失下总误差拆为偏差平方、方差与不可约噪声。\\
+偏差 & 算法平均预测与真实回归函数之间的系统偏离。\\
+方差 & 预测值随训练样本变化的波动幅度。\\
+不可约噪声 & 分布在同一输入上的固有输出散布，换算法不能消除。\\
+训练误差 & 经验风险在训练样本上测得的值。\\
+留出误差 & 未参与训练的样本上测得的风险估计。\\
+欠拟合 & 训练误差与留出误差都偏高、偏差主导的状态。\\
+过拟合 & 训练误差低而留出误差偏高、方差主导的状态。\\
+插值 & 训练误差趋于零的模型状态。\\
+概念类 & PAC 框架中被学习的一族标签规则 $\mathcal{C}$。\\
+PAC 可学习性 & 存在样本复杂度函数使算法以 $1-\delta$ 概率输出风险不超过 $\varepsilon$ 的假设。\\
+不可知 PAC & 不假设教师概念在族内，保证逼近族内最优的 PAC 设定。\\
+PAC-Bayes 界 & 以先验后验 KL 距离惩罚复杂度的概率风险界。\\
+先验 & 训练前对族内函数的偏好分布 $p$。\\
+后验 & 看到样本后选出的函数分布 $q$。\\
+相对熵 & 两分布之间的 KL 散度，度量先验到后验的信息移动。\\
+没有免费午餐定理 & 全分布平均下任何算法不优于猜测的结构性结论。\\
+感知机 & Rosenblatt 提出的单层线性二分类模型与权重更新规则。\\
+感知机收敛定理 & 样本线性可分时感知机规则有限步收敛到分对超平面的定理。\\
+奇偶性 & 输入分量配对依赖、单层线性族不能表达的概念类型。\\
+嵌套假设族序列 & 按复杂度递增排列的子族序列 $\mathcal{H}_1\subseteq\mathcal{H}_2\subseteq\cdots$。\\
+复杂度惩罚 & 风险上界中随族容量增大的惩罚项。\\
+结构风险最小化 & 在嵌套序列上按风险上界同时选择函数与层级的原理，简称 SRM。\\
+最大间隔分类器 & 在可分样本中使最近样本到边界距离最大的超平面分类器。\\
+支持向量 & 落在间隔边界上、约束取等号的训练样本。\\
+核技巧 & 用核内积替代显式高维特征映射的方法。\\
+核函数 & 满足正定条件、给出特征空间内积的二元函数 $K(x,x')$。\\
+核方法 & 以核内积替代显式特征映射的一类学习方法统称。\\
+深度模型 & 多层非线性变换堆叠而成的参数化函数族。\\
+过参数化 & 模型参数量超过训练样本量的设定。\\
+随机标签记忆实验 & 保留输入、打乱标签后训练，考察族记忆任意标签能力的实验。\\
+双下降 & 留出误差随复杂度先降、插值附近凸起、再二次下降的现象。\\
+随机特征模型 & 部分层固定为随机映射、只训练顶层权重的简化分析模型。\\
+协变量偏移 & 输入分布改变而条件标签关系不变的分布偏移。\\
+标签偏移 & 标签边际分布改变而条件输入关系相对稳定的偏移。\\
+概念偏移 & 同一输入对应的标签关系本身改变的偏移。\\
+稳健泛化 & 扰动集合上最坏风险受控的泛化口径。\\
+期望稳定性 & 对随机样本取期望后损失差受控的较弱稳定性层次。\\
+留一误差稳定性 & 只比较被删除点上风险值的稳定性层次。\\
+软间隔 & 允许部分样本违反间隔约束并惩罚违反程度的 SVM 设定。\\
+合页损失 & SVM 使用的 $[1-y\hat y]_+$ 形式代理损失。\\
 \bottomrule
-\endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
 \end{longtable}
+\end{center}
 
-% @appendix C
-\chapter{人物与事件年表}
-\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+% @appendix B  代表著作与论文
+\cleardoublepage
+\chapter{代表著作与论文}
+\markboth{附录 B\quad 代表著作与论文}{附录 B\quad 代表著作与论文}
 
-\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+下表按年份排列本册引用的主要原始文献与专著；类型分原始论文、专著与教材。
+
+\begin{center}
+\begin{longtable}{@{}p{1.8cm}p{4.2cm}p{7.5cm}p{2.5cm}@{}}
 \toprule
-\theadrow
-\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\textbf{年份} & \textbf{作者} & \textbf{题名} & \textbf{类型}\\
 \midrule
-\endfirsthead
-\toprule
-\theadrow
-\textbf{年} & \textbf{事件} & \textbf{意义}\\
-\midrule
-\endhead
+1958 & Rosenblatt & The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain & 原始论文\\
+1962 & Novikoff & 感知机收敛定理的几何证明 & 原始论文\\
+1963 & Hoeffding & 有界独立变量均值偏离的指数不等式 & 原始论文\\
+1968 & Vapnik, Chervonenkis & 事件频率在函数族上的一致收敛 & 原始论文\\
+1969 & Minsky, Papert & Perceptrons: An Introduction to Computational Geometry & 专著\\
+1971 & Vapnik, Chervonenkis & 函数族上一致收敛系列续篇 & 原始论文\\
+1972 & Sauer & On the Density of Families of Sets & 原始论文\\
+1984 & Valiant & A Theory of the Learnable & 原始论文\\
+1989 & Blumer, Ehrenfeucht, Haussler, Warmuth & Learnability and the Vapnik–Chervonenkis Dimension & 原始论文\\
+1992 & Boser, Guyon, Vapnik & A Training Algorithm for Optimal Margin Classifiers & 原始论文\\
+1994 & Kearns, Vazirani & An Introduction to Computational Learning Theory & 教材\\
+1995 & Cortes, Vapnik & Support-Vector Networks & 原始论文\\
+1995 & Vapnik & The Nature of Statistical Learning Theory & 专著\\
+2002 & Bartlett, Mendelson & Rademacher and Gaussian Complexities & 原始论文\\
+2002 & Bousquet, Elisseeff & Stability and Generalization & 原始论文\\
+2002 & Schölkopf, Smola & Learning with Kernels & 专著\\
+2006 & Hinton, Osindero, Teh & A Fast Learning Algorithm for Deep Bel Nets & 原始论文\\
+2017 & Zhang, Bengio, Hardt, Recht, Vinyals & Understanding Deep Learning Requires Rethinking Generalization & 原始论文\\
+2019 & Belkin, Hsu, Ma, Mandal & Reconciling Modern ML and the Bias–Variance Dilemma & 原始论文\\
+2021 & Nakkiran 等 & Deep Double Descent & 原始论文\\
 \bottomrule
-\endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
 \end{longtable}
+\end{center}
 
-% @appendix D
-\chapter{二十条常见误解}
-\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+% @appendix C  人物表
+\cleardoublepage
+\chapter{人物表}
+\markboth{附录 C\quad 人物表}{附录 C\quad 人物表}
 
-% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
-\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+下表收录本册提到的主要研究者，身份与贡献按其公开工作记载；时期指主要相关工作时段。
+
+\begin{center}
+\begin{longtable}{@{}p{3.0cm}p{3.4cm}p{8.6cm}p{2.0cm}@{}}
+\toprule
+\textbf{姓名} & \textbf{身份} & \textbf{主要贡献} & \textbf{时期}\\
+\midrule
+Frank Rosenblatt & 心理学家与工程师 & 提出感知机模型与权重更新规则 & 1950s–1960s\\
+Albert Novikoff & 数学家 & 给出感知机收敛定理的几何步数上界证明 & 1960s\\
+Marvin Minsky & 计算机科学家 & 单层感知机表达能力的组合分析 & 1960s–1990s\\
+Seymour Papert & 计算机科学家 & 与 Minsky 合著 Perceptrons & 1960s–1990s\\
+Vladimir Vapnik & 统计学习理论学者 & VC 维、ERM、SRM 与 SVM 的主要提出者之一 & 1960s–2000s\\
+Alexey Chervonenkis & 数学家 & 与 Vapnik 合作建立一致收敛与 VC 维理论 & 1960s–1990s\\
+Norbert Sauer & 数学家 & 集合族规模的组合上界引理 & 1970s\\
+Wassily Hoeffding & 统计学家 & 有界变量均值偏离的指数不等式 & 1960s\\
+Leslie Valiant & 计算机科学家 & 提出 PAC 可学习性框架 & 1980s–至今\\
+Anselm Blumer & 计算机科学家 & PAC 可学习性与 VC 维对应定理 & 1980s\\
+David Haussler & 计算机科学家 & 统计学习理论与 PAC 对应定理 & 1980s–至今\\
+Manfred Warmuth & 计算机科学家 & 同上对应定理合作者 & 1980s–至今\\
+Corinna Cortes & 计算机科学家 & 支持向量机软间隔表述合作者 & 1990s\\
+Bernhard Boser & 工程师 & 间隔最大化训练算法合作者 & 1990s\\
+Vladimir Koltchinskii & 统计学家 & Rademacher 型复杂度度量引入者 & 1990s–2000s\\
+Peter Bartlett & 计算机科学家 & Rademacher 复杂度风险界整理者 & 2000s–至今\\
+Shahar Mendelson & 数学家 & 复杂度与结构结果合作者 & 2000s\\
+Olivier Bousquet & 机器学习研究者 & 算法稳定性分类与泛化界 & 2000s\\
+André Elisseeff & 机器学习研究者 & 稳定性框架合作者 & 2000s\\
+Geoffrey Hinton & 计算机科学家 & 深度信念网络训练路线 & 2000s–至今\\
+Yee-Whye Teh & 统计学家 & 深度信念网络论文合作者 & 2000s\\
+Chiyuan Zhang & 研究者 & 深度网络泛化谜题随机标签实验 & 2010s\\
+Samy Bengio & 计算机科学家 & 谜题论文合作者 & 2010s\\
+Moritz Hardt & 计算机科学家 & 谜题论文合作者 & 2010s–至今\\
+Benjamin Recht & 计算机科学家 & 谜题论文合作者 & 2010s–至今\\
+Mikhail Belkin & 统计学家 & 双下降现象报告者之一 & 2010s–至今\\
+Daniel Hsu & 计算机科学家 & 双下降论文合作者 & 2010s–至今\\
+Preetum Nakkiran & 研究者 & 深度双下降大规模观察 & 2010s–至今\\
+Boaz Barak & 计算机科学家 & 深度双下降论文合作者 & 2010s–至今\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% @appendix D  主题索引
+\cleardoublepage
+\chapter{主题索引}
+\markboth{附录 D\quad 主题索引}{附录 D\quad 主题索引}
+
+下列条目按本册章节顺序列出核心主题，供按问题回溯。
+
+\begin{enumerate}
+  \item 风险定义：期望风险、经验风险与泛化差距。
+  \item 假设族与拟合能力：候选函数集合、可实现性与散列模式。
+  \item 一致收敛：有限族联合界与族上同时逼近。
+  \item VC 维与增长函数：击碎、组合上界与 VC 泛化界。
+  \item Rademacher 复杂度：噪声平均、经验与群体版本。
+  \item 稳定性与正则化：留一扰动、稳定界与正则收缩。
+  \item 误差分解：优化误差、估计误差与偏差方差。
+  \item PAC 可学习性：概率近似正确、不可知设定与概率界。
+  \item 感知机早期争论：线性族表达边界与收敛定理。
+  \item VC 理论成形：1968 一致收敛与 1971 维数刻画。
+  \item ERM 范式：经验风险选择与当时保证形式。
+  \item PAC 框架：计算视角与样本复杂度对应定理。
+  \item 结构风险最小化：嵌套族与复杂度惩罚选择。
+  \item 核方法与 SVM：间隔几何、核技巧与支持向量。
+  \item 复杂度主流化：Rademacher 路线与局部复杂度。
+  \item 稳定性框架：算法侧泛化保证与层次分类。
+  \item 深度模型优化：可训练性、过参数化与可观测事实。
+  \item 泛化谜题：随机标签记忆实验与有效子族问题。
+  \item 双下降：插值区域现象与简化理论模型。
+  \item 分布偏移与稳健性：偏移类型、可证范围与开放问题。
 \end{enumerate}

@@ -1,42 +1,76 @@
 % @part1 @ch2  《随机过程》第 2 章
-\chapter{TODO 第 2 章标题}
-\markboth{第 2 章\quad TODO 页眉标题}{第 2 章\quad TODO 页眉标题}
+\chapter{过滤与条件期望}
+\markboth{第 2 章\quad 过滤与条件期望}{第 2 章\quad 过滤与条件期望}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+研究过程时，「知道到哪一步为止」本身就是一个要写进公式的对象。第 1 章把过程写成一族变量，但判断下一步状态能知道多少，必须区分已经发生的信息与尚未发生的信息。本章引入\textbf{过滤}记录随时间积累的信息，再引入\textbf{条件期望}把「在已有信息下的平均」写成算子。代价是这两个工具都建立在 $\sigma$-代数上，直观解释需要用离散例子兜底。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{事件 $\sigma$-代数与过滤}
 
-\section{TODO 第二节}
-TODO 正文。
+\textbf{$\sigma$-代数}（sigma-algebra）是指样本空间 $\Omega$ 上一族对补运算与可数并封闭的事件集合，记作 $\mathcal{F}$；概率空间写成 $(\Omega,\mathcal{F},\mathbb{P})$。过程在时刻 $n$ 能观测到的全部事件，构成一个 $\sigma$-代数 $\mathcal{F}_n$，称为到时刻 $n$ 为止的\textbf{事件流}。若 $\mathcal{F}_0\subseteq\mathcal{F}_1\subseteq\dots\subseteq\mathcal{F}_n\subseteq\dots$，这串递增的 $\sigma$-代数称为\textbf{过滤}（filtration），记为 $\{\mathcal{F}_n\}$。
+
+过滤刻画信息的积累：$\mathcal{F}_n$ 只包含前 $n$ 步能确定的事件，第 $n+1$ 步尚未发生的结果不在其中。说 $X_n$ 是 $\mathcal{F}_n$-可测的，意思是 $X_n$ 的取值能否被第 $n$ 步为止的信息判定；递推构造的过程一般满足 $X_n$ 只依赖 $\mathcal{F}_n$。本书不展开可测性细节，只保留「信息到哪一步」这条主线。
+
+离散例子最直观：抛硬币 $n$ 次，$\mathcal{F}_n$ 由前 $n$ 次结果的全部事件生成，包含「前两次正面」这类命题，但不含第 $n+1$ 次的正反面。连续时间的过滤 $\{\mathcal{F}_t:t\ge0\}$ 按同样方式递增，只是参数连续。
+
+\section{条件期望的定义与性质}
+
+设 $X$ 是期望有限的随机变量，$\mathcal{G}$ 是一个 $\sigma$-代数。$X$ 关于 $\mathcal{G}$ 的\textbf{条件期望}（conditional expectation）记作 $\mathbb{E}[X\mid\mathcal{G}]$，是一个 $\mathcal{G}$-可测随机变量，并且对每个 $G\in\mathcal{G}$ 满足
+\[
+\int_G \mathbb{E}[X\mid\mathcal{G}]\,\mathrm{d}\mathbb{P}=\int_G X\,\mathrm{d}\mathbb{P}.
+\]
+若 $\mathcal{G}$ 由随机变量 $Y$ 生成，条件期望写成 $\mathbb{E}[X\mid Y]$；若 $\mathcal{G}$ 是到时刻 $n$ 为止的事件流，写成 $\mathbb{E}[X\mid\mathcal{F}_n]$。
+
+条件期望有四条基本性质。第一是\textbf{塔性质}：$\mathbb{E}[\mathbb{E}[X\mid\mathcal{G}_2]\mid\mathcal{G}_1]=\mathbb{E}[X\mid\mathcal{G}_1]$，当 $\mathcal{G}_1\subseteq\mathcal{G}_2$；第二是\textbf{提取已知量}：若 $Y$ 是 $\mathcal{G}$-可测的，则 $\mathbb{E}[XY\mid\mathcal{G}]=Y\,\mathbb{E}[X\mid\mathcal{G}]$；第三是\textbf{线性}：$\mathbb{E}[aX+bY\mid\mathcal{G}]=a\mathbb{E}[X\mid\mathcal{G}]+b\mathbb{E}[Y\mid\mathcal{G}]$；第四是\textbf{条件期望保持非负}：$X\ge0$ 则 $\mathbb{E}[X\mid\mathcal{G}]\ge0$。无条件期望是条件期望对平凡 $\sigma$-代数取均值的特例。
+
+\textbf{条件概率}（conditional probability）是条件期望的特例：$\mathbb{P}(A\mid\mathcal{G})=\mathbb{E}[\mathbf{1}_A\mid\mathcal{G}]$，其中 $\mathbf{1}_A$ 是事件 $A$ 的示性函数。第 4 章转移矩阵的每一行，都是一行条件概率。
+
+\section{条件期望在过程中的位置}
+
+过程理论里反复出现的句式是「在第 $n$ 步已知信息下，下一步的平均是什么」。把已知信息写成 $\mathcal{F}_n$，下一步平均就是 $\mathbb{E}[X_{n+1}\mid\mathcal{F}_n]$。这个条件期望把过程的演化与信息更新接在一起：它是 $\mathcal{F}_n$-可测的，因此只使用已发生的信息，不能偷看未来。
+
+两类后续构造都建立在这个句式上。一类是\textbf{马尔可夫性}：给定当前状态，过去对下一步条件分布没有额外贡献，条件分布只依赖当前状态；另一类是\textbf{鞅}：在已有信息下，下一步的条件平均正好等于当前值。两者都把 $\mathbb{E}[X_{n+1}\mid\mathcal{F}_n]$ 写成核心对象，第 3 章与第 6 章分别展开。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{过滤记录信息积累，条件期望把已有信息下的平均写成算子}
+\textbf{过滤是一串递增的 $\sigma$-代数}：$\mathcal{F}_n$ 只含前 $n$ 步可判定的事件，随时间增长。
+\textbf{条件期望由积分等式定义}：对每个已知事件 $G$，两式在 $G$ 上积分相等。
+\textbf{塔性质是条件期望的核心}：先在大信息下取均值、再在小信息下取均值，等于直接在小信息下取均值。
+\textbf{已知量可以提出去}：$\mathcal{G}$-可测的 $Y$ 满足 $\mathbb{E}[XY\mid\mathcal{G}]=Y\mathbb{E}[X\mid\mathcal{G}]$。
+\textbf{过程的两类依赖结构都用条件期望刻画}：马尔可夫性约束条件分布，鞅约束条件平均。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：两个掷骰结果的条件期望}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+设同时掷两个均匀骰子，点数分别为 $Y_1,Y_2$，令 $X=Y_1+Y_2$。先在只知道 $Y_1$ 的信息下计算 $\mathbb{E}[X\mid Y_1=y]$。第二个骰子的期望是 3.5，故 $\mathbb{E}[X\mid Y_1=y]=y+3.5$；例如 $Y_1=2$ 时条件期望为 5.5，$Y_1=5$ 时为 8.5。
+
+口径写明：两枚骰子相互独立、点数均匀分布在 $\{1,\dots,6\}$，信息集只含第一枚的点数，第二枚结果仍未知。再验算提取已知量性质：$\mathbb{E}[Y_1 X\mid Y_1=y]=y\,\mathbb{E}[X\mid Y_1=y]=y(y+3.5)$，即已知的 $Y_1$ 可以提出条件期望外。最后求无条件期望：$\mathbb{E}[X]=\mathbb{E}[\mathbb{E}[X\mid Y_1]]=3.5+3.5=7$，与两个骰子点数和的直接计算一致。
+
+这个算例说明条件期望不是一个数，而是一个随已知结果变化的函数；信息集不同，条件期望的取值也不同。
+
+\section{深入：条件期望作为投影，以及存在条件}
+
+把随机变量看成内积空间中的向量，条件期望 $\mathbb{E}[X\mid\mathcal{G}]$ 是 $X$ 在 $\mathcal{G}$-可测变量子空间上的\textbf{正交投影}：残差 $X-\mathbb{E}[X\mid\mathcal{G}]$ 与该子空间正交。投影观点解释了塔性质与提取已知量，也解释了为什么条件期望一定存在且几乎处处唯一——前提是 $X$ 平方可积；在只有一阶矩有限时，存在性仍成立但唯一性要按几乎处处相等理解。
+
+退化与边界要分清。若 $X$ 本身是 $\mathcal{G}$-可测的，条件期望就是 $X$ 自己；若 $X$ 与 $\mathcal{G}$ 独立，条件期望退化为无条件期望 $\mathbb{E}[X]$。中间情形才需要投影机制。条件期望只在几乎处处相等的意义上唯一，零概率集上的取值可以任意改写，这一点在连续时间随机积分中会成为实质约束。
+
+本书默认涉及条件期望的变量期望有限；方差、可积性条件在鞅不等式一章再补。跳过测度论构造的代价是：遇到「条件期望是否为可测函数」这类问题时，本书只给结论，证明需查阅一般概率论教材。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「条件期望就是在某个事件上取平均」。}条件期望是随机变量，不是一个数；事件 $A$ 上的条件平均 $\mathbb{E}[X\mid A]$ 只是固定分割后的一格。条件期望随已知信息的取值而变化，信息集越大，它携带的细节越多。
+
+\noindent\textbf{二、「条件期望可以把未来的信息算进去」。}条件期望关于给定 $\sigma$-代数可测，只能使用该信息集内的事件。过程里写 $\mathbb{E}[X_{n+1}\mid\mathcal{F}_n]$ 时，$\mathcal{F}_n$ 不含第 $n+1$ 步结果；把未来信息塞进条件期望，得到的对象不再是合法的条件期望。
+
+\noindent\textbf{三、「塔性质要求两次条件期望用同一个信息集」。}塔性质恰恰作用于嵌套信息集：先在较大的 $\mathcal{G}_2$ 下取均值，再在较小的 $\mathcal{G}_1$ 下取均值。同集重复取条件期望不产生新信息，只有嵌套情形才需要这条性质。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出抛硬币 $n$ 次时 $\mathcal{F}_n$ 包含的两类事件，并说明为什么第 $n+1$ 次结果不在其中。提示：事件由前 $n$ 次样本点集合生成。
+  \item 设 $X,Y$ 独立，验证 $\mathbb{E}[X\mid Y]=\mathbb{E}[X]$，并指出这是条件期望的哪条退化情形。提示：独立时联合分布分解为边缘乘积。
+  \item 对 $X=Y_1+Y_2$，计算 $\mathbb{E}[X\mid Y_1+Y_2=7]$ 与 $\mathbb{E}[X\mid Y_1=7]$，说明两者为何不同。提示：后者在骰子点数范围内不可能出现。
+  \item 证明提取已知量性质在离散分割下成立：$\mathcal{G}$ 由有限分割 $\{G_k\}$ 生成时，写出 $\mathbb{E}[XY\mid\mathcal{G}]$ 的逐格表达式。提示：每格上 $Y$ 为常数。
+  \item 用塔性质推出 $\mathbb{E}[X]=\mathbb{E}[\mathbb{E}[X\mid\mathcal{F}_n]]$，并说明它对应全期望公式。提示：取平凡 $\sigma$-代数作为最外层。
 \end{enumerate}
 
 \needspace{15\baselineskip}

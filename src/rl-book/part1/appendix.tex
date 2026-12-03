@@ -26,9 +26,100 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+智能体 & agent & 做决策的一方，按状态选动作并接收反馈。\\
+环境 & environment & 智能体之外、对动作作出回应的其余部分。\\
+状态 & state & 某时刻环境与处境的刻画，决策所依据的信息。\\
+动作 & action & 智能体在状态下可选择的行为。\\
+奖励 & reward & 每步往来给出的标量反馈，表示即时好坏。\\
+策略 & policy & 状态到动作（或动作分布）的决策规则。\\
+轨迹 & trajectory & 状态、动作、奖励按时刻排成的序列。\\
+回报 & return & 后续奖励按折扣累加得到的目标量。\\
+折扣因子 & discount factor & 压远期奖励权重的系数 $\gamma\in[0,1]$。\\
+监督学习 & supervised learning & 给定标签样本对照纠错的学习设定。\\
+延迟反馈 & delayed reward & 动作好坏要在若干步之后才显现的反馈。\\
+探索与利用 & exploration–exploitation & 试新动作与用当前最优动作之间的拉扯。\\
+模型已知 & model-based & 转移与奖励规律可以写出解析式的设定。\\
+模型未知 & model-free & 转移奖励写不出解析式、靠样本估计的设定。\\
+马尔可夫性 & Markov property & 下一状态分布只依赖当前状态与动作。\\
+马尔可夫决策过程 & Markov decision process & 状态、动作、转移、奖励、折扣组成的决策模型。\\
+转移函数 & transition function & 给定状态动作后下一状态与奖励的概率分布。\\
+奖励函数 & reward function & 状态动作上即时奖励的期望取值。\\
+随机策略 & stochastic policy & 按动作概率分布抽取动作的策略。\\
+确定性策略 & deterministic policy & 由状态直接给出唯一动作的策略。\\
+部分可观测马尔可夫决策过程 & partially observable MDP & 只能拿到部分观测、隐藏状态不可见的决策模型。\\
+有限回合 & episodic task & 轨迹在某状态后自然终止的任务。\\
+持续任务 & continuing task & 往来没有自然终点、需折扣压住远期奖励的任务。\\
+平均奖励 & average reward & 按每步长期平均收益衡量策略的目标口径。\\
+状态值函数 & state-value function & 策略下从某状态出发的回报期望。\\
+动作值函数 & action-value function & 某状态执行某动作后再按策略继续的回报期望。\\
+贝尔曼期望方程 & Bellman expectation equation & 固定策略下值函数满足的递推等式。\\
+策略评估 & policy evaluation & 在固定策略下迭代求解其值函数的过程。\\
+策略改进 & policy improvement & 按动作值贪心把策略改得更好的步骤。\\
+策略迭代 & policy iteration & 评估与改进交替循环直到策略稳定。\\
+值迭代 & value iteration & 把贪心并进备份、直接逼近最优值函数的迭代。\\
+贝尔曼最优方程 & Bellman optimality equation & 最优值函数满足的带 max 递推方程。\\
+维度灾难 & curse of dimensionality & 状态数随因素个数指数膨胀使表格方法失效。\\
+蒙特卡洛 & Monte Carlo & 用完整轨迹回报样本平均估计值函数的方法。\\
+首次访问 & first-visit & 每回合只计状态首次到访回报的口径。\\
+每次访问 & every-visit & 回合内每次到访回报都计入平均的口径。\\
+探索起始 & exploring starts & 回合初始随机指定动作以保证遍历的办法。\\
+时间差分 & temporal difference & 用后继估计构造目标、逐步更新值函数的方法。\\
+TD 误差 & TD error & 实际奖励加后继估计对照旧值的差值。\\
+自举 & bootstrapping & 用当前后继估计更新当前状态估计的做法。\\
+同轨 & on-policy & 生成样本的行为策略与被改进策略相同。\\
+离策略 & off-policy & 行为策略与目标策略分离的设定。\\
+多臂老虎机 & multi-armed bandit & 无状态、选臂得奖励分布的最简决策问题。\\
+后悔 & regret & 累计奖励与全程选最优臂之差的累计期望损失。\\
+贪心 & greedy & 每步取当前估计最优动作的选择方式。\\
+乐观初值 & optimistic initialization & 以偏高初值驱动早期探索的办法。\\
+上置信界 & upper confidence bound & 按样本值加不确定度奖励选动作的规则。\\
+函数逼近 & function approximation & 用有限参数函数表示值函数或策略。\\
+泛化 & generalization & 一处参数更新影响一片相似状态估计的性质。\\
+致命三角 & deadly triad & 逼近、自举、离策略叠加时可能发散的风险组合。\\
+最优性原理 & principle of optimality & 最优策略的后继段对后继状态仍最优。\\
+残差算法 & residual algorithm & 把目标与估计残差纳入优化的稳定化路线。\\
+半梯度 & semi-gradient & 目标中后继估计被当固定量的逼近更新口径。\\
+直接策略搜索 & direct policy search & 把策略参数化、直接优化策略的路线。\\
+策略梯度定理 & policy gradient theorem & 梯度权重表述为动作值的策略梯度等式。\\
+似然比 & likelihood ratio & 靠轨迹概率对数梯度把回报传回参数的估计。\\
+基线 & baseline & 从梯度权重扣除、不改期望的状态值参照项。\\
+优势 & advantage & 动作值减状态值，动作相对平均水平的好坏。\\
+资格迹 & eligibility trace & 记录各状态近期访问程度、分摊误差的量。\\
+前向视角 & forward view & 从未来若干步构造多步回报目标的看法。\\
+后向视角 & backward view & 用迹把当前误差分摊到历史状态的看法。\\
+经验回放 & experience replay & 存贮历史转移、随机采样重复训练的机制。\\
+目标网络 & target network & 存滞后参数计算后继值的固定拷贝网络。\\
+并行采样 & parallel sampling & 多环境副本同时收集轨迹样本的方式。\\
+异步 & asynchronous & worker 不等彼此完成、各自推回更新的组织方式。\\
+概率比 & probability ratio & 新旧策略在同一动作上的概率比值。\\
+信赖域 & trust region & 限制每次更新策略分布变化幅度的约束区域。\\
+裁剪代理目标 & clipped surrogate objective & 用裁剪区间限制概率比的 PPO 目标。\\
+信用分配 & credit assignment & 判断长序列中奖励应归功于哪步动作的问题。\\
+特征 & feature & 状态送入逼近函数前的表示分量。\\
+参数 & parameter & 决定逼近函数或策略形状的可调变量。\\
+随机梯度 & stochastic gradient & 用单样本或小批量估计的梯度方向。\\
+步长 & step size & 每次更新沿梯度方向移动的系数（学习率）。\\
+遍历 & coverage & 各状态动作被反复访问到的样本条件。\\
+最优策略 & optimal policy & 回报期望达到上确界的策略。\\
+行为策略 & behavior policy & 生成往来样本的策略。\\
+目标策略 & target policy & 被估计、被改进的策略。\\
+回放缓冲区 & replay buffer & 存贮历史转移样本、供重复采样的缓冲。\\
+自然梯度 & natural gradient & 按 Fisher 信息度量取最速方向的梯度。\\
+Fisher 信息矩阵 & Fisher information matrix & 刻画参数变动引起策略分布变化的矩阵。\\
+KL 散度 & KL divergence & 两策略分布差异的非对称度量。\\
+线搜索 & line search & 沿方向试步长直到约束满足的搜索过程。\\
+共轭梯度 & conjugate gradient & 近似求解线性系统以获得更新方向的方法。\\
+平稳环境 & stationary environment & 转移奖励分布不随时间改变的环境。\\
+打分函数 & score function & 似然比梯度估计的另一称呼。\\
+自然策略梯度 & natural policy gradient & 按自然梯度方向更新策略的方法。\\
+离线强化学习 & offline reinforcement learning & 只用历史数据、不与环境交互的学习设定。\\
+状态空间 & state space & 问题全部可能状态构成的集合。\\
+动作值 & action value & 在某状态选某动作的期望回报。\\
+状态值 & state value & 在某状态按策略行事的期望回报。\\
+期望奖励 & expected reward & 奖励在转移分布上的期望值。\\
+状态转移 & state transition & 动作执行后环境转到下一状态的过程。\\
+样本平均 & sample average & 样本量累加后除以到访次数的估计。\\
+贝尔曼方程 & Bellman equation & 值函数在状态间递推关系的统称。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +140,30 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+有限回合回报 & $G_t=\sum_{k=0}^{H-t-1}\gamma^k R_{t+1+k}$ \\
+持续任务回报 & $G_t=\sum_{k=0}^{\infty}\gamma^k R_{t+1+k}$ \\
+回报递归 & $G_t=R_{t+1}+\gamma G_{t+1}$ \\
+回报上界 & $|G_t|\le R_{\max}/(1-\gamma)$ \\
+状态值 & $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$ \\
+动作值 & $q_\pi(s,a)=\mathbb E_\pi[G_t\mid S_t=s,A_t=a]$ \\
+期望奖励 & $r(s,a)=\sum_{s',r}r\,p(s',r\mid s,a)$ \\
+状态期望方程 & $v_\pi(s)=\sum_a\pi(a\mid s)\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_\pi(s')]$ \\
+动作期望方程 & $q_\pi(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma\sum_{a'}\pi(a'\mid s')q_\pi(s',a')]$ \\
+最优状态方程 & $v_*(s)=\max_a\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_*(s')]$ \\
+策略评估备份 & $v_{k+1}(s)=\sum_a\pi(a\mid s)\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_k(s')]$ \\
+值迭代备份 & $v_{k+1}(s)=\max_a\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_k(s')]$ \\
+TD(0) 更新 & $V(S_t)\leftarrow V(S_t)+\alpha[R_{t+1}+\gamma V(S_{t+1})-V(S_t)]$ \\
+TD 误差 & $\delta_t=R_{t+1}+\gamma V(S_{t+1})-V(S_t)$ \\
+SARSA 更新 & $Q(S_t,A_t)\leftarrow Q+\alpha[R_{t+1}+\gamma Q(S_{t+1},A_{t+1})-Q(S_t,A_t)]$ \\
+Q-learning 更新 & $Q(S_t,A_t)\leftarrow Q+\alpha[R_{t+1}+\gamma\max_{a'}Q(S_{t+1},a')-Q(S_t,A_t)]$ \\
+n-步回报 & $G_{t:t+n}=\sum_{k=0}^{n-1}\gamma^k R_{t+1+k}+\gamma^n V(S_{t+n})$ \\
+$\lambda$-回报 & $G_t^\lambda=(1-\lambda)\sum_{n=1}^{\infty}\lambda^{n-1}G_{t:t+n}$ \\
+资格迹 & $E_t(s)=\gamma\lambda E_{t-1}(s)+\mathbf 1(S_t=s)$ \\
+REINFORCE 更新 & $\theta\leftarrow\theta+\alpha G_t\nabla_\theta\log\pi_\theta(A_t\mid S_t)$ \\
+策略梯度定理 & $\nabla_\theta J(\theta)=\mathbb E[\nabla_\theta\log\pi_\theta(a\mid s,\theta)\,q_\pi(s,a)]$ \\
+优势 & $A(s,a)=q(s,a)-v(s)$ \\
+概率比 & $r_t(\theta)=\pi_\theta(A_t\mid S_t)/\pi_{\theta_{\rm old}}(A_t\mid S_t)$ \\
+PPO 裁剪目标 & $L^{\rm CLIP}=\mathbb E[\min(r_t A_t,\,\mathrm{clip}(r_t,1-\epsilon,1+\epsilon)A_t)]$ \\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +171,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表（1957–2018）}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,34 +184,52 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1957 & Bellman 出版《Dynamic Programming》，提出递推最优方程 & 动态规划与 MDP 谱系起点。\\
+1960 & Howard 出版《Dynamic Programming and Markov Processes》 & 策略迭代用于随机 MDP。\\
+1972 & Rescorla 与 Wagner 提出条件反射关联模型 & 预测误差驱动学习的心理学来源。\\
+1983 & Barto、Sutton、Anderson 提出评价—决策单元分工雏形 & Actor-Critic 结构早期形态。\\
+1984 & Sutton 完成博士论文，含时序差分早期形式 & 资格迹与 TD 思想的未发表雏形。\\
+1988 & Sutton 发表 TD 预测方法论文 & 时间差分正式发表，$\lambda$ 形式提出。\\
+1989 & Watkins 博士论文提出 Q-learning & 离策略表格控制算法出现。\\
+1992 & Williams 发表 REINFORCE 策略梯度算法 & 似然比路线的策略更新系统化。\\
+1992 & Sutton 综述章节列出逼近—自举—离策略难题 & 致命三角提法成型。\\
+1992 & Watkins 与 Dayan 发表《Q-learning》期刊论文 & Q-learning 收敛论述正式发表。\\
+1995 & Baird 发表残差算法与线性逼近发散反例 & 三角风险的构造性反例。\\
+1998 & Sutton 与 Barto 教材第一版出版 & 表格 RL 方法体系化整理。\\
+1999 & Sutton 等发表策略梯度定理（NIPS） & 动作值加权的梯度理论成型。\\
+2002 & Kakade 发表自然策略梯度 & 自然梯度进入策略优化。\\
+2013 & 深度 Q 网络早期版本见于 NIPS 深度学习研讨会 & 像素输入逼近动作值的初步验证。\\
+2015 & Schulman 等发表 TRPO（ICML） & 信赖域约束策略更新成型。\\
+2015 & Mnih 等 DQN 论文发表于 Nature & 深度值方法在 Atari 基准公开结果。\\
+2016 & Mnih 等发表异步深度强化学习方法（ICML） & A3C 并行 Actor-Critic 成型。\\
+2016 & AlphaGo 围棋对局战胜职业棋手的公开报道 & 深度评估加搜索的公开观测事件。\\
+2017 & Schulman 等发表 PPO 算法（arXiv） & 裁剪代理目标的一阶策略更新。\\
+2018 & Sutton 与 Barto 教材第二版出版 & 纳入深度方法的更新体系整理。\\
 \end{longtable}
 
 % @appendix D
 \chapter{二十条常见误解}
 \markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
 
-% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 强化学习就是带奖励的监督学习。监督学习有标签对照，强化学习靠长期回报事后评判，样本还随策略改变。
+  \item 奖励越高策略就越好。单步奖励高可能把环境带进后续受限状态，优化目标是折扣长期回报。
+  \item 马尔可夫决策过程要求环境完全确定。转移可以随机，确定转移只是分布退化为单点。
+  \item 状态就是观测到的原始数据。状态是建模选定的、携带全部决策信息的量，部分可观测时原始观测不够。
+  \item 回报就是奖励直接相加。回报要乘 $\gamma^k$ 累加，$\gamma=1$ 才是直接相加，持续任务上还可能发散。
+  \item 值函数是某条轨迹实际拿到的回报。值函数是轨迹分布上的期望，单条轨迹只是样本。
+  \item $\gamma$ 越接近 1 越好。近 1 加重远期分量也放大方差与误差传播，取值是任务权衡。
+  \item 动态规划就是普通递归分治。MDP 动态规划在随机转移与折扣下求不动点，迭代口径不同。
+  \item 策略迭代评估一轮就可以改进。评估不收敛时贪心选择基于粗略值，值迭代是有意截断评估。
+  \item 值迭代与策略迭代可能给出不同最优策略。有限 MDP 上都收敛到最优，不唯一时选中不同最优解。
+  \item 蒙特卡洛估计无偏所以一定更准。无偏指期望等于真值，小样本上方差仍可能很大。
+  \item 一条回合里同状态去几次都加上最充分。每访样本相关，简单平均高估了样本信息量。
+  \item MC 不需要探索。贪心策略下未选动作无从估计，探索起始或 $\varepsilon$-贪心是必要机制。
+  \item TD 目标是真实回报，所以没有偏差。目标含后继当前估计，自举把后继偏差带进更新。
+  \item SARSA 估的是最优策略动作值。同轨方法估行为策略的值，含探索成本。
+  \item 探索就是 $\varepsilon$ 越大越好。$\varepsilon$ 大则利用不足、前期后悔高，需随进程收紧。
+  \item UCB 的 Bonus 表示动作真实奖励更高。根号项是估计不确定度奖励，不是奖励期望。
+  \item 换成神经网络值函数就比表格更准。逼近受表示族限制，表格样本充足时可逐状态收敛。
+  \item 致命三角三者同时出现就必然发散。三角是风险组合，约束更新可压住反馈增益。
+  \item 策略梯度不需要值函数。定理梯度权重借动作值估计，值估计是梯度权重来源。
 \end{enumerate}

@@ -1,42 +1,115 @@
-% @part1 @ch5  《微分几何》第 5 章
-\chapter{TODO 第 5 章标题}
-\markboth{第 5 章\quad TODO 页眉标题}{第 5 章\quad TODO 页眉标题}
+% @part1 @ch05  《微分几何》第 5 章
+\chapter{曲面上的度量：弧长、夹角与面积}
+\markboth{第 5 章\quad 弧长、夹角与面积}{第 5 章\quad 弧长、夹角与面积}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+第一基本形式给出了切平面内的二次型，这一章把它落地为三个可计算的几何量：曲面上曲线的弧长、两个方向之间的夹角、一小块曲面的面积。三者都只依赖 $E,F,G$，不碰法向弯曲，这正是内蕴度量的雏形。代价是所有公式都在参数片内成立，跨片拼接要另行检查。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{曲面上曲线的弧长}
 
-\section{TODO 第二节}
-TODO 正文。
+设曲面上一条曲线为 $u=u(t),v=v(t)$，速度切向为 $u'\boldsymbol r_u+v'\boldsymbol r_v$。弧长微分由第一基本形式开方得到：
+\[
+\mathrm{d}s=\sqrt{E(u')^2+2F u'v'+G(v')^2}\,\mathrm{d}t.
+\]
+从参数 $t_0$ 到 $t_1$ 的弧长为
+\[
+s=\int_{t_0}^{t_1}\sqrt{E(u(t),v(t))(u')^2+2F u'v'+G(v')^2}\,\mathrm{d}t.
+\]
+根号内是速度模长平方，与第 1 章曲线弧长公式一致，只是速度现在被第一基本量拆开。
+
+弧长是曲面上最基本的度量量：两点之间沿曲面的最短路径问题（后文测地线一节），首先要能写出路径长度的表达式。第一基本形式不变时，任意曲线的弧长读数也不变，这是「度量由第一基本形式决定」的直接含义。
+
+把弧长公式与第 1 章空间曲线弧长对照：那里速度模长在 $\mathbb{R}^3$ 中直接开方，这里速度被拆成 $u',v'$ 两个分量，再由 $E,F,G$ 合成模长。两条曲线若落在同一张曲面上，各自弧长只沿自身路径积分；比较两点远近时，积分路径就是候选曲线本身。弧长公式不假设路径最短，只给出任意路径的长度读数，最短性另由变分条件判定。
+
+参数区域内一条折线由若干直线段首尾相接，每段长度按上式算出后相加；曲线弧长是折线长度随分段加密的极限。这个定义方式与平面曲线弧长一致，区别只在于度量系数是 $E,F,G$ 而非常数。
+
+\section{两方向夹角与正交坐标网}
+
+曲面上两个切方向 $(\mathrm{d}u,\mathrm{d}v)$ 与 $(\delta u,\delta v)$ 的夹角 $\theta$，由内积定义：
+\[
+\cos\theta=
+\frac{E\,\mathrm{d}u\,\delta u+F(\mathrm{d}u\,\delta v+\mathrm{d}v\,\delta u)+G\,\mathrm{d}v\,\delta v}
+{\sqrt{E\,\mathrm{d}u^2+2F\mathrm{d}u\mathrm{d}v+G\mathrm{d}v^2}
+ \sqrt{E\,\delta u^2+2F\delta u\delta v+G\delta v^2}}.
+\]
+分子是两个切向量在欧氏内积下的点积，分母是各自模长的乘积。
+
+两个方向正交等价于点积为零：
+\[
+E\,\mathrm{d}u\,\delta u+F(\mathrm{d}u\,\delta v+\mathrm{d}v\,\delta u)+G\,\mathrm{d}v\,\delta v=0.
+\]
+若参数网本身满足 $F=0$，即 $\boldsymbol r_u\cdot\boldsymbol r_v=0$，则 $u$-曲线与 $v$-曲线处处正交，称为\textbf{正交坐标网}（orthogonal coordinate net）。球坐标经纬网、柱面坐标网都是正交网；选正交网可以把夹角公式与后续联络方程简化掉交叉项。
+
+\section{面积元与曲面面积}
+
+参数区域内一小块矩形 $[\mathrm{d}u]\times[\mathrm{d}v]$ 在曲面上张成一个平行四边形，其边长为 $|\boldsymbol r_u|\mathrm{d}u$、$|\boldsymbol r_v|\mathrm{d}v$，夹角余弦由上式给出。平行四边形面积等于两边模长乘以夹角正弦，化简得
+\[
+\mathrm{d}A=\sqrt{EG-F^2}\,\mathrm{d}u\,\mathrm{d}v.
+\]
+$\mathrm{d}A$ 称为\textbf{面积元}（area element），整块曲面的面积为
+\[
+A=\iint_D\sqrt{EG-F^2}\,\mathrm{d}u\,\mathrm{d}v.
+\]
+$EG-F^2=|\boldsymbol r_u\times\boldsymbol r_v|^2$，面积元正是叉积模长在参数平面上的拉回。面积与弧长、夹角一样，只由第一基本形式决定；两张能彼此贴合而不拉伸的曲面，面积元素完全相同。
+
+面积的计算是二重积分：先在参数区域内固定 $u$ 积出 $v$ 方向的窄条，再对 $u$ 积出全部窄条。被积函数只含 $E,F,G$，不含二阶偏导，因此面积问题归在度量账目内。参数片覆盖方式不同，同一块曲面的面积读数应当相同；两套参数在公共区域给出的面积元，经坐标变换后互为拉回。
+
+与平面区域相比，曲面面积不能用周长或弧长直接推出。曲面上一小块越倾斜，参数小格子被拉伸得越宽，面积元修正因子 $\sqrt{EG-F^2}$ 就越大；这一修正正是嵌入倾斜在度量上的留痕。下一章的联络系数同样从 $E,F,G$ 及其偏导产生，但记录的是方向转动，不再是面积拉伸。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{弧长、夹角、面积三项度量量都由第一基本形式唯一决定}
+\textbf{弧长微分是第一基本形式开方}：$\mathrm{d}s=\sqrt{E\mathrm{d}u^2+2F\mathrm{d}u\mathrm{d}v+G\mathrm{d}v^2}$。
+\textbf{夹角用内积除以模长乘积}：正交条件写成第一基本量配出的点积为零。
+\textbf{正交坐标网满足 $F=0$}：坐标线处处垂直，交叉项从度量公式中消失。
+\textbf{面积元为 $\sqrt{EG-F^2}\,\mathrm{d}u\mathrm{d}v$}：它等于偏导向量叉积模长的拉回。
+\textbf{度量量不依赖法向弯曲}：只给 $E,F,G$ 就能算长度、角度与面积。
+\textbf{公式在参数片内成立}：跨片面积与弧长要分段积分后相加。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：球面经线弧长与球面总面积}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+半径 $R$ 的球面取第 3 章的球坐标参数化，$E=R^2\cos^2v$，$F=0$，$G=R^2$。沿经线取 $u$ 固定、$v$ 从 $-\pi/2$ 到 $\pi/2$，$u'=0$，弧长微分
+\[
+\mathrm{d}s=\sqrt{G}\,\mathrm{d}v=R\,\mathrm{d}v,
+\]
+整条经线（南极到北极）弧长为 $\int_{-\pi/2}^{\pi/2}R\,\mathrm{d}v=\pi R$。取单位球面 $R=1$，经线长 $\pi$；取 $R=2$，经线长 $2\pi$。
+
+面积元为
+\[
+\mathrm{d}A=\sqrt{EG-F^2}\,\mathrm{d}u\mathrm{d}v=R^2\cos v\,\mathrm{d}u\mathrm{d}v.
+\]
+在 $u\in[0,2\pi)$、$v\in(-\pi/2,\pi/2)$ 上积分：
+\[
+A=\int_0^{2\pi}\int_{-\pi/2}^{\pi/2}R^2\cos v\,\mathrm{d}v\,\mathrm{d}u
+=4\pi R^2.
+\]
+单位球面面积 $4\pi\approx12.57$，半径 $R=2$ 的球面面积 $16\pi\approx50.27$。口径：参数片不含两极极点，极点测度为零，不影响积分；面积按外法线定向的参数覆盖计算，与曲面放置方向无关。
+
+以 $R=1$ 的北半球为例，$v\in[0,\pi/2]$ 上积分所得面积为 $2\pi\approx6.28$，恰为全球面积的一半；经线从赤道到北极的半长为 $\pi/2$。这组读数说明弧长与面积都沿参数片逐点积分，不能把平面上的直线距离直接搬到球面上来。
+
+\section{深入：等距、局部可展与度量的边界}
+
+两个曲面之间保持弧长、夹角、面积的对应关系称为\textbf{等距}（isometry）。等距只要求第一基本形式在对应点相同，不要求嵌入位置一致。圆柱面展开成平面是等距：母线方向与圆周方向的长度关系在展开后保持，所以柱面上量出的弧长、角度与展开图一致；球面不能无拉伸展开成平面，正是因为 $K=1/R^2\neq0$，局部不存在到平面的等距嵌入。
+
+度量公式的适用边界要写清：面积元公式假设参数片正则，$EG-F^2>0$；在坐标网退化处面积元趋零，积分要避开或换片。弧长积分对曲线的光滑程度有要求，分段光滑曲线逐段计算。另外，第一基本形式决定不了曲面的外在弯曲：两张等距曲面可以一个凸一个鞍形方向不同，度量相同而第二基本形式不同，这一限制在后文对照内蕴几何时再展开。
+
+夹角公式中的方向是切平面内的无向方向，夹角取 $[0,\pi/2]$ 区间的锐角或直角；区分朝向需要额外的定向信息。面积是定向参数片上的标量，换定向不改变面积数值，只改变法向标注。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「曲面上两点的直线距离就是弧长」。}直线距离是空间欧氏距离，穿过曲面内部；弧长是沿曲面路径量出的长度，一般大于直线距离。球面上两点的最短路径是大圆弧，不是连接两点的空间弦。
+
+\noindent\textbf{二、「面积元就是参数平面上的小矩形面积」。}小矩形 $[\mathrm{d}u]\times[\mathrm{d}v]$ 只是参数区域的划分，曲面上对应的平行四边形被倾斜拉伸，面积由 $\sqrt{EG-F^2}$ 修正；只有平面参数化这个修正因子为 $1$。
+
+\noindent\textbf{三、「能贴在一起的曲面度量一定相同」。}贴在一起可能伴随拉伸或压缩：把球面局部按区域剪开摊平，纸面被拉长，长度关系改变。度量相同要求不拉伸、不压缩的等距贴合，普通叠放不算。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 柱面 $\boldsymbol r(u,v)=(R\cos u,R\sin u,v)$，写出 $E,F,G$ 与面积元。提示：$F=0$，$E=R^2$，$G=1$。
+  \item 单位球面上沿赤道 $v=0$ 走一圈，用弧长公式计算周长。提示：$v$ 固定，$u$ 从 $0$ 到 $2\pi$，$\mathrm{d}s=|E|^{1/2}\mathrm{d}u$。
+  \item 写出两个切方向正交的条件式，并说明正交网为何令 $F=0$。提示：令点积为零，再看 $\boldsymbol r_u$ 与 $\boldsymbol r_v$ 自身。
+  \item 由 $EG-F^2=|\boldsymbol r_u\times\boldsymbol r_v|^2$ 解释面积元为何正比于叉积模长。提示：平行四边形面积等于两边模长乘夹角正弦。
+  \item 判断圆柱面与平面是否局部等距，并给出一条理由。提示：柱面 $K=0$，展开后母线与圆周方向长度关系保持。
 \end{enumerate}
 
 \needspace{15\baselineskip}

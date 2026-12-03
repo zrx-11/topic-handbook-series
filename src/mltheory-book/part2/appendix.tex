@@ -1,11 +1,8 @@
 % ============================================================
-%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
-%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
-%  J 缩写与符号索引／K 案例复盘（三例）
+%  part2/appendix.tex — 附录 F–K
 % ============================================================
 \appendix
-\setcounter{chapter}{4}
+\setcounter{chapter}{5}
 \renewcommand{\thechapter}{\Alph{chapter}}
 \renewcommand{\theHchapter}{IIA\Alph{chapter}}
 \setcounter{section}{0}
@@ -13,146 +10,174 @@
 \def\CTEXthechapter{附录\ \thechapter}
 \appstyle
 
-% @appendix E
-\chapter{方法与估算}
-\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+% @appendix E  概念辨析
+\cleardoublepage
+\chapter{概念辨析}
+\markboth{附录 E\quad 概念辨析}{附录 E\quad 概念辨析}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
-
-% @appendix F
-\chapter{参数与对照表}
-\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
-
-\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
-\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\begin{center}
+\begin{longtable}{@{}p{3.7cm}p{3.7cm}p{9.6cm}@{}}
 \toprule
-\theadrow
-\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\textbf{概念甲} & \textbf{概念乙} & \textbf{分界}\\
 \midrule
-\endfirsthead
-\toprule
-\theadrow
-\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
-\midrule
-\endhead
+期望风险 & 经验风险 & 前者定义在未知分布上、不可直接观测；后者定义在样本上、可直接计算。\\
+可实现性 & 可分性 & 前者是分布层面存在零风险函数；后者是训练集上存在分对函数，两者不互推。\\
+VC 维 & Rademacher 复杂度 & 前者是最坏点集上的组合整数；后者是样本上的期望相关量，数据依赖。\\
+一致稳定性 & 经验风险最小化 & 前者是算法对样本扰动的响应性质；后者是族内经验最优的选择规则，对象不同。\\
+偏差 & 方差 & 偏差是平均预测对真实函数的系统偏离；方差是预测随样本变化的波动幅度。\\
+协变量偏移 & 概念偏移 & 前者输入分布变而标签关系不变；后者标签关系本身改变，校正工具不同。\\
 \bottomrule
-\endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
 \end{longtable}
+\end{center}
 
-% @appendix G
-\chapter{进程与谱系对照}
-\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+% @appendix F  延伸阅读
+\cleardoublepage
+\chapter{延伸阅读}
+\markboth{附录 F\quad 延伸阅读}{附录 F\quad 延伸阅读}
 
-\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
-\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+下列材料按教材、原始论文与专著分类；口径注明材料侧重的理论侧面，阅读时与本册前提条件逐条核对。
+
+\begin{center}
+\begin{longtable}{@{}p{5.2cm}p{2.2cm}p{9.6cm}@{}}
 \toprule
-\theadrow
-\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\textbf{材料} & \textbf{类型} & \textbf{口径侧重}\\
 \midrule
-\endfirsthead
-\toprule
-\theadrow
-\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
-\midrule
-\endhead
+Vapnik, \emph{The Nature of Statistical Learning Theory} (1995) & 专著 & VC 理论、ERM 与 SRM 的原始表述，偏统计模式识别背景。\\
+Kearns, Vazirani, \emph{An Introduction to Computational Learning Theory} (1994) & 教材 & PAC 框架、VC 维与计算学习理论的标准入门整理。\\
+Bousquet, Elisseeff, "Stability and Generalization", JMLR 2 (2002) & 原始论文 & 稳定性层次分类与稳定算法泛化界的一手文献。\\
+Bartlett, Mendelson, "Rademacher and Gaussian Complexities", JMLR 3 (2002) & 原始论文 & 经验与群体复杂度集中关系及风险界。\\
+Schölkopf, Smola, \emph{Learning with Kernels} (2002) & 专著 & 核函数性质、正则化框架与核方法算法。\\
+Valiant, "A Theory of the Learnable", CACM 27 (1984) & 原始论文 & PAC 可学习性定义的一手出处。\\
+Blumer 等, "Learnability and the VC Dimension", JACM 36 (1989) & 原始论文 & PAC 可学习性与 VC 维有限性的对应定理。\\
+Zhang 等, "Understanding Deep Learning Requires Rethinking Generalization", ICLR 2017 & 原始论文 & 随机标签记忆实验与泛化谜题的对照记录。\\
+Belkin 等, PNAS 116 (2019)；Nakkiran 等, ICLR 2021 & 原始论文 & 双下降现象在简单模型与深度网络规模上的观测。\\
 \bottomrule
-\endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
 \end{longtable}
+\end{center}
 
-% @appendix H
-\chapter{练习答案选}
-\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+% @appendix G  常见问题
+\cleardoublepage
+\chapter{常见问题}
+\markboth{附录 G\quad 常见问题}{附录 G\quad 常见问题}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
-\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+\begin{center}
+\begin{longtable}{@{}p{4.2cm}p{12.8cm}@{}}
+\toprule
+\textbf{问题} & \textbf{简答}\\
+\midrule
+训练误差很低，为什么还要看留出误差？ & 训练误差是样本上计价，风险定义在分布上；两者隔着泛化差距，低训练误差不保证低留出误差。\\
+参数个数能不能直接当容量？ & 不能。VC 维数可击碎点数，Rademacher 复杂度数噪声贴合能力，参数个数只是粗略线索。\\
+一致收敛和大数定律有什么差别？ & 大数定律逐函数成立；一致收敛要求族内全体函数上的最大偏离同时收敛，需要容量条件。\\
+VC 维为无穷的族一定不能用吗？ & 不一定。有限 VC 维是通用一致收敛的充分条件；特定分布与算法上无穷维族仍可能表现良好。\\
+正则化为什么能压低泛化差距？ & 正则收缩有效函数子集，降低复杂度与敏感性；代价是可能抬高经验误差，强度需要折中。\\
+稳定性和假设族容量是什么关系？ & 稳定性是算法性质，族容量是静态集合性质；同族上不同算法稳定性可不同，两条路线互补。\\
+PAC 可学习和能拟合训练集是一回事吗？ & 不是。PAC 要求以高概率逼近分布上的低风险假设，训练拟合既不充分也不必要。\\
+记住随机标签说明真实任务也靠记忆吗？ & 不能互推。记忆实验证明族自由度，真实任务是否依赖记忆要由留出表现与正则对照分别检验。\\
+双下降在所有模型上都会出现吗？ & 不是。现象在特定族、样本量与训练设置下观测；第二段下降的存在与位置依赖具体条件。\\
+分布偏移下还能用同分布风险界吗？ & 不能直接套用。偏移类型要先判断，校正工具与偏移对象匹配，自由偏移下无通用保证。\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% @appendix H  章节索引
+\cleardoublepage
+\chapter{章节索引}
+\markboth{附录 H\quad 章节索引}{附录 H\quad 章节索引}
+
+下列条目对应本册 20 章，回指标注各章在部二谱系中的位置。
+
+\begin{enumerate}
+  \item 第 1 章 风险：错误率怎样定义 — 部一风险与经验风险基础。
+  \item 第 2 章 假设空间：候选函数摆成一族 — 部一族结构与可实现性。
+  \item 第 3 章 一致收敛：样本平均何时追上期望 — 部一有限族联合界。
+  \item 第 4 章 VC 维与增长函数 — 部一组合容量度量。
+  \item 第 5 章 Rademacher 复杂度 — 部一数据依赖容量度量。
+  \item 第 6 章 稳定性与正则化 — 部一算法侧保证路线。
+  \item 第 7 章 优化与泛化的落差 — 部一误差分解。
+  \item 第 8 章 可学习性：PAC 设定与概率界 — 部一可学习性定义。
+  \item 第 9 章 1958–1969 感知机与早期争论 — 部二谱系起点。
+  \item 第 10 章 1968–1971 VC 理论成形 — 部二容量理论节点。
+  \item 第 11 章 1970s 经验风险最小化范式 — 部二 ERM 框架。
+  \item 第 12 章 1984 Valiant 与 PAC 可学习性 — 部二学习定义节点。
+  \item 第 13 章 1989 结构风险最小化 — 部二复杂度惩罚路线。
+  \item 第 14 章 1995 核方法与支持向量机 — 部二间隔几何路线。
+  \item 第 15 章 1998 Rademacher 复杂度主流化 — 部二复杂度节点。
+  \item 第 16 章 2002 稳定性框架 — 部二算法侧保证节点。
+  \item 第 17 章 2006–2016 深度模型优化与表示 — 部二深度模型背景。
+  \item 第 18 章 2017 深度网络泛化谜题 — 部二容量缺口议题。
+  \item 第 19 章 2019 双下降与过参数化 — 部二插值区域现象。
+  \item 第 20 章 分布偏移、稳健性与保证边界 — 部二保证边界收束。
 \end{enumerate}
 
-% @appendix I
-\chapter{参考文献与延伸阅读}
-\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+% @appendix I  参考文献分层
+\cleardoublepage
+\chapter{参考文献分层}
+\markboth{附录 I\quad 参考文献分层}{附录 I\quad 参考文献分层}
 
-\noindent\textbf{一、一手文献}
-\begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
-\end{itemize}
+参考文献分三层：教材专著给系统口径，原始论文给一手结论，综述给阶段性整理；引用时按层核对结论的证明强度。
 
-\noindent\textbf{二、综述}
-\begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
-\end{itemize}
+\textbf{教材与专著}
+\begin{enumerate}
+  \item V. N. Vapnik, \emph{The Nature of Statistical Learning Theory}, Springer, 1995.
+  \item M. J. Kearns, U. V. Vazirani, \emph{An Introduction to Computational Learning Theory}, MIT Press, 1994.
+  \item B. Schölkopf, A. J. Smola, \emph{Learning with Kernels}, MIT Press, 2002.
+\end{enumerate}
 
-\noindent\textbf{三、教材}
-\begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
-\end{itemize}
+\textbf{原始论文}
+\begin{enumerate}
+  \item L. G. Valiant, "A Theory of the Learnable", \emph{CACM} 27(11), 1984.
+  \item A. Blumer 等, "Learnability and the VC Dimension", \emph{JACM} 36(4), 1989.
+  \item C. Cortes, V. Vapnik, "Support-Vector Networks", \emph{Machine Learning} 20, 1995.
+  \item P. L. Bartlett, S. Mendelson, "Rademacher and Gaussian Complexities", \emph{JMLR} 3, 2002.
+  \item O. Bousquet, A. Elisseeff, "Stability and Generalization", \emph{JMLR} 2, 2002.
+  \item C. Zhang 等, "Understanding Deep Learning Requires Rethinking Generalization", \emph{ICLR}, 2017.
+  \item M. Belkin 等, "Reconciling Modern ML and the Bias–Variance Dilemma", \emph{PNAS} 116(32), 2019.
+\end{enumerate}
 
-% @appendix J
-\chapter{缩写与符号索引}
-\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+\textbf{综述与教材章节}
+\begin{enumerate}
+  \item 统计学习理论教材中 VC 维与 ERM 章节，作系统口径参照。
+  \item 核方法专著中正则化与核函数章节，作方法分类参照。
+\end{enumerate}
 
-\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
-\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+% @appendix J  术语—章节对照
+\cleardoublepage
+\chapter{术语—章节对照}
+\markboth{附录 J\quad 术语—章节对照}{附录 J\quad 术语—章节对照}
+
+下表把核心术语指向首次展开的章节，便于按概念回查。
+
+\begin{center}
+\begin{longtable}{@{}p{5.0cm}p{12.0cm}@{}}
 \toprule
-\theadrow
-\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\textbf{术语} & \textbf{首次展开章节}\\
 \midrule
-\endfirsthead
-\toprule
-\theadrow
-\textbf{缩写 / 符号} & \textbf{全称与说明}\\
-\midrule
-\endhead
+期望风险与经验风险 & 部一第 1 章 风险：错误率怎样定义\\
+假设族与可实现性 & 部一第 2 章 假设空间：候选函数摆成一族\\
+一致收敛与联合界 & 部一第 3 章 一致收敛：样本平均何时追上期望\\
+VC 维与增长函数 & 部一第 4 章 VC 维与增长函数\\
+Rademacher 复杂度 & 部一第 5 章 Rademacher 复杂度\\
+稳定性与正则化 & 部一第 6 章 稳定性与正则化\\
+偏差—方差分解 & 部一第 7 章 优化与泛化的落差\\
+PAC 与不可知设定 & 部一第 8 章 可学习性：PAC 设定与概率界\\
+感知机与收敛定理 & 部二第 1 章 感知机与早期争论\\
+间隔与支持向量机 & 部二第 6 章 核方法与支持向量机\\
+随机标签记忆实验 & 部二第 10 章 深度网络泛化谜题\\
+双下降现象 & 部二第 11 章 双下降与过参数化\\
+分布偏移类型 & 部二第 12 章 分布偏移、稳健性与保证边界\\
 \bottomrule
-\endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
 \end{longtable}
+\end{center}
 
-% @appendix K
-\chapter{案例复盘}
-\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+% @appendix K  自测三例
+\cleardoublepage
+\chapter{自测三例}
+\markboth{附录 K\quad 自测三例}{附录 K\quad 自测三例}
 
-\noindent\textbf{案例一：\TODO{案例名}}
-\begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
-\end{itemize}
+下列三例给出任务设定、可引用的保证与不能推出的结论，供检验前提核对能力。
 
-\noindent\textbf{案例二：\TODO{案例名}}
-\begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
-\end{itemize}
+\textbf{案例一：有限族二分类 ERM。}设定：$|\mathcal{H}|=1000$，零一损失，$n=2000$，同分布样本。可引用：有限族一致收敛界给出风险上界为经验误差加 $\sqrt{\log(2|\mathcal{H}|/\delta)/(2n)}$ 量级项。不能推出：风险等于经验误差；族内最优函数在分布上必然低风险。
 
-\noindent\textbf{案例三：\TODO{案例名}}
-\begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
-\end{itemize}
+\textbf{案例二：权重球正则化回归。}设定：$\|w\|_2\le B$，特征有界 $R$，平方损失，样本独立。可引用：Rademacher 复杂度上界 $BR/\sqrt{n}$，稳定性随强凸正则上升。不能推出：无界输出下复杂度有限；复杂度低即风险低。
+
+\textbf{案例三：过参数化深度网络。}设定：参数量超过样本量，训练误差趋零，留出表现可用。可引用：静态容量界偏保守；记忆随机标签的实验记录；双下降在特定条件下可观测。不能推出：一般深度网络的泛化机制已被证明；更大模型误差必然更低；同分布界可外推到部署偏移场景。
