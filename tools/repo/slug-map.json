@@ -579,5 +579,40 @@
     "slug": "represent-book",
     "file": "represent-book.pdf",
     "group": "new"
+  },
+  {
+    "order": "78",
+    "name": "动力系统",
+    "slug": "dynsys-book",
+    "file": "dynsys-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "79",
+    "name": "网络协议",
+    "slug": "netproto-book",
+    "file": "netproto-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "80",
+    "name": "数据库系统",
+    "slug": "dbsys-book",
+    "file": "dbsys-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "81",
+    "name": "软件工程",
+    "slug": "se-book",
+    "file": "se-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "82",
+    "name": "程序分析",
+    "slug": "proganalysis-book",
+    "file": "proganalysis-book.pdf",
+    "group": "new"
   }
 ]

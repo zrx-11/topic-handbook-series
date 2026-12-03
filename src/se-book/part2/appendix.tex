@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,27 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+本附录列出本册用到的五类估算与判别口径；每类先写输入假设与公式，再给适用条件与失效边界，数字为量级参照，不是承诺上界。
+
+\section{缺陷密度口径}
+
+\textbf{口径}：$D=N/L$，$N$ 为已记录缺陷数，$L$ 为代码规模（常以千行代码 KLOC 计）。\textbf{输入假设}：代码为净交付手写代码，缺陷已去重并按严重程度分级，统计截止到明确阶段。\textbf{边界}：规模基准、去重方式或分级口径不同时不可比；低密度可能源于测试与使用不足，不能单独判为质量好。
+
+\section{三档估算}
+
+\textbf{口径}：按乐观、可能、悲观三档给出工作量与工期区间，各档对应一组写明的假设。\textbf{输入假设}：任务可分解为清单条目，人员水平与并行程度有历史参照。\textbf{边界}：全新领域无历史数据时区间偏宽，先以原型与接口设计收窄不确定度；估算随需求与方案变更重新校准。
+
+\section{风险条目登记}
+
+\textbf{口径}：每条风险记录内容、触发条件、影响范围、当前不确定性与缓解手段五项。\textbf{输入假设}：风险按不确定性与代价排序，高风险项优先进入原型或验证。\textbf{边界}：早期识别不出的风险靠后续循环补充；未评审的技术结论标注验证状态，不写成定论。
+
+\section{复用全生命周期对照}
+
+\textbf{口径}：自研与复用在开发、适配、升级、退出各阶段比较总投入。\textbf{输入假设}：候选组件接口、许可与维护活跃度可查，适配层工作量可估计。\textbf{边界}：短期接入省时间不等于长期维护省成本；关键组件须保留接口隔离与替代方案。
+
+\section{交付指标并列读法}
+
+\textbf{口径}：部署频率、交付前置时间、变更失败率、恢复时间并列记录，按团队与服务分组。\textbf{输入假设}：指标定义与样本期一致，外部报告样本口径单独标注。\textbf{边界}：单取部署频率不能判断交付成熟；报告样本有行业与规模分布，结论只在样本范围内成立。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +57,18 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+缺陷密度 & 若干条至十条缺陷/KLOC 的粗略区间 & 跨成熟度组织的量级参照，非单项目目标，口径见第 6 章。\\
+语句覆盖 & 被执行语句 / 全部语句 & 较弱准则，不保证分支取值充分。\\
+分支覆盖 & 已经过分支 / 全部判断分支 & 强于语句覆盖，仍不保证条件组合完备。\\
+沟通通道 & $n=5$ 时 10 条，$n=10$ 时 45 条 & 按 $n(n-1)/2$ 计算，部一第 8 章。\\
+评审强度 & 正式检查 / 轻量评审两级 & 按模块风险与出错代价匹配，部一第 4 章。\\
+复用分层 & 源码拷贝 / 库 / 组件 / 框架 & 依赖深度递增，对组件连续性要求递增。\\
+迭代批次 & 以周或数周计 & 按反馈速度与发布风险确定，部二第 8 章。\\
+部署频率 & 单位周期成功部署次数 & DORA 交付指标之一，定义以报告原文为准。\\
+变更失败率 & 故障变更 / 全部变更 & 与部署频率并列观察，不单列排名。\\
+故障恢复时间 & 故障发生到恢复服务时长 & 与前置时间、失败率同组记录。\\
+耦合层级 & 数据 / 控制 / 公共 / 内容 & 由轻到重，越渗透内部越难局部改动。\\
+内聚层次 & 偶然到功能七级 & 围绕同一职责程度由弱到强。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +89,47 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1968 & NATO 软件危机会议 & 大型项目困境公开化，工程化议题进入讨论。\\
+1970 & Royce 阶段化管理论述 & 阶段产物与评审门成为过程管理骨架。\\
+1972 & Parnas 信息隐藏 & 模块按隐藏设计决策划分，分解有了理论依据。\\
+1975 & 《人月神话》 & 人力与时间不可互换，沟通成本进入规模分析。\\
+1976 & Fagan 正式检查方法 & 评审角色、流程与记录制度化。\\
+1981 & COCOMO 成本测算方法 & 工作量与规模、属性因素联系成估算口径。\\
+1987 & 螺旋模型 & 风险分析与循环开发纳入过程结构。\\
+1987 & ISO 9000 系列 & 质量管理与过程规范进入制度化语境。\\
+1991 & CMM 成熟度模型 & 组织过程成熟度分级框架。\\
+1997 & UML 建模标准 & 对象结构与协作表达统一为共同语言。\\
+1999 & 极限编程 & 短反馈与结对、测试先行等工程实践成形。\\
+2001 & 敏捷宣言 & 迭代交付与响应变化成为轻量过程共识。\\
+2000s & 持续集成与开源协作 & 频密合入、自动验证与分布式贡献常规化。\\
+2010s–2020s & DevOps 与平台工程 & 交付流水线化，通用基础设施沉淀为内部平台。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：程序与产品分界在读者多元性、需求漂移与变更保护；工程成本分理解、变更、运行、协作四类。
+  \item 第 2 章选题：需求分用户需要、功能需求、非功能需求；可验收须明确、可检验、可追溯。
+  \item 第 3 章选题：模块按职责与变化原因分解，信息隐藏局限内部决策；耦合由数据到内容由轻到重。
+  \item 第 4 章选题：正式检查设主持人、阅读者、记录员与作者；发现率须标缺陷总量、覆盖阶段与去重口径。
+  \item 第 5 章选题：语句覆盖弱于分支覆盖；漏检来自输入不全、环境差异、交互未覆盖、规格缺口与测试自身缺陷。
+  \item 第 6 章选题：缺陷密度按规模归一，比较前核对基准、去重与分级；剩余缺陷只能按趋势作区间外推。
+  \item 第 7 章选题：工作量与工期分开估计；人月不可互换，延期项目加人触发 Brooks 定律。
+  \item 第 8 章选题：沟通通道按 $n(n-1)/2$ 增长；康威定律指产品边界复制组织沟通结构。
+  \item 第 9 章选题：维护分纠错性、适应性、完善性；技术债在测试保护下分批重构偿还。
+  \item 第 10 章选题（部二第 1 章）：1968 年会议把软件移入工程语境；危机概括的困境来自多因素组合，不可被单套方法终结。
+  \item 第 11 章选题（部二第 2 章）：瀑布以阶段门提供可排期结构；Royce 原文强调反馈，纯线性是后续简化。
+  \item 第 12 章选题（部二第 3 章）：人月不可互换；沟通通道随组合数增长，分解接口是扩团队前提。
+  \item 第 13 章选题（部二第 4 章）：螺旋每圈含目标、方案、风险解决与下一圈规划；风险驱动优先处理高不确定性项。
+  \item 第 14 章选题（部二第 5 章）：结构化方法把分解写成可评审产物；评审制度化靠角色、记录与闭环。
+  \item 第 15 章选题（部二第 6 章）：对象绑定状态与行为；复用须按理解、适配、依赖、取舍全生命周期算代价。
+  \item 第 16 章选题（部二第 7 章）：XP 以短反馈循环组织开发；实践互相支撑，单项脱离配套会失效。
+  \item 第 17 章选题（部二第 8 章）：敏捷是价值优先排序而非取消纪律；迭代每批要有可验收条目与回归保护。
+  \item 第 18 章选题（部二第 9 章）：CI 频密合入并自动验证；开源协作靠公开评审与分层所有权组织。
+  \item 第 19 章选题（部二第 10 章）：DevOps 打通开发运维流水线；平台工程沉淀通用自助能力，边界按职责划分。
+  \item 第 20 章选题（部二第 11 章）：度量在口径与样本内支撑判断；跨样本、跨指标、跨年代外推与因果误置是主要陷阱。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +138,28 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Royce, W. W., "Managing the Development of Large Software Systems", 1970, IEEE WESCON 论文集。
+  \item Parnas, D. L., "On the Criteria To Be Used in Decomposing Systems into Modules", 1972, Communications of the ACM。
+  \item Brooks, F. P.,《The Mythical Man-Month: Essays on Software Engineering》, 1975, Addison-Wesley（1995 年纪念版）。
+  \item Boehm, B. W., "A Spiral Model of Software Development and Enhancement", 1987, IEEE Computer。
+  \item Beck, K.,《Extreme Programming Explained: Embrace Change》, 1999, Addison-Wesley。
+  \item Fowler, M., "Continuous Integration", 2000, martinfowler.com 公开文章。
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Jones, C.,《Software Quality: Analysis and Guidelines for Success》, 1997, 缺陷与生产率研究综述。
+  \item Brooks, F. P., "No Silver Bullet: Essence and Accidents of Software Engineering", 1986/1987, IEEE Computer。
+  \item 敏捷宣言起草组,《Manifesto for Agile Software Development》, 2001, 公开宣言原文。
+  \item DORA,《State of DevOps Reports》, 2014 年起年度发布，交付指标公开调研。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Sommerville, I.,《Software Engineering》, Pearson, 软件工程教材。
+  \item Pressman, R. S.,《Software Engineering: A Practitioner's Approach》, McGraw-Hill。
+  \item Pfleeger, S. L. \& Atlee, J. M.,《Software Engineering: Theory and Practice》, Pearson。
+  \item 张海藩 等，《软件工程导论》，清华大学出版社。
 \end{itemize}
 
 % @appendix J
@@ -129,30 +180,43 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+CI & Continuous Integration，持续集成，部二第 9 章。\\
+QA & Quality Assurance，质量保证，部二第 5 章。\\
+KLOC & Thousand Lines of Code，千行代码，缺陷密度规模基准。\\
+UML & Unified Modeling Language，统一建模语言，部二第 6 章。\\
+OMT & Object Modeling Technique，面向对象建模方法，UML 来源之一。\\
+OO & Object-Oriented，面向对象，部二第 6 章。\\
+XP & Extreme Programming，极限编程，部二第 7 章。\\
+TDD & Test-Driven Development，测试先行，部二第 7 章。\\
+CMM & Capability Maturity Model，能力成熟度模型，部二第 9 章。\\
+CMMI & CMM Integration，CMM 后续集成版本。\\
+DFD & Data Flow Diagram，数据流图，部二第 5 章。\\
+DORA & DevOps Research and Assessment，交付指标调研机构，部二第 10 章。\\
+$D=N/L$ & 缺陷密度公式，$N$ 缺陷数、$L$ 规模，附录 B。\\
+$C=n(n-1)/2$ & 沟通通道数公式，$n$ 为人数，附录 B。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：定制系统后期集中返工}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：开工时需求以口头与备忘录确认；设计按模块分工，接口约定未书面化；编码阶段并行推进；集成阶段发现字段与流程理解不一致，测试集中暴露缺陷，修复牵动设计与代码。
+  \item 根因：规格缺口与接口约定未留痕，前期缺少评审门；检查责任压到后期试运行，需求与理解偏差流到集成阶段才暴露。
+  \item 可迁移教训：前期规格与接口书面化、阶段评审放行，能把理解偏差拦在成本较低的阶段；返工集中在后期，通常对应前期检查缺位而非编码失误。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：报表模块技术债累积与分批重构}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：多年间多种报表以复制副本增长，相同规则分散多处；关键路径只有手工验证；新增报表要改多个副本，改动牵连范围随时间扩大；先补核心计算回归用例，再抽公共规则为单一职责函数，分批合并副本。
+  \item 根因：复制增长形成无意技术债，缺测试保护使结构整理没有安全网；技术债未被记录，改动受阻时才暴露。
+  \item 可迁移教训：重构须在行为不变前提下分批进行，先补回归用例；偿还优先级按改动频次与牵连范围排，稳定不动的遗留不必急于整理。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：开源组件复用的依赖评估}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：业务系统需要报表导出，候选为公开开源库；评估接口文档、许可与维护活跃度，写适配层对接内部数据模型；后续跟随版本升级并处理接口变更；同时保留接口隔离，便于替换。
+  \item 根因：复用决策若只算首次编写时间，会漏掉理解、适配与长期依赖成本；组件停止维护或接口变更会成为供应链风险。
+  \item 可迁移教训：复用按全生命周期口径比较自研与采用；关键组件保留隔离层与替代方案，依赖清单记录版本与许可。
 \end{itemize}

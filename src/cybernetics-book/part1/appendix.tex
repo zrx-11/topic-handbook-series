@@ -26,9 +26,106 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+开环控制 & open-loop control & 指令直接作用于对象，输出不返回控制端的单向控制结构。\\
+闭环控制 & closed-loop control & 测量输出与给定值比较，按偏差决定下一步动作的反馈结构。\\
+反馈 & feedback & 输出或状态经测量环节回送到输入端的信号通路。\\
+偏差 & error & 给定值与实际输出之差，记作 $e=r-y$。\\
+负反馈 & negative feedback & 回授信号抵消偏差、把系统拉回目标方向的反馈极性。\\
+正反馈 & positive feedback & 回授信号加强原有偏离、使偏差不断增大的反馈极性。\\
+线性时不变对象 & linear time-invariant plant & 满足叠加原理且参数不随时间改变的被控对象，简称 LTI 对象。\\
+拉普拉斯变换 & Laplace transform & 把时间函数变换为复变量 $s$ 函数的积分算子，求导对应乘 $s$。\\
+传递函数 & transfer function & 零初始条件下输出与输入拉普拉斯变换之比 $G(s)=Y(s)/U(s)$。\\
+零点 & zero & 传递函数分子多项式的根，影响各模态在输出中的权重。\\
+极点 & pole & 传递函数分母多项式的根，决定自由响应的模态。\\
+方框图 & block diagram & 用方框、信号线与求和点描述环节连接关系的图形化模型。\\
+串联 & cascade connection & 前一环节输出接后一环节输入，总传递函数为两环节之积。\\
+并联 & parallel connection & 同一输入分送两环节、输出相加，总传递函数为两环节之和。\\
+反馈连接 & feedback connection & 输出经反馈通道回送求和点形成闭合回路的连接方式。\\
+特征多项式 & characteristic polynomial & 闭环分母 $1+G(s)H(s)$，其根为闭环极点。\\
+开环传递函数 & open-loop transfer function & 沿回路走一圈的总增益 $G(s)H(s)$。\\
+闭环传递函数 & closed-loop transfer function & 从给定值到输出的传递函数 $T(s)=G/(1+GH)$。\\
+内部稳定 & internal stability & 零输入下任意初始偏差随时间趋于平衡点的性质。\\
+渐近稳定 & asymptotically stable & 响应收拢到平衡点，极点全部位于左半平面。\\
+临界稳定 & marginal stability & 极点落在虚轴上，响应等幅振荡或匀速漂移，不收拢也不发散。\\
+不稳定 & unstable & 存在右半平面极点，响应按指数或振荡方式放大。\\
+隐藏模态 & hidden mode & 不进入传递函数、只存在于内部状态中的不能控或不能观模态。\\
+模态 & mode & 单个极点对应的自由响应成分，如指数衰减项或衰减振荡项。\\
+稳定裕度 & stability margin & 标称模型下系统距离失稳边界的余量，分增益裕度与相角裕度。\\
+Routh–Hurwitz 判据 & Routh–Hurwitz criterion & 凭特征多项式系数阵列数出右半平面极点个数的代数判据。\\
+频率响应 & frequency response & 正弦输入下输出的幅值比与相角随频率变化的关系。\\
+幅频特性 & magnitude response & 幅值比 $|G(j\omega)|$ 随频率变化的特性，常取分贝。\\
+相频特性 & phase response & 相角 $\arg G(j\omega)$ 随频率变化的特性，单位为度。\\
+Bode 图 & Bode plot & 幅频与相频特性按频率对数坐标分别画出的曲线组。\\
+Nyquist 图 & Nyquist plot & $G(j\omega)H(j\omega)$ 在复平面上随频率连成的曲线。\\
+Nyquist 判据 & Nyquist criterion & 按曲线对 $-1$ 点的包围次数判断闭环稳定性的几何判据。\\
+增益裕度 & gain margin & 相角 $-180^{\circ}$ 频率上增益还能放大多少倍的余量。\\
+相角裕度 & phase margin & $0\,\mathrm{dB}$ 频率上相角距离 $-180^{\circ}$ 的余量角度。\\
+最小相位环节 & minimum-phase plant & 零点与极点都在左半平面、相角滞后最小的环节。\\
+纯时延 & pure delay & 输出滞后输入固定时间 $\tau$ 的环节，传递函数为 $e^{-\tau s}$。\\
+状态 & state & 刻画系统任一时刻行为所需的最少量信息。\\
+状态变量 & state variable & 构成状态的各个分量，对应系统的储能环节。\\
+输出 & output & 可测量的量，是状态分量或其组合，由输出方程给出。\\
+状态方程 & state equation & 描述状态随时间演化的一阶向量微分方程 $\dot x=Ax+Bu$。\\
+输出方程 & output equation & 输出关于状态与输入的代数关系 $y=Cx+Du$。\\
+状态矩阵 & state matrix & 状态方程中系数矩阵 $A$，描述状态自身演化。\\
+输入矩阵 & input matrix & 状态方程中系数矩阵 $B$，描述输入对各状态的推动。\\
+输出矩阵 & output matrix & 输出方程中系数矩阵 $C$，描述状态到测量的组合。\\
+直接馈通项 & direct feedthrough term & 输出方程中的 $D$ 矩阵，输入不经状态直达输出的部分。\\
+实现 & realization & 与某传递函数对应的一组 $(A,B,C,D)$ 状态空间模型。\\
+最小实现 & minimal realization & 维数等于传递函数阶数、不含不能控不能观模态的实现。\\
+坐标变换 & coordinate transformation & 状态向量换一组基，$A$ 变为 $T^{-1}AT$ 而传递函数不变。\\
+能控性 & controllability & 是否存在有限时间输入把状态带到任意指定位置的结构性质。\\
+能控性矩阵 & controllability matrix & $\mathcal{C}=[B,AB,\dots,A^{n-1}B]$，满秩为能控。\\
+能观性 & observability & 由一段时间输出与已知输入能否唯一反推初值的结构性质。\\
+能观性矩阵 & observability matrix & $\mathcal{O}=[C;CA;\dots;CA^{n-1}]$，满秩为能观。\\
+对偶原理 & duality & $(A,B,C)$ 能控等价于对偶系统 $(A^{\mathsf T},C^{\mathsf T},B^{\mathsf T})$ 能观。\\
+卡尔曼分解 & Kalman decomposition & 按能控能观性把状态空间分成四个子空间的分解方法。\\
+比例作用 & proportional action & 控制器输出与当前偏差成正比的一档作用 $u_p=K_p e$。\\
+积分作用 & integral action & 按偏差时间累积给出输出的一档作用 $u_i=K_i\int e\,d\tau$。\\
+微分作用 & derivative action & 按偏差变化率给出输出的一档作用 $u_d=K_d\dot e$。\\
+积分饱和 & integral windup & 偏差长期存在使积分项堆积，回落后长时间退不下来的现象。\\
+PID 控制律 & PID control law & 比例、积分、微分三档合成的控制律，传递函数 $K_p+K_i/s+K_d s$。\\
+上升时间 & rise time & 阶跃响应从终值 $10\%$ 升到 $90\%$ 所用的时间。\\
+超调量 & overshoot & 峰值超出终值部分与终值之比，按百分数表示。\\
+调节时间 & settling time & 响应进入指定误差带并不再越出所用的时间。\\
+稳态误差 & steady-state error & 响应进入稳态后给定值与输出之间的偏差。\\
+型别 & system type & 开环传递函数在原点所含积分环节的数目。\\
+静态误差系数 & static error constant & $K_p,K_v,K_a$，分别由开环增益在 $s\to0$ 处极限定义。\\
+带宽 & bandwidth & 闭环幅频降到低频增益 $-3\,\mathrm{dB}$ 时对应的频率。\\
+灵敏度 & sensitivity & 对象参数变化对闭环传递函数影响程度的度量，记 $S(s)$。\\
+补灵敏度函数 & complementary sensitivity & 与灵敏度满足 $S+T=1$ 的闭环传递函数 $T(s)$。\\
+自然频率 & natural frequency & 标准二阶系统参数 $\omega_n$，决定响应整体快慢。\\
+阻尼比 & damping ratio & 标准二阶参数 $\zeta$，决定超调量与衰减快慢。\\
+时间常数 & time constant & 一阶环节响应按指数收拢的特征时间，等于极点负倒数。\\
+求和点 & summing junction & 框图上对各信号按符号加减比较的节点。\\
+扰动通道 & disturbance channel & 扰动进入对象、影响输出的信号通路，传递函数分子不同于给定通道。\\
+测量噪声 & measurement noise & 传感器读数中混入的随机起伏，经反馈通道进入回路。\\
+执行饱和 & actuator saturation & 执行器输出到达功率或行程上限后无法继续加大的约束。\\
+回路增益 & loop gain & 闭环回路中信号绕一圈得到的放大倍数，决定稳态压制能力。\\
+相角滞后 & phase lag & 环节带来的负相移，滞后过大可使负反馈趋于失稳。\\
+衰减振荡 & damped oscillation & 包络按指数收缩的振荡模态，对应左半平面共轭复极点。\\
+共轭复极点 & complex conjugate pole & 成对对出现的复极点 $-\zeta\omega_n\pm j\omega_d$。\\
+积分环节 & integrator & 传递函数为 $1/s$ 的环节，提供相位滞后与型别提高。\\
+惯性环节 & first-order lag & 传递函数为 $1/(Ts+1)$ 的一阶滞后环节。\\
+工作点 & operating point & 对象小信号线性化所围绕的稳态工况位置。\\
+小信号近似 & small-signal approximation & 在工作点附近把非线性对象线性化的建模口径。\\
+多输入多输出 & multiple-input multiple-output & 含多个执行端与多个观测端的对象结构，简称 MIMO。\\
+传感器 & sensor & 把物理量转换为控制器可处理信号的测量环节。\\
+执行器 & actuator & 把控制器输出转为实际作用于对象的装置。\\
+给定值 & reference value & 希望输出达到的目标值，记作 $r$。\\
+可达子空间 & reachable subspace & 输入经 $B$ 与 $A$ 传导所能触及的状态方向张成的空间。\\
+状态反馈 & state feedback & 用全部状态分量线性组合构成控制作用的反馈结构。\\
+估计器 & estimator & 由输出与输入重构不可测状态分量的装置，也称观测器。\\
+采样周期 & sampling period & 离散控制系统两次采样之间的时间间隔。\\
+离散系统 & discrete-time system & 只在采样时刻更新状态与输出的控制系统。\\
+未建模动态 & unmodeled dynamics & 建模时省略、在高频段可能被激励的对象行为。\\
+参数漂移 & parameter drift & 对象参数随温度、磨损、负载等条件缓慢变化的现象。\\
+增益调度 & gain scheduling & 按工况分段切换控制器参数的设计方式。\\
+模型误差 & model error & 由机制简化、变量截断与参数近似造成的模型与真实对象差距。\\
+峰值时间 & peak time & 阶跃响应到达第一个峰值所用的时间。\\
+误差带 & error band & 判定调节时间所用的终值邻近区间，常用 $2\%$ 或 $5\%$。\\
+相位超前 & phase lead & 环节提供的正相移，用于补偿对象滞后、提高阻尼。\\
+噪声过滤 & noise filtering & 压低高频测量噪声进入执行动作的处理方式。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +146,28 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+偏差 & $e=r-y$，$r$ 给定值，$y$ 测量输出。\\
+传递函数 & $G(s)=Y(s)/U(s)$，零初始条件。\\
+负反馈闭环 & $T(s)=G(s)/(1+G(s)H(s))$。\\
+正反馈闭环 & $T(s)=G(s)/(1-G(s)H(s))$。\\
+特征多项式 & $1+G(s)H(s)=0$，根为闭环极点。\\
+状态方程 & $\dot x=Ax+Bu$，$x\in\mathbb{R}^n$，$u\in\mathbb{R}^p$。\\
+输出方程 & $y=Cx+Du$，$y\in\mathbb{R}^q$。\\
+传递函数矩阵 & $G(s)=C(sI-A)^{-1}B+D$。\\
+能控性矩阵 & $\mathcal{C}=[B\;\;AB\;\;\cdots\;\;A^{n-1}B]$，$\operatorname{rank}\mathcal{C}=n$。\\
+能观性矩阵 & $\mathcal{O}=[C;\,CA;\,\cdots;\,CA^{n-1}]$，$\operatorname{rank}\mathcal{O}=n$。\\
+PID 控制律 & $u=K_p e+K_i\!\int\!e\,d\tau+K_d\dot e$。\\
+PID 传递函数 & $C(s)=K_p+K_i/s+K_d s$。\\
+标准二阶方程 & $\ddot y+2\zeta\omega_n\dot y+\omega_n^2y=\omega_n^2 r$。\\
+超调量 & $\sigma\%=e^{-\zeta\pi/\sqrt{1-\zeta^2}}\times100\%$。\\
+调节时间（$2\%$ 带） & $t_s\approx4/(\zeta\omega_n)$。\\
+阻尼自然频率 & $\omega_d=\omega_n\sqrt{1-\zeta^2}$。\\
+位置误差系数 & $K_p=\lim_{s\to0}G(s)$。\\
+速度误差系数 & $K_v=\lim_{s\to0}sG(s)$。\\
+加速度误差系数 & $K_a=\lim_{s\to0}s^2G(s)$。\\
+Nyquist 绕数关系 & $Z=N+P$，$Z$ 闭环右半平面极点数，$P$ 开环右半平面极点数。\\
+相角裕度 & $\mathrm{PM}=180^{\circ}+\arg G(j\omega_{\mathrm{gc}})H(j\omega_{\mathrm{gc}})$。\\
+灵敏度关系 & $S(s)+T(s)=1$。\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +175,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{控制论谱系大事年表}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,34 +188,53 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1788 & Watt 离心式调速器用于蒸汽机转速控制。 & 机械反馈进入工业装置，转速偏差通过飞锤开度回送汽阀。\\
+1868 & Maxwell 发表《论调速器》。 & 首次用微分方程与稳定性语言分析调速机构，反馈成为数学对象。\\
+1877 & Routh 提出代数稳定性判据。 & 凭多项式系数判断根的分布，无需解出根。\\
+1895 & Hurwitz 给出基于行列式的稳定性判据。 & 与 Routh 工作汇合为 Routh–Hurwitz 判据体系。\\
+1927 & Black 提出负反馈放大器方案。 & 反馈用于改善电子放大器线性，工程问题推动频域分析。\\
+1932 & Nyquist 发表负反馈放大器稳定性判据。 & 由频响曲线包围次数裁定闭环稳定，频域设计成型。\\
+1934 & Hazen 提出伺服机构概念并整理位置随动系统。 & 闭环位置控制成为独立工程门类。\\
+1942 & Ziegler 与 Nichols 给出 PID 临界整定方法。 & 现场参数整定有了可操作的经验口径。\\
+1948 & Wiener 出版《控制论：动物与机器中的控制与通信》。 & 反馈与通信跨学科定型，控制论一词进入通用语言。\\
+1956 & 根轨迹方法由 Evans 系统提出。 & 随增益变化的极点路径成为图解设计工具。\\
+1960 & Kalman 提出状态空间滤波与能控能观概念。 & 现代控制理论以状态向量为基本表述，估计与结构性质进入框架。\\
+1960 前后 & 最优控制与线性二次调节框架成型。 & 状态反馈按性能指标优化，控制器设计进入定量综合阶段。\\
+1961 & 采样控制系统分析随数字计算普及展开。 & z 变换与离散稳定性成为控制设计的常规工具。\\
+1970 年代 & 多变量频域设计与逆奈奎斯特方法发展。 & 标量频域手段被推广到多输入多输出对象。\\
+1971 & 状态观测器结构由 Luenberger 系统整理。 & 不可测状态可由输出重构，状态反馈得以工程实现。\\
+1975 & 鲁棒控制研究围绕模型不确定下的稳定保持展开。 & 设计口径从标称性能转向摄动下的可靠程度。\\
+1981 & Zames 提出 $H_\infty$ 最优灵敏度框架。 & 以灵敏度函数范数最小为目标，鲁棒设计有了统一最优表述。\\
+1980 年代 & $\mu$ 综合与结构奇异值方法进入多变量鲁棒设计。 & 不确定性按结构分类处理，保守程度下降。\\
+1990 年代 & 数字控制与嵌入式实现成为主流工程口径。 & 采样、量化与时延在控制器实现中显式建模。\\
+2000 年代 & 自适应、增益调度与模型预测控制在工业过程中公开部署。 & 复杂工况下的控制器结构与滚动优化进入应用。\\
+2010 年代 & 学习类控制方法在公开文献中被讨论与试验。 & 数据驱动设计与经典反馈结构的结合仍属研究议题。\\
+2020 年代 & 工业控制方案沿公开标准与既有架构演进。 & 新方法的工程结论以同行评审与现场运行记录为准。\\
 \end{longtable}
 
 % @appendix D
 \chapter{二十条常见误解}
 \markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
 
-% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 「有反馈就一定更稳定」：反馈只是结构，极性与增益决定结果，增益过大或延迟过长同样会振荡发散。
+  \item 「闭环在任何场合都优于开环」：开环简单低成本且不自激，模型稳定扰动可忽略的场合完全够用，闭环要承担噪声与延迟成本。
+  \item 「反馈就是把输出调大送回去」：反馈的关键是偏差比较与符号方向，不是信号大小，极性接反不能完成校正。
+  \item 「传递函数描述任意对象」：它只适用于零初始条件的 LTI 对象，非线性、时变与非零初值场景不能直接套用。
+  \item 「闭环极点就是开环极点」：闭环极点来自 $1+GH=0$ 的根，反馈改变极点位置，两组根不是同一集合。
+  \item 「扰动到输出也用闭环传递函数」：扰动通道分母相同、分子只含对象后半段，与给定到输出不能混用。
+  \item 「系数全为正就一定稳定」：系数同号不缺项只是必要条件，阵列判据仍可能数出右半平面极点。
+  \item 「稳定的系统响应一定快」：稳定只要求极点在左半平面，靠近虚轴的极点衰减缓慢，快速性由实部大小决定。
+  \item 「Routh 判据能给出失稳余量」：判据只数右半平面极点个数，距离边界多远属于频域裕度内容。
+  \item 「Nyquist 判据只看开环稳不稳定」：判据计入开环右半平面极点数 $P$，闭环极点数 $Z=N+P$，不计 $P$ 结论会反。
+  \item 「裕度为正就代表抗模型误差能力强」：正裕度是标称模型内余量，未建模时延与漂移会追加相角滞后把裕度吃掉。
+  \item 「幅值相同的两个对象稳定程度一样」：右半平面零点与时延压低相角余量，复平面整体位置才是判据依据。
+  \item 「状态变量就是传感器读数」：状态由储能环节决定，读数只是可测部分，速度、磁链等状态常需估计得到。
+  \item 「$A$ 矩阵变了系统就变了」：坐标变换下 $A$ 变为 $T^{-1}AT$，特征值与传递函数不变，系统并未改变。
+  \item 「输入给得足够大就能控住所有状态」：能控性是结构性质，幅值补不出缺失方向，只能改执行端配置。
+  \item 「输出曲线拟合好就说明系统能观」：隐藏状态方向不进入 $y$，拟合精度再高也无法反推，须由矩阵秩判定。
+  \item 「传递函数没出现的模态可以不管」：被消去的不稳定模态仍是内部状态，扰动下可能发散并波及输出。
+  \item 「PID 三档都加上效果最好」：积分滞后易超调，微分放大噪声，档位应按型别与指标选配。
+  \item 「积分作用让响应变快」：积分职责是消静差，动态上追加相位滞后，往往增大振荡倾向。
+  \item 「微分环节能消除稳态误差」：微分只看变化率，偏差恒定时输出为零，消静差依靠积分档。
 \end{enumerate}

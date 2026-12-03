@@ -26,9 +26,100 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+状态空间 & state space & 刻画系统在任一时刻所需全部变量取值构成的集合。\\
+演化规则 & evolution rule & 从当前状态决定下一状态的映射或方程。\\
+轨道 & orbit & 初值在规则反复作用下留下的状态序列或曲线。\\
+向量场 & vector field & 状态空间上逐点给定方向与大小的场，流沿其方向推进。\\
+流 & flow & 连续系统在初值下的解族，满足时间为零不动与半群性质。\\
+离散动力系统 & discrete dynamical system & 时间取整数步、由映射迭代给出的动力系统。\\
+连续动力系统 & continuous dynamical system & 时间取实数、由常微分方程向量场给出的动力系统。\\
+不动点 & fixed point & 迭代一次后回到自身的状态，满足 $x^*=f(x^*)$。\\
+周期点 & periodic point & 经过 $k$ 次迭代回到自身的状态，$k$ 称为周期。\\
+周期轨 & periodic orbit & 由周期点组成的轨道，连续流中为闭合轨道。\\
+乘子 & multiplier & 映射在不动点或周期轨处的导数值，决定靠近或离开的快慢。\\
+吸引子 & attracting fixed point & 邻近轨道被收拢到其上的不动点或不变集。\\
+排斥子 & repelling fixed point & 邻近轨道被推离的不动点。\\
+吸引域 & basin of attraction & 所有被吸引到同一不动点或不变集的初值构成的集合。\\
+非双曲点 & nonhyperbolic point & 乘子绝对值为 1 的临界点，一阶信息持平，收敛与否靠高阶项。\\
+平衡点 & equilibrium & 连续流中向量场为零的位置，解恒为该点。\\
+不变集 & invariant set & 演化下整体留在自身内部的集合，$f(A)\subseteq A$ 或 $f(A)=A$。\\
+极限集 & limit set & 轨道在无限时间后聚到的位置，含 $\omega$ 极限集。\\
+相空间 & phase space & 系统全部状态构成的空间，轨道在其中展开。\\
+相图 & phase portrait & 相空间中平衡点、轨道与连接关系的几何图示。\\
+同宿轨 & homoclinic orbit & 同一平衡点的不稳定流形与稳定流形相连、两端回到该点的轨道。\\
+异宿轨 & heteroclinic orbit & 连接两个不同平衡点的轨道。\\
+鞍点 & saddle & 同时具有拉向方向与推开方向的平衡点。\\
+稳定流形 & stable manifold & 沿迭代指数收拢到不变集附近的方向所张成的流形。\\
+不稳定流形 & unstable manifold & 沿迭代指数离开不变集附近的方向所张成的流形。\\
+Lyapunov 稳定 & Lyapunov stable & 小扰动不会被放大成大偏离，邻近轨道始终留在给定邻域内。\\
+渐近稳定 & asymptotically stable & 既 Lyapunov 稳定、邻近轨道又收敛到平衡点。\\
+Lyapunov 函数 & Lyapunov function & 平衡点附近正定、沿轨道不增的标量函数，用于判定稳定。\\
+不稳定 & unstable & 存在任意邻近初值会最终离开给定邻域的情形。\\
+分岔 & bifurcation & 参数越过临界值时相图拓扑结构发生质变的现象。\\
+分岔点 & bifurcation point & 结构发生质变的临界参数值。\\
+局部分岔 & local bifurcation & 发生在平衡点或周期轨邻域内的分岔。\\
+全局分岔 & global bifurcation & 涉及轨道在相空间大范围连接关系变化的分岔。\\
+退化分岔 & degenerate bifurcation & 最低阶非零项退到更高阶、分支数目与稳定性排列改变的分岔。\\
+叉式分岔 & pitchfork bifurcation & 带对称结构的对称分裂分岔原型。\\
+跨临界分岔 & transcritical bifurcation & 两个平衡点相互交换稳定性的分岔原型。\\
+鞍结分岔 & saddle-node bifurcation & 平衡点成对产生或消失的分岔原型，临界处 $f_x=0$。\\
+极限环 & limit cycle & 孤立的周期轨道，邻近轨道绕向或绕离它。\\
+稳定极限环 & stable limit cycle & 内外邻近轨道都被吸到其上的极限环。\\
+Poincaré 映射 & Poincaré map & 流在固定截面上等时取样得到的返回映射。\\
+Hopf 分岔 & Hopf bifurcation & 平衡点一对复特征值穿过虚轴，平衡点失稳并长出周期轨。\\
+敏感依赖 & sensitive dependence & 任意小邻域内的初值经过若干步后偏离到给定尺度之外。\\
+Lyapunov 指数 & Lyapunov exponent & 沿轨道导数对数绝对值的时间平均，刻画平均分离率。\\
+定性理论 & qualitative theory & 不解解析式而直接考察轨道归宿、连接与稳定性类别的理论立场。\\
+碰撞奇点 & collision singularity & 轨道在有限时间两体重合、引力项发散而断裂的位置。\\
+正则化 & regularization & 通过变量变换改写碰撞邻域方程，使解穿过碰撞时刻继续延拓。\\
+测度 & measure & 给状态空间可测集合分配大小的规则，长度、面积、概率为其特例。\\
+保测变换 & measure-preserving transformation & 保持集合测度大小不变的变换，$\mu(f^{-1}A)=\mu(A)$。\\
+不变测度 & invariant measure & 在变换下保持不变的测度，承载轨道长期分布。\\
+遍历性 & ergodicity & 不变测度下不存在非平凡不变子集，轨道长期访问整个测度支撑。\\
+回归定理 & recurrence theorem & 保测系统中几乎每个从集合出发的轨道都会无限次返回其附近。\\
+遍历分解 & ergodic decomposition & 把非遍历系统的不变测度拆成若干遍历分量的混合。\\
+时间平均 & time average & 沿单条轨道长期记录取平均，按轨道序列求和。\\
+空间平均 & space average & 按不变测度在状态空间上积分取平均。\\
+logistic 映射 & logistic map & 单峰一维二次映射 $x_{n+1}=r\,x_n(1-x_n)$。\\
+马蹄不变集 & horseshoe invariant set & 马蹄映射反复迭代保留下来的 Cantor 型横截不变集。\\
+双曲集 & hyperbolic set & 切空间分裂为稳定与不稳定方向、分别指数收拢与拉伸的不变集。\\
+符号序列 & symbolic sequence & 对截段编号后记录轨道走向的离散符号串。\\
+符号动力学 & symbolic dynamics & 用符号序列及其移位刻画映射轨道的分析工具。\\
+拓扑熵 & topological entropy & 分离集对数增长率的极限，统计轨道段种类的多少。\\
+分离集 & separated set & 任意两点在给定时段内距离都不小于给定尺度的点集。\\
+强混合 & strong mixing & 任意两可测集的相交测度渐近等于各自测度之积。\\
+弱混合 & weak mixing & 弱于强混合的层级，沿时间平均意义下渐近独立。\\
+相关函数 & correlation function & 刻画集合或可观测量随时间关联衰减程度的函数。\\
+奇怪吸引子 & strange attractor & 几何上具有非平凡分形结构的吸引不变集。\\
+盒维数 & box-counting dimension & 按覆盖集合所需边长 $\varepsilon$ 的盒子数增长速率定义的维数。\\
+Hausdorff 维数 & Hausdorff dimension & 按覆盖块直径加权和定义的测度论意义维数。\\
+测度维数 & measure-theoretic dimension & 按测度质量分布加权定义的维数，如信息维数、关联维数。\\
+关联维数 & correlation dimension & 用轨道点对距离分布估计吸引子维数的常用口径。\\
+准周期 & quasiperiodicity & 由若干不可公度频率叠加而成的规则周期运动。\\
+可积 & integrable & 存在足够守恒量、轨道可分解为独立周期运动的系统。\\
+不可积 & nonintegrable & 缺少守恒量、轨道不能分解为独立周期运动的系统。\\
+守恒量 & conserved quantity & 沿轨道保持不变的量，是可积性的标志。\\
+保守系统 & conservative system & 保持相体积、无耗散收缩的动力系统。\\
+耗散系统 & dissipative system & 相体积沿轨道收缩、不变测度集中在吸引集上的系统。\\
+混沌 & chaos & 有界、非周期且对初值敏感依赖的确定性复杂行为。\\
+分岔图 & bifurcation diagram & 平衡点位置与稳定性随参数滑动变化的图示。\\
+参数族 & parameter family & 带可调参数的一族系统，固定参数得到一个具体系统。\\
+横截相交 & transverse intersection & 稳定与不稳定流形相交方向不相切，结构在小扰动下稳健。\\
+邻域 & neighborhood & 状态空间中围绕某点的一个小范围集合。\\
+谱 & spectrum & 平衡点处线性化特征值或 Lyapunov 指数按序排列的整体。\\
+周期窗口 & periodic window & 混沌参数区中嵌入的规则周期参数小段。\\
+重整化 & renormalization & 反复在峰值附近取两次迭代并缩放，收敛到普适函数的论证方法。\\
+普适类 & universality class & 只依赖局部几何结构、共用同一套标度常数的映射类别。\\
+普适常数 & universal constant & 同一普适类内不同映射共有的标度数值。\\
+预报时限 & prediction horizon & 误差增长到允许水平之前预报仍可信的时间尺度。\\
+初值误差 & initial error & 由观测与测量精度限制带来的初始状态偏差。\\
+模型误差 & model error & 由机制简化、变量截断与参数近似带来的模型与真实系统差距。\\
+集合预报 & ensemble forecast & 从初值扰动生成多条成员轨道、以散开范围评估可信度的方法。\\
+回归性 & recurrence & 轨道在长期演化中回到初始位置附近的性质。\\
+不变环面 & invariant torus & 近可积系统中在小扰动下保留的规则周期运动环面。\\
+双曲性 & hyperbolicity & 不变集上稳定与不稳定方向分离、指数收拢与拉伸的结构性质。\\
+连接轨 & connecting orbit & 连接平衡点、周期轨等不变结构的轨道总称。\\
+周期倍增 & period doubling & 周期轨失稳后长出两倍周期轨、逐级翻倍的分岔序列。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +140,27 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+不动点条件 & $x^*=f(x^*)$。\\
+周期点条件 & $f^k(x^*)=x^*$，且 $1\le j<k$ 时 $f^j(x^*)\neq x^*$。\\
+平衡点条件 & 连续流 $\dot x=f(x)$ 中 $f(x^*)=0$。\\
+流半群性质 & $\phi_{t+s}(x)=\phi_t(\phi_s(x))$，$\phi_0(x)=x$。\\
+不变集 & 正不变 $f(A)\subseteq A$；不变集 $f(A)=A$。\\
+Lyapunov 指数（一维） & $\lambda=\lim_{n\to\infty}\frac1n\sum_{j=0}^{n-1}\ln|f'(x_j)|$。\\
+误差指数增长 & $\delta(t)\approx\delta_0\,e^{\lambda t}$。\\
+预报时限 & $t_p\approx\lambda_{\max}^{-1}\ln(\delta_{\mathrm{obs}}/\delta_0)$。\\
+盒维数 & $d_{\mathrm{box}}=\lim_{\varepsilon\to0}\frac{\log N(\varepsilon)}{\log(1/\varepsilon)}$。\\
+拓扑熵 & $h_{\mathrm{top}}(f)=\lim_{\varepsilon\to0}\lim_{n\to\infty}\frac1n\log s(n,\varepsilon)$。\\
+保测条件 & $\mu(f^{-1}A)=\mu(A)$。\\
+强混合条件 & $\lim_{n\to\infty}\mu(A\cap f^{-n}B)=\mu(A)\mu(B)$。\\
+时间平均 & $\lim_{n\to\infty}\frac1n\sum_{j=0}^{n-1}g(f^j x)$。\\
+空间平均 & $\int g\,\mathrm{d}\mu$。\\
+Hopf 分岔条件 & 线性化矩阵有纯虚特征值 $\pm i\omega_0$，$\omega_0\neq0$，实部随参数穿零。\\
+倍周期位置 & 当前周期轨乘子穿过单位圆上的 $-1$，旧轨失稳、两倍周期轨承接。\\
+鞍结临界条件 & $f_x=0$ 且 $f_{xx}\neq0$。\\
+logistic 映射 & $x_{n+1}=r\,x_n(1-x_n)$。\\
+Lorenz 标准参数 & $\sigma=10$，$b=8/3$，$r=28$。\\
+Cantor 集盒维数 & $d=\log2/\log3\approx0.6309$。\\
+Feigenbaum 常数 & 间隔比 $\delta\approx4.6692$，分支间距比 $\alpha\approx2.5029$。\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +168,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,8 +181,26 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1881–1886 & Poincaré 分四部分发表《微分方程所定义的曲线》 & 定性理论起点，转向轨道几何考察。\\
+1885 & 瑞典 Oscar II 国王数学竞赛设三体问题题目 & 推动 Poincaré 研究不可积与回归结构。\\
+1890 & Poincaré 证明回归定理 & 保测系统轨道无限次返回，统计规律第一个严格表述。\\
+1892–1899 & Poincaré 出版《天体力学新方法》三卷 & 系统整理定性与轨道分析方法。\\
+1901 & Bendixson 补足平面轨道的严格拓扑结论 & Poincaré 直观分类获得更完整基础。\\
+1907 & Sundman 给出三体碰撞情形一类正则化结果 & 使解可穿过碰撞时刻延拓（细节待核）。\\
+1912 & Birkhoff 研究极小集与回归结构 & 衔接 Poincaré 前史与后来的遍历理论。\\
+1931 & Birkhoff 发表逐点遍历定理（PNAS） & 时间平均等于空间平均获得严格前提。\\
+1933–1937 & Andronov 等人系统研究极限环与自激振荡 & 确立极限环相图分类传统与粗系统概念。\\
+1954 & Kolmogorov 在国际数学家大会提出近可积环面问题 & KAM 理论的问题起点。\\
+1962 & Moser 改进有限光滑条件下的环面存留结论 & 放宽 KAM 定理对光滑性的要求。\\
+1963 & Arnold 在解析情形证明 KAM 定理；Lorenz 发表三方程模型 & 近可积问题获严格支撑；确定性混沌进入数值研究。\\
+1967 & Smale 综述可微动力系统并提出马蹄模型 & 混沌获得双曲不变集的拓扑刻画。\\
+1971 & Ruelle 与 Takens 提出奇怪吸引子与湍流设想 & 把吸引子几何与湍流问题联系起来。\\
+1975 & Feigenbaum 数值发现倍周期间隔的几何比值 & 普适标度的观察先行一步。\\
+1976 & Hénon 提出二维映射；May 发表 Nature 综述 & 简化对照模型与 logistic 复杂行为传播。\\
+1978 & Feigenbaum 期刊论文刊出；Coullet 与 Tresser 独立工作 & 倍周期普适性进入正式文献。\\
+1977–1982 & Mandelbrot 整理非整数维自相似结构与分形术语 & 分形几何语言进入吸引子研究。\\
+1983 & Grassberger 提出关联维数口径 & 吸引子维数有了常用数值计算方法。\\
+2020 年代 & 集合预报等动力系统方法在业务与公开研究中延续使用 & 属公开部署事实；新结论以同行评审为准，未评审者标注未评审。\\
 \end{longtable}
 
 % @appendix D
@@ -81,24 +209,24 @@
 
 % 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 「定性理论就是不求甚解，大概看看轨道」。定性分析有明确判据：分类看特征值，稳定看谱与 Lyapunov 函数，归宿看极限集；不求解不等于不严格。
+  \item 「Poincaré 发明动力系统是为了取代微分方程」。定性理论是微分方程研究的一条分支，在求不了解的地方提供补充，至今与定量求解并行。
+  \item 「相平面分类可以直接搬到三维系统」。结点、鞍点、焦点、中心是低维图像；三维平衡点按特征值空间分类，多出流形交织结构。
+  \item 「不可积的系统行为就是随机的」。不可积指轨道不能分解为独立周期运动，方程本身仍确定性；随机演化需要额外噪声或随机项。
+  \item 「混沌系统在工程上完全不可用」。不可逐点预报不等于不可分析：稳定性分类、周期窗口与统计平均仍可指导设计。
+  \item 「观测到倍周期就证明系统属于二次普适类」。倍周期现象本身不划定普适类，还要核对峰值阶数与映射结构。
+  \item 「Feigenbaum 常数是 logistic 映射特有的参数」。$\delta$、$\alpha$ 是普适类常数，同一类不同映射共用，logistic 只是样本。
+  \item 「Lorenz 模型的长期轨道可以逐点复现」。可复现的是吸引子定性形状与统计平均；长期逐点位置受浮点误差与舍入放大，不可复现。
+  \item 「马蹄是某一真实方程中不变集的精确形状」。马蹄是理想化结构范式，真实系统中的对应结构要在流形相交处间接识别。
+  \item 「拓扑熵高就等于混沌强度高」。熵只统计轨道段种类多少，不单独判定混沌；零熵系统也可以有复杂准周期结构。
+  \item 「遍历系统的轨道走遍状态空间每一个点」。遍历性指测度意义上不分区，轨道仍可能跳过个别零测点，稠密性是更强要求。
+  \item 「遍历定理保证时间平均收敛得很快」。定理只给收敛性不给速度；报告平均数值必须交代样本长度。
+  \item 「混沌系统一定遍历，遍历系统一定混沌」。两者独立：无理旋转遍历但不敏感依赖，判定混沌还要看分离率与结构。
+  \item 「非整数维说明吸引子碎裂成很多小块」。非整数维是覆盖尺度增长速率的几何指标，不等于肉眼可见的断裂。
+  \item 「维数越高吸引子越混沌」。维数厚薄与轨道敏感程度没有单调排名，维数配合指数谱才有动力学含义。
+  \item 「文献维数可以直接搬到自己的数值样本上」。维数依赖样本长度、尺度区间与算法口径，参照数值须注明口径。
+  \item 「维数与指数谱的对应是已证定理」。Kaplan–Yorke 关系在若干模型上与数值观察吻合，一般情形仍是猜想。
+  \item 「长期不可预报，所以统计量也不可信」。逐点位置失效与统计平均稳定是两件事；遍历系统长期频率收敛到不变测度。
+  \item 「模型误差是预报失效的唯一来源」。混沌敏感本身即可使逐点预报失效；模型误差与敏感放大要分开核对。
+  \item 「公开材料里的新结论都可以直接引用」。结论分已证定理、数值观察与未评审猜想三级，证据等级须先核对。
 \end{enumerate}

@@ -1,42 +1,105 @@
 % @part1 @ch4  《半导体器件》第 4 章
-\chapter{TODO 第 4 章标题}
-\markboth{第 4 章\quad TODO 页眉标题}{第 4 章\quad TODO 页眉标题}
+\chapter{载流子输运：漂移与扩散}
+\markboth{第 4 章\quad 漂移与扩散}{第 4 章\quad 漂移与扩散}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+前三章解决了「材料里有多少载流子」，本章解决「载流子在电场与浓度梯度下怎么动」。器件电流由两种基本输运叠加而成：电场驱动的漂移，与浓度差驱动的扩散。把两者写成电流密度方程，再配上连续性方程，器件分析才有可解的微分模型。代价是本章要同时处理两种载流子与两种机制，符号方向容易出错；方向约定在第一节先钉住。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{漂移电流与迁移率}
 
-\section{TODO 第二节}
-TODO 正文。
+\textbf{漂移}（drift）是指载流子在电场作用下的定向运动。电场 $\mathcal{E}$ 中电子受力方向与电场相反，空穴受力方向与电场相同。载流子在晶格中不断被散射，平均下来以恒定\textbf{漂移速度}（drift velocity）移动，而不是持续加速。\textbf{迁移率}（mobility）记作 $\mu$，定义为漂移速度与电场之比：
+\[
+v_d=\mu\mathcal{E},
+\]
+单位为 $\mathrm{cm^2/(V\cdot s)}$。迁移率越大，同样电场下载流子跑得越快。
+
+漂移电流密度由多子浓度、迁移率与电场给出：
+\[
+J_{n,\mathrm{drift}}=q n\mu_n\mathcal{E},\qquad
+J_{p,\mathrm{drift}}=q p\mu_p\mathcal{E}.
+\]
+电子迁移率 $\mu_n$ 一般高于空穴迁移率，因为电子在导带底附近的有效质量较小。300 K 硅的典型值为 $\mu_n\approx1350\,\mathrm{cm^2/(V\cdot s)}$、$\mu_p\approx480\,\mathrm{cm^2/(V\cdot s)}$；高掺杂与高温下迁移率下降。
+
+迁移率由两类散射决定。\textbf{声子散射}（phonon scattering）来自晶格热振动，温度越高散射越强，迁移率随温度升高而下降；\textbf{电离杂质散射}来自带电杂质的库仑场，掺杂越重散射越强。两类散射叠加，迁移率取其倒数之和。强电场下漂移速度不再随电场线性增长，达到\textbf{饱和速度}（saturation velocity），硅中约 $10^7\,\mathrm{cm/s}$；速度饱和是短沟道器件的重要边界，第 8 章与部二第 8 章再展开。
+
+\section{扩散电流与爱因斯坦关系}
+
+\textbf{扩散}（diffusion）是指载流子从浓度高处向浓度低处的净流动，驱动力是浓度梯度而非电场。一维下扩散电流密度为
+\[
+J_{n,\mathrm{diff}}=qD_n\frac{dn}{dx},\qquad
+J_{p,\mathrm{diff}}=-qD_p\frac{dp}{dx},
+\]
+$D_n$、$D_p$ 为电子与空穴的\textbf{扩散系数}（diffusion coefficient）。符号上电子扩散流沿浓度降低方向，空穴同理；写出电流方向时须与电流约定一致。
+
+漂移与扩散不是两套独立参数，二者由热平衡联系。\textbf{爱因斯坦关系}（Einstein relation）给出
+\[
+\frac{D_n}{\mu_n}=\frac{D_p}{\mu_p}=\frac{kT}{q}.
+\]
+300 K 下 $kT/q\approx0.0259\,\mathrm{V}$，由此 $\mu_n=1350$ 对应 $D_n\approx35\,\mathrm{cm^2/s}$，$\mu_p=480$ 对应 $D_p\approx12\,\mathrm{cm^2/s}$。这条关系说明扩散系数不必单独测量，可由迁移率换算；它同时把统计热运动与漂移输运挂在同一温度上。
+
+总电流密度是漂移与扩散之和：
+\[
+J_n=q n\mu_n\mathcal{E}+qD_n\frac{dn}{dx},\qquad
+J_p=q p\mu_p\mathcal{E}-qD_p\frac{dp}{dx}.
+\]
+器件各处 $J_n$、$J_p$ 相加为总电流；结区内部两种电流分量此消彼长，第 6 章分析二极管方程时逐项使用。
+
+\section{连续性方程与复合产生}
+
+电流方程描述载流子怎么流，\textbf{连续性方程}（continuity equation）描述某一体积元内载流子数目的增减。一维形式为
+\[
+\frac{\partial n}{\partial t}=\frac{1}{q}\frac{\partial J_n}{\partial x}+G_n-R_n,\qquad
+\frac{\partial p}{\partial t}=-\frac{1}{q}\frac{\partial J_p}{\partial x}+G_p-R_p,
+\]
+其中 $G$ 为\textbf{产生率}（generation rate），$R$ 为\textbf{复合率}（recombination rate）。流入体积元的电流差加上净产生，等于载流子浓度随时间的变化。连续性方程与电流方程联立，才是可求解的输运模型。
+
+低注入下，超出平衡浓度的少子按\textbf{复合寿命}（recombination lifetime）$\tau$ 衰减：
+\[
+R_n\approx\frac{n-n_0}{\tau_n},\qquad R_p\approx\frac{p-p_0}{\tau_p}.
+\]
+寿命由复合中心密度与俘获截面决定，典型量级在纳秒到微秒；复合中心多则寿命短，少子存储快、结电流衰减快。平衡时 $G=R$，浓度不随时间变化。
+
+把漂移、扩散、连续性与复合放在一起，可以解释器件的直流与暂态行为。直流稳态下时间导数为零，方程退化为常微分方程，可解出结两侧少子分布；暂态下少子存储与寿命决定开关速度。本册第 6 章的二极管电流、第 8 章的晶体管电流，都从这套输运方程在特定边界条件下化简得到。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{电流由漂移与扩散叠加，输运受连续性方程约束}
+\textbf{漂移由电场驱动}：漂移速度与电场之比为迁移率，$\mu$ 受声子与电离杂质散射共同限制。
+\textbf{扩散由浓度梯度驱动}：扩散系数 $D$ 与迁移率通过爱因斯坦关系 $D/\mu=kT/q$ 联系。
+\textbf{总电流为漂移扩散之和}：电子、空穴各有独立的漂移与扩散分量。
+\textbf{连续性方程管浓度增减}：电流散度加上净产生等于浓度时间变化。
+\textbf{少子按复合寿命衰减}：$R\approx\Delta n/\tau$，寿命决定暂态存储与开关速度。
+\textbf{强电场下速度饱和}：漂移速度不再随电场线性增长，是短沟道器件的边界。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：硅中漂移与扩散系数对照}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+取 300 K n 型硅，$\mu_n=1350\,\mathrm{cm^2/(V\cdot s)}$，电场 $\mathcal{E}=100\,\mathrm{V/cm}$，电子浓度 $n=10^{16}\,\mathrm{cm^{-3}}$。漂移速度 $v_d=\mu_n\mathcal{E}=1.35\times10^5\,\mathrm{cm/s}$，漂移电流密度 $J_n=qn\mu_n\mathcal{E}=1.602\times10^{-19}\times10^{16}\times1350\times100\approx216\,\mathrm{A/cm^2}$。由爱因斯坦关系 $D_n=\mu_n kT/q=1350\times0.0259\approx35.0\,\mathrm{cm^2/s}$；若浓度梯度 $dn/dx=10^{20}\,\mathrm{cm^{-4}}$，扩散电流密度 $qD_n\,dn/dx=1.602\times10^{-19}\times35.0\times10^{20}\approx561\,\mathrm{A/cm^2}$，与漂移分量同量级，不可忽略。
+
+口径写明：温度 300 K，低场线性迁移率，忽略速度饱和与寄生电阻；浓度梯度取一维线性剖面，未计入横向扩散。若电场升到 $10^4\,\mathrm{V/cm}$ 以上，硅电子速度趋近饱和约 $10^7\,\mathrm{cm/s}$，线性 $v_d=\mu\mathcal{E}$ 给出的 $1.35\times10^7\,\mathrm{cm/s}$ 会高估漂移速度，需改用饱和速度模型。
+
+\section{深入：输运模型的近似与失效区}
+
+漂移扩散模型把载流子当成连续流体，用迁移率与扩散系数描述平均行为。它在沟道长度远大于载流子平均自由程、电场不极端的长沟道器件中成立；当沟道缩到纳米尺度，载流子散射次数很少，弹道输运成分上升，连续流体近似不再准确。短沟道下还要考虑速度过冲、量子限制与源漏穿通，这些在部二第 8、10 章结合器件结构讨论。
+
+迁移率取值随工艺变化明显。表面沟道受界面粗糙度散射与表面声子散射影响，迁移率低于体内；应变硅可通过改变能带结构提高迁移率；高掺杂区电离杂质散射使 $\mu$ 下降。器件仿真中迁移率不是常数，而与纵向电场、掺杂浓度、温度和应力相关；本册算例取常数迁移率，是为了把电流方程写清楚。
+
+复合模型同样有边界。低注入线性复合 $R=\Delta n/\tau$ 只在注入水平远低于多子浓度时成立；高注入下复合率与注入水平都升高，寿命本身随注入变化；深能级复合中心通过 Shockley–Read–Hall 过程主导复合，表面复合在氧化界面前沿单独计入。把寿命当成材料常数到处套用，会在表面沟道与重注入情形下估计失准。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「电流只由电场推动」。}电场只产生漂移分量，浓度梯度产生的扩散分量在结区往往占主导。PN 结正向注入的少子电流本质上是扩散电流，忽略扩散会把结电流算成纯漂移，方向与大小都出错。
+
+\noindent\textbf{二、「迁移率是材料常数」。}$\mu$ 随温度、掺杂、电场与界面条件变化。温度升高声子散射增强使迁移率下降，重掺杂电离杂质散射也使迁移率下降；同一材料在体内与表面沟道的迁移率可以差出数倍，不能取一个常数到处套。
+
+\noindent\textbf{三、「扩散系数要单独实验测定」。}热平衡下 $D/\mu=kT/q$，扩散系数可由迁移率换算。爱因斯坦关系把两类输运参数绑定，测量一条迁移率曲线即可得到扩散系数；只有偏离平衡或强非晶情形下，这一对应才需要修正。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出电子与空穴总电流密度的漂移扩散表达式，并注明各符号含义。提示：分别列漂移项与扩散项。
+  \item 300 K 下 $\mu_p=480\,\mathrm{cm^2/(V\cdot s)}$，由爱因斯坦关系求 $D_p$。提示：$kT/q\approx0.0259\,\mathrm{V}$。
+  \item 说明声子散射与电离杂质散射分别随什么因素增强，并给出迁移率叠加的倒数关系。提示：温度、掺杂浓度两个方向。
+  \item 写出电子连续性方程，并解释 $G_n-R_n$ 两项的含义。提示：体积元内电流散度与净产生。
+  \item 为什么低注入下少子超出量按指数衰减，衰减时间由什么参数决定？提示：复合寿命 $\tau$ 与线性复合关系。
 \end{enumerate}
 
 \needspace{15\baselineskip}

@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,15 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、到达定值迭代估算。}输入为基本块划分与 gen、kill 表；边界限于单过程、无别名歧义；代价按结点数与定值数估算，迭代轮次不超过子集格高度。口径：may 前向，集合并集合并。
+
+\noindent\textbf{二、符号常量传播域选择。}输入为变量赋值与条件分支；边界是变量间无相关关系要求；若需记录变量相等，应换关系域。估算按程序点与常量个数，收敛受常量格层数约束。
+
+\noindent\textbf{三、指向约束求解规模估算。}输入为指针赋值与取址语句；边界为分配点堆抽象、字段整体归并；包含约束求解一般为立方量级参照，合一约束接近线性。估算按指针数与约束条数，实际轮次受工作列表调度影响。
+
+\noindent\textbf{四、上下文组合数估算。}输入为调用图与调用点集合；边界为无递归或递归已用摘要断链；上下文份数按调用点、实参取值、嵌套深度的乘积估算，不可达上下文先剔除。
+
+\noindent\textbf{五、路径预算控制。}输入为分支与循环结构；边界为不追求穷尽路径；口径为限定展开深度、按覆盖优先选路径、约束求解剪枝矛盾分支。未探索路径结论不得外推为全程序保证。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +45,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+流敏感性 & 流不敏感 / 流敏感 & 前者给跨全程集合，后者尊重语句顺序（第 7 章部一）。\\
+上下文粒度 & 调用点 / 有界调用串 / 取值区分 & 由粗到精，上下文份数依次上升（第 8 章部一）。\\
+抽象域类型 & 子集格 / 常量格 / 区间域 / 关系域 & 表达力递增，代价同步上升（第 6 章部一）。\\
+指针约束路线 & 包含约束 / 合一约束 & 包含强而贵，合一快而粗（第 7 章部一）。\\
+分析方向 & may / must & may 保留候选，must 只留必然（第 1 章部一）。\\
+迁移分配性 & 分配 / 非分配 & 分配时 MOP 与 MFP 重合，否则 MFP 为保守上界（第 4 章部一）。\\
+堆抽象层级 & 分配点 / 抽象结点 / 链段断言 & 指向骨架到结构形态逐级递进（部二第 9 章）。\\
+迭代口径 & Kleene 链 / 工作列表 / 加宽收窄 & 有限格用前两者，无限格配加宽收窄（第 4、6 章部一）。\\
+路径处理 & 路径不敏感 / 路径敏感 / 符号执行 & 合并事实到分路径记录再到约束积累（部二第 8 章）。\\
+过程复用 & 上下文克隆 / 函数式摘要 & 副本分开存放或变换共享套用（第 8 章部一）。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +75,44 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1969 & 数据流雏形 & 优化器散列定值、存活检查规则，问题清单先于理论出现。\\
+1973 & Kildall 格上框架 & 数据流统一为格上单调函数不动点，求解器可复用。\\
+1977 & Cousot 抽象解释 & 补上层间对应合法性，伽罗瓦连接成为安全近似论证。\\
+1978 & 关系数值域 & 线性不变量发现把抽象解释推广到变量间约束。\\
+1981 & 过程间两路线 & 调用串克隆与函数式摘要分别定型。\\
+1982 & 早期形状分析 & 抽象结点尝试刻画结构化数据形态。\\
+1991 & SSA 形态 & 唯一改名与 $\phi$ 节点规整 def-use 链，支撑稀疏传播。\\
+1994–1996 & 指针约束两路线 & 包含约束与合一约束分别在表达力和线性代价上分化。\\
+2001–2002 & 分离逻辑 & 局部推理、分离合取与框规则提供堆性质组合语言。\\
+2002 & 三值逻辑形状分析 & TVLA 以抽象结点与三值谓词做自动形状推断。\\
+2005 起 & 动态符号执行 & 真实执行与约束生成交替，服务测试用例探索。\\
+2010s & 工业静态分析落地 & 多层分析组合进入编译优化与缺陷检测流程。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：「第 3 点 $x$ 可能等于 2」属 may，「$z$ 必然被再次引用」属 must，「两指针可能同单元」属 may；判别看结论保留候选还是只留必然。
+  \item 第 2 章选题：按跳转目标与跳转语句切块，块内顺序确定、块间边显式；前驱后继沿边列出，不可达结点从入口遍历剔除。
+  \item 第 3 章选题：包含关系满足自反、反对称、传递；$\{1,2\}\sqcup\{2,3\}=\{1,2,3\}$，$\{1,2\}\sqcap\{2,3\}=\{2\}$，底元空集、顶元全集。
+  \item 第 4 章选题：前向方程 $in[B]=\bigsqcup_{P}out[P]$、$out[B]=F_B(in[B])$；单调函数在完全格上必有不动点，链长不超过格高度。
+  \item 第 5 章选题：到达定值 $out[B]=gen[B]\cup(in[B]\setminus kill[B])$；活跃变量 $in[B]=use[B]\cup(out[B]\setminus def[B])$；常量格合并相同保留、不同归顶元。
+  \item 第 6 章选题：伽罗瓦连接 $\alpha(c)\sqsubseteq a\iff c\sqsubseteq\gamma(a)$；$\alpha(\{-1,0,2\})=[-1,2]$，具体化后多出区间内其余整数。
+  \item 第 7 章选题：$p:=q$ 给出 $pt(q)\subseteq pt(p)$；包含沿方向传播，合一强制连通；流敏感尊重顺序，流不敏感给全程集合。
+  \item 第 8 章选题：入口事实沿调用边传递，出口事实返回调用点；摘要复用前提是被调行为不依赖未记录的隐藏状态。
+  \item 部二第 1 章选题：早期优化关心定值来源、存活状态、表达式重复三类信息；雏形阶段缺方程、不动点与抽象域三件工具。
+  \item 部二第 2 章选题：框架可替换部件为域、方向、迁移、合并；框架保证存在、终止与方向安全，不承诺精度。
+  \item 部二第 3 章选题：前向后向方程结构对称，pred 与 succ、in 与 out 对调；may 取并集，must 取交集。
+  \item 部二第 4 章选题：收集语义是全体具体状态集；加宽保证无限域终止，收窄回收部分精度，两者都不改变域表达力。
+  \item 部二第 5 章选题：分配点归并同语句实例；包含约束表达力强代价高，合一约束近线性粒度粗；形状、字段、上下文是遗留问题。
+  \item 部二第 6 章选题：SSA 定值唯一改名，汇合处按支配边界插 $\phi$；SSA 是叠在 CFG 上的表示层，不替代分析。
+  \item 部二第 7 章选题：调用串标识上下文；克隆保副本、摘要压变换；递归用摘要断链，上下文组合数由三因素乘积放大。
+  \item 部二第 8 章选题：路径条件刻画走该路径的输入关系；路径爆炸靠深度限定、覆盖优先与约束剪枝控制，未探索路径不外推。
+  \item 部二第 9 章选题：局部推理只看堆足迹；$P*Q$ 表堆不相交两分；框规则 $P\vdash Q$ 推广到 $P*R\vdash Q*R$。
+  \item 部二第 10 章选题：3 个调用点乘 2 条路径得 6 份上下文—路径事实；路径上限靠预算剪枝，域上限靠换细域。
+  \item 部二第 11 章选题：可扩展性看组合规模、实现效率、域选择三条口径；静态与动态测试互补，分别覆盖未执行路径与实际行为。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +121,27 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item G. A. Kildall, A Unified Approach to Global Program Optimization. \emph{Proceedings of POPL}, 1973.
+  \item P. Cousot, R. Cousot, Abstract Interpretation: A Unified Lattice Model for Static Analysis of Programs by Construction or Approximation of Fixpoints. \emph{Proceedings of POPL}, 1977.
+  \item R. Cytron, J. Ferrante, B. K. Rosen, M. N. Wegman, F. K. Zadeck, Efficiently Computing Static Single Assignment Form and the Control Dependence Graph. \emph{ACM TOPLAS} 13(4), 1991.
+  \item J. C. King, Symbolic Execution and Program Testing. \emph{Communications of the ACM} 19(7), 1976.
+  \item J. C. Reynolds, Separation Logic: A Logic for Shared Mutable Data Structures. \emph{Proceedings of LICS}, 2002.
+  \item L. O. Andersen, \emph{Program Analysis and Specialization for the C Programming Language}. PhD dissertation, DIKU, 1994.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item S. S. Muchnick, N. D. Jones (eds.), \emph{Program Flow Analysis: Theory and Applications}. Prentice-Hall, 1981.
+  \item T. Reps, S. Horwitz, M. Sagiv, Precise Interprocedural Dataflow Analysis via Graph Reachability. \emph{Proceedings of POPL}, 1995.
+  \item B. Steensgaard, Points-to Analysis in Almost Linear Time. \emph{Proceedings of POPL}, 1996.
+  \item M. Sagiv, T. Reps, R. Wilhelm, Solving Shape-Analysis Problems with 3-Valued Logic. \emph{ACM TOPLAS} 24(3), 2002.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item A. V. Aho, R. Sethi, J. D. Ullman, \emph{Compilers: Principles, Techniques, and Tools}. 2nd ed., Addison-Wesley, 2007.
+  \item F. Nielson, H. R. Nielson, C. Hankin, \emph{Principles of Program Analysis}. Springer, 1999.
+  \item S. S. Muchnick, \emph{Advanced Compiler Design and Implementation}. Morgan Kaufmann, 1997.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +162,45 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+CFG & control flow graph，控制流图，首现第 2 章部一。\\
+lfp & least fixed point，最小不动点，首现第 4 章部一。\\
+gfp & greatest fixed point，最大不动点，首现第 4 章部一。\\
+MOP & meet-over-paths，路径交集解，首现第 4 章部一。\\
+MFP & fixed-point solution，不动点解，首现第 4 章部一。\\
+SSA & static single assignment，静态单赋值，首现部二第 6 章。\\
+CFA & control-flow analysis，控制流分析，$k$-CFA 见部二第 7 章。\\
+TVLA & Three-Valued Logic Analyzer，三值逻辑形状分析框架，见部二第 9 章。\\
+CHA & class hierarchy analysis，类层次分析，见第 8 章部一。\\
+$\sqsubseteq$ & 偏序包含关系，首现第 3 章部一。\\
+$\sqcup$ & 格并（最小上界）运算，首现第 3 章部一。\\
+$\sqcap$ & 格交（最大下界）运算，首现第 3 章部一。\\
+$\alpha,\gamma$ & 抽象化映射与具体化映射，伽罗瓦连接双向映射，首现第 6 章部一。\\
+$\bot,\top$ & 底元与顶元，首现第 3 章部一。\\
+$\phi$ & SSA 汇合处的 $\phi$ 节点，亦指路径条件，按上下文区分。\\
+$pt(p)$ & 指针 $p$ 的指向集，首现第 7 章部一。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：未初始化变量的告警与优化前提}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：编译器在定值—使用链上检查变量是否在引用前定值；若到达定值集合为空，报未初始化嫌疑；优化 pass 只在定值必然有效时改写。
+  \item 根因：混淆 may 候选与 must 前提；把可能未初始化的位置当成必然有效，会错误删除防护性赋值。
+  \item 可迁移教训：分析结论先标方向再谈用途，检错保留候选、改写要求必然，两类口径不能共用一套保守承诺。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：链表遍历的形状判断失败}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：分配点抽象把链表结点归并为少数抽象单元，遍历后无法判断链表是否为空或是否成环；引入三值逻辑或链段断言后，结构形态才可被记录。
+  \item 根因：粗粒度堆抽象损失了结点间链接关系，指向骨架不足以刻画递归结构。
+  \item 可迁移教训：堆分析要区分指向问题与形状问题，前者用指向集，后者需专门形状机制；抽象粒度损失不能靠迭代补回。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：大型 C 程序指针分析的敏感口径取舍}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：全程序先跑流不敏感包含约束筛查，列出可能别名与调用候选；关键模块再按调用点做上下文敏感细化，摘要复用标准库过程。
+  \item 根因：全量叠加流敏感、上下文敏感与路径敏感后上下文组合爆炸，工作列表被无效副本占满。
+  \item 可迁移教训：可扩展性来自分级口径而非单一最敏配置；粗域先行、局部细化、摘要复用是大型程序分析的通行策略。
 \end{itemize}

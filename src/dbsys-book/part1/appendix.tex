@@ -1,0 +1,260 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+关系 & relation & 同构事实的集合，物理呈现为一张表。\\
+元组 & tuple & 关系中的一行，属性到域值的一次取值映射。\\
+属性 & attribute & 关系的一列，对应一个命名的取值类别。\\
+关系模式 & relation schema & 属性名、域与约束的声明，区别于当前实例。\\
+实例 & instance & 某一时刻关系中实际存放的元组集合。\\
+超键 & superkey & 能唯一区分不同元组的属性组，可能含多余属性。\\
+候选键 & candidate key & 去掉任一属性后仍唯一标识元组的最小超键。\\
+主键 & primary key & 从候选键中指定的一个，承担唯一与非空约束。\\
+外键 & foreign key & 取值匹配被参照关系候选键的属性组。\\
+实体完整性 & entity integrity & 主键唯一且非空的标识约束。\\
+参照完整性 & referential integrity & 外键要么为空，要么指向已存在的被参照元组。\\
+空值 & null & 表示暂缺或未知的取值，不能当作可比较的确定值。\\
+关系代数 & relational algebra & 以关系为输入输出的算子集合。\\
+选择 & selection & 按谓词留下满足条件的元组，记 $\sigma_\theta(R)$。\\
+投影 & projection & 保留指定属性并去除重复元组，记 $\pi_A(R)$。\\
+笛卡尔积 & Cartesian product & 两关系元组全部配对，规模为 $|R||S|$。\\
+自然连接 & natural join & 在同名属性上等值配对并去掉重复列。\\
+等值连接 & equi-join & 按连接键相等条件配对的连接。\\
+外连接 & outer join & 保留未匹配元组的连接类别总称。\\
+左外连接 & left outer join & 保留左关系全部元组的外连接。\\
+右外连接 & right outer join & 保留右关系全部元组的外连接。\\
+全外连接 & full outer join & 两侧未匹配元组都保留的外连接。\\
+三值逻辑 & three-valued logic & 含空值比较结果为真、假、未知之一的逻辑口径。\\
+事务 & transaction & 访问并可能修改数据的不可再分执行单位。\\
+提交 & commit & 事务边界内全部结果确认生效。\\
+中止 & abort & 事务未能完成，修改全部撤销的结束方式。\\
+回滚 & rollback & 按变更记录把未提交修改撤回旧值。\\
+原子性 & atomicity & 事务操作要么全部完成，要么全部不做。\\
+持久性 & durability & 已提交结果不被后续故障撤销的性质。\\
+一致性 & consistency & 事务前后数据库满足预先声明约束的状态口径。\\
+隔离性 & isolation & 并发事务效果互不干扰、如同串行的性质。\\
+脏写 & dirty write & 一个事务覆盖另一未提交事务修改的异常。\\
+完整性约束 & integrity constraint & 数据库状态必须满足的声明性规则。\\
+域约束 & domain constraint & 属性取值属于指定类型与范围的检查。\\
+非空约束 & not null & 属性不允许填空值的约束。\\
+唯一约束 & unique constraint & 一组属性取值在关系内不重复的约束。\\
+检查约束 & check constraint & 给定布尔条件、取值必须使条件为真的约束。\\
+默认值 & default & 未显式提供取值时填入的约定值。\\
+断言 & assertion & 跨关系的通用条件声明，任何状态都须成立。\\
+触发器 & trigger & 挂在写事件上、自动执行连带动作的过程式规则。\\
+派生属性 & derived attribute & 取值可由其他属性算出的属性。\\
+参照动作 & referential action & 被参照元组变动时引用方的处理约定。\\
+受限 & restrict & 存在引用时阻止删除被参照元组的动作。\\
+级联 & cascade & 连带删除或更新引用元组的参照动作。\\
+置空 & set null & 把外键置为空值的参照动作。\\
+约束违背 & constraint violation & 写入使声明约束不成立而被拒绝的情形。\\
+共享锁 & shared lock & 读取用的 S 锁，可多个事务同时持有。\\
+排他锁 & exclusive lock & 写入用的 X 锁，同一时间独占持有。\\
+两阶段锁 & two-phase locking & 先增长持锁、后收缩释放的封锁纪律。\\
+增长阶段 & growing phase & 事务逐个申请并获得锁的前半段。\\
+收缩阶段 & shrinking phase & 事务逐个释放锁、不再申请新锁的后半段。\\
+死锁 & deadlock & 事务各自持锁互等对方释放而形成的等待环。\\
+调度 & schedule & 并发事务操作的交错执行顺序。\\
+可串行化 & serializable & 交错调度效果等于按某次序串行执行。\\
+冲突等价 & conflict equivalence & 经不冲突操作交换后可整理为同一串行次序。\\
+冲突可串行化 & conflict serializable & 按冲突交换可整理成串行次序的调度。\\
+隔离级别 & isolation level & 按强度排列的异常容忍档位。\\
+读未提交 & read uncommitted & 允许读取未提交修改的最弱隔离档。\\
+读已提交 & read committed & 只读取已提交值的隔离档。\\
+可重复读 & repeatable read & 事务内重复读到固定行版本的隔离档。\\
+串行化 & serializable & 调度约束到与串行等价的最强隔离档。\\
+脏读 & dirty read & 读到另一事务尚未提交修改的异常。\\
+不可重复读 & non-repeatable read & 同一行两次读取被他人提交更新改变值。\\
+幻读 & phantom read & 条件查询两次结果因插入删除而增减行。\\
+多版本并发控制 & multiversion concurrency control & 保留多版本、按快照选取可见版本的路线。\\
+乐观并发控制 & optimistic concurrency control & 提交时再校验冲突的非悲观路线。\\
+时间戳排序 & timestamp ordering & 按事务时间戳规定读写先后的调度规则。\\
+索引 & index & 预组织键值到数据位置的辅助定位结构。\\
+有序索引 & ordered index & 按键值大小顺序排列、支持范围扫描的索引。\\
+哈希索引 & hash index & 按散列值定位桶、擅长等值点查的索引。\\
+哈希冲突 & hash collision & 不同键散列到同一桶的情形。\\
+分叉因子 & fan-out & 一个内部节点可容纳的子节点指针数。\\
+扇出 & fan-out & 节点向子树分发条目的数量口径。\\
+分裂 & split & 节点装满后分成两页并向上登记分隔键。\\
+聚簇索引 & clustered index & 按索引键顺序组织数据本身的索引。\\
+辅助索引 & secondary index & 区别于聚簇索引的普通索引。\\
+覆盖索引 & covering index & 查询属性全在索引内、免去回表的索引。\\
+唯一性索引 & unique index & 额外保证键值不重复的索引。\\
+选择率 & selectivity & 谓词命中元组占原关系的比例。\\
+基数估计 & cardinality estimate & 对算子输出元组数的推算。\\
+嵌套循环连接 & nested-loop join & 外层逐行驱动内层匹配的连接算法。\\
+哈希连接 & hash join & 一侧散列建表、另一侧探测匹配的连接。\\
+排序归并连接 & sort-merge join & 两侧排序后按序归并配对的连接。\\
+缓冲区 & buffer & 执行连接时用于驻留关系或中间结果的内存。\\
+基于代价的优化 & cost-based optimizer & 在等价计划间按估算代价选最优者。\\
+计划空间 & plan space & 访问路径、次序与算法等可选安排全体。\\
+连接顺序 & join order & 多表连接的嵌套次序安排。\\
+统计信息 & statistics & 元组数、取值个数与分布等估算输入。\\
+高估 & overestimate & 估出规模大于真实结果的估计偏差。\\
+低估 & underestimate & 估小真实规模、导致落盘的估计偏差。\\
+写前日志 & write-ahead log & 改主存储前先写变更记录的顺序约束。\\
+日志记录 & log record & 记事务标识、位置、旧值新值的留痕条目。\\
+日志序列号 & log sequence number & 标识记录在日志中位置的单调编号。\\
+重做 & redo & 按新值前向重放已提交变更的恢复动作。\\
+撤销 & undo & 按旧值写回未提交修改的恢复动作。\\
+改前映像 & before-image & 记录中的修改前旧值，服务 undo。\\
+改后映像 & after-image & 记录中的修改后新值，服务 redo。\\
+检查点 & checkpoint & 定期固化状态、缩短恢复扫描范围的动作。\\
+分析阶段 & analysis & 重启恢复中重建事务表与脏页表的一段。\\
+重做阶段 & redo & 前向重放已提交变更补全主存储的一段。\\
+撤销阶段 & undo & 反向回退未提交事务的一段。\\
+重启恢复 & restart recovery & 崩溃后按日志分析、重做、撤销的流程。\\
+事务故障 & transaction failure & 单条事务出错中止、只撤销本事务。\\
+系统故障 & system crash & 进程或整机崩溃、易失内容丢失。\\
+介质故障 & media failure & 存储设备损坏、数据页本身丢失。\\
+归档日志 & archived log & 配合备份、从备份时点重放的留存日志。\\
+延迟约束 & deferred constraint & 推迟到事务提交时统一核对的规则。\\
+函数依赖 & functional dependency & 同 $X$ 必同 $Y$ 的属性取值约束，记 $X\to Y$。\\
+决定因素 & determinant & 函数依赖左侧决定右侧取值的属性组。\\
+平凡依赖 & trivial dependency & 右侧属性包含于左侧、恒成立的依赖。\\
+闭包 & closure & 给定依赖集下由属性组可推出的全部属性集合。\\
+范式 & normal form & 关系满足某类依赖约束的等级。\\
+部分依赖 & partial dependency & 非主属性只依赖复合键一部分的情形。\\
+传递依赖 & transitive dependency & 非主属性经另一属性间接依赖键的情形。\\
+主属性 & prime attribute & 属于某个候选键所含的属性。\\
+无损连接 & lossless join & 分解后自然连接可还原全部元组的性质。\\
+保持依赖 & dependency preservation & 分解后约束可在各单表上核对的性质。\\
+多值依赖 & multivalued dependency & 两组取值在同一属性组上彼此独立的约束。\\
+反规范化 & denormalization & 为减少连接而有意保留适度冗余的安排。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+关系规模 & $|R|$：关系 $R$ 的元组个数。\\
+选择算子 & $\sigma_\theta(R)$：留下满足谓词 $\theta$ 的元组。\\
+投影算子 & $\pi_A(R)$：保留属性集合 $A$ 并去重。\\
+笛卡尔积规模 & $|R\times S|=|R|\,|S|$，度为两关系度之和。\\
+等值连接规模 & $|R\bowtie S|\approx |R||S|/\max(V(R,a),V(S,b))$，均匀独立假设。\\
+嵌套循环 I/O & $C_{\text{NLJ}}\approx B(R)+|R|\,B(S)$，内层无复用。\\
+哈希连接 I/O & $C_{\text{HJ}}\approx 2(B(R)+B(S))$，两阶段建表探测。\\
+归并连接 I/O & $C_{\text{SMJ}}\approx B(R)\log B(R)+B(S)\log B(S)+B(R)+B(S)$。\\
+B+ 树高度 & $h=\lceil\log_{\lceil m/2\rceil}N\rceil$，$m$ 为分叉因子。\\
+函数依赖 & $X\to Y$：同 $X$ 必同 $Y$；闭包记 $X^+$。\\
+候选键判定 & $K$ 为候选键 iff $K^+=R$ 且去掉任一属性后闭包不覆盖全体。\\
+BCNF 条件 & 每个非平凡 $X\to Y$ 中，$X$ 必须是超键。\\
+2PC 决议 & 提交 $\iff \forall_i v_i=$ 同意；任一中止或超时则中止。\\
+TrueTime 区间 & $[t_{\text{earliest}},t_{\text{latest}}]$，不确定性宽度 $\varepsilon$。\\
+选择率 & $s=\lvert\sigma_\theta(R)\rvert/|R|$，取值 $[0,1]$。\\
+日志顺序 & LSN 单调递增；页写出前对应日志记录先落稳定存储。\\
+redo 映像 & 重做按改后映像前向重放；undo 按改前映像反向写回。\\
+事务状态 & 活动 $\to$ 部分提交 $\to$ 提交；活动 $\to$ 失败 $\to$ 中止。\\
+锁相容 & S–S 相容；S–X、X–X 互斥。\\
+隔离异常 & 脏读、不可重复读、幻读随级别抬高依次被挡住。\\
+多值依赖 & $X\twoheadrightarrow Y$：$Y$ 集合与另一组属性取值彼此独立。\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表（1970—2012）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1970 & E. F. Codd 发表关系模型论文（CACM 13(6)） & 联系做成取值，查询成为集合运算。\\
+1971 & Codd 提出规范化数据结构与早期范式口径 & 冗余与更新异常按依赖形态分级。\\
+1972 & Bayer 与 McCreight 提出 B 树（Acta Informatica 1） & 多叉平衡把索引高度压到对数级。\\
+1972 & Codd 讨论数据库子语言的关系完备性 & 查询语言表达能力对照形式工具划定。\\
+1974 & Armstrong 给出函数依赖推理公理（IFIP） & 闭包推导获得形式化基础。\\
+1974 & Chamberlin 与 Boyce 发表 SEQUEL & 声明式查询语言前身出现。\\
+1976 & Eswaran、Gray、Lorie、Traiger 论一致性与谓词锁（CACM 19(11)） & 封锁一致性口径系统化。\\
+1977 & Fagin 发表多值依赖与第四范式（TODS 2(4)） & 独立多值事实的拆分规则定型。\\
+1978 & Gray 发表数据库操作系统综述（LNCS 60） & 事务系统结构、日志与可靠性安排被梳理。\\
+1979 & Selinger 等发表访问路径选择论文（SIGMOD） & 基于代价的优化框架确立。\\
+1981 & Skeen 提出非阻塞提交协议（SIGMOD） & 三阶段提交在准备与提交间加入预提交。\\
+1983 & Haerder 与 Reuter 整理事务恢复原则（ACM CS 15(4)） & 恢复、日志与提交口径系统成文。\\
+1992 & Mohan、Lindsay、Obermarck 提出 ARIES（TODS 17(1)） & 分析、重做、撤销三段恢复标准化。\\
+1993 & Codd 提出 OLAP 术语与分析处理口径 & 事务与分析两类负载开始分档讨论。\\
+1998 & Lamport 发表 Part-Time Parliament 共识论文 & 多数派一致协议的理论脉络起点。\\
+1970 年代末 & 多版本并发控制思路在并发研究中出现 & 读快照版本与写新版本分离。\\
+1980 年代 & 主从日志传送与只读副本在商用库普及 & 复制可靠性能力进入产品，细节待核。\\
+1990 年代 & X/Open 制定 XA 分布式事务接口 & 全局事务管理器与本地资源按 2PC 对接。\\
+2003 & Ghemawat 等发表 GFS（SOSP） & 大文件分块多副本成为分布式存储基础。\\
+2005 & Stonebraker 等发表 C-Store 列存原型（VLDB） & 列式组织与压缩用于分析负载。\\
+2006 & Chang 等发表 Bigtable（OSDI） & 稀疏有序映射加列族在分布式文件上分片。\\
+2006 & Burrows 发表 Chubby 锁服务（OSDI） & 选主、定位与元数据互斥有了专用组件。\\
+2012 & Corbett 等发表 Spanner（OSDI） & 时间区间口径支撑全球部署外部一致性。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「关系就是一张二维表格。」表格是呈现形式，关系是不允许重复元组的集合对象，行序列序在语义上不承担含义。
+  \item 「主键就是取值不重复的那一列。」取值不重复只满足超键；主键必须是不可再减的候选键，且同时满足非空约束。
+  \item 「外键必须引用另一张表的主键。」外键匹配的是候选键，候选键可以是主键，也可以是另一组唯一约束属性。
+  \item 「事务就是一段批处理程序。」程序段是代码单位，事务是提交与中止界定的执行单位，一段程序可含多个事务。
+  \item 「持久性意味着提交后数据永远不会丢。」持久性不覆盖介质彻底损毁，后者靠备份、副本与归档日志。
+  \item 「一致性由数据库自动保证，应用不必写约束。」数据库只能执行被声明出来的规则，未翻译成语句的业务规则无从检查。
+  \item 「加了锁就不会并发出错。」锁要满足两阶段纪律与释放口径，随意加锁仍可能形成非串行冲突环。
+  \item 「可重复读保证同一查询两次结果完全相同。」可重复读固定已读行版本，范围插入造成的幻读要串行化级别配合。
+  \item 「隔离级别越高系统跑得越快。」级别越高持锁越久、版本保留越多，调度吞吐通常下降。
+  \item 「建了索引查询就一定快。」选择率高、需大量回表或谓词不匹配索引列时，顺序扫描可能更省。
+  \item 「B+ 树高度只看元组数多少。」树高由分叉因子与元组数共同决定，分叉因子受页大小与键长影响。
+  \item 「哈希索引也能做范围查询。」散列值打乱键序，区间定位必须走有序索引的叶子链表。
+  \item 「优化器总能选出最快计划。」基数失真、统计陈旧与剪枝缺口都会让代价比较建立在偏掉的数字上。
+  \item 「哈希连接在任何连接上都最快。」小表嵌套循环更短，已有序时归并省去排序，非等值连接不能散列配对。
+  \item 「数据写进缓冲池就已经持久了。」缓冲池是易失内存，主存储修改前日志必须先落盘。
+  \item 「恢复就是把未提交事务删掉。」已提交未落完的变更要先 redo 补全，未提交事务才 undo 撤回。
+  \item 「日志记得越多越安全，不必回收。」变更固化且无事务依赖后旧日志可归档截断，长事务拖住回收。
+  \item 「范式越高数据库设计越好。」高范式抬高连接代价，读密集负载保留适度冗余可能更划算。
+  \item 「有了副本提交的数据就不会丢。」异步副本在故障窗口内未传播的变更仍可能丢失，承诺范围看确认口径。
+  \item 「两阶段提交就是把两个本地事务先后提交一遍。」2PC 先全体表决再按统一决议提交，准备阶段暂不越过提交点。
+\end{enumerate}

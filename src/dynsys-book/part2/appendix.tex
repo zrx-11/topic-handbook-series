@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,17 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+本册用到的判别与估算口径如下，每条给适用条件、输入与边界代价。
+
+\noindent\textbf{一、线性化特征值判据。}输入为平衡点处 Jacobian 矩阵的谱；判别结点、鞍点、焦点、中心与稳定性。适用条件是平衡点附近、谱不落在虚轴上；边界是非双曲临界处一阶信息持平，须靠高阶项判定。代价是结论只在平衡点邻域内有效，远处轨道连接不在局部分类范围内。
+
+\noindent\textbf{二、Lyapunov 指数估计。}输入为轨道样本序列与沿轨道导数；按时间平均计算 $\lambda$，用于判断稳定方向与分离率。边界是有限样本平均、暂态须丢弃，导数精度与噪声水平影响数值；代价是估出的指数带不确定区间，只能给平均趋势，正指数不单独等于混沌。
+
+\noindent\textbf{三、盒维数测算。}输入为长轨道样本与一组覆盖尺度；按盒子数 $N(\varepsilon)$ 的对数增长速率估维数。边界是样本长度限制小尺度、浮点精度限制更小尺度，有效尺度区间须避开两端；代价是数值随算法与样本出入，报告须给尺度区间与盒子数曲线。
+
+\noindent\textbf{四、分岔点定位。}输入为参数族数值轨道，沿参数滑动观察不动点分支与乘子穿界。边界是临界退化情形分支数目改变，数值定位可能受假象干扰；代价是定位结果带参数区间，高周期分支受噪声掩盖，可分辨级数有限。
+
+\noindent\textbf{五、预报时限估算。}输入为最大 Lyapunov 指数 $\lambda_{\max}$ 与误差比 $\delta_{\mathrm{obs}}/\delta_0$，按 $t_p\approx\lambda_{\max}^{-1}\ln(\delta_{\mathrm{obs}}/\delta_0)$ 估算。边界是把波动增长近似为均匀指数，指数本身为长期平均；代价是时限只给量级，不承诺某一代误差恰好越过阈值。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +47,19 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+logistic 映射 $0\le r<1$ & 轨道收敛到 0 & 一维区间映射，$x_{n+1}=r\,x_n(1-x_n)$。\\
+logistic 映射 $1<r<3$ & 内部不动点吸引，0 排斥 & 乘子判据，局部稳定。\\
+logistic 映射 $r>3$ & 内部不动点失稳，周期 2 长出 & 首个分岔位置在 $r=3$。\\
+倍周期堆积点 & $r_\infty\approx3.5699$ & 周期倍增序列累积完毕的参数位置。\\
+Feigenbaum 间隔比 & $\delta\approx4.6692$ & 二次单峰普适类常数，四位有效数字。\\
+Feigenbaum 间距比 & $\alpha\approx2.5029$ & 周期轨分支间距标度因子。\\
+Lorenz 标准参数 & $\sigma=10$，$b=8/3$，$r=28$ & 三方程对流模型公开标准取值。\\
+Lorenz 吸引子维数 & 盒维数约 2.06 & 文献数值口径，随算法略有出入。\\
+Hénon 吸引子维数 & 约 1.26 & 文献常见估计，仅作量级参照。\\
+Hopf 分岔临界谱 & 纯虚特征值 $\pm i\omega_0$，$\omega_0\neq0$ & 实部随参数由负转正。\\
+倍周期临界乘子 & 穿过单位圆上的 $-1$ & 旧周期轨失稳，两倍周期轨承接。\\
+Lyapunov 指数符号 & $\lambda<0$ 收拢，$\lambda>0$ 分离 & 指数符号区分稳定方向与敏感方向。\\
+Cantor 集盒维数 & $\log2/\log3\approx0.6309$ & 三分集规则自相似，解析值。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +80,45 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1880 年代 & 求积传统转向定性理论 & 天体力学长期问题求不出初等解，Poincaré 改问轨道归宿与连接。\\
+1890 年代 & 三体问题与不可积观察 & 碰撞奇点、同宿交织暴露简单规则下的复杂轨道。\\
+1912–1931 & 遍历概念与 Birkhoff 定理 & 时间平均等于空间平均获得测度论严格前提。\\
+1930 年代 & 极限环与粗系统传统 & Andronov 学派确立周期轨相图分类与结构稳定概念。\\
+1954–1963 & KAM 定理 & 近可积系统环面存留问题，由 Kolmogorov 提出、Arnold 与 Moser 证明改进。\\
+1963 & Lorenz 确定性混沌模型 & 三方程呈现有界非周期解与初值敏感，混沌进入数值研究。\\
+1967 & Smale 马蹄与双曲刻画 & 拉伸—压缩—折叠给出可数周期点与不可数轨道交织的标准不变集。\\
+1971 & 奇怪吸引子湍流设想 & Ruelle–Takens 把吸引子几何与湍流成因联系起来。\\
+1975–1978 & 倍周期与 Feigenbaum 普适性 & 数值发现间隔几何比，后由重整化不动点给出严格解释。\\
+1976–1983 & 吸引子几何与维数口径 & Hénon 映射、关联维数与分形几何语言汇合。\\
+1980 年代至今 & 数值计算与业务预报口径 & 集合预报等方法公开部署；新系统结论以同行评审为准。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 20 条（20 章各选一题），verify 按章数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：演化规则是从当前状态决定下一状态的映射；轨道是规则在某个初值上留下的状态序列。
+  \item 第 2 章选题：不动点满足 $x^*=f(x^*)$；乘子绝对值小于 1 为吸引，大于 1 为排斥，等于 1 属非双曲临界。
+  \item 第 3 章选题：平衡点满足 $f(x^*)=0$；流满足 $\phi_0(x)=x$ 与半群性质 $\phi_{t+s}(x)=\phi_t(\phi_s(x))$。
+  \item 第 4 章选题：不变集要求 $f(A)\subseteq A$（正不变）或 $f(A)=A$（不变集）；极限集是轨道无限时间后聚到的位置。
+  \item 第 5 章选题：Lyapunov 稳定指小扰动不被放大成大偏离；渐近稳定还要求邻近轨道收敛到平衡点。
+  \item 第 6 章选题：分岔是参数越过临界值时相图拓扑结构质变；鞍结处 $f_x=0$ 且 $f_{xx}\neq0$。
+  \item 第 7 章选题：极限环是孤立周期轨道；Hopf 分岔中平衡点一对纯虚特征值 $\pm i\omega_0$ 穿虚轴并长出周期轨。
+  \item 第 8 章选题：一维 Lyapunov 指数为沿轨道导数对数绝对值的时间平均；指数符号区分收拢与分离方向。
+  \item 第 9 章选题：定性问题不解解析式，直接判断轨道类别、归宿与稳定性；相平面分类只在低维邻域内成立。
+  \item 第 10 章选题：不可积指缺少守恒量、轨道不能分解为独立周期运动；方程仍是确定性的，不等于随机。
+  \item 第 11 章选题：遍历性指不变测度下无非平凡不变子集；遍历系统时间平均对几乎所有初值等于空间平均。
+  \item 第 12 章选题：logistic 映射 $x_{n+1}=r\,x_n(1-x_n)$；$r=3$ 为首个分岔位置，$r_\infty\approx3.5699$ 处倍增累积。
+  \item 第 13 章选题：倍周期是乘子穿 $-1$ 的局部分岔；$\delta\approx4.6692$ 是二次单峰普适类的间隔比常数。
+  \item 第 14 章选题：Lorenz 标准参数 $\sigma=10$，$b=8/3$，$r=28$；吸引子有界非周期、两瓣往返，对初值敏感。
+  \item 第 15 章选题：马蹄不变集是 Cantor 型横截集合；双曲集切空间分裂为稳定与不稳定方向，两流形横截相交。
+  \item 第 16 章选题：拓扑熵记 $h_{\mathrm{top}}(f)$，为分离集对数增长率的极限；熵不单独判定混沌。
+  \item 第 17 章选题：强混合要求 $\lim\mu(A\cap f^{-n}B)=\mu(A)\mu(B)$；遍历不等于混合，无理旋转遍历但不混合。
+  \item 第 18 章选题：盒维数 $d_{\mathrm{box}}=\lim\log N(\varepsilon)/\log(1/\varepsilon)$；Cantor 集为 $\log2/\log3\approx0.6309$。
+  \item 第 19 章选题：预报时限 $t_p\approx\lambda_{\max}^{-1}\ln(\delta_{\mathrm{obs}}/\delta_0)$；提高初值精度只按对数延长时限。
+  \item 第 20 章选题：外推须核对维数、非线性类型与噪声强度；模型内结论用到真实系统前要经参数辨识与模型校核。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +127,29 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item H. Poincaré, Mémoire sur les courbes définies par une équation différentielle, Journal de mathématiques pures et appliquées, 1881–1886.
+  \item H. Poincaré, Les Méthodes Nouvelles de la Mécanique Céleste, Gauthier-Villars, 1892–1899.
+  \item G. D. Birkhoff, Proof of the ergodic theorem, Proceedings of the National Academy of Sciences, 17 (1931).
+  \item E. N. Lorenz, Deterministic Nonperiodic Flow, Journal of the Atmospheric Sciences, 20 (1963), 130–141.
+  \item S. Smale, Differentiable dynamical systems, Bulletin of the American Mathematical Society, 73 (1967).
+  \item M. J. Feigenbaum, Quantitative universality for a class of nonlinear transformations, Journal of Statistical Physics, 19 (1978).
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item R. M. May, Simple mathematical models with very complicated dynamics, Nature, 261 (1976).
+  \item D. Ruelle, F. Takens, On the nature of turbulence, Communications in Mathematical Physics, 20 (1971).
+  \item E. N. Lorenz, The Essence of Chaos, University of Washington Press, 1993.
+  \item J. Guckenheimer, P. Holmes, Nonlinear Oscillations, Dynamical Systems, and Bifurcations of Vector Fields, Springer, 1983.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item M. W. Hirsch, S. Smale, R. L. Devaney, Differential Equations, Dynamical Systems, and an Introduction to Chaos, 3rd ed., Academic Press, 2013.
+  \item A. Katok, B. Hasselblatt, Introduction to the Modern Theory of Dynamical Systems, Cambridge University Press, 1995.
+  \item P. Walters, An Introduction to Ergodic Theory, Springer, 1982.
+  \item E. Ott, Chaos in Dynamical Systems, 2nd ed., Cambridge University Press, 2002.
+  \item J. Brin, G. Stuck, Introduction to Dynamical Systems, Cambridge University Press, 2002.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +170,47 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$\mathbb{R}$ & 实数集，部一第 1 章。\\
+$\mathbb{N}$ & 自然数集，部一第 1 章。\\
+$\mathbb{Z}$ & 整数集，部一第 1 章。\\
+$\mathbb{Q}$ & 有理数集，部一第 1 章。\\
+$\mathbb{C}$ & 复数集，部一第 2 章。\\
+$\phi_t(x)$ & 连续流在时刻 $t$ 作用于初值 $x$ 的位置，部一第 3 章。\\
+$f^n$ & 映射 $f$ 的 $n$ 次复合，部一第 1 章。\\
+$\mu$ & 不变测度，部二第 3 章。\\
+$\lambda$ & Lyapunov 指数，部一第 8 章。\\
+$\delta$ & Feigenbaum 间隔比常数，部二第 5 章。\\
+$\alpha$ & Feigenbaum 分支间距比常数，部二第 5 章。\\
+$h_{\mathrm{top}}$ & 拓扑熵，部二第 8 章。\\
+$d_{\mathrm{box}}$ & 盒维数，部二第 10 章。\\
+$\omega$ 极限集 & 轨道随时间趋于正向聚到的极限集，部一第 4 章。\\
+KAM & Kolmogorov–Arnold–Moser 近可积环面定理，部二第 12 章。\\
+logistic & 一维单峰二次映射，部二第 4 章。\\
+Hopf & 平衡点复特征值穿虚轴长出周期轨的分岔，部一第 7 章。\\
+PNAS & Proceedings of the National Academy of Sciences，Birkhoff 遍历定理出处。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：Lorenz 截断模型与长期预报边界}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1963 年 Lorenz 给出三方程对流模型，观察到有界非周期解与初值敏感；后续数值研究复现吸引子两瓣形状，并测算其盒维数约 2.06；业务预报讨论中逐步区分模型内敏感与真实大气可预报性。
+  \item 根因：直接原因是三模态之外的对流起伏被省略，模型是截断系统；结构性原因是敏感方向上初值误差与积分舍入被指数放大，长期逐点轨道不保证可复现。
+  \item 可迁移教训：吸引子形状、稳定性分类与统计平均可复现，单条长期轨道位置不可复现；把模型内结论外推到真实系统，必须先经过模型校核。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：Feigenbaum 倍周期普适性}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1975 年前后 Feigenbaum 用手持计算器跟踪一维映射倍增位置，注意到相邻分岔间隔的几何比值；1978 年相关结果刊于 Journal of Statistical Physics；其后重整化论证把跨映射同一标度归结为不动点稳定性。
+  \item 根因：直接原因是不同二次单峰映射在峰值附近具有相同局部几何；结构性原因是重整化操作反复缩放后收敛到普适函数，$\delta$、$\alpha$ 是该不动结构的特征量。
+  \item 可迁移教训：数值观察先行、严格论证后补是常见研究路径；普适性结论受结构前提约束，越过峰值阶数与映射类型，常数与标度律都要重新测量。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：三体不可积与正则化的限度}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1890 年前后 Poincaré 在三体问题研究中撞见碰撞奇点与同宿交织；后续正则化工作（含 Sundman 1907 年前后的碰撞情形结果）使解可穿过碰撞时刻延拓；保守系统的长期稳定性至今没有一般结论。
+  \item 根因：直接原因是近距飞越与碰撞邻域引力项发散，解在有限时刻断裂；结构性原因是缺少足够守恒量，轨道不能分解为独立周期运动，级数与近似只能处理局部时段。
+  \item 可迁移教训：正则化只解决解的延拓问题，不把轨道变成可积公式；处理不可积系统时，要区分延拓手段、积分表述与长期归宿三类不同问题。
 \end{itemize}

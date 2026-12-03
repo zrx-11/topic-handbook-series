@@ -4,20 +4,13 @@
   "subtitle": "一部关于格、不动点与抽象解释的手册",
   "category": "计算与机器",
   "group": "new",
-  "chapters": 19,
+  "chapters": 30,
   "parts": 2,
-  "positioning": "在不运行程序的前提下推断它的行为：格与不动点、数据流与抽象解释、指针与别名、以及精度与代价的交换。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "程序分析",
-  "sub": "格、不动点与抽象解释",
-  "order": 82,
-  "boundary": {
-    "with": [
-      "编译原理",
-      "形式化验证"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 97,
+    "bookmarks": 198,
+    "cjk_chars": 58525
+  },
+  "src_hash": "d8fcba669f74fbf9d35968d828eeb4e89761a0b564907a4b9a9cf838adfc338f"
 }

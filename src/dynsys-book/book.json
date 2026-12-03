@@ -4,20 +4,13 @@
   "subtitle": "一部关于迭代、分岔与混沌的手册",
   "category": "数学与形式",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "迭代与流的长期行为：不动点与稳定性、分岔与混沌、遍历与混合、以及可预测性的边界。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "动力系统",
-  "sub": "迭代、分岔与混沌",
-  "order": 78,
-  "boundary": {
-    "with": [
-      "微分几何",
-      "随机过程"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 99,
+    "bookmarks": 209,
+    "cjk_chars": 59369
+  },
+  "src_hash": "9a60e238a0b97b9af4f05921ae5ce28e12090c799773b1ade24df36b15e0c0a9"
 }

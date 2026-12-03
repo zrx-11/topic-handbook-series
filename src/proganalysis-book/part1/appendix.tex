@@ -26,9 +26,120 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+静态程序分析 & static program analysis & 不执行被分析程序，只读文本或中间表示推算程序点事实的方法。\\
+动态分析 & dynamic analysis & 在真实或受控环境中执行程序，观测实际路径取值与异常的方法。\\
+近似推断 & approximate inference & 在不能精确刻画全部行为时，把结论放宽到仍有用范围的推断。\\
+抽象域 & abstract domain & 抽象状态排成的格，分析在其中求不动点并翻译回具体世界。\\
+May 分析 & may analysis & 回答事实是否可能成立，结论集合保留所有候选、宁可多报不漏。\\
+Must 分析 & must analysis & 回答事实是否在所有执行中必然成立，只保留必然结论。\\
+保守性 & soundness & 结论在选定方向上不越界的承诺，分 may 与 must 两种口径。\\
+误报 & false positive & 分析报告了实际不会出现的问题，属多余候选。\\
+漏报 & false negative & 分析漏掉了实际存在的问题，违反对应方向的保守承诺。\\
+程序点 & program point & 程序中语句或块的位置，分析事实挂在该位置上。\\
+代价 & cost & 分析的时间、空间与精度三类开销的合称。\\
+基本块 & basic block & 顺序执行的语句组，块内唯一入口、唯一转出点。\\
+控制流图 & control flow graph & 结点为基本块、有向边为块间衔接的程序结构图。\\
+入口结点 & entry node & 控制流图中对应过程第一条可执行语句的结点。\\
+出口结点 & exit node & 控制流图中对应过程返回位置的结点。\\
+前驱 & predecessor & 存在边指向当前结点的那些结点，记作 pred(B)。\\
+后继 & successor & 当前结点存在边指向的那些结点，记作 succ(B)。\\
+可达性 & reachability & 从入口结点出发沿有向边能否到达某结点的性质。\\
+支配者 & dominator & 入口到某结点的每条路径都经过的结点。\\
+控制依赖 & control dependence & 两结点间「是否经过前者决定后者是否执行」的关系。\\
+调用图 & call graph & 结点为过程、有向边为调用关系的过程间结构图。\\
+可达过程 & reachable procedure & 从入口过程沿调用边能够到达的过程全体。\\
+偏序 & partial order & 满足自反、反对称、传递的次序关系，不要求两元可比。\\
+上界 & upper bound & 包含集合中所有元素的那个元素。\\
+下界 & lower bound & 被集合中所有元素包含的那个元素。\\
+最小上界 & least upper bound & 上界中被其余一切上界包含的元，记作 $x\sqcup y$。\\
+最大下界 & greatest lower bound & 下界中包含其余一切下界的元，记作 $x\sqcap y$。\\
+格 & lattice & 任意两元都有最小上界与最大下界的偏序集。\\
+完全格 & complete lattice & 任意子集都有上下确界的偏序集。\\
+底元 & bottom & 偏序中的最小元，满足 $\bot\sqsubseteq x$。\\
+顶元 & top & 偏序中的最大元，满足 $x\sqsubseteq\top$。\\
+并 & join & 两候选事实合并的格运算，对应最小上界。\\
+交 & meet & 取两边共有事实的格运算，对应最大下界。\\
+单调函数 & monotone function & 保持序关系的映射：$x\sqsubseteq y$ 蕴含 $f(x)\sqsubseteq f(y)$。\\
+序保持 & order preserving & 单调函数的同义表述，输入大小关系被带到输出。\\
+子集格 & powerset lattice & 元素为集合、偏序为包含、并为集合并、交为集合交的格。\\
+链 & chain & 元素两两可比的偏序子集，严格递增链长受格高度约束。\\
+格高度 & lattice height & 最长严格递增链的长度，约束有限格上的迭代步数。\\
+不动点 & fixed point & 满足 $F(x)=x$ 的元素，方程组解与之一一对应。\\
+最小不动点 & least fixed point & 全体不动点中被其余不动点包含的元，记作 lfp(F)。\\
+最大不动点 & greatest fixed point & 全体不动点中的最大元，记作 gfp(F)。\\
+迁移函数 & transfer function & 语句或基本块对事实集合的格上作用。\\
+Kleene 迭代 & Kleene iteration & 从底元出发逐次施加函数逼近不动点的迭代。\\
+工作列表 & worklist & 维护事实可能变化、需要重新处理之结点的队列。\\
+混沌迭代 & chaotic iteration & 不规定固定遍历次序、只依赖变化沿边传播的迭代。\\
+迭代步数 & iteration count & 迭代从初始值到收敛所经历的更新轮次。\\
+路径交集解 & meet-over-paths & 沿每条路径施加迁移再合并得到的理想数据流解。\\
+不动点解 & fixed-point solution & 迭代在结点处先合并再传播得到的不动点结果。\\
+定值 & definition & 给变量赋值的语句，按出现位置编号。\\
+到达定值 & reaching definition & 可能沿控制流到达某程序点的定值全体。\\
+生成定值集合 & generated definitions & 基本块内新产生的定值集合，记作 gen[B]。\\
+杀死定值集合 & killed definitions & 被本块定值覆盖的同变量旧定值集合，记作 kill[B]。\\
+活跃变量 & live variable & 离开当前块后、重新定值之前还会被引用的变量。\\
+前向分析 & forward analysis & 从入口沿控制流后继方向传播事实的分析。\\
+后向分析 & backward analysis & 从出口沿前驱方向回推事实的分析。\\
+常量传播 & constant propagation & 推断程序点上变量是否必为某常量的分析。\\
+符号常量格 & constant lattice & 底元未定值、中间层具体常量、顶元非常量的格。\\
+可用表达式 & available expression & 在所有路径已计算且操作数未重定值的表达式。\\
+非常忙碌表达式 & very busy expression & 无论走哪条后继路径、重定值前都会使用的表达式。\\
+抽象解释 & abstract interpretation & 从具体语义构造抽象语义、以层间映射保证近似合法的理论框架。\\
+具体语义 & concrete semantics & 记录真实状态与状态转移的程序语义。\\
+抽象语义 & abstract semantics & 抽象域上语句对应的迁移函数与事实推算。\\
+抽象状态 & abstract state & 一类具体状态的概括，区间、指向集等均为其例。\\
+伽罗瓦连接 & Galois connection & 抽象化 $\alpha$ 与具体化 $\gamma$ 构成的双向等价伴随关系。\\
+具体化映射 & concretization & 把抽象元映为其所代表具体状态集的映射 $\gamma$。\\
+抽象化映射 & abstraction & 把具体状态集映为抽象元的映射 $\alpha$。\\
+最佳抽象近似 & best abstract approximation & 覆盖某具体集合的抽象元中最精确的那个。\\
+加宽 & widening & 截断迭代上升幅度、保证无限格有限步终止的运算。\\
+收窄 & narrowing & 收敛附近向下收缩、回收加宽引入过宽信息的运算。\\
+区间抽象 & interval abstraction & 以整数区间 $[l,h]$ 作为抽象元的数值域。\\
+指针分析 & pointer analysis & 推断各指针变量可能指向哪些内存单元的分析。\\
+别名分析 & alias analysis & 判断两个名字是否可能指向同一内存单元的分析。\\
+指向集 & points-to set & 某指针变量可能指向的内存单元集合。\\
+别名 & alias & 两个表达式指向同一内存单元的关系。\\
+流敏感 & flow-sensitive & 尊重控制流顺序、同一变量各程序点事实分别记录的口径。\\
+流不敏感 & flow-insensitive & 忽略语句顺序、只给跨全程集合事实的口径。\\
+包含约束 & inclusion constraint & 指向集之间的包含关系，沿包含方向传播求解。\\
+合一约束 & unification constraint & 把两变量指向集强制合并连通的约束。\\
+分配点 & allocation site & 堆对象的抽象方式：同一分配语句的实例归为一类单元。\\
+字段敏感 & field-sensitive & 结构体成员分开记录的字段处理程度。\\
+堆抽象 & heap abstraction & 用有限名字或抽象结点代表无限堆地址的建模方式。\\
+过程间分析 & interprocedural analysis & 在调用图上跨过程传播事实的分析。\\
+上下文敏感 & context-sensitive & 区分不同调用来源、分别保留事实的分析口径。\\
+上下文不敏感 & context-insensitive & 所有调用点共用一套过程结论的口径。\\
+调用串 & call string & 沿调用链记录的调用点序列，用作上下文标识。\\
+克隆 & clone & 为不同上下文分别生成的过程副本。\\
+过程总结 & procedure summary & 被调过程对调用者可见行为的抽象变换。\\
+函数式摘要 & functional summary & 把过程看成入口事实到出口事实之变换的摘要。\\
+虚方法分派 & virtual dispatch & 按对象运行时类型选择被调方法的间接调用。\\
+符号执行 & symbolic execution & 以符号代替输入、在符号表达式上求值并积累约束的方法。\\
+路径条件 & path condition & 沿一条路径积累的全体分支约束，刻画走该路径所需输入关系。\\
+路径敏感 & path-sensitive & 按执行路径分别保留事实的分析口径。\\
+路径不敏感 & path-insensitive & 在汇合处合并各路径事实、不区分来源的口径。\\
+路径爆炸 & path explosion & 路径数随分支与循环指数增长导致枚举不可行的限制。\\
+静态检错 & static bug finding & 扫描程序报告空引用、越界、未初始化使用等可疑位置的工具方向。\\
+收集语义 & collecting semantics & 程序在各程序点可能出现的全体具体状态之集合。\\
+非关系域 & non-relational domain & 对每个变量独立记录抽象元的数值域。\\
+关系域 & relational domain & 记录变量间等式或不等式约束的数值域。\\
+三值逻辑 & three-valued logic & 用抽象结点与三值谓词刻画递归结构的形状分析框架。\\
+分离逻辑 & separation logic & 以分离合取与框规则支撑可变共享数据结构推理的逻辑。\\
+局部推理 & local reasoning & 只依据过程实际触及堆部分推断其行为的推理方式。\\
+堆足迹 & footprint & 过程实际访问到的堆单元集合，规范只描述足迹内单元。\\
+分离合取 & separating conjunction & 记作 $P*Q$，表堆分成互不相交两部分分别满足 $P$、$Q$。\\
+框规则 & frame rule & 若 $P\vdash Q$ 则 $P*R\vdash Q*R$，足迹外堆保持不变。\\
+形状分析 & shape analysis & 刻画链表、树等递归数据结构链接形态的分析。\\
+区间分析 & interval analysis & 按嵌套区间分解控制流、识别自然循环的结构遍历方法。\\
+自然循环 & natural loop & 由回边及其支配区域构成的循环结构单元。\\
+支配边界 & dominance frontier & 一个结点的支配性在此处结束的那些结点集合。\\
+静态单赋值 & static single assignment & 每个定值只有唯一名字、汇合处插 $\phi$ 节点的中间表示形态。\\
+φ 节点 & phi node & 控制流汇合处按前驱选择版本的特殊迁移节点。\\
+支配树 & dominator tree & 由各结点直接支配者构成的树形结构。\\
+内存 SSA & memory SSA & 把内存写成版本状态、存储加载按版本链衔接的扩展形态。\\
+组合爆炸 & combinatorial explosion & 上下文、路径等组合数乘积增长超出可算规模的现象。\\
+过程 & procedure & 分析的边界单元，过程内事实不跨过程泄漏。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +160,27 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+偏序自反性 & $x\sqsubseteq x$\\
+最小上界（并） & $x\sqcup y=\bigsqcup\{x,y\}$\\
+最大下界（交） & $x\sqcap y=\bigwedge\{x,y\}$\\
+底元与顶元 & $\bot\sqsubseteq x\sqsubseteq\top$\\
+单调性 & $x\sqsubseteq y\Rightarrow f(x)\sqsubseteq f(y)$\\
+不动点 & $F(x)=x$\\
+最小不动点 & $\operatorname{lfp}(F)=\bigwedge\{x\mid F(x)\sqsubseteq x\}$\\
+前向方程 & $in[B]=\bigsqcup_{P\in\operatorname{pred}(B)}out[P]$\\
+前向迁移 & $out[B]=F_B(in[B])$\\
+后向方程 & $out[B]=\bigsqcup_{S\in\operatorname{succ}(B)}in[S]$\\
+到达定值迁移 & $out[B]=gen[B]\cup(in[B]\setminus kill[B])$\\
+活跃变量迁移 & $in[B]=use[B]\cup(out[B]\setminus def[B])$\\
+伽罗瓦连接 & $\alpha(c)\sqsubseteq_A a\iff c\sqsubseteq_C\gamma(a)$\\
+包含约束 & $pt(q)\subseteq pt(p)$\\
+指向关系 & $p\mapsto\{a,b\}$\\
+分离合取 & 堆 $=H_1\mathbin{\ast}H_2$，$H_1\models P$ 且 $H_2\models Q$\\
+迁移分配性 & $F_B(X\sqcup Y)=F_B(X)\sqcup F_B(Y)$\\
+链高度 & $ht(L)=\max\{\,n\mid x_0\sqsubset\cdots\sqsubset x_n\,\}$\\
+具体化对应 & $\gamma(a)=\{c\in C\mid c\sqsubseteq\gamma(a)\}$\\
+路径条件 & $\phi=\bigwedge_{e\in\text{path}} cond(e)$\\
+收窄迭代 & $x_{i+1}=x_i\triangle F(x_i)$\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +188,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表（1957–2013）}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,34 +201,54 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1957 & Frances Allen 加入 IBM 研究院 & 进入编译器优化与程序分析研究脉络。\\
+1969 & 数据流分析雏形出现 & 优化器开始系统收集定值、存活等程序信息。\\
+1970 & Allen 发表《Control Flow Analysis》 & 控制流信息作为优化基础被整理成文。\\
+1972 & Allen 与 Cocke 整理优化变换目录 & 按信息依赖对改写规则分类，后世框架的前驱。\\
+1973 & Kildall 发表格上不动点框架（POPL） & 数据流问题统一为格上单调函数的不动点求解。\\
+1976 & King 发表符号执行与程序测试（CACM） & 符号取值与路径条件成为一条独立方法路线。\\
+1977 & Cousot 与 Cousot 发表抽象解释（POPL） & 以伽罗瓦连接固定抽象层与具体层的对应合法性。\\
+1977 & Hecht 出版《Flow Analysis of Computer Programs》 & 框架方程、格与迭代算法进入教材口径。\\
+1978 & Cousot 与 Halbwachs 提出线性不变量发现 & 抽象解释推广到关系数值域。\\
+1981 & Sharir 与 Pnueli 总结过程间两路线 & 调用串克隆与函数式摘要方法定型。\\
+1982 & Jones 与 Muchnick 发表结构化数据形状分析 & 早期用抽象结点刻画数据结构形态的尝试。\\
+1991 & Cytron 等发表 SSA 构造算法（TOPLAS） & 支配边界与 $\phi$ 放置的高效方法确立。\\
+1991 & Wegman 与 Zadeck 提出稀疏条件常量传播 & SSA 形态上按版本链做常量传播的代表工作。\\
+1991 & Shivers 完成高阶语言控制流分析博士论文 & $k$-CFA 上下文抽象思路提出。\\
+1994 & Andersen 发表包含约束指针分析博士论文 & 包含路线指向分析的经典表述。\\
+1995 & Reps、Horwitz、Sagiv 发表可达性过程间分析（POPL） & 精确过程间数据流归约为图可达性问题。\\
+1996 & Steensgaard 发表近线性指向分析（POPL） & 合一约束路线的代表工作。\\
+2001 & O'Hearn、Reynolds、Yang 发表局部推理工作（CSL） & 堆足迹与局部推理框架早期表述。\\
+2002 & Reynolds 发表分离逻辑综述（LICS） & 分离合取与框规则被系统整理。\\
+2002 & Sagiv、Reps、Wilhelm 发表三值逻辑形状分析（TOPLAS） & TVLA 形状推断的抽象解释框架成型。\\
+2005 & 动态符号执行代表性工作出现 & 约束驱动输入生成进入测试生成方向。\\
+2009 & 空间推断一类堆形状自动推断工作发表 & 分离逻辑走向自动堆分析工具谱系。\\
+2013 & 相关工业级静态分析工具以开源形式发布 & 工具落地形态见公开资料，具体版本以官方为准。\\
 \end{longtable}
 
 % @appendix D
 \chapter{二十条常见误解}
 \markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
 
-% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 「静态分析就是把程序跑一遍」：静态分析不执行被分析程序，在抽象值空间做符号推算，与运行观测对象不同。
+  \item 「误报多就是分析器做得差」：误报率取决于方向承诺与域粗细，may 保守工具以不漏报为优先，误报是换方向安全的代价。
+  \item 「结论精确就等于安全」：安全首先取决于方向，方向选错的精确结论仍会误导优化与复核。
+  \item 「基本块就是一行语句」：基本块是顺序语句组，只有跳转边界才切块；逐句成块会丢掉块内顺序确定的收益。
+  \item 「支配者就是循环里常出现的结点」：支配关系由入口到该结点的全部路径决定，与出现频次无关。
+  \item 「调用图在编译开始时就完全确定」：间接调用与虚方法目标依赖指向分析，调用图随事实收窄而更新。
+  \item 「偏序就是任意两元都能比大小」：偏序允许两元不可比，全序才要求任意两元可比。
+  \item 「底元就是取值为零」：底元是偏序最小元，含义随域而定，子集格底元是空集，常量格底元是未定值。
+  \item 「单调函数必须一一对应」：单调性只约束序关系，不要求单射或满射，多对一映射允许存在。
+  \item 「迭代两轮不变就说明答案精确」：不变只说明达到某不动点，精度取决于域与迁移，不动点仍可能是保守上界。
+  \item 「工作列表次序会改变最终结论」：单调条件下次序只影响收敛快慢，不改变最小不动点。
+  \item 「最小不动点是通用默认选择」：lfp 配套前向 may 分析，后向 must 分析取 gfp，选错一端会颠倒口径。
+  \item 「到达定值回答变量当前取值」：它只回答定值来自哪条赋值，取值推断要常量传播或数值域。
+  \item 「活跃变量就是当前用到的变量」：活跃性面向未来，出口处仍会被引用才算活跃，块内刚用过不算。
+  \item 「常量传播发现非常量就无信息可给」：判为 $\top$ 只在符号常量格内不能定唯一值，区间、同余等域仍可给范围。
+  \item 「抽象解释就是区间分析」：区间只是一种数值域，抽象解释是层间对应的一般框架，子集格、指向格都是其实例。
+  \item 「伽罗瓦连接让抽象结论等于具体结论」：连接保证覆盖方向安全，最佳近似仍是域内最精，未必与具体集重合。
+  \item 「指向集相交就必然别名」：相交只是 may 可能别名，must 别名要求指向集相同且覆盖全部路径。
+  \item 「流敏感分析一定比流不敏感好」：敏感结论更精但代价更高，筛查场景粗口径往往更合适。
+  \item 「分离合取就是两个性质同时成立」：分离合取要求堆不相交两分，普通合取才是同一堆并存，两者分界在共享单元。
 \end{enumerate}

@@ -17,14 +17,24 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、停等信道利用率估算。}输入：分组传输时延 $T_t$、单向传播时延 $T_p$。边界：忽略处理与排队时间，信道无差错连续发送；利用率 $U=T_t/(T_t+2T_p)$。代价：公式只给理想上界，重传与排队会进一步压低实际利用率。
+
+\noindent\textbf{二、窗口吞吐与带宽时延积估算。}输入：窗口分组数 $W$、分组长度 $L$、往返时延 RTT、链路带宽 $B$。边界：忽略排队、差错与头部开销，管道未饱和时 $\Theta\approx W L/\mathrm{RTT}$；填满管道所需窗口为 $\mathrm{BDP}=B\cdot\mathrm{RTT}/L$。代价：窗口超过 BDP 后吞吐不再增长，继续加大只增加缓冲。
+
+\noindent\textbf{三、队列拥塞判断。}输入：到达率 $\lambda$、平均等待时间 $W$、服务能力 $\mu$。边界：稳态条件 $\lambda<\mu$，接近 $\mu$ 时等待与队列长度按 Little 定律 $L=\lambda W$ 同步膨胀。代价：观测到丢包已是溢出后的事后信号，时延增长是更早信号。
+
+\noindent\textbf{四、前缀与地址规模估算。}输入：前缀长度 $n$、地址位宽。边界：IPv4 32 位中主机号 $32-n$ 位，可用规模 $2^{32-n}$，再扣除网络号与广播地址；IPv6 128 位按站点、链路、接口多层分配。代价：位宽计算是纯空间上限，不反映实际分配策略与预留损耗。
+
+\noindent\textbf{五、过渡机制适用性判断。}输入：两端协议版本、中间网络支持情况、会话保持需求。边界：双栈要求设备两套协议同时运行，隧道只隔离版本不一致的网段，转换设备负责版本互译并维护映射状态。代价：过渡机制长期存在会演变成必须维护的中间层。
+
+\noindent\textbf{六、可达性与路径核对口径。}输入：前缀、AS 路径通告、本地策略规则。边界：域间协议只承诺可达，不承诺时延与质量；入站路径由对方策略决定，本侧只能通过通告范围与属性施加影响。代价：全局视图不完整，收敛要经过多轮跨机构通告传播。
 
 % @appendix F
 \chapter{参数与对照表}
 \markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
 
 \begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
-\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\caption{参数、位数与典型口径对照}\label{tab:paramF}\\
 \toprule
 \theadrow
 \textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
@@ -37,8 +47,18 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+链路带宽 & 单位 bit/s & 单位时间传输比特数，常用 Mbps、Gbps。\\
+往返时延 RTT & 单位 ms & 分组发出到收到确认的往返时间。\\
+以太网典型 MTU & 1500 字节 & 链路帧载荷典型上限，实际以链路规范为准。\\
+端口号 & 16 位 & 共 $2^{16}=65536$ 个，区分同主机会话。\\
+IPv4 地址 & 32 位 & 空间 $2^{32}$，分前缀与主机号。\\
+IPv6 地址 & 128 位 & 空间 $2^{128}$，8 组十六进制数书写。\\
+MAC 地址 & 48 位 & 链路内物理标识，不编码网络位置。\\
+TCP 序号 & 32 位 & 标识字节流位置，序号空间与窗口配套。\\
+UDP 头部 & 8 字节 & 源宿端口、长度、校验和四项。\\
+IPv6 基础首部 & 40 字节 & 固定长度，可选功能走扩展首部。\\
+停等窗口深度 & 1 & 一次只在途一个分组。\\
+BGP AS 路径 & AS 号序列 & 通告经过的自治系统清单，供环路检查与策略过滤。\\
 \end{longtable}
 
 % @appendix G
@@ -46,7 +66,7 @@
 \markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
 
 \begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
-\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\caption{标准、协议与版本演进对照（年份以公开 RFC 为准）}\label{tab:lineageG}\\
 \toprule
 \theadrow
 \textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
@@ -59,8 +79,19 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1961 & 排队论模型 & 突发共享下的容量与等待分析，支撑分组交换论证。\\
+1969 & ARPANET 与 IMP & 分组跨节点流动，接口报文处理机接入各主机。\\
+1974 & Cerf–Kahn 早期传输框架 & 可靠交付放两端，面向多网络互联。\\
+1980 & UDP（RFC 768） & 无连接短报文传输档位，与 TCP 对照。\\
+1981 & TCP/IP 分离（RFC 791、793） & 转发寻址与可靠控制分层独立演化。\\
+1988 & 拥塞控制进入 TCP & 慢启动、拥塞避免与乘性减窗应对拥塞崩溃。\\
+1993 & CIDR（RFC 1519） & 取消类别边界，前缀聚合缓解路由表膨胀。\\
+1995 & BGP-4（RFC 1771） & 域间按 AS 路径交换可达性，策略优先于跳数。\\
+1998 & IPv6 规范（RFC 2460） & 128 位地址、固定首部与扩展首部框架。\\
+2006 & BGP 现行版（RFC 4271） & 协议状态机、报文与路径属性稳定化。\\
+2012–2013 & 实验性 QUIC & 借 UDP 承载新传输，绕开 TCP 中间盒限制。\\
+2017 & IPv6 现行版（RFC 8200） & 基础规范更新，配套机制另有独立文档。\\
+2021 & QUIC 与 HTTP/3（RFC 9000/9114） & 多流复用、连接标识与加密握手在端上定型。\\
 \end{longtable}
 
 % @appendix H
@@ -69,27 +100,27 @@
 
 % 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：端到端时延由处理、排队、传输 $L/R$ 与传播 $d_{\mathrm{prop}}$ 四类相加；带宽只压缩传输时延，传播时延由距离决定。
+  \item 第 2 章选题：封装向下加头部、解封装向上剥头部；各层只读自身头部，服务访问点标识上层入口，层内实现可替换。
+  \item 第 3 章选题：过长数据报按 MTU 分片、目的端重组；线上字节序统一规定，校验和与 CRC 只能检错不能纠错。
+  \item 第 4 章选题：停等利用率 $U=T_t/(T_t+2T_p)$；传播时延越大等待占比越高，序号与超时负责识别丢失并触发重传。
+  \item 第 5 章选题：稳态吞吐 $\Theta\approx W L/\mathrm{RTT}$；填满管道的窗口对应 BDP，GBN 连带重传、SR 只补缺失片。
+  \item 第 6 章选题：Little 定律 $L=\lambda W$；AIMD 每 RTT 线性加窗、拥塞时减半，多流窗口形成锯齿，公平是同规则让步的稳态。
+  \item 第 7 章选题：地址分网络前缀与主机号，最长前缀匹配决定直连或转发；ARP 在链路内把网络地址解析成 MAC 地址。
+  \item 第 8 章选题：距离矢量只传邻居距离，链路状态洪泛全域拓扑；自治系统内部用 IGP，跨机构用 EGP，收敛后各节点判断一致。
+  \item 第 9 章选题：可靠、时延、公平、复杂度互相制约；端到端原则把只有端上掌握完整上下文的功能放两端，演化靠版本与选项保持兼容。
+  \item 第 10 章选题：排队论刻画到达率接近服务能力时队列与等待同步膨胀；分组交换把小块独立流动，动态共享突发容量。
+  \item 第 11 章选题：序号、确认、超时构成端到端可靠；逐段重传不能推出端到端完整交付，承诺边界写到协议模块层。
+  \item 第 12 章选题：IP 无连接转发、TCP 端到端可靠；无连接带来扩展性，可靠性交给上层，层间接口稳定而层内可替换。
+  \item 第 13 章选题：CSMA/CD 先监听后发送、冲突后退避；网桥按目的 MAC 转发，共享介质负载升高时冲突增多。
+  \item 第 14 章选题：崩溃源于只控接收缓冲、不顾瓶颈队列；慢启动指数探路、阈值之上线性试探，丢包触发乘性收缩。
+  \item 第 15 章选题：类别划分浪费地址又制造分散前缀；CIDR 按前缀长度聚合，聚合要求拓扑连续规划。
+  \item 第 16 章选题：UDP 无连接不维护状态，端口号分用同机会话；NAT 按外部端口把回包转回内部主机，改写端到端地址。
+  \item 第 17 章选题：无线差错率高且动态，链路层局部重传快速补救；移动节点用归属地址作永久标识、转交地址反映位置，绑定更新维持会话。
+  \item 第 18 章选题：BGP 以 AS 路径做路径矢量，可查环路与策略过滤；策略优先于跳数，域间收敛慢、视图不完整，协议只承诺可达。
+  \item 第 19 章选题：IPv6 128 位地址、固定基础首部；双栈两套协议并行，隧道跨版本骨干，NAT64 做版本互译，迁移受存量部署约束。
+  \item 第 20 章选题：QUIC 一条连接多条独立流，单流丢失不阻塞其他流；连接标识支持迁移，可靠要素与 AIMD 拥塞骨架仍沿用既有框架。
+  \item 第 21 章选题：分层、可靠、拥塞、寻址、取舍五组概念放回谱系对照；机制位置可搬动，往返时延、共享容量等物理约束不变。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +129,26 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Kleinrock, L. \emph{Information Flow in Large Communication Nets}. RLE Quarterly Progress Report, 1961.
+  \item Cerf, V. G., Kahn, R. E. A Protocol for Packet Network Intercommunication. \emph{IEEE Transactions on Communications}, 1974.
+  \item Postel, J. (ed.). RFC 791 \emph{Internet Protocol}; RFC 793 \emph{Transmission Control Protocol}; RFC 768 \emph{User Datagram Protocol}. IETF, 1980–1981.
+  \item Saltzer, J. H., Reed, D. P., Clark, D. D. End-To-End Arguments in System Design. \emph{ACM Transactions on Computer Systems}, 1984.
+  \item Jacobson, V. Congestion Avoidance and Control. \emph{ACM SIGCOMM Computer Communication Review}, 1988.
+  \item IETF. RFC 9000 \emph{QUIC}; RFC 9001 \emph{TLS over QUIC}; RFC 9114 \emph{HTTP/3}. 2021.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Rekhter, Y., Li, T., Hares, S. (eds.). RFC 4271 \emph{A Border Gateway Protocol 4 (BGP-4)}. IETF, 2006.
+  \item Deering, S., Hinden, R. (eds.). RFC 8200 \emph{Internet Protocol, Version 6 (IPv6)}. IETF, 2017.
+  \item 互联网协议族的公开演进记录：IETF RFC 系列文档与标准化流程公开报告，条目编号以官方目录为准。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Kurose, J. F., Ross, K. W. \emph{Computer Networking: A Top-Down Approach}. Pearson，最新版。
+  \item Tanenbaum, A. S., Wetherall, D. J. \emph{Computer Networks}. Pearson，最新版。
+  \item Stevens, W. R. \emph{TCP/IP Illustrated}, Vol.~1. Addison-Wesley，卷册版本以馆藏为准。
 \end{itemize}
 
 % @appendix J
@@ -116,7 +156,7 @@
 \markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
 
 \begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
-\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\caption{缩写 / 符号 → 全称与说明}\label{tab:abbrJ}\\
 \toprule
 \theadrow
 \textbf{缩写 / 符号} & \textbf{全称与说明}\\
@@ -129,30 +169,50 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+IP & Internet Protocol，网际协议，负责寻址与无连接转发。\\
+TCP & Transmission Control Protocol，传输控制协议，端到端可靠字节流。\\
+UDP & User Datagram Protocol，用户数据报协议，无连接短报文传输。\\
+ICMP & Internet Control Message Protocol，互联网控制报文协议，差错报告与诊断。\\
+ARP & Address Resolution Protocol，地址解析协议，网络地址到 MAC 地址。\\
+MAC & Media Access Control，介质访问控制，48 比特链路内物理地址。\\
+MTU & Maximum Transmission Unit，最大传输单元，链路帧字节上限。\\
+CIDR & Classless Inter-Domain Routing，无类别域间路由。\\
+NAT & Network Address Translation，网络地址转换。\\
+DNS & Domain Name System，域名系统，名字到地址的解析。\\
+BGP & Border Gateway Protocol，边界网关协议，域间路由协议。\\
+AS & Autonomous System，自治系统，统一管理的网络集合。\\
+IGP & Interior Gateway Protocol，域内路由协议。\\
+EGP & Exterior Gateway Protocol，域间路由协议。\\
+RTT & Round-Trip Time，往返时延。\\
+BDP & Bandwidth-Delay Product，带宽时延积。\\
+AIMD & Additive Increase Multiplicative Decrease，加性增乘性减。\\
+CRC & Cyclic Redundancy Check，循环冗余校验。\\
+PDU & Protocol Data Unit，协议数据单元。\\
+QUIC & 运行于 UDP 之上的现代传输协议框架。\\
+SLAAC & Stateless Address Autoconfiguration，无状态自动配置。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：1986–1988 年的拥塞崩溃}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1980 年代中期互联网流量增长，部分链路队列溢出；早期 TCP 主要按接收缓冲做流量控制，缺乏对网络瓶颈负载的响应；1988 年 Jacobson 把慢启动、拥塞避免与乘性减窗引入 TCP 实现，崩溃后吞吐逐步恢复稳定。
+  \item 根因：发送方只保护接收方缓冲，不顾瓶颈队列占用；丢包发生在队列溢出之后，反应滞后。结构性原因是缺少依据网络负载调节窗口的机制。
+  \item 可迁移教训：共享资源的占用要以资源负载为信号，不能只看接收方承受能力；事后丢包信号滞后，更早的时延增长应纳入观测。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：IPv4 地址耗尽与三代过渡安排}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1981 年 IPv4 采用 32 位地址；1990 年代类别划分造成浪费，CIDR（1993）按前缀聚合提高利用率；私有地址与 NAT（1994）在边界复用公网地址；IPv6 草案 1995 年出现，正式规范 1998 年发布，现行版本 2017 年；双栈、隧道与转换机制长期承担迁移衔接。
+  \item 根因：32 位空间上限无法靠内部划分改变；过渡手段延缓耗尽而不扩大空间。结构性原因是存量设备、应用与解析系统绑定 IPv4 配置，换代必须逐环节跟进。
+  \item 可迁移教训：空间类资源耗尽时，复用与转换只能延缓，根因替代要等配套生态同步更新；过渡机制可能长期存在，必须按永久中间层的成本维护。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：TCP 中间盒僵化与 QUIC 转向 UDP}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：TCP 普及后，路径上的防火墙、代理与转换设备解析 TCP 选项，陌生字段可能被截断或丢弃；新传输机制难以端到端铺开；2012–2013 年实验性方案在 UDP 之上重建可靠与多流机制；2021 年 QUIC 传输、其上 TLS 与 HTTP/3 以 RFC 9000、RFC 9001、RFC 9114 定型。
+  \item 根因：协议改动要迁就沿途旧设备的兼容假设，选项扩展被中间实现拖住；字节流单通道排序使一条丢失波及同连接后续数据。结构性原因是 TCP 状态与选项被路径设备深度依赖。
+  \item 可迁移教训：广泛部署的协议会积累兼容包袱，新组织方式可以换到新载体上；但可靠、拥塞控制等基本要素不会因换载体消失，物理约束仍然有效。
 \end{itemize}

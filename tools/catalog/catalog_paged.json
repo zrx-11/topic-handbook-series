@@ -86572,12 +86572,5453 @@
       ],
       "chapters": [],
       "pdf_ready": true
+    },
+    {
+      "no": "78",
+      "group": "正编",
+      "slug": "dynsys-book",
+      "name": "动力系统",
+      "category": "数学与形式",
+      "pdf": "./pdf/dynsys-book.pdf",
+      "positioning": "一部关于迭代、分岔与混沌的手册",
+      "pages": 99,
+      "bookmarks": 209,
+      "parts": [
+        {
+          "title": "第I 部 第一部　概念与工具",
+          "page": 7,
+          "chapters": [
+            {
+              "title": "第一章  映射与迭代：把演化写成一个函数",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 状态空间与演化规则",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 轨道与迭代序列",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 离散系统与连续系统的两条写法",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：两个一维迭代的前若干步",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：定义域、可逆性与退化情形",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 三个常见误解",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 五道小练习",
+                  "page": 10,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  不动点与线性稳定性",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 不动点与周期点",
+                  "page": 11,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 乘子与导数判据",
+                  "page": 11,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 吸引与排斥的几何图像",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：logistic 映射的两个不动点",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：非双曲退化与局部全局之别",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 三个常见误解",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 五道小练习",
+                  "page": 13,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  流：连续时间与向量场",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 常微分方程与流",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 一维流的轨道与平衡点",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 解的存在唯一与相图绘制",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：连续 logistic 模型的平衡点",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：爆破解、非 Lipschitz 与高维局限",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 三个常见误解",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 五道小练习",
+                  "page": 17,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  相空间与不变集",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 相空间与轨道族",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 不变集与极限集",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3  极限集、鞍点与连接轨",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：阻尼振子的相图与极限集",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：非紧致空间、逃逸轨道与极限集的存在性",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 三个常见误解",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 五道小练习",
+                  "page": 20,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  稳定性分级：Lyapunov 函数",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 Lyapunov 稳定与渐近稳定",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 Lyapunov 函数与不变集定理",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 稳定性与吸引性的差别",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：阻尼振子的能量函数",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：逆定理、函数构造与适用边界",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 三个常见误解",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 五道小练习",
+                  "page": 23,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  分岔入门：不动点如何失稳",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 参数族与分岔点",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 一维标量分岔的三种原型",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 分岔图与稳定分支",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：鞍结分岔的平衡点计数",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：退化分岔、高维边界与参数方向",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 三个常见误解",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 五道小练习",
+                  "page": 26,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  周期轨道与极限环",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 周期轨道与 Poincaré 映射",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 极限环及其稳定性",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 Hopf 分岔：平衡点长出周期轨",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：极坐标 Hopf 原型与 Van der Pol 振子",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：Floquet 理论、周期轨分岔与全局回归",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 三个常见误解",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 五道小练习",
+                  "page": 29,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  敏感依赖与 Lyapunov 指数",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 初值接近与轨道分离",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 Lyapunov 指数：平均分离率",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 数值估计的口径与误差",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：logistic 映射两参数下的指数估计",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：指数为正的边界、零指数与高维情形",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 三个常见误解",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 五道小练习",
+                  "page": 32,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 A  术语表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 B  公式与记法速查",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 C  人物与事件年表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 D  二十条常见误解",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        },
+        {
+          "title": "第II 部 第二部　谱系与判断",
+          "page": 43,
+          "chapters": [
+            {
+              "title": "第一章  1885：Poincaré 与定性理论的转向",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 常微分方程的定性问题",
+                  "page": 44,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 相平面与轨道几何",
+                  "page": 44,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 从求积到研究长期行为",
+                  "page": 45,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：二维线性系统的平衡点分类",
+                  "page": 45,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：定性结论的局部性与证明工具",
+                  "page": 45,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 史料注：三处细节",
+                  "page": 46,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 格局判断",
+                  "page": 46,
+                  "match": "title"
+                },
+                {
+                  "title": "1.8 三个常见误解",
+                  "page": 46,
+                  "match": "title"
+                },
+                {
+                  "title": "1.9 五道小练习",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.10 在本册里的落点",
+                  "page": 47,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  1890：三体问题与不可积性",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 两体可解与三体受阻",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 碰撞、正则化与轨道复杂性",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 不可积的早期证据",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：受限三体模型的轨道计数",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：不可积不等于随机，级数与近似的代价",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 史料注：三处细节",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 格局判断",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 三个常见误解",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "2.9 五道小练习",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "2.10 在本册里的落点",
+                  "page": 51,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  1912–1931：遍历概念与 Birkhoff 定理",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 保测变换与不变测度",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 时间平均与空间平均",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 遍历定理及其前史",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：圆周旋转的遍历性与平均",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：测度选择、零测例外与遍历分解",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 史料注：三处细节",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 格局判断",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 三个常见误解",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "3.9 五道小练习",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.10 在本册里的落点",
+                  "page": 55,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  一维映射：logistic 映射的轨道",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 映射族与参数区间",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 数值轨道与不动点分支",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 区间映射的不变性",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：三个参数下的轨道记录",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：参数边界、临界点与数值假象",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 史料注：三处细节",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 格局判断",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 三个常见误解",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "4.9 五道小练习",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "4.10 在本册里的落点",
+                  "page": 59,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  1975：倍周期分岔与 Feigenbaum 普适性",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 周期倍增序列",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 标度律与普适常数",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 普适性的边界",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：倍增位置与间隔比值",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：重整化论证、实验对照与常数精度",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 史料注：三处细节",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 格局判断",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 三个常见误解",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.9 五道小练习",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.10 在本册里的落点",
+                  "page": 63,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  1963：Lorenz 三方程与确定性混沌",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 大气对流模型与三个方程",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 吸引子几何与初值敏感",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 数值发现与可复现性",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：标准参数下的平衡点与轨道去向",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：模型截断、参数分区与数值积分限制",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 史料注：三处细节",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 格局判断",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 三个常见误解",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "6.9 五道小练习",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.10 在本册里的落点",
+                  "page": 67,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  1967：Smale 马蹄与混沌的拓扑刻画",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 马蹄映射的构造",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 双曲结构与不变集",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 极限环传统与马蹄之间",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：符号序列与周期点计数",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：横截相交的条件、模型理想化与识别难度",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 史料注：三处细节",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 格局判断",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 三个常见误解",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.9 五道小练习",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.10 在本册里的落点",
+                  "page": 71,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  拓扑熵：混乱程度的度量",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 轨道分离与覆盖数增长",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 拓扑熵定义与周期点计数",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 熵作为复杂度标尺",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：符号移位与 logistic r=4 的熵",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：熵的计算口径、测度对照与高维局限",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 史料注：三处细节",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 格局判断",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 三个常见误解",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.9 五道小练习",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.10 在本册里的落点",
+                  "page": 75,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  遍历与混合：统计意义下的秩序",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 不变测度与遍历性",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 弱混合与强混合",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 相关衰减与不变测度构造",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：移位与旋转的混合对照",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：测度选择、衰减速度与非遍历系统分解",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 史料注：三处细节",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 格局判断",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.8 三个常见误解",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.9 五道小练习",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.10 在本册里的落点",
+                  "page": 79,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十章  分形吸引子与维数",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "10.1 奇怪吸引子的几何",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "10.2 盒维数与 Hausdorff 维数",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "10.3 维数作为吸引子指标",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "10.4 算例：Cantor 集与两个吸引子维数参照",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "10.5 深入：维数算法口径、测度维数与猜想边界",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "10.6 史料注：三处细节",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.7 格局判断",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.8 三个常见误解",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.9 五道小练习",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.10 在本册里的落点",
+                  "page": 83,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十一章  可预测性的边界：误差与预报时限",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "11.1 初值误差的放大",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "11.2 模型误差、观测误差与数值噪声",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "11.3 预报时限与可预测性分层",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "11.4 算例：指数给定下的时限估算",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "11.5 深入：模型误差上限、观测稀疏与长期统计",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "11.6 史料注：三处细节",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.7 格局判断",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.8 三个常见误解",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.9 五道小练习",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.10 在本册里的落点",
+                  "page": 87,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十二章  应用边界与未决问题",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "12.1 模型外推的适用范围",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "12.2 仍未决的问题",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "12.3 跨学科应用的记录口径",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "12.4 算例：两个标准模型的口径对照",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "12.5 深入：退化情形、证据代价与可观测边界",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "12.6 史料注：三处细节",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "12.7 格局判断",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "12.8 三个常见误解",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "12.9 五道小练习",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "12.10 在本册里的落点",
+                  "page": 91,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 E  方法与估算",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 F  参数与对照表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 G  进程与谱系对照",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 H  练习答案选",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 I  参考文献与延伸阅读",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 J  缩写与符号索引",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "chapters": [],
+      "pdf_ready": true
+    },
+    {
+      "no": "79",
+      "group": "正编",
+      "slug": "netproto-book",
+      "name": "网络协议",
+      "category": "计算与机器",
+      "pdf": "./pdf/netproto-book.pdf",
+      "positioning": "一部关于分层、可靠传输与路由的手册",
+      "pages": 102,
+      "bookmarks": 217,
+      "parts": [
+        {
+          "title": "第I 部 第一部　概念与工具",
+          "page": 7,
+          "chapters": [
+            {
+              "title": "第一章  网络与协议：让互不相识的机器交换字节",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 什么是协议：从约定到可互操作",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 分组交换与电路交换",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 服务模型：带宽、时延与丢包",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：一条百兆链路上的分组时延",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：时延模型的边界与退化情形",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 三个常见误解",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 五道小练习",
+                  "page": 10,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  分层与封装：协议栈如何把承诺交出去",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 为什么分层：每层只承诺一件事",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 封装与解封装：协议数据单元",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 层间接口与服务访问点",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：一个请求在协议栈里包了几层头部",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：分层的代价与不严格分层的情形",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 三个常见误解",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 五道小练习",
+                  "page": 14,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  分组与字节：头部、分片与字节排列",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 分组结构：头部与载荷",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 最大传输单元与分片",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 字节序与差错校验",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：一个 4000 字节数据报的分片",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：分片发生在哪一端、校验覆盖到哪里",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 三个常见误解",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 五道小练习",
+                  "page": 17,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  可靠传输：在不可靠信道上造出字节流",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 不可靠信道与差错检测",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 确认、超时与序号",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 停等协议及其效率",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：停等协议在两条链路上的利用率",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：序号空间、定时器与确认语义",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 三个常见误解",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 五道小练习",
+                  "page": 20,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  滑动窗口：在往返时延里把管道填满",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 窗口与流水化",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 吞吐与带宽时延积",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 回退 N 与选择重传",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：窗口大小决定一条百兆链路的实际吞吐",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：窗口边界、序号空间与乱序缓冲",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 三个常见误解",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 五道小练习",
+                  "page": 24,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  拥塞控制：多流共享一条瓶颈链路",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 拥塞从哪里来：队列与丢包",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 AIMD 与拥塞窗口演化",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 慢启动、拥塞避免与公平性",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：十条流共享百兆瓶颈的窗口演化",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：信号滞后、缓冲膨胀与协助式控制",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 三个常见误解",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 五道小练习",
+                  "page": 27,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  寻址：给每台机器一个可路由的名字",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 地址是分层的名字",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 IPv4、掩码与前缀划分",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 物理地址与地址解析",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：从 CIDR 前缀判断网段与可用规模",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：地址标识与定位的张力、解析缓存的边界",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 三个常见误解",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 五道小练习",
+                  "page": 31,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  路由：分组在网络里怎么走",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 路由表与最长前缀匹配",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 距离矢量与链路状态",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 自治系统与域间路由",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：最长前缀匹配与距离矢量跳数",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：环路风险、全局视图与策略边界",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 三个常见误解",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 五道小练习",
+                  "page": 34,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  协议设计的取舍：可靠、时延、公平与复杂度",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 取舍维度：可靠、时延、公平、复杂度",
+                  "page": 35,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 端到端原则：状态放在哪一层",
+                  "page": 35,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 协议演化：向后兼容与迁移",
+                  "page": 36,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：两类应用对可靠与时延的不同取舍",
+                  "page": 36,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：端到端原则的例外与状态代价",
+                  "page": 36,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 三个常见误解",
+                  "page": 37,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 五道小练习",
+                  "page": 37,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 A  术语表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 B  公式与记法速查",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 C  人物与事件年表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 D  二十条常见误解",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        },
+        {
+          "title": "第II 部 第二部　谱系与判断",
+          "page": 46,
+          "chapters": [
+            {
+              "title": "第一章  1961–1969：排队论与分组交换的起点",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 Kleinrock 的排队模型",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 ARPANET 与接口报文处理机",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 分组交换改变了什么",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：负载上升时排队等待的变化",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：模型假设与早期网络的边界",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 史料注：三处细节",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 格局判断",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.8 三个常见误解",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.9 五道小练习",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.10 在本册里的落点",
+                  "page": 50,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  1974：Cerf–Kahn 与端到端控制",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 两个主机之间的可靠连接",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 端到端原则",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 协议对上层的承诺",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：跨网路径上的一段丢失由谁补救",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：原则的适用条件与早期协议的未决项",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 史料注：三处细节",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 格局判断",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 三个常见误解",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.9 五道小练习",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.10 在本册里的落点",
+                  "page": 54,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  1981：TCP/IP 分离与协议栈定型",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 控制与转发分开：IP 与 TCP",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 无连接数据报",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 分层定型后的接口",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：同一 IP 之上的两类传输服务",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：分离的代价与接口稳定的刚性",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 史料注：三处细节",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 格局判断",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 三个常见误解",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.9 五道小练习",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "3.10 在本册里的落点",
+                  "page": 58,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  1980 年代：以太网与共享介质局域网",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 局域网与共享电缆",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 CSMA/CD 与冲突",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 MAC 地址与网桥",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：共享以太网上的冲突概率与平分带宽",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：冲突检测的物理前提与网桥边界",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 史料注：三处细节",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 格局判断",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 三个常见误解",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.9 五道小练习",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.10 在本册里的落点",
+                  "page": 62,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  1988：拥塞崩溃与 Jacobson 拥塞控制",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 1986–1988 的拥塞崩溃",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 慢启动与拥塞避免进入协议",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 AIMD 锯齿与公平",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：拥塞窗口在一次丢包前后的演化",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：信号滞后、变体分支与协助式反馈",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 史料注：三处细节",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 格局判断",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 三个常见误解",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.9 五道小练习",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.10 在本册里的落点",
+                  "page": 66,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  1993：CIDR 与路由表膨胀",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 地址耗尽与路由表增长",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 子网划分与无类别聚合",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 域间路由与 BGP",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：路由聚合压缩核心表项",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：聚合粒度、策略前缀与 IPv4 上限",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 史料注：三处细节",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 格局判断",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 三个常见误解",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.9 五道小练习",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.10 在本册里的落点",
+                  "page": 70,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  1990 年代：UDP、端口与网络地址转换",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 无连接传输与端口",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 应用协议与名字解析",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 NAT 与私有地址",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：NAT 设备上的会话映射表",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：NAT 穿越、UDP 可靠性与解析缓存边界",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 史料注：三处细节",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 格局判断",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 三个常见误解",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.9 五道小练习",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.10 在本册里的落点",
+                  "page": 74,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  2000 年代：无线链路与移动性",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 无线链路的差错特性",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 链路重传与端到端重传之争",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 移动节点的寻址",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：一次无线帧丢失的两层补救",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：无线接入竞争、切换丢包与移动协议边界",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 史料注：三处细节",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 格局判断",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 三个常见误解",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.9 五道小练习",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.10 在本册里的落点",
+                  "page": 77,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  1990 年代末：域间路由、BGP 与策略边界",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 域内路由与域间路由的分工",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 BGP 与路径矢量",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 策略优先与收敛代价",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：一个多归属 AS 的两条上游路径",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：策略表达、抖动与域间路由的边界",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 史料注：三处细节",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 格局判断",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.8 三个常见误解",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.9 五道小练习",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "9.10 在本册里的落点",
+                  "page": 82,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十章  IPv6：地址空间的长期替代与迁移",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "10.1 128 位地址与报文结构",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.2 双栈、隧道与协议转换",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.3 迁移受存量部署约束",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.4 算例：两代地址空间与一条双栈报文",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.5 深入：分片变化、自动配置边界与迁移遗留",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.6 史料注：三处细节",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.7 格局判断",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.8 三个常见误解",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.9 五道小练习",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "10.10 在本册里的落点",
+                  "page": 86,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十一章  2013–2021：QUIC 把可靠传输搬到 UDP 之上",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "11.1 TCP 之上的僵化与队头阻塞",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.2 QUIC 的流、连接标识与握手",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.3 可靠与拥塞控制沿用既有框架",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.4 算例：一条连接上三条流的丢失影响",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.5 深入：中间盒适配、加密可见性与部署边界",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.6 史料注：三处细节",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.7 格局判断",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.8 三个常见误解",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.9 五道小练习",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "11.10 在本册里的落点",
+                  "page": 90,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十二章  2020 年代截点：协议体系的当代边界与回看",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "12.1 截至截点可观测的部署状态",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "12.2 五组概念放回谱系对照",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "12.3 本册未覆盖的边界",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "12.4 算例：一次现代会话按本册概念拆解",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "12.5 深入：本册模型的简化与适用范围",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "12.6 史料注：三处细节",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "12.7 格局判断",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "12.8 三个常见误解",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "12.9 五道小练习",
+                  "page": 94,
+                  "match": "title"
+                },
+                {
+                  "title": "12.10 在本册里的落点",
+                  "page": 94,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 E  方法与估算",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 F  参数与对照表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 G  进程与谱系对照",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 H  练习答案选",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 I  参考文献与延伸阅读",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 J  缩写与符号索引",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "chapters": [],
+      "pdf_ready": true
+    },
+    {
+      "no": "80",
+      "group": "正编",
+      "slug": "dbsys-book",
+      "name": "数据库系统",
+      "category": "计算与机器",
+      "pdf": "./pdf/dbsys-book.pdf",
+      "positioning": "一部关于事务、索引与查询优化的手册",
+      "pages": 106,
+      "bookmarks": 216,
+      "parts": [
+        {
+          "title": "第I 部 第一部　概念与工具",
+          "page": 7,
+          "chapters": [
+            {
+              "title": "第一章  关系模型与数据组织",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 关系、元组与属性",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 键：候选键、主键与外键",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 关系代数的基本算子",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：学生、选课与课程三关系",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：集合语义的退化情形与代价",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 三个常见误解",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 五道小练习",
+                  "page": 11,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  关系代数与 SQL 查询",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 选择、投影与重命名",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 连接：等值连接、自然连接与外连接",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 查询表达式树与 SQL 对应",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 空值与三值逻辑",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 算例：一条选课查询的代数翻译与规模",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 深入：算子的退化情形与等价边界",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 三个常见误解",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 五道小练习",
+                  "page": 15,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  事务与 ACID",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 事务的边界与状态",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 原子性与持久性",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 一致性：约束的可执行表达",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 提交与中止：写操作的可见性",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 算例：两账户转账事务的步骤与故障点",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 深入：边界长短、只读事务与承诺范围",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 三个常见误解",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 五道小练习",
+                  "page": 19,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  并发控制与隔离级别",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 封锁与两阶段锁",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 可串行化判定",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 隔离级别与异常对照",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 多版本与乐观并发的位置",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 算例：两个事务在四个级别下的读数",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 深入：死锁、版本回收与级别边界",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 三个常见误解",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 五道小练习",
+                  "page": 23,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  索引结构",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 索引的角色与代价",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 B+ 树组织与高度",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 哈希索引与有序索引的分工",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 聚簇索引、覆盖索引与写入代价",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 算例：百万元组关系的索引路径估算",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 深入：退化情形、分裂传播与索引失效",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 三个常见误解",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 五道小练习",
+                  "page": 26,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  查询优化与连接代价",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 选择率与基数估计",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 连接算法与 I/O 代价",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 基于代价的优化与计划空间",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 统计信息与估算误差",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 算例：两表连接的基数与三类算法页数",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 深入：假设失效、空间爆炸与次优计划",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 三个常见误解",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 五道小练习",
+                  "page": 31,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  日志与恢复",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 写前日志与 LSN",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 redo 与 undo",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 检查点与重启恢复流程",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 恢复的边界：事务故障与介质故障",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 算例：检查点后的一次重启恢复",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 深入：日志回收、长事务与顺序倒挂",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 三个常见误解",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 五道小练习",
+                  "page": 34,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  完整性约束",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 域、实体与参照完整性",
+                  "page": 36,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 约束的声明与触发时机",
+                  "page": 36,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 断言、触发器与派生规则",
+                  "page": 36,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 约束违背的处置与代价",
+                  "page": 37,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 算例：订单与明细的约束组合",
+                  "page": 37,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 深入：延迟检查、触发链与可空外键",
+                  "page": 38,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 三个常见误解",
+                  "page": 38,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 五道小练习",
+                  "page": 38,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 A  术语表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 B  公式与记法速查",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 C  人物与事件年表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 D  二十条常见误解",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        },
+        {
+          "title": "第II 部 第二部　谱系与判断",
+          "page": 49,
+          "chapters": [
+            {
+              "title": "第一章  1970：Codd 与关系模型",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 论文要解决的数据依赖问题",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 关系演算与关系代数两套语言",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 关系模型在当时的约束与代价",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：导航路径与集合查询的对照",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：框架与实现的年代差",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 史料注：三处细节",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 格局判断",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "1.8 三个常见误解",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "1.9 五道小练习",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "1.10 在本册里的落点",
+                  "page": 53,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  1972：B 树与索引组织",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 有序检索的平衡要求",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 B 树的分裂、合并与扇出",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 从 B 树到 B+ 树的工程选择",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：分叉因子与树高的对照",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：退化、溢出与结构选择边界",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 史料注：三处细节",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 格局判断",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 三个常见误解",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "2.9 五道小练习",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "2.10 在本册里的落点",
+                  "page": 57,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  1976—1979：System R 与基于代价的优化",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 System R 的分层与原型目标",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 目录统计与代价模型",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 连接顺序与计划空间搜索",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：三表查询的计划代价对照",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：框架的继承与失真的边界",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 史料注：三处细节",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 格局判断",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 三个常见误解",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "3.9 五道小练习",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "3.10 在本册里的落点",
+                  "page": 61,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  1983：ACID 与事务处理提法",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 原子性与隔离性的命名脉络",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 事务处理系统的工程脉络",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 ACID 之外的折中谱系",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：一笔转账在四条性质上的分解",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：性质交叉处的模糊地带",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 史料注：三处细节",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 格局判断",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 三个常见误解",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "4.9 五道小练习",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "4.10 在本册里的落点",
+                  "page": 65,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  1992：ARIES 恢复算法",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 恢复问题的重述",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 日志顺序与洗盘策略",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 分析、重做、撤销三次扫表",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：一次崩溃后的三段恢复",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：幂等、部分回滚与日志回收",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 史料注：三处细节",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 格局判断",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 三个常见误解",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "5.9 五道小练习",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "5.10 在本册里的落点",
+                  "page": 69,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  并发控制谱系：封锁、时间戳与 MVCC",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 两阶段锁之后的判定问题",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 时间戳排序与乐观控制",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 多版本并发控制的位置",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：同一冲突在三条路线上的处置",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：路线混合与代价边界",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 史料注：三处细节",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 格局判断",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 三个常见误解",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "6.9 五道小练习",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "6.10 在本册里的落点",
+                  "page": 73,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  函数依赖与规范化谱系",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 函数依赖与键的依赖口径",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 范式谱系：1NF 到 BCNF",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 多值依赖与更高级范式的位置",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：教学关系的依赖与分步拆分",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：范式选择、反规范化与实例边界",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 史料注：三处细节",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 格局判断",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 三个常见误解",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "7.9 五道小练习",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "7.10 在本册里的落点",
+                  "page": 77,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  复制与一致性边界",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 副本与复制的角色",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 同步复制与异步复制",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 一致性级别与副本延迟的异常",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：下单后刷新看到旧库存",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：故障切换、冲突与分区取舍",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 史料注：三处细节",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 格局判断",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 三个常见误解",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "8.9 五道小练习",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "8.10 在本册里的落点",
+                  "page": 82,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  分布式事务与提交协议",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 跨节点事务的提交问题",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 两阶段提交：准备与提交",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 三阶段提交与阻塞边界",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：跨两个账户节点的转账决议",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：决议恢复、超时与协议边界",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 史料注：三处细节",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 格局判断",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "9.8 三个常见误解",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "9.9 五道小练习",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "9.10 在本册里的落点",
+                  "page": 86,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十章  2006：Bigtable 与大规模结构化存储",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "10.1 大规模结构化数据的存储背景",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "10.2 数据模型：表、行键、列族与 Tablet",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "10.3 底层依赖与写入路径",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "10.4 算例：一张网页索引表的分片与版本读取",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "10.5 深入：模型取舍、压实代价与适用边界",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "10.6 史料注：三处细节",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "10.7 格局判断",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "10.8 三个常见误解",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "10.9 五道小练习",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "10.10 在本册里的落点",
+                  "page": 90,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十一章  2012：Spanner 与全球分布式一致性",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "11.1 跨全球分布的一致性难题",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "11.2 TrueTime 与版本时间口径",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "11.3 分片副本组与外部一致性事务",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "11.4 算例：跨两地账户的转账时间戳安排",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "11.5 深入：等待代价、副本放置与能力边界",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "11.6 史料注：三处细节",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "11.7 格局判断",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "11.8 三个常见误解",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "11.9 五道小练习",
+                  "page": 94,
+                  "match": "title"
+                },
+                {
+                  "title": "11.10 在本册里的落点",
+                  "page": 94,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十二章  OLTP、分析负载与 HTAP",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "12.1 两类负载的口径分化",
+                  "page": 95,
+                  "match": "title"
+                },
+                {
+                  "title": "12.2 行存与列存、查询口径",
+                  "page": 95,
+                  "match": "title"
+                },
+                {
+                  "title": "12.3 混合负载与 HTAP 的位置",
+                  "page": 96,
+                  "match": "title"
+                },
+                {
+                  "title": "12.4 算例：销售明细在两类负载下的读取口径",
+                  "page": 96,
+                  "match": "title"
+                },
+                {
+                  "title": "12.5 深入：分层时延、写入组织与混合边界",
+                  "page": 96,
+                  "match": "title"
+                },
+                {
+                  "title": "12.6 史料注：三处细节",
+                  "page": 97,
+                  "match": "title"
+                },
+                {
+                  "title": "12.7 格局判断",
+                  "page": 97,
+                  "match": "title"
+                },
+                {
+                  "title": "12.8 三个常见误解",
+                  "page": 97,
+                  "match": "title"
+                },
+                {
+                  "title": "12.9 五道小练习",
+                  "page": 98,
+                  "match": "title"
+                },
+                {
+                  "title": "12.10 在本册里的落点",
+                  "page": 98,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 E  方法与估算",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 F  参数与对照表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 G  进程与谱系对照",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 H  练习答案选",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 I  参考文献与延伸阅读",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 J  缩写与符号索引",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "chapters": [],
+      "pdf_ready": true
+    },
+    {
+      "no": "81",
+      "group": "正编",
+      "slug": "se-book",
+      "name": "软件工程",
+      "category": "计算与机器",
+      "pdf": "./pdf/se-book.pdf",
+      "positioning": "一部关于需求、模块化与演化的手册",
+      "pages": 98,
+      "bookmarks": 211,
+      "parts": [
+        {
+          "title": "第I 部 第一部　概念与工具",
+          "page": 7,
+          "chapters": [
+            {
+              "title": "第一章  程序与产品：软件工程要处理的额外代价",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 从程序到产品：多出来的成本",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 工程约束：人、时间、需求与折旧",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 本册的分工：组织与代价的视角",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：一段排序函数从习题到产品的成本",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：程序概念为什么不能覆盖产品现实",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 三个常见误解",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 五道小练习",
+                  "page": 10,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  需求与规格：从模糊意图到可验收的陈述",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 需求的层级：用户需要与可验收陈述",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 规格作为契约：可检验、可追溯",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 需求变更与不确定性管理",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：把一份业务愿望翻成可验收规格",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：规格能写到多细，以及过细的代价",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 三个常见误解",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 五道小练习",
+                  "page": 14,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  模块、接口与耦合：把系统切开的代价",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 分解与模块：信息隐藏",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 接口与契约：调用方与提供方的约定",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 耦合的种类与度量：内聚与耦合",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：一个订单模块的两种切法",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：分解方案的边界与退化情形",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 三个常见误解",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 五道小练习",
+                  "page": 17,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  代码评审与审查：人的检查为什么不可省",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 正式检查与轻量评审",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 评审发现缺陷的分布",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 评审的组织成本与边界",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：一段核心计费逻辑的评审安排",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：评审能发现什么，不能发现什么",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 三个常见误解",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 五道小练习",
+                  "page": 21,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  测试：缺陷暴露、覆盖率与漏检来源",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 测试与验证：暴露缺陷而非证明无错",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 覆盖准则：语句、分支与边界值",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 测试层级与漏检来源",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：一段折扣计算函数的用例设计",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：覆盖率数字的上限与误用",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 三个常见误解",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 五道小练习",
+                  "page": 24,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  缺陷度量：密度、发现率与剩余风险",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 缺陷密度与缺陷发现率",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 剩余缺陷与风险外推",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 度量的误用：数字背后的口径",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：两个模块的缺陷密度对照",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：度量能回答什么，不能回答什么",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 三个常见误解",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 五道小练习",
+                  "page": 27,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  进度与估算：人月、偏差分布与估算边界",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 工作量模型与人月规律",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 估算偏差的分布与来源",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 估算的边界与重新校准",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：一个中型模块的三档估算",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：为什么模型参数在新环境里失灵",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 三个常见误解",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 五道小练习",
+                  "page": 30,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  团队结构与康威定律：组织决定形状",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 康威定律：组织沟通结构反映在产品上",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 协作界面：边界、交接与责任归属",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 团队规模、沟通成本与沟通带宽",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：两个团队与一条订单接口的接缝",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：组织调整的边界与退化情形",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 三个常见误解",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 五道小练习",
+                  "page": 33,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  演化与维护：变更为什么比新建更贵",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 维护的种类与演化成本",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 技术债与变更阻力",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 长期演化中的稳定性与重构",
+                  "page": 35,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：一个增长多年的报表模块的债务盘点",
+                  "page": 35,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：重构与重写的边界",
+                  "page": 36,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 三个常见误解",
+                  "page": 36,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 五道小练习",
+                  "page": 36,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 A  术语表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 B  公式与记法速查",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 C  人物与事件年表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 D  二十条常见误解",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        },
+        {
+          "title": "第II 部 第二部　谱系与判断",
+          "page": 46,
+          "chapters": [
+            {
+              "title": "第一章  1968：NATO 会议与软件危机的命名",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 软件危机：复杂度超过人手控制",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 1968 Garmisch 会议：工程话语进入软件",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 危机叙事留下的长期问题",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：1960 年代一个大型项目的失控清单",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：会议主张与可验证结论之间的距离",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 史料注：三处细节",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 格局判断",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.8 三个常见误解",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.9 五道小练习",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "1.10 在本册里的落点",
+                  "page": 50,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  1970：Royce 瀑布与阶段化过程",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 阶段门：把开发切成顺序阶段",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 Royce 原文与后来的简化",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 瀑布模型的约束与遗留",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：一个按阶段门推进的定制系统",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：阶段文档的同步代价与退化形态",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 史料注：三处细节",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 格局判断",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 三个常见误解",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.9 五道小练习",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "2.10 在本册里的落点",
+                  "page": 54,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  1975：Brooks《人月神话》与规模约束",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 人月神话：人力与时间不可互换",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 规模增长的结构约束：沟通与分解",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 Brooks 论断在后世的检验与边界",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：延期项目的加人决策对照",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：规模论断的适用条件与反例边界",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 史料注：三处细节",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 格局判断",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 三个常见误解",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.9 五道小练习",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "3.10 在本册里的落点",
+                  "page": 58,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  1987：Boehm 螺旋模型与风险驱动",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 螺旋模型：迭代循环与风险分析",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 风险驱动：先处理不确定性最大的部分",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 与瀑布、迭代模型的承接",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：一个含技术未知的新项目的头两圈",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：风险循环的成本与适用边界",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 史料注：三处细节",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 格局判断",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 三个常见误解",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.9 五道小练习",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "4.10 在本册里的落点",
+                  "page": 62,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  1980 年代：结构化方法、评审与质量制度化",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 结构化分析与设计：分解的书面化",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 评审与检查方法的制度化",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 质量保证：过程产物与检查记录",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：一个中型项目的评审与文档安排",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：方法产物与代码脱节的边界",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 史料注：三处细节",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 格局判断",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 三个常见误解",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.9 五道小练习",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.10 在本册里的落点",
+                  "page": 66,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  1990 年代：面向对象、复用与接口契约",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 面向对象：对象、类与封装边界",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 软件复用：组件、库与复用代价",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 接口契约与建模语言的成形",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：是否复用一个开源报表组件",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：面向对象与复用的边界",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 史料注：三处细节",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 格局判断",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 三个常见误解",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.9 五道小练习",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.10 在本册里的落点",
+                  "page": 70,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  1999：极限编程与轻量过程实践",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 极限编程：短周期反馈与工程实践",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 结对、测试先行与小版本",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 轻量过程的适用条件与争议",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：一个小产品团队的 XP 节奏安排",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：实践移植的失效边界",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 史料注：三处细节",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 格局判断",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 三个常见误解",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.9 五道小练习",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.10 在本册里的落点",
+                  "page": 74,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  2001：敏捷宣言与迭代交付共识",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 敏捷宣言：四个价值与十二条原则",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 迭代交付：短周期可工作软件",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 共识的边界：方法裁剪与反模式",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：一个产品团队的双周迭代安排",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：价值排序在强约束场景的边界",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 史料注：三处细节",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 格局判断",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 三个常见误解",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.9 五道小练习",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.10 在本册里的落点",
+                  "page": 78,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  2000 年代：持续集成、开源协作与度量实践",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 持续集成：主干频密合入与自动验证",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 开源协作：分布式贡献与维护节奏",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 度量实践：过程指标与公开数据",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：一个多人仓库的集成与评审安排",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：自动化前置的依赖与边界",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 史料注：三处细节",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 格局判断",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.8 三个常见误解",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.9 五道小练习",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.10 在本册里的落点",
+                  "page": 82,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十章  2010 年代至 2020 年代：DevOps、平台工程与已观测事实",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "10.1 DevOps：开发运维协作与交付流水线",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.2 平台工程：内部平台与自助服务边界",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.3 已观测事实：公开部署与度量报告",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.4 算例：一个中大型组织的交付流水线与平台分工",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.5 深入：流水线与平台的适用边界",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.6 史料注：三处细节",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.7 格局判断",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.8 三个常见误解",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.9 五道小练习",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.10 在本册里的落点",
+                  "page": 86,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十一章  度量的边界：已观测事实与不能外推的结论",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "11.1 度量能支撑什么判断",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.2 不能外推的结论与口径陷阱",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.3 2020s 已观测事实的登记方式",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.4 算例：一组交付指标的正确读法",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.5 深入：指标体系的精简与稳定",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.6 史料注：三处细节",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.7 格局判断",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.8 三个常见误解",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.9 五道小练习",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "11.10 在本册里的落点",
+                  "page": 90,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 E  方法与估算",
+              "is_appendix": true,
+              "sections": [
+                {
+                  "title": "E.1 缺陷密度口径",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "E.2 三档估算",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "E.3 风险条目登记",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "E.4 复用全生命周期对照",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "E.5 交付指标并列读法",
+                  "page": 91,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 F  参数与对照表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 G  进程与谱系对照",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 H  练习答案选",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 I  参考文献与延伸阅读",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 J  缩写与符号索引",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "chapters": [],
+      "pdf_ready": true
+    },
+    {
+      "no": "82",
+      "group": "正编",
+      "slug": "proganalysis-book",
+      "name": "程序分析",
+      "category": "计算与机器",
+      "pdf": "./pdf/proganalysis-book.pdf",
+      "positioning": "一部关于格、不动点与抽象解释的手册",
+      "pages": 97,
+      "bookmarks": 198,
+      "parts": [
+        {
+          "title": "第I 部 第一部　概念与工具",
+          "page": 7,
+          "chapters": [
+            {
+              "title": "第一章  程序分析：不运行程序的行为推断",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 静态分析、动态分析与近似",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 May 与 Must：保守性的两种方向",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 分析的输入、输出与代价口径",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：三行小程序的分析口径",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：可判定性边界与近似的被迫性",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 三个常见误解",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 五道小练习",
+                  "page": 11,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  控制流图：把程序变成可遍历的结构",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 基本块与控制流图",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 前驱、后继、可达性与支配",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 过程间视图：调用图",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：八行程序的基本块划分",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：不可归约控制流与图模型的损失",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 三个常见误解",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 五道小练习",
+                  "page": 14,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  格与偏序：抽象值的排列方式",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 偏序、上界、下界与格",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 完全格、底元与顶元",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 单调函数与序保持",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：三元素子集格上的并、交与单调性",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：偏序不成格的情形与格的粗细",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 三个常见误解",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 五道小练习",
+                  "page": 18,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  不动点：迭代求解数据流方程",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 数据流方程组与变换函数",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 Kleene 迭代与最小不动点",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 工作列表算法与迭代步数",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：两块程序的方程与逐轮迭代",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：MOP 与 MFP 的差距",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 三个常见误解",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 五道小练习",
+                  "page": 21,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  经典数据流分析：到达定值、活跃变量与常量传播",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 前向分析：到达定值",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 后向分析：活跃变量",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 格上的实例：符号常量传播",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：三块程序的定值与存活推算",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：其余经典分析与优化消费",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 三个常见误解",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 五道小练习",
+                  "page": 25,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  抽象解释：从具体语义到抽象域",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 具体语义与抽象语义",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 伽罗瓦连接",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 加宽与收窄：无限格上的收敛",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：区间抽象与加宽行为",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：抽象解释与数据流框架的位置",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 三个常见误解",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 五道小练习",
+                  "page": 28,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  指针与别名分析：推断内存指向",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 指向集、别名与流敏感性",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 约束与包含关系",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 一致性与表达力的取舍",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：三句赋值的指向约束求解",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：不可判定性与堆建模的边界",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 三个常见误解",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 五道小练习",
+                  "page": 31,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  过程间分析：调用上下文与过程总结",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 调用图构造与可达过程",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 上下文敏感与上下文不敏感",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 过程总结与克隆复用",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：两过程的上下文拆分",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：递归、组合爆炸与总结边界",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 三个常见误解",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 五道小练习",
+                  "page": 34,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 A  术语表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 B  公式与记法速查",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 C  人物与事件年表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 D  二十条常见误解",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        },
+        {
+          "title": "第II 部 第二部　谱系与判断",
+          "page": 45,
+          "chapters": [
+            {
+              "title": "第一章  1969：数据流分析的雏形",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 早期优化里的程序信息需求",
+                  "page": 46,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 1969 年前后的控制流描述",
+                  "page": 46,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 雏形阶段的边界",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：循环不变量的手工识别口径",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：当时的硬件与软件约束",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 史料注：三处细节",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 格局判断",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.8 三个常见误解",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.9 五道小练习",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.10 在本册里的落点",
+                  "page": 49,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  1973：Kildall 的格上不动点框架",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 格上的数据流框架",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 不动点求解的统一口径",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 框架给出的保证",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：框架实例化到达定值",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：框架与抽象解释的前后位置",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 史料注：三处细节",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 格局判断",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 三个常见误解",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.9 五道小练习",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.10 在本册里的落点",
+                  "page": 53,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  1970 年代：数据流方程的系统化",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 前向与后向方程",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 到达定值与活跃变量的实例化",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 区间分析与结构遍历",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：两块程序的方程与迭代",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：方程系统化后的位置与 must 分析",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 史料注：三处细节",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 格局判断",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 三个常见误解",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.9 五道小练习",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.10 在本册里的落点",
+                  "page": 57,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  1977：Cousot 抽象解释",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 从语义出发的近似",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 伽罗瓦连接在框架中的位置",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 加宽与收窄的引入",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：区间抽象与加宽序列",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：抽象解释的后续影响与域路线",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 史料注：三处细节",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 格局判断",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 三个常见误解",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.9 五道小练习",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.10 在本册里的落点",
+                  "page": 61,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  1980 年代：指针与别名分析的早期模型",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 堆与指针的抽象对象",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 指向约束的两条求解路线",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 早期模型留下的问题",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：三句指针赋值的约束传播",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：指针分析为何晚于标量数据流",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 史料注：三处细节",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 格局判断",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 三个常见误解",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.9 五道小练习",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.10 在本册里的落点",
+                  "page": 65,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  1991：SSA 与静态单赋值形态",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 SSA 形态与定值唯一性",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 支配树与  节点放置",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 SSA 对数据流分析的改写",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：三块结构的  放置与改名",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：SSA 的表示范围与内存模型",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 史料注：三处细节",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 格局判断",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 三个常见误解",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.9 五道小练习",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.10 在本册里的落点",
+                  "page": 69,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  1990 年代：上下文敏感与过程间分析",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 调用上下文的建模",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 上下文敏感的两种实现",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 过程总结的复用条件",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：两调用点的上下文拆分",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：递归、组合爆炸与可达性",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 史料注：三处细节",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 格局判断",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 三个常见误解",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.9 五道小练习",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.10 在本册里的落点",
+                  "page": 73,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  1976–1990 年代：符号执行与路径敏感",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 符号执行的路径约束",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 路径敏感与路径不敏感",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 路径爆炸与近似",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：双分支程序的两条路径约束",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：静态推断与符号执行的分界",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 史料注：三处细节",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 格局判断",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 三个常见误解",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.9 五道小练习",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.10 在本册里的落点",
+                  "page": 77,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  2001–2002：分离逻辑与堆分析转向",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 局部推理与堆足迹",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 分离合取与框规则",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 对形状分析的影响",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：链表段的符号堆断言",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：与抽象解释路线的分工",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 史料注：三处细节",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 格局判断",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.8 三个常见误解",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.9 五道小练习",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.10 在本册里的落点",
+                  "page": 81,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十章  精度与代价：三种敏感性的复杂度权衡",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "10.1 流敏感与流不敏感",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.2 上下文敏感的代价",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.3 路径敏感与精度上限",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.4 算例：小程序上的敏感性口径对照",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.5 深入：可扩展性启发式与不可修复损失",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.6 史料注：三处细节",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.7 格局判断",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.8 三个常见误解",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.9 五道小练习",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.10 在本册里的落点",
+                  "page": 85,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十一章  工程落地：优化编译、静态检错与可扩展性判断",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "11.1 优化编译里的分析消费者",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.2 静态检错工具的工程口径",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.3 可扩展性判断",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.4 算例：分析事实到消费者的映射",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.5 深入：工具链位置与长期维护",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.6 史料注：三处细节",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.7 格局判断",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.8 三个常见误解",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.9 五道小练习",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.10 在本册里的落点",
+                  "page": 89,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 E  方法与估算",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 F  参数与对照表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 G  进程与谱系对照",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 H  练习答案选",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 I  参考文献与延伸阅读",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 J  缩写与符号索引",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "chapters": [],
+      "pdf_ready": true
     }
   ],
   "counts": {
-    "book": 83,
-    "part": 166,
-    "chapter": 2558,
-    "section": 13486
+    "book": 88,
+    "part": 176,
+    "chapter": 2713,
+    "section": 14372
   }
 }

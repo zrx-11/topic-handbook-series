@@ -1,0 +1,214 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、连接基数估计。}输入：两关系规模 $|R|,|S|$，连接键取值个数 $V(R,a),V(S,b)$。做法：按均匀独立假设代入 $|R||S|/\max(V(R,a),V(S,b))$。边界：列内倾斜、列间相关时假设失效，估计偏高或偏低；代价：估算只用于计划间排序，不预测真实执行时间。
+
+\noindent\textbf{二、连接算法选择。}输入：两表页数、连接条件、已有次序与缓冲区大小。做法：小表可缓冲走嵌套循环，大表等值连接走哈希，两侧已有序走归并。边界：非等值连接不能散列配对；建表侧过大要分批落盘。代价：算法选择依赖统计新鲜度，估计失真会选错路径。
+
+\noindent\textbf{三、索引路径估算。}输入：元组数 $N$、分叉因子 $m$、谓词选择率与是否覆盖索引。做法：树高 $h=\lceil\log_{\lceil m/2\rceil}N\rceil$，点查页数约树高加一页；对照顺序扫描页数决定是否走索引。边界：选择率很高时索引加回表可能贵于扫描；谓词对键做函数运算会使索引失效。
+
+\noindent\textbf{四、隔离级别取舍。}输入：业务可容忍的异常类型与并发吞吐要求。做法：按脏读、不可重复读、幻读三类异常对照四档级别选择。边界：级别抬高增加持锁时间与版本保留；快照口径下旧版本回收受长事务约束。代价：级别选择是异常容忍与调度吞吐的权衡。
+
+\noindent\textbf{五、复制一致性级别选择。}输入：提交可靠性要求、副本延迟容忍度与网络往返条件。做法：按读己之写、单调读、前缀一致的要求选择同步、半同步或异步路线。边界：分区条件下一致性与可用性需取舍；跨组冲突裁决另立规则。代价：同步确认增加提交时延，异步追赶扩大旧值窗口。
+
+\noindent\textbf{六、范式分解判别。}输入：关系属性与函数依赖集合 $F$。做法：计算属性闭包判定候选键，按部分依赖、传递依赖与决定因素是否带键逐级对照范式。边界：分解须同时检查无损连接与保持依赖；多值事实按 4NF 另拆。代价：拆分抬高连接数，反规范化按负载权衡冗余。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+隔离级别 & 读未提交 / 读已提交 / 可重复读 / 串行化 & 由弱到强，依次挡住脏读、不可重复读、幻读，部一第 4 章。\\
+锁模式 & S 锁 / X 锁 & S–S 相容，S–X、X–X 互斥，部一第 4 章。\\
+范式层级 & 1NF / 2NF / 3NF / BCNF / 4NF & 逐级排除部分依赖、传递依赖与独立多值事实，部二第 7 章。\\
+连接算法 & 嵌套循环 / 哈希 / 排序归并 & 各有 I/O 口径，按表大小、连接条件与次序选择，部一第 6 章。\\
+复制路线 & 同步 / 半同步 / 异步 & 确认副本数与时点不同，延迟窗口随路线放宽，部二第 8 章。\\
+提交协议 & 2PC / 3PC & 2PC 全体表决后决议；3PC 加预提交与超时推进，部二第 9 章。\\
+存储组织 & 行存 / 列存 & 行存整行连续，列存分列压缩批处理，部二第 12 章。\\
+故障类别 & 事务故障 / 系统故障 / 介质故障 & 分别由本地撤销、重启 redo/undo、备份加归档日志应对，部一第 7 章。\\
+副本一致性 & 读己之写 / 单调读 / 前缀一致 & 分别约束本人写入可读、两次读不回退、变更顺序不倒挂，部二第 8 章。\\
+时间口径 & TrueTime 区间 $[t_e,t_l]$ & 不确定性宽度 $\varepsilon$，commit wait 等待区间收敛，部二第 11 章。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1970 & 关系模型确立 & 联系做成属性值，查询写成集合运算，数据独立性成为主张。\\
+1971—1977 & 规范化谱系 & 函数依赖、范式层级与多值依赖逐步成型，冗余按依赖形态消除。\\
+1972 & B 树与有序索引 & 多叉平衡对齐磁盘页，分裂合并在线维持结构。\\
+1974 & 依赖公理与 SEQUEL & 闭包推导形式化，声明式查询语言前身出现。\\
+1976—1979 & System R 与代价优化 & 统计估基数、按页算代价、动态规划搜计划，关系路线工程化。\\
+1978—1983 & 事务处理与 ACID & 日志、封锁、恢复原则系统整理，四条性质分工定型。\\
+1981 & 三阶段提交 & 准备与提交间插入预提交，缓解协调者单点阻塞。\\
+1992 & ARIES 恢复 & 分析、重做、撤销三段顺序固定，LSN 与脏页表贯穿全程。\\
+1993 & OLAP 分档 & 分析负载与事务负载在术语与口径上分开。\\
+2003—2006 & 分布式存储基础 & GFS 提供分块副本，Bigtable 与 Chubby 在其上组织分片与互斥。\\
+2005 & 列式存储原型 & 列存、压缩与向量化执行面向大范围扫描聚合。\\
+2012 & 全球分布式数据库 & 时间区间口径加副本组一致，支撑跨地域外部一致性。\\
+2010 年代 & 混合负载讨论 & HTAP 提法出现，交易与分析在系统内隔离承接，部分结论未评审。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+% 注意：本附录必须恰 20 条（20 章各选一题），verify 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：关系是元组集合，度为属性个数、规模为元组个数；模式回答「有哪些列、每列填什么」，实例回答「当前存了哪些行」。
+  \item 第 2 章选题：选择水平裁剪元组、投影垂直裁剪属性；自然连接只保留键值匹配的配对，输出规模远小于笛卡尔积。
+  \item 第 3 章选题：提交前崩溃归原子性，按旧值把两账户写回初始总额；提交后崩溃归持久性，按日志 redo 补全已确认结果。
+  \item 第 4 章选题：读已提交挡脏读，可重复读挡不可重复读，串行化挡幻读；级别抬高依次减少异常，持锁与版本代价随之增加。
+  \item 第 5 章选题：$N=10^6$、$m=128$ 时下限扇出 64，树高 $\lceil\log_{64}10^6\rceil=3$，点查约三到四页。
+  \item 第 6 章选题：代入 $|R||S|/\max(V(R,a),V(S,b))$ 估连接规模；哈希连接两阶段约 $2(B(R)+B(S))$ 页。
+  \item 第 7 章选题：分析先认事务身份，重做前向补已提交，撤销反向撤未提交；页写出前对应日志记录必须先落稳定存储。
+  \item 第 8 章选题：范围属域约束，唯一属实体约束，外键匹配属参照约束；跨表总额核对由断言或触发器承担。
+  \item 第 9 章选题：1970 年关系模型针对程序与导航路径相互依赖；代数按算子组合，演算按谓词描述，两者表达能力对应。
+  \item 第 10 章选题：B 树是多叉平衡搜索树，分裂向上传播维持叶子同层；B+ 树记录位置集中在叶子层，叶子链表支持范围扫描。
+  \item 第 11 章选题：System R 分层为解析内部表示、优化选计划、执行按动作读写；动态规划从单表最优路径起步扩出连接树。
+  \item 第 12 章选题：原子性由 undo 路径承担，持久性由 redo 路径承担，隔离性由封锁或版本承担，一致性依赖约束被正确声明。
+  \item 第 13 章选题：ARIES 顺序为先分析、再重做、后撤销；重做幂等，记录新值可直接写回，重复重放结果不变。
+  \item 第 14 章选题：封锁把代价放在等待与簿记，MVCC 把代价放在版本存储与回收；路线选择看冲突频率与读写比例。
+  \item 第 15 章选题：$K$ 为候选键 iff $K^+$ 覆盖全体属性且不可再减；BCNF 要求每个非平凡依赖的决定因素是超键。
+  \item 第 16 章选题：同步复制等副本确认才提交，代价是往返时延；异步先本地确认后追赶，故障窗口内未传播变更可能丢失。
+  \item 第 17 章选题：2PC 准备阶段参与者表决不提交，全体同意协调者才决议提交；准备后协调者故障会造成参与者持锁阻塞。
+  \item 第 18 章选题：Bigtable 单元格由行键、列名、时间戳定位；Tablet 按行键区间分片，写入先入内存缓冲与写前日志。
+  \item 第 19 章选题：TrueTime 返回时间区间与不确定性 $\varepsilon$，commit wait 等待区间收敛后再按全局时间戳排列版本。
+  \item 第 20 章选题：OLTP 短事务点写点读，OLAP 大范围扫描聚合；列存只读所需列并压缩，单行随机写入成本高于行存。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item E. F. Codd, A Relational Model of Data for Large Shared Data Banks. \emph{Communications of the ACM} 13(6), 1970.
+  \item R. Bayer, E. M. McCreight, Organization and Maintenance of Large Ordered Indexes. \emph{Acta Informatica} 1, 1972.
+  \item P. G. Selinger 等, Access Path Selection in a Relational Database Management System. \emph{ACM SIGMOD}, 1979.
+  \item T. Haerder, A. Reuter, Principles of Transaction-Oriented Database Recovery. \emph{ACM Computing Surveys} 15(4), 1983.
+  \item C. Mohan, D. Lindsay, R. Obermarck, ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging. \emph{ACM TODS} 17(1), 1992.
+  \item F. Chang 等, Bigtable: A Distributed Storage System for Structured Data. \emph{USENIX OSDI}, 2006；J. C. Corbett 等, Spanner: Google's Globally-Distributed Database. \emph{USENIX OSDI}, 2012.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item J. Gray, Notes on Data Base Operating Systems. \emph{Operating Systems: An Advanced Course}, Springer LNCS 60, 1978.
+  \item P. A. Bernstein, V. Hadzilacos, N. Goodman, \emph{Concurrency Control and Database Recovery}. Addison-Wesley, 1987.
+  \item M. Stonebraker 等, C-Store: A Column-oriented DBMS. \emph{VLDB}, 2005.
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item A. Silberschatz, H. F. Korth, S. Sudarshan, \emph{Database System Concepts}. McGraw-Hill.
+  \item H. Garcia-Molina, J. D. Ullman, J. Widom, \emph{Database Systems: The Complete Book}. Pearson.
+  \item R. Ramakrishnan, J. Gehrke, \emph{Database Management Systems}. McGraw-Hill.
+  \item C. J. Date, \emph{An Introduction to Database Systems}. Addison-Wesley.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+FD & Functional Dependency，函数依赖；首现部二第 7 章。\\
+MVD & Multivalued Dependency，多值依赖；首现部二第 7 章。\\
+2NF / 3NF & 第二 / 第三范式；首现部二第 7 章。\\
+BCNF & Boyce–Codd 范式；首现部二第 7 章。\\
+4NF & 第四范式，针对非平凡多值依赖；首现部二第 7 章。\\
+WAL & Write-Ahead Log，写前日志；首现部一第 7 章。\\
+LSN & Log Sequence Number，日志序列号；首现部一第 7 章。\\
+MVCC & Multiversion Concurrency Control，多版本并发控制；首现部一第 4 章。\\
+2PL & Two-Phase Locking，两阶段锁；首现部一第 4 章。\\
+2PC & Two-Phase Commit，两阶段提交；首现部二第 9 章。\\
+3PC & Three-Phase Commit，三阶段提交；首现部二第 9 章。\\
+OLTP & Online Transaction Processing，联机事务处理；首现部二第 12 章。\\
+OLAP & Online Analytical Processing，联机分析处理；首现部二第 12 章。\\
+HTAP & Hybrid Transaction/Analytical Processing，混合事务分析处理；首现部二第 12 章。\\
+SSTable & 不可变有序映射文件，Bigtable 压实产物；首现部二第 10 章。\\
+GFS & Google File System，分布式文件系统；首现部二第 10 章。\\
+TrueTime & 带不确定性区间的时间接口；首现部二第 11 章。\\
+S 锁 / X 锁 & 共享锁 / 排他锁；首现部一第 4 章。\\
+$V(R,a)$ & 关系 $R$ 在列 $a$ 上的不同取值个数；首现部一第 6 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：2PC 准备后的协调者故障阻塞}
+\begin{itemize}
+  \item 时间线：跨两节点事务在准备阶段各投同意，参与者进入待提交状态并持有写锁；协调者在决议日志落盘前故障，决议未送达；参与者既不能自行提交，也不能撤回，持锁等待协调者恢复。协调者恢复并提供决议日志后，两侧按决议完成提交或撤回。
+  \item 根因：2PC 把决议权集中在协调者，参与者在收到决议前缺少判断提交还是中止的依据；决议日志未送达时，本地状态不足以做出全局一致决定。阻塞是协议保证全体一致的代价，不是实现疏漏。
+  \item 可迁移教训：集中决议点必须把决议先持久化再通知；等待方持有的资源要计入阻塞窗口长度。设计跨节点协议时，先标出哪一步之后哪一方无法自行推进，再评估故障恢复路径。
+\end{itemize}
+
+\noindent\textbf{案例二：异步复制下下单后读到旧库存}
+\begin{itemize}
+  \item 时间线：主副本提交扣减库存后返回成功，从副本在追赶窗口内仍持有旧值；用户随后刷新页面，请求被路由到尚未追上的从副本，读到旧库存。若会话固定读取主副本或已确认副本，本人后续读取即得到新值；接受最终对齐则旧值在延迟窗口结束后收敛。
+  \item 根因：异步路线把确认留在主副本本地，副本状态与主副本之间存在时间差；读路由未区分本人刚提交的读取与一般只读请求，把强一致要求的读取送到了滞后副本。
+  \item 可迁移教训：一致性级别要与读路由配套设计，读己之写一类要求必须在路由或版本口径上落实；副本延迟不是隔离级别问题，不能靠降级单库事务解决。
+\end{itemize}
+
+\noindent\textbf{案例三：行存库上跑大范围聚合导致扫描过载}
+\begin{itemize}
+  \item 时间线：销售明细按行存组织，分析查询按地区分组汇总销售额；查询逐行读出整行属性，大部分列被丢弃，扫描带宽随行宽放大，长查询与短事务争用内存与 I/O，在线下单响应变慢。改由列存分析副本承接后，只读涉及两列并按压缩编码读取，扫描量显著下降。
+  \item 根因：访问形状与存储组织错配：行存为点读写整行连续存放，大范围聚合要为无关属性支付读取带宽；分析负载直接压在交易库上，缺少副本分流与资源隔离。
+  \item 可迁移教训：先判断负载是点查点写还是扫列聚合，再选存储组织；混合部署必须显式隔离两类负载的资源。把分析查询慢简单归为机器不够快，会漏掉存储组织这一层原因。
+\end{itemize}
