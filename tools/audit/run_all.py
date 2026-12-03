@@ -75,20 +75,32 @@ def m1(slug, files):
     body = "\n".join(raw for kind, fn, title, raw in files if kind == "body")
     bare, detail = [], []
     for zh, _ in terms:
-        idx = body.find(zh)
-        if idx < 0:
+        # 跳过章/节标题里的首次出现：那不是定义位置
+        pos = -1; start = 0
+        while True:
+            i = body.find(zh, start)
+            if i < 0:
+                break
+            line_start = body.rfind("\n", 0, i) + 1
+            line = body[line_start: body.find("\n", i) if body.find("\n", i) > 0 else len(body)]
+            if not re.search(r"\\(chapter|section|subsection)\*?\{[^}]*$", line[: i - line_start + len(zh) + 2]):
+                pos = i
+                break
+            start = i + len(zh)
+        if pos < 0:
             continue
-        seg = body[max(0, idx - 80): idx + len(zh) + 120]
-        seg = strip_tex(seg)
-        # 定义判定：术语后 60 字内出现定义动词，且不是并列清单里的裸列
-        tail = seg.split(zh, 1)[-1][:60]
-        if DEF_RE.search(tail):
+        seg_raw = body[max(0, pos - 100): pos + len(zh) + 200]
+        seg = strip_tex(seg_raw)
+        tail = seg.split(zh, 1)[-1]
+        # 定义判定：本句+下一句内出现定义动词，或紧跟括号英文名
+        window = tail[:160]
+        if DEF_RE.search(window) or re.match(r"[（(][A-Za-z]", tail):
             continue
-        # 术语后紧跟括号英文名视为定义性引入
-        if re.match(r"[（(][A-Za-z]", tail):
+        # 「所谓 X」「把 X 称为/定义为」也算
+        if re.search(r"(所谓|称为|定义为|叫做)[^。]{0,20}$", seg.split(zh, 1)[0][-40:]):
             continue
         bare.append(zh)
-        detail.append({"term": zh, "ctx": seg[:80]})
+        detail.append({"term": zh, "ctx": seg[:90]})
     n = len(terms)
     return {"n_terms": n, "bare": len(bare), "rate": (len(bare) / n if n else None),
             "detail": detail[:50]}, terms
