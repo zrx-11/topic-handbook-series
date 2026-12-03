@@ -4,20 +4,13 @@
   "subtitle": "一部关于群与代数如何作用在空间上的手册",
   "category": "数学与形式",
   "group": "new",
-  "chapters": 19,
+  "chapters": 30,
   "parts": 2,
-  "positioning": "把抽象群与代数变成矩阵：特征标、不可约分解、诱导表示，以及对称性如何决定可观测量的分类。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "表示论",
-  "sub": "群与代数如何作用在空间上",
-  "order": 77,
-  "boundary": {
-    "with": [
-      "代数",
-      "量子计算"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 97,
+    "bookmarks": 198,
+    "cjk_chars": 52750
+  },
+  "src_hash": "10164268a399459a2429220f5f7e2815afb22e0220e0b81fc1b5a190019bb95b"
 }

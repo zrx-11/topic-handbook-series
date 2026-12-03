@@ -26,9 +26,104 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+随机过程 & stochastic process & 同一概率空间上由时间参数标引的一族随机变量。\\
+指标集 & index set & 过程参数 $t$ 取值的集合，分离散与连续两类。\\
+离散时间过程 & discrete-time process & 指标集为非负整数或整数的过程。\\
+连续时间过程 & continuous-time process & 指标集为区间或实数轴的过程。\\
+状态空间 & state space & 每个随机变量取值所在的集合，离散或连续。\\
+样本轨道 & sample path & 固定样本点后随时间变化得到的函数曲线。\\
+实现 & realization & 样本点对应的一条具体轨道。\\
+有限维分布 & finite-dimensional distribution & 任意有限个时刻随机向量的联合分布。\\
+增量 & increment & 区间 $(s,t]$ 上的状态差 $X_t-X_s$。\\
+独立增量 & independent increments & 不相交区间上的增量相互独立。\\
+平稳增量 & stationary increments & 增量分布只依赖区间长度，不依赖起点。\\
+事件流 & event flow & 到某时刻为止能判定的事件构成的集合。\\
+过滤 & filtration & 随时间递增的一族事件 $\sigma$-代数。\\
+可测 & measurable & 随机变量关于给定事件 $\sigma$-代数可判定。\\
+条件期望 & conditional expectation & 已知信息下的平均，是对应可测随机变量。\\
+条件概率 & conditional probability & 已知事件 $B$ 发生时事件 $A$ 的概率。\\
+示性函数 & indicator function & 事件发生取 1、否则取 0 的函数。\\
+塔性质 & tower property & 嵌套信息集上先大后小取条件期望等于直接取小。\\
+马尔可夫性 & Markov property & 下一步条件分布只依赖当前状态。\\
+马尔可夫过程 & Markov process & 满足马尔可夫性的随机过程。\\
+马尔可夫链 & Markov chain & 状态空间离散的马尔可夫过程。\\
+转移概率 & transition probability & 从状态 $i$ 下一步到 $j$ 的条件概率。\\
+时齐 & time-homogeneous & 转移概率不依赖当前时刻。\\
+非时齐 & time-inhomogeneous & 转移概率随当前时刻变化。\\
+路径概率 & path probability & 整条轨道联合概率，初值乘各段转移。\\
+转移矩阵 & transition matrix & 转移概率排成的随机矩阵 $P$。\\
+随机矩阵 & stochastic matrix & 元素非负且每行和为 1 的矩阵。\\
+Chapman–Kolmogorov 方程 & Chapman–Kolmogorov equation & 多步转移按中间状态求和的分解等式。\\
+常返态 & recurrent state & 出发后最终返回该状态的概率为 1。\\
+暂留态 & transient state & 出发后不再返回的概率为正。\\
+正常返 & positive recurrence & 平均返回时间有限的常返态。\\
+零常返 & null recurrence & 平均返回时间无限的常返态。\\
+周期 & period & 可返回步数的最大公约数。\\
+吸收态 & absorbing state & 离开概率为零、$p_{ii}=1$ 的状态。\\
+互达 & communication & 两个状态双向可达的关系。\\
+不可约 & irreducible & 状态空间只有一个互达类的链。\\
+平稳分布 & stationary distribution & 满足 $\pi P=\pi$ 的不动点概率分布。\\
+细致平衡 & detailed balance & 相邻两向概率流相等的可逆条件。\\
+长期时间比例 & long-run proportion & 轨道在某状态停留频率的长期极限。\\
+生灭链 & birth-death chain & 只在相邻整数状态间升降的离散链。\\
+鞅 & martingale & 条件期望不变的公平过程。\\
+下鞅 & submartingale & 条件期望不减的过程。\\
+上鞅 & supermartingale & 条件期望不增的过程。\\
+停时 & stopping time & 只凭已发生信息决定的停止时刻。\\
+可选停时定理 & optional stopping theorem & 可停条件下停时期望等于初值期望。\\
+停过程 & stopped process & 在停时处截断保持现值的过程。\\
+计数过程 & counting process & 统计区间内事件次数的非降整数值过程。\\
+泊松过程 & Poisson process & 参数 $\lambda$ 的独立平稳增量计数过程。\\
+强度 & rate & 单位时间内的平均事件数。\\
+泊松分布 & Poisson distribution & 计数 $k$ 概率为 $e^{-\lambda t}(\lambda t)^k/k!$ 的分布。\\
+到达间隔 & interarrival time & 相邻两次事件之间的等待时间。\\
+指数分布 & exponential distribution & 生存概率 $e^{-\lambda t}$ 的连续等待分布。\\
+无记忆性 & memoryless property & 已等待时间不改变剩余等待分布。\\
+非齐次泊松过程 & non-homogeneous Poisson process & 强度随时间变化的计数过程。\\
+复合泊松过程 & compound Poisson process & 到达时附带独立同分布跳跃量的过程。\\
+简单随机游走 & simple random walk & 每步按 $\pm1$ 挪动的格点过程。\\
+对称游走 & symmetric walk & 升降概率各为 1/2 的随机游走。\\
+非对称游走 & biased walk & 上升下降概率不等的随机游走。\\
+赌徒破产 & gambler's ruin & 首次命中上下边界的概率问题。\\
+反射原理 & reflection principle & 翻转触及边界后轨道进行配对计数的方法。\\
+边缘分布 & marginal distribution & 单个时刻变量的分布。\\
+联合分布 & joint distribution & 多个时刻变量组成的随机向量分布。\\
+概率空间 & probability space & 样本空间、事件 $\sigma$-代数与概率测度三元组。\\
+可数可加性 & countable additivity & 两两不交事件并的概率等于概率之和。\\
+相容性定理 & consistency theorem & 有限维分布衔接一致则过程可实现的定理。\\
+布朗运动 & Brownian motion & 连续轨道、独立平稳正态增量的过程。\\
+Wiener 过程 & Wiener process & 布朗运动的数学名称，轨道连续版本。\\
+二次变差 & quadratic variation & 平方增量和在网格加密下的极限。\\
+连续时间马尔可夫链 & continuous-time Markov chain & 状态离散、时间连续的马尔可夫过程。\\
+转移率 & transition rate & 单位时间内跳转的强度，$q_{ij}$。\\
+生成元 & generator & 转移率排成的矩阵 $Q$，给出 infinitesimal 演化。\\
+生灭过程 & birth-death process & 连续时间相邻状态升降的过程。\\
+出生率 & birth rate & 状态 $i$ 上升到 $i+1$ 的转移率 $\lambda_i$。\\
+死亡率 & death rate & 状态 $i$ 下降到 $i-1$ 的转移率 $\mu_i$。\\
+随机积分 & stochastic integral & 沿布朗轨道在均方意义下构造的积分。\\
+可料 & predictable & 被积函数只用此前已知信息的条件。\\
+Itô 引理 & Itô's lemma & 函数沿扩散轨道微分含二阶变差项的法则。\\
+随机微分方程 & stochastic differential equation & 漂移项加扩散项的过程方程。\\
+漂移系数 & drift coefficient & 方程中确定性方向项 $\mu$。\\
+扩散系数 & diffusion coefficient & 方程中波动强度项 $\sigma$。\\
+扩散过程 & diffusion process & 由 SDE 描述的连续状态连续时间过程。\\
+几何布朗运动 & geometric Brownian motion & 漂移扩散正比于自身水平的扩散过程。\\
+Fokker–Planck 方程 & Fokker–Planck equation & 状态密度随时间演化的前向方程。\\
+马尔可夫链蒙特卡洛 & MCMC & 以链平稳分布为目标分布的抽样方法。\\
+接受率 & acceptance probability & 提议状态被接受的概率 $\alpha_{ij}$。\\
+预热段 & burn-in period & 链收敛到平稳分布之前丢弃的样本段。\\
+严平稳 & strict-sense stationarity & 有限维分布在时间平移下不变。\\
+宽平稳 & wide-sense stationarity & 均值恒定、协方差只依赖滞后的二阶平稳。\\
+自协方差函数 & autocovariance function & 相隔 $k$ 步的协方差 $R(k)$。\\
+自相关系数 & autocorrelation coefficient & 归一化后的滞后相关 $\rho(k)$。\\
+白噪声 & white noise & 各时刻不相关、方差恒定的序列。\\
+滑动平均 & moving average & 当前值由近期白噪声加权构成的模型。\\
+谱密度 & spectral density & 相关函数傅里叶变换得到的频率分布。\\
+遍历性 & ergodicity & 不存在非平凡不变子集、时间平均等于空间平均。\\
+混合 & mixing & 久远事件对渐近独立的性质。\\
+时间平均 & time average & 沿一条轨道对状态函数取长期平均。\\
+空间平均 & space average & 按平稳分布计算的期望。\\
+遍历定理 & ergodic theorem & 时间平均几乎必然收敛到空间平均的定理。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +144,28 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+过程定义 & $\{X_t:t\in T\}$，状态取值于 $S$。\\
+增量 & $X_t-X_s$，区间 $(s,t]$ 上的变化量。\\
+条件期望 & $\mathbb{E}[X\mid\mathcal{G}]$，关于 $\mathcal{G}$ 可测且积分等式成立。\\
+条件概率 & $\mathbb{P}(A\mid B)=\mathbb{P}(A\cap B)/\mathbb{P}(B)$，$\mathbb{P}(B)>0$。\\
+马尔可夫性 & $\mathbb{P}(X_{n+1}=j\mid X_0,\dots,X_n)=\mathbb{P}(X_{n+1}=j\mid X_n)$。\\
+转移行和 & $\sum_j p_{ij}=1$，$p_{ij}\ge0$。\\
+Chapman–Kolmogorov & $p_{ij}^{(m+k)}=\sum_r p_{ir}^{(m)}p_{rj}^{(k)}$。\\
+$n$ 步分布 & $\pi_n=\pi_0 P^n$。\\
+平稳分布 & $\pi P=\pi$，$\pi_i\ge0$，$\sum_i\pi_i=1$。\\
+细致平衡 & $\pi_i p_{ij}=\pi_j p_{ji}$。\\
+生灭链平稳递推 & $\pi_{i+1}=\pi_i b_i/d_{i+1}$。\\
+鞅 & $\mathbb{E}[X_{n+1}\mid\mathcal{F}_n]=X_n$。\\
+可选停时 & $\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$（可停条件下）。\\
+泊松分布 & $\mathbb{P}(N(t)=k)=e^{-\lambda t}(\lambda t)^k/k!$。\\
+指数间隔 & $\mathbb{P}(W_n>t)=e^{-\lambda t}$，$\mathbb{E}[W_n]=1/\lambda$。\\
+对称破产概率 & $r_i=i/N$。\\
+非对称破产概率 & $r_i=(1-(q/p)^i)/(1-(q/p)^N)$。\\
+布朗增量 & $B_t-B_s\sim N(0,t-s)$，$\operatorname{Cov}(B_s,B_t)=\min(s,t)$。\\
+二次变差 & $[B]_t=t$。\\
+Itô 引理 & $\mathrm{d}f=f_t\,\mathrm{d}t+f_x\,\mathrm{d}B_t+\tfrac12 f_{xx}\,\mathrm{d}t$。\\
+随机微分方程 & $\mathrm{d}X_t=\mu(X_t,t)\,\mathrm{d}t+\sigma(X_t,t)\,\mathrm{d}B_t$。\\
+几何布朗运动 & $S_t=S_0\exp((\mu-\tfrac12\sigma^2)t+\sigma B_t)$。\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +173,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,34 +186,51 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1827 & Brown 观察水中花粉颗粒的不规则悬浮运动 & 布朗运动现象的经验观察记录。\\
+1900 & Bachelier 发表《投机理论》 & 首次用随机运动描述价格波动，早于物理扩散数学化。\\
+1905 & Einstein 发表悬浮粒子扩散物理论文 & 从分子运动解释布朗位移，与 Bachelier 线独立。\\
+1906 & Markov 发表相关变量链的大数律工作 & 马尔可夫链原型，依赖压缩为相邻传递。\\
+1914 & Fokker 研究辐射场粒子分布演化 & 密度扩散方程的早期形式。\\
+1917 & Planck 整理概率密度演化方程 & Fokker–Planck 方程的成形阶段。\\
+1923 & Wiener 发表微分空间构造论文 & 证明连续轨道布朗过程存在，给出 Wiener 测度。\\
+1931 & Birkhoff 发表点态遍历定理 & 时间平均几乎必然收敛到空间平均。\\
+1931 & von Neumann 给出平均遍历定理 & $L^2$ 意义下的遍历收敛。\\
+1931 & Kolmogorov 发表连续时间过程方程论文 & 前向后向方程框架，连续链与扩散理论基础。\\
+1933 & Kolmogorov 出版《概率论基础概念》 & 概率公理化，概率空间与测度论基础确立。\\
+1934 & Khintchine 研究平稳过程相关函数 & 二阶平稳与谱表示的早期系统工作。\\
+1937 & Lévy 整理布朗轨道性质与徘徊分布 & 轨道精细结构的研究推进（年份待核）。\\
+1940 & Doob 发表随机过程正则性论文 & 鞅论进入条件期望一般框架。\\
+1944 & Itô 发表随机积分论文 & 沿布朗轨道的积分构造首次给出。\\
+1951 & Itô 发表《On Stochastic Processes》 & 随机积分与随机微分方程系统整理。\\
+1953 & Metropolis 等发表状态平均计算论文 & MCMC 抽样构造的原始算法。\\
+1953 & Doob 出版《Stochastic Processes》 & 鞅与随机过程理论的中期教材。\\
+1970 & Hastings 推广非对称提议接受准则 & Metropolis–Hastings 一般形式成形。\\
+1973 & Black、Scholes 与 Merton 发表期权定价论证 & 几何布朗运动进入金融定价应用。\\
 \end{longtable}
 
 % @appendix D
 \chapter{二十条常见误解}
 \markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
 
-% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 随机过程就是一组各管各的随机变量；实际上独立同分布只是退化特例，过程核心是时刻间依赖。
+  \item 一条样本轨道代表整个过程；过程结论来自全体轨道分布，单条实现不能代替统计性质。
+  \item 离散过程只是连续过程抽样，结论通用；两者时间参数与跳跃结构不同，工具不能互换。
+  \item 条件期望是一个数；它是随已知信息变化的可测随机变量，固定事件上的平均只是其一格。
+  \item 条件期望可以使用未来信息；条件期望关于给定信息集可测，不能偷看未发生结果。
+  \item 马尔可夫链要求各步独立；链允许相邻状态强相关，独立只是特例。
+  \item 只要当前状态相同，两条非时齐链未来分布就相同；非时齐还依赖当前时刻。
+  \item 状态记法无关马尔可夫性；漏掉历史分量会失去马尔可夫性，并入状态后可恢复。
+  \item 转移矩阵列和为 1；随机矩阵约束行和为 1，列和由平稳结构决定。
+  \item $P^n$ 元素是 $n$ 次访问状态的概率；它是第 $n$ 步处于该状态的概率，不计数中途访问。
+  \item 不可约链一定收敛到同一极限分布；还需正常返且非周期，周期链在相位间轮换。
+  \item 任何链都存在唯一平稳分布；可约链可有多条，零常返链没有归一化平稳分布。
+  \item 平稳分布就是第 $n$ 步极限分布；周期链无逐点极限，时间比例结论仍可用。
+  \item 满足平稳方程就一定可逆；$\pi P=\pi$ 不蕴含逐条双向平衡的细致平衡。
+  \item 鞅的方差各步不变；鞅只条件期望不变，方差随步数累积。
+  \item 任意随机时刻都能套可选停时定理；停时可测与可停条件缺一不可。
+  \item 鞅就是马尔可夫链；两者分别约束条件期望与条件分布，只在特殊例子重合。
+  \item 泊松到达间隔服从泊松分布；间隔服从指数分布，区间计数才服从泊松分布。
+  \item 布朗轨道连续所以可微；布朗轨道几乎必然处处不可微，普通导数不存在。
+  \item MCMC 样本是独立同分布抽样；相邻状态天然相关，有效样本量需按自相关修正。
 \end{enumerate}

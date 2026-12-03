@@ -1,10 +1,5 @@
 % ============================================================
 %  preamble.tex — 版式、字体、颜色、宏包（脚手架母版，禁止改版式常量）
-%  待改字段仅四处，均以 \TODO 标出：
-%    1. \fancyhead[R] 页眉书名简称
-%    2. pdftitle
-%    3. pdfsubject
-%    4. pdfkeywords
 % ============================================================
 \usepackage{fontspec}
 \setmainfont{TeX Gyre Termes}
@@ -123,7 +118,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize\sffamily\color{graytx}\leftmark}
-\fancyhead[R]{\footnotesize\sffamily\color{graytx}\TODO{页眉书名简称，2–6 字}}
+\fancyhead[R]{\footnotesize\sffamily\color{graytx}数据库系统}
 \fancyfoot[C]{\footnotesize\sffamily\color{graytx}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
@@ -214,9 +209,9 @@
 % ---------- 超链接与书签 ----------
 \usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true,bookmarksdepth=3,pdfencoding=auto]{hyperref}
 \hypersetup{
-  pdftitle={\TODO{PDF 标题：《册名：副题》}},
-  pdfsubject={\TODO{一句话内容提要}},
-  pdfkeywords={\TODO{主题词 1, 主题词 2, 主题词 3}},
+  pdftitle={数据库系统：事务、索引与查询优化},
+  pdfsubject={关系模型与代数、事务与隔离级别、索引与查询优化、日志与恢复、复制与分布式事务},
+  pdfkeywords={关系模型, 事务, 索引, 查询优化, 日志恢复, 分布式事务},
   pdfcreator={XeLaTeX}
 }
 

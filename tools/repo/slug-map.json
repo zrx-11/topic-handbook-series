@@ -565,5 +565,19 @@
     "slug": "diffgeo-book",
     "file": "diffgeo-book.pdf",
     "group": "new"
+  },
+  {
+    "order": "76",
+    "name": "随机过程",
+    "slug": "stoch-book",
+    "file": "stoch-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "77",
+    "name": "表示论",
+    "slug": "represent-book",
+    "file": "represent-book.pdf",
+    "group": "new"
   }
 ]

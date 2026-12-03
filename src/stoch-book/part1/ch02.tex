@@ -22,13 +22,13 @@
 
 条件期望有四条基本性质。第一是\textbf{塔性质}：$\mathbb{E}[\mathbb{E}[X\mid\mathcal{G}_2]\mid\mathcal{G}_1]=\mathbb{E}[X\mid\mathcal{G}_1]$，当 $\mathcal{G}_1\subseteq\mathcal{G}_2$；第二是\textbf{提取已知量}：若 $Y$ 是 $\mathcal{G}$-可测的，则 $\mathbb{E}[XY\mid\mathcal{G}]=Y\,\mathbb{E}[X\mid\mathcal{G}]$；第三是\textbf{线性}：$\mathbb{E}[aX+bY\mid\mathcal{G}]=a\mathbb{E}[X\mid\mathcal{G}]+b\mathbb{E}[Y\mid\mathcal{G}]$；第四是\textbf{条件期望保持非负}：$X\ge0$ 则 $\mathbb{E}[X\mid\mathcal{G}]\ge0$。无条件期望是条件期望对平凡 $\sigma$-代数取均值的特例。
 
-\textbf{条件概率}（conditional probability）是条件期望的特例：$\mathbb{P}(A\mid\mathcal{G})=\mathbb{E}[\mathbf{1}_A\mid\mathcal{G}]$，其中 $\mathbf{1}_A$ 是事件 $A$ 的示性函数。第 4 章转移矩阵的每一行，都是一行条件概率。
+\textbf{条件概率}（conditional probability）是条件期望的特例：$\mathbb{P}(A\mid\mathcal{G})=\mathbb{E}[\mathbf{1}_A\mid\mathcal{G}]$，其中 $\mathbf{1}_A$ 是事件 $A$ 的示性函数。后文第 4 章转移矩阵的每一行，都是一行条件概率。
 
 \section{条件期望在过程中的位置}
 
 过程理论里反复出现的句式是「在第 $n$ 步已知信息下，下一步的平均是什么」。把已知信息写成 $\mathcal{F}_n$，下一步平均就是 $\mathbb{E}[X_{n+1}\mid\mathcal{F}_n]$。这个条件期望把过程的演化与信息更新接在一起：它是 $\mathcal{F}_n$-可测的，因此只使用已发生的信息，不能偷看未来。
 
-两类后续构造都建立在这个句式上。一类是\textbf{马尔可夫性}：给定当前状态，过去对下一步条件分布没有额外贡献，条件分布只依赖当前状态；另一类是\textbf{鞅}：在已有信息下，下一步的条件平均正好等于当前值。两者都把 $\mathbb{E}[X_{n+1}\mid\mathcal{F}_n]$ 写成核心对象，第 3 章与第 6 章分别展开。
+两类后续构造都建立在这个句式上。一类是\textbf{马尔可夫性}：给定当前状态，过去对下一步条件分布没有额外贡献，条件分布只依赖当前状态；另一类是\textbf{鞅}：在已有信息下，下一步的条件平均正好等于当前值。两者都把 $\mathbb{E}[X_{n+1}\mid\mathcal{F}_n]$ 写成核心对象，后文第 3 章与第 6 章分别展开。
 
 \begin{keypoint}
 \kp{过滤记录信息积累，条件期望把已有信息下的平均写成算子}

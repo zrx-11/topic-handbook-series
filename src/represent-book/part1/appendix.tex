@@ -26,9 +26,98 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+群作用 & group action & 群在集合上满足单位元不动与复合等于乘法的映射。\\
+同态 & homomorphism & 保持乘法的映射，满足 $\varphi(gh)=\varphi(g)\varphi(h)$。\\
+核 & kernel & 同态中被映到单位元的元素全体。\\
+忠实表示 & faithful representation & 核只含单位元，表示不合并不同群元。\\
+线性表示 & linear representation & 群到可逆线性变换群的同态 $\rho:G\to\operatorname{GL}(V)$。\\
+维数 & dimension & 表示空间作为线性空间的阶。\\
+复表示 & complex representation & 表示空间定义在复数域上的表示。\\
+实表示 & real representation & 表示空间定义在实数域上的表示。\\
+平凡表示 & trivial representation & 所有群元映为单位变换的一维表示。\\
+符号表示 & sign representation & 置换群上偶置换取 $1$、奇置换取 $-1$ 的一维表示。\\
+置换表示 & permutation representation & 集合作用线性化得到的置换矩阵表示。\\
+交错映射 & intertwining operator & 与群作用交换的等变线性映射 $T\rho(g)=\sigma(g)T$。\\
+表示等价 & equivalence of representations & 由可逆交错映射相连的两个表示。\\
+不变子空间 & invariant subspace & 在群作用下封闭的子空间。\\
+子表示 & subrepresentation & 不变子空间上限制得到的表示。\\
+商表示 & quotient representation & 不变子空间的商空间上诱导的表示。\\
+不可约表示 & irreducible representation & 除零空间与自身外没有不变子空间的表示。\\
+可约表示 & reducible representation & 含有非平凡不变子空间的表示。\\
+不可分解表示 & indecomposable representation & 不能写成两个非零子表示直和的表示。\\
+补表示 & complementary representation & 与原不变子空间成不变直和的子空间。\\
+完全可约表示 & completely reducible representation & 可写成若干不可约表示直和的表示。\\
+Maschke 定理 & Maschke's theorem & 特征不整除群阶时有限群表示的每个不变子空间都有不变补。\\
+群平均内积 & averaging inner product & 在群上求和平均构造的不变内积。\\
+正则表示 & regular representation & 以群元为基、左乘作用给出的 $|G|$ 维表示。\\
+维数平方和 & sum of squared dimensions & 不可约维数平方和等于群阶 $|G|=\sum_i d_i^2$。\\
+迹 & trace & 方阵主对角线元素之和，相似不变。\\
+特征标 & character & 表示在群元上的迹 $\chi_\rho(g)=\operatorname{tr}\rho(g)$。\\
+类函数 & class function & 在共轭类上取常值的群上函数。\\
+共轭类 & conjugacy class & 互相共轭的群元全体。\\
+直和 & direct sum & 空间按不变子空间分解为互不耦合的分量。\\
+类函数内积 & class function inner product & 按群平均定义的复内积 $\langle f,\psi\rangle$。\\
+正交关系 & orthogonality relation & 不可约特征标两两正交、自内积为一的关系。\\
+不可约分解 & irreducible decomposition & 表示拆成不可约分量直和的结果。\\
+自同态 & endomorphism & 表示到自身的交错映射全体。\\
+Schur 引理 & Schur's lemma & 不可约复表示上自同态皆为标量，不可约间映射或零或一维。\\
+群代数 & group algebra & 以群元为基、乘法由群乘法给出的代数。\\
+中心特征 & central character & 群代数中心元素在不可约表示上的标量取值。\\
+交换群 & abelian group & 元素两两交换的群，其不可约复表示全一维。\\
+中心 & center & 与群代数中所有元素可交换的元素全体。\\
+限制表示 & restriction & 把大群表示收窄到子群上得到的表示。\\
+诱导表示 & induction & 把子群表示扩张为大群表示的构造。\\
+指数 & index & 子群在大群中的左陪集个数 $[G:H]$。\\
+Frobenius 互反律 & Frobenius reciprocity & 诱导与限制在交错映射层面互为伴随的等式。\\
+相容算子 & commuting operator & 与对称群作用交换的可观测量。\\
+不变量 & invariant & 群作用下不动的向量或函数。\\
+对称类型 & symmetry species & 由不可约表示标记的对称类别。\\
+字符表 & character table & 不可约特征标按共轭类排列的表格。\\
+张量积 & tensor product & 两个表示的张量积表示，特征标逐点相乘。\\
+选择规则 & selection rule & 跃迁矩阵元是否被允许的对称判据。\\
+谱项 & spectral term & 按不可约表示分类的能量本征态类别。\\
+简并度 & degeneracy & 不可约表示维数对应的多重态重复数。\\
+权 & weight & 嘉当子代数在表示上的对角特征值。\\
+根 & root & 伴随表示的权，构成根系统。\\
+最高权 & highest weight & 不可约表示权串中的顶点权，唯一确定该表示。\\
+优势权 & dominant weight & 关于单根系数非负的权，与不可约表示一一对应。\\
+外尔群 & Weyl group & 根系统的对称群，作用在权与根格上。\\
+伴随表示 & adjoint representation & 群在自身李代数上由共轭诱导的表示。\\
+矩阵系数 & matrix coefficient & 表示矩阵一个元素给出的群上函数。\\
+Peter–Weyl 定理 & Peter–Weyl theorem & 紧群不可约矩阵系数在 $L^2$ 中完备的定理。\\
+Haar 测度 & Haar measure & 局部紧群上平移不变的积分测度。\\
+紧群 & compact group & 群体积有限的拓扑群，积分平均合法。\\
+李群 & Lie group & 兼有光滑流形结构的连续群。\\
+李代数 & Lie algebra & 李群单位元处的切空间，带括号运算。\\
+半单 & semisimple & 不含非平凡幂零正规理想的李代数结构。\\
+酉表示 & unitary representation & 群元对应酉算子的希尔伯特空间表示。\\
+模表示 & modular representation & 所在域特征整除群阶的表示。\\
+Brauer 特征标 & Brauer character & 模表示在 $p$-正则元上定义的替代特征标。\\
+分解数 & decomposition number & 普通表示模 $p$ 约化后按模不可约展开的系数。\\
+块 & block & 模表示中按 $p$-局部结构分组的不可约表示集合。\\
+本原性定理 & imprimitivity theorem & 不变子空间系与子群诱导表示等价的判据。\\
+小群方法 & little group method & 按轨道加稳定子表示分类齐性空间表示的程序。\\
+局部紧群 & locally compact group & 局部紧的拓扑群，配 Haar 测度。\\
+自守表示 & automorphic representation & 局部紧群在自守函数空间上的酉表示。\\
+Langlands 对应 & Langlands correspondence & 自守表示与伽罗瓦表示按参数匹配的猜想。\\
+函子性 & functoriality & Langlands 纲领中群间映射诱导表示转移的原理。\\
+Clebsch–Gordan 规则 & Clebsch–Gordan rule & 张量积不可约分量的分解规则。\\
+稳定子 & stabilizer & 齐性空间中固定某点的子群。\\
+轨道 & orbit & 群在齐性空间上作用的等价类。\\
+陪集 & coset & 子群在群中的平移集合。\\
+商群 & quotient group & 正规子群对应的群的商结构。\\
+正规子群 & normal subgroup & 共轭下封闭的子群，表示核即正规子群。\\
+特征值 & eigenvalue & 线性变换在某方向上的伸缩系数。\\
+共轭 & conjugation & 形如 $hgh^{-1}$ 的群元变换。\\
+相似矩阵 & similar matrices & 相差一个基变换的矩阵，迹相等。\\
+内积 & inner product & 满足对称、线性与正定的双线性型。\\
+正交基 & orthogonal basis & 两两正交且归一的函数或向量基。\\
+群行列式 & group determinant & 以群元为下标的矩阵行列式，特征标的前驱对象。\\
+环面 & torus & 交换紧李群，其表示由特征标函数给出。\\
+单位根 & root of unity & 乘法阶有限的复数，循环群特征标的取值。\\
+权串 & weight string & 不可约表示中按根方向排列的全体权。\\
+表示环 & representation ring & 以不可约表示为基、直和与张量积为运算的环。\\
+类函数空间 & class function space & 全体群上类函数构成的向量空间。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +138,27 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+表示同态等式 & $\rho(gh)=\rho(g)\rho(h)$，$\rho(e)=I$，$\rho(g^{-1})=\rho(g)^{-1}$。\\
+交错映射条件 & $T\rho(g)=\sigma(g)T$，记 $\operatorname{Hom}_G(V,W)$。\\
+特征标定义 & $\chi_\rho(g)=\operatorname{tr}\rho(g)$。\\
+单位元特征标 & $\chi_\rho(e)=\dim V$。\\
+逆元特征标 & $\chi_\rho(g^{-1})=\overline{\chi_\rho(g)}$。\\
+直和特征标 & $\chi_{U\oplus W}(g)=\chi_U(g)+\chi_W(g)$。\\
+类函数内积 & $\langle f,\psi\rangle=\frac1{|G|}\sum_{g\in G}f(g)\overline{\psi(g)}$。\\
+按共轭类加权 & $\langle f,\psi\rangle=\sum_C\frac{|C|}{|G|}f(g_C)\overline{\psi(g_C)}$。\\
+不可约正交关系 & $\langle\chi_i,\chi_j\rangle=\delta_{ij}$。\\
+不可约判据 & $\langle\chi_\rho,\chi_\rho\rangle=1$ 当且仅当不可约。\\
+分量重数 & $m_i=\langle\chi_\rho,\chi_i\rangle$。\\
+正则表示特征标 & $\chi_{\mathrm{reg}}(e)=|G|$，$\chi_{\mathrm{reg}}(g)=0\ (g\neq e)$。\\
+维数平方和 & $|G|=\sum_i d_i^2$，$d_i=\dim V_i$。\\
+诱导维数 & $\dim\operatorname{Ind}^{G}_{H}W=[G:H]\dim W$。\\
+Frobenius 互反律 & $\operatorname{Hom}_G(\operatorname{Ind}W,V)\cong\operatorname{Hom}_H(W,\operatorname{Res}V)$。\\
+互反律特征标版 & $\langle\chi_{\operatorname{Ind}W},\chi_V\rangle_G=\langle\chi_W,\chi_{\operatorname{Res}V}\rangle_H$。\\
+循环群特征标 & $\chi_k(m)=\omega^{km}$，$\omega=e^{2\pi i/n}$。\\
+$SU(2)$ 特征标 & $\chi_j(z)=z^{2j}+z^{2j-2}+\cdots+z^{-2j}$，维数 $2j+1$。\\
+Weyl 特征标公式 & $\chi_\lambda(t)=\dfrac{\sum_{w\in W}\varepsilon(w)t^{w(\lambda+\rho)}}{\sum_{w\in W}\varepsilon(w)t^{w\rho}}$。\\
+张量积分解 & $j_1\otimes j_2=\bigoplus_{j=|j_1-j_2|}^{j_1+j_2}j$。\\
+迹的循环性质 & $\operatorname{tr}(AB)=\operatorname{tr}(BA)$，故相似矩阵迹相等。\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +166,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,34 +179,52 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1896 & Frobenius 发表群特征标论文 & 不可约特征标成为分类函数对象。\\
+1896 & Dedekind 与 Frobenius 讨论群行列式 & 群行列式是特征标的前驱对象。\\
+1898 & Burnside 开始用矩阵表示研究有限群 & 表示论反向用于群结构分析。\\
+1904 & Burnside 证明 $p^a q^b$ 阶群可解 & 特征标方法解决群论可解性问题。\\
+1913 & Cartan 研究半单李代数的权系统 & 最高权分类的代数基础。\\
+1923 & Weyl 在苏黎世讲授连续群表示 & 紧群表示理论酝酿期。\\
+1924 & Weyl 发表半单群线性表示系列论文 & 经典紧群不可约表示分类成型。\\
+1925 & Weyl 证明不可约表示完备性与特征标公式 & 权与表示一一对应落实。\\
+1927 & Peter 与 Weyl 证明矩阵系数完备性 & 紧群 $L^2$ 正交基定理成立。\\
+1928 & Peter–Weyl 定理正式发表流传 & 连续群调和分析获得基础。\\
+1931 & Wigner 出版群论与原子光谱专著 & 不可约表示用于谱项分类与选择规则。\\
+1935 & Brauer 起步发展模表示理论 & 特征整除群阶情形另立工具。\\
+1940s & Brauer 提出 Brauer 特征标与分解数 & 模表示分类获得数据表。\\
+1949 & Mackey 研究局部紧群本原性定理 & 诱导表示系统化的关键一步。\\
+1950s & 小群方法在齐性空间表示中成型 & 轨道加稳定子成为分类程序。\\
+1930–1950 & 最高权分类进入李群表示标准教材 & 权—表示—特征标闭环定型。\\
+1967 & Langlands 致 Weil 信提出对应猜想 & 表示论向算术对应延伸。\\
+1967 & Langlands 函子性原理作为猜想提出 & 群映射与表示转移建立对应。\\
+1920s & 旋转群与酉群表示进入量子力学 & 对称标签与简并度获得表示语言。\\
+1930s & 块理论在 Brauer 工作中发展 & 不可约表示按 $p$-局部结构分组。\\
+1950s & 非紧局部紧群酉表示研究推进 & 主系列与诱导结构成为构件。\\
 \end{longtable}
 
 % @appendix D
 \chapter{二十条常见误解}
 \markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
 
-% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 「表示就是把群元写成矩阵，矩阵不同表示就不同」：矩阵依赖基，等价表示经基变换互为相似矩阵。
+  \item 「任何表示都忠实」：可逆不等于单射，平凡表示核为整个群。
+  \item 「表示只能在实数或平面几何上定义」：表示空间可为任意维复线性空间，几何只是辅助图像。
+  \item 「两个表示等价就是矩阵完全相同」：等价由可逆交错映射判定，矩阵不必逐格相同。
+  \item 「有不变子空间就是可分解表示」：可约只含有不变方向，可分解还要求存在不变补。
+  \item 「不可约与不可分解是一回事」：模表示中二者分离，有不变子空间未必有不变补。
+  \item 「一维表示可能可约」：一维空间无中间子空间，自动不可约。
+  \item 「Maschke 定理对任意域都成立」：要求域特征不整除群阶，整除时平均除法失效。
+  \item 「正则表示中每个不可约分量只出现一次」：分量重数等于其维数，二维分量出现两次。
+  \item 「特征标就是表示矩阵本身」：特征标只取迹，不含非对角元与基信息。
+  \item 「特征标在每个群元上可随意取值」：特征标是类函数，且满足维数与共轭约束。
+  \item 「迹可乘，特征标逐点相乘即表示乘积」：迹对乘法不可乘，张量积迹公式另有来源。
+  \item 「$\langle\chi,\chi\rangle=0$ 表示不可约」：不可约条件是自内积为 $1$，可约时平方和大于 $1$。
+  \item 「内积算出的重数可以是分数」：重数必须是非负整数，分数说明数据或基列有误。
+  \item 「正交关系在任意群任意域都照用」：离散平均与复数域是前提，模表示需换 Brauer 工具。
+  \item 「Schur 引理说不可约表示上所有线性变换都是标量」：引理只约束自同态，普通线性变换不限。
+  \item 「交换群也有高维不可约表示」：交换群不可约复表示全为一维，高维是非交换群特征。
+  \item 「诱导表示维数就是子群表示维数」：诱导维数还要乘指数 $[G:H]$。
+  \item 「诱导把子群上每个表示都带成大群不可约表示」：诱导所得通常可约，分量由互反律逐算。
+  \item 「表示论能算出能级具体数值」：表示论给标签、简并度与选择规则，数值由哈密顿量决定。
 \end{enumerate}

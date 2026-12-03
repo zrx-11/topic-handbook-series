@@ -84469,12 +84469,2115 @@
       ],
       "chapters": [],
       "pdf_ready": true
+    },
+    {
+      "no": "76",
+      "group": "正编",
+      "slug": "stoch-book",
+      "name": "随机过程",
+      "category": "数学与形式",
+      "pdf": "./pdf/stoch-book.pdf",
+      "positioning": "一部关于马尔可夫性、鞅与布朗运动的手册",
+      "pages": 96,
+      "bookmarks": 210,
+      "parts": [
+        {
+          "title": "第I 部 第一部　概念与工具",
+          "page": 7,
+          "chapters": [
+            {
+              "title": "第一章  一族随机变量：随机过程是什么",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 从单个随机变量到一族变量",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 样本轨道与有限维分布",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 时间参数：离散与连续",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：逐日天气状态的两时刻分布",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：定义中未展开的可测性条件",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 三个常见误解",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 五道小练习",
+                  "page": 10,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  过滤与条件期望",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 事件 -代数与过滤",
+                  "page": 11,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 条件期望的定义与性质",
+                  "page": 11,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 条件期望在过程中的位置",
+                  "page": 11,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：两个掷骰结果的条件期望",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：条件期望作为投影，以及存在条件",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 三个常见误解",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 五道小练习",
+                  "page": 13,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  马尔可夫性：下一步只看当前",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 马尔可夫性的定义",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 转移概率与条件分布",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 马尔可夫性与独立增量的对照",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：核对一条历史路径的条件概率",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：马尔可夫性的强弱与状态粒度",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 三个常见误解",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 五道小练习",
+                  "page": 16,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  离散时间马尔可夫链",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 转移矩阵",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 Chapman–Kolmogorov 方程",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 状态分类",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：两状态链的两步转移矩阵",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：可约链、周期与可数状态",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 三个常见误解",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 五道小练习",
+                  "page": 19,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  平稳分布与长期比例",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 平稳分布方程",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 常返态与长期时间比例",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 生灭链的平稳分布",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：两状态链的平稳分布",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：前提不成立时会发生什么",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 三个常见误解",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 五道小练习",
+                  "page": 22,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  鞅与停时",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 鞅的定义",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 停时",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 鞅的常见构造与用途",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：公平博弈与边界停时的期望",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：可选停时的边界条件",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 三个常见误解",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 五道小练习",
+                  "page": 25,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  泊松过程：计数的到达规律",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 计数过程与泊松分布",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 到达间隔与等待时间",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 算例：一小时内的到达计数",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 深入：模型假设的边界",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 三个常见误解",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 五道小练习",
+                  "page": 28,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  随机游走与赌徒破产",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 简单随机游走",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 赌徒破产：命中边界的概率",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 反射原理与最大值分布",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：两端边界上的命中概率",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：漂移、无限边界与格点限制",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 三个常见误解",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 五道小练习",
+                  "page": 31,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 A  术语表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 B  公式与记法速查",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 C  人物与事件年表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 D  二十条常见误解",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        },
+        {
+          "title": "第II 部 第二部　谱系与判断",
+          "page": 40,
+          "chapters": [
+            {
+              "title": "第一章  1900：Bachelier 与投机中的随机运动",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 1900 年的问题：投机价格怎样波动",
+                  "page": 41,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 Bachelier 的随机运动描述",
+                  "page": 41,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 追认：被冷落的早到工作",
+                  "page": 41,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：价格波动的时间标度",
+                  "page": 42,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：模型的不合理处与时代限制",
+                  "page": 42,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 史料注：三处细节",
+                  "page": 43,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 格局判断",
+                  "page": 43,
+                  "match": "title"
+                },
+                {
+                  "title": "1.8 三个常见误解",
+                  "page": 43,
+                  "match": "title"
+                },
+                {
+                  "title": "1.9 五道小练习",
+                  "page": 43,
+                  "match": "title"
+                },
+                {
+                  "title": "1.10 在本册里的落点",
+                  "page": 44,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  1906：Markov 链的第一次构造",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 相关变量的大数律问题",
+                  "page": 45,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 链的转移结构",
+                  "page": 45,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 从语言样本到一般链",
+                  "page": 45,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：两状态字母链的转移频率",
+                  "page": 46,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：早期构造的限制",
+                  "page": 46,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 史料注：三处细节",
+                  "page": 46,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 格局判断",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 三个常见误解",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "2.9 五道小练习",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "2.10 在本册里的落点",
+                  "page": 48,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  1933：Kolmogorov 公理与概率空间",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 公理化之前的概率直观",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 概率空间与三条公理",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 过程存在性与相容性",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：有限概率空间的公理核对",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：公理的选择与零概率边界",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 史料注：三处细节",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 格局判断",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 三个常见误解",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "3.9 五道小练习",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "3.10 在本册里的落点",
+                  "page": 52,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  Wiener 布朗运动：连续轨道与二次变差",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 布朗运动的定义",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 连续但不可微的轨道",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 二次变差",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：等距分割上的平方增量和",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：存在性、测度与轨道正则",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 史料注：三处细节",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 格局判断",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 三个常见误解",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "4.9 五道小练习",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "4.10 在本册里的落点",
+                  "page": 56,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  连续时间马尔可夫链与生灭过程",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 连续时间链与转移率",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 生成元与向前方程",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 生灭过程",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：两状态连续时间链",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：无记忆前提与推广边界",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 史料注：三处细节",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 格局判断",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 三个常见误解",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "5.9 五道小练习",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "5.10 在本册里的落点",
+                  "page": 60,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  1940 年代：Doob 鞅论成形",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 从公平博弈到一般鞅",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 Doob 最大值不等式",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 鞅收敛定理",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：最大值不等式的数值核对",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：理论前提与历史分层",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 史料注：三处细节",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 格局判断",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 三个常见误解",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "6.9 五道小练习",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "6.10 在本册里的落点",
+                  "page": 64,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  1951：Itô 随机积分与引理",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 普通积分为何失效",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 Itô 积分的构造",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 Itô 引理",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：积分 0t BsdBs",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：积分约定与可积边界",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 史料注：三处细节",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 格局判断",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 三个常见误解",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "7.9 五道小练习",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "7.10 在本册里的落点",
+                  "page": 68,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  扩散过程与随机微分方程",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 随机微分方程",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 密度演化：Fokker–Planck 方程",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 几何布朗运动",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：几何布朗运动的期望与对数漂移",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：系数条件与模型边界",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 史料注：三处细节",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 格局判断",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 三个常见误解",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "8.9 五道小练习",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "8.10 在本册里的落点",
+                  "page": 72,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  1953：Metropolis 抽样与 MCMC",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 高维抽样的困难",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 用链的平稳分布当目标",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 Metropolis 准则与变体",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：两状态目标分布的接受率",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：收敛前提与诊断边界",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 史料注：三处细节",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 格局判断",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "9.8 三个常见误解",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "9.9 五道小练习",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "9.10 在本册里的落点",
+                  "page": 76,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十章  平稳过程与相关函数",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "10.1 严平稳与宽平稳",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "10.2 自协方差与相关函数",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "10.3 谱分解的入口",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "10.4 算例：一阶滑动平均的协方差",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "10.5 深入：平稳性的边界与非平稳来源",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "10.6 史料注：三处细节",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "10.7 格局判断",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "10.8 三个常见误解",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "10.9 五道小练习",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "10.10 在本册里的落点",
+                  "page": 79,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十一章  遍历定理与混合",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "11.1 时间平均与空间平均",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "11.2 Birkhoff 遍历定理",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "11.3 混合：比遍历更强的衰减",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "11.4 算例：两状态链的长期时间比例",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "11.5 深入：前提失效的几种形态",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "11.6 史料注：三处细节",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "11.7 格局判断",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "11.8 三个常见误解",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "11.9 五道小练习",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "11.10 在本册里的落点",
+                  "page": 84,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十二章  应用边界与未决问题",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "12.1 本册覆盖的模型",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "12.2 建模误用与适用边界",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "12.3 未决方向与观测现状",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "12.4 算例：一个现象该选哪类模型",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "12.5 深入：本册未覆盖的代价",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "12.6 史料注：三处细节",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "12.7 格局判断",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "12.8 三个常见误解",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "12.9 五道小练习",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "12.10 在本册里的落点",
+                  "page": 88,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 E  方法与估算",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 F  参数与对照表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 G  进程与谱系对照",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 H  练习答案选",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 I  参考文献与延伸阅读",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 J  缩写与符号索引",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "chapters": [],
+      "pdf_ready": true
+    },
+    {
+      "no": "77",
+      "group": "正编",
+      "slug": "represent-book",
+      "name": "表示论",
+      "category": "数学与形式",
+      "pdf": "./pdf/represent-book.pdf",
+      "positioning": "一部关于群与代数如何作用在空间上的手册",
+      "pages": 97,
+      "bookmarks": 198,
+      "parts": [
+        {
+          "title": "第I 部 第一部　概念与工具",
+          "page": 7,
+          "chapters": [
+            {
+              "title": "第一章  群作用与表示：从对称到矩阵",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 群作用：把对称写成双射",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 线性表示：同态到一般线性群",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 表示的例子：平凡、符号与置换",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：等边三角形的对称表示",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：作用、表示与群代数之间的层次",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 三个常见误解",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 五道小练习",
+                  "page": 10,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  表示同态、等价与子表示",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 交错映射与表示等价",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 不变子空间与子表示",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 不可约表示",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：S3 置换表示里的不变方向",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：交错映射的核、像与不变性",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 三个常见误解",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 五道小练习",
+                  "page": 14,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  完全可约性与不可约分解",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 不变直和与补表示",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 Maschke 定理",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 正则表示的分解与维数平方和",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：S3 的不可约维数分解",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：完全可约在什么地方失效",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 三个常见误解",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 五道小练习",
+                  "page": 18,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  特征标：类函数与迹",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 迹作为不变量",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 类函数与共轭类",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 特征标的基本性质",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：S3 三个不可约表示的特征标",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：迹丢掉了什么、保留了什么",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 三个常见误解",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 五道小练习",
+                  "page": 22,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  特征标正交关系",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 类函数内积",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 不可约特征标的正交关系",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 用特征标判定不可约与分解",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：用内积分解 S3 置换表示",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：正交关系的依赖与误用",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 三个常见误解",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 五道小练习",
+                  "page": 27,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  Schur 引理与自同态代数",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 表示的自同态",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 Schur 引理",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 群代数中心与交换表示",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：循环群与对称群的自同态对照",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：Schur 引理的域与非单情形",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 三个常见误解",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 五道小练习",
+                  "page": 30,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  诱导表示与限制表示",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 限制表示",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 诱导表示与维数指数",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 Frobenius 互反律",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：从子群诱导出 S3 表示",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：诱导构造的约定与边界",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 三个常见误解",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 五道小练习",
+                  "page": 33,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  对称性与可观测量的分类",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 对称算子与不变量",
+                  "page": 35,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 用不可约表示标记能级与谱项",
+                  "page": 35,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 分工：群本身、守恒量与无穷维算子",
+                  "page": 36,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：三角形分子振动模式的对称分类",
+                  "page": 36,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：有限维框架的限度与本书判断",
+                  "page": 36,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 三个常见误解",
+                  "page": 37,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 五道小练习",
+                  "page": 37,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 A  术语表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 B  公式与记法速查",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 C  人物与事件年表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 D  二十条常见误解",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        },
+        {
+          "title": "第II 部 第二部　谱系与判断",
+          "page": 46,
+          "chapters": [
+            {
+              "title": "第一章  1896：Frobenius 与特征标的起源",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 群行列式：特征标的前驱",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 特征标的原始定义",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 正交关系的雏形",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：三阶循环群的早期字符表",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：早期方法的局限与可核性",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 史料注：三处细节",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 格局判断",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.8 三个常见误解",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.9 五道小练习",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.10 在本册里的落点",
+                  "page": 50,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  1898–1904：Burnside 与群的矩阵表示",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 矩阵表示进入有限群研究",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 用特征标证明群的可解性",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 Burnside 定理留下的群论判据",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：S3 的表示数据反推群结构",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：早期矩阵表示的适用范围",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 史料注：三处细节",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 格局判断",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 三个常见误解",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.9 五道小练习",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.10 在本册里的落点",
+                  "page": 54,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  1923：Weyl 与经典紧群的表示",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 从有限群到连续对称群",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 经典紧群的不可约表示",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 Weyl 特征标公式",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：SU(2) 的不可约维数",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：积分平均与群上函数空间",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 史料注：三处细节",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 格局判断",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 三个常见误解",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.9 五道小练习",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.10 在本册里的落点",
+                  "page": 58,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  1928：Peter–Weyl 与紧群的分解",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 矩阵系数与函数空间",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 Peter–Weyl 分解定理",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 连续正交基与有限群对照",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：圆周群的傅里叶基",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：定理的测度与拓扑前提",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 史料注：三处细节",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 格局判断",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 三个常见误解",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.9 五道小练习",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "4.10 在本册里的落点",
+                  "page": 62,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  1931：Wigner 与量子力学中的对称性",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 对称操作与量子态",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 不可约表示标记原子谱项",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 选择规则与张量积",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：自旋二重态与三维谱项",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：无穷维背景下的有限维对称子空间",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 史料注：三处细节",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 格局判断",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 三个常见误解",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.9 五道小练习",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "5.10 在本册里的落点",
+                  "page": 66,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  1935 起：Brauer 与模表示论",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 特征零表示与模表示的分界",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 Brauer 特征标与分解数",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 块理论的雏形",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：阶含 p 的群上的表示对照",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：模表示与算术背景",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 史料注：三处细节",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 格局判断",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 三个常见误解",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.9 五道小练习",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.10 在本册里的落点",
+                  "page": 70,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  1949：Mackey 与诱导表示系统",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 诱导表示的系统化",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 本原性定理与小群方法",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 局部紧群的表示框架",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：直线平移群的小群分类",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：诱导推广的连续性条件",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 史料注：三处细节",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 格局判断",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 三个常见误解",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.9 五道小练习",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.10 在本册里的落点",
+                  "page": 74,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  1930–1950：李群表示与最高权",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 李代数的权与根",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 最高权与不可约表示分类",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 表示的构造与特征标复现",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：A1 型李代数的权串",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：最高权分类的适用边界",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 史料注：三处细节",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 格局判断",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 三个常见误解",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.9 五道小练习",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.10 在本册里的落点",
+                  "page": 78,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  1967：Langlands 纲领与数论转向",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 从群表示到自守表示",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 Langlands 对应：表示与伽罗瓦表示",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 纲领的地位与未决问题",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：低维对应中的已知情形",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：纲领与本册基础的距离",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 史料注：三处细节",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 格局判断",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.8 三个常见误解",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.9 五道小练习",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.10 在本册里的落点",
+                  "page": 82,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十章  具体群的字符表：S3、Z/n、SU(2)",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "10.1 S3 字符表复核",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.2 循环群 Z/n 的不可约特征标",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.3 SU(2) 不可约表示与维数序列",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.4 算例：C4 与 S3 的表内核对",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.5 深入：三张表的口径边界",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.6 史料注：三处细节",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.7 格局判断",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.8 三个常见误解",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.9 五道小练习",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.10 在本册里的落点",
+                  "page": 86,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十一章  判断：表示论的边界与谱系位置",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "11.1 本册概念的覆盖与未覆盖",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.2 与相邻册目的分工复核",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.3 表示论谱系的总结性判断",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.4 算例：一套表示结论的适用条件核对",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.5 深入：边界判断的依据与局限",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.6 史料注：三处细节",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.7 格局判断",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.8 三个常见误解",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.9 五道小练习",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.10 在本册里的落点",
+                  "page": 90,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 E  方法与估算",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 F  参数与对照表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 G  进程与谱系对照",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 H  练习答案选",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 I  参考文献与延伸阅读",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 J  缩写与符号索引",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "chapters": [],
+      "pdf_ready": true
     }
   ],
   "counts": {
-    "book": 81,
-    "part": 162,
-    "chapter": 2497,
-    "section": 13145
+    "book": 83,
+    "part": 166,
+    "chapter": 2558,
+    "section": 13486
   }
 }

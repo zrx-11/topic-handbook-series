@@ -1132,5 +1132,33 @@
     "bytes": 813190,
     "md5": "9dc913763e61b89f9a00ec3bc96a501d",
     "ok": true
+  },
+  {
+    "order": 76,
+    "no": "76",
+    "name": "随机过程",
+    "slug": "stoch-book",
+    "file": "stoch-book.pdf",
+    "path": "./pdf/stoch-book.pdf",
+    "pages": 96,
+    "bookmarks": 210,
+    "url": "",
+    "bytes": 834707,
+    "md5": "01261ed4ba75d02af6c2392d46dece74",
+    "ok": true
+  },
+  {
+    "order": 77,
+    "no": "77",
+    "name": "表示论",
+    "slug": "represent-book",
+    "file": "represent-book.pdf",
+    "path": "./pdf/represent-book.pdf",
+    "pages": 97,
+    "bookmarks": 198,
+    "url": "",
+    "bytes": 763980,
+    "md5": "897ea679e444d3eb789d0f09738c8550",
+    "ok": true
   }
 ]

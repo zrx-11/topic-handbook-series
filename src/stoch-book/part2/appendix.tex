@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,13 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\begin{enumerate}[itemsep=4pt,topsep=4pt,parsep=0pt]
+  \item \textbf{平稳分布求解。}输入：转移矩阵 $P$ 或生成元 $Q$；边界：链不可约且正常返；代价：可约链解不唯一，零常返无解，需先做状态分类。
+  \item \textbf{边界命中概率。}输入：初值、上下界、升降概率；边界：有限状态、停时几乎必然有限；代价：非对称情形用漂移比公式，无限边界上需判断正漂移与破产概率。
+  \item \textbf{泊松计数估计。}输入：单位时间事件计数样本；边界：独立平稳增量、强度恒定；代价：成簇或强度时变时应换非齐次或复合模型，方差与均值相差过大提示模型失效。
+  \item \textbf{鞅期望核对。}输入：过程定义与停时；边界：期望有限、停时满足有界或可积条件；代价：无限时点策略不能直接断言 $\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$，须逐条核验前提。
+  \item \textbf{MCMC 收敛诊断。}输入：多条链轨迹、自相关与接受率；边界：链不可约、非周期、正常返；代价：诊断只给经验判据，混合速度需另估有效样本量，不能替代收敛证明。
+\end{enumerate}
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +43,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+状态空间 & 离散 / 连续 & 离散取可数状态，连续取 $\mathbb{R}^d$；决定链或扩散归属。\\
+时间参数 & 离散 / 连续 & 离散按整数步，连续按区间；决定递推或微分方程。\\
+依赖结构 & 马尔可夫 / 一般 & 马尔可夫性约束条件分布，一般过程保留历史依赖。\\
+公平结构 & 鞅 / 下鞅 / 上鞅 & 条件期望等式或不等式，分别对应不变、上升、下降趋势。\\
+转移刻画 & 转移概率 $p_{ij}$ / 转移率 $q_{ij}$ & 概率无量纲行和为 1；率为单位时间强度，对角元为负。\\
+平稳对象 & 平稳分布 $\pi$ / 平稳密度 $p(x)$ & 离散为 $\pi P=\pi$，连续为密度平衡方程。\\
+增量性质 & 独立 / 平稳 / 两者兼有 & 独立约束区间无关，平稳约束平移不变；泊松兼有。\\
+扩散强度 & 漂移 $\mu$ / 扩散 $\sigma$ & $\mu$ 定方向，$\sigma$ 定波动幅度；SDE 两项分列。\\
+抽样接受 & 提议 $q_{ij}$ / 接受率 $\alpha_{ij}$ & 提议为候选转移，接受率按权重与提议比值计算。\\
+相关强度 & 白噪声 / 相关过程 & 白噪声零滞后外协方差为零，相关过程滞后曲线非零。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +73,44 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1900 & Bachelier 投机模型 & 价格随时间扩散的概率描述，独立对称增量直觉。\\
+1906 & Markov 链原型 & 相关变量连成链条，大数律在依赖结构下成立。\\
+1923 & Wiener 连续轨道构造 & 测度落到连续函数空间，布朗运动存在性严格化。\\
+1931 & 遍历定理 & Birkhoff 点态与 von Neumann 平均两条收敛定理。\\
+1933 & Kolmogorov 公理化 & 概率成为可数可加测度，条件期望与过程存在性有地基。\\
+1940 年代 & Doob 鞅论 & 鞅、停时、最大值不等式与收敛定理系统化。\\
+1944–1951 & Itô 随机积分 & 均方积分构造，引理补二次变差二阶项。\\
+1953 & Metropolis 抽样 & 可逆链构造未归一化目标分布的抽样装置。\\
+1970 & Hastings 推广 & 非对称提议纳入接受准则，MCMC 一般化。\\
+1973 & 金融扩散定价 & 几何布朗运动进入期权定价论证，假设与有效性另评。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 本附录恰 20 条，对应本册 20 章各选一题。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：一族变量的有限维分布由任意有限时刻联合分布给出，相容性衔接一致时过程可实现；单变量分布不足以描述时刻间关联。
+  \item 第 2 章选题：条件期望满足塔性质，先在大信息集后在小信息集取条件期望，等于直接在小信息集取；已知可测量可提出条件期望外。
+  \item 第 3 章选题：马尔可夫性等式把历史条件分布替换为当前状态条件分布；路径概率按初值乘逐段转移概率分解。
+  \item 第 4 章选题：Chapman–Kolmogorov 对中间状态求和，$P^{m+k}=P^mP^k$；转移矩阵行和为 1，$n$ 步分布为 $\pi_0P^n$。
+  \item 第 5 章选题：平稳方程 $\pi P=\pi$ 加归一化；两状态链由比例 $\pi_1/\pi_2=p_{21}/p_{12}$ 归一化得到平稳分量。
+  \item 第 6 章选题：鞅满足 $\mathbb{E}[X_{n+1}\mid\mathcal{F}_n]=X_n$；可选停时在有界停时或有界过程等条件下给出 $\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$。
+  \item 第 7 章选题：泊松计数参数为 $\lambda t$，间隔独立同指数分布；均值方差同为 $\lambda t$，无记忆性来自指数分布。
+  \item 第 8 章选题：对称游走破产概率 $r_i=i/N$；非对称解为 $(1-(q/p)^i)/(1-(q/p)^N)$，反射原理配对触及边界的轨道。
+  \item 第 9 章选题：早期动机是相关变量大数律，语言统计是后来演示；链依赖经当前状态传递，矩阵与状态分类为后续补全。
+  \item 第 10 章选题：概率空间三元组配三条公理；连续时间不能用等可能计数，赋值靠测度积分，公理运算性质不变。
+  \item 第 11 章选题：布朗增量 $N(0,t-s)$，二次变差 $[B]_t=t$；轨道连续但处处不可微，差商按 $1/\sqrt{\Delta t}$ 发散。
+  \item 第 12 章选题：连续链生成元 $Q$，平稳条件 $\pi Q=0$；生灭过程按 $\pi_{i+1}=\pi_i\lambda_i/\mu_{i+1}$ 递推，级数收敛为正常返判据。
+  \item 第 13 章选题：Doob 最大值不等式 $\lambda\mathbb{P}(\max X_k\ge\lambda)\le\mathbb{E}[X_n]$；一致可积保证鞅几乎必然加 $L^1$ 收敛到末端变量。
+  \item 第 14 章选题：Itô 有限和取分割左端，可料被积函数只用此前信息；等距关系把积分方差折算为被积平方时间积分。
+  \item 第 15 章选题：Itô 引理含 $\tfrac12 f_{xx}\,\mathrm{d}t$ 项；$\int B\,\mathrm{d}B=(B_t^2-t)/2$，普通微积分结果差 $t/2$。
+  \item 第 16 章选题：SDE 为 $\mathrm{d}X=\mu\,\mathrm{d}t+\sigma\,\mathrm{d}B$；Fokker–Planck 两项分别搬运密度与展宽分布，几何布朗运动价格非负。
+  \item 第 17 章选题：MCMC 接受率 $\alpha_{ij}=\min(1,\pi(j)q_{ji}/(\pi(i)q_{ij}))$；对称提议退化为权重比，归一化常数约去。
+  \item 第 18 章选题：宽平稳要求均值恒定、协方差只依赖滞后；MA(1) 的 $R(0)=1+\theta^2$、$R(1)=\theta$，隔两步协方差为零。
+  \item 第 19 章选题：遍历等式时间平均趋于 $\mathbb{E}_\pi[f]$；混合要求久远事件对概率乘积收敛，混合强于遍历，周期链可遍历而不混合。
+  \item 第 20 章选题：选模型先核对时间结构、状态粒度与依赖形式；前提缺失时定理降级使用，现实拟合属经验评审，标未评审。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +119,27 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item L. Bachelier, \emph{Théorie de la spéculation}, Annales Scientifiques de l'École Normale Supérieure, 1900.
+  \item A. A. Markov, 关于连成链条之相关变量大数律的论文, 圣彼得堡科学院通报, 1906–1907.
+  \item A. N. Kolmogorov, \emph{Grundbegriffe der Wahrscheinlichkeitsrechnung}, Springer, 1933.
+  \item N. Wiener, \emph{Differential Space Spaces}, Journal of Mathematics and Physics (MIT), 1923.
+  \item K. Itô, \emph{On Stochastic Processes}, Memoirs of the Faculty of Engineering, Kyoto University, 1951.
+  \item N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, M. N. Teller, E. Teller, \emph{Equation of State Calculations by Fast Computing Machines}, Journal of Chemical Physics, 1953.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item P. Lévy, \emph{Processus stochastiques et mouvement brownien}, 1948.
+  \item J. L. Doob, 鞅与随机过程理论的中期综述性整理, 1953 年专著体系.
+  \item M. Kac, \emph{Probability and Related Topics in Physical Sciences}, 1959.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item S. Karlin, H. M. Taylor, \emph{A First Course in Stochastic Processes}, 2nd ed., Academic Press, 1975.
+  \item S. M. Ross, \emph{Introduction to Probability Models}, Academic Press, 多个版本.
+  \item R. Durrett, \emph{Essentials of Stochastic Processes}, Springer.
+  \item 王梓坤,《随机过程论》, 科学出版社.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +160,47 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$\mathbb{P}$ & 概率测度；首现部一第 1 章。\\
+$\mathbb{E}$ & 期望算子；首现部一第 1 章。\\
+$\operatorname{Var}$ & 方差；首现部一第 1 章。\\
+$\operatorname{Cov}$ & 协方差；首现部二第 10 章。\\
+$\mathcal{F}_n$ & 到时刻 $n$ 为止的事件流（过滤）；首现部一第 2 章。\\
+$P$ & 离散转移矩阵；首现部一第 4 章。\\
+$Q$ & 连续时间链生成元；首现部二第 5 章。\\
+$\pi$ & 平稳分布行向量；首现部一第 5 章。\\
+$\lambda$ & 泊松强度或出生率；首现部一第 7 章。\\
+$\mu$ & 死亡率或漂移系数；首现部二第 5、8 章。\\
+$\sigma$ & 扩散系数；首现部二第 8 章。\\
+$[B]_t$ & 布朗运动二次变差；首现部二第 4 章。\\
+$\mathrm{d}B_t$ & 布朗增量的随机积分微分；首现部二第 7 章。\\
+MCMC & 马尔可夫链蒙特卡洛；首现部二第 9 章。\\
+SDE & 随机微分方程；首现部二第 8 章。\\
+$N(\mu,\sigma^2)$ & 正态分布；首现部二第 4 章。\\
+$R(k)$ & 自协方差函数；首现部二第 10 章。\\
+$\alpha_{ij}$ & MCMC 接受率；首现部二第 9 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：Bachelier 线性价格模型取负值}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1900 年论文用正态独立增量描述价格，线性模型允许价格落到零以下；二十世纪几何形式出现后，价格取非负约束被纳入模型。
+  \item 根因：直接对价格本身建模，未考虑有限责任资产的下界；结构性原因是早期缺少对数变换与扩散过程的严格框架。
+  \item 可迁移教训：选状态变量前先核对其物理或经济约束，允许取负的数学变量未必对应现实非负对象。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：翻倍策略误用可选停时定理}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：公平博弈中输后加倍下注，首次赢时回本获利；表面上停时期望似为正，实际停时可能无限、资本无界。
+  \item 根因：省略停时可停条件（有界停时、过程有界或增量可积）；结构性原因是把「几乎必然停止」当成定理的充分前提。
+  \item 可迁移教训：套用期望不变结论前，逐条核对可积与有界条件；无限时点上的策略不能由有限情形外推。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：MCMC 窄提议导致混合缓慢}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：高维目标分布下提议步长过窄，链在局部区域爬行，自相关长度很大；多条初值链长时间达不到同一分布。
+  \item 根因：提议宽度与目标尺度不匹配；结构性原因是只看高接受率，忽略了跳转距离与有效样本量。
+  \item 可迁移教训：抽样质量要同时看接受率、自相关与多链一致性；单一指标高不代表混合充分。
 \end{itemize}
