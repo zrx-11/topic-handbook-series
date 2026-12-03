@@ -4,7 +4,7 @@
   "subtitle": "从一张系数表，到硅片上的矩阵乘指令",
   "category": "数学与形式",
   "group": "main",
-  "chapters": 31,
+  "chapters": 32,
   "parts": 2,
   "deps": [
     "conv-book",

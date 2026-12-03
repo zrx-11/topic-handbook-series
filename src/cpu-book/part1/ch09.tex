@@ -36,7 +36,7 @@ t_{\mathrm{avg}}=h\,t_{\mathrm{hit}}+(1-h)\,t_{\mathrm{miss}}.
 \begin{itemize}
   \item \textbf{预取}：按访问轨迹提前把数据拉入缓存，掩盖未命中延迟；
   \item \textbf{数据压缩与复用}：减小工作集，提高缓存容纳率；
-  \item \textbf{近存计算}：把计算挪到存储旁边（存内计算、HBM 旁的逻辑层），
+  \item \textbf{近存计算}：把计算挪到存储旁边（存内计算、HBM（即堆叠宽接口近存内存）旁的逻辑层），
         减少数据搬运距离；
   \item \textbf{专用数据通路}：规整大矩阵直接喂给加速器（第二部第 10、12 章）。
 \end{itemize}

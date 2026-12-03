@@ -3,12 +3,12 @@
 
 两个测度之间什么时候存在一个“密度函数”，使一个测度是另一个测度按
 密度加权的结果？这一章给出绝对连续与 Radon--Nikodym 定理，解释 RN
-导数为什么是条件期望的前身。代价是：定理在一般测度上需要 $\sigma$-有限
+导数（两测度之间的密度函数）为什么是条件期望的前身。代价是：定理在一般测度上需要 $\sigma$-有限
 前提，去掉前提会出现没有密度的绝对连续测度。
 
 \section{测度的绝对连续}
 
-设 $\mu,\nu$ 为测度。称 $\nu$ 关于 $\mu$ \term{绝对连续}，记
+设 $\mu,\nu$ 为测度。称 $\nu$ 关于 $\mu$ \term{绝对连续}（即零测集口径被另一测度继承），记
 $\nu\ll\mu$，若
 
 \begin{equation}
@@ -28,7 +28,7 @@ $\sigma$-有限符号测度且 $\nu\ll\mu$，则存在 $\mu$-a.e. 唯一的可�
 \nu(A)=\int_A f\,d\mu,\qquad A\in\mathcal F.
 \end{equation}
 
-$f$ 称\term{Radon--Nikodym 导数}，记 $d\nu/d\mu=f$。普通密度
+$f$ 称\term{Radon--Nikodym 导数}（两测度之间的密度函数），记 $d\nu/d\mu=f$。普通密度
 $p(x)$ 就是 RN 导数：概率质量按 $p\,d\mu$ 分布。
 
 \section{密度函数与条件期望雏形}

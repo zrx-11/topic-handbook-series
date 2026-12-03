@@ -3,7 +3,7 @@
 
 基本群抓“圈”，但只抓一维的圈，且不可交换、难算。同调把这件事改成
 线性代数：链群、边界同态、闭链模边缘链，得到各维同调群。这一章整理
-单纯复形口径下的构造与 Betti 数。代价写清：同调算得出、可由矩阵秩
+单纯复形口径下的构造与 Betti 数（即同调群的秩，洞的个数）。代价写清：同调算得出、可由矩阵秩
 计算，但它区分不了同伦型；两个同伦型不同的空间可以有相同同调群。
 
 \section{单纯复形与链群}
@@ -44,7 +44,7 @@ H_n(K)=\ker\partial_n/\operatorname{im}\partial_{n+1},
 
 有限单纯复形上，$H_n$ 可由边界矩阵的秩算出：
 $\beta_n=\operatorname{rank}C_n-\operatorname{rank}\partial_n
--\operatorname{rank}\partial_{n+1}$（整系数下另有挠系数）。
+-\operatorname{rank}\partial_{n+1}$（整系数下另有挠系数（即有限阶闭链对应的非自由同调项））。
 
 \begin{keypoint}
 \kp{一句话}同调群 = 闭链模边缘链；Betti 数是各维洞的个数，可用边界矩阵
@@ -54,7 +54,7 @@ $\beta_n=\operatorname{rank}C_n-\operatorname{rank}\partial_n
 \section{算例：圆盘、圆周与闭曲面的同调}
 
 圆盘 $D^2$ 可缩：$H_0\cong\Z$，$H_n=0$（$n\ge1$）。圆周 $S^1$：
-$H_0\cong\Z$，$H_1\cong\Z$，$\beta_1=1$。闭定向亏格 $g$ 曲面：
+$H_0\cong\Z$，$H_1\cong\Z$，$\beta_1=1$。闭定向亏格（即定向闭曲面的环柄个数） $g$ 曲面：
 $H_0\cong\Z$，$H_1\cong\Z^{2g}$，$H_2\cong\Z$，$\beta_1=2g$。
 
 \begin{equation}
@@ -70,7 +70,7 @@ H_2(\text{定向闭曲面})\cong\Z.
 同调是阿贝尔化的不变量：它把基本群里不可交换的部分压成交换群。存在
 空间 $X,Y$ 使 $H_*(X)\cong H_*(Y)$ 但 $\pi_1$ 不同、因而不同伦型；
 经典样本是同调同构但基本群不同的两个有限复形。反过来，同伦等价必
-诱导同调同构。要更细的分类，需要基本群、上同调乘积或更高阶不变量。
+诱导同调同构。要更细的分类，需要基本群、上同调（即带乘积结构的对偶同调理论）乘积或更高阶不变量。
 
 \section{三个常见误解}
 

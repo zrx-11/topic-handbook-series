@@ -1,0 +1,16 @@
+{
+  "slug": "crypto-book",
+  "title": "密码学",
+  "subtitle": "把保密与破解看成相对攻击者模型与资源代价的体制比较：从替换密码、对称与公钥体制，到归约证明、侧信道、后量子标准化与工程部署。",
+  "category": "智能与技术社会",
+  "group": "new",
+  "chapters": 32,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 121,
+    "bookmarks": 245,
+    "cjk_chars": 73251
+  },
+  "src_hash": "ad6bcde8318e34feea0cec2b5ec1fb2d09b80dc5e1e3dcbf7796aab1ad488b55"
+}

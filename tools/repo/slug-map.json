@@ -1,303 +1,310 @@
 [
- {
-  "order": "00-1",
-  "name": "数学",
-  "slug": "pre-math",
-  "file": "pre-math.pdf",
-  "group": "pre"
- },
- {
-  "order": "00-2",
-  "name": "算法",
-  "slug": "pre-algo",
-  "file": "pre-algo.pdf",
-  "group": "pre"
- },
- {
-  "order": "00-3",
-  "name": "操作系统",
-  "slug": "pre-os",
-  "file": "pre-os.pdf",
-  "group": "pre"
- },
- {
-  "order": "00-4",
-  "name": "人工智能",
-  "slug": "pre-ai",
-  "file": "pre-ai.pdf",
-  "group": "pre"
- },
- {
-  "order": "00-5",
-  "name": "卷积神经网络",
-  "slug": "pre-cnn",
-  "file": "pre-cnn.pdf",
-  "group": "pre"
- },
- {
-  "order": "00-6",
-  "name": "从注意力到 Transformer",
-  "slug": "pre-combined",
-  "file": "pre-combined.pdf",
-  "group": "pre"
- },
- {
-  "order": "01",
-  "name": "编程语言",
-  "slug": "lang-book",
-  "file": "lang-book.pdf",
-  "group": "main"
- },
- {
-  "order": "02",
-  "name": "符号",
-  "slug": "sign-book",
-  "file": "sign-book.pdf",
-  "group": "main"
- },
- {
-  "order": "03",
-  "name": "逻辑",
-  "slug": "logic-book",
-  "file": "logic-book.pdf",
-  "group": "main"
- },
- {
-  "order": "04",
-  "name": "索引",
-  "slug": "index-book",
-  "file": "index-book.pdf",
-  "group": "main"
- },
- {
-  "order": "05",
-  "name": "模型",
-  "slug": "model-book",
-  "file": "model-book.pdf",
-  "group": "main"
- },
- {
-  "order": "06",
-  "name": "处理器",
-  "slug": "cpu-book",
-  "file": "cpu-book.pdf",
-  "group": "main"
- },
- {
-  "order": "07",
-  "name": "计算机",
-  "slug": "computer-book",
-  "file": "computer-book.pdf",
-  "group": "main"
- },
- {
-  "order": "08",
-  "name": "架构",
-  "slug": "arch-book",
-  "file": "arch-book.pdf",
-  "group": "main"
- },
- {
-  "order": "09",
-  "name": "信息",
-  "slug": "info-book",
-  "file": "info-book.pdf",
-  "group": "main"
- },
- {
-  "order": "10",
-  "name": "反向代理",
-  "slug": "proxy-book",
-  "file": "proxy-book.pdf",
-  "group": "main"
- },
- {
-  "order": "11",
-  "name": "边界",
-  "slug": "boundary-book",
-  "file": "boundary-book.pdf",
-  "group": "main"
- },
- {
-  "order": "12",
-  "name": "系统",
-  "slug": "sys-book",
-  "file": "sys-book.pdf",
-  "group": "main"
- },
- {
-  "order": "13",
-  "name": "卷积",
-  "slug": "conv-book",
-  "file": "conv-book.pdf",
-  "group": "main"
- },
- {
-  "order": "14",
-  "name": "矩阵",
-  "slug": "matrix-book",
-  "file": "matrix-book.pdf",
-  "group": "main"
- },
- {
-  "order": "15",
-  "name": "概率",
-  "slug": "prob-book",
-  "file": "prob-book.pdf",
-  "group": "main"
- },
- {
-  "order": "16",
-  "name": "线性与非线性",
-  "slug": "nonlinear-book",
-  "file": "nonlinear-book.pdf",
-  "group": "main"
- },
- {
-  "order": "17",
-  "name": "测度",
-  "slug": "measure-book",
-  "file": "measure-book.pdf",
-  "group": "main"
- },
- {
-  "order": "18",
-  "name": "科学",
-  "slug": "science-book",
-  "file": "science-book.pdf",
-  "group": "main"
- },
- {
-  "order": "19",
-  "name": "方法论",
-  "slug": "method-book",
-  "file": "method-book.pdf",
-  "group": "main"
- },
- {
-  "order": "20",
-  "name": "理·工·文",
-  "slug": "tri-book",
-  "file": "tri-book.pdf",
-  "group": "main"
- },
- {
-  "order": "21",
-  "name": "工具性",
-  "slug": "tool-book",
-  "file": "tool-book.pdf",
-  "group": "main"
- },
- {
-  "order": "22",
-  "name": "量子计算",
-  "slug": "quantum-book",
-  "file": "quantum-book.pdf",
-  "group": "main"
- },
- {
-  "order": "23",
-  "name": "本体论",
-  "slug": "ontology-book",
-  "file": "ontology-book.pdf",
-  "group": "main"
- },
- {
-  "order": "24",
-  "name": "形而上学",
-  "slug": "meta-book",
-  "file": "meta-book.pdf",
-  "group": "main"
- },
- {
-  "order": "25",
-  "name": "存在",
-  "slug": "being-book",
-  "file": "being-book.pdf",
-  "group": "main"
- },
- {
-  "order": "26",
-  "name": "思维",
-  "slug": "think-book",
-  "file": "think-book.pdf",
-  "group": "main"
- },
- {
-  "order": "27",
-  "name": "幻觉",
-  "slug": "halluc-book",
-  "file": "halluc-book.pdf",
-  "group": "main"
- },
- {
-  "order": "28",
-  "name": "大语言模型",
-  "slug": "llm-book",
-  "file": "llm-book.pdf",
-  "group": "main"
- },
- {
-  "order": "29",
-  "name": "智能体",
-  "slug": "agent-book",
-  "file": "agent-book.pdf",
-  "group": "main"
- },
- {
-  "order": "30",
-  "name": "Vibe Coding",
-  "slug": "vibe-book",
-  "file": "vibe-book.pdf",
-  "group": "main"
- },
- {
-  "order": "31",
-  "name": "开源",
-  "slug": "oss-book",
-  "file": "oss-book.pdf",
-  "group": "main"
- },
- {
-  "order": "32",
-  "name": "历史",
-  "slug": "hist-book",
-  "file": "hist-book.pdf",
-  "group": "main"
- },
- {
-  "order": "33",
-  "name": "主义",
-  "slug": "ism-book",
-  "file": "ism-book.pdf",
-  "group": "main"
- },
- {
-  "order": "34",
-  "name": "微积分",
-  "slug": "calc-book",
-  "file": "calc-book.pdf",
-  "group": "new"
- },
- {
-  "order": "35",
-  "name": "计算科学",
-  "slug": "csci-book",
-  "file": "csci-book.pdf",
-  "group": "new"
- },
- {
-  "order": "36",
-  "name": "几何",
-  "slug": "geo-book",
-  "file": "geo-book.pdf",
-  "group": "new"
- },
- {
-  "order": "37",
-  "name": "拓扑",
-  "slug": "topo-book",
-  "file": "topo-book.pdf",
-  "group": "new"
- }
+  {
+    "order": "00-1",
+    "name": "数学",
+    "slug": "pre-math",
+    "file": "pre-math.pdf",
+    "group": "pre"
+  },
+  {
+    "order": "00-2",
+    "name": "算法",
+    "slug": "pre-algo",
+    "file": "pre-algo.pdf",
+    "group": "pre"
+  },
+  {
+    "order": "00-3",
+    "name": "操作系统",
+    "slug": "pre-os",
+    "file": "pre-os.pdf",
+    "group": "pre"
+  },
+  {
+    "order": "00-4",
+    "name": "人工智能",
+    "slug": "pre-ai",
+    "file": "pre-ai.pdf",
+    "group": "pre"
+  },
+  {
+    "order": "00-5",
+    "name": "卷积神经网络",
+    "slug": "pre-cnn",
+    "file": "pre-cnn.pdf",
+    "group": "pre"
+  },
+  {
+    "order": "00-6",
+    "name": "从注意力到 Transformer",
+    "slug": "pre-combined",
+    "file": "pre-combined.pdf",
+    "group": "pre"
+  },
+  {
+    "order": "01",
+    "name": "编程语言",
+    "slug": "lang-book",
+    "file": "lang-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "02",
+    "name": "符号",
+    "slug": "sign-book",
+    "file": "sign-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "03",
+    "name": "逻辑",
+    "slug": "logic-book",
+    "file": "logic-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "04",
+    "name": "索引",
+    "slug": "index-book",
+    "file": "index-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "05",
+    "name": "模型",
+    "slug": "model-book",
+    "file": "model-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "06",
+    "name": "处理器",
+    "slug": "cpu-book",
+    "file": "cpu-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "07",
+    "name": "计算机",
+    "slug": "computer-book",
+    "file": "computer-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "08",
+    "name": "架构",
+    "slug": "arch-book",
+    "file": "arch-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "09",
+    "name": "信息",
+    "slug": "info-book",
+    "file": "info-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "10",
+    "name": "反向代理",
+    "slug": "proxy-book",
+    "file": "proxy-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "11",
+    "name": "边界",
+    "slug": "boundary-book",
+    "file": "boundary-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "12",
+    "name": "系统",
+    "slug": "sys-book",
+    "file": "sys-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "13",
+    "name": "卷积",
+    "slug": "conv-book",
+    "file": "conv-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "14",
+    "name": "矩阵",
+    "slug": "matrix-book",
+    "file": "matrix-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "15",
+    "name": "概率",
+    "slug": "prob-book",
+    "file": "prob-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "16",
+    "name": "线性与非线性",
+    "slug": "nonlinear-book",
+    "file": "nonlinear-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "17",
+    "name": "测度",
+    "slug": "measure-book",
+    "file": "measure-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "18",
+    "name": "科学",
+    "slug": "science-book",
+    "file": "science-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "19",
+    "name": "方法论",
+    "slug": "method-book",
+    "file": "method-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "20",
+    "name": "理·工·文",
+    "slug": "tri-book",
+    "file": "tri-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "21",
+    "name": "工具性",
+    "slug": "tool-book",
+    "file": "tool-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "22",
+    "name": "量子计算",
+    "slug": "quantum-book",
+    "file": "quantum-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "23",
+    "name": "本体论",
+    "slug": "ontology-book",
+    "file": "ontology-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "24",
+    "name": "形而上学",
+    "slug": "meta-book",
+    "file": "meta-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "25",
+    "name": "存在",
+    "slug": "being-book",
+    "file": "being-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "26",
+    "name": "思维",
+    "slug": "think-book",
+    "file": "think-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "27",
+    "name": "幻觉",
+    "slug": "halluc-book",
+    "file": "halluc-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "28",
+    "name": "大语言模型",
+    "slug": "llm-book",
+    "file": "llm-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "29",
+    "name": "智能体",
+    "slug": "agent-book",
+    "file": "agent-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "30",
+    "name": "Vibe Coding",
+    "slug": "vibe-book",
+    "file": "vibe-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "31",
+    "name": "开源",
+    "slug": "oss-book",
+    "file": "oss-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "32",
+    "name": "历史",
+    "slug": "hist-book",
+    "file": "hist-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "33",
+    "name": "主义",
+    "slug": "ism-book",
+    "file": "ism-book.pdf",
+    "group": "main"
+  },
+  {
+    "order": "34",
+    "name": "微积分",
+    "slug": "calc-book",
+    "file": "calc-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "35",
+    "name": "计算科学",
+    "slug": "csci-book",
+    "file": "csci-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "36",
+    "name": "几何",
+    "slug": "geo-book",
+    "file": "geo-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "37",
+    "name": "拓扑",
+    "slug": "topo-book",
+    "file": "topo-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "38",
+    "name": "密码学",
+    "slug": "crypto-book",
+    "file": "crypto-book.pdf",
+    "group": "new"
+  }
 ]

@@ -1,6 +1,6 @@
 {
   "source": "../obsidian-手册星云",
-  "count": 2875,
+  "count": 2952,
   "cards": [
     {
       "name": "_MOC",
@@ -11945,6 +11945,719 @@
         "_MOC"
       ],
       "file": "02-正编/25-存在/第09章-存在的意义.md"
+    },
+    {
+      "name": "密码学：一部保密与破解演化史",
+      "basename": "_MOC",
+      "book": "密码学",
+      "chapter": "0",
+      "kind": "MOC",
+      "target": [],
+      "file": "02-正编/38-密码学/_MOC.md"
+    },
+    {
+      "name": "Kerckhoffs 原则",
+      "basename": "Kerckhoffs 原则",
+      "book": "密码学",
+      "chapter": "1",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/Kerckhoffs 原则.md"
+    },
+    {
+      "name": "密码体制",
+      "basename": "密码体制",
+      "book": "密码学",
+      "chapter": "1",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/密码体制.md"
+    },
+    {
+      "name": "攻击者模型分层",
+      "basename": "攻击者模型分层",
+      "book": "密码学",
+      "chapter": "1",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/攻击者模型分层.md"
+    },
+    {
+      "name": "机密性、完整性、可用性",
+      "basename": "三个安全目标",
+      "book": "密码学",
+      "chapter": "1",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/三个安全目标.md"
+    },
+    {
+      "name": "记号：明文、密钥、攻击者",
+      "basename": "第01章-记号：明文、密钥、攻击者",
+      "book": "密码学",
+      "chapter": "1",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第01章-记号：明文、密钥、攻击者.md"
+    },
+    {
+      "name": "椭圆曲线与群律",
+      "basename": "椭圆曲线与群律",
+      "book": "密码学",
+      "chapter": "10",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/椭圆曲线与群律.md"
+    },
+    {
+      "name": "椭圆曲线离散对数问题",
+      "basename": "ECDLP",
+      "book": "密码学",
+      "chapter": "10",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/ECDLP.md"
+    },
+    {
+      "name": "椭圆曲线：从群律到 ECDLP",
+      "basename": "第10章-椭圆曲线：从群律到 ECDLP",
+      "book": "密码学",
+      "chapter": "10",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第10章-椭圆曲线：从群律到 ECDLP.md"
+    },
+    {
+      "name": "IND-CPA 与 IND-CCA",
+      "basename": "IND-CPA 与 IND-CCA",
+      "book": "密码学",
+      "chapter": "11",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/IND-CPA 与 IND-CCA.md"
+    },
+    {
+      "name": "安全归约：把「难」写成证明",
+      "basename": "第11章-安全归约：把「难」写成证明",
+      "book": "密码学",
+      "chapter": "11",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第11章-安全归约：把「难」写成证明.md"
+    },
+    {
+      "name": "安全游戏与优势",
+      "basename": "安全游戏与优势",
+      "book": "密码学",
+      "chapter": "11",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/安全游戏与优势.md"
+    },
+    {
+      "name": "归约与紧归约",
+      "basename": "归约与紧归约（密码学）",
+      "book": "密码学",
+      "chapter": "11",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/归约与紧归约（密码学）.md"
+    },
+    {
+      "name": "桥接-归约与难题传递",
+      "basename": "桥接-归约与难题传递",
+      "book": "密码学",
+      "chapter": "11",
+      "kind": "桥接",
+      "target": [
+        "归约与紧归约（密码学）",
+        "单向函数与陷门",
+        "归约与难度传递",
+        "P NP NPC 与近似边界"
+      ],
+      "file": "02-正编/_桥接/桥接-归约与难题传递.md"
+    },
+    {
+      "name": "随机预言机模型",
+      "basename": "随机预言机模型",
+      "book": "密码学",
+      "chapter": "11",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/随机预言机模型.md"
+    },
+    {
+      "name": "侧信道",
+      "basename": "侧信道（密码学）",
+      "book": "密码学",
+      "chapter": "12",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/侧信道（密码学）.md"
+    },
+    {
+      "name": "侧信道：实现层的泄漏",
+      "basename": "第12章-侧信道：实现层的泄漏",
+      "book": "密码学",
+      "chapter": "12",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第12章-侧信道：实现层的泄漏.md"
+    },
+    {
+      "name": "功耗分析与故障注入",
+      "basename": "功耗分析与故障注入",
+      "book": "密码学",
+      "chapter": "12",
+      "kind": "方法",
+      "target": [],
+      "file": "02-正编/38-密码学/功耗分析与故障注入.md"
+    },
+    {
+      "name": "常数时间",
+      "basename": "常数时间（密码学）",
+      "book": "密码学",
+      "chapter": "12",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/常数时间（密码学）.md"
+    },
+    {
+      "name": "DRBG 与重播种",
+      "basename": "DRBG 与重播种",
+      "book": "密码学",
+      "chapter": "13",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/DRBG 与重播种.md"
+    },
+    {
+      "name": "熵源与最小熵",
+      "basename": "熵源与最小熵",
+      "book": "密码学",
+      "chapter": "13",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/熵源与最小熵.md"
+    },
+    {
+      "name": "随机数：熵、DRBG 与失败案例",
+      "basename": "第13章-随机数：熵、DRBG 与失败案例",
+      "book": "密码学",
+      "chapter": "13",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第13章-随机数：熵、DRBG 与失败案例.md"
+    },
+    {
+      "name": "SNI 与 OCSP stapling",
+      "basename": "SNI 与 OCSP 口径",
+      "book": "密码学",
+      "chapter": "14",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/SNI 与 OCSP 口径.md"
+    },
+    {
+      "name": "前向保密",
+      "basename": "前向保密",
+      "book": "密码学",
+      "chapter": "14",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/前向保密.md"
+    },
+    {
+      "name": "协议：TLS 1.3 的握手与证书链",
+      "basename": "第14章-协议：TLS 1.3 的握手与证书链",
+      "book": "密码学",
+      "chapter": "14",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第14章-协议：TLS 1.3 的握手与证书链.md"
+    },
+    {
+      "name": "桥接-TLS终止与证书链",
+      "basename": "桥接-TLS终止与证书链",
+      "book": "密码学",
+      "chapter": "14",
+      "kind": "桥接",
+      "target": [
+        "证书链与信任锚",
+        "前向保密",
+        "SNI 与证书链撤销",
+        "终止式与直通式 TLS",
+        "mTLS 对端认证边界"
+      ],
+      "file": "02-正编/_桥接/桥接-TLS终止与证书链.md"
+    },
+    {
+      "name": "证书链与信任锚",
+      "basename": "证书链与信任锚",
+      "book": "密码学",
+      "chapter": "14",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/证书链与信任锚.md"
+    },
+    {
+      "name": "SIS 与 LWE",
+      "basename": "SIS 与 LWE",
+      "book": "密码学",
+      "chapter": "15",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/SIS 与 LWE.md"
+    },
+    {
+      "name": "后量子（上）：格的难题",
+      "basename": "第15章-后量子（上）：格的难题",
+      "book": "密码学",
+      "chapter": "15",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第15章-后量子（上）：格的难题.md"
+    },
+    {
+      "name": "格与格规约",
+      "basename": "格与格规约",
+      "book": "密码学",
+      "chapter": "15",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/格与格规约.md"
+    },
+    {
+      "name": "模格",
+      "basename": "模格",
+      "book": "密码学",
+      "chapter": "15",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/模格.md"
+    },
+    {
+      "name": "NIST 后量子标准族",
+      "basename": "NIST 后量子标准族",
+      "book": "密码学",
+      "chapter": "16",
+      "kind": "史料",
+      "target": [],
+      "file": "02-正编/38-密码学/NIST 后量子标准族.md"
+    },
+    {
+      "name": "后量子（下）：NIST 2016–2024 标准化",
+      "basename": "第16章-后量子（下）：NIST 2016–2024 标准化",
+      "book": "密码学",
+      "chapter": "16",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第16章-后量子（下）：NIST 2016–2024 标准化.md"
+    },
+    {
+      "name": "2020s：已观测的迁移",
+      "basename": "第17章-2020s：已观测的迁移",
+      "book": "密码学",
+      "chapter": "17",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第17章-2020s：已观测的迁移.md"
+    },
+    {
+      "name": "混合密钥交换",
+      "basename": "混合密钥交换",
+      "book": "密码学",
+      "chapter": "17",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/混合密钥交换.md"
+    },
+    {
+      "name": "不可证明的部分：治理、出口管制与信任",
+      "basename": "第18章-不可证明的部分：治理、出口管制与信任",
+      "book": "密码学",
+      "chapter": "18",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第18章-不可证明的部分：治理、出口管制与信任.md"
+    },
+    {
+      "name": "密钥托管与 Dual_EC",
+      "basename": "密钥托管与 Dual_EC",
+      "book": "密码学",
+      "chapter": "18",
+      "kind": "史料",
+      "target": [],
+      "file": "02-正编/38-密码学/密钥托管与 Dual_EC.md"
+    },
+    {
+      "name": "密码分析学：攻击者的方法论",
+      "basename": "第19章-密码分析学：攻击者的方法论",
+      "book": "密码学",
+      "chapter": "19",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第19章-密码分析学：攻击者的方法论.md"
+    },
+    {
+      "name": "凯撒与单表替换",
+      "basename": "第02章-凯撒与单表替换",
+      "book": "密码学",
+      "chapter": "2",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第02章-凯撒与单表替换.md"
+    },
+    {
+      "name": "单表替换",
+      "basename": "单表替换",
+      "book": "密码学",
+      "chapter": "2",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/单表替换.md"
+    },
+    {
+      "name": "移位密码",
+      "basename": "移位密码",
+      "book": "密码学",
+      "chapter": "2",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/移位密码.md"
+    },
+    {
+      "name": "频率分析",
+      "basename": "频率分析",
+      "book": "密码学",
+      "chapter": "2",
+      "kind": "方法",
+      "target": [],
+      "file": "02-正编/38-密码学/频率分析.md"
+    },
+    {
+      "name": "加密后认证",
+      "basename": "加密后认证",
+      "book": "密码学",
+      "chapter": "20",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/加密后认证.md"
+    },
+    {
+      "name": "填充预言机",
+      "basename": "填充预言机",
+      "book": "密码学",
+      "chapter": "20",
+      "kind": "方法",
+      "target": [],
+      "file": "02-正编/38-密码学/填充预言机.md"
+    },
+    {
+      "name": "工程实践与常见误解",
+      "basename": "第20章-工程实践与常见误解",
+      "book": "密码学",
+      "chapter": "20",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第20章-工程实践与常见误解.md"
+    },
+    {
+      "name": "格局判断",
+      "basename": "第21章-格局判断",
+      "book": "密码学",
+      "chapter": "21",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第21章-格局判断.md"
+    },
+    {
+      "name": "桥接-渐近指数与工程常数",
+      "basename": "桥接-渐近指数与工程常数",
+      "book": "密码学",
+      "chapter": "21",
+      "kind": "桥接",
+      "target": [
+        "理论指数与工程常数",
+        "Strassen 七次乘法"
+      ],
+      "file": "02-正编/_桥接/桥接-渐近指数与工程常数.md"
+    },
+    {
+      "name": "理论指数与工程常数",
+      "basename": "理论指数与工程常数",
+      "book": "密码学",
+      "chapter": "21",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/理论指数与工程常数.md"
+    },
+    {
+      "name": "卡西斯基检验",
+      "basename": "卡西斯基检验",
+      "book": "密码学",
+      "chapter": "3",
+      "kind": "方法",
+      "target": [],
+      "file": "02-正编/38-密码学/卡西斯基检验.md"
+    },
+    {
+      "name": "维吉尼亚与多表替换",
+      "basename": "第03章-维吉尼亚与多表替换",
+      "book": "密码学",
+      "chapter": "3",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第03章-维吉尼亚与多表替换.md"
+    },
+    {
+      "name": "维吉尼亚密码",
+      "basename": "维吉尼亚密码",
+      "book": "密码学",
+      "chapter": "3",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/维吉尼亚密码.md"
+    },
+    {
+      "name": "重合指数",
+      "basename": "重合指数",
+      "book": "密码学",
+      "chapter": "3",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/重合指数.md"
+    },
+    {
+      "name": "恩尼格玛机",
+      "basename": "恩尼格玛机",
+      "book": "密码学",
+      "chapter": "4",
+      "kind": "史料",
+      "target": [],
+      "file": "02-正编/38-密码学/恩尼格玛机.md"
+    },
+    {
+      "name": "恩尼格玛：转子、反射器与波兰三杰",
+      "basename": "第04章-恩尼格玛：转子、反射器与波兰三杰",
+      "book": "密码学",
+      "chapter": "4",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第04章-恩尼格玛：转子、反射器与波兰三杰.md"
+    },
+    {
+      "name": "波兰三杰与循环理论",
+      "basename": "波兰三杰与循环理论",
+      "book": "密码学",
+      "chapter": "4",
+      "kind": "史料",
+      "target": [],
+      "file": "02-正编/38-密码学/波兰三杰与循环理论.md"
+    },
+    {
+      "name": "转子与反射器",
+      "basename": "转子与反射器",
+      "book": "密码学",
+      "chapter": "4",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/转子与反射器.md"
+    },
+    {
+      "name": "一次性密码本",
+      "basename": "一次性密码本",
+      "book": "密码学",
+      "chapter": "5",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/一次性密码本.md"
+    },
+    {
+      "name": "完善保密",
+      "basename": "完善保密",
+      "book": "密码学",
+      "chapter": "5",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/完善保密.md"
+    },
+    {
+      "name": "桥接-熵与完善保密",
+      "basename": "桥接-熵与完善保密",
+      "book": "密码学",
+      "chapter": "5",
+      "kind": "桥接",
+      "target": [
+        "完善保密",
+        "一次性密码本",
+        "信息熵与分布上界",
+        "保密模型与一次一密",
+        "信息论安全与计算安全"
+      ],
+      "file": "02-正编/_桥接/桥接-熵与完善保密.md"
+    },
+    {
+      "name": "混淆与扩散",
+      "basename": "混淆与扩散",
+      "book": "密码学",
+      "chapter": "5",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/混淆与扩散.md"
+    },
+    {
+      "name": "计算安全",
+      "basename": "计算安全（密码学）",
+      "book": "密码学",
+      "chapter": "5",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/计算安全（密码学）.md"
+    },
+    {
+      "name": "香农的保密系统理论",
+      "basename": "第05章-香农的保密系统理论",
+      "book": "密码学",
+      "chapter": "5",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第05章-香农的保密系统理论.md"
+    },
+    {
+      "name": "Feistel 网络",
+      "basename": "Feistel 网络",
+      "book": "密码学",
+      "chapter": "6",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/Feistel 网络.md"
+    },
+    {
+      "name": "S 盒",
+      "basename": "S 盒",
+      "book": "密码学",
+      "chapter": "6",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/S 盒.md"
+    },
+    {
+      "name": "分组密码与 DES",
+      "basename": "第06章-分组密码与 DES",
+      "book": "密码学",
+      "chapter": "6",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第06章-分组密码与 DES.md"
+    },
+    {
+      "name": "分组密码与工作模式",
+      "basename": "分组密码与工作模式",
+      "book": "密码学",
+      "chapter": "6",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/分组密码与工作模式.md"
+    },
+    {
+      "name": "差分与线性分析",
+      "basename": "第07章-差分与线性分析",
+      "book": "密码学",
+      "chapter": "7",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第07章-差分与线性分析.md"
+    },
+    {
+      "name": "差分密码分析",
+      "basename": "差分密码分析",
+      "book": "密码学",
+      "chapter": "7",
+      "kind": "方法",
+      "target": [],
+      "file": "02-正编/38-密码学/差分密码分析.md"
+    },
+    {
+      "name": "线性密码分析",
+      "basename": "线性密码分析",
+      "book": "密码学",
+      "chapter": "7",
+      "kind": "方法",
+      "target": [],
+      "file": "02-正编/38-密码学/线性密码分析.md"
+    },
+    {
+      "name": "Diffie–Hellman 密钥协商",
+      "basename": "Diffie–Hellman 密钥协商",
+      "book": "密码学",
+      "chapter": "8",
+      "kind": "史料",
+      "target": [],
+      "file": "02-正编/38-密码学/Diffie–Hellman 密钥协商.md"
+    },
+    {
+      "name": "公钥革命",
+      "basename": "第08章-公钥革命",
+      "book": "密码学",
+      "chapter": "8",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第08章-公钥革命.md"
+    },
+    {
+      "name": "单向函数与陷门",
+      "basename": "单向函数与陷门",
+      "book": "密码学",
+      "chapter": "8",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/单向函数与陷门.md"
+    },
+    {
+      "name": "离散对数与大整数分解",
+      "basename": "离散对数与大整数分解",
+      "book": "密码学",
+      "chapter": "8",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/离散对数与大整数分解.md"
+    },
+    {
+      "name": "哈希与消息认证",
+      "basename": "第09章-哈希与消息认证",
+      "book": "密码学",
+      "chapter": "9",
+      "kind": "章卡",
+      "target": [],
+      "file": "02-正编/38-密码学/第09章-哈希与消息认证.md"
+    },
+    {
+      "name": "密码哈希三类抗性",
+      "basename": "密码哈希三类抗性",
+      "book": "密码学",
+      "chapter": "9",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/密码哈希三类抗性.md"
+    },
+    {
+      "name": "消息认证码与 HMAC",
+      "basename": "消息认证码与 HMAC",
+      "book": "密码学",
+      "chapter": "9",
+      "kind": "概念",
+      "target": [],
+      "file": "02-正编/38-密码学/消息认证码与 HMAC.md"
+    },
+    {
+      "name": "生日界",
+      "basename": "生日界",
+      "book": "密码学",
+      "chapter": "9",
+      "kind": "命题",
+      "target": [],
+      "file": "02-正编/38-密码学/生日界.md"
     },
     {
       "name": "工具性：一部手段与目的演化史",

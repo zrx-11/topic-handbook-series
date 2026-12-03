@@ -1,0 +1,62 @@
+\documentclass[11pt,oneside,openany]{book}
+\input{preamble}
+
+\begin{document}
+\def\CTEXthechapter{第\chinese{chapter}章}
+
+% ======================= 封面 =======================
+\input{cover/cover.tex}
+
+
+% ======================= 目录 =======================
+\frontmatter
+\begingroup
+\linespread{0.99}\selectfont
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+
+% （原前置说明章已删）
+\mainmatter
+\pagestyle{fancy}
+
+% ======================= 第一部 =======================
+\part[记号、替换与对称体制]{记号、替换与对称体制\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}记号·替换·对称密码\quad·\quad 9 章 + 4 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}安全永远相对攻击者模型而言；先固定记号，再比较各种体制的代价与破绽。}}
+\clearpage
+\setcounter{page}{1}
+\input{part1/ch01}
+\input{part1/ch02}
+\input{part1/ch03}
+\input{part1/ch04}
+\input{part1/ch05}
+\input{part1/ch06}
+\input{part1/ch07}
+\input{part1/ch08}
+\input{part1/ch09}
+\input{part1/appendix}
+
+% ======================= 第二部 =======================
+\clearpage
+\setcounter{chapter}{9}
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\theHchapter}{II\arabic{chapter}}
+\makeatletter\renewcommand{\@chapapp}{Chapter}\makeatother
+\def\CTEXthechapter{第\chinese{chapter}章}
+\chapstyle
+\part[公钥、归约与工程现实]{公钥、归约与工程现实\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}公钥·证明·侧信道·后量子\quad·\quad 12 章 + 7 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}理论上的难题强度，与具体实现、部署和治理层的现实，长期分两本账。}}
+\clearpage
+\input{part2/ch10}
+\input{part2/ch11}
+\input{part2/ch12}
+\input{part2/ch13}
+\input{part2/ch14}
+\input{part2/ch15}
+\input{part2/ch16}
+\input{part2/ch17}
+\input{part2/ch18}
+\input{part2/ch19}
+\input{part2/ch20}
+\input{part2/ch21}
+\input{part2/appendix}
+
+\end{document}

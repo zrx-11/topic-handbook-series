@@ -5,7 +5,7 @@
     "data/pdf-links.json",
     "data/interref.json"
   ],
-  "count": 43,
+  "count": 44,
   "books": [
     {
       "order": "00-1",
@@ -238,8 +238,8 @@
         "matrix-book",
         "proxy-book"
       ],
-      "src_hash": "f7fee7c06fce7a9b2d0f423b5f689ecc6e75828973d663e5bb6d4bbb2d0b35e9",
-      "cjk_chars": 29692
+      "src_hash": "ad353a49f77117e73cedfc84799e350838131a557e226b8320469a74b43a07c1",
+      "cjk_chars": 30629
     },
     {
       "order": "07",
@@ -259,8 +259,8 @@
         "logic-book",
         "sys-book"
       ],
-      "src_hash": "2520277e216866fc74ed071200eee80976e0e960d66128bb22011e0e8b9d1add",
-      "cjk_chars": 35496
+      "src_hash": "a4b98661ad6f16bb3f016bf5c2e94a1d8bc7bb321c34d32e751643388a5aabbf",
+      "cjk_chars": 36616
     },
     {
       "order": "08",
@@ -305,8 +305,8 @@
         "quantum-book",
         "sign-book"
       ],
-      "src_hash": "be12d553e77d593540fdb674a50b4c5dece88db54990b31fd815292ede1d2018",
-      "cjk_chars": 28688
+      "src_hash": "03503135aefd16375348c848a34527e70ed88c70f1b82dd67a6428785dc430ac",
+      "cjk_chars": 28994
     },
     {
       "order": "10",
@@ -397,8 +397,8 @@
         "matrix-book",
         "nonlinear-book"
       ],
-      "src_hash": "eb8056ee220fd46e356521a8b144e0ad2849679a031928f65d25de426e818d27",
-      "cjk_chars": 27379
+      "src_hash": "0c78ce34cd704b3203805ddcdfa348fdba3f73b9f088227e49547b0e9cecc0c7",
+      "cjk_chars": 27623
     },
     {
       "order": "14",
@@ -408,7 +408,7 @@
       "category": "数学与形式",
       "group": "main",
       "parts": 2,
-      "chapters": 31,
+      "chapters": 32,
       "sections": 152,
       "pages": 75,
       "bookmarks": 186,
@@ -444,8 +444,8 @@
         "measure-book",
         "model-book"
       ],
-      "src_hash": "972e9967c23496cb1ad570563c36913621242c3d8e5f28afbf7f588206c643ab",
-      "cjk_chars": 25140
+      "src_hash": "d52617470aa37b284b3010c65184a9e84d7a092a31997ed51ee37f299c8f1782",
+      "cjk_chars": 25957
     },
     {
       "order": "16",
@@ -490,8 +490,8 @@
         "prob-book",
         "science-book"
       ],
-      "src_hash": "ba6f4a5e3ab86e34df27c276622988864aa0d9f126613c83fce9811435041e1c",
-      "cjk_chars": 23479
+      "src_hash": "a66e52138309414369634dc0ca69ce68a19acf36705a2b67b42fb838c2765a1e",
+      "cjk_chars": 23716
     },
     {
       "order": "18",
@@ -591,7 +591,7 @@
       "parts": 2,
       "chapters": 31,
       "sections": 158,
-      "pages": 65,
+      "pages": 66,
       "bookmarks": 191,
       "positioning": "从关联佯谬，到逻辑比特与有限边界",
       "deps": [
@@ -599,8 +599,8 @@
         "logic-book",
         "matrix-book"
       ],
-      "src_hash": "dbb5204c5d5db98489a27857780175032d941b5f3ef101d5a30b7d492eafa08f",
-      "cjk_chars": 28799
+      "src_hash": "a4484dc8edfab0744b43677036f5bc2ee92ec9a3f0dcb7d87dedef56b9b37024",
+      "cjk_chars": 29129
     },
     {
       "order": "23",
@@ -691,8 +691,8 @@
         "sign-book",
         "tool-book"
       ],
-      "src_hash": "3851371e7b1f268343d20d4e6818679ed1133d27318916bf96925dc158a958d4",
-      "cjk_chars": 33441
+      "src_hash": "1f9990b7cfd66205cf95ad0d06cf11e8fa11147055332f4929f97da446fe6c58",
+      "cjk_chars": 33753
     },
     {
       "order": "27",
@@ -861,8 +861,8 @@
       "bookmarks": 189,
       "positioning": "",
       "deps": [],
-      "src_hash": "7c7de577492fc89207b86d085a40df46a9cba3dc9422ded99fcfcb8e7915e2a9",
-      "cjk_chars": 26495
+      "src_hash": "254dbf2647e88a408f898db2c094f0fe249347b062d0d87912dcdbe46cc71417",
+      "cjk_chars": 27474
     },
     {
       "order": "35",
@@ -908,12 +908,29 @@
       "parts": 0,
       "chapters": 0,
       "sections": 0,
-      "pages": 67,
+      "pages": 69,
       "bookmarks": 180,
       "positioning": "",
       "deps": [],
-      "src_hash": "8e6015c5eace2dfdf3198c4790063cb9b5ea3cabe4538550e0f7d349e3aa8562",
-      "cjk_chars": 26602
+      "src_hash": "c6c68d6d4b65ae2f1de3119e923bbc4d0262a8c1488e3dd9a111649460a44d95",
+      "cjk_chars": 27778
+    },
+    {
+      "order": "38",
+      "no": "38",
+      "slug": "crypto-book",
+      "name": "密码学",
+      "category": "智能与技术社会",
+      "group": "new",
+      "parts": 2,
+      "chapters": 32,
+      "sections": 211,
+      "pages": 121,
+      "bookmarks": 245,
+      "positioning": "把保密与破解看成相对攻击者模型与资源代价的体制比较：从替换密码、对称与公钥体制，到归约证明、侧信道、后量子标准化与工程部署。",
+      "deps": [],
+      "src_hash": "ad6bcde8318e34feea0cec2b5ec1fb2d09b80dc5e1e3dcbf7796aab1ad488b55",
+      "cjk_chars": 73251
     }
   ]
 }

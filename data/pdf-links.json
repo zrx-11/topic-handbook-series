@@ -162,9 +162,9 @@
     "path": "./pdf/cpu-book.pdf",
     "pages": 73,
     "bookmarks": 189,
-    "url": "https://aka.doubaocdn.com/s/783YH6MxbJ",
-    "bytes": 722505,
-    "md5": "6be0a2b7a49c1ddeb9cec1fce79aeba0",
+    "url": "https://aka.doubaocdn.com/s/XK7XGsQHui",
+    "bytes": 724771,
+    "md5": "cf769ff9586b82c29dc7cd3277ac30bc",
     "ok": true
   },
   {
@@ -176,9 +176,9 @@
     "path": "./pdf/computer-book.pdf",
     "pages": 73,
     "bookmarks": 189,
-    "url": "https://aka.doubaocdn.com/s/VteUg3Rv4A",
-    "bytes": 689808,
-    "md5": "d2fd6de3b32a0eb72f5823e22b781130",
+    "url": "https://aka.doubaocdn.com/s/CiImSUwy9U",
+    "bytes": 692269,
+    "md5": "49195aa9ef317de940e1c6abbb8527f9",
     "ok": true
   },
   {
@@ -204,9 +204,9 @@
     "path": "./pdf/info-book.pdf",
     "pages": 68,
     "bookmarks": 180,
-    "url": "https://aka.doubaocdn.com/s/u5d4sXmSyy",
-    "bytes": 705362,
-    "md5": "746df2f91d6430358a7ec4bcbae92fe3",
+    "url": "https://aka.doubaocdn.com/s/suOignVm9N",
+    "bytes": 706200,
+    "md5": "752672c7f5eee24e3a407a840f232272",
     "ok": true
   },
   {
@@ -260,9 +260,9 @@
     "path": "./pdf/conv-book.pdf",
     "pages": 76,
     "bookmarks": 189,
-    "url": "https://aka.doubaocdn.com/s/X2o6pTMT2L",
-    "bytes": 740733,
-    "md5": "15f5482dd88266d3d9727420f1dbd61c",
+    "url": "https://aka.doubaocdn.com/s/bcYE5vXulq",
+    "bytes": 741711,
+    "md5": "8b95983450820490b7f1687e0424e49b",
     "ok": true
   },
   {
@@ -274,7 +274,7 @@
     "path": "./pdf/matrix-book.pdf",
     "pages": 75,
     "bookmarks": 186,
-    "url": "https://aka.doubaocdn.com/s/ZvRNnsMY5j",
+    "url": "https://aka.doubaocdn.com/s/2Ej8cmD5U9",
     "bytes": 754839,
     "md5": "3648d8c627258584ed4f1da1af7cc7e4",
     "ok": true
@@ -288,9 +288,9 @@
     "path": "./pdf/prob-book.pdf",
     "pages": 67,
     "bookmarks": 180,
-    "url": "https://aka.doubaocdn.com/s/DLUfsbuRA7",
-    "bytes": 733367,
-    "md5": "fc47fe27b85daae7fa985167b3842754",
+    "url": "https://aka.doubaocdn.com/s/lsHsmIkhhU",
+    "bytes": 735322,
+    "md5": "1a6f8b72e185ffc744146a91afea0447",
     "ok": true
   },
   {
@@ -316,9 +316,9 @@
     "path": "./pdf/measure-book.pdf",
     "pages": 67,
     "bookmarks": 180,
-    "url": "https://aka.doubaocdn.com/s/OyVp6XDL9x",
-    "bytes": 673469,
-    "md5": "68f53414942601a85f339f426a3875c4",
+    "url": "https://aka.doubaocdn.com/s/sORTk8i4q9",
+    "bytes": 674462,
+    "md5": "84a781efde9ae3756b1c8049e0ad4243",
     "ok": true
   },
   {
@@ -384,11 +384,11 @@
     "slug": "quantum-book",
     "file": "quantum-book.pdf",
     "path": "./pdf/quantum-book.pdf",
-    "pages": 65,
+    "pages": 66,
     "bookmarks": 191,
-    "url": "https://aka.doubaocdn.com/s/u6VXJVHrNF",
-    "bytes": 748678,
-    "md5": "d43df95604004e2148ed33e0cd7f6e04",
+    "url": "https://aka.doubaocdn.com/s/ORHB48QVDZ",
+    "bytes": 750050,
+    "md5": "5cd9d6f41e6fa1a8280643269b5b5032",
     "ok": true
   },
   {
@@ -442,9 +442,9 @@
     "path": "./pdf/think-book.pdf",
     "pages": 76,
     "bookmarks": 184,
-    "url": "https://aka.doubaocdn.com/s/cMZaIiQUpM",
-    "bytes": 769218,
-    "md5": "60b0a923cf0e6ba4615d82a43c6485bd",
+    "url": "https://aka.doubaocdn.com/s/2SFJD5GSjN",
+    "bytes": 771327,
+    "md5": "181d45808d00fdfa1f7b0f0f1481492a",
     "ok": true
   },
   {
@@ -554,9 +554,9 @@
     "path": "./pdf/calc-book.pdf",
     "pages": 70,
     "bookmarks": 189,
-    "url": "https://aka.doubaocdn.com/s/yQmTZbYmsP",
-    "bytes": 683814,
-    "md5": "32eda58828bf4cef2aebd15266ee56c8",
+    "url": "https://aka.doubaocdn.com/s/e5fNs2eGnL",
+    "bytes": 686569,
+    "md5": "2acf654868147e736265357ac14bed95",
     "ok": true
   },
   {
@@ -594,11 +594,25 @@
     "slug": "topo-book",
     "file": "topo-book.pdf",
     "path": "./pdf/topo-book.pdf",
-    "pages": 67,
+    "pages": 69,
     "bookmarks": 180,
-    "url": "https://aka.doubaocdn.com/s/rQNiQ0Ruh3",
-    "bytes": 689733,
-    "md5": "480452ad7e6b280701c2ea4447310606",
+    "url": "https://aka.doubaocdn.com/s/3BqWOE4q4C",
+    "bytes": 693820,
+    "md5": "dfdd4040787a9bb62955124debcab2f1",
+    "ok": true
+  },
+  {
+    "order": 44,
+    "no": "38",
+    "name": "密码学",
+    "slug": "crypto-book",
+    "file": "crypto-book.pdf",
+    "path": "./pdf/crypto-book.pdf",
+    "pages": 121,
+    "bookmarks": 245,
+    "url": "https://aka.doubaocdn.com/s/Jam5VUpVod",
+    "bytes": 1010789,
+    "md5": "4c87f8e8a09b680e14094e1aa35b261a",
     "ok": true
   }
 ]
