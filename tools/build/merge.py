@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--books", required=True, help="逗号分隔 slug")
     ap.add_argument("--out", required=True)
     ap.add_argument("--no-build", action="store_true", help="只生成工程，不编译")
+    ap.add_argument("--no-parts", action="store_true", help="不生成册/部部页（仅连续章节流）")
     add_dry_run(ap)
     args = ap.parse_args()
 
@@ -79,12 +80,13 @@ def main():
 
         t1 = part_titles[0] if len(part_titles) > 0 else "部一"
         t2 = part_titles[1] if len(part_titles) > 1 else "部二"
-        block = [
-            f"% ====== {meta['name']} ({slug}) =====",
-            f"\\part[{meta['name']}]{{{meta['name']}}}",
-            f"\\part[{t1}]{{{t1}}}",
-            "\\clearpage", "\\setcounter{page}{1}",
-        ]
+        block = [f"% ====== {meta['name']} ({slug}) ====="]
+        if not args.no_parts:
+            block += [
+                f"\\part[{meta['name']}]{{{meta['name']}}}",
+                f"\\part[{t1}]{{{t1}}}",
+            ]
+        block.append("\\clearpage")
         for f in sorted(glob.glob(os.path.join(sdir, "part1", "ch*.tex"))) + \
                 [os.path.join(sdir, "part1", "appendix.tex")]:
             block.append(f"\\input{{src/{slug}/part1/{os.path.basename(f)}}}")
@@ -94,8 +96,9 @@ def main():
             f"\\renewcommand{{\\theHchapter}}{{{slug}-II\\arabic{{chapter}}}}",
             "\\makeatletter\\renewcommand{\\@chapapp}{Chapter}\\makeatother",
             "\\def\\CTEXthechapter{第\\chinese{chapter}章}", "\\chapstyle",
-            f"\\part[{t2}]{{{t2}}}",
         ]
+        if not args.no_parts:
+            block.append(f"\\part[{t2}]{{{t2}}}")
         for f in sorted(glob.glob(os.path.join(sdir, "part2", "ch*.tex"))) + \
                 [os.path.join(sdir, "part2", "appendix.tex")]:
             block.append(f"\\input{{src/{slug}/part2/{os.path.basename(f)}}}")
