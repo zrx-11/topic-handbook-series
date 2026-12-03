@@ -10,7 +10,7 @@
 
 | 资产 | 类型 | 字节 | md5 前 8 位 |
 | --- | --- | ---: | --- |
-| handbook-pdf-43.zip | 可选·分册 PDF 打包 | | |
+| handbook-pdf-44.zip | 可选·分册 PDF 打包 | | |
 | handbook-md-vault.zip | Markdown 星云（含配置） | | |
 | handbook-md-only.zip | Markdown 星云（去配置） | | |
 | handbook-latex-src.zip | 可复现源码包 | | |

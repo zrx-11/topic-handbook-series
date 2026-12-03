@@ -7,14 +7,14 @@
 | --- | --- | --- | --- | --- |
 | R1 | 只拿仓库链接，照文档可把流程跑一遍并接着做 | 工程化总目标 | 已实现 | README.md、Makefile、`make setup && make check` 干净克隆实测 |
 | R2 | 单册重编 `build-book SLUG=`，产物落 `build/<slug>/`，不覆盖 `pdf/` | 硬要求 2 | 已实现 | `tools/build/build_book.py`；matrix-book 实测 70 页/184 书签 |
-| R3 | 全量 `build-all`，记录耗时与机器规格 | 硬要求 2 | 部分 | `tools/build/build_all.py` 写 `build/build-all.json`；全量 43 册未在本轮逐册编译（耗时与单册实测见 PIPELINE.md） |
+| R3 | 全量 `build-all`，记录耗时与机器规格 | 硬要求 2 | 部分 | `tools/build/build_all.py` 写 `build/build-all.json`；全量 44 册未在本轮逐册编译（耗时与单册实测见 PIPELINE.md） |
 | R4 | 五项质量指标 + 结构校验，输出 `build/report.json`，不合格退出非 0 | 硬要求 3 | 已实现 | `tools/check/check_quality.py`；schema 见 SPEC.md |
 | R5 | `make check` 不依赖 TeX/pandoc，从 `src/`+`data/` 算出 | 硬要求 3 / agent-hint | 已实现 | 校验仅用标准库；pymupdf 只在一致性抽检/Release 校验用 |
 | R6 | `reader` / `catalog` / `vault` 独立可重建，输入只依赖 `src/`+`data/` | 硬要求 4 | 部分 | reader/catalog 骨架在位并 dry-run 通过；全文 MathML 语料转换需 pandoc，见 PIPELINE.md |
 | R7 | 所有脚本支持 `--dry-run`；失败打印 册/章/行 | 硬要求 5 | 已实现 | 各脚本 `--dry-run`；问题条目含 `file/line/message` |
 | R8 | 干净克隆 `/tmp` 实测 `setup && check` 通过，日志存档 | 硬要求 6 | 已实现 | 日志：`工程化/干净克隆实测.log`；退出码见报告 |
 | R9 | `docs/STATUS.md` 由脚本从 `report.json` 生成，`check` 顺带刷新 | 硬要求 7 | 已实现 | `tools/check/gen_status.py` |
-| R10 | `src/` 解包为 43 目录，删除 tar.gz，`git ls-files` 无归档 | 硬要求 8 | 已实现 | 43 个 slug 目录；tar.gz 已删 |
+| R10 | `src/` 解包为 44 目录，删除 tar.gz，`git ls-files` 无归档 | 硬要求 8 | 已实现 | 44 个 slug 目录；tar.gz 已删 |
 | R11 | `data/` 三台账脚本化合成、可复跑 | 硬要求 9 | 已实现 | `tools/data/build_books.py`、`build_interref.py`、`tools/vault/build_vault_index.py` |
 | R12 | AGENTS.md 六项接手协议齐全 | 硬要求 10 | 已实现 | AGENTS.md |
 | R13 | Git 逻辑提交、前缀规范、附注 tag、清 token、`.gitignore` 覆盖 | 硬要求 11 | 已实现 | 见 DECISIONS.md 与报告 git 记录 |

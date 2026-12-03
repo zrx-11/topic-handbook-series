@@ -1,23 +1,23 @@
 # 交接（HANDOFF）
 
-## 1. 当前状态（2026-12-03）
+## 1. 当前状态（2026-12-03，v1.1.0）
 
-- 43 册源码已解包到 `src/<slug>/`，tar.gz 已删；`make check` 干净克隆通过，五项均值见 `docs/STATUS.md`。
-- 已实测：单册编译（matrix-book）、6 册一致性抽检（5 册精确一致，矩阵卷源码滞后）、两册合并工程（矩阵+测度）、Release 四类资产 dry-run、Pages 本地链接 43/43 校验。
-- 已发布成品 `index.html` / `pdf/` / `catalog/` 路径未动。
+- 44 册源码在 `src/<slug>/`，tar.gz 已删；`make check` 仓库内自检通过，逐册台账见 `docs/STATUS.md`。
+- 矩阵卷源码漂移已闭环（ADR-009）：ω 一节与附录 K 回填，单册对齐 75 页 / 186 书签 / 11 附录。
+- 11 册返修册正文、语料、源码与仓库 PDF 已同步；第 44 册《密码学》入册。
+- 已实测：单册编译、两册合并工程、Release 三类资产打包预演；全量 `build-all` 尚未跑。
 
 ## 2. 下一步
 
-1. 回填矩阵卷 ω 一节源码（ADR-009），重跑 `make consistency` 至 6/6 达标。
-2. 逐册把 preamble 内联宏迁到 `\input{../_shared/macros.tex}`（ADR-007）。
-3. 抽时间全量 `make build-all`，把实测耗时回填 PIPELINE.md 第 3.3 节（当前为单册实测 + 外推）。
-4. 第 44 册《密码学》落地后，再切 v1.1.0（当前不发版）。
+1. 抽时间全量 `make build-all`，把实测耗时回填 PIPELINE.md 第 3.3 节（当前为单册实测 + 外推）。
+2. 其余未返修册按五项指标口径逐条过审计（见 PROGRESS.json T1）。
+3. 逐册把 preamble 内联宏迁到 `\input{../_shared/macros.tex}`（ADR-007）。
 
 ## 3. 未决项
 
 | 项 | 说明 | 阻塞 |
 | --- | --- | --- |
-| 矩阵卷源码漂移 | src 缺 ω 节，PDF 71 页 vs 源码编译 70 页 | 需正文回填，本轮边界外 |
+| 未返修册五项审计 | 31 册尚未逐条过 M1–M5；当前 PASS 仅代表仓库内结构/清单自检 | 语料复核 |
 | 合并四级大纲 | 册/部 TOC 同级；严格册→部→章→节需调 titlesec/tocdepth | 版式人工调整 |
 | 附录字母跨册衔接 | 合并工程第二册附录字母从头起，未连续编号 | 合并脚本增强 |
 | HTML MathML 语料 | reader 脚本当前出纯文本兜底；MathML 转换需 pandoc 阶段 | 待接 pandoc 转换 |
