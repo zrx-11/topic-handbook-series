@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,23 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、滴定常量定量}
+适用条件：反应定量完全、计量比确定、速度快、终点可辨。输入：标准溶液浓度、滴定体积、称样量、计量比。边界：痕量组分体积读数相对误差偏大；反应不完全或缺乏指示剂时改用返滴定。
+
+\noindent\textbf{二、校准曲线定量}
+适用条件：标准与试样基体接近，信号与含量在线性范围内。输入：标准系列信号、未知样信号、曲线拟合斜率与截距。边界：曲线弯曲段不外推；基体效应明显时改用标准加入法。
+
+\noindent\textbf{三、检出限与定量限评定}
+适用条件：已有空白或低浓度试液的多次重复测量。输入：空白信号标准偏差 $\sigma$、校准斜率 $S$。边界：$\sigma$ 须由足够次数重复估计；检出限随基体与试剂空白变化，不能跨方法照搬。
+
+\noindent\textbf{四、加标回收核验}
+适用条件：需核验基体对组分保全的影响。输入：原值、加标后测得值、加入标准量。边界：回收只核验组分保全，不能单独证明准确度；应与标准物质比对配合。
+
+\noindent\textbf{五、不确定度合成}
+适用条件：已识别各不确定度来源并评定标准不确定度。输入：各分量 $u_i$、灵敏系数、相关系数。边界：独立分量按方和根合成，相关项计入协方差；小样本 A 类分量估计不稳。
+
+\noindent\textbf{六、分离富集路线选择}
+适用条件：干扰严重或含量低于定量限。输入：组分性质、基体类型、后续测量方法。边界：步骤越多损失与污染风险越大；在达到分离富集要求前提下选用最简路线。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +53,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+滴定法 & 常量组分，准确度较高 & 计量比明确，装置简单，灵敏度有限。\\
+电位法 & 离子活度，选择性受膜与共存离子限制 & 能斯特响应，需校准与参比电极。\\
+火焰 AAS & 金属元素，常量至低痕量 & 锐线光源，检出限受火焰原子化效率限制。\\
+石墨炉 AAS & 金属元素，痕量 & 检出限更低，精密度受进样与基体影响。\\
+气相色谱 & 可挥发、热稳定混合物 & 保留时间定性，峰面积定量。\\
+高效液相色谱 & 难挥发、热不稳定化合物 & 反相 C18 常用，流动相组成调节保留。\\
+ICP–MS & 多元素痕量分析 & 质荷比分辨，受同质异位素与多原子离子干扰。\\
+溶剂萃取 & 金属离子与有机组分分离 & 分配比与酸度、萃取剂种类相关。\\
+离子交换 & 金属离子富集与除盐 & 按亲和力差异分步洗脱。\\
+标准加入法 & 基体效应明显的试样 & 标准加入试样本身，抵消基体抑制。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +83,43 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1789 & 定量化学奠基 & 封闭称量与质量守恒把化学变成可定量的科学。\\
+1792–1794 & 当量定律整理 & 化合比例写成可计算的当量关系。\\
+1855 & Mohr 滴定管 & 容量量器标准化，滴定操作可重复。\\
+1859–1861 & 光谱分析建立 & 棱镜分光记录谱线，元素由指纹指认。\\
+1906 & 吸附色谱 & 两相分配差别导致分离，色谱得名。\\
+1944 & 纸色谱 & 分配色谱扩展到微量氨基酸分离。\\
+1952 & 气相色谱 & 气体流动相传质快，挥发物快速分离。\\
+1955 & 原子吸收方案 & 锐线光源匹配窄吸收线，AAS 具备定量基础。\\
+1960s–1970s & 高效液相色谱 & 细颗粒、高压与键合相提高柱效与速度。\\
+1980–1983 & ICP–MS 联用 & 高温离子化加质谱分辨，多元素痕量检出。\\
+1993 & GUM 不确定度指南 & 评定与报告语言统一，结果附可信范围。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：摩尔浓度 $c=n/V$，先由 $n=m/M$ 求物质的量再除以溶液体积；定性指认种类，定量测定强度。
+  \item 第 2 章选题：四分法每次留一半，两次缩分后粗样减半两次；最小取样量随粒度变细而下降。
+  \item 第 3 章选题：标准偏差按 $s=\sqrt{\sum(x_i-\bar{x})^2/(n-1)}$ 计算，RSD 为 $s/\bar{x}$；系统偏倚不能靠平均消除。
+  \item 第 4 章选题：独立分量 $u_c=\sqrt{u_1^2+u_2^2}$；LOD $=3\sigma/S$，LOQ $=10\sigma/S$。
+  \item 第 5 章选题：标定先求基准物物质的量，按计量比求滴定剂浓度；返滴定为加入总量减剩余量。
+  \item 第 6 章选题：莫尔法铬酸钾红色沉淀指示终点；沉淀溶解度越小反应越完全，酸度影响铬酸根形态。
+  \item 第 7 章选题：能斯特斜率 $25\,^\circ\mathrm{C}$ 下一价约 $59.2\ \mathrm{mV}$ 每十倍活度；库仑法按 $m=MQ/(nF)$ 定量。
+  \item 第 8 章选题：$A=\varepsilon bc$ 反查浓度；分离度 $R_s=2(t_{R,2}-t_{R,1})/(w_1+w_2)$，$1.5$ 以上基线分离。
+  \item 第 9 章选题：封闭体系质量守恒，逸出气体计入收支；当量按反应相当量折算，沿用计量比语言。
+  \item 第 10 章选题：标定由基准物质量与滴定体积求浓度；指示剂变色范围须落在滴定突跃之内。
+  \item 第 11 章选题：谱线位置定性、强度经校准定量；谱线重叠与基体是主要干扰来源。
+  \item 第 12 章选题：吸附靠表面差别、分配靠两液相差别；GC 要求组分可挥发热稳定。
+  \item 第 13 章选题：空心阴极灯线宽窄于吸收线；标准加入法用于基体明显的试样。
+  \item 第 14 章选题：细颗粒加快传质但增大柱阻，需高压输液；C18 反相色谱极性强组分先流出。
+  \item 第 15 章选题：ICP 高温解离电离，质谱按质荷比分离；内标补偿基体抑制与信号漂移。
+  \item 第 16 章选题：回收率为回收量/原始量；萃取按两相分配，离子交换按亲和力分离。
+  \item 第 17 章选题：常量选滴定、痕量金属选质谱、有机混合物选色谱；选择受样品、成本与溯源约束。
+  \item 第 18 章选题：校准斜率为灵敏度；LOD、LOQ 由空白偏差与斜率实测，回收率核验组分保全。
+  \item 第 19 章选题：结果报量值加扩展不确定度并注明 $k$；低于 LOD 报未检出，待核与未评审须标注。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +128,26 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Lavoisier A. L., \emph{Traité élémentaire de chimie}, 1789.
+  \item Bunsen R. W., Kirchhoff G., “Chemische Analyse durch Spectralbeobachtungen”, \emph{Annalen der Physik und Chemie}, 1860.
+  \item Tsvet M. S., 植物色素吸附分离研究（色谱早期论文）, 1906.
+  \item James A. T., Martin A. J. P., “Gas-liquid partition chromatography”, \emph{The Analyst}, 1952.
+  \item Walsh A., “The application of atomic absorption spectrometry to chemical analysis”, \emph{Spectrochimica Acta}, 1955.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item 原子吸收光谱分析方法与干扰校正的综述性评述（具体期刊卷期待核）。
+  \item 色谱分离模式与高效液相色谱进展综述（年份与出处待核）。
+  \item ICP–MS 多元素分析与干扰校正综述（年份与出处待核）。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item 武汉大学 主编，《分析化学》，高等教育出版社。
+  \item Skoog D. A., Holler F. J., Crouch S. R., \emph{Principles of Instrumental Analysis}, Saunders.
+  \item Harris D. C., \emph{Quantitative Chemical Analysis}, W. H. Freeman.
+  \item Christian G. D., \emph{Analytical Chemistry}, Wiley.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +168,47 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+LOD & limit of detection，检出限，$3\sigma/S$，见部一第 4 章。\\
+LOQ & limit of quantitation，定量限，$10\sigma/S$，见部一第 4 章。\\
+RSD & relative standard deviation，相对标准偏差，见部一第 3 章。\\
+ISE & ion-selective electrode，离子选择性电极，见部一第 7 章。\\
+AAS & atomic absorption spectroscopy，原子吸收光谱，见部二第 5 章。\\
+GC & gas chromatography，气相色谱，见部二第 4 章。\\
+HPLC & high-performance liquid chromatography，高效液相色谱，见部二第 6 章。\\
+ICP–MS & inductively coupled plasma mass spectrometry，电感耦合等离子体质谱，见部二第 7 章。\\
+MS & mass spectrometry，质谱，见部二第 7 章。\\
+SNR & signal-to-noise ratio，信噪比，见部一第 4 章。\\
+RM & reference material，标准物质，见部二第 11 章。\\
+CRM & certified reference material，有证标准物质，见部二第 11 章。\\
+GUM & 测量不确定度表示指南，1993 年发布，见部二第 10 章。\\
+HCL & hollow cathode lamp，空心阴极灯，见部二第 5 章。\\
+$A$ & 吸光度，$A=-\lg T$，见部一第 8 章。\\
+$T$ & 透光度，透过光强与入射光强之比，见部一第 8 章。\\
+$R_s$ & 分离度，相邻两峰分开程度，见部一第 8 章。\\
+$u_c$ & 合成标准不确定度，见部一第 4 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：滴定终点滞后使碱度结果偏高}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：一批水样用酸碱滴定测碱度，指示剂变色偏晚，平行样结果整体高于标准物质比对值；复查发现指示剂滴加量偏大且终点观察偏后。
+  \item 根因：指示剂过量改变颜色背景，操作者在颜色明显加深后才判终点，终点滞后形成固定方向的系统偏倚；标定与试样未用同一终点口径核对。
+  \item 可迁移教训：终点误差属可校正的方向性偏倚，须用标准物质或电位定终点复核；指示剂用量按规范控制，平行样集中不能替代偏倚核对。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：痕量金属测定受试剂空白污染}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：土壤痕量铜测定中，低浓度批次空白信号偏高，未知样结果系统性偏高；追溯发现酸试剂批次金属本底高，研磨器具磨损引入金属。
+  \item 根因：试剂与器具空白在浓缩后被一起富集，空白试验未同步扣除；超痕量段污染盖过低含量试样信号。
+  \item 可迁移教训：痕量分析必须做试剂与器具空白并控制洁净度；灵敏度越高，空白与污染代价越突出，空白不可省略。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：色谱共流出误判有机组分}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：中成药提取液 HPLC 单波长检测中，相邻两组分峰重叠，按保留时间指认后，换柱与二极管阵列检测发现其中含另一组分。
+  \item 根因：色谱选择性不足时两峰共流出，单波长检测器无法分辨；仅凭保留时间定性，把重叠峰误记为单一组分。
+  \item 可迁移教训：保留时间只是定性依据之一，复杂样品需换柱、改变选择性或联用光谱、质谱检测器分辨；定性结论须有独立信号佐证。
 \end{itemize}

@@ -1,25 +1,16 @@
 {
   "slug": "cybernetics-book",
-  "name": "控制论",
-  "sub": "反馈、稳定性与状态空间",
-  "category": "计算与机器",
-  "order": 84,
-  "positioning": "用反馈把系统按住：开环与闭环、稳定性判据、状态空间与能控能观、PID 与频域设计、鲁棒性与采样带来的新问题。",
-  "parts": 2,
-  "chapters": 19,
-  "appendices": 11,
-  "boundary": {
-    "with": [
-      "动力系统",
-      "信号",
-      "机器人学"
-    ],
-    "note": "《动力系统》讲轨道的长期行为，本册讲如何用输入改变它；《信号》提供频域工具，本册用其结论做设计；《机器人学》讲具体执行机构，本册只给控制结构。"
-  },
-  "deps": [],
-  "interref": [],
   "title": "控制论",
   "subtitle": "一部关于反馈、稳定性与状态空间的手册",
+  "category": "计算与机器",
   "group": "new",
-  "metrics": {}
+  "chapters": 30,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 103,
+    "bookmarks": 198,
+    "cjk_chars": 59599
+  },
+  "src_hash": "9fe79ea2233247cf5014c0fd8d4643d0d65b7412c45a67644c4de3eb787e021c"
 }

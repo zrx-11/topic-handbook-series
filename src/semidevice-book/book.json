@@ -4,20 +4,13 @@
   "subtitle": "一部关于PN 结、MOS 与短沟道效应的手册",
   "category": "计算与机器",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "从能带与载流子到器件特性：PN 结、MOS 电容与晶体管、短沟道效应、以及缩放律失效后的工程选择。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "半导体器件",
-  "sub": "PN 结、MOS 与短沟道效应",
-  "order": 83,
-  "boundary": {
-    "with": [
-      "量子计算",
-      "处理器"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 102,
+    "bookmarks": 209,
+    "cjk_chars": 61595
+  },
+  "src_hash": "6237ed006490ca98e575c00054bea7da4222a643b53ac70932b0bc8ea614b0d3"
 }

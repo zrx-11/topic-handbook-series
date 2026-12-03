@@ -26,11 +26,96 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+导体 & conductor & 电阻率很低、电子可自由穿行的材料。\\
+绝缘体 & insulator & 电阻率很高、可动载流子极少的材料。\\
+半导体 & semiconductor & 导电性介于导体与绝缘体之间、可由掺杂与温度调控的材料。\\
+载流子 & carrier & 能在材料中自由移动并携带电荷的粒子，分电子与空穴。\\
+电子 & electron & 位于导带、带负电荷的可动载流子。\\
+空穴 & hole & 价带缺少电子后留下的等效正电荷载流子。\\
+能带 & energy band & 周期晶格中电子可占据的连成一片的能级区间。\\
+禁带 & forbidden band & 能带之间电子不能占据的能量区间。\\
+价带 & valence band & 绝对零度被价电子填满的最高能带。\\
+导带 & conduction band & 价带之上、电子进入后可自由运动的最低能带。\\
+带隙 & band gap & 价带顶与导带底之间的能量差，记作 $E_g$。\\
+费米能级 & Fermi level & 热平衡时判断能级被占据倾向的参考能量 $E_F$。\\
+施主 & donor & 替位后给出束缚电子进入导带的五价杂质原子。\\
+受主 & acceptor & 替位后从价带接受电子、留下空穴的三价杂质原子。\\
+掺杂 & doping & 有控制地加入杂质以提供电子或空穴的工艺过程。\\
+施主浓度 & donor concentration & 单位体积施主原子数，记作 $N_D$。\\
+受主浓度 & acceptor concentration & 单位体积受主原子数，记作 $N_A$。\\
+离化 & ionization & 束缚态电子被释放、杂质原子带上固定电荷的过程。\\
+多子 & majority carrier & 材料中浓度占主导的那种载流子。\\
+少子 & minority carrier & 材料中浓度很低的另一种载流子。\\
+本征半导体 & intrinsic semiconductor & 纯净无杂质贡献、电子与空穴浓度相等的半导体。\\
+非本征半导体 & extrinsic semiconductor & 经掺杂、载流子类型由杂质主导的半导体。\\
+n 型 & n-type & 电子为多子的非本征半导体。\\
+p 型 & p-type & 空穴为多子的非本征半导体。\\
+玻尔兹曼近似 & Boltzmann approximation & $E-E_F\gg kT$ 时费米–狄拉克分布的指数衰减近似。\\
+本征载流子浓度 & intrinsic carrier concentration & 本征状态下 $n=p=n_i$ 的载流子浓度。\\
+质量作用定律 & mass action law & 平衡时 $np=n_i^2$，乘积与掺杂无关。\\
+漂移 & drift & 载流子在电场作用下的定向运动。\\
+迁移率 & mobility & 漂移速度与电场之比，记作 $\mu$。\\
+漂移速度 & drift velocity & 载流子在散射平衡下的平均定向速度。\\
+扩散 & diffusion & 载流子沿浓度梯度由高向低的净流动。\\
+扩散系数 & diffusion coefficient & 描述扩散流与浓度梯度比例的系数 $D$。\\
+爱因斯坦关系 & Einstein relation & 热平衡下 $D/\mu=kT/q$。\\
+连续性方程 & continuity equation & 描述体积元内载流子浓度随时间增减的方程。\\
+产生率 & generation rate & 单位时间单位体积产生的电子空穴对数目 $G$。\\
+复合率 & recombination rate & 单位时间单位体积复合消失的载流子数目 $R$。\\
+PN 结 & PN junction & 同一半导体中 n 型与 p 型区域的冶金交界。\\
+内建电势 & built-in potential & 平衡结两侧费米能级之差对应的接触电势 $V_{bi}$。\\
+空间电荷区 & space-charge region & 结附近可动载流子被扫走、留下电离杂质的区域。\\
+耗尽区 & depletion region & 即可动载流子近似为零的空间电荷区。\\
+耗尽近似 & depletion approximation & 耗尽区内可动载流子浓度取零、电荷等于电离杂质的近似。\\
+耗尽宽度 & depletion width & 空间电荷区沿垂直结面方向的总宽度 $W$。\\
+突变结 & abrupt junction & 掺杂在结面阶跃变化的 PN 结。\\
+单边突变结 & one-sided abrupt junction & 一侧掺杂远高于另一侧、耗尽区落在轻掺侧的结。\\
+能带弯曲 & band bending & 结两侧费米能级拉平时带边在耗尽区的弯曲。\\
+少子注入 & minority carrier injection & 正向结把少子越过结注入对侧中性区的过程。\\
+二极管方程 & diode equation & 结电流 $I=I_s(e^{qV/nkT}-1)$。\\
+理想因子 & ideality factor & 二极管方程中反映扩散与复合主次的系数 $n$。\\
+反向饱和电流 & reverse saturation current & 反向偏置下趋于恒定的结电流 $I_s$。\\
+耗尽产生电流 & generation current & 耗尽区内复合中心产生载流子被电场扫出的反向电流。\\
+击穿 & breakdown & 反向电压升高到一定程度结电流急剧上升的现象。\\
+雪崩击穿 & avalanche breakdown & 强场下载流子碰撞电离倍增引起的击穿。\\
+MOS 结构 & MOS structure & 栅极、氧化层与半导体衬底叠成的三层电容结构。\\
+栅极 & gate & 隔着氧化层施加电场控制表面电导的电极。\\
+栅氧化层 & gate oxide & 栅极与半导体之间的绝缘介质层。\\
+界面态 & interface trap & 硅–氧化层界面带隙中可俘获载流子的缺陷能级。\\
+平带电压 & flat-band voltage & 使表面势为零所需的栅压 $V_{FB}$。\\
+阈值电压 & threshold voltage & 强反型开始时的栅压 $V_T$。\\
+氧化层电容 & oxide capacitance & 单位面积栅介质电容 $C_{ox}=\varepsilon_{ox}/t_{ox}$。\\
+MOSFET & MOS field-effect transistor & 栅压感应反型沟道控制源漏电流的场效应晶体管。\\
+源极 & source & 提供沟道载流子的重掺区。\\
+漏极 & drain & 收集沟道载流子的重掺区。\\
+沟道 & channel & 栅控反型层连接源漏的导电路径。\\
+线性区 & linear region & $V_{DS}<V_{GS}-V_T$、沟道连续的电流区。\\
+饱和区 & saturation region & 漏端夹断后电流不随 $V_{DS}$ 明显上升的区域。\\
+夹断 & pinch-off & 漏端局部栅压不足以维持反型、沟道断开的状态。\\
+跨导 & transconductance & 饱和区漏流对栅压的偏导 $g_m=\partial I_D/\partial V_{GS}$。\\
+亚阈值区 & subthreshold region & 栅压低于阈值、电流随栅压指数变化的工作区。\\
+亚阈值摆幅 & subthreshold swing & 电流每变十倍所需栅压摆幅 $S$。\\
+点接触晶体管 & point-contact transistor & 金属触点压在锗片上的早期固态放大结构。\\
+双极型晶体管 & bipolar junction transistor & 发射结注入、集电结收集的三层结型器件。\\
+基区 & base region & BJT 发射区与集电区之间的薄 p 或 n 层。\\
+合金工艺 & alloy process & 杂质金属与基底熔融合金化形成结的早期工艺。\\
+扩散工艺 & diffusion process & 高温使杂质原子沿表面向内渗透形成掺杂剖面的工艺。\\
+平面工艺 & planar process & 氧化掩蔽加光刻开窗、结面平行表面的成套制造流程。\\
+光刻 & photolithography & 经掩模曝光显影把版图转移到表面的工艺。\\
+离子注入 & ion implantation & 加速杂质离子打入硅片、剂量深度可控的掺杂手段。\\
+场效应 & field effect & 用垂直表面的电场控制表面电导的器件原理。\\
+阈值 roll-off & threshold roll-off & 沟道缩短后阈值随 $L$ 下降的短沟道效应。\\
+漏致势垒降低 & drain-induced barrier lowering & 漏压经耗尽区压低源端势垒使阈值随 $V_{DS}$ 下降。\\
+速度饱和 & velocity saturation & 高场下载流子速度趋于饱和值的输运现象。\\
+应变硅 & strained silicon & 引入可控应力改变能带、提高迁移率的硅沟道。\\
+高 k 介质 & high-k dielectric & 相对介电常数高于 SiO$_2$ 的栅介质材料。\\
+等效氧化层厚度 & equivalent oxide thickness & 高 k 介质折算成 SiO$_2$ 厚度的 EOT。\\
+金属栅 & metal gate & 取代多晶硅、功函数可调的金属栅电极。\\
+FinFET & fin FET & 沟道为竖立鳍片、栅三面包围的场效应晶体管。\\
+全包围栅 & gate-all-around & 栅极环绕沟道四周的器件结构。\\
+CMOS & complementary MOS & nMOS 与 pMOS 配对、静态电流仅泄漏的互补电路。\\
+缩放律 & scaling law & 器件参数按固定比例同步变换的规则框架。\\
 \end{longtable}}
-
 % @appendix B
 \chapter{公式与记法速查}
 \markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
@@ -49,8 +134,28 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+电子浓度 & $n=N_C e^{-(E_C-E_F)/kT}$\\
+空穴浓度 & $p=N_V e^{-(E_F-E_V)/kT}$\\
+本征载流子浓度 & $n_i=\sqrt{N_C N_V}\,e^{-E_g/(2kT)}$\\
+质量作用定律 & $np=n_i^2$\\
+费米位置 & $E_F-E_i=kT\ln(n/n_i)$\\
+电中性条件 & $n+N_A^-=p+N_D^+$\\
+漂移电流密度 & $J_{n,\mathrm{drift}}=qn\mu_n\mathcal{E}$\\
+扩散电流密度 & $J_{n,\mathrm{diff}}=qD_n\,dn/dx$\\
+爱因斯坦关系 & $D_n/\mu_n=D_p/\mu_p=kT/q$\\
+内建电势 & $V_{bi}=(kT/q)\ln(N_DN_A/n_i^2)$\\
+耗尽宽度（突变结） & $W=\sqrt{\dfrac{2\varepsilon_s V_{bi}}{q}\left(\dfrac{1}{N_D}+\dfrac{1}{N_A}\right)}$\\
+单边结耗尽宽度 & $W\approx\sqrt{2\varepsilon_s V_{bi}/(qN)}$\\
+二极管方程 & $I=I_s(e^{qV/(nkT)}-1)$\\
+反向饱和电流 & $I_s=qA\left(D_p p_{n0}/L_p+D_n n_{p0}/L_n\right)$\\
+扩散长度 & $L=\sqrt{D\tau}$\\
+氧化层电容 & $C_{ox}=\varepsilon_{ox}/t_{ox}$\\
+费米势 & $\phi_F=(kT/q)\ln(N_A/n_i)$\\
+阈值电压 & $V_T=V_{FB}+2\phi_F+\sqrt{2q\varepsilon_s N_A(2\phi_F)}/C_{ox}$\\
+线性区漏流 & $I_D=\mu_n C_{ox}(W/L)\left[(V_{GS}-V_T)V_{DS}-V_{DS}^2/2\right]$\\
+饱和区漏流 & $I_D=\tfrac12\mu_n C_{ox}(W/L)(V_{GS}-V_T)^2$\\
+饱和跨导 & $g_m=\mu_n C_{ox}(W/L)(V_{GS}-V_T)$\\
+亚阈值摆幅 & $S=\frac{kT}{q}\ln10\left(1+C_d/C_{ox}\right)$\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +163,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表（1928–2022）}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,8 +176,28 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1928 & Lilienfeld 申请场效应器件专利 & 场效应控制电导的早期设想，当时缺稳定介质。\\
+1934 & Heil 提出类似场效应专利 & 场效应原理的另一早期记载。\\
+1947 & Bardeen、Brattain 演示点接触晶体管 & 首个可放大信号的固态器件原理验证。\\
+1948 & Shockley、Pearson 场效应实验受表面态限制 & 暴露表面态屏蔽问题，推动界面研究。\\
+1949 & Shockley 发表结型晶体管理论 & 把放大建立在结注入与少子输运上。\\
+1951 & 结型晶体管实物制成 & 双极结构从理论走向器件。\\
+1954 & 硅结型晶体管进入商用（细节待核） & 材料由锗向硅过渡开始。\\
+1955 & 扩散基区晶体管出现 & 基区可做薄，频率与增益改善。\\
+1959 & Hoerni 发展平面工艺 & 氧化掩蔽与钝化使片上掺杂图案可控。\\
+1959 & Noyce 提出片上互连集成构想 & 平面工艺通向集成电路（优先权细节待核）。\\
+1960 & Atalla、Kahng 制成硅–二氧化硅 MOSFET & 实用栅控器件落地。\\
+1963 & Wanlass 提出互补对称 MOS 结构 & CMOS 低静态功耗原理形成。\\
+1965 & Moore 发表元件密度趋势观察 & 密度指数增长轨迹被归纳为经验规律。\\
+1974 & Dennard 等提出常电场缩放律 & 尺寸、电压、掺杂成套比例变换框架。\\
+1970s & 离子注入掺杂逐步成熟 & 剂量与深度可控，支撑阈值调整。\\
+1980s & CMOS 在数字逻辑中取代 NMOS & 低静态功耗优势压倒工艺复杂度代价。\\
+1989 & 双栅薄体器件实验室研究 & 三维包围栅控的早期探索。\\
+1990s & 亚微米节点短沟道效应显现 & 阈值 roll-off、DIBL 与速度饱和成为约束。\\
+2003 & 应变硅进入量产（节点待核） & 材料手段提升沟道迁移率。\\
+2007 & 高 k 介质与金属栅量产 & 栅氧隧穿边界以材料替换突破。\\
+2011 & FinFET 三栅结构量产 & 三维沟道恢复栅控，结构路线转向立体。\\
+2022 & GAA 纳米片结构在 3 nm 级节点披露 & 环绕栅进入先进节点路线（参数以公开披露为准）。\\
 \end{longtable}
 
 % @appendix D
@@ -81,24 +206,24 @@
 
 % 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 「半导体就是电阻不大不小的材料」：分类依据是带隙位置与掺杂可调性，电阻率随掺杂大幅变化，不能反过来当定义。
+  \item 「带隙越大导电越好」：方向相反，带隙越宽本征载流子越少；判断导电能力要同时看带隙、掺杂与迁移率。
+  \item 「能带就是原子能级并列图」：能带是轨道交叠展宽的连续区间，带隙来自周期势调制，不能由孤立能级直接读出。
+  \item 「p 型材料缺少电子所以带正电」：p 型整体电中性，受主负电荷与空穴正电荷抵消；p 型指空穴是多子，不是净带电。
+  \item 「掺杂就是混入金属粉末」：掺杂是杂质原子替位形成杂质能级，靠扩散或离子注入实现，不是第二相颗粒混合。
+  \item 「少子没用可以忽略」：结注入与存储效应由少子决定，反向饱和电流正是少子扩散贡献，忽略少子会漏掉结电流主体。
+  \item 「费米能级是电子占据的最高能级」：$E_F$ 是占据概率参考点，处态占据概率约二分之一，不是电子实际待着的能级。
+  \item 「掺杂提高了 $np$ 乘积」：乘积 $np=n_i^2$ 由材料与温度决定，掺杂只重新分配电子与空穴。
+  \item 「$n_i$ 是不随温度变的材料常数」：$n_i$ 对温度指数敏感，高温下逼近净掺杂时材料退回本征状态。
+  \item 「电流只由电场推动」：结区扩散分量常占主导，少子浓度梯度是注入电流的驱动力，漂移扩散必须并列考虑。
+  \item 「迁移率是材料常数」：$\mu$ 随温度、掺杂、电场与界面条件变化，体内与表面沟道可差数倍。
+  \item 「扩散系数要单独测量」：热平衡下 $D/\mu=kT/q$，扩散系数由迁移率换算，偏离平衡才需修正。
+  \item 「电压表能测出内建电势」：引线接触电势在回路中抵消，$V_{bi}$ 只能由掺杂推算或由结电容曲线提取。
+  \item 「耗尽区两侧电荷一边多一边少」：电中性要求 $N_Dx_n=N_Ax_p$，浓度高一侧耗尽薄，低一侧耗尽厚。
+  \item 「耗尽区是没有粒子的真空层」：耗尽区仍保留电离杂质与晶格，载流子可在此产生复合，反向漏电流来自产生过程。
+  \item 「正向电流是电场把电子推过结」：主体是少子扩散电流，驱动力是注入造成的浓度梯度，漂移分量参与平衡但非主体。
+  \item 「反向电流完全为零」：少子漂移、耗尽产生与表面漏电仍形成小电流，截止指电流很小而非开路。
+  \item 「击穿意味着永久损坏」：可控击穿可逆，永久损伤来自击穿后过热熔融；稳压管正是工作在可控击穿区。
+  \item 「栅极直接向沟道注入电子」：氧化层绝缘，栅压只提供电场，沟道电子来自衬底被感应的少子。
+  \item 「阈值电压是材料常数」：$V_T$ 由掺杂、氧化层厚度、栅功函数、氧化层电荷与衬底偏置共同决定，随工艺批次变化。
 \end{enumerate}

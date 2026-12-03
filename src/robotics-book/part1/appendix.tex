@@ -1,0 +1,255 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+位置 & position & 点相对于参考原点的坐标，记作 $p\in\mathbb{R}^3$。\\
+姿态 & orientation & 物体朝向参考系的转动状态，由旋转矩阵描述。\\
+刚体 & rigid body & 内部任意两点距离在运动中保持不变的物体。\\
+位姿 & pose & 刚体参考系之间的相对摆放，由位置与姿态两部分组成。\\
+参考系 & reference frame & 带原点与三根正交单位轴的参照约定，坐标系与本册中同义使用。\\
+坐标系 & coordinate frame & 点坐标与向量分解所依据的轴系约定。\\
+基座坐标系 & base frame & 固定在机架上、作为整机外部参照的坐标系。\\
+连杆坐标系 & link frame & 固定在每根连杆上、随连杆一起运动的坐标系。\\
+工具坐标系 & tool frame & 固定在末端执行器上的坐标系，原点常取夹爪中心。\\
+旋转矩阵 & rotation matrix & 三列为单位正交基向量的 $3\times3$ 矩阵，描述姿态。\\
+齐次变换矩阵 & homogeneous transformation & 把旋转与平移合入一个 $4\times4$ 矩阵的位姿表示。\\
+变换复合 & composition of transforms & 相邻位姿沿参考系链条连乘得到整体位姿。\\
+变换链 & transform chain & 相邻连杆坐标系位姿依次连成的推算链条。\\
+相对位姿 & relative pose & 两个坐标系之间直接给出的位姿关系，记作 $T_B^A$。\\
+连杆 & link & 机构中两个相邻关节之间的刚性构件。\\
+关节 & joint & 相邻两根连杆之间允许相对运动的连接部位。\\
+转动关节 & revolute joint & 允许相邻连杆绕轴线转动的关节，变量为转角。\\
+移动关节 & prismatic joint & 允许相邻连杆沿轴线平移的关节，变量为位移。\\
+自由度 & degree of freedom & 确定机构位姿所需的独立关节变量数目。\\
+连杆长度 & link length & 两关节轴线之间公垂线的长度，记为 $a_i$。\\
+连杆扭角 & link twist & 两关节轴线绕公垂线的夹角，记为 $\alpha_i$。\\
+关节距离 & joint offset & 相邻连杆沿当前轴线的间距，记为 $d_i$。\\
+关节角 & joint angle & 两连杆绕当前轴线的转角，记为 $\theta_i$。\\
+DH 参数 & Denavit–Hartenberg parameters & 描述相邻连杆几何的四元组 $(a,\alpha,d,\theta)$。\\
+关节变量 & joint variable & 随关节运动变化的参数，转动关节为角，移动关节为线位移。\\
+正运动学 & forward kinematics & 由关节变量计算末端位姿的映射。\\
+工作空间 & workspace & 末端参考点能够到达的位置全体。\\
+可达工作空间 & reachable workspace & 不计朝向约束时末端可以到达的位置区域。\\
+灵巧工作空间 & dexterous workspace & 给定朝向也能到达的位置区域。\\
+逆运动学 & inverse kinematics & 由目标末端位姿反求关节变量的问题。\\
+多解 & multiple solutions & 同一目标位姿对应多组关节角的情形。\\
+解析解 & closed-form solution & 可由公式直接写出的逆运动学分支解。\\
+伪逆 & pseudoinverse & 长方雅可比的广义逆，用于迭代修正关节增量。\\
+雅可比矩阵 & Jacobian & 关节速度到末端广义速度的构型依赖线性映射 $J(q)$。\\
+线速度 & linear velocity & 末端参考点的平移速度分量。\\
+角速度 & angular velocity & 末端姿态转动的角速度分量。\\
+力臂 & moment arm & 末端到关节轴线上一点的垂直距离，参与转动速度折算。\\
+静力学对偶 & static duality & 接触力沿雅可比转置折算到关节力矩的关系。\\
+奇异位形 & singular configuration & 雅可比秩下降、映射失去局部可逆性的构型。\\
+可操作性度量 & manipulability measure & 衡量当前构型各方向运动均衡程度的数值指标。\\
+冗余机构 & redundant robot & 关节数多于末端任务自由度的机构。\\
+零空间 & null space & 满足 $J\dot q=0$、不改变末端位姿的关节速度集合。\\
+自运动 & self-motion & 沿零空间进行、末端保持不动的内部构型调整。\\
+质量 & mass & 描述刚体平动惯性大小的标量。\\
+惯性张量 & inertia tensor & 描述刚体转动惯性的 $3\times3$ 对称矩阵。\\
+转动惯量 & moment of inertia & 惯性张量对角元，绕坐标轴的转动惯性。\\
+惯量积 & product of inertia & 惯性张量非对角元，主轴坐标系下可消去。\\
+动能 & kinetic energy & 平动动能与绕质心转动动能之和。\\
+势能 & potential energy & 由质心高度与重力决定的能量项。\\
+质心 & center of mass & 刚体质量分布的等效中心位置。\\
+拉格朗日方程 & Lagrange equation & 以动能减势能为拉格朗日量导出的关节力矩平衡方程。\\
+惯性矩阵 & inertia matrix & 动力学方程中描述加速度与惯性力矩耦合的对称正定矩阵。\\
+重力项 & gravity term & 动力学方程中克服重力所需的构型依赖力矩。\\
+关节空间控制 & joint-space control & 以各关节位置速度为对象的伺服结构。\\
+操作空间控制 & operational-space control & 以末端位置姿态为对象的伺服结构。\\
+计算力矩控制 & computed torque control & 模型前馈补偿加误差反馈的控制结构。\\
+阻抗控制 & impedance control & 让末端表现期望弹簧—阻尼—质量关系的接触控制。\\
+力控制 & force control & 直接测量并闭环调节接触力大小的控制方式。\\
+前馈 & feedforward & 按模型预先估算并输出的补偿指令。\\
+反馈 & feedback & 按实际与期望误差修正指令的控制环节。\\
+增益 & gain & 反馈回路中误差到修正量的比例系数。\\
+阻尼 & damping & 阻抗关系中抑制运动瞬态振荡的速度相关系数。\\
+刚度 & stiffness & 阻抗关系中位置偏移产生恢复力的比例系数。\\
+接触力 & contact force & 末端与环境接触时相互作用的力与力矩。\\
+标定 & calibration & 用测量数据修正几何与动力学参数的过程。\\
+编码器 & encoder & 测量关节角度或位移的传感器。\\
+行程 & travel limit & 关节转角或移动距离的允许上下限。\\
+减速器 & reducer & 降低转速、放大关节力矩的传动部件。\\
+摩擦 & friction & 传动与关节中阻碍相对运动的未建模阻力效应。\\
+负载 & payload & 末端携带的工具或工件质量及其惯量。\\
+轨迹规划 & trajectory planning & 把路径安排成带速度加速度时序的指令过程。\\
+欧拉角 & Euler angles & 用三个绕轴转角表示姿态的参数化方式。\\
+四元数 & quaternion & 用四个分量表示姿态、避免奇异的参数化方式。\\
+轴角 & axis-angle & 用转动轴方向与转角表示姿态的参数化方式。\\
+万向节锁 & gimbal lock & 欧拉角参数化在特定朝向失去自由度的退化现象。\\
+条件数 & condition number & 雅可比最大与最小奇异值之比，反映方向灵敏度悬殊程度。\\
+奇异值 & singular value & 雅可比分解中刻画各方向映射伸缩程度的数值。\\
+逆解 & inverse solution & 逆运动学求出的关节角组合。\\
+雅可比 & Jacobian & 雅可比矩阵的简称，见「雅可比矩阵」条。\\
+构型 & configuration & 机构各关节变量取值构成的状态。\\
+配置空间 & configuration space & 全部可达构型构成的抽象空间。\\
+障碍配置空间 & C-obstacle & 使机构发生碰撞的全体构型构成的区域。\\
+碰撞检测 & collision check & 判定当前构型下机构是否碰到障碍的局部查询。\\
+采样规划 & sampling-based planning & 抽取自由构型点并连通成路线的规划方法。\\
+概率路线图 & probabilistic roadmap & 多维空间采样节点、就近连边的可复用规划图。\\
+快速探索随机树 & rapidly-exploring random tree & 从起点偏向未探索区域生长的搜索树。\\
+定位 & localization & 估计机器人当前位姿相对于地图的过程。\\
+建图 & mapping & 把传感观测整理成环境表示的过程。\\
+同时定位与建图 & SLAM & 位姿轨迹与地图联合估计的问题框架。\\
+里程计 & odometry & 由轮速或惯性推算位姿增量的内部测量。\\
+概率分布 & probability distribution & 状态在若干可能取值上的置信程度表示。\\
+预测 & prediction & 按运动模型把状态分布向前推进的估计步骤。\\
+更新 & update & 用观测信息修正状态分布的估计步骤。\\
+卡尔曼滤波 & Kalman filter & 用高斯分布近似不确定度的递推估计方法。\\
+粒子滤波 & particle filter & 用带权重样本粒子表示分布的递推估计方法。\\
+数据关联 & data association & 把当前观测对应到地图中哪一特征的判断。\\
+学习控制 & learning control & 由示范或试错数据调整控制器与策略的方法。\\
+模仿学习 & imitation learning & 拟合示范轨迹中状态到动作映射的学习方式。\\
+强化学习 & reinforcement learning & 按奖励信号评价动作并试错改进的学习方式。\\
+全身控制 & whole-body control & 把全部关节与接触纳入统一框架的多任务控制。\\
+串联弹性执行器 & series elastic actuator & 传动链中加入弹性元件的柔顺执行器。\\
+接触管理 & contact management & 接触建立、保持与脱离的状态控制安排。\\
+移动操作 & mobile manipulation & 移动底盘携带机械臂完成操作任务的系统形式。\\
+双臂系统 & bimanual system & 两只手臂协同操作同一对象或分担子任务的机构。\\
+协作机器人 & collaborative robot & 可与人在共享空间共事、限速限力设计的机器人。\\
+视觉伺服 & visual servoing & 把图像特征误差闭环进运动控制的方法。\\
+基于图像的视觉伺服 & image-based visual servoing & 直接在像素特征空间定义误差的伺服路线。\\
+基于位置的视觉伺服 & position-based visual servoing & 先恢复位姿再按位姿误差伺服的路线。\\
+眼在手上 & eye-in-hand & 相机装在臂端、画面随末端运动的布置。\\
+眼固定 & eye-to-hand & 相机固定在环境中观测整体场景的布置。\\
+图像雅可比 & image Jacobian & 联系图像特征变化率与末端速度的映射。\\
+规划器 & planner & 接收目标与模型、搜索动作序列的决策模块。\\
+示教再现 & playback & 先引导记录轨迹再重复执行的第一代机器人工作方式。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+旋转矩阵性质 & $R^\top R=I$，$\det R=+1$，$R^{-1}=R^\top$。\\
+齐次变换 & $T=\begin{bmatrix}R&p\\0&1\end{bmatrix}$，对应 $SE(3)$ 的元素。\\
+变换复合 & $T_C^A=T_B^A T_C^B$，相邻因子中间系记号衔接。\\
+逆变换 & $T_A^B=\begin{bmatrix}R^\top&-R^\top p\\0&1\end{bmatrix}$。\\
+DH 四参数 & $(a_i,\alpha_i,d_i,\theta_i)$，变量为 $\theta_i$（转动）或 $d_i$（移动）。\\
+相邻 DH 变换 & $T_i^{i-1}=R_x(\alpha_{i-1})D_x(a_{i-1})R_z(\theta_i)D_z(d_i)$。\\
+正运动学 & $T_n^0(q)=T_1^0(q_1)T_2^1(q_2)\cdots T_n^{n-1}(q_n)$。\\
+平面两杆位置 & $x=l_1\cos\theta_1+l_2\cos(\theta_1+\theta_2)$，$y$ 同理用正弦。\\
+两杆逆解余弦式 & $\cos\theta_2=(x^2+y^2-l_1^2-l_2^2)/(2l_1l_2)$。\\
+速度映射 & $\dot x=J(q)\dot q$，行对应末端速度，列对应关节。\\
+转动关节雅可比列 & $J_i=[z_{i-1}\times(p_n-p_{i-1});\ z_{i-1}]$。\\
+移动关节雅可比列 & $J_i=[z_{i-1};\ 0]$。\\
+静力学对偶 & $\tau=J^\top F$，关节虚功等于末端虚功。\\
+奇异判据 & 方阵雅可比 $\det J=0$ 时秩下降，构型奇异。\\
+可操作性度量 & $\mu=\sqrt{\det(JJ^\top)}$，平面方阵退化为 $|\det J|$。\\
+两杆雅可比行列式 & $\det J=l_1l_2\sin\theta_2$。\\
+连杆动能 & $K=\tfrac12 m v_c^\top v_c+\tfrac12\omega^\top I\omega$。\\
+拉格朗日量 & $L=K-U$，方程 $\frac{d}{dt}\frac{\partial L}{\partial\dot q_i}-\frac{\partial L}{\partial q_i}=\tau_i$。\\
+动力学方程 & $M(q)\ddot q+C(q,\dot q)\dot q+g(q)=\tau$。\\
+计算力矩控制律 & $\tau=M(\ddot q_d+K_v\dot e+K_p e)+C\dot q+g$。\\
+阻抗关系 & $M_d\ddot x+D_d\dot x+K_d x=F$。\\
+伪逆迭代修正 & $\Delta q=J^\dagger\Delta x$，沿误差方向更新关节。\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{机器人学大事年表（1954–2022）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1954 & Devol 申请可编程物品转移装置专利（授权日期待核） & 可编程机械手控制器思路的前身。\\
+1961 & 首台 Unimate 安装于通用汽车特伦顿压铸车间 & 第一代示教再现工业机器人进入产线。\\
+1966 前后 & SRI 启动 Shakey 移动机器人项目 & 感知—规划—执行自主架构的早期研究平台。\\
+1969 & Scheinman 在斯坦福设计电动驱动机械臂 & 电动臂路线起步，后演化为 PUMA 谱系。\\
+1971 & Fikes 与 Nilsson 发表 STRIPS 规划器 & 动作用前提与增减表形式化，任务规划成形。\\
+1970 年代 & Nevins、Whitney 等在 Draper 实验室研究装配力学 & 接触几何、公差与柔顺机构纳入系统分析。\\
+1970 年代中期 & 远心柔顺装置（RCC）在 Draper 实验室发展 & 被动柔顺手腕补偿销孔装配位姿偏差。\\
+1978 前后 & Unimation 推出 PUMA 系列电动机械臂 & 电动可控机械臂在工业应用中普及。\\
+1980 & Luh、Walker、Paul 提出递推牛顿—欧拉算法 & 逆动力学计算复杂度降到与杆数线性相关。\\
+1981 & Paul 出版机械臂数学模型与控制专著 & 模型化伺服与运动学整理成系统教材。\\
+1983 & Lozano-Pérez 发表配置空间规划方法 & 机构几何障碍映射回关节空间。\\
+1986 & Smith 与 Cheeseman 发表空间不确定性估计工作 & SLAM 概率形式化的源头之一。\\
+1989 & Pomerleau 的 ALVINN 神经网络道路识别实验 & 学习控制在移动平台上的早期公开验证。\\
+1995 前后 & Pratt 等提出串联弹性执行器概念 & 弹性传动缓冲冲击，柔顺执行器路线起步。\\
+1996 & Hutchinson、Hager、Corke 发表视觉伺服综述 & 图像与位置两条伺服路线系统整理。\\
+1996 前后 & Kavraki 等提出概率路线图采样规划 & 高维空间采样连通成为规划主流方法。\\
+1998 & LaValle 提出快速探索随机树（RRT） & 单查询高维规划的生长式搜索方法。\\
+2000 年代初 & 粒子滤波在移动机器人定位上实验验证 & 多峰位置猜测与递推收敛落地。\\
+2005 & Thrun、Burgard、Fox 出版《Probabilistic Robotics》 & 概率定位、建图与规划框架系统成书。\\
+2008 前后 & Universal Robots 推出协作臂产品 & 限速限力的人机共事形态走向市场。\\
+2010 年代 & 全身控制在双足与人形平台上发展 & 平衡、操作与接触约束统一求解。\\
+2019–2020 & Spot 四足平台进入公开销售与试点部署 & 足式平台从研究样机走向公开场景。\\
+2022 前后 & 多家机构公开发布人形样机与演示 & 双足人形进入公开原型阶段，结论待评审。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「姿态就是一个角度」。姿态是 $SO(3)$ 中的旋转矩阵，角度只是参数化方式；三维朝向装不进单个角度。
+  \item 「两次旋转顺序可以调换」。旋转矩阵乘法不交换，$R_1R_2\neq R_2R_1$，次序必须与动作顺序一致。
+  \item 「末端到位姿就是坐标到位」。姿态分量丢失后工具可能侧向撞向工件，钻孔拧螺丝类任务朝向有硬要求。
+  \item 「坐标数值写下就可以用」。数值必须附所属坐标系，不写系名的数字无法核对与复核。
+  \item 「连乘次序不影响结果」。矩阵乘法不交换，因子换位一般得到不同位姿，须检查中间系记号衔接。
+  \item 「逆变换就是平移向量取负」。逆平移项为 $-R^\top p$，旋转部分先转置，不能只把 $p$ 变号。
+  \item 「DH 参数就是连杆长度表」。每杆有长度、扭角、距离、转角四个参数，长度只是其一。
+  \item 「两种 DH 约定可以混用」。坐标系位置不同，参数数值与矩阵公式各自成套，混用会配错平移转动。
+  \item 「正运动学要解方程组」。正运动学是连乘推算，单值算出末端位姿；反求关节角才是逆运动学。
+  \item 「连杆够长就覆盖任意点」。工作空间还受关节行程与轴线布置约束，几何可达不等于机构可达。
+  \item 「目标在工作空间内逆解就唯一」。可达只保证存在解，肘上肘下等多分支对应同一末端位姿。
+  \item 「伪逆迭代对任意目标都收敛」。不可达、接近奇异、初始分支不对都会使迭代失败或失控。
+  \item 「雅可比是固定常数矩阵」。$J=J(q)$ 随构型变化，不同关节角下力臂与轴线方向都要重算。
+  \item 「末端力直接等于关节力矩」。中间隔着 $\tau=J^\top F$ 的对偶折算，按当前构型分配到关节。
+  \item 「臂展到最远点只是边界，没有特殊问题」。共线伸直是奇异位形，径向微调能力消失，补偿急剧放大。
+  \item 「可操作性度量大就各方向都灵活」。总体度量之外，关键方向要单独核对奇异值比值，可能方向悬殊。
+  \item 「静止悬停只需克服自身重力」。运动时还有惯性、离心与科氏项，重力补偿不是全部力矩需求。
+  \item 「惯性矩阵是常数」。$M(q)$ 随构型变化，伸展折叠状态等效惯量不同，固定参数会欠或过补偿。
+  \item 「控制器增益调大就能跟踪准」。增益受模型失配、柔性与延迟限制，过高放大未建模动态引起振荡。
+  \item 「接触任务把末端顶住即可」。硬位置控制在刚性环境中接触力无限增长，接触方向应取柔顺或显式力控。
+\end{enumerate}

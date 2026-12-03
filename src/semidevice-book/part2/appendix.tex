@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,14 +17,22 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、本征载流子浓度估算。}输入：$N_C$、$N_V$、$E_g$、温度 $T$。边界：非简并、抛物线带、无缺陷态；$n_i=\sqrt{N_CN_V}e^{-E_g/2kT}$。代价：有效质量取值偏差直接进入结果，高温下 $E_g$ 收缩未修正会低估 $n_i$。
+
+\noindent\textbf{二、结耗尽宽度估算。}输入：两侧掺杂 $N_D$、$N_A$、$V_{bi}$、介电常数 $\varepsilon_s$。边界：突变结、耗尽近似、完全离化；用 $W=\sqrt{2\varepsilon_sV_{bi}/q(1/N_D+1/N_A)}$。代价：缓变结与正向大注入下公式偏离，横向扩展与结曲率未计入。
+
+\noindent\textbf{三、MOS 阈值估算。}输入：衬底掺杂、$t_{ox}$、栅功函数差与氧化层电荷、温度。边界：均匀掺杂、长沟道、无短沟道偏移；按 $V_T=V_{FB}+2\phi_F+\sqrt{2q\varepsilon_sN_A(2\phi_F)}/C_{ox}$。代价：$V_{FB}$ 含工艺电荷项，提取不准会整体平移阈值；短沟道需另加 roll-off 与 DIBL 修正。
+
+\noindent\textbf{四、长沟道漏流估算。}输入：$\mu$、$C_{ox}$、$W/L$、$V_T$、偏压。边界：长沟道、速度不饱和、迁移率恒定、忽略串联电阻；线性区与饱和区分别取平方律。代价：高场速度饱和与迁移率退化使短沟道电流偏离估算，需用器件模型重新提取参数。
+
+\noindent\textbf{五、缩放比例估算。}输入：缩放因子 $\kappa$ 与一代器件参数。边界：常电场、常迁移率、漏电可忽略；尺寸电压除以 $\kappa$、掺杂乘以 $\kappa$，功耗乘 $1/\kappa^2$、延迟乘 $1/\kappa$。代价：真实工艺电压下降偏慢，速度饱和与泄漏使功耗密度不再恒定，比例关系只作基准对照。
 
 % @appendix F
 \chapter{参数与对照表}
 \markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
 
 \begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
-\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\caption{常用材料与器件参数对照（300 K 典型值）}\label{tab:paramF}\\
 \toprule
 \theadrow
 \textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
@@ -37,8 +45,20 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+硅带隙 $E_g$ & 约 1.12 eV & 300 K 间接带隙，0 K 约 1.17 eV。\\
+锗带隙 $E_g$ & 约 0.66 eV & 300 K 间接带隙，早期器件材料。\\
+砷化镓带隙 $E_g$ & 约 1.42 eV & 300 K 直接带隙，光电子材料。\\
+硅电子迁移率 & 约 $1350\,\mathrm{cm^2/(V\cdot s)}$ & 体材料典型值，表面沟道更低。\\
+硅空穴迁移率 & 约 $480\,\mathrm{cm^2/(V\cdot s)}$ & 体材料典型值。\\
+硅本征浓度 $n_i$ & 约 $10^{10}\,\mathrm{cm^{-3}}$ & 300 K，随温度指数上升。\\
+硅相对介电常数 & 11.7 & $\varepsilon_s=11.7\varepsilon_0$。\\
+SiO$_2$ 相对介电常数 & 3.9 & 栅氧与场氧介质。\\
+室温热电压 $kT/q$ & 约 0.0259 V & 300 K，$k=8.617\times10^{-5}\,\mathrm{eV/K}$。\\
+理想亚阈值摆幅 & 约 60 mV/dec & 300 K，$C_d/C_{ox}=0$ 下限。\\
+硅饱和速度 & 约 $10^7\,\mathrm{cm/s}$ & 高场量级，具体随材料与方向。\\
+高 k 介质 $\kappa$ & 约 20–25 & HfO$_2$ 基材料典型范围，随成分变化。\\
+掺杂浓度区间 & $10^{15}$–$10^{20}\,\mathrm{cm^{-3}}$ & 阱区到源漏重掺的典型跨度。\\
+齐纳击穿区间 & 约 5 V 以下 & 重掺薄结隧穿；更高电压多为雪崩。\\
 \end{longtable}
 
 % @appendix G
@@ -46,7 +66,7 @@
 \markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
 
 \begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
-\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\caption{器件结构与工艺演进对照（带年份）}\label{tab:lineageG}\\
 \toprule
 \theadrow
 \textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
@@ -59,37 +79,48 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1928–1934 & 场效应专利设想 & 缺稳定绝缘界面，原理停留纸面。\\
+1947 & 点接触晶体管 & 锗片双触点演示放大，机制未完全讲清。\\
+1951 & 结型双极晶体管 & 结注入与收集替代随机接触，结构可建模。\\
+1955 & 扩散基区工艺 & 基区做薄，增益与频率改善。\\
+1959 & 平面工艺 & 氧化掩蔽钝化，片上掺杂图案可重复制造。\\
+1960 & 实用 MOSFET & 热氧化硅界面稳定，栅控器件落地。\\
+1963 & CMOS 互补结构 & 配对管切断稳态通路，低静态功耗原理。\\
+1965 & Moore 密度观察 & 元件数指数轨迹成为行业规划参照。\\
+1974 & Dennard 缩放律 & 常电场成套比例变换，长沟道框架。\\
+1980s & CMOS 数字主流 & 双阱与闩锁控制成熟，低功耗压倒工艺复杂度。\\
+1990s & 短沟道效应显现 & 亚微米节点 DIBL、roll-off 与速度饱和成约束。\\
+2007 & 高 k 金属栅 & 介质替换突破 SiO$_2$ 隧穿边界。\\
+2011 & FinFET 量产 & 三面栅包围鳍片，结构转向三维。\\
+2022 & GAA 纳米片披露 & 四周环绕栅进入先进节点路线（参数待公开披露）。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录条目数等于章数（20 章各选一题）。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：导体低阻升温电阻上升，绝缘体高阻，半导体中间且掺杂温度可调；带隙越窄本征激发越强。
+  \item 第 2 章选题：五价杂质在硅中作施主给出电子，三价作受主留下空穴；电中性 $n+N_A^-=p+N_D^+$，强 n 型 $n\approx N_D-N_A$。
+  \item 第 3 章选题：$p=n_i^2/n$，$n=10^{16}$ 时 $p\approx10^4\,\mathrm{cm^{-3}}$；$E_F-E_i=kT\ln(n/n_i)$。
+  \item 第 4 章选题：$D_p=\mu_p kT/q=480\times0.0259\approx12.4\,\mathrm{cm^2/s}$；连续性方程管体积元浓度增减。
+  \item 第 5 章选题：$V_{bi}=0.0259\ln(N_DN_A/n_i^2)$；单边结 $W\approx\sqrt{2\varepsilon_sV_{bi}/qN}$，耗尽区落轻掺侧。
+  \item 第 6 章选题：$n=1$ 扩散主导，$n\approx2$ 复合主导；电流每十倍需 $(kT/q)\ln10\approx60\,\mathrm{mV}$。
+  \item 第 7 章选题：$C_{ox}=\varepsilon_{ox}/t_{ox}$；强反型判据 $\psi_s=2\phi_F$；阈值含平带、表面势与耗尽电荷三项。
+  \item 第 8 章选题：饱和 $I_D=\tfrac12\mu_nC_{ox}(W/L)(V_{GS}-V_T)^2$；$g_m=\mu_nC_{ox}(W/L)(V_{GS}-V_T)$；理想摆幅约 60 mV/dec。
+  \item 第 9 章选题：点接触靠金属针压接，参数随压力变化；结型靠掺杂边界定义，可重复可建模。
+  \item 第 10 章选题：$\beta=\alpha/(1-\alpha)$；基区增厚复合上升，$\alpha$ 与 $\beta$ 下降；穿通限制基区厚度下限。
+  \item 第 11 章选题：氧化层兼作掩蔽、钝化与栅介质；反偏结靠势垒隔离；硅氧化层稳定是取代锗的因素之一。
+  \item 第 12 章选题：栅压经氧化层电场感应反型层；早期阈值漂移来自固定电荷、可动钠与界面态；MOS 静态栅流小。
+  \item 第 13 章选题：密度由单元面积、芯片面积与布线利用率叠加；特征尺寸受光刻分辨率限制；速度饱和与隧穿是物理约束。
+  \item 第 14 章选题：尺寸电压除以 $\kappa$、掺杂乘以 $\kappa$；单器件功耗乘 $1/\kappa^2$，延迟乘 $1/\kappa$；假设含迁移率恒定与速度不饱和。
+  \item 第 15 章选题：CMOS 稳态一管导通一管截止，静态仅泄漏；动态功耗 $\alpha C_LV_{DD}^2f$；闩锁靠接触密布与保护环抑制。
+  \item 第 16 章选题：SCE 判据为 $L$ 与耗尽宽度可比；DIBL 是漏压压低源端势垒；速度饱和使电流偏离平方律。
+  \item 第 17 章选题：应变改变能带与有效质量提高迁移率；$\mathrm{EOT}=t_{hk}\kappa_{ox}/\kappa_{hk}$；金属栅消除多晶硅耗尽并调功函数。
+  \item 第 18 章选题：Fin 栅三面环绕鳍片；鳍宽压制耗尽区，鳍高与鳍条数定电流；立体刻蚀形貌均匀性是主要代价。
+  \item 第 19 章选题：GAA 四周环绕消除未包围边；纳米片靠牺牲层释放、栅填片间；二维沟道与背面供电属未评审方向。
+  \item 第 20 章选题：失效假设对应速度饱和、隧穿与低阈值泄漏；器件杠杆分材料、结构、掺杂与类型；功耗在器件、电路、架构分层折中。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +129,26 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Shockley, W. The theory of p-n junctions and p-n junction transistors. \emph{Bell System Technical Journal}, 1949.
+  \item Kahng, D., Atalla, M. M. Silicon–silicon dioxide field induced devices. \emph{IRE Device Research Conference}, 1960.
+  \item Moore, G. E. Cramming more components onto integrated circuits. \emph{Electronics}, 1965.
+  \item Dennard, R. H., Gaensslen, F. H., Rideout, H. N., Bassler, E., LeBlanc, A. Design of ion-implanted MOSFET's with very small physical dimensions. \emph{IEEE JSSC}, 1974.
+  \item Wanlass, F. Complementary field-effect transistor circuits. 早期 CMOS 专利文献，1963 年前后。
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item 短沟道 MOS 器件物理与缩放极限综述，1990–2000 年代 IEEE 相关期刊评论文章（具体卷期待核）。
+  \item 高 k 介质与金属栅工艺综述，2000 年代后期 IEEE Electron Device Society 出版物。
+  \item 三维晶体管（FinFET 与纳米片）结构与建模综述，2010–2020 年代期刊回顾（具体出处待核）。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Sze, S. M., Ng, K. K. \emph{Physics of Semiconductor Devices}. 3rd ed., Wiley, 2007.
+  \item Neamen, D. A. \emph{Semiconductor Physics and Devices}. 4th ed., McGraw-Hill, 2012.
+  \item Pierret, R. F. \emph{Semiconductor Device Fundamentals}. Addison-Wesley, 1996.
+  \item Streetman, B. G., Banerjee, S. K. \emph{Solid State Electronic Devices}. 7th ed., Pearson, 2014.
 \end{itemize}
 
 % @appendix J
@@ -116,7 +156,7 @@
 \markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
 
 \begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
-\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\caption{缩写与符号对照（标首现章）}\label{tab:abbrJ}\\
 \toprule
 \theadrow
 \textbf{缩写 / 符号} & \textbf{全称与说明}\\
@@ -129,30 +169,51 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$E_g$ & 带隙，首见部一第 1 章。\\
+$n_i$ & 本征载流子浓度，首见部一第 2 章。\\
+$N_D$、$N_A$ & 施主、受主浓度，首见部一第 2 章。\\
+$E_F$、$E_i$ & 费米能级、本征费米能级，首见部一第 1、3 章。\\
+$N_C$、$N_V$ & 导带、价带有效状态密度，首见部一第 3 章。\\
+$\mu_n$、$\mu_p$ & 电子、空穴迁移率，首见部一第 4 章。\\
+$D_n$、$D_p$ & 电子、空穴扩散系数，首见部一第 4 章。\\
+$\tau$ & 复合寿命，首见部一第 4 章。\\
+$V_{bi}$ & 内建电势，首见部一第 5 章。\\
+$W$ & 耗尽宽度，首见部一第 5 章。\\
+$I_s$ & 反向饱和电流，首见部一第 6 章。\\
+$n$ & 二极管理想因子，首见部一第 6 章。\\
+$C_{ox}$ & 单位面积氧化层电容，首见部一第 7 章。\\
+$V_T$ & 阈值电压，首见部一第 7 章。\\
+$g_m$ & 跨导，首见部一第 8 章。\\
+$S$ & 亚阈值摆幅，首见部一第 8 章。\\
+SCE & 短沟道效应，首见部二第 8 章。\\
+DIBL & 漏致势垒降低，首见部二第 8 章。\\
+EOT & 等效氧化层厚度，首见部二第 9 章。\\
+CMOS & 互补金属–氧化物–半导体，首见部二第 7 章。\\
+FinFET & 鳍式场效应晶体管，首见部二第 10 章。\\
+GAA & 全包围栅，首见部二第 11 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：1947 点接触到 1951 结型晶体管}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1947 年 Bardeen、Brattain 用锗点接触演示放大；1949 年 Shockley 提出结型理论；1951 年前后结型晶体管制成实物，点接触逐步退出主流。
+  \item 根因：点接触放大机制混有接触整流、表面注入与体内输运，参数随机械压力离散；结型把边界交给掺杂剖面，电流由结注入与收集描述，可重复可建模。
+  \item 可迁移教训：原理验证不等于可量产结构；器件路线优先选择边界可定义、参数可建模的方案，接触与表面这类不可控成分要尽快换成掺杂与介质边界。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：SiO$_2$ 隧穿边界与高 k 金属栅替换}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：缩放律要求氧化层按比例减薄；1990 年代末 SiO$_2$ 逼近 1–2 nm，直接隧穿漏电不可接受；2007 年前后铪基高 k 介质配金属栅进入量产。
+  \item 根因：继续减薄 SiO$_2$ 受量子隧穿物理边界限制，材料参数调不动；换高 $\kappa$ 材料在保持 EOT 的同时加厚物理层，金属栅解决多晶硅耗尽与功函数匹配。
+  \item 可迁移教训：某一材料走到物理边界时，工程选择是换材料或换结构，而不是硬套原比例；新材料要同时通过势垒、热稳定与界面态多项约束。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：平面栅控极限到 FinFET 三维结构}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1990 年代短沟道效应在平面器件上显现，掺杂与高 k 补救后栅控仍不足；2011 年前后三栅 FinFET 量产，沟道改为竖立鳍片、栅三面包围。
+  \item 根因：平面单栅只从顶面控制，沟道底部受源漏电场影响，DIBL 与 roll-off 靠材料参数压不住；问题根源是栅–沟道几何包围不足，必须改变结构。
+  \item 可迁移教训：模型修不动的失控要靠结构变革解决；先判断失效属于材料参数还是几何包围，再选补救路线。三维结构带来刻蚀形貌与寄生电容新代价，收益与成本需同代评估。
 \end{itemize}

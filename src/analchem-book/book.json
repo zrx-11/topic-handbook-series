@@ -4,21 +4,13 @@
   "subtitle": "一部关于取样、分离与定量的手册",
   "category": "科学与方法",
   "group": "new",
-  "chapters": 19,
+  "chapters": 30,
   "parts": 2,
-  "positioning": "回答「这里面有什么、有多少」：取样与误差、滴定与电化学、光谱与色谱、以及检出限与不确定度的诚实表达。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "分析化学",
-  "sub": "取样、分离与定量",
-  "order": 86,
-  "boundary": {
-    "with": [
-      "物理化学",
-      "统计",
-      "有机化学"
-    ],
-    "note": "《物理化学》讲平衡与动力学，本册讲把平衡变成可测的量；《统计》讲误差与推断，本册讲测量误差的实际构成；《有机化学》提供结构鉴定所需的对象。"
-  }
+  "metrics": {
+    "pages": 91,
+    "bookmarks": 198,
+    "cjk_chars": 51783
+  },
+  "src_hash": "5e46998407e11b88a2e277ae593dc40eb5f8420311bddb5a99f9b95a52be1fb5"
 }

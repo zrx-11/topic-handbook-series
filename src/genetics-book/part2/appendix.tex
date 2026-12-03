@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,14 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\begin{enumerate}[itemsep=3pt,topsep=4pt,parsep=0pt]
+  \item \textbf{测交估计重组率。}输入：双杂合个体与隐性纯合个体的测交后代分类计数。口径：隐性纯合亲本不掩盖配子类型，重组类型之和除以后代总数得 $r$。边界：样本量小时比例估计区间宽；雌雄两性重组率可能不同，须分别核对。
+  \item \textbf{三点测交定座位顺序。}输入：三座位杂合测交后代八类计数。口径：亲本型最多、双交换型最少，比较最少类与亲本型定出中间座位，相邻区段分别算重组率。边界：远端座位图距受双交换影响，需作图函数修正。
+  \item \textbf{Hardy–Weinberg 频率核对。}输入：样本各基因型个体数，先算 $p$、$q$，再按 $p^2:2pq:q^2$ 写期望频率。口径：单一座位、常染色体、理想群体。边界：近交、选择、迁移、突变或小群体漂变下平衡比例不成立。
+  \item \textbf{遗传力方差分解。}输入：表型方差 $V_P$，由家系或同胞亲属协方差估出 $V_A$、$V_D$，环境方差 $V_E=V_P-V_G$。口径：同一试验环境、随机区组设计。边界：环境高度均一时 $V_E$ 被压低，遗传力虚高；不可跨环境、跨群体直接比较。
+  \item \textbf{新发突变率估计。}输入：亲本表型正常、子女出现新突变表型的案例数与后代总数。口径：显性效应可在杂合检出，排除既有家族分离与体细胞改变。边界：隐性突变杂合不表现，表型检出与测序检出口径不同，比率不可直接互换。
+  \item \textbf{卡方拟合优度检验。}输入：各类别观测数 $O_i$ 与期望数 $E_i$，代入 $\chi^2=\sum(O_i-E_i)^2/E_i$，按类别数减一取自由度。口径：期望频数不宜过小，样本分组明确。边界：检验只判观测与期望是否相容，不单独证明遗传机制。
+\end{enumerate}
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +44,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+重组率取值区间 & $0\le r\le 1/2$ & $r=0$ 完全连锁，$r=1/2$ 独立分配\\
+图距单位 & $1\ \mathrm{cM}=1\%$ 重组率 $=0.01\ \mathrm{M}$ & 遗传图距，非物理长度\\
+密码子数目 & $64$ & $61$ 编码氨基酸，$3$ 个终止信号\\
+标准氨基酸 & $20$ 种 & 由 $61$ 个有义密码子编码，存在简并\\
+人类基因组规模 & 约 $3\times10^9$ bp & 草图参照序列量级，重复区段未全覆盖\\
+编码外显子占比 & 约百分之一量级 & 早期草图估计，随注释版本更新\\
+突变率量级 & $10^{-6}$–$10^{-4}$/座位/世代 & 因座位、物种与检出口径而异\\
+HW 理想条件 & 随机交配、大群体、无选择/迁移/突变/漂变 & 任一条件打破即偏离平衡比例\\
+遗传力取值区间 & $0\le h^2\le 1$ & 群体内方差占比，不指个体遗传决定程度\\
+连锁不平衡 & $D=p_{AB}-p_Ap_B$ & 两座位等位基因组合偏离独立乘积的度量\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +74,44 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1866 & 豌豆杂交计数记录 & 因子成对、配子分离，分离比成为可检验预言\\
+1900 & 分离律跨物种重复 & 三位植物学家独立得到 $3:1$，颗粒遗传重回主脉\\
+1910 & 果蝇伴性遗传 & 白眼性状与 X 染色体传递绑定，获座位级关联证据\\
+1913 & 第一张连锁遗传图 & 重组率排序为线性图距，定位程序框架确立\\
+1944 & 转化因子化学鉴定 & 酶处理对照排除蛋白与 RNA，转化活性定位 DNA\\
+1953 & DNA 双螺旋模型 & 碱基互补配对，模板复制与信息序列表述成形\\
+1966 & 标准遗传密码表 & 体外翻译对照拼出三联体与氨基酸的固定对应\\
+1977 & 双脱氧链终止测序 & 长度阶梯电泳读序，碱基序列可被直接读取\\
+2001 & 人类基因组草图 & 克隆与鸟枪法拼接，全基因组序列参照坐标建立\\
+2012 & CRISPR–Cas9 定向编辑 & RNA 导向定点切割，遗传学进入主动改变座位阶段\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 20 条（20 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：融合遗传难以解释隐性性状隔代重现；颗粒因子被掩盖后可在后代重新分开，隔代重现才可能发生。
+  \item 第 2 章选题：$Aa\times Aa$ 中 $P(AA)=1/4$、$P(Aa)=1/2$、$P(aa)=1/4$，完全显性下表型比 $3:1$。
+  \item 第 3 章选题：双因子 $F_2$ 四类表型由 $(3:1)(3:1)$ 相乘，得 $9:3:3:1$；卡方检验只判观测与期望相容。
+  \item 第 4 章选题：重组率为重组类型数除以后代总数；亲本类型偏多即连锁预期，测交隐性纯合亲本不掩盖配子类型。
+  \item 第 5 章选题：三座位顺序由最少出现的双交换类型与亲本型对照确定；$1\ \mathrm{cM}$ 对应 $1\%$ 重组率，远端图距需作图函数修正。
+  \item 第 6 章选题：损伤先经修复通路回补，修复失败或出错才固定为突变；突变不定向，环境只选择已有变异。
+  \item 第 7 章选题：平衡下 $p^2+2pq+q^2=1$；隐性患者频率 $q^2$，携带者频率 $2pq$ 远高于患者。
+  \item 第 8 章选题：狭义遗传力 $h^2=V_A/V_P$；遗传力是群体内方差占比，不可跨环境比较，也不落到个体。
+  \item 第 9 章选题：Mendel 实验以纯系亲本、子一代、子二代同一流程记录七对性状；$3:1$ 由配子分离与随机受精推出。
+  \item 第 10 章选题：1900 年三人各自做杂交统计得到分离比；染色体行为与因子行为平行是当时的学说论证，定位证据尚缺。
+  \item 第 11 章选题：染色体学说把因子行为与染色体行为逐项对齐；平行是相容条件，座位级证明要等待果蝇实验。
+  \item 第 12 章选题：白眼随 X 染色体传递，父本 X 只传女儿；伴性表型在雌雄中分布不对称，雄性单条 X 无杂合掩盖。
+  \item 第 13 章选题：重组率被转译为染色体相对距离；第一幅图谱按两两重组率与双交换类型定出座位顺序。
+  \item 第 14 章选题：转化不经配子融合；Avery 实验中蛋白酶、RNA 酶不破坏活性，DNA 酶使活性消失。
+  \item 第 15 章选题：双螺旋两链互补，分开后各作模板合成新链；遗传信息落在碱基线性序列上。
+  \item 第 16 章选题：密码以三联体为单位，$4^3=64$；简并指一氨基酸对应多密码子，简并多落在第三位碱基。
+  \item 第 17 章选题：双脱氧核苷酸掺入后链终止，四管反应产生长度阶梯，电泳四条泳道对应四种碱基。
+  \item 第 18 章选题：PCR 经变性、退火、延伸循环扩增片段；RFLP 与微卫星作为分子标记在家系中跟踪分离。
+  \item 第 19 章选题：草图提供序列参照坐标；基因数目约两万余，复杂性来自调控组合与互作，序列不能直接读出表型。
+  \item 第 20 章选题：CRISPR–Cas9 由向导 RNA 匹配靶座位、Cas9 切割；体细胞编辑不进配子，生殖系编辑可入后代谱系。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +120,27 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Mendel, J. G. (1866). Versuche über Pflanzenhybriden. Verhandlungen des naturforschenden Vereines in Brünn.
+  \item Avery, O. T., MacLeod, C. M., \& McCarty, M. (1944). Studies on the Chemical Nature of the Substance Inducing Transformation of Pneumococcal Types. Journal of Experimental Medicine, 79.
+  \item Watson, J. D., \& Crick, F. H. C. (1953). Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid. Nature, 171.
+  \item Nirenberg, M. W., \& Matthaei, J. H. (1961). The Dependence of Cell-Free Protein Synthesis in E. coli upon Synthetic Polyribonucleotides. Proceedings of the National Academy of Sciences, 47.
+  \item Sanger, F., Nicklen, S., \& Coulson, A. R. (1977). DNA Sequencing with Chain-Terminating Inhibitors. Proceedings of the National Academy of Sciences, 74.
+  \item Jinek, M., Chylinski, K., Fonfara, I., Hauer, M., Doudna, J. A., \& Charpentier, E. (2012). A Programmable Dual-RNA–Guided DNA Endonuclease in Adaptive Bacterial Immunity. Science, 337.
 \end{itemize}
 
-\noindent\textbf{二、综述}
+\noindent\textbf{二、综述与综合论著}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Sturtevant, A. H. (1913). The Linear Arrangement of Six Sex-Linked Factors in Drosophila, as Shown by Their Mode of Association. Journal of Experimental Zoology, 14.
+  \item Morgan, T. H., Sturtevant, A. H., Muller, H. J., \& Bridges, C. B. (1915). The Mechanism of Mendelian Heredity. Henry Holt.
+  \item Watson, J. D. (1965). Molecular Biology of the Gene. W. A. Benjamin.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Griffiths, A. J. F., Wessler, S. R., Carroll, S. B., \& Doebley, J. Introduction to Genetic Analysis. W. H. Freeman.
+  \item Hartl, D. L., \& Ruvolo, M. Genetics: Analysis and Principles. Jones \& Bartlett Learning.
+  \item Falconer, D. S., \& Mackay, T. F. C. Introduction to Quantitative Genetics. Longman.
+  \item 刘祖洞. 《遗传学》. 高等教育出版社.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +161,43 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+DNA & 脱氧核糖核酸，遗传物质的化学载体（部一 6.2）\\
+RNA & 核糖核酸，包括信使 RNA 与转运 RNA（部二 8.1）\\
+mRNA & 信使 RNA，转录自 DNA、指导多肽合成的模板（部二 8.1）\\
+tRNA & 转运 RNA，识别密码子并携带氨基酸（部二 8.2）\\
+PCR & 聚合酶链式反应，体外循环扩增特定 DNA 片段（部二 10.1）\\
+RFLP & 限制性片段长度多态性，切点有无造成片段长度差异的标记（部二 10.1）\\
+cM & 厘摩，遗传图距单位，$1\ \mathrm{cM}=1\%$ 重组率（部一 5.2）\\
+bp & 碱基对，物理长度单位（部二 11.1）\\
+QTL & 数量性状基因座，影响数量性状的染色体区段（部一 8.3）\\
+HW & Hardy–Weinberg 平衡，理想群体的基因型频率状态（部一 7.2）\\
+indel & 插入与缺失合称，小段序列长度改变（部一 6.1）\\
+Cas9 & CRISPR 相关蛋白 9，RNA 导向的核酸内切酶（部二 12.1）\\
+F$_1$ / F$_2$ & 子一代 / 子二代，杂交世代标号（部一 1.1）\\
+XX / XY & 果蝇与人类的性染色体组成，雌性 XX、雄性 XY（部二 4.2）\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：白眼果蝇的伴性遗传定位}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1910 年前后 Morgan 实验室在红眼果蝇群体中检出白眼雄蝇；正反交记录眼色与性别分布；白眼传递路径与 X 染色体传递路径逐项对照；后续多个突变座位被排入连锁图谱。
+  \item 根因：此前染色体学说只有行为平行证据，缺少具体性状与特定染色体绑定的实例；果蝇世代短、后代多、染色体少，使大样本杂交计数可行。
+  \item 可迁移教训：一个遗传定位结论需要「性状记录—杂交设计—染色体传递对照」三段证据闭合；材料生物学性质与分析方法互相塑造，选择合适材料是突破的一半。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：Avery 转化因子的化学鉴定}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1928 年 Griffith 记录死 S 型菌使活 R 型菌转化；1944 年 Avery、MacLeod、McCarty 提纯各组分，分别以蛋白酶、RNA 酶、DNA 酶处理并检验转化活性；活性在 DNA 酶处理后消失。
+  \item 根因：问题被改写成「活性与哪类大分子共存、分解它活性是否消失」的对照判别；提纯残留蛋白与细菌体系疑问使结论被接受滞后于证据。
+  \item 可迁移教训：成分归属依赖互相排除的对照设计，单组阳性不足以排除替代解释；结论接受度不只由实验强度决定，也受当时材料成见影响。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：人类基因组草图的解释落差}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1990 年人类基因组计划启动；公共联盟与 Celera 平行推进；2001 年双方分别发表草图；早期估计编码蛋白基因约两万余，低于高量级预期。
+  \item 根因：草图提供的是序列参照坐标，常被误读为性状说明书；基因数目与复杂性不成正比，复杂性来自调控组合、产物互作与发育分工。
+  \item 可迁移教训：技术产物越完整，越要区分「定位/测序完成」与「机制解释完成」；参照序列是比较坐标，性状因果仍须逐层证据支撑。
 \end{itemize}

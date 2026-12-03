@@ -1,0 +1,218 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、位姿链复合与相对位姿核算。}输入：相邻坐标系位姿因子序列。做法：按基座到末端方向连乘 $T_n^0=\prod T_i^{i-1}$，需要反向时用 $T_A^B=(T_B^A)^{-1}$。边界：因子次序由链条结构决定，乘法不交换；参考系记号须逐一核对。代价：矩阵存冗余参数，紧凑优化时换轴角或四元数表示。
+
+\noindent\textbf{二、DH 参数表到相邻变换。}输入：机构轴线布置与四参数 $(a_i,\alpha_i,d_i,\theta_i)$。做法：$z$ 轴对齐关节轴线，$x$ 轴取公垂线方向，按标准 DH 公式填表并生成相邻矩阵。边界：闭环机构、球铰与柔性关节不能直接套用串联 DH；轴线重合时公垂线方向需人为约定。代价：换 DH 写法要重推整张表。
+
+\noindent\textbf{三、逆运动学分支选择。}输入：目标末端位姿与当前起始构型。做法：先判可达性，再求解析分支或伪逆迭代；按行程占用、避障空间与力矩负担比较各分支。边界：不可达目标无收敛解，奇异附近伪逆放大关节速度；迭代只收敛到起始邻近分支。代价：分支比较需要附加任务约束，公式本身不选型。
+
+\noindent\textbf{四、雅可比构造与奇异判据。}输入：当前构型、关节轴线方向与末端位置。做法：逐列构造速度映射，方阵机构检查 $\det J=0$，非冗余方向用可操作性度量与奇异值比值评估。边界：雅可比是局部线性模型，构型变化后须重算；柔性与高频动态不在矩阵覆盖内。代价：线速度与角速度量纲并列时，度量数值受单位选取影响。
+
+\noindent\textbf{五、动力学分项量级估算。}输入：质量、质心、惯量参数与当前构型。做法：按 $M\ddot q+C\dot q+g=\tau$ 分项估算惯性、速度耦合与重力力矩；静止悬停只留重力项。边界：摩擦、间隙、柔性未进刚体模型；负载改变须更新末端惯量。代价：参数辨识靠激励轨迹与实测数据，等效参数不等同零件设计值。
+
+\noindent\textbf{六、接触柔顺参数选取。}输入：工件刚度、容许接触力与任务方向约束。做法：接触方向设定刚度 $K_d$ 与阻尼 $D_d$，按静态压入量估算接触力 $F=K_d x$；高刚性环境配被动弹性缓冲。边界：刚度大则位置准而力大，刚度小则柔顺而偏移大；显式力控需要力传感与滤波。代价：柔顺参数按工件族整定，换件需复核。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$SE(3)$ 自由度 & 6（3 平移 + 3 转动） & 位姿分量总数，部一第 1 章。\\
+六轴工业臂关节数 & 6 & 与末端位姿分量数相等，部一第 3 章。\\
+平面两杆可达半径 & $[|l_1-l_2|,\ l_1+l_2]$ & 内半径折叠、外半径伸直，部一第 4 章。\\
+雅可比行列数 & 行＝末端自由度，列＝关节数 & 长方阵对应冗余机构，部一第 6 章。\\
+惯性矩阵性质 & 对称正定 & $M(q)$ 随构型变化，部一第 8 章。\\
+阻抗三参数 & $M_d,\ D_d,\ K_d$ & 期望惯量、阻尼、刚度，部一第 9 章。\\
+两杆奇异构型 & $\theta_2=0$ 与 $\theta_2=\pi$ & $\det J=l_1l_2\sin\theta_2=0$，部一第 7 章。\\
+协作机器人约束 & 限速、限力、限压强 & 按风险评估与安全标准取值，部二第 11 章。\\
+采样规划表示 & 自由构型点加连通边 & PRM 复用路线图，RRT 生长树，部二第 7 章。\\
+定位估计方法 & 卡尔曼滤波 / 粒子滤波 & 高斯近似 vs 样本多峰分布，部二第 8 章。\\
+串联弹性元件 & 电机与负载之间 & 被动缓冲冲击，同时引入柔性动力学，部二第 10 章。\\
+逆解迭代修正 & $\Delta q=J^\dagger\Delta x$ & 伪逆局部线性化，奇异附近需阻尼，部一第 5 章。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1954–1961 & 示教再现第一代 & 可编程控制器记录关节轨迹，液压驱动进入压铸产线。\\
+1966–1971 & Shakey 分层架构 & 感知、规划、执行分层，STRIPS 符号规划成形。\\
+1970 年代 & 装配柔顺研究 & 接触几何与公差分析，RCC 被动柔顺补偿装配偏差。\\
+1978–1981 & 电动臂与模型伺服 & 电机可控性提升，动力学模型进入控制器结构。\\
+1980 & 递推动力学 & 牛顿—欧拉递推把逆动力学降到线性复杂度，支撑在线前馈。\\
+1983–1998 & 运动规划算法 & 配置空间抽象障碍，采样规划克服高维栅格爆炸。\\
+1986–2005 & 概率机器人学 & 不确定性显式建模，滤波递推与粒子滤波落地定位建图。\\
+1996 前后 & 视觉伺服两条路线 & IBVS 像素闭环与 PBVS 位姿重建并存，混合方案出现。\\
+2000 年代 & 学习补偿路线 & 示范与试错数据拟合残差和参数，模型骨架保留兜底。\\
+2008 前后 & 协作机器人产品化 & 围栏隔离转为限速限力，人机共享工位成为产品形态。\\
+2010 年代 & 全身控制与柔顺操作 & 多任务优先级优化，接触管理与弹性执行器进入腿臂平台。\\
+2019–2022 & 足式平台公开部署 & 四足先行巡检场景，人形样机公开演示，结论待评审。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+% 注意：本附录必须恰 21 条（21 章各选一题），verify 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：旋转矩阵满足 $R^\top R=I$ 且 $\det R=+1$；行列式取 $-1$ 对应镜像翻转，不构成右手系，故排除。
+  \item 第 2 章选题：相对位姿 $T_B^A=(T_A^C)^{-1}T_B^C$，先把 $\{A\}$ 翻到 $\{C\}$，再从 $\{C\}$ 到 $\{B\}$，求逆一步用在 $(T_A^C)^{-1}$。
+  \item 第 3 章选题：平面两杆转动关节 DH 表中 $a_1=l_1$、$a_2=l_2$，$\alpha_i=0$、$d_i=0$，$\theta_1,\theta_2$ 为变量；移动关节情形则 $d_i$ 为变量。
+  \item 第 4 章选题：两杆 $\theta_1=0^\circ$、$\theta_2=90^\circ$ 时，第一杆水平伸出 $0.50\ \mathrm{m}$，第二杆竖直折起，末端坐标 $(0.50,\ 0.25)\ \mathrm{m}$。
+  \item 第 5 章选题：$r=0.55\ \mathrm{m}$ 落在区间 $[|0.40-0.30|,\ 0.40+0.30]=[0.10,\ 0.70]\ \mathrm{m}$ 内，几何上可解；解的分支需按肘上肘下比较。
+  \item 第 6 章选题：转动关节雅可比列线速度部分为 $z\times(p_n-p_{i-1})$，叉乘给出绕轴转动引起的端点速度；角速度部分取轴线方向 $z$。
+  \item 第 7 章选题：平面两杆 $\det J=l_1l_2\sin\theta_2$，奇异角为 $\theta_2=0^\circ$（伸直）与 $\theta_2=180^\circ$（折叠），此时沿杆方向速度无法生成。
+  \item 第 8 章选题：静止悬停时 $\dot q=0,\ddot q=0$，方程退化为 $g(q)=\tau$；水平姿态重力力矩按各段质心力臂分别对关节取矩求和。
+  \item 第 9 章选题：静态压入 $x=0.010\ \mathrm{m}$、$K_d=200\ \mathrm{N/m}$ 时接触力 $F=K_d x=2.0\ \mathrm{N}$；刚度减半到 $100\ \mathrm{N/m}$ 时同压入量接触力约 $1.0\ \mathrm{N}$。
+  \item 第 10 章选题：示教再现三步为示教关键点、存储序列、按序回放；控制器记录关节变量序列，而非末端位姿序列，再现时沿关节坐标回放。
+  \item 第 11 章选题：STRIPS 动作描述含前提、删除表、添加表；前提判断可执行性，执行后删除旧状态、添加新状态，规划在符号状态空间搜索。
+  \item 第 12 章选题：偏差 $e=0.15\ \mathrm{mm}$ 大于单边间隙 $0.10\ \mathrm{mm}$，需侧向柔顺补偿约 $0.05\ \mathrm{mm}$；角度偏斜另需偏转柔顺使轴线对齐。
+  \item 第 13 章选题：计算力矩律中 $M,C,g$ 为模型前馈项，$K_v\dot e+K_p e$ 为反馈修正项；理想匹配后闭环退化为 $\ddot e+K_v\dot e+K_p e=0$。
+  \item 第 14 章选题：逆动力学给定运动求力矩，用于控制前馈；正动力学给定力矩求运动，用于仿真；二者方向相反，控制器取逆动力学。
+  \item 第 15 章选题：IBVS 在像素特征空间定义误差，经图像雅可比折算速度；PBVS 先恢复位姿再走位姿伺服；前者绕开重建，后者依赖标定与深度。
+  \item 第 16 章选题：C-obstacle 是使机构碰撞的全体关节构型；栅格搜索在高维分辨率爆炸，采样规划抽自由点连通，不构造显式障碍边界。
+  \item 第 17 章选题：里程计比例误差 $2\%$ 下 $10.0\ \mathrm{m}$ 行程漂移约 $0.20\ \mathrm{m}$；中途观测修正后后半程再累积约 $0.10\ \mathrm{m}$，终点误差约 $0.13\ \mathrm{m}$。
+  \item 第 18 章选题：学习补偿只在采集速度区间内可信，区间外残差形状未经检验；补偿项须限幅，异常数据不进拟合，工况变化后重新采集。
+  \item 第 19 章选题：推力 $F=40\ \mathrm{N}$、高度 $h=0.90\ \mathrm{m}$ 形成倾覆力矩 $36.0\ \mathrm{N\cdot m}$，支撑间距 $0.30\ \mathrm{m}$ 时双脚反力差约 $120\ \mathrm{N}$。
+  \item 第 20 章选题：摩擦系数 $\mu=0.5$ 时每侧竖直摩擦力 $58.9\ \mathrm{N}$，对应正压力至少 $117.8\ \mathrm{N}$；夹持内力按摩擦需要与对象耐受上下限调节。
+  \item 第 21 章选题：总质量 $30\ \mathrm{kg}$ 时腿部承担重力约 $294\ \mathrm{N}$；$200\ \mathrm{Wh}$ 电池、$100\ \mathrm{W}$ 平均功耗下理论续航约 $2.0\ \mathrm{h}$，实际扣除损耗后更短。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item J. Y. S. Luh, M. W. Walker, R. P. Paul, On-line Computational Schemes for Industrial Robots（递推牛顿—欧拉逆动力学，1980 年前后，期刊卷期待核）。
+  \item T. Lozano-Pérez, Spatial Planning: A Configuration Space Approach. IEEE Transactions on Computers, 1983。
+  \item R. E. Fikes, N. J. Nilsson, STRIPS: A New Approach to the Application of Theorem Proving to Problem Solving. Artificial Intelligence, 1971。
+  \item S. Hutchinson, G. D. Hager, P. I. Corke, A Tutorial on Visual Servo Control. IEEE Transactions on Robotics and Automation, 1996。
+  \item R. Smith, P. Cheeseman, On the Representation and Estimation of Spatial Uncertainty. 1986（期刊卷期待核）。
+  \item S. M. LaValle, Rapidly-exploring Random Trees: A New Tool for Motion Planning. 1998（技术报告）。
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item O. Khatib 等，机器人操作与控制相关综述章节（Springer Handbook of Robotics 收录条目）。
+  \item 视觉伺服与采样规划方向的后续综述，用于核对两条路线的分类口径；具体版本以最新公开综述为准。
+  \item 概率机器人学定位与建图综述，覆盖滤波递推、粒子滤波与 SLAM 后端优化脉络。
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item J. J. Craig, Introduction to Robotics: Mechanics and Control. Pearson（运动学、雅可比与控制教材，版本按通行版）。
+  \item M. W. Spong, S. Hutchinson, M. Vidyasagar, Robot Modeling and Control. Wiley。
+  \item B. Siciliano, O. Khatib 主编, Springer Handbook of Robotics. Springer。
+  \item K. M. Lynch, B. R. Park, Modern Robotics: Mechanics, Planning, and Control. Cambridge University Press。
+  \item S. Thrun, W. Burgard, D. Fox, Probabilistic Robotics. MIT Press, 2005。
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+DOF & Degree of Freedom，自由度；首现部一第 3 章。\\
+DH & Denavit–Hartenberg，连杆参数表示；首现部一第 3 章。\\
+$SE(3)$ & Special Euclidean group，特殊欧氏群，位姿全体；首现部一第 1 章。\\
+$SO(3)$ & Special Orthogonal group，特殊正交群，旋转矩阵全体；首现部一第 1 章。\\
+FK & Forward Kinematics，正运动学；首现部一第 4 章。\\
+IK & Inverse Kinematics，逆运动学；首现部一第 5 章。\\
+$J$ & Jacobian matrix，雅可比矩阵；首现部一第 6 章。\\
+$J^\dagger$ & Pseudoinverse，伪逆；首现部一第 5 章。\\
+RCC & Remote Center Compliance，远心柔顺装置；首现部二第 3 章。\\
+SEA & Series Elastic Actuator，串联弹性执行器；首现部二第 10 章。\\
+WBC & Whole-Body Control，全身控制；首现部二第 10 章。\\
+SLAM & Simultaneous Localization and Mapping，同时定位与建图；首现部二第 8 章。\\
+IBVS & Image-Based Visual Servoing，基于图像的视觉伺服；首现部二第 6 章。\\
+PBVS & Position-Based Visual Servoing，基于位置的视觉伺服；首现部二第 6 章。\\
+PRM & Probabilistic Roadmap，概率路线图；首现部二第 7 章。\\
+RRT & Rapidly-exploring Random Tree，快速探索随机树；首现部二第 7 章。\\
+MCL & Monte Carlo Localization，蒙特卡洛定位；首现部二第 8 章。\\
+$M(q)$ & 惯性矩阵；首现部一第 8 章。\\
+$g(q)$ & 重力项；首现部一第 8 章。\\
+$\tau$ & 关节驱动力矩（移动关节为驱动力）；首现部一第 8 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：1961 年 Unimate 进入压铸产线}
+\begin{itemize}
+  \item 时间线：1954 年 Devol 申请可编程转移装置专利；1961 年首台 Unimate 安装于通用汽车特伦顿压铸车间，承担炽热铸件取出与转送；后续示教再现机型在点焊、搬运工位推广。
+  \item 根因：压铸环境高温笨重、节拍重复，工装保证工件一致，机器只需复现固定循环；当时算力只支持轨迹存储回放，在线逆解与感知闭环进不了控制器。
+  \item 可迁移教训：新机器落地常靠把环境约束做到机器能承受的程度，而不是机构先变得通用；能力边界由当时计算条件反向约束，方案选型要与基础设施条件匹配。
+\end{itemize}
+
+\noindent\textbf{案例二：销孔装配与 RCC 被动柔顺补偿}
+\begin{itemize}
+  \item 时间线：1970 年代 Draper 实验室 Nevins、Whitney 等研究装配接触几何与公差；远心柔顺装置在同期发展，以弹性手腕补偿位姿偏差；主动力控路线随后在传感与算力提升下逐步推进。
+  \item 根因：位置偏差在接触中转成接触力与卡死，纯位置伺服无法处理；力传感器昂贵且噪声大，主动实时力控难以稳定，先用被动机械结构把高频小偏差补偿掉。
+  \item 可迁移教训：控制方案选择受传感与计算条件约束，被动结构简单可靠但参数固定，主动方案灵活但依赖回路可靠性；两类柔顺常结合使用，分工按频率与误差量级划分。
+\end{itemize}
+
+\noindent\textbf{案例三：四足平台公开巡检部署}
+\begin{itemize}
+  \item 时间线：腿足动力学与平衡控制研究在 1980–2000 年代持续推进；2010 年代高扭矩密度执行器、电池与算力提升支撑实体平台；2019–2020 年前后 Spot 等四足平台进入巡检、测绘试点部署，人形样机随后公开演示。
+  \item 根因：四足支撑多边形宽、平衡余量大于双足，适合先在低交互巡检场景验证机构与控制；足式问题仍是串联机构、接触动力学与平衡控制的延伸，未脱离既有运动学工具链。
+  \item 可迁移教训：平台形态落地顺序由稳定性余量与工程风险排序决定；公开演示与长时作业之间存在条件差距，能力结论要以现场运行记录为准，演示片段不替代工况数据。
+\end{itemize}

@@ -1,0 +1,218 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+本册用到的判别与估算口径如下，每条给适用条件、输入与边界代价。
+
+\noindent\textbf{一、闭环传递函数化简。}输入为前向通道 $G(s)$ 与反馈通道 $H(s)$，负反馈闭环 $T=G/(1+GH)$。适用条件是零初始条件的 LTI 单回路；边界是非线性、时变与多变量对象不能直接套用。代价是化简后中间信号与环节内饱和被抹平，排查问题需保留原图。
+
+\noindent\textbf{二、Routh–Hurwitz 稳定判定。}输入为实系数特征多项式，按阵列第一列符号变次数右半平面极点个数。适用连续时间 LTI 多项式；边界是含 $e^{-\tau s}$ 时延项、离散多项式不在此列。代价是只给稳定与否，不给裕度大小。
+
+\noindent\textbf{三、频域裕度估算。}输入为开环频响 $G(j\omega)H(j\omega)$，先找相角 $-180^{\circ}$ 频率算增益裕度，再找 $0\,\mathrm{dB}$ 频率算相角裕度。适用开环模型已知、测量频段覆盖增益降至零以下的情形；边界是非最小相位与时延会改变相角曲线，标称裕度不等于鲁棒余量。
+
+\noindent\textbf{四、能控能观秩判定。}输入为 $(A,B,C)$，构造 $\mathcal{C}$ 与 $\mathcal{O}$ 矩阵，满秩为能控、能观。适用线性时不变模型；边界是非线性、时变与采样周期过大的离散系统需另行条件。代价是秩满只证明存在性，不保证控制量在量程内可行。
+
+\noindent\textbf{五、二阶指标估算。}输入为自然频率 $\omega_n$ 与阻尼比 $\zeta$，超调 $\sigma\%=e^{-\zeta\pi/\sqrt{1-\zeta^2}}\times100\%$，$2\%$ 带调节时间 $t_s\approx4/(\zeta\omega_n)$。适用标准二阶欠阻尼对象；边界是高阶未建模动态在带宽之外可能偏离该估算。代价是指标只在标称模型内成立。
+
+\noindent\textbf{六、离散极点映射核算。}输入为连续极点 $s$ 与采样周期 $T$，离散极点 $z=e^{sT}$，稳定判据为 $|z|<1$。适用零阶保持、单速率采样；边界是多速率、事件触发与网络化时延需另建模型。代价是采样周期选择不当会使连续能控性在离散化后降秩。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+二阶标准系统 & $\omega_n=2\,\mathrm{rad/s}$，$\zeta=0.707$ & 部一第 8 章算例，超调约 $4.3\%$，$t_s\approx2.83\,\mathrm{s}$。\\
+三阶 Routh 算例 & $P(s)=s^3+2s^2+s+K$ & 稳定区间 $0<K<2$，$K=2$ 临界，部一第 3 章算例。\\
+三阶 Nyquist 算例 & $G=1/[s(s+1)(s+2)]$ & $\omega_{\mathrm{pc}}\approx1.41\,\mathrm{rad/s}$，$K_g\approx5.9$，PM 约 $54^{\circ}$。\\
+伺服电机算例 & $J=0.01$，$b=0.1$，$K=1.0$ & 闭环 $\omega_n=10\,\mathrm{rad/s}$，$\zeta=0.5$，部一第 2 章算例。\\
+机械系统算例 & $m=1$，$b=0.4$，$k=2$ & 极点 $-0.2\pm j1.40$，$\zeta\approx0.14$，部一第 5 章算例。\\
+Kalman 标量算例 & $Q=0.1$，$R=1.0$ & 稳态 $P\approx0.37$，$K\approx0.27$，部二第 4 章算例。\\
+Kalman 对照工况 & $Q=0.1$，$R=0.2$ & 重算 $P\approx0.22$，$K\approx0.52$，测量变准后增益增大。\\
+根轨迹算例 & $G=K/[s(s+2)]$ & 分离点 $s=-1$，$K=1$ 重极点，$K>1$ 极点沿 $-1$ 垂直线分离。\\
+采样映射算例 & $s=-2$，$T=0.1\,\mathrm{s}$ & $z=e^{-0.2}\approx0.819$，单位圆内，部二第 8 章算例。\\
+相角裕度经验口径 & $\mathrm{PM}\ 30^{\circ}\sim60^{\circ}$ & 工程整定常用范围，非稳定性数学边界。\\
+增益裕度经验口径 & $K_g\ge6\,\mathrm{dB}$ & 工程整定常用下限，标称模型内余量。\\
+PID 三档 & $K_p,K_i,K_d$ & 传递函数 $K_p+K_i/s+K_d s$，档位数按型别与指标选配。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1788 & 离心调速器用于蒸汽机 & 机械负反馈进入工业装置，转速偏差经飞锤开度回送汽阀。\\
+1868 & Maxwell《论调速器》 & 反馈机构写成微分方程，稳定性成为可由系数裁定的问题。\\
+1877–1895 & Routh 与 Hurwitz 代数判据 & 高阶多项式稳定条件获得一般解法，无需解出根。\\
+1927 & Black 负反馈放大器 & 反馈用于换取放大器线性与增益稳定，振荡质疑推动判据研究。\\
+1932 & Nyquist 稳定性判据 & 频响曲线绕数裁定闭环稳定，频域设计框架成型。\\
+1942 & Ziegler–Nichols 整定法 & PID 参数现场整定有了经验口径，临界比例法进入工程。\\
+1948 & Wiener《控制论》 & 反馈与通信跨学科定型，控制、动物与机器纳入共同词汇。\\
+1956 & Evans 根轨迹方法 & 极点随增益移动的图解规则成为常规设计工具。\\
+1960 & Kalman 滤波与状态空间 & 状态向量、能控能观与递推估计进入现代控制框架。\\
+1971 & Luenberger 观测器整理 & 不可测状态可由输出重构，估计端与控制端分离配置。\\
+1975–1980 & 鲁棒控制研究起步 & 模型不确定下的稳定保持成为独立问题，多变量裕度展开。\\
+1981 & Zames $H_\infty$ 框架 & 最优灵敏度按范数表述，鲁棒设计获得统一最优口径。\\
+1990 年代至今 & 数字控制与嵌入式实现 & 采样、量化与时延在控制器实现中显式建模，方法沿公开架构演进。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+% 注意：本附录恰 19 条（19 章各选一题），verify 按章数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：开环指令单向作用于对象，闭环按 $e=r-y$ 偏差回授校正；负反馈抵消偏离，正反馈加强偏离。
+  \item 第 2 章选题：传递函数 $G(s)=Y(s)/U(s)$ 为零初值比值；负反馈闭环 $T=G/(1+GH)$，闭环极点来自特征多项式 $1+GH=0$。
+  \item 第 3 章选题：稳定由极点实部裁定；$s^3+2s^2+s+K$ 的 Routh 阵列给出稳定区间 $0<K<2$，第一列全正即左半平面。
+  \item 第 4 章选题：Nyquist 判据 $Z=N+P$；相角裕度为 $0\,\mathrm{dB}$ 频率上 $180^{\circ}+\arg GH$，增益裕度为相角 $-180^{\circ}$ 频率上增益倒数。
+  \item 第 5 章选题：状态方程 $\dot x=Ax+Bu$、输出 $y=Cx+Du$；传递函数 $G(s)=C(sI-A)^{-1}B+D$，$A$ 的特征值即极点。
+  \item 第 6 章选题：能控充要条件 $\operatorname{rank}[B,AB,\dots,A^{n-1}B]=n$，能观由对偶矩阵满秩判定；秩满是结构存在性，不保证量程内可行。
+  \item 第 7 章选题：PID 律 $u=K_p e+K_i\!\int e\,d\tau+K_d\dot e$，传递函数 $K_p+K_i/s+K_d s$；积分消静差，微分补阻尼但放大噪声。
+  \item 第 8 章选题：标准二阶超调 $e^{-\zeta\pi/\sqrt{1-\zeta^2}}\times100\%$，$2\%$ 带 $t_s\approx4/(\zeta\omega_n)$；$S+T=1$ 限制频段折中。
+  \item 第 9 章选题：飞锤回路是纯机械负反馈；Maxwell 1868 年把机构写成微分方程，高阶稳定条件后由 Routh、Hurwitz 补齐。
+  \item 第 10 章选题：反馈放大器用增益换稳定度；Nyquist 1932 年按绕数裁定自激，高频寄生相移是主要失稳源。
+  \item 第 11 章选题：控制论跨学科框架区分工程可计算部分与其他领域分析视角；工程结论须有模型、指标与可核验证据，类比不能外推。
+  \item 第 12 章选题：Kalman 滤波按预测加校正递推，增益 $K=PC^{\mathsf T}(CPC^{\mathsf T}+R)^{-1}$；滤波与控制分工，估计状态反馈可分离设计。
+  \item 第 13 章选题：对偶系统 $(A^{\mathsf T},C^{\mathsf T},B^{\mathsf T})$；最小实现充要条件为能控且能观，极点配置以能控为前提，观测器以能观为前提。
+  \item 第 14 章选题：根轨迹从开环极点出发终止于零点或无穷远；相角条件定轨迹，幅值条件反推增益，虚轴交点对应临界增益。
+  \item 第 15 章选题：超前 $p>z$ 补相角提阻尼，滞后 $z>p$ 压高频改精度；两端缺口用滞后—超前组合，代价分别是噪声与响应变慢。
+  \item 第 16 章选题：z 变换 $X(z)=\sum x_k z^{-k}$，极点映射 $z=e^{sT}$；离散稳定要求极点在单位圆内，采样过大会使能控性降秩。
+  \item 第 17 章选题：不确定分参数、未建模动态、扰动与噪声；小增益条件 $\|\Delta\|_\infty\|T\|_\infty<1$ 为鲁棒稳定充分条件，偏保守。
+  \item 第 18 章选题：$H_\infty$ 框架在镇定控制器中最小化加权灵敏度范数；$S$ 抑扰动、$T$ 抑噪声摄动，前提是对象 LTI 且摄动有界。
+  \item 第 19 章选题：本册结论限于 LTI 可建模对象；非线性、自适应与多变量为相邻分支，学习类控制结论以评审与运行记录为准。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item J. C. Maxwell, \textit{On Governors}, Proceedings of the Royal Society of London, 16 (1868), 270–283.
+  \item H. Nyquist, \textit{Regeneration Theory}, Bell System Technical Journal, 11 (1932), 126–147.
+  \item N. Wiener, \textit{Cybernetics: or Control and Communication in the Animal and the Machine}, MIT Press / Hermann, 1948.
+  \item R. E. Kalman, \textit{A New Approach to Linear Filtering and Prediction Problems}, Journal of Basic Engineering, 82 (1960), 35–45.
+  \item G. Zames, \textit{Feedback and Optimal Sensitivity: Model Reference Transformations, Multiplicative Seminorms, and Approximate Inverses}, IEEE Transactions on Automatic Control, 26 (1981), 301–320.
+\end{itemize}
+
+\noindent\textbf{二、综述与专著}
+\begin{itemize}
+  \item H. W. Bode, \textit{Network Analysis and Feedback Amplifier Design}, Van Nostrand, 1945.
+  \item M. G. Safonov, \textit{Stability and Robustness of Multivariable Feedback Systems}, MIT Press, 1980.
+  \item G. C. Goodwin, K. S. Sin, \textit{Adaptive Filtering, Prediction and Control}, Prentice-Hall, 1984.
+  \item K. J. Åström, R. M. Murray, \textit{Feedback Systems: An Introduction for Scientists and Engineers}, Princeton University Press, 2008.
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item G. F. Franklin, J. D. Powell, A. Emami-Naeini, \textit{Feedback Control of Dynamic Systems}, 7th ed., Pearson, 2014.
+  \item K. Ogata, \textit{Modern Control Engineering}, 5th ed., Prentice-Hall, 2010.
+  \item K. Zhou, J. C. Doyle, K. Glover, \textit{Robust and Optimal Control}, Prentice-Hall, 1996.
+  \item B. C. Kuo, F. Golnaraghi, \textit{Automatic Control Systems}, 8th ed., Wiley, 2003.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$G(s)$ & 对象或前向通道传递函数，部一第 2 章。\\
+$H(s)$ & 反馈通道传递函数，部一第 1 章。\\
+$T(s)$ & 闭环传递函数，部一第 1 章。\\
+$e=r-y$ & 偏差，给定值减测量输出，部一第 1 章。\\
+$A,B,C,D$ & 状态空间矩阵，部一第 5 章。\\
+$\mathcal{C}$ & 能控性矩阵，部一第 6 章。\\
+$\mathcal{O}$ & 能观性矩阵，部一第 6 章。\\
+$K_p,K_i,K_d$ & PID 比例、积分、微分增益，部一第 7 章。\\
+$S(s)$ & 灵敏度函数，部一第 8 章。\\
+$T(s)$（补灵敏度） & 补灵敏度函数，$S+T=1$，部一第 8 章。\\
+$\omega_n$ & 二阶自然频率，部一第 8 章。\\
+$\zeta$ & 阻尼比，部一第 8 章。\\
+$K_g$ & 增益裕度倍数，部一第 4 章。\\
+$\mathrm{PM}$ & 相角裕度，部一第 4 章。\\
+$z$ & z 变换复变量，部二第 8 章。\\
+$T$（采样周期） & 两次采样间隔，部二第 8 章。\\
+$Q,R$ & 过程噪声与测量噪声协方差，部二第 4 章。\\
+$H_\infty$ & 按频率最大幅值取范数的鲁棒设计口径，部二第 10 章。\\
+LTI & 线性时不变，部一第 2 章。\\
+MIMO & 多输入多输出，部一第 5 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：早期调速器振荡与反馈极性配合}
+\begin{itemize}
+  \item 时间线：18 世纪末离心飞锤调速器配套蒸汽机投入使用；19 世纪工厂与船舶工况下反复出现转速摆动与飞车事故；1868 年 Maxwell 把机构写成微分方程提出稳定性条件；1877–1895 年 Routh、Hurwitz 给出代数判据。
+  \item 根因：直接原因是摩擦、飞锤惯性与连杆滞后配合不当，反馈路径上的相角滞后把摆动放大；结构性原因是当时缺少按系数判定稳定的工具，事故只能靠现场经验逐个调整。
+  \item 可迁移教训：反馈回路失稳常败在滞后与参数配合，而非执行力度不足；增大联动强度在失稳工况下可能适得其反，稳定性需要可计算判据支撑。
+\end{itemize}
+
+\noindent\textbf{案例二：反馈放大器自激与 Nyquist 频域判据}
+\begin{itemize}
+  \item 时间线：1927 年 Black 提出负反馈放大器以改善多级放大的漂移与失真；放大回路在高频段出现自激振荡；1932 年 Nyquist 发表按频响曲线包围 $-1$ 点次数判定稳定的方法；Bode 随后整理幅相分开的设计流程。
+  \item 根因：直接原因是真空管与线路寄生参数在高频引入附加相移，增益尚未降到单位以下相角已达临界；结构性原因是缺少预先判断自激的手段，设计依赖改网络、听振荡的试凑过程。
+  \item 可迁移教训：标称频段的稳定不能代替高频校核，测量必须覆盖增益降至零以下的范围；裕度不足时应重塑幅相曲线，而不是继续加深反馈。
+\end{itemize}
+
+\noindent\textbf{案例三：Kalman 滤波在状态估计中的模型依赖}
+\begin{itemize}
+  \item 时间线：1960 年 Kalman 给出线性递推滤波与预测方法；同期航天导航与状态估计需求推动其在多变量动态中应用；1961 年 Kalman–Bucy 给出连续时间版本；后续观测器结构由 Luenberger 在 1971 年前后系统化。
+  \item 根因：直接原因是测量带噪、内部状态不可全测，需要在预测与测量之间按不确定度加权；结构性原因是滤波结论依赖模型与噪声统计，模型失配或状态不可辨识时，估计偏差会系统性累积。
+  \item 可迁移教训：估计精度不只取决于传感器，还受模型精度、噪声统计与能观性约束；滤波器不是自动消噪装置，模型辨识与残差监控是长期运行的必要环节。
+\end{itemize}

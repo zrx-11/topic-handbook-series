@@ -614,5 +614,47 @@
     "slug": "proganalysis-book",
     "file": "proganalysis-book.pdf",
     "group": "new"
+  },
+  {
+    "order": "83",
+    "name": "半导体器件",
+    "slug": "semidevice-book",
+    "file": "semidevice-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "84",
+    "name": "控制论",
+    "slug": "cybernetics-book",
+    "file": "cybernetics-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "85",
+    "name": "机器人学",
+    "slug": "robotics-book",
+    "file": "robotics-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "86",
+    "name": "分析化学",
+    "slug": "analchem-book",
+    "file": "analchem-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "87",
+    "name": "遗传学",
+    "slug": "genetics-book",
+    "file": "genetics-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "88",
+    "name": "微生物学",
+    "slug": "microbio-book",
+    "file": "microbio-book.pdf",
+    "group": "new"
   }
 ]
