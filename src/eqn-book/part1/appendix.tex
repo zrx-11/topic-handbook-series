@@ -1,0 +1,237 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+方程 & equation & 含未知量的等式，解是使等式成立的取值。\\
+恒等式 & identity & 对所有取值都成立的等式。\\
+解集 & solution set & 全部解构成的集合。\\
+约束 & constraint & 方程或不等式给出的限制。\\
+自由度 & degree of freedom & 约束之外还能自由变动的维数。\\
+适定 & well-posed & 解存在、唯一且连续依赖数据。\\
+欠定 & underdetermined & 约束少于未知量，解集维数为正。\\
+超定 & overdetermined & 约束多于未知量，一般无解。\\
+最小二乘 & least squares & 使残差平方和最小的近似解。\\
+残差 & residual & 把候选解代入后剩下的差。\\
+正则化 & regularization & 加惩罚项挑出唯一且稳定的解。\\
+条件数 & condition number & 数据扰动放大到解的倍率上界。\\
+消元 & elimination & 用方程相减把未知量逐个消去。\\
+行阶梯形 & row echelon form & 消元后的上三角结构。\\
+主元 & pivot & 消元时选作基准的非零元。\\
+秩 & rank & 线性无关的行数，等于独立约束数。\\
+零空间 & null space & 被矩阵映到零的向量集合。\\
+特征值 & eigenvalue & 使矩阵作用等于数乘的标量。\\
+多项式 & polynomial & 系数与整数次幂的有限和。\\
+次数 & degree & 最高非零项的幂次。\\
+根 & root & 使多项式取零的取值。\\
+重根 & multiple root & 因式分解中幂次大于一的根。\\
+判别式 & discriminant & 判定根的重数与实复性的量。\\
+伽罗瓦群 & Galois group & 保持有理关系不变的根的置换群。\\
+可解群 & solvable group & 有正规列且商群皆交换的群。\\
+域扩张 & field extension & 把系数域添上新元素后得到的大域。\\
+根式可解 & solvable by radicals & 解可由四则与开方表出。\\
+阿贝尔-鲁菲尼定理 & Abel–Ruffini theorem & 五次及以上一般方程无根式解。\\
+常微分方程 & ordinary differential equation & 只含一个自变量的导数关系。\\
+初值问题 & initial value problem & 给定初值求满足方程的轨道。\\
+利普希茨条件 & Lipschitz condition & 右端关于未知量变化有线性上界。\\
+存在唯一性 & existence and uniqueness & 初值问题在局部有且只有一个解。\\
+延拓 & continuation & 把局部解向两侧延伸至边界。\\
+爆破 & blow-up & 解在有限时刻趋于无穷。\\
+流 & flow & 把初值映到时刻 t 的解的映射。\\
+相空间 & phase space & 由未知量及其导数张成的空间。\\
+平衡点 & equilibrium & 导数恒为零的状态。\\
+稳定性 & stability & 初值小扰动是否使轨道保持接近。\\
+偏微分方程 & partial differential equation & 含多个自变量偏导的关系。\\
+阶 & order & 方程中出现的最高导数阶数。\\
+线性 & linear & 未知量及其导数只以一次方出现。\\
+齐次 & homogeneous & 右端为零或各项同次。\\
+叠加原理 & superposition & 线性齐次方程的解可相加。\\
+特征线 & characteristic & 信息沿其传播的曲线。\\
+弱解 & weak solution & 只在积分意义下满足方程的解。\\
+检验函数 & test function & 用来把导数转移到其上的光滑函数。\\
+索伯列夫空间 & Sobolev space & 函数及其弱导数可积的空间。\\
+变分形式 & variational formulation & 把方程写成对一切检验函数成立。\\
+能量泛函 & energy functional & 变分问题中被极小化的泛函。\\
+欧拉-拉格朗日方程 & Euler–Lagrange equation & 泛函极值的必要条件。\\
+狄利克雷条件 & Dirichlet condition & 在边界上给定函数值。\\
+诺伊曼条件 & Neumann condition & 在边界上给定法向导数。\\
+存在性 & existence & 至少有一个解。\\
+唯一性 & uniqueness & 解至多有一个。\\
+构造性 & constructive & 给出能算出解的算法。\\
+判定问题 & decision problem & 判定有无解而非求出解。\\
+丢番图方程 & Diophantine equation & 只求整数或有理数解的方程。\\
+不可判定 & undecidable & 不存在对全部输入停机的算法。\\
+正则性 & regularity & 解具有的光滑程度。\\
+奇点 & singularity & 解或其导数失去光滑的点。\\
+守恒量 & conserved quantity & 沿轨道不变的量的组合。\\
+对称性 & symmetry & 使作用量不变的变换。\\
+诺特定理 & Noether's theorem & 连续对称对应守恒量。\\
+可积系统 & integrable system & 有足够多独立守恒量的系统。\\
+孤子 & soliton & 碰撞后保持形状的孤立波。\\
+逆散射变换 & inverse scattering transform & 用散射数据演化求解非线性方程。\\
+刚性方程 & stiff equation & 时间尺度相差极大的方程。\\
+显式格式 & explicit scheme & 新值由旧值直接算出。\\
+隐式格式 & implicit scheme & 新值需解方程才能得到。\\
+稳定域 & stability region & 步长使误差不放大的区域。\\
+截断误差 & truncation error & 用离散格式代替导数产生的误差。\\
+收敛阶 & order of convergence & 误差随步长下降的幂次。\\
+有限元 & finite element & 在单元上用分片多项式近似的离散方法。\\
+弱形式 & weak form & 把方程两边乘检验函数后积分的形式。\\
+刚度矩阵 & stiffness matrix & 有限元线性方程组的系数矩阵。\\
+伽辽金方法 & Galerkin method & 取检验函数与基函数同空间。\\
+后验估计 & a posteriori estimate & 用已算出的解估计误差。\\
+自适应网格 & adaptive mesh & 按误差指标局部加密的网格。\\
+符号计算 & symbolic computation & 以表达式为对象保持精确的运算。\\
+表达式膨胀 & expression swell & 中间结果规模爆炸增长。\\
+格罗布纳基 & Gröbner basis & 多项式理想的标准生成元。\\
+混沌 & chaos & 有界轨道对初值敏感依赖。\\
+李雅普诺夫指数 & Lyapunov exponent & 邻近轨道分离的指数速率。\\
+吸引子 & attractor & 长期轨道的闭包集合。\\
+预测时域 & predictability horizon & 误差增长到容忍值之前的时间。\\
+\end{longtable}
+}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.4cm}p{11.4cm}@{}}
+\caption{核心公式}\label{tab:formB}\\
+\toprule
+\theadrow
+\textbf{名称} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{名称} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+线性方程组 & $Ax=b$，$A\in\mathbb R^{m\times n}$\\
+解集结构 & $x=x_p+N(A)$，$N(A)$ 为齐次解空间\\
+最小二乘 & $\hat x=(A^\top A)^{-1}A^\top b$\\
+岭回归 & $\hat x=(A^\top A+\lambda I)^{-1}A^\top b$\\
+二次求根 & $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$\\
+三次方程 & $x=\sqrt[3]{-q/2+\sqrt\Delta}+\sqrt[3]{-q/2-\sqrt\Delta}$\\
+判别式 & $\Delta=(q/2)^2+(p/3)^3$\\
+韦达定理 & $\sum x_i=-a_{n-1}/a_n$，$\prod x_i=(-1)^n a_0/a_n$\\
+可解群判据 & $G^{(k)}=\{e\}$ 对某个 $k$ 成立\\
+初值问题 & $y'=f(t,y)$，$y(t_0)=y_0$\\
+利普希茨估计 & $\|y(t)-\tilde y(t)\|\le e^{L(t-t_0)}\|y_0-\tilde y_0\|$\\
+守恒律 & $\partial_t u+\partial_x f(u)=0$\\
+弱形式 & $\int u\,\partial_t\varphi+\int f(u)\,\partial_x\varphi=0$\\
+泊松方程 & $-\Delta u=f$\\
+能量范数 & $\|u\|_a^2=a(u,u)$\\
+Céa 引理 & $\|u-u_h\|_a\le\frac{M}{\alpha}\inf_{v_h}\|u-v_h\|_a$\\
+欧拉-拉格朗日 & $\frac{d}{dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=0$\\
+诺特荷 & $Q=\frac{\partial L}{\partial\dot q}\delta q$\\
+KdV 方程 & $u_t+6uu_x+u_{xxx}=0$\\
+四阶 RK & $y_{n+1}=y_n+\frac h6(k_1+2k_2+2k_3+k_4)$\\
+洛伦兹系统 & $\dot x=\sigma(y-x)$，$\dot y=x(\rho-z)-y$，$\dot z=xy-\beta z$\\
+预测时域 & $T\approx\ln(1/\delta)/\lambda$\\
+PINN 损失 & $\mathcal L=\|\mathcal N[u_\theta]\|^2+\|u_\theta-g\|^2_{\partial}$\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{9.2cm}p{4.55cm}@{}}
+\caption{方程理论大事年表（约前 1800–2021）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+约前 1800 & 巴比伦泥板给出二次方程解法 & 配方与倒数表并用\\
+约 820 & 花拉子米《代数学》 & 把复原与配平写成程序\\
+1545 & Cardano《大术》发表三次解法 & 负数与虚根进入运算\\
+1545 & Ferrari 给出四次解法 & 降次到三次\\
+1637 & Descartes《几何学》 & 符号代数与解析几何合流\\
+1799 & Gauss 证明代数基本定理 & 复根个数等于次数\\
+1824 & Abel 证明五次不可根式解 & 从求解转向不可能性\\
+1830 & Galois 手稿写入群与域扩张 & 可解性化为群论\\
+1841 & Liouville 建立分数阶导数 & 微分算子推广\\
+1870 & Jordan 整理伽罗瓦理论 & 群论进入教科书\\
+1885 & Poincaré 研究三体问题 & 定性理论与周期轨道\\
+1895 & Runge 给出二阶数值格式 & 数值求解起步\\
+1895 & Korteweg 与 de Vries 写下 KdV & 非线性色散波\\
+1900 & Hilbert 提出 23 个问题 & 判定与正则性成为议题\\
+1901 & Kutta 给出四阶格式 & 经典 RK 成形\\
+1907 & Fredholm 积分方程理论 & 算子观点进入方程\\
+1918 & Noether 证明对称与守恒的对应 & 守恒量的来源被说清\\
+1927 & 变分原理用于量子力学 & 特征值问题\\
+1943 & Courant 用三角分片解扭转 & 有限元先声\\
+1955 & Lax–Milgram 定理 & 弱解的抽象存在性\\
+1960 & Clough 使用 finite element 一词 & 工程方法定名\\
+1963 & Lorenz 发现敏感依赖 & 混沌进入方程研究\\
+1965 & Zabusky 与 Kruskal 观察到孤子 & 非线性稳定结构\\
+1967 & Gardner 等给出逆散射 & 可积系统的方法\\
+1968 & De Giorgi 给出正则性反例 & 高维极小解可不连续\\
+1970 & Matiyasevich 解决第 10 问题 & 判定不可解\\
+1971 & Gear 系统整理刚性方法 & BDF 普及\\
+1980s & 辛与保结构积分兴起 & 长期定性正确\\
+1988 & Mathematica 1.0 发布 & 符号计算普及\\
+2019 & Raissi 等发表 PINN & 网络表示解\\
+2020 & 神经算子两支并起 & 学参数到解的映射\\
+2021 & Fourier 神经算子与 DeepONet & 算子学习成形\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「方程无解就是算错了」。无解是解集为空这一确定结论，与计算错误无关。
+  \item 「方程个数多于未知量必然无解」。相容的超定组仍有解，只是解集非满维。
+  \item 「消元会改变解集」。初等行变换保持解集，选主元不当才会引入数值假象。
+  \item 「秩等于行数」。秩等于线性无关行数，与行数未必相等。
+  \item 「特征值只对可对角化矩阵有定义」。特征多项式对任意方阵都有根。
+  \item 「判别式为零说明没有实根」。它说明有重根，实根个数另有判据。
+  \item 「五次方程不能解」。不可根式解不等于不可求数值解。
+  \item 「伽罗瓦群越大越好解」。群越小越容易可解，不可解群才挡住根式。
+  \item 「初值问题总有唯一解」。右端不满足利普希茨条件时可以多解或无解。
+  \item 「解存在就能一直延拓」。有限时刻可以爆破。
+  \item 「弱解就是不严格的解」。弱解有独立的定义与唯一性理论。
+  \item 「强解与弱解总是一回事」。光滑度足够时重合，否则只有弱解存在。
+  \item 「守恒量越多越好算」。独立守恒量不足以保证可积，超过所需也可能无结构。
+  \item 「对称性必然给守恒量」。需要连续对称与变分结构，离散对称给选择定则。
+  \item 「孤子靠线性叠加」。它是非线性与色散的平衡，叠加会散开。
+  \item 「混沌系统不能算」。短期轨道可算准，不可预测的是长期。
+  \item 「步长越小越精确」。低于舍入水平后误差上升。
+  \item 「高阶格式总是更优」。每步更贵，稳定域可能更小。
+  \item 「网格越细有限元越准」。条件数恶化，收敛阶受光滑度限制。
+  \item 「神经网络求解已可替代传统方法」。工业可靠性与误差界属未评审。
+\end{enumerate}
+
+\needspace{15\baselineskip}

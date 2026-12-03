@@ -1,0 +1,74 @@
+\chapter{1990s：稀疏矩阵与迭代法}
+\markboth{第 7 章\quad 1990s：稀疏矩阵与迭代法}{第 7 章\quad 1990s：稀疏矩阵与迭代法}
+
+大规模问题的矩阵几乎都是稀疏的：有限元、网络、图像。存成稠密矩阵既装不下也算不动，稀疏表示与迭代法成为主线。
+
+\section{稀疏存储}
+
+\textbf{压缩稀疏行}（compressed sparse row）用三个数组存非零元：值、列号、行起始。存储量与非零元数成正比。
+
+代价是随机访问变慢，算法必须按行遍历重写。
+
+\section{Krylov 方法}
+
+\textbf{Krylov 子空间方法}只用矩阵向量乘构造子空间，CG、GMRES、BiCGSTAB 是主力。代价每步 $O(nnz)$，收敛依赖条件数。
+
+预条件是成败关键：不完全分解、代数多重网格把迭代次数从千级降到十级。
+
+\begin{keypoint}
+\kp{稀疏与迭代是规模的门槛}
+\textbf{稀疏存储与非零元数成正比}，否则内存放不下。
+\textbf{随机访问变慢是代价}，算法需按行重写。
+\textbf{Krylov 方法只需矩阵向量乘}，适合无矩阵实现。
+\textbf{收敛依赖条件数}，预条件改变收敛速度。
+\textbf{多重网格可把迭代降到十级}，是规模问题的关键。
+\end{keypoint}
+
+\section{算例：三维 Poisson 的规模}
+
+$100^3$ 网格的 Poisson 方程有 $10^6$ 未知量，稀疏矩阵非零元约 $7\times10^6$。稠密存储需 $8\times10^{12}$ 字节，稀疏只需约 $10^8$ 字节。CG 无预条件需约 $10^3$ 步，代数多重网格降到约 10 步。
+
+\section{深入：无矩阵方法}
+
+有些问题不显式存矩阵，只提供「乘一个向量」的函数。Krylov 方法天然适配，有限元与快速多极子都走这条路。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1970s。}稀疏直接法（如 SPARSPAK）在结构工程中成熟。
+
+\noindent\textbf{二、1986 年。}Saad 与 Schultz 提出 GMRES，成为非对称问题的标准。
+
+\noindent\textbf{三、1990s。}代数多重网格商业化，成为大规模求解的默认预条件。
+
+\section{格局判断}
+
+本书判断：稀疏与迭代把可解规模推高了四到五个量级，代价是算法与数据结构深度耦合。这解释了为何数值软件难以跨领域复用：矩阵的形状决定了实现的形状。
+
+\noindent\textbf{一、「稀疏只是省内存」。}它还改变了算法与访问模式。
+
+\noindent\textbf{二、「迭代法不如直接法准」。}可按残差控制精度。
+
+\noindent\textbf{三、「预条件只是加速」。}它常决定能否收敛。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说明 CSR 的三个数组。
+  \item 估算 100³ 网格的存储量。
+  \item 解释 Krylov 方法的基本操作。
+  \item 比较 CG 与 GMRES 的适用条件。
+  \item 讨论无矩阵方法的优点。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+7.1稀疏存储 & 部一 3.2迭代法 & 迭代的基本框架 \\
+7.2Krylov 方法 & 部一 5.1幂法 & 子空间迭代的思路 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

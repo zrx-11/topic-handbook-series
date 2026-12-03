@@ -1,0 +1,69 @@
+\chapter{容斥与筛法}
+
+容斥处理「至少一个」的并集计数：先加各集合，再减两两交，再加三三交。符号交替，直到全交。
+
+本章讲容斥原理、错排与筛法；重点是「交集好不好算」。
+
+\section{容斥原理}
+
+$|A_1\cup\cdots\cup A_n|=\sum|A_i|-\sum|A_i\cap A_j|+\cdots$。证明用指示函数：每个元素被计入的次数等于 $1-(1-1)^n$。
+
+容斥的代价是 $2^n$ 项；交集有结构时才能化简。
+
+\section{错排}
+
+$n$ 个元素的错排数 $D_n=n!\sum_{k=0}^n(-1)^k/k!$。用容斥：至少一个固定的并集。
+
+$D_n$ 最接近 $n!/e$；$n\ge1$ 时 $D_n=\lfloor n!/e+1/2\rfloor$。
+
+\section{筛法与素数计数}
+
+埃拉托色尼筛用素数倍数筛掉合数；容斥给出 Brun 筛的上界。
+
+筛法的奇偶性障碍：无法区分素因子个数，这是孪生素数问题的难点。
+
+\begin{keypoint}
+\textbf{容斥：加单集、减交集、加三交，符号交替}。
+\textbf{容斥项数 $2^n$，交集有结构才可用}。
+\textbf{错排 $D_n\approx n!/e$}。
+\textbf{筛法是容斥的算法化}。
+\textbf{奇偶性障碍限制筛法}。
+\end{keypoint}
+
+\section{算例：$n=3$ 的错排}
+错排指每个元素都不在原位。$D_3=3!(1-1+1/2-1/6)=2$。
+
+枚举：$(231),(312)$ 两个。容斥：减一个固定（3 种），加两个固定（3 种），减三个固定（1 种）。
+
+\section{深入：容斥的代价}
+$n$ 大时 $2^n$ 项不可行；实际用生成函数、递推或概率方法替代。
+
+容斥不是「精确计数的万能公式」，而是「交集可算时的组织方式」。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}容斥只用于两个集合\quad \textbf{校正：}可以推广到 $n$ 个，符号交替。
+\item \textbf{误解：}错排等于 $n!/e$\quad \textbf{校正：}是近似，整数要取整。
+\item \textbf{误解：}筛法只用于素数\quad \textbf{校正：}也用于计数与概率上界。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item $|A\cup B|$ 的公式？\\ \textit{提示：}$|A|+|B|-|A\cap B|$。
+\item $D_4$ 是多少？\\ \textit{提示：}$9$。
+\item 容斥的指示函数证明思路？\\ \textit{提示：}每个元素被计入 $1-(1-1)^n$ 次。
+\item 筛法的主要障碍？\\ \textit{提示：}奇偶性。
+\item $D_n$ 的近似？\\ \textit{提示：}$n!/e$。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+3.1容斥 & 1.1加法原理 & 容斥是加法原理的修正。 \\
+3.2错排 & 2.1排列 & 错排是排列的限制。 \\
+3.3筛法 & 18.1筛法 & 本章给组合版本，部二给数论版本。 \\
+\bottomrule
+\end{tabular}
+\end{center}

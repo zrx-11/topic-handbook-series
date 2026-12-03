@@ -1,0 +1,78 @@
+\chapter{1987：Lamport 的逻辑时钟}
+\markboth{第 3 章\quad 1987：Lamport 的逻辑时钟}{第 3 章\quad 1987：Lamport 的逻辑时钟}
+
+物理时钟不可靠，Lamport 用一个整数给事件排序：不追求「几点」，只追求「先后」。
+
+\section{时钟的构造}
+
+每个进程维护计数器，本地事件递增，发消息附上计数，收消息取两者最大值加一。由此得到偏序的数值化。
+
+\section{它能与不能}
+
+能：若 $a$ 因果先于 $b$，则 $C(a)<C(b)$。不能：$C(a)<C(b)$ 不蕴含因果，可能只是并发。
+
+这一单向性常被误用，导致「时间戳大就是后发生」的错误判断。
+
+\section{后续}
+
+向量时钟补上并发判定，混合逻辑时钟把物理时间接回来。三者构成一条清晰的演进线。
+
+\begin{keypoint}
+\kp{逻辑时钟只保一个方向}
+\textbf{计数器随事件递增}，本地与收消息都更新。
+\textbf{因果先于则数值小}，这是唯一保证。
+\textbf{数值小不蕴含因果}，并发会误判。
+\textbf{误用导致错误排序}，工程上常见。
+\textbf{向量时钟与 HLC 是补丁}，分别补并发与物理时间。
+\end{keypoint}
+
+\section{算例：一次误判}
+
+进程 A 的时钟为 5，进程 B 的为 3。二者并发，但按数值会认为 A 在后。若据此覆盖 B 的写，就丢失了 B 的更新。
+
+\section{深入：为什么这个结论重要}
+
+它把「分布式系统无法获得全局时间」从工程抱怨变成了定理式结论。此后的排序机制都在它的框架内做补丁，而不是绕开它。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1978 年。}Lamport《Time, Clocks, and the Ordering of Events in a Distributed System》发表。
+
+\noindent\textbf{二、1988 年。}向量时钟被独立提出，用于并发检测。
+
+\noindent\textbf{三、2014 年。}HLC 论文把物理与逻辑时钟结合。
+
+\section{格局判断}
+
+本书判断：Lamport 时钟的价值不在实用，而在给出「顺序可以不带时间」这一范式。代价是这个范式太简洁，常被当成全序工具误用。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「逻辑时钟能给全序」。}只给偏序。
+
+\noindent\textbf{二、「时间戳大就是后发生」。}并发会打破。
+
+\noindent\textbf{三、「物理时钟没用」。}HLC 把它接了回来。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出 Lamport 时钟的更新规则。
+  \item 证明因果蕴含数值序。
+  \item 举一个数值序不蕴含因果的例子。
+  \item 说明向量时钟补了什么。
+  \item 解释 HLC 的折中。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+3.1时钟的构造 & 部一 2.2逻辑时钟 & 更新规则 \ \\
+3.2它能与不能 & 部一 2.1因果与并发 & 偏序概念 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

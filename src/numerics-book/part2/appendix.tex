@@ -1,0 +1,178 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\section{怎么估一个数值结果的可靠位数}
+
+先估条件数，再用「有效位数约 $16-\log_{10}\kappa$」。这一步只给量级，精确估计需后向误差分析。
+
+\section{怎么在直接法与迭代法之间选}
+
+看规模与稀疏性：中小规模稠密用分解，大规模稀疏用 Krylov 加预条件。两者可混用，如稀疏直接法做预条件。
+
+\section{怎么判断格式是否稳定}
+
+做线性测试方程，画出稳定域；再看非线性问题的守恒与耗散。稳定域只对线性问题严格成立。
+
+\section{怎么选插值还是逼近}
+
+数据无噪声用插值，有噪声用逼近；高次多项式慎用，优先分段低次或切比雪夫节点。
+
+\section{怎么记录一次数值实验}
+
+记录五项：问题与规模、算法与参数、精度与硬件、误差度量、收敛判据。缺一项，结果不可复现。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{4.6cm}p{3.6cm}p{7.55cm}@{}}
+\caption{常用参数与典型取值}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{项目} & \textbf{典型值} & \textbf{说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{项目} & \textbf{典型值} & \textbf{说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+双精度机器精度 & $2.2\times10^{-16}$ & 53 位有效位\\
+单精度机器精度 & $1.2\times10^{-7}$ & 24 位有效位\\
+Hilbert 矩阵 $n=10$ & $\kappa\approx1.6\times10^{13}$ & 病态示例\\
+LU 运算量 & $2n^3/3$ & 稠密方阵\\
+CG 迭代数 & 约 $\sqrt\kappa/2$ & 无预条件\\
+岭参数 $\lambda$ & $10^{-6}$–$10^{2}$ & 交叉验证选取\\
+FFT 加速比 & $n/\log_2 n$ & $n=10^6$ 时约 $5\times10^4$\\
+三次样条误差 & $O(h^4)$ & 二阶连续\\
+三级 BLAS 吞吐 & 约 50 GFLOPS & 现代 CPU 单核\\
+A100 双精度 & 约 19 TFLOPS & 规格值\\
+bfloat16 张量核 & 约 312 TFLOPS & 规格值\\
+CG 无预条件（三维 Poisson） & 约 $10^3$ 步 & 多重网格约 10 步\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{3.0cm}p{5.2cm}p{7.55cm}@{}}
+\caption{方法与谱系}\label{tab:geneG}\\
+\toprule
+\theadrow
+\textbf{谱系} & \textbf{代表} & \textbf{留下的东西}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{谱系} & \textbf{代表} & \textbf{留下的东西}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+误差分析 & Wilkinson、Golub & 后向误差与稳定性\\
+直接法 & Gauss、Householder & 消元、QR、主元策略\\
+迭代法 & Jacobi、Hestenes、Saad & Krylov 与预条件\\
+快速变换 & Cooley、Tukey & FFT 与分治\\
+软件化 & Dongarra 等 & BLAS、LAPACK、基准\\
+稀疏计算 & Duff、Saad & CSR 与多重网格\\
+并行 & MPI 与 PETSc 社区 & 强扩展与弱扩展\\
+加速器 & CUDA 与张量核 & 吞吐优先与低精度\\
+自动微分 & Linnainmaa、框架社区 & 反向模式与可微编程\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章：截断随步长下降、舍入随次数上升；差商法最优步长约 3e-8。
+  \item 第 2 章：双精度 53 位有效位，$\epsilon\approx2.2\times10^{-16}$；条件数是问题属性。
+  \item 第 3 章：LU 约 $2n^3/3$；$n=10^4$ 时约 $6.7\times10^{11}$ 次运算。
+  \item 第 4 章：正规方程 $A^\top Ax=A^\top b$，条件数为 $\kappa(A)^2$；病态时有效位减半。
+  \item 第 5 章：幂法收敛比 $|\lambda_2/\lambda_1|$；比值 0.9 时约 131 步到 $10^{-6}$。
+  \item 第 6 章：Runge 函数 11 点等距插值最大误差约 2.7，切比雪夫节点约 0.05。
+  \item 第 7 章：梯形 $O(h^2)$、Simpson $O(h^4)$；$h=0.1$ 时误差约 $1.4\times10^{-3}$ 与 $1.5\times10^{-7}$。
+  \item 第 8 章：1024 字内存、双精度两字，最多存约 22 阶方阵。
+  \item 第 9 章：Fortran 之前移植需重写约 80\%，之后低于 5\%。
+  \item 第 10 章：后向误差是扰动问题的大小；后向稳定指它与机器精度同阶。
+  \item 第 11 章：部分主元增长因子上界 $2^{n-1}$，随机矩阵实测多在 10 以内。
+  \item 第 12 章：$n=10^6$ 时直接变换约 $10^{12}$、FFT 约 $2\times10^7$，差五个量级。
+  \item 第 13 章：LINPACK 分层为基本运算、分解、求解器三层。
+  \item 第 14 章：IEEE 754 规定格式、舍入规则与异常处理。
+  \item 第 15 章：三维 100 立方网格约 $7\times10^6$ 非零元，稀疏存储约 $10^8$ 字节。
+  \item 第 16 章：$s=0.05$、$p=256$ 时加速上限约 18.6。
+  \item 第 17 章：问题规模固定增核为强扩展；规模随核增长为弱扩展。
+  \item 第 18 章：已观测为混合精度吞吐提升数倍、FP8 进入硬件；未评审为长时间积分可靠性与工业成本。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+
+Wilkinson（1961, 1963）；Cooley 与 Tukey（1965）；Golub 与 Kahan（1965）；Gear（1971）；Saad 与 Schultz（1986）；IEEE 754-1985。
+
+\noindent\textbf{二、教材与综述}
+
+Golub 与 Van Loan《Matrix Computations》；Trefethen 与 Bau《Numerical Linear Algebra》；Higham《Accuracy and Stability of Numerical Algorithms》；Heath《Scientific Computing》。
+
+\noindent\textbf{三、史料与访谈}
+
+Dongarra 与 Walker 关于 LAPACK 的回顾；Wilkinson 图灵奖演讲；《SIAM Review》中的学科史文章。
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{12.3cm}@{}}
+\caption{缩写与符号}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写} & \textbf{含义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写} & \textbf{含义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+BLAS & 基本线性代数子程序\\
+LAPACK & 稠密线性代数库\\
+FFT & 快速傅里叶变换\\
+CSR & 压缩稀疏行\\
+CG & 共轭梯度\\
+GMRES & 广义极小残差\\
+SVD & 奇异值分解\\
+SIMT & 单指令多线程\\
+AD & 自动微分\\
+$\kappa$ & 条件数\\
+$\epsilon$ & 机器精度\\
+$h$ & 步长或网格尺寸\\
+$n$ & 问题规模\\
+$nnz$ & 非零元个数\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{一、从手算到库：线性代数的软件化。}1945 年存储程序、1957 年 Fortran、1977 年 LINPACK、1992 年 LAPACK。四步把矩阵算法变成可安装的基础设施。复盘要点：接口稳定比单机优化更能积累。
+
+\noindent\textbf{二、从平方到对数：FFT 的代价革命。}1805 年 Gauss 手稿、1965 年 Cooley–Tukey、此后的硬件实现。同一下数学对象，代价降五个量级后进入日常。复盘要点：算法改变学科的方式是降低代价，不是提高精度。
+
+\noindent\textbf{三、从精度到吞吐：GPU 时代的取舍。}2007 年 CUDA、2017 年张量核、2022 年 FP8。硬件把「少而快」换成「多而慢」，算法随之改写。复盘要点：精度成为可按步骤分配的资源。
+
+\needspace{15\baselineskip}

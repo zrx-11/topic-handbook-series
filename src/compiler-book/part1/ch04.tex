@@ -1,0 +1,53 @@
+\chapter{语法分析：LL 与 LR}
+\markboth{第 4 章\quad 语法分析：LL 与 LR}{第 4 章\quad 语法分析：LL 与 LR}
+
+给文法，要找一棵树。两类算法：从顶向下预测，从底向上归约。它们各有适用面与代价。
+
+\section{LL 分析}
+
+\textbf{LL 分析}从左到右读输入、最左推导，用向前看 $k$ 个记号决定用哪条产生式。要求文法无左递归、无公共前缀。
+
+递归下降是 LL 的手写形式，一个非终结符一个函数，代码与文法对应。
+
+\section{LR 分析}
+
+\textbf{LR 分析}从左到右读输入、最右推导的逆序，用状态栈与移进-归约表。能处理的文法比 LL 多，代价是表更大。
+
+SLR、LALR、LR(1) 的区别在于向前看信息的精确度，LALR 是 yacc/bison 的默认选择。
+
+\begin{keypoint}
+\kp{预测与归约各管一类文法}
+\textbf{LL 要求无左递归}，改写左递归是前置工作。
+\textbf{递归下降与文法对应}，一个非终结符一个函数。
+\textbf{LR 处理的文法更多}，代价是表更大。
+\textbf{LALR 是常用折中}，yacc 默认。
+\textbf{冲突要手工消解}，优先级与结合性可补。
+\end{keypoint}
+
+\section{算例：LALR 表的大小}
+
+一个典型语言文法约 100 条产生式，LALR 状态数约 300，动作表约 $300\times50$ 项。表由工具生成，几百 KB，加载时间可忽略。
+
+\section{深入：错误恢复}
+
+分析器遇到错误时不能直接退出。常用策略是插入或删除记号、跳到同步集（如分号）。恢复质量直接决定用户体验。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「LR 比 LL 强所以总用它」。}LL 错误信息更好写更好读。
+
+\noindent\textbf{二、「表越大越好」。}冲突与内存都是代价。
+
+\noindent\textbf{三、「语法错误只能报一行」。}恢复策略可继续分析。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说明 LL 对文法的两条限制。
+  \item 写出一个递归下降函数的骨架。
+  \item 比较 SLR 与 LALR 的区别。
+  \item 解释移进-归约冲突的来源。
+  \item 设计一个错误恢复的同步集。
+\end{enumerate}
+
+\needspace{15\baselineskip}

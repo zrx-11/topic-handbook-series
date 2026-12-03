@@ -1,0 +1,79 @@
+\chapter{证明工程：库、自动化与可信基}
+
+一个证明能过，不等于一个项目能维护。证明工程管三件事：库的复用、自动化的可控、可信基的说明。
+
+本章把形式化从「个人手艺」拉到「团队工程」，讨论命名、抽象、持续集成与证明腐烂。
+
+\section{库与抽象}
+
+好库把常用结构封装成引理，隐藏证明细节。抽象的边界决定复用的范围。
+
+坏库把一切展开，每个使用者都要重证。mathlib 的贡献不只是定理数，而是接口设计。
+
+\section{自动化与重建}
+
+tactic 与 sledgehammer 能补步骤，但产物必须过内核。重建（proof reconstruction）是自动化的可信桥。
+
+自动化越强，证明越短，但越难读；工程上要保留「为什么」的注释与分步引理。
+
+\section{可信基与持续集成}
+
+可信基包括内核、公理、提取器、编译器与硬件。每增加一个 `axiom`，可信基就变大。
+
+CI 要跑全库检查、依赖版本锁定与证明时长监控。证明腐烂常来自库升级，而不是定理变假。
+
+\begin{keypoint}
+\textbf{库的价值在接口，不在定理数}。
+\textbf{自动化产物要重建后才能信}。
+\textbf{可信基每加一条公理就变大}。
+\textbf{CI 锁定版本、监控时长}。
+\textbf{证明腐烂多来自依赖升级}。
+\end{keypoint}
+
+\section{算例：一条 `axiom` 的代价}
+为省事加 `axiom foo : P`，整库立刻多一个无条件假设。若 $P$ 与已有公理矛盾，系统变得平凡。
+
+工程上要审计公理表；Coq 的 `Print Assumptions` 就是为此。
+
+\section{深入：证明的可维护性}
+证明是代码：会随定义、库版本与编译器变化而失效。可维护性取决于抽象层次与自动化比例。
+
+过度自动化让证明短但脆；过度手写让证明稳但长。成熟项目在两者间找平衡，并把关键引理写成稳定接口。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item de Bruijn 1968 年 Automath 首次用机器检查完整数学证明；LCF 1972 年确立小内核传统。
+\item 2000 年代，Isabelle 的 sledgehammer 与 Coq 的 ssreflect 把工程化推进一步。
+\item 2017 年起 mathlib 以社区协作方式扩张，成为形式化数学的工程样本。
+\end{enumerate}
+
+\section{格局判断}
+判断一个形式化项目，不看它证了多少定理，看它的公理表、可信基与 CI。定理数会过时，工程纪律不会。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}自动化越强证明越可信\quad \textbf{校正：}自动化产物仍需内核检查。
+\item \textbf{误解：}公理只是声明\quad \textbf{校正：}每条公理都扩大可信基。
+\item \textbf{误解：}证明一旦通过就永久有效\quad \textbf{校正：}库与编译器变化会让它失效。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 库的核心价值？\\ \textit{提示：}接口与复用。
+\item proof reconstruction 的作用？\\ \textit{提示：}把外部求解器结果变成内核可查的证明。
+\item 如何查 Coq 的假设？\\ \textit{提示：}`Print Assumptions`。
+\item 证明腐烂的常见原因？\\ \textit{提示：}依赖升级与定义变化。
+\item 自动化过度的代价？\\ \textit{提示：}证明短但脆、难读。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+12.1库 & 13.2mathlib & mathlib 是库工程的样本。 \\
+12.2自动化 & 10.1抽象域 & 自动化与抽象都靠近似。 \\
+12.3可信基 & 1.3可信基 & 第 1 章的定义在这里落地。 \\
+\bottomrule
+\end{tabular}
+\end{center}

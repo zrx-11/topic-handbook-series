@@ -1,0 +1,169 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表：本册用到的词}
+
+\begin{longtable}{@{}p{3.35cm}p{9.55cm}@{}}\toprule
+\theadrow 术语 & 一句定义 \\ \midrule\endhead
+加法原理 & 分类计数，各类相加。 \\
+乘法原理 & 分步计数，各步相乘。 \\
+双射 & 一一对应，保持计数相等。 \\
+排列 & 计顺序的选取，$P(n,k)$。 \\
+组合 & 不计顺序的选取，$\binom nk$。 \\
+二项式系数 & $(x+y)^n$ 的系数，计数「选哪些因子」。 \\
+容斥原理 & 并集计数，符号交替。 \\
+错排 & 每个元素都不在原位的排列。 \\
+生成函数 & 把数列编码为形式幂级数。 \\
+卷积 & 乘积的系数，$c_n=\sum a_ib_{n-i}$。 \\
+指数生成函数 & $\sum a_nx^n/n!$，处理有标号对象。 \\
+线性递推 & 用前面项线性组合定义后面项。 \\
+主定理 & 分治递推 $T(n)=aT(n/b)+f(n)$ 的阶。 \\
+图 & 顶点与边的集合。 \\
+度 & 顶点关联的边数。 \\
+握手引理 & 度数和等于边数两倍。 \\
+路径 & 相邻顶点序列。 \\
+连通 & 任意两点有路径。 \\
+树 & 无圈连通图。 \\
+生成树 & 包含全部顶点的树。 \\
+Cayley 公式 & $n$ 个标号顶点的树有 $n^{n-2}$ 棵。 \\
+匹配 & 两两不共享端点的边集。 \\
+Hall 定理 & 二分图饱和左部匹配的充要条件。 \\
+网络流 & 带容量与守恒的运输。 \\
+最大流最小割 & 最大流值等于最小割容量。 \\
+欧拉路径 & 经过每条边恰一次的路径。 \\
+欧拉回路 & 闭合的欧拉路径。 \\
+哈密顿路径 & 经过每个顶点恰一次的路径。 \\
+四色定理 & 平面图可用四色染色。 \\
+平面图 & 可无边相交画在平面上。 \\
+Euler 公式 & 连通平面图 $V-E+F=2$。 \\
+Ramsey 数 & 保证团或独立集的最小规模。 \\
+Turán 定理 & 不含 $K_{r+1}$ 的最大边数。 \\
+极值图论 & 禁图条件下的最大边数。 \\
+随机图 & $G(n,p)$，边独立出现。 \\
+阈值现象 & 参数越过临界值时性质突变。 \\
+谱图论 & 用矩阵特征值研究图。 \\
+Laplacian & $L=D-A$，谱隙衡量连通。 \\
+Cheeger 不等式 & 谱隙与边膨胀互相控制。 \\
+扩张子 & 小度、高边膨胀的图。 \\
+拟阵 & 独立集公理化的结构。 \\
+贪心算法 & 每步取局部最优。 \\
+拟阵交 & 两个拟阵的最大公共独立集。 \\
+残量网络 & 记录可推与可撤销的流。 \\
+增广路 & 残量网络中可增流的路径。 \\
+最小割 & 容量最小的 $s$-$t$ 割。 \\
+P & 多项式时间可解。 \\
+NP & 多项式时间可验证。 \\
+NP 完全 & NP 中最难的一类。 \\
+归约 & 把一个问题化成另一个问题。 \\
+Steiner 系统 & 每对点恰在一个块中的设计。 \\
+Kirkman 女生问题 & STS(15) 的可分解版本。 \\
+有限几何 & 有限域上的射影/仿射空间。 \\
+最短路 & 最小代价路径。 \\
+Dijkstra & 非负权最短路算法。 \\
+Bellman–Ford & 可处理负权的松弛算法。 \\
+最小生成树 & 总权最小的生成树。 \\
+Kruskal & 按边权排序的 MST 算法。 \\
+平面性判定 & 判断图能否无交叉画出。 \\
+熵 & 平均信息量，压缩极限。 \\
+Hamming 界 & 纠错球的 packing 上界。 \\
+前缀码 & 无码字是另一码字前缀的码。 \\
+Huffman 码 & 最优前缀码。 \\
+正则性引理 & 把图分解成准随机对。 \\
+\bottomrule
+\end{longtable}
+
+% @appendix B
+\chapter{公式与恒等式}
+
+\begin{longtable}{@{}p{4.2cm}p{8.7cm}@{}}\toprule
+\theadrow 名称 & 式子 \\ \midrule\endhead
+排列数 & $P(n,k)=n!/(n-k)!$ \\
+组合数 & $\binom nk=n!/(k!(n-k)!)$ \\
+二项式定理 & $(x+y)^n=\sum_k\binom nk x^ky^{n-k}$ \\
+帕斯卡恒等式 & $\binom nk=\binom{n-1}{k-1}+\binom{n-1}k$ \\
+组合上界 & $\binom nk\le(en/k)^k$ \\
+容斥 & $|\cup A_i|=\sum|A_i|-\sum|A_i\cap A_j|+\cdots$ \\
+错排 & $D_n=n!\sum_{k=0}^n(-1)^k/k!$ \\
+卷积 & $c_n=\sum_{i=0}^n a_ib_{n-i}$ \\
+斐波那契生成函数 & $F(x)=x/(1-x-x^2)$ \\
+卡特兰生成函数 & $C(x)=1+xC(x)^2$ \\
+主定理 & $T(n)=aT(n/b)+f(n)$ \\
+握手引理 & $\sum_v d(v)=2|E|$ \\
+树边数 & $|E|=|V|-1$ \\
+Cayley & $n^{n-2}$ \\
+Euler 公式 & $V-E+F=2$ \\
+平面图边界 & $E\le3V-6$ \\
+Hall 条件 & $|N(S)|\ge|S|$ \\
+最大流最小割 & $\max f=\min c(S,T)$ \\
+Ramsey 归纳 & $R(s,t)\le R(s-1,t)+R(s,t-1)$ \\
+Turán 边数 & $\left(1-\frac1r\right)\frac{n^2}{2}+O(n)$ \\
+Erdős–Stone & $\left(1-\frac1{\chi(H)-1}\right)\frac{n^2}{2}+o(n^2)$ \\
+Cheeger & $\mu_2/2\le h(G)\le\sqrt{2d\mu_2}$ \\
+熵 & $H=-\sum p_i\log p_i$ \\
+Hamming 界 & $M\cdot V_q(n,r)\le q^n$ \\
+Kraft 不等式 & $\sum q^{-\ell_i}\le1$ \\
+\bottomrule
+\end{longtable}
+
+% @appendix C
+\chapter{年表}
+
+\begin{longtable}{@{}p{2.4cm}p{10.5cm}@{}}\toprule
+\theadrow 年份 & 事件 \\ \midrule\endhead
+1736 & 欧拉解决哥尼斯堡七桥问题，图论诞生。 \\
+1847 & Kirkman 提出女生问题并给出解。 \\
+1852 & Guthrie 提出四色猜想。 \\
+1853 & Steiner 研究三元系。 \\
+1857 & Hamilton 提出「绕行世界」游戏。 \\
+1879 & Kempe 的四色证明发表，后被发现漏洞。 \\
+1892 & Fano 给出 7 点射影平面。 \\
+1926 & Borůvka 给出最小生成树算法。 \\
+1930 & Ramsey 证明 Ramsey 定理；Kuratowski 给出平面图禁图刻画。 \\
+1935 & Whitney 引入拟阵。 \\
+1941 & Turán 证明极值图论定理。 \\
+1946 & Erdős–Stone 推广 Turán 定理。 \\
+1947 & Erdős 用概率方法给 Ramsey 数下界。 \\
+1948 & Shannon 奠信息论。 \\
+1950 & Hamming 提出纠错码与 Hamming 界。 \\
+1952 & Huffman 给出最优前缀码。 \\
+1956 & Ford–Fulkerson 最大流；Kruskal MST；Dijkstra 最短路。 \\
+1957 & Prim 给出 MST 算法；Rado 拟阵贪心。 \\
+1959 & Erdős–Rényi 随机图；Gilbert 独立提出 $G(n,p)$。 \\
+1971 & Cook 证明 SAT NP 完全；Edmonds 拟阵交。 \\
+1972 & Karp 列出 21 个 NP 完全问题；Wilson 设计存在性。 \\
+1974 & Hopcroft–Tarjan 线性时间平面性判定。 \\
+1975 & Szemerédi 正则性引理。 \\
+1976 & Appel–Haken 计算机辅助证明四色定理。 \\
+1985 & Alon–Milman 图版 Cheeger 不等式。 \\
+2005 & Gonthier 形式化验证四色定理。 \\
+2020s & 组合与机器学习交叉（已观测事实，未评审效果）。 \\
+\bottomrule
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+
+\begin{enumerate}
+\item \textbf{计数就是套公式。} 先定模型，公式是模型的产物。
+\item \textbf{分类可以随意分。} 必须不重不漏。
+\item \textbf{组合就是排列除以任意数。} 只有均匀重复 $k!$ 次才能除。
+\item \textbf{二项式系数只用于代数。} 也是计数、概率与估计工具。
+\item \textbf{容斥只用于两个集合。} 可推广到 $n$ 个，符号交替。
+\item \textbf{错排等于 $n!/e$。} 是近似，整数要取整。
+\item \textbf{生成函数必须收敛。} 形式幂级数不必；解析用法才谈收敛。
+\item \textbf{乘积就是逐项相加。} 乘积对应卷积。
+\item \textbf{主定理适用于所有递推。} 只适用于分治形式且满足条件。
+\item \textbf{图的边必须画成直线。} 图只保留邻接关系。
+\item \textbf{度数和等于边数。} 是边数的两倍。
+\item \textbf{树可以有圈。} 有圈就不是树。
+\item \textbf{生成树唯一。} 一般图有多棵 MST。
+\item \textbf{最大流等于容量和。} 受割约束。
+\item \textbf{四色定理对所有图成立。} 只对平面图。
+\item \textbf{哈密顿圈有简单充要条件。} 判定 NP 完全。
+\item \textbf{Ramsey 数都有闭式。} 绝大多数未知。
+\item \textbf{随机图没有结构。} 有阈值与度分布。
+\item \textbf{谱决定图。} 同谱图不同构。
+\item \textbf{NP 就是不可解。} NP 是可验证，不是不可解。
+\end{enumerate}

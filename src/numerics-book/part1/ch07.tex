@@ -1,0 +1,53 @@
+\chapter{数值积分与微分}
+\markboth{第 7 章\quad 数值积分与微分}{第 7 章\quad 数值积分与微分}
+
+积分与微分都要用有限个函数值近似。积分是平均效应，稳定；微分是局部差分，放大噪声。
+
+\section{求积公式}
+
+\textbf{梯形公式}误差 $O(h^2)$，\textbf{Simpson 公式}误差 $O(h^4)$。Gauss 求积用 $n$ 个节点达到 $2n-1$ 阶精度，是效率上界。
+
+\textbf{Romberg 积分}用 Richardson 外推逐层提高阶数，适合光滑被积函数。
+
+\section{数值微分}
+
+差商放大噪声：$f$ 有 $\delta$ 的扰动，差商的误差约 $2\delta/h$。$h$ 越小，噪声越被放大。
+
+实用做法是先用样条或正则化平滑，再求导；或用自动微分直接得到精确导数。
+
+\begin{keypoint}
+\kp{积分稳、微分险}
+\textbf{梯形 O(h²)、Simpson O(h⁴)}，阶数差两个量级。
+\textbf{Gauss 求积达 2n−1 阶}，节点数决定精度上限。
+\textbf{Romberg 用外推提阶}，适合光滑函数。
+\textbf{差商放大噪声}，误差约 2δ/h。
+\textbf{求导应先平滑}，或用自动微分。
+\end{keypoint}
+
+\section{算例：积分精度对比}
+
+$\int_0^1 e^x dx=e-1\approx1.71828$，取 $h=0.1$（11 点）：梯形误差约 $1.4\times10^{-3}$，Simpson 约 $1.5\times10^{-7}$，10 点 Gauss 约 $2\times10^{-12}$。
+
+\section{深入：奇点与自适应}
+
+被积函数有端点奇点时，等距公式的阶数下降。自适应求积按局部误差估计细分，或用变量替换消去奇点。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「积分阶数越高越好」。}奇点处高阶公式失效。
+
+\noindent\textbf{二、「数值微分直接差分即可」。}噪声会被放大。
+
+\noindent\textbf{三、「Gauss 求积总要预计算节点」。}节点可查表，代价可摊薄。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出梯形与 Simpson 公式的误差阶。
+  \item 估算 h=0.01 时梯形公式的误差。
+  \item 说明 Gauss 求积的精度上界。
+  \item 分析差商法的噪声放大。
+  \item 设计一个自适应积分策略。
+\end{enumerate}
+
+\needspace{15\baselineskip}

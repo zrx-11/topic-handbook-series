@@ -1,0 +1,79 @@
+\chapter{2010s：细粒度复杂性与 SETH}
+\markboth{第 10 章\quad 2010s：细粒度复杂性与 SETH}{第 10 章\quad 2010s：细粒度复杂性与 SETH}
+
+P 与 NP 只问多项式与否，把 $n^2$ 与 $n^{1.99}$ 视为同类。2010 年代的一批工作重新区分指数，把下界精确到常数。
+
+\section{细粒度视角}
+
+\textbf{细粒度复杂性}（fine-grained complexity）是指在具体指数上给下界，而非只区分多项式。它用更强的假设换更细的结论。
+
+\textbf{SETH}（strong exponential time hypothesis）是指 $k$-SAT 所需时间随 $k$ 增长而无常数上界，形式化为 $\mathrm{sat}(k)\ge(2-\epsilon_k)^n$ 且 $\epsilon_k\to0$。
+
+\section{条件下界}
+
+在 SETH 下，编辑距离、最长公共子序列等问题无法做到 $O(n^{2-\epsilon})$。在 3SUM 猜想下，一批几何与图问题无法做到次二次。
+
+结论形式是「若能做到，则 SETH 假」，与 NPC 的归约结构一致，只是尺度更细。
+
+\section{细刻度的代价}
+
+细粒度结论依赖未经证明的假设，且假设之间关系复杂。它的价值在于给出「这个 $n^2$ 可能就是最优」的判断依据。
+
+\begin{keypoint}
+\kp{下界可以精确到指数}
+\textbf{细粒度区分具体指数}，不只多项式与否。
+\textbf{SETH 给条件下界}，k-SAT 的指数无常数界。
+\textbf{结论形式是条件命题}，能做到则假设为假。
+\textbf{3SUM 猜想覆盖几何问题}，次二次不可达。
+\textbf{假设未证但可用}，给出最优性判断。
+\end{keypoint}
+
+\section{算例：编辑距离的界}
+
+两个长度 $10^5$ 的串，标准算法 $O(n^2)=10^{10}$ 次操作，约数十秒；SETH 下不存在 $O(n^{1.99})$ 算法。工程上因此转向近似或并行，而不是等更快的精确算法。
+
+\section{深入：与传统归约的差别}
+
+传统归约保多项式，细粒度归约必须保指数，构造更精细：编码要控制规模的常数倍，否则指数被淹没。这是 2010 年代技术难度的主要来源。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、2010 年。}Impagliazzo 与 Paturi 系统提出 SETH 与相关猜想。
+
+\noindent\textbf{二、2015 年。}Abboud、Vassilevska Williams 等人建立细粒度归约网络。
+
+\noindent\textbf{三、2010s 末。}细粒度结论进入算法教科书与工程判断。
+
+\section{格局判断}
+
+本书判断：细粒度复杂性是对「多项式即高效」这一粗刻度的必要修正。它的风险是把大量结论建立在未证假设上，收益是让「还能不能更快」有了可讨论的框架。
+
+\noindent\textbf{一、「多项式内都一样」。}$n^2$ 与 $n^{1.99}$ 的实际差别巨大。
+
+\noindent\textbf{二、「SETH 已证明」。}它是假设。
+
+\noindent\textbf{三、「条件下界没有实用价值」。}它决定是否该转近似或并行。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出 SETH 的形式化表述。
+  \item 说明细粒度归约与传统归约的差别。
+  \item 举一个 SETH 下的条件下界。
+  \item 解释 3SUM 猜想的覆盖范围。
+  \item 讨论条件下界的可靠性。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+10.1细粒度视角 & 部一 3.4细粒度复杂性 & 渐近刻度的局限 \\
+10.2条件下界 & 部一 5.1多项式归约 & 归约的保真要求 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}
+

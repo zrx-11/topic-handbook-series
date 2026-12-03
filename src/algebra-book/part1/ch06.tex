@@ -1,0 +1,69 @@
+\chapter{多项式与因式分解}
+
+多项式环是一元多项式带通常加法与乘法。它既是环论的标准例子，也是域扩张与代数几何的坐标工具。
+
+本章讲整除、欧几里得算法与不可约判别。核心问题是「什么时候能分解」，答案依赖系数环。
+
+\section{多项式环}
+
+$R[x]$ 的元素是有限和 $\sum a_ix^i$。若 $R$ 是整环，$\deg(fg)=\deg f+\deg g$，从而 $R[x]$ 是整环。
+
+系数环不交换时，$R[x]$ 的左右结构要小心；本册默认交换。
+
+\section{整除与欧几里得算法}
+
+域上多项式有带余除法，因此是欧几里得整环，唯一分解成立。整数环上只能做「伪除法」，因为首项系数不一定可逆。
+
+$\mathbb{F}_p[x]$ 的不可约多项式扮演素数的角色；每个多项式唯一分解为不可约因子的乘积。
+
+\section{不可约判别}
+
+一次多项式不可约当且仅当有根。三次及以上，无根只是不可约的必要条件。
+
+Eisenstein 判别法：存在素数 $p$ 使除首项外系数都被 $p$ 整除、常数项不被 $p^2$ 整除，则不可约。$x^4+1$ 在 $\mathbb{Q}$ 上不可约，但 $p=2$ 的 Eisenstein 不适用。
+
+\begin{keypoint}
+\textbf{域上多项式是欧几里得整环，唯一分解成立}。
+\textbf{整数环上多项式不一定有带余除法}。
+\textbf{不可约不等于无根，次数大于三时要小心}。
+\textbf{Eisenstein 是充分条件，不是必要条件}。
+\textbf{$\mathbb{F}_p[x]$ 的不可约多项式是有限域的构件}。
+\end{keypoint}
+
+\section{算例：$x^4+1$ 在 $\mathbb{Q}$ 与 $\mathbb{F}_2$ 上}
+在 $\mathbb{Q}$ 上，$x^4+1$ 没有有理根，但可能分解为两个二次式。设 $(x^2+ax+b)(x^2-ax+d)$，比较系数会推出矛盾，故不可约。
+
+在 $\mathbb{F}_2$ 上，$x^4+1=(x+1)^4$，因为 $1$ 是四重根。同一多项式在不同系数域上分解行为完全不同。
+
+\section{深入：唯一分解的边界}
+$\mathbb{Z}[x]$ 是唯一分解整环，但不是主理想整环：$(2,x)$ 不是主理想。主理想整环要求每个理想由一个元素生成，$\mathbb{Z}[x]$ 做不到。
+
+$\mathbb{Z}[\sqrt{-5}][x]$ 连唯一分解都不是。系数环的性质会向上传递，也会向上失效；这就是为什么代数数论要单独处理整数环。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}不可约就是没有根\quad \textbf{校正：}$x^4+1$ 在 $\mathbb{Q}$ 上无根但不可约；无根只是次数不超过三时的判据。
+\item \textbf{误解：}Eisenstein 判别法是必要条件\quad \textbf{校正：}它只是充分条件；很多不可约多项式找不到合适的素数。
+\item \textbf{误解：}多项式在 $\mathbb{F}_p$ 上的次数等于根的个数\quad \textbf{校正：}次数是形式次数，根最多那么多个，可能更少。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 判断 $x^3-2$ 在 $\mathbb{Q}$ 上是否不可约。\\ \textit{提示：}无有理根，三次，故不可约。
+\item 用 Eisenstein 判别 $x^4+2x+2$。\\ \textit{提示：}取 $p=2$：除首项外系数被 $2$ 整除，常数项不被 $4$ 整除。
+\item 求 $\mathbb{F}_2[x]$ 中所有二次不可约多项式。\\ \textit{提示：}$x^2+x+1$。
+\item 证明 $\mathbb{Z}[x]$ 不是主理想整环。\\ \textit{提示：}理想 $(2,x)$ 不是主理想。
+\item $x^2+1$ 在 $\mathbb{F}_2$ 上是否不可约？\\ \textit{提示：}$(x+1)^2=x^2+1$，可约。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+6.1多项式环 & 7.2极小多项式 & 极小多项式是不可约多项式，扩张次数由它决定。 \\
+6.3Eisenstein & 15.2分圆域 & 分圆多项式用 Eisenstein 在 $p$ 处判别。 \\
+6.2欧几里得 & 19.1Gröbner基 & 多元情形没有带余除法，要靠 Gröbner 基。 \\
+\bottomrule
+\end{tabular}
+\end{center}

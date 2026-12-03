@@ -1,0 +1,79 @@
+\chapter{网络流：Ford–Fulkerson 与最小割}
+
+1956 年 Ford–Fulkerson 给出最大流算法，把运输问题变成增广路。最大流最小割成为组合优化的第一条对偶定理。
+
+本章讲残量网络、增广路与最小割；重点是「算法如何证明对偶」。
+
+\section{残量网络与增广路}
+
+残量容量 $c_f(u,v)=c(u,v)-f(u,v)$，反向边记录可撤销的流。
+
+增广路是残量网络中 $s\to t$ 的路径；沿它推流，流量增加。
+
+\section{最大流最小割}
+
+当无增广路时，可达集 $S$ 给出割 $(S,T)$，容量等于当前流值。
+
+故最大流 = 最小割。这是构造性证明：算法停止时同时给出流与割。
+
+\section{复杂度与实现}
+
+Ford–Fulkerson 用 DFS 可能指数；Edmonds–Karp 用 BFS 给 $O(VE^2)$；Dinic 给 $O(V^2E)$。
+
+容量整数时流整数；有理数容量可缩放为整数。
+
+\begin{keypoint}
+\textbf{残量网络记录可推与可撤销的流}。
+\textbf{增广路推流，流量增加}。
+\textbf{无增广路时可达集给出最小割}。
+\textbf{最大流 = 最小割}。
+\textbf{BFS/DFS 选择决定复杂度}。
+\end{keypoint}
+
+\section{算例：一个增广过程}
+$s\to a$ 容量 2，$a\to t$ 容量 1，$a\to b$ 容量 1，$b\to t$ 容量 1。
+
+先推 $s\to a\to t$ 1，再推 $s\to a\to b\to t$ 1，总流 2；残量网络无增广路，最小割为 2。
+
+\section{深入：对偶的构造性}
+最大流最小割的证明不是先验的，而是算法停止时构造出来的。这种「算法即证明」是组合优化的特色。
+
+LP 对偶给出同一结论，但流算法更直接；两者互为解释。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Ford–Fulkerson 1956 年给出最大流算法与最小割定理；1955 年他们研究铁路运输。
+\item Edmonds–Karp 1972 年用 BFS 修正指数复杂度；Dinic 1970 年给出分层算法。
+\item 2000s 后，最大流进入图像分割、网络设计与匹配求解。
+\end{enumerate}
+
+\section{格局判断}
+最大流最小割不是「两个问题碰巧相等」，而是「算法停止条件同时给出两侧证书」。判断一个流结果是否最优，看残量网络是否还有增广路；有就是没算完。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}最大流等于容量和\quad \textbf{校正：}受割约束，不是简单相加。
+\item \textbf{误解：}DFS 实现总是快\quad \textbf{校正：}可能指数；BFS 更稳。
+\item \textbf{误解：}流只能整数\quad \textbf{校正：}实数容量也有流，但整数性不保证。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 残量容量的定义？\\ \textit{提示：}$c_f=c-f$，反向边为 $f$。
+\item 无增广路时说明什么？\\ \textit{提示：}当前流最大。
+\item 最大流最小割定理？\\ \textit{提示：}最大流值 = 最小割容量。
+\item Edmonds–Karp 的复杂度？\\ \textit{提示：}$O(VE^2)$。
+\item 整数容量流是否整数？\\ \textit{提示：}是。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+16.1残量 & 8.2网络流 & 本章展开算法。 \\
+16.2最小割 & 8.3König & 都是组合对偶。 \\
+16.3复杂度 & 17.1P/NP & 流问题是多项式可解。 \\
+\bottomrule
+\end{tabular}
+\end{center}

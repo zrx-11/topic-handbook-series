@@ -1,0 +1,16 @@
+{
+  "slug": "stat-book",
+  "title": "统计",
+  "subtitle": "",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 29,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 70,
+    "bookmarks": 190,
+    "cjk_chars": 30176
+  },
+  "src_hash": "165c352d728cf94b8de0ac2bb6ec275f07502ca51c37d49c7f602e274de05921"
+}

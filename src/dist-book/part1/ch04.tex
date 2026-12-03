@@ -1,0 +1,55 @@
+\chapter{共识：从两阶段提交到 Paxos}
+\markboth{第 4 章\quad 共识：从两阶段提交到 Paxos}{第 4 章\quad 共识：从两阶段提交到 Paxos}
+
+共识是「让一组进程对某个值达成一致」。它看似简单，却是分布式系统里最难的一步。
+
+\section{问题与性质}
+
+共识要满足三条：\textbf{一致}（所有决定相同）、\textbf{有效}（决定的值被提出过）、\textbf{终止}（每个正确进程最终决定）。在异步模型且有崩溃时，三者不可同时保证（FLP 结果）。
+
+\section{两阶段提交}
+
+\textbf{两阶段提交}（two-phase commit）由协调者先询问、再提交。它保证原子性，但不保证终止：协调者挂掉后参与者阻塞。
+
+\section{Paxos}
+
+\textbf{Paxos} 用多数派与提案编号绕过阻塞：提案者收集承诺、提交值，接受者只接受更大编号。代价是理解与实现都难。
+
+Raft 以「领导者选举 + 日志复制」重构同一问题，牺牲部分通用性换取可理解性。
+
+\begin{keypoint}
+\kp{共识要一致、有效、终止}
+\textbf{三性质在异步模型下不可兼得}，FLP 给出边界。
+\textbf{两阶段提交保原子不保终止}，协调者故障会阻塞。
+\textbf{Paxos 用多数派与编号}，避免阻塞，但难懂。
+\textbf{Raft 用领导者简化}，可理解性是设计目标。
+\textbf{共识的代价是至少一轮往返}，跨区延迟直接叠加。
+\end{keypoint}
+
+\section{算例：一次共识的延迟}
+
+五副本跨三地，单程 40 毫秒。Paxos 一轮准备加一轮接受，约 160 毫秒；Raft 稳态下领导者一次追加加多数确认，约 80 毫秒。
+
+\section{深入：为什么多数派够用}
+
+任意两个多数派必相交，故新的决定总能看到旧的决定。这一交集性质是共识安全性的全部基础，代价是需要过半节点在线。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「共识可以既快又强」。}延迟是物理下界。
+
+\noindent\textbf{二、「两阶段提交就是共识」。}它不保证终止。
+
+\noindent\textbf{三、「Raft 只是 Paxos 的简化版」。}它改变了问题分解方式。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出共识的三条性质。
+  \item 说明 FLP 结论的含义。
+  \item 解释两阶段提交的阻塞点。
+  \item 比较 Paxos 与 Raft 的结构。
+  \item 估算跨区共识的延迟。
+\end{enumerate}
+
+\needspace{15\baselineskip}

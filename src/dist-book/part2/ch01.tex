@@ -1,0 +1,74 @@
+\chapter{1970s：ARPANET 与远程调用}
+\markboth{第 1 章\quad 1970s：ARPANET 与远程调用}{第 1 章\quad 1970s：ARPANET 与远程调用}
+
+网络最初为共享主机而生，很快人们想跨机器调用函数。远程调用把「通信」包装成「函数」，这是此后四十年的基本抽象。
+
+\section{从消息到调用}
+
+早期系统用显式消息：发送、接收、解析。远程过程调用（RPC）把它藏进函数签名，调用者像调本地函数。
+
+好处是编程模型统一；代价是隐藏了失败与延迟，让「远程」看起来像「本地」。
+
+\section{接口描述}
+
+接口用 IDL 描述，代码自动生成。这解决了跨语言的编解码，也把版本兼容问题固化成协议问题。
+
+\begin{keypoint}
+\kp{把通信包装成函数调用}
+\textbf{RPC 隐藏了失败与延迟}，这是它最大的代价。
+\textbf{IDL 解决跨语言编解码}，生成代码替代手写。
+\textbf{远程不等于本地}，超时与重试必须显式。
+\textbf{消息模型更接近事实}，但编程更繁琐。
+\textbf{抽象泄漏在故障时显现}，这是长期教训。
+\end{keypoint}
+
+\section{算例：一次远程调用的耗时}
+
+本地调用约 10 纳秒，同机房 RPC 约 100 微秒，跨洲约 150 毫秒。差六个量级，但代码看起来一样。
+
+\section{深入：抽象泄漏}
+
+RPC 让远程调用看起来本地，直到网络分区。此时重试、幂等与超时都要由调用方决定，抽象反而掩盖了必要的决策。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1970s。}ARPANET 上的早期远程服务与消息协议。
+
+\noindent\textbf{二、1984 年。}Birrell 与 Nelson 的 RPC 论文给出语义模型。
+
+\noindent\textbf{三、1990s。}CORBA 与 Java RMI 把 RPC 工业化。
+
+\section{格局判断}
+
+本书判断：RPC 的贡献是统一了编程模型，代价是把分布式难点从接口设计转移到运行时的失败处理。四十年来的每次事故，多半是有人忘了这一点。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「RPC 就是本地调用」。}延迟与失败都不同。
+
+\noindent\textbf{二、「IDL 解决兼容问题」。}它只解决编解码。
+
+\noindent\textbf{三、「消息模型已经过时」。}异步系统仍在用。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说明 RPC 的三个组成部分。
+  \item 比较本地与远程调用的延迟。
+  \item 解释抽象泄漏的含义。
+  \item 列举 IDL 解决与未解决的问题。
+  \item 讨论重试为何需要幂等。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+1.1从消息到调用 & 部一 1.1部分失败 & 失败模型 \ \\
+1.2接口描述 & 部一 3.1状态机复制 & 服务端一致性 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

@@ -1,0 +1,206 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、样本量估算。}输入：预期效应量、标准差、$\alpha$、功效。边界：效应量必须来自预试验或文献，不能取自本次数据；无脱落时按公式算，有脱落时除以 $(1-r)^2$。代价：效应量估小会浪费样本，估大会导致功效不足。
+
+\noindent\textbf{二、标准误与设计效应。}输入：样本量、层内方差、群内相关系数。边界：设计效应须来自同规模同设计的调查，跨调查借用只能当量级参考。代价：设计效应估低会把区间算窄。
+
+\noindent\textbf{三、多重比较校正。}输入：检验个数、检验间相关性。边界：Bonferroni 不要求独立但偏保守；Holm 在独立或正相关下更有效；FDR 控制适用于探索性筛选。代价：校正越严，功效越低。
+
+\noindent\textbf{四、MCMC 诊断。}输入：多条链、迭代次数、轨迹。边界：$\hat R$ 接近 1 只说明链间一致，不保证收敛；有效样本量按自相关折算。代价：诊断通过不等于模型正确。
+
+\noindent\textbf{五、差分隐私参数。}输入：查询敏感度、隐私预算 $\varepsilon$、查询次数。边界：预算按查询累计，多次发布要拆分；$\varepsilon$ 的取值是政策判断。代价：保护越强，小地理单元的可用性越差。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{常用分布、检验与效应量对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+正态分布 & 均值、方差 & 两参数决定全部矩\\
+二项分布 & 试验次数、成功概率 & 独立同分布前提\\
+泊松分布 & 强度 & 均值等于方差\\
+t 分布 & 自由度 & 自由度越小尾部越厚\\
+卡方分布 & 自由度 & 独立标准正态平方和\\
+F 分布 & 两个自由度 & 两个卡方之比\\
+双侧 $\alpha$ & 0.05 & 惯例，非推导值\\
+效应量 d & 0.2 / 0.5 / 0.8 & Cohen 的小、中、大，属经验分级\\
+相关系数 r & 0.1 / 0.3 / 0.5 & 同样是经验分级，随领域变化\\
+设计效应 & 1.0–3.0 & 整群与多阶段常见区间\\
+MCMC $\hat R$ & 小于 1.01 & 常用收敛判据\\
+差分隐私 $\varepsilon$ & 2020 普查约 19.6 & 据普查局公开披露\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{学派、方法与应用软件的时段对照}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1660s–1700s & 政治算术 & 死亡登记与年金计算驱动\\
+1800s & 误差论与最小二乘 & 天文与测地需要处理超定方程\\
+1890s–1900s & 生物统计学派 & 遗传与优生学提供数据与问题\\
+1920s–1930s & 费希尔学派 & 农业试验需要可计算的设计\\
+1930s–1940s & 奈曼–皮尔逊框架 & 抽样与质量控制需要风险分配\\
+1950s–1960s & 决策论与贝叶斯计算 & 运筹与统计物理推动算法\\
+1970s & S 语言（1976） & 统计计算进入交互环境\\
+1980s & SAS、SPSS、Stata & 商业软件把方法打包\\
+1990s & R（1993）、S-PLUS & 开源生态与可复现脚本\\
+1990s & BUGS（1989 起） & MCMC 模型语言化\\
+2000s & 重抽样与因果推断工具 & 观测研究需求上升\\
+2010s–2020s & 可复现工作流与差分隐私 & 复现危机与隐私法规双重驱动\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章：总体为全市住户，抽样框为户籍册，样本为抽中户，观测单位为户；外推误差属偏差。
+  \item 第 2 章：取 1,2,3,100 四个数，均值 26.5、中位数 2.5；右偏由 100 造成。
+  \item 第 3 章：校正因子 $\sqrt{(5000-500)/(5000-1)}\approx0.949$。
+  \item 第 4 章：除以 $n$ 的方差估计偏差为 $-\sigma^2/n$，方差更小，MSE 更小。
+  \item 第 5 章：枢轴量 $(\bar X-\mu)/(S/\sqrt n)$，分布只依赖 $n$，与 $\mu$ 无关。
+  \item 第 6 章：$p=P(T\ge t_{\text{obs}}\mid H_0)$；$\alpha$ 是事先设定的拒绝阈值。
+  \item 第 7 章：$\hat p=0.2$、$n=50$ 时 $I=50/0.16=312.5$，标准误约 0.057。
+  \item 第 8 章：死亡数除以死亡率得人口，误差来自漏登与死亡率类比。
+  \item 第 9 章：正规方程 $X^\top X\beta=X^\top y$；$X^\top X$ 奇异时解不唯一。
+  \item 第 10 章：$b=r\sigma_y/\sigma_x$，$r=0.5$ 时斜率减半，回退由此而来。
+  \item 第 11 章：$\chi^2=\sum(O-E)^2/E$；自由度等于格数减一减估计参数数。
+  \item 第 12 章：$n=8$ 时双侧 95\% 临界值约 2.31，比正态的 1.96 大。
+  \item 第 13 章：功效函数在零假设点等于 $\alpha$，在备择点随效应增大上升。
+  \item 第 14 章：比例分配 $n_h=nN_h/N$；最优分配 $n_h\propto N_hS_h$。
+  \item 第 15 章：Beta(1,1) 先验与 14/20 得后验 Beta(15,7)，均值 0.682。
+  \item 第 16 章：ATE 为处理组与对照组期望之差；需分配与潜在结果独立。
+  \item 第 17 章：功效 0.4 时阳性预测值约 47\%，可靠度随功效下降。
+  \item 第 18 章：敏感度 2、$\varepsilon=0.5$ 时拉普拉斯尺度为 4。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item Graunt, J. \emph{Natural and Political Observations upon the Bills of Mortality}. London, 1662.
+  \item Halley, E. An estimate of the degrees of the mortality of mankind. \emph{Philosophical Transactions}, 1693.
+  \item Fisher, R. A. \emph{Statistical Methods for Research Workers}. Oliver and Boyd, 1925.
+  \item Neyman, J., Pearson, E. S. On the problem of the most efficient tests of statistical hypotheses. \emph{Phil. Trans. R. Soc. A} 231, 1933.
+  \item Rubin, D. B. Estimating causal effects of treatments. \emph{J. Educ. Psychol.} 66, 1974.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item Ioannidis, J. P. A. Why most published research findings are false. \emph{PLoS Medicine} 2(8), 2005.
+  \item Open Science Collaboration. Estimating the reproducibility of psychological science. \emph{Science} 349, 2015.
+  \item Wasserstein, R. L., Lazar, N. A. The ASA statement on p-values. \emph{The American Statistician} 70(2), 2016.
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item Casella, G., Berger, R. L. \emph{Statistical Inference}. 2nd ed., Duxbury, 2002.
+  \item Hastie, T., Tibshirani, R., Friedman, J. \emph{The Elements of Statistical Learning}. 2nd ed., Springer, 2009.
+  \item Imbens, G. W., Rubin, D. B. \emph{Causal Inference for Statistics, Social, and Biomedical Sciences}. Cambridge, 2015.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写与符号对照（标首现章）}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$n$ & 样本量，首见部一第 1 章\\
+$N$ & 总体规模，首见部一第 3 章\\
+$\bar X$ & 样本均值，首见部一第 1 章\\
+$S^2$ & 样本方差，首见部一第 2 章\\
+$\hat F_n$ & 经验分布函数，首见部一第 1 章\\
+SE & 标准误，首见部一第 3 章\\
+CI & 置信区间，首见部一第 5 章\\
+MLE & 最大似然估计，首见部一第 7 章\\
+MSE & 均方误差，首见部一第 4 章\\
+AIC & 赤池信息准则，首见部一第 7 章\\
+BIC & 贝叶斯信息准则，首见部一第 7 章\\
+$\alpha$ & 显著性水平，首见部一第 6 章\\
+$\beta$ & 第二类错误率，首见部一第 6 章\\
+$r$ & 相关系数，首见部二第 3 章\\
+deff & 设计效应，首见部一第 3 章\\
+ATE & 平均处理效应，首见部二第 9 章\\
+MCMC & 马尔可夫链蒙特卡洛，首见部二第 8 章\\
+PPV & 阳性预测值，首见部二第 10 章\\
+DP & 差分隐私，首见部二第 11 章\\
+$\varepsilon$ & 隐私预算，首见部二第 11 章\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：1936 年《文学文摘》的民调}
+\begin{itemize}
+  \item 时间线：1936 年寄出约 1000 万份问卷，回收约 240 万份，预测兰登胜；盖洛普用约 5 万份配额样本预测罗斯福胜，11 月结果与盖洛普一致。
+  \item 根因：抽样框取自电话与汽车登记名单，1936 年拥有这些物品的人群偏向共和党；回收率低使自选择叠加。
+  \item 可迁移教训：样本量不能抵消抽样框偏差，回收率与覆盖名单要先于样本量检查。
+\end{itemize}
+
+\noindent\textbf{案例二：Sally Clark 案与「百万分之一的巧合」}
+\begin{itemize}
+  \item 时间线：1999 年英国法院审理中，专家把两个婴儿猝死概率相乘，得出「两亿分之一」，成为定罪依据之一；2003 年上诉时该推理被统计学界驳倒，定罪撤销。
+  \item 根因：把两个非独立事件的概率直接相乘，且把「无辜条件下出现两例」的概率误当成「两例即谋杀」的概率。
+  \item 可迁移教训：条件概率的方向与事件独立性是法庭与报告里最容易出错的两处，必须写明前提。
+\end{itemize}
+
+\noindent\textbf{案例三：2020 年美国普查的差分隐私}
+\begin{itemize}
+  \item 时间线：2018 年宣布采用差分隐私；2021 年 8 月发布 PL94-171 数据；2021–2022 年学界与地方政府就区块误差公开争论，普查局调整参数与阈值。
+  \item 根因：链接攻击能力上升使传统保密手段不足；而 $\varepsilon$ 取值偏大以保证可用性，使小单元误差难以接受。
+  \item 可迁移教训：隐私保护与统计粒度是同一枚硬币的两面，参数选择必须公开并接受下游用途的检验。
+\end{itemize}

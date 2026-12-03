@@ -1,0 +1,20 @@
+{
+  "slug": "optimization-book",
+  "title": "最优化",
+  "subtitle": "",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 30,
+  "parts": 2,
+  "deps": [
+    "combgraph-book",
+    "matrix-book",
+    "model-book"
+  ],
+  "metrics": {
+    "pages": 64,
+    "bookmarks": 209,
+    "cjk_chars": 18732
+  },
+  "src_hash": "dea44260a0eb54a9ee59230507e785623bd27447c2e3424a4b15d00c1727d693"
+}

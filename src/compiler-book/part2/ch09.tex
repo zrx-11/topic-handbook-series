@@ -1,0 +1,78 @@
+\chapter{1990s：JIT 与 Java 字节码}
+\markboth{第 9 章\quad 1990s：JIT 与 Java 字节码}{第 9 章\quad 1990s：JIT 与 Java 字节码}
+
+Java 用字节码换取跨平台，用即时编译换回性能。编译与执行的界线由此变得可移动。
+
+\section{字节码与虚拟机}
+
+字节码是栈式指令集，与机器无关。虚拟机解释执行，热点方法交给即时编译器生成机器码。
+
+\section{即时编译的取舍}
+
+\textbf{即时编译}（just-in-time compilation）在运行时编译，能利用运行时类型信息做特化，代价是编译开销与预热。
+
+分层编译把「快速生成」与「深度优化」分阶段，缓解预热问题。
+
+\section{去优化}
+
+激进假设（如「这个调用点只有一种类型」）失效时要退回解释执行，称\textbf{去优化}（deoptimization）。它让优化可以试探，而不必永远正确。
+
+\begin{keypoint}
+\kp{编译与执行的界线可以移动}
+\textbf{字节码与机器无关}，跨平台靠它。
+\textbf{热点方法交给即时编译}，冷代码继续解释。
+\textbf{运行时信息支持特化}，这是 JIT 的优势。
+\textbf{分层编译缓解预热}，先快后优。
+\textbf{去优化让激进假设可撤回}，试探成为可能。
+\end{keypoint}
+
+\section{算例：预热的时间}
+
+一个方法解释执行约慢 10 倍；编译后接近本地代码。典型服务器应用预热需数分钟，期间吞吐约为稳态的 60\%–70\%。
+
+\section{深入：AOT 与 JIT 的边界}
+
+移动端与云端对启动时间敏感，推动提前编译回归；服务端长时间运行，JIT 的收益更大。选择取决于生命周期，而非语言。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1995 年。}Java 1.0 发布，字节码与虚拟机成为卖点。
+
+\noindent\textbf{二、1999 年。}HotSpot 虚拟机引入分层与自适应优化。
+
+\noindent\textbf{三、2000s。}JIT 在 .NET、JavaScript 引擎中普及。
+
+\section{格局判断}
+
+本书判断：JIT 把「编译期」从时间点变成区间，优化可以在有更多信息时再发生。这改变了语言设计的约束：不必在编译期决定一切。代价是性能变得依赖运行时状态，难以静态预测。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「解释执行一定慢」。}JIT 后接近本地代码。
+
+\noindent\textbf{二、「JIT 没有编译开销」。}预热与内存都是成本。
+
+\noindent\textbf{三、「去优化是失败」。}它是可撤回优化的机制。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说明字节码与机器码的差别。
+  \item 解释分层编译的两个阶段。
+  \item 举一个依赖运行时类型的优化。
+  \item 说明去优化的触发条件。
+  \item 比较 AOT 与 JIT 的适用场景。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+9.1字节码与虚拟机 & 部一 1.3编译器与解释器 & 混合执行 \ \\
+9.3去优化 & 部一 7.1常见优化 & 假设与回退 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

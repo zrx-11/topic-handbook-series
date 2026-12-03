@@ -1,0 +1,178 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+部分失败 & partial failure & 一部分组件失效而其余仍运行。\\
+异步模型 & asynchronous model & 消息延迟无上界。\\
+部分同步模型 & partially synchronous model & 存在未知但有限的延迟上界。\\
+因果序 & causal order & 发消息先于收消息的偏序。\\
+并发事件 & concurrent events & 不可比较的两个事件。\\
+逻辑时钟 & logical clock & 用计数给事件排序的机制。\\
+向量时钟 & vector clock & 按进程记录计数以判并发。\\
+混合逻辑时钟 & hybrid logical clock & 物理时间与逻辑计数结合。\\
+状态机复制 & state machine replication & 副本按同序执行同一命令。\\
+线性一致 & linearizability & 每个操作在调用与返回之间原子生效。\\
+顺序一致 & sequential consistency & 所有进程看到同一顺序。\\
+最终一致 & eventual consistency & 停止写入后副本收敛。\\
+共识 & consensus & 一组进程对某值达成一致。\\
+两阶段提交 & two-phase commit & 先询问后提交的原子提交协议。\\
+Paxos & Paxos & 多数派与编号构成的共识协议。\\
+Raft & Raft & 以领导者为核心的共识协议。\\
+多数派 & quorum & 超过半数的副本集合。\\
+FLP 结果 & FLP impossibility & 异步模型下确定性共识不可终止。\\
+CAP & CAP theorem & 分区时无法兼顾一致与可用。\\
+PACELC & PACELC & 未分区时一致与延迟也有取舍。\\
+分区容忍 & partition tolerance & 网络分区下仍能运行。\\
+崩溃故障 & crash fault & 节点停止但不发送错误信息。\\
+拜占庭故障 & Byzantine fault & 节点可任意作恶。\\
+故障域 & failure domain & 同时失效的一组组件。\\
+远程过程调用 & remote procedure call & 把远程调用包装成函数调用。\\
+接口描述语言 & interface description language & 描述跨语言接口的语法。\\
+幂等 & idempotence & 重复执行与执行一次效果相同。\\
+补偿事务 & compensating transaction & 用反向操作抵消已完成步骤。\\
+分布式事务 & distributed transaction & 跨多个资源的原子操作。\\
+一致性哈希 & consistent hashing & 节点增减只影响局部键的分配。\\
+反熵 & anti-entropy & 后台比较副本并修复差异。\\
+读修复 & read repair & 读时发现旧副本并回写。\\
+暗示移交 & hinted handoff & 临时节点代存不可达副本的写。\\
+冲突合并 & conflict resolution & 把并发版本合为一个值。\\
+CRDT & conflict-free replicated data type & 合并可交换的复制数据类型。\\
+墓碑 & tombstone & 删除操作的持久标记。\\
+真时间 & TrueTime & 返回带误差界的时间区间。\\
+外部一致性 & external consistency & 跨事务的全局顺序与实时一致。\\
+模型检查 & model checking & 穷举状态空间寻找反例。\\
+规格语言 & specification language & 描述系统行为的形式语言。\\
+可观测性 & observability & 把系统内部状态变成可查询数据。\\
+尾部采样 & tail sampling & 按结果保留慢与错请求的追踪。\\
+有状态服务 & stateful service & 需要持久保存数据的服务。\\
+控制器循环 & controller loop & 不断把实际状态收敛到期望状态。\\
+法定人数读 & quorum read & 读多数副本以取最新值。\\
+\end{longtable}
+}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.4cm}p{11.4cm}@{}}
+\caption{核心公式与判据}\label{tab:formB}\\
+\toprule
+\theadrow
+\textbf{名称} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{名称} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Lamport 时钟 & $C_i=C_i+1$；收消息时 $C_j=\max(C_j,C_{\text{msg}})+1$\\
+向量时钟 & $V_i[i]{+}{+}$；收消息时 $V_j=\max(V_j,V_{\text{msg}})$\\
+并发判定 & $V_a\parallel V_b$ 当且仅当互不逐分量 $\le$\\
+多数派 & $|Q|>\tfrac{n}{2}$，且任意两多数派相交\\
+崩溃容忍 & $n\ge2f+1$\\
+拜占庭容忍 & $n\ge3f+1$\\
+两阶段提交 & 准备（vote）→ 提交（commit/abort）\\
+Paxos 安全 & 提案编号单调，接受者只接受更大编号\\
+Raft 日志匹配 & 若两条日志同索引同任期，则前缀相同\\
+CAP & 分区时 $\neg(C\wedge A)$\\
+PACELC & 未分区时在延迟与一致间取舍\\
+CRDT 合并 & 需交换、结合、幂等\\
+TrueTime & $t\in[t-\epsilon,t+\epsilon]$\\
+可用性 & $A=\mathrm{MTTF}/(\mathrm{MTTF}+\mathrm{MTTR})$\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{9.2cm}p{4.55cm}@{}}
+\caption{分布式系统大事年表（1969–2021）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1969 & ARPANET 首个节点连通 & 分组交换网络起步\\
+1978 & Lamport 的逻辑时钟 & 顺序可脱离时间\\
+1981 & 事务处理监控器商用 & 分布式事务雏形\\
+1984 & Birrell 与 Nelson 的 RPC & 远程调用语义化\\
+1987 & XA 规范提出 & 两阶段提交标准化\\
+1985 & FLP 不可能性结果 & 异步共识的边界\\
+1989 & Lamport 写出 Paxos 草稿 & 共识有安全性证明\\
+1996 & Brewer 提出 CAP 猜想 & 取舍成为公共词汇\\
+1998 & Paxos 正式发表 & 协议进入学界视野\\
+2000 & Brewer 的 PODC 演讲 & CAP 广泛传播\\
+2002 & Gilbert 与 Lynch 证明 CAP & 从猜想变定理\\
+2007 & Dynamo 论文发表 & 最终一致工程化\\
+2008 & Cassandra 开源 & 去中心存储扩散\\
+2011 & CRDT 形式化 & 无协调复制有类型\\
+2012 & Spanner 论文发表 & 真时间支撑强一致\\
+2012 & Abadi 提出 PACELC & 补上延迟维度\\
+2013 & Raft 论文发表 & 共识可教学\\
+2014 & Kubernetes 开源 & 编排标准化\\
+2016 & StatefulSet 稳定 & 有状态服务可编排\\
+2015 & IronFleet 实现级验证 & 形式化进入工程\\
+2019 & 托管共识服务普及 & 共识商品化\\
+2021 & 多可用区成为默认 & 故障域意识普及\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「分布式就是多台机器」。难点在部分失败。
+  \item 「超时说明对端挂了」。它只说明没按时回。
+  \item 「加机器就能扩容」。一致性成本随之上升。
+  \item 「时间戳能决定顺序」。物理时钟不能排全序。
+  \item 「逻辑时钟能给全序」。它只给偏序。
+  \item 「向量时钟没有代价」。空间随节点数增长。
+  \item 「强一致就是好」。代价是延迟与可用性。
+  \item 「最终一致等于不一致」。它保证收敛，只是不保证时点。
+  \item 「两阶段提交就是共识」。它不保证终止。
+  \item 「共识可以既快又强」。延迟是物理下界。
+  \item 「CAP 是三选二」。P 必须接受。
+  \item 「选 AP 就不用管一致性」。仍要保证收敛。
+  \item 「拜占庭容错更安全所以该用」。成本高，多数场景不需要。
+  \item 「网络假设无关紧要」。它决定算法是否存在。
+  \item 「Dynamo 适用于所有场景」。账本类不适合。
+  \item 「合并很简单」。需满足交换、结合、幂等。
+  \item 「CRDT 不需要任何协调」。设计期要定合并函数。
+  \item 「CRDT 适用于所有数据」。不变量类不行。
+  \item 「TrueTime 是精确时钟」。它是带误差的区间。
+  \item 「Kubernetes 能跑有状态服务」。它保身份，不保一致。
+\end{enumerate}
+
+\needspace{15\baselineskip}

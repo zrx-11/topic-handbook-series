@@ -1,0 +1,179 @@
+% @appendix E
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\section{杂交实验}
+选纯系、设正反交、记录子代比例；样本量按预期比例估算；卡方检验判断偏离是否显著。比例偏离先查存活率与受精方式，不急着改理论。
+
+\section{测序分析}
+先固定质控阈值与比对参数，再报告覆盖度、重复率与污染；变异调用需正交验证；公开代码与参数，便于复核。
+
+\section{系统树构建}
+选同源序列、比对、选模型；用自举或后验概率评估支持度；多基因与多方法比较，冲突处标为未解决，不强行合一。
+
+\section{功能验证}
+先做表达或表型相关，再做敲低、过表达或编辑；设对照与救援实验；报告效应量与脱靶检测，不只看显著。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{4.2cm}p{5.2cm}p{5.6cm}@{}}
+\toprule\theadrow\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule\endfirsthead\toprule\theadrow\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule\endhead\bottomrule\endlastfoot
+人类基因组大小 & 约 30 亿碱基对 & 常染色质部分\\
+人类基因数 & 约 2 万个蛋白编码基因 & 注释随版本变\\
+测序读长 & 短读 100 到 300 碱基，长读可达数万 & 按平台与用途选\\
+测序覆盖 & 全基因组常 30 倍以上 & 临床与科研要求不同\\
+PCR 循环数 & 30 到 40 & 过多进入平台期\\
+CRISPR 向导长度 & 约 20 个核苷酸 & 需与 PAM 相邻\\
+遗传图单位 & 1 ％ 重组率约 1 厘摩 & 距离近似\\
+哈迪温伯格样本 & 不少于 100 个体 & 小样本估计不稳\\
+群体有效大小 & 远小于普查数 & 繁殖贡献不均\\
+密码子总数 & 64 & 含 3 个终止密码子\\
+氨基酸种类 & 20 种标准氨基酸 & 另有硒代半胱氨酸等\\
+编辑效率 & 常见 10％ 到 80％ & 依细胞、位点与递送\\
+\end{longtable}}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{2.8cm}p{4.4cm}p{7.8cm}@{}}
+\toprule\theadrow\textbf{时段} & \textbf{名称版本} & \textbf{关键变化与动因}\\
+\midrule\endfirsthead\toprule\theadrow\textbf{时段} & \textbf{名称版本} & \textbf{关键变化与动因}\\
+\midrule\endhead\bottomrule\endlastfoot
+1859–1900 & 演化与遗传 & 达尔文、孟德尔、重发现\\
+1900–1915 & 染色体 & 摩尔根、斯特蒂文特、连锁作图\\
+1918–1950 & 现代综合 & 费希尔、霍尔丹、赖特、杜布赞斯基\\
+1944–1953 & DNA & 艾弗里、赫尔希-蔡斯、双螺旋\\
+1953–1966 & 信息流 & 中心法则、操纵子、密码表\\
+1977–1983 & 测序与工程 & 桑格、PCR、克隆\\
+1990–2003 & 基因组 & 人类基因组计划\\
+2003–2015 & 组学 & 转录组、蛋白质组、网络\\
+2012–2020 & 编辑 & CRISPR、碱基编辑、种系争议\\
+2010–2024 & 合成 & 合成基因组、最小细胞、治理\\
+1859–2024 & 方法线 & 观察、实验、测序、编辑\\
+1900–2024 & 概念线 & 基因、信息、调控、网络\\
+\end{longtable}}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：膜、代谢、遗传物质；病毒有遗传但无独立代谢，故为边缘案例。
+  \item 第 2 章选题：3 比 1；基因型是组合，表型是可观察性状；显性指杂合时表型与纯合显性相同。
+  \item 第 3 章选题：编码区与调控区；剪接去内含子；替换插入缺失结构改变；重组增加组合。
+  \item 第 4 章选题：肽键连接；疏水效应、氢键与二硫键稳定；酶稳定过渡态；替换改变结构。
+  \item 第 5 章选题：种群；突变与重组；繁殖成功；小种群；比较、实验与谱系证据。
+  \item 第 6 章选题：差异表达；分裂、迁移、黏附与凋亡；增强子控制时空；冗余与反馈。
+  \item 第 7 章选题：出生、死亡、迁入、迁出；年龄结构影响未来；竞争捕食共生；能量单向物质循环。
+  \item 第 8 章选题：生殖隔离；独立谱系；共同祖先与分化；祖先来源与独立起源；无性繁殖。
+  \item 第 9 章选题：模式与相关；控制变量与对照；读序列比较变异；可检验预测；干预与重复。
+  \item 第 10 章选题：人工选择、生物地理、化石、比较解剖；独立提出；分类与同源；隔离与时间。
+  \item 第 11 章选题：离散与混合；成对因子分离；不同染色体或距离远；随机受精同等存活；重发现。
+  \item 第 12 章选题：白眼与性别连锁；同染色体一起传递；重组频率排序；双交换低估；重组与序列。
+  \item 第 13 章选题：孟德尔与连续变异；等位基因频率；漂变与适应景观；《遗传学与物种起源》；发育与宏演化。
+  \item 第 14 章选题：排除蛋白与 RNA；硫标蛋白磷标 DNA；A-T、G-C；复制与存储；富兰克林。
+  \item 第 15 章选题：四与十六不够；多聚 U 编码苯丙氨酸；多个密码子对应同一氨基酸；起始位置。
+  \item 第 16 章选题：DNA 到 RNA 到蛋白质；补充不推翻；加工剪接出核；阻遏蛋白与乳糖；剪接与修饰。
+  \item 第 17 章选题：双脱氧终止；变性退火延伸；切割特定序列；分离扩增；污染与引物。
+  \item 第 18 章选题：逐步克隆与鸟枪；重复序列；编码调控重复；个体偏差；常染色质。
+  \item 第 19 章选题：RNA 与蛋白；分子与相互作用；边需验证；批次效应；统计与实验。
+  \item 第 20 章选题：细菌免疫；引导定位；易错修复或同源重组；高保真与双切口；可遗传风险。
+  \item 第 21 章选题：序列支持自我复制；最少必需基因；功能未鉴定；筛查监管透明；工程与机制。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\section{一手}
+\begin{itemize}
+  \item Darwin, C. On the Origin of Species. 1859.
+  \item Mendel, G. Versuche über Pflanzen-Hybriden. 1866.
+  \item Watson, J., Crick, F. Molecular Structure of Nucleic Acids. Nature, 1953.
+  \item Jacob, F., Monod, J. Genetic regulatory mechanisms in the synthesis of proteins. 1961.
+  \item Jinek, M. et al. A programmable dual-RNA-guided DNA endonuclease. Science, 2012.
+\end{itemize}
+
+\section{综述}
+\begin{itemize}
+  \item Alberts, B. et al. Molecular Biology of the Cell. 7th ed., 2022.
+  \item Futuyma, D. Evolution. 4th ed., 2017.
+  \item Griffiths, A. et al. Introduction to Genetic Analysis. 12th ed., 2020.
+\end{itemize}
+
+\section{教材}
+\begin{itemize}
+  \item Campbell, N., Reece, J. Biology. 12th ed., 2020.
+  \item Lewin, B. Genes. 12th ed., 2018.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{3.2cm}p{10.0cm}p{1.8cm}@{}}
+\toprule\theadrow\textbf{缩写符号} & \textbf{全称与说明} & \textbf{首现}\\
+\midrule\endfirsthead\toprule\theadrow\textbf{缩写符号} & \textbf{全称与说明} & \textbf{首现}\\
+\midrule\endhead\bottomrule\endlastfoot
+DNA & 脱氧核糖核酸，遗传信息载体 & 第 3 章\\
+RNA & 核糖核酸，转录与翻译的中间分子 & 第 16 章\\
+PCR & Polymerase Chain Reaction，聚合酶链反应 & 第 17 章\\
+CRISPR & 成簇规律间隔短回文重复，细菌免疫系统 & 第 20 章\\
+Cas9 & CRISPR 相关核酸酶 & 第 20 章\\
+gRNA & Guide RNA，向导 RNA & 第 20 章\\
+HGP & Human Genome Project，人类基因组计划 & 第 18 章\\
+SNP & 单核苷酸多态性 & 第 19 章\\
+GWAS & 全基因组关联分析 & 第 19 章\\
+LOD & 连锁分析的对数优势得分 & 第 12 章\\
+ORF & 开放阅读框 & 第 15 章\\
+PAM & 原间隔序列邻近基序，Cas9 识别所需 & 第 20 章\\
+N50 & 组装连续性指标 & 第 18 章\\
+cM & 厘摩，遗传图距单位 & 第 12 章\\
+Fst & 群体分化指数 & 第 13 章\\
+eQTL & 表达数量性状位点 & 第 19 章\\
+ENCODE & DNA 元件百科全书项目 & 第 19 章\\
+JCVI & J. Craig Venter 研究所 & 第 21 章\\
+HWE & Hardy-Weinberg Equilibrium，哈迪温伯格平衡 & 第 13 章\\
+MGE & 移动遗传元件 & 第 3 章\\
+\end{longtable}}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：从孟德尔到染色体}
+\begin{itemize}
+  \item 时间线：1866 年孟德尔发表分离与自由组合；1900 年重发现；1910 年摩尔根发现伴性遗传；1913 年斯特蒂文特作图。
+  \item 根因：颗粒遗传解释隐性潜伏，染色体提供物理载体，重组频率提供作图工具；三者合流形成染色体遗传理论。
+  \item 可迁移教训：遇到“性状如何传递”的问题，先分清颗粒、载体与重组三层，不要用一个词包办。
+\end{itemize}
+
+\noindent\textbf{案例二：DNA 结构与信息流}
+\begin{itemize}
+  \item 时间线：1944 年艾弗里证明转化因子是 DNA；1953 年双螺旋；1958 年中心法则；1961 年操纵子。
+  \item 根因：结构解释复制与存储，中心法则解释信息方向，操纵子解释表达开关；三者共同把基因变成可读、可调控的模块。
+  \item 可迁移教训：不要把中心法则读成“DNA 决定一切”；它描述序列信息流向，调控与反馈另有一层。
+\end{itemize}
+
+\noindent\textbf{案例三：从基因组到编辑}
+\begin{itemize}
+  \item 时间线：1990 年 HGP 启动；2003 年完成；2012 年 CRISPR 编程切割；2020 年诺贝尔奖。
+  \item 根因：参考基因组提供比较标准，CRISPR 把编辑变成可编程操作；但参考多样性、脱靶与种系伦理仍是约束。
+  \item 可迁移教训：评估编辑技术要同时问：效率、精度、递送与治理；缺一项就不能说“可用”。
+\end{itemize}

@@ -1,0 +1,69 @@
+\chapter{清洗：缺失、重复与错误}
+
+真实数据很少干净：缺失、重复、单位不一致、录入错误、异常值。清洗不是「删掉不好看的」，而是恢复可分析性。
+
+本章讲缺失机制、去重、单位统一与错误检测。原则是：每一步都留痕，每一次删除都有理由。
+
+\section{缺失机制}
+
+完全随机缺失（MCAR）、随机缺失（MAR）、非随机缺失（MNAR）。机制决定处理方法。
+
+删行在 MCAR 下无偏，在 MNAR 下会系统偏离；插补在 MAR 下可用，在 MNAR 下要有模型。
+
+\section{重复与实体}
+
+重复分完全重复与实体重复（同一人两条记录）。去重要先定义「同一实体」的键。
+
+键选错，会把不同实体合并；键太严，会留下重复。
+
+\section{错误检测}
+
+范围检查、一致性检查、分布检查。单位错误常表现为量级突变。
+
+异常值不等于错误；先查来源，再决定修正或保留。
+
+\begin{keypoint}
+\textbf{缺失分 MCAR、MAR、MNAR}。
+\textbf{删行只在 MCAR 下无偏}。
+\textbf{去重要先定义实体键}。
+\textbf{单位错误常表现为量级突变}。
+\textbf{异常值不等于错误}。
+\end{keypoint}
+
+\section{算例：身高 170 与 1.70}
+同一列混了厘米与米，均值会被 170 主导。按量级分组可发现双峰。
+
+统一单位后，分布恢复正常；这是清洗，不是建模。
+
+\section{深入：清洗的可复现性}
+清洗脚本要版本化，每一步输入输出可追溯。否则半年后没人知道为什么删了那 3\%。
+
+数据血缘（后文第 13 章）把清洗步骤变成可审计的图。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}缺失值填均值就行\quad \textbf{校正：}会缩小方差、扭曲相关。
+\item \textbf{误解：}重复就是完全相同的行\quad \textbf{校正：}实体重复更常见。
+\item \textbf{误解：}异常值都该修正\quad \textbf{校正：}可能是真实极端。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 三种缺失机制？\\ \textit{提示：}MCAR、MAR、MNAR。
+\item 删行何时无偏？\\ \textit{提示：}MCAR。
+\item 去重的前提？\\ \textit{提示：}定义实体键。
+\item 单位错误的典型表现？\\ \textit{提示：}量级突变/双峰。
+\item 清洗为什么要留痕？\\ \textit{提示：}可复现与可审计。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+7.1缺失 & 6.2自助 & 插补的不确定性要用自助估。 \\
+7.2去重 & 9.2键 & 关系模型的主键是去重的形式化。 \\
+7.3错误 & 13.1质量 & 质量规则是清洗的制度化。 \\
+\bottomrule
+\end{tabular}
+\end{center}

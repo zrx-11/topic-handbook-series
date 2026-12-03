@@ -1,0 +1,79 @@
+\chapter{代数图论：谱与扩张}
+
+代数图论用矩阵研究图：邻接矩阵的特征值、Laplacian 的谱、扩张子的边膨胀。
+
+本章讲谱图论、Cheeger 不等式与扩张子；重点是「谱如何控制结构」。
+
+\section{邻接谱}
+
+邻接矩阵 $A$ 的特征值 $\lambda_1\ge\cdots\ge\lambda_n$。$d$-正则图 $\lambda_1=d$，特征向量为全一。
+
+二分图的谱关于原点对称；$\lambda_n=-d$ 当且仅当图二分。
+
+\section{Laplacian 与连通性}
+
+Laplacian $L=D-A$，特征值 $0=\mu_1\le\mu_2\le\cdots$。$\mu_2>0$ 当且仅当图连通。
+
+Cheeger 不等式：$\mu_2/2\le h(G)\le\sqrt{2d\mu_2}$，把谱隙与边膨胀连起来。
+
+\section{扩张子}
+
+扩张子是小度、高连通、边膨胀大的图。随机 $d$-正则图以高概率是扩张子。
+
+扩张子用于网络设计、纠错码与去随机化；显式构造是代数与组合的交汇。
+
+\begin{keypoint}
+\textbf{$\lambda_1=d$（$d$-正则），全一向量}。
+\textbf{二分图谱对称}。
+\textbf{$\mu_2>0$ 等价于连通}。
+\textbf{Cheeger 不等式连接谱隙与边膨胀}。
+\textbf{随机正则有图高概率是扩张子}。
+\end{keypoint}
+
+\section{算例：环与完全图的谱}
+$n$ 环 $C_n$ 的邻接特征值 $2\cos(2\pi k/n)$，$\mu_2=2-2\cos(2\pi/n)\approx(2\pi/n)^2$，谱隙小。
+
+完全图 $K_n$ 的 $\mu_2=n$，谱隙大，膨胀好。
+
+\section{深入：谱的边界}
+谱只给全局信息；两个图可以同谱不同构（同谱图）。
+
+Cheeger 不等式是双边界，但常数不紧；扩张子的显式构造仍需代数工具。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Cheeger 1970 年在黎曼几何中证明 Cheeger 不等式；Alon–Milman 1985 年给出图版本。
+\item Alon 1986 年用谱方法构造扩张子；Margulis 1973 年用 Kazhdan 性质给出显式构造。
+\item 1990s 后，谱图论进入算法（谱聚类）与编码（LDPC）。
+\end{enumerate}
+
+\section{格局判断}
+谱方法把组合问题变成线性代数，但不是所有图问题都能谱化。判断一个谱界是否有用，看它是否给出结构结论（连通、膨胀）而不只是数值。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}谱决定图\quad \textbf{校正：}同谱图不同构。
+\item \textbf{误解：}$\mu_2$ 大一定膨胀好\quad \textbf{校正：}Cheeger 给界，常数不紧。
+\item \textbf{误解：}随机图没有显式构造\quad \textbf{校正：}随机存在，显式构造是另一回事。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item $d$-正则图的 $\lambda_1$？\\ \textit{提示：}$d$。
+\item 连通性与 $\mu_2$ 的关系？\\ \textit{提示：}$\mu_2>0$ 连通。
+\item Cheeger 不等式说什么？\\ \textit{提示：}谱隙与边膨胀互相控制。
+\item 二分图的谱性质？\\ \textit{提示：}关于原点对称。
+\item 扩张子的定义？\\ \textit{提示：}小度、高边膨胀。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+14.1邻接谱 & 6.1邻接矩阵 & 谱是邻接矩阵的特征值。 \\
+14.2Laplacian & 7.1树 & $\mu_2$ 衡量连通强度。 \\
+14.3扩张 & 19.3平面性 & 扩张与平面性是两种结构极端。 \\
+\bottomrule
+\end{tabular}
+\end{center}

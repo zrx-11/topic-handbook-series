@@ -1,0 +1,181 @@
+% @appendix E
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\section{索引预算的估算}
+先估 posting 总量：文档数 × 平均词项数 × 平均出现次数；再乘每条压缩后的平均字节。位置索引只在需要的字段上开，正文位置列表常是体积主项。估算结果与实测偏差超过三成时，先查切分粒度与去重规则。
+
+\section{评估集的抽样}
+查询按真实流量分层抽样，覆盖头部、腰部与长尾；每层至少 30 条查询，才能把百分点差异与噪声分开。判定采用双人独立标注加第三人仲裁，记录一致率。评估集与调参集必须分开，否则分数不可外推。
+
+\section{延迟预算的分配}
+端到端延迟拆成召回、精排、组装与生成四段。召回通常占 10％ 到 20％，精排占 50％ 以上，生成随输出长度线性增长。预算分配先定上限，再决定候选数与块大小；反过来做，常在上线后发现无法压缩。
+
+\section{图谱覆盖率的估算}
+用人工构造的种子问题集，逐条检查图谱能否给出答案与证据。覆盖率 = 可答问题数 / 总问题数，按实体类型与关系类型分层报告。只报总体覆盖率会掩盖长尾关系的缺失。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{4.2cm}p{5.2cm}p{5.6cm}@{}}
+\toprule\theadrow\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule\endfirsthead\toprule\theadrow\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule\endhead\bottomrule\endlastfoot
+BM25 k1 & 1.2 到 2.0 & 早期 TREC 语料经验值，需按语料重调\\
+BM25 b & 0.3 到 0.75 & 短文本取小值，长文档取大值\\
+切块大小 & 200 到 800 字 & 按文档类型与上下文预算选择\\
+切块重叠 & 10％ 到 20％ & 防止边界处证据被切断\\
+召回候选数 & 100 到 300 & 与精排成本权衡\\
+精排候选数 & 50 到 200 & 交叉编码器逐条前向，延迟线性增长\\
+双塔向量维度 & 128 到 768 & 受训练数据与索引成本约束\\
+ANN 召回率 & 0.90 到 0.98 & 按延迟预算设定，需与精确结果对比\\
+PageRank 阻尼 & 0.85 & PageRank 原始论文与后续实现的常用值\\
+置信度入库阈值 & 0.9 附近 & 工业图谱的常见起点，按人工队列容量调整\\
+拒答阈值 & 0.5 到 0.7 & 按误答代价设定，需同时报告拒答率与误答率\\
+评估查询数 & 每层至少 30 条 & 低于此数，百分点差异常落在噪声内\\
+\end{longtable}}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{2.8cm}p{4.4cm}p{7.8cm}@{}}
+\toprule\theadrow\textbf{时段} & \textbf{名称版本} & \textbf{关键变化与动因}\\
+\midrule\endfirsthead\toprule\theadrow\textbf{时段} & \textbf{名称版本} & \textbf{关键变化与动因}\\
+\midrule\endhead\bottomrule\endlastfoot
+1945–1960 & Memex 与机械检索 & 缩微胶片、边缘切口卡；检索的是属性组合，更新慢\\
+1960–1975 & 联机检索 & 远程主机、布尔式、按时间计费；检索员代查\\
+1970–1985 & 商用数据库 & 受控词表、叙词表、按条计费；可审计优先于排序\\
+1985–1995 & 光盘与桌面检索 & CD-ROM 把库搬到本地，更新周期以月计\\
+1992–2000 & TREC 与统计检索 & 统一测试集、BM25、评估纪律\\
+1995–2005 & 网络搜索 & 抓取覆盖、链接分析、锚文本、反 spam\\
+2002–2012 & 学习排序 & 特征工程、点击日志、位置偏置校正\\
+1999–2012 & 语义网 & RDF、OWL、SPARQL、链接数据；发布成本高\\
+2007–2020 & 工业知识图谱 & 模式约束、实体消歧、置信度与人工校验\\
+2013–2020 & 表示学习与稠密检索 & 词嵌入、双塔、ANN、混合召回\\
+2018–2022 & 预训练与两阶段检索 & 上下文嵌入、后期交互、交叉编码器精排\\
+2020–2025 & 检索增强生成 & 切块、召回、引用归因、智能体检索\\
+\end{longtable}}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：布尔式强调实体与年份的共现，自然语言式保留“创新高”这一意图；前者精度高、易漏检，后者召回宽、需相关性模型压制噪声。
+  \item 第 2 章选题：标题权重高、正文权重中、时间做过滤；理由是标题意图集中，正文提供上下文，时间用于约束时效。
+  \item 第 3 章选题：三个文档的词项列表按文档号递增；posting 存文档号、词频、位置三项，文档号做差值编码。
+  \item 第 4 章选题：A 与（B 或 C）与非 D；集合运算确定，但没有名次，相关率只能抽样估计。
+  \item 第 5 章选题：IDF 为 log(100/10) 约 2.30；词袋丢失词序，短语、否定与邻近查询失效。
+  \item 第 6 章选题：k1 趋于无穷时饱和消失，退化为线性 TF；b=0 不做长度修正。
+  \item 第 7 章选题：F1 约 0.533；MAP 只看二值相关，NDCG 按位置折损并允许分级，故两系统排序可能相反。
+  \item 第 8 章选题：编辑距离 1 内替换并加白名单；风险是真实专名被误改，需保留原查询一路召回。
+  \item 第 9 章选题：主语、谓语、宾语各一；同名实体需按上下文消歧，类型约束可剪枝降延迟。
+  \item 第 10 章选题：胶片更新需重拍整卷，倒排索引可增量写入小段再归并；前者适合静态档案，后者适合持续增长语料。
+  \item 第 11 章选题：入口词收缩写、旧称与英文全称；按条计费让系统偏好少而准，减少用户翻页成本。
+  \item 第 12 章选题：文档集固定语料，查询集固定需求，判定固定真值；池化未覆盖的文档默认不相关，故低估新系统召回。
+  \item 第 13 章选题：按出链均分权重再加阻尼均匀项；C 约 0.52、A 约 0.15，排序 C 高于 B 高于 A。
+  \item 第 14 章选题：特征如 BM25、链接、时效；位置偏置靠随机交换或倾向权重校正，否则模型学到“前排即相关”。
+  \item 第 15 章选题：机构-名称、机构-所在地、机构-上级三条三元组；开放世界下缺失不等于错误，完整性校验需另设封闭约束。
+  \item 第 16 章选题：主语宾语都限定为公司类型；检索式抽取的冲突按来源白名单与时间排序裁决。
+  \item 第 17 章选题：文档编码不依赖查询，故可离线预计算；含精确型号或错误码的查询稠密检索易失效，需混合词项召回。
+  \item 第 18 章选题：打分为头向量加关系向量与尾向量的距离；一对多时单一平移无法同时满足多个尾，故难处理。
+  \item 第 19 章选题：双塔可离线预计算文档向量，交叉编码器每条候选一次前向；故召回用双塔、精排用交叉编码器。
+  \item 第 20 章选题：三段为检索、组装、生成；块 200 字适合短问答，500 字适合长论述，需按上下文预算取舍。
+  \item 第 21 章选题：检索层看召回与 NDCG，生成层看正确率与引用一致性；可追溯至少记录文档、版本与片段。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\section{一手}
+\begin{itemize}
+  \item Bush, V. As We May Think. The Atlantic Monthly, 1945.
+  \item Brin, S., Page, L. The Anatomy of a Large-Scale Hypertextual Web Search Engine. WWW, 1998.
+  \item Robertson, S., Walker, S. Some Simple Effective Approximations to the 2-Poisson Model. TREC-3, 1994.
+  \item Karpukhin, V. et al. Dense Passage Retrieval for Open-Domain Question Answering. EMNLP, 2020.
+  \item Lewis, P. et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS, 2020.
+\end{itemize}
+
+\section{综述}
+\begin{itemize}
+  \item Manning, C., Raghavan, P., Schütze, H. Introduction to Information Retrieval, 2008.
+  \item Sanderson, M. Test Collection Based Evaluation of Information Retrieval Systems. 2010.
+  \item Hogan, A. et al. Knowledge Graphs. ACM Computing Surveys, 2021.
+  \item Zhu, Y. et al. Retrieval-Augmented Generation for AI-Generated Content: A Survey. 2024（预印本，未评审）.
+\end{itemize}
+
+\section{教材}
+\begin{itemize}
+  \item Baeza-Yates, R., Ribeiro-Neto, B. Modern Information Retrieval, 2nd ed., 2011.
+  \item Croft, W. B., Metzler, D., Strohman, T. Search Engines: Information Retrieval in Practice, 2009.
+  \item Hogan, A. et al. Knowledge Graphs, 2021.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{3.2cm}p{10.0cm}p{1.8cm}@{}}
+\toprule\theadrow\textbf{缩写符号} & \textbf{全称与说明} & \textbf{首现}\\
+\midrule\endfirsthead\toprule\theadrow\textbf{缩写符号} & \textbf{全称与说明} & \textbf{首现}\\
+\midrule\endhead\bottomrule\endlastfoot
+IR & Information Retrieval，信息检索 & 第 1 章\\
+TF & Term Frequency，词频 & 第 3 章\\
+IDF & Inverse Document Frequency，逆文档频率 & 第 5 章\\
+BM25 & Best Matching 25，Okapi 的排序函数 & 第 6 章\\
+MAP & Mean Average Precision，平均精度均值 & 第 7 章\\
+NDCG & Normalized Discounted Cumulative Gain，归一化折损累计增益 & 第 7 章\\
+RDF & Resource Description Framework，资源描述框架 & 第 9 章\\
+URI & Uniform Resource Identifier，统一资源标识符 & 第 15 章\\
+OWL & Web Ontology Language，本体描述语言 & 第 15 章\\
+SPARQL & RDF 图查询语言 & 第 15 章\\
+KG & Knowledge Graph，知识图谱 & 第 9 章\\
+ANN & Approximate Nearest Neighbor，近似最近邻 & 第 17 章\\
+DPR & Dense Passage Retrieval，稠密段落检索 & 第 17 章\\
+GNN & Graph Neural Network，图神经网络 & 第 18 章\\
+PLM & Pre-trained Language Model，预训练语言模型 & 第 19 章\\
+RAG & Retrieval-Augmented Generation，检索增强生成 & 第 20 章\\
+MRR & Mean Reciprocal Rank，平均倒数排名 & 第 18 章\\
+HITS & Hyperlink-Induced Topic Search，枢纽与权威算法 & 第 13 章\\
+TREC & Text REtrieval Conference，文本检索会议 & 第 12 章\\
+NDCG@k & 截断到前 k 条的 NDCG & 第 7 章\\
+\end{longtable}}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：PageRank 与网络搜索的转向}
+\begin{itemize}
+  \item 时间线：1995 年 AltaVista 以全文索引获得规模优势；1998 年 Brin 与 Page 发表 PageRank 与 Google 架构；此后链接先验与抓取覆盖成为竞争主线。
+  \item 根因：单文档词频无法区分“被大量高质量页面引用”的页面与“自己重复关键词”的页面；链接提供了站外第三方信号。
+  \item 可迁移教训：排序信号要尽量来自难以自我伪造的外部证据；只靠文档内部统计，迟早被内容农场追上。
+\end{itemize}
+
+\noindent\textbf{案例二：Google 知识图谱与答案边界}
+\begin{itemize}
+  \item 时间线：2007 年 Freebase 上线；2011 年 schema.org 发起；2012 年 Google 推出知识图谱，在结果页展示实体卡片。
+  \item 根因：用户要的不是文档列表，而是“这家公司何时成立”这类可核对的单一事实；文档检索无法直接给出边界清晰的答案。
+  \item 可迁移教训：把答案写成结构化事实，必须同时给出模式与出处；没有模式的实体卡片，冲突时无法裁决。
+\end{itemize}
+
+\noindent\textbf{案例三：Freebase 的维护成本}
+\begin{itemize}
+  \item 时间线：2007 年 Freebase 上线，采用社区编辑；2014 年 Google 宣布迁移到 Wikidata；2016 年停止写入。
+  \item 根因：开放编辑带来覆盖，也带来持续的人工复核与冲突消解成本；维护激励不足时，数据质量随时间下降。
+  \item 可迁移教训：开放图谱的可持续性取决于维护机制，不是初始数据量；迁移与冻结方案要在上线时就设计。
+\end{itemize}

@@ -1,0 +1,76 @@
+\chapter{1996：CAP 与它的误读}
+\markboth{第 5 章\quad 1996：CAP 与它的误读}{第 5 章\quad 1996：CAP 与它的误读}
+
+Brewer 在 2000 年的演讲提出 CAP，Gilbert 与 Lynch 在 2002 年给出证明。此后二十年，它被引用得最多，也被误读得最多。
+
+\section{定理的内容}
+
+分区发生时，系统无法同时保证线性一致与可用。证明构造一个分区场景，让两个副本无法通信，读请求必然违反其一。
+
+\section{三选二的由来}
+
+把 P 当成可选项，就有了「三选二」的说法。但分区由网络决定，系统只能选择「分区时牺牲什么」。
+
+\section{误读的后果}
+
+把 CAP 当设计原则，导致「我们选 AP 所以不需要一致性」这类简化。实际上一致性有强弱之分，取舍要按操作细化。
+
+\begin{keypoint}
+\kp{P 不是选项，取舍在分区时}
+\textbf{分区时无法兼顾一致与可用}，这是定理内容。
+\textbf{P 不由系统选择}，网络决定是否分区。
+\textbf{三选二是通俗化误读}，准确说法是二选一。
+\textbf{一致性有强弱之分}，不能一刀切。
+\textbf{取舍应按操作细化}，不必全局统一。
+\end{keypoint}
+
+\section{算例：分区下的两种选择}
+
+两区各一副本，分区后写请求到达少数侧。选 C：拒绝写，返回错误；选 A：接受写，恢复后可能冲突。前者违反可用，后者违反一致。
+
+\section{深入：CAP 之后的理论}
+
+PACELC 补上延迟维度；CALM 定理指出单调程序可无协调。这些工作把「取舍」从口号变成可分析的性质。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1996 年。}Brewer 在 PODC 提出 CAP 猜想。
+
+\noindent\textbf{二、2002 年。}Gilbert 与 Lynch 给出形式化证明。
+
+\noindent\textbf{三、2012 年。}Abadi 提出 PACELC，补上延迟维度。
+
+\section{格局判断}
+
+本书判断：CAP 的最大影响不在理论，而在给了工程团队一个共同词汇；最大危害也在同一个地方——词汇过于简洁，掩盖了「按操作取舍」这一真正的设计工作。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「CAP 是三选二」。}P 必须接受。
+
+\noindent\textbf{二、「选 AP 就不用管一致性」。}仍要保证收敛。
+
+\noindent\textbf{三、「CAP 已经过时」。}它仍是讨论的起点。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 陈述 CAP 定理的准确内容。
+  \item 说明为何 P 不可放弃。
+  \item 解释三选二误读的来源。
+  \item 举一个按操作取舍的例子。
+  \item 说明 PACELC 补充了什么。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+5.1定理的内容 & 部一 5.1CAP 的准确表述 & 定理陈述 \ \\
+5.3误读的后果 & 部一 3.2一致性模型 & 一致性强弱 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

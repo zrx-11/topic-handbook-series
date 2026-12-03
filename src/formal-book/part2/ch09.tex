@@ -1,0 +1,79 @@
+\chapter{分离逻辑：局部推理与并发}
+
+霍尔逻辑证整个堆很难：一个指针赋值可能影响任何别名。分离逻辑用 $*$ 把堆切成互不相交的部分，让局部推理成为可能。
+
+本章讲 $*$、$\mapsto$ 与框架规则，以及并发分离逻辑如何把「不共享」变成可组合的证明。
+
+\section{分离合取}
+
+$P*Q$ 说堆可分为两块，一块满足 $P$，一块满足 $Q$，且两块不相交。它与普通合取 $\land$ 不同：后者共享同一堆。
+
+$\mapsto$ 说「这个地址指向这个值」。$\mathrm{emp}$ 说堆为空。这三个符号构成空间断言的原子。
+
+\section{框架规则}
+
+框架规则：$\{P\}C\{Q\}$ 可推出 $\{P*R\}C\{Q*R\}$，前提是 $C$ 不碰 $R$ 的堆。
+
+它把「局部正确」提升到「任意环境正确」，这是模块化的核心。没有它，每个证明都要重述整个堆。
+
+\section{并发与资源}
+
+并发分离逻辑把锁、临界区与所有权写成资源。线程只能动自己拥有的部分，交接通过锁或消息。
+
+这解释了数据竞争：两个线程同时拥有同一地址的写权限，资源不变式被破坏。
+
+\begin{keypoint}
+\textbf{$*$ 把堆切成不相交的两块}。
+\textbf{$\mapsto$ 是单地址断言}。
+\textbf{框架规则允许局部证明嵌入任意环境}。
+\textbf{并发把锁与所有权写成资源}。
+\textbf{数据竞争 = 资源不变式被破坏}。
+\end{keypoint}
+
+\section{算例：链表反转的局部证明}
+把链表切成「已反转」与「未处理」两段，用 $*$ 连接。每步只动头结点，框架规则保住其余部分。
+
+不变式写成 $\mathrm{list}(\alpha,prev)*\mathrm{list}(\beta,cur)$；循环结束时 $\beta$ 为空。
+
+\section{深入：分离逻辑为什么难自动化}
+$*$ 的推理需要「分堆」，而堆的形状不确定。自动化要猜分割点，这是组合爆炸。
+
+工业工具用形状分析、符号执行与引导式证明来限制搜索；全自动的分离逻辑验证仍限于特定数据结构。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Reynolds 2002 年提出分离逻辑；Ishtiaq–O'Hearn 2001 年给出 bunched implications 的程序逻辑。
+\item O'Hearn 2004 年提出并发分离逻辑，2007 年与 Brookes 给出语义。
+\item 2000 年代后，Space Invader、HIP/SLEEK 等工具把分离逻辑用于工业代码分析。
+\end{enumerate}
+
+\section{格局判断}
+分离逻辑的贡献是把「别名」从麻烦变成结构：只要你能把堆分对，证明就是局部的。判断一个分离逻辑工具，看它的空间断言能表达什么形状，以及它能不能自动猜分割。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}$*$ 就是合取\quad \textbf{校正：}$*$ 要求堆不相交，$\land$ 不要求。
+\item \textbf{误解：}框架规则无条件成立\quad \textbf{校正：}要求程序不访问框架部分的堆。
+\item \textbf{误解：}分离逻辑只能证顺序程序\quad \textbf{校正：}并发版本用资源与锁扩展。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item $P*Q$ 的直觉？\\ \textit{提示：}堆分成不相交两块，分别满足。
+\item $\mathrm{emp}$ 说什么？\\ \textit{提示：}堆为空。
+\item 框架规则的作用？\\ \textit{提示：}把局部证明扩展到任意环境。
+\item 数据竞争的资源解释？\\ \textit{提示：}两个线程同时拥有同一地址写权限。
+\item 分离逻辑自动化的难点？\\ \textit{提示：}猜堆的分割点。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+9.1分离合取 & 6.2不变式 & 空间不变式是堆版本的不变式。 \\
+9.2框架 & 15.2seL4 & seL4 用分离逻辑思想证内核。 \\
+9.3并发 & 14.2协议 & 并发资源与协议状态对应。 \\
+\bottomrule
+\end{tabular}
+\end{center}

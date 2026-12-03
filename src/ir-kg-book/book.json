@@ -1,0 +1,16 @@
+{
+  "slug": "ir-kg-book",
+  "title": "检索与图谱",
+  "subtitle": "",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 32,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 87,
+    "bookmarks": 212,
+    "cjk_chars": 34035
+  },
+  "src_hash": "12cd3fbaec20457f0c06ceaa62c6ae14018ae06c29312b91b93ad482ffff3796"
+}

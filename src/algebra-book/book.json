@@ -1,0 +1,19 @@
+{
+  "slug": "algebra-book",
+  "title": "代数",
+  "subtitle": "",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 32,
+  "parts": 2,
+  "deps": [
+    "combgraph-book",
+    "number-book"
+  ],
+  "metrics": {
+    "pages": 79,
+    "bookmarks": 229,
+    "cjk_chars": 23392
+  },
+  "src_hash": "c18e2e4df437119d021a8929567229c2d55580bbccf50b15703f0abe4f18bddf"
+}

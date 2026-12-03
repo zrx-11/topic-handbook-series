@@ -1,0 +1,79 @@
+\chapter{凸分析：莫罗、Rockafellar}
+
+凸分析把凸集、凸函数、次梯度、共轭函数系统化，成为优化的几何语言。Rockafellar 1970 年的《凸分析》是分水岭。
+
+本章讲共轭函数、次微分与对偶，不追完整测度论；重点是「凸分析如何把优化变成几何」。
+
+\section{共轭函数}
+
+$f^*(y)=\sup_x(y^\top x-f(x))$。共轭是凸函数，且 $f^{**}=f$（闭凸时）。
+
+共轭把原问题的斜率写成对偶问题的变量；Fenchel 对偶由此而来。
+
+\section{次微分与最优性}
+
+$\partial f(x)=\{g:f(y)\ge f(x)+g^\top(y-x)\}$。$0\in\partial f(x)$ 是最优性条件。
+
+次微分是凸分析的「导数」，在多值意义下保留一阶信息。
+
+\section{Fenchel 对偶}
+
+$\min f(x)+g(Ax)$ 的对偶是 $\max -f^*(-A^\top y)-g^*(y)$。强对偶在约束品性下成立。
+
+Fenchel 对偶把复合结构拆开，是分裂算法（ADMM）的基础。
+
+\begin{keypoint}
+\textbf{共轭函数把斜率变成对偶变量}。
+\textbf{闭凸函数满足 $f^{**}=f$}。
+\textbf{$0\in\partial f(x)$ 是最优性条件}。
+\textbf{Fenchel 对偶处理复合目标}。
+\textbf{ADMM 来自 Fenchel 对偶的分裂}。
+\end{keypoint}
+
+\section{算例：$f(x)=|x|$ 的共轭}
+$f^*(y)=\sup_x(yx-|x|)$。当 $|y|\le1$ 时，$x=0$ 给出 $0$；当 $|y|>1$ 时无界。
+
+故 $f^*(y)=0$ 若 $|y|\le1$，否则 $+\infty$。共轭是指示函数，次微分与共轭互为反演。
+
+\section{深入：共轭的几何}
+共轭函数是「支撑函数」的 Legendre 变换版本：$f^*$ 记录 $f$ 的所有支撑超平面。
+
+这把优化问题变成「找支撑超平面」，对偶变量就是超平面的法向。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Moreau 1962 年研究凸函数的次梯度与邻近算子，为凸分析奠基。
+\item Rockafellar 1970 年《凸分析》系统化共轭、次微分与对偶；此书成为标准参考。
+\item 1970s–80s，Fenchel 对偶与分裂算法进入信号处理与大规模优化。
+\end{enumerate}
+
+\section{格局判断}
+凸分析不是「凸函数百科」，而是把优化问题几何化的语言。判断一个算法是否能用凸分析解释，看它是否依赖共轭/次梯度/对偶；若只是启发式，凸分析帮不上。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}共轭函数就是傅里叶变换\quad \textbf{校正：}它是 Legendre–Fenchel 变换，作用于函数而非信号。
+\item \textbf{误解：}次微分总是单点\quad \textbf{校正：}不可微点可以是集合。
+\item \textbf{误解：}Fenchel 对偶总无间隙\quad \textbf{校正：}需要凸性与约束品性。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item $f(x)=x^2/2$ 的共轭？\\ \textit{提示：}$f^*(y)=y^2/2$。
+\item $0\in\partial f(x)$ 意味着什么？\\ \textit{提示：}$x$ 是最小点。
+\item 共轭的共轭何时回到 $f$？\\ \textit{提示：}$f$ 闭凸时。
+\item Fenchel 对偶的形式？\\ \textit{提示：}$\min f+g\circ A$ 的对偶。
+\item ADMM 来自什么？\\ \textit{提示：}Fenchel 对偶的分裂。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+12.1共轭 & 5.2对偶 & 共轭是线性规划对偶的函数版本。 \\
+12.2次微分 & 3.3次梯度 & 次微分是次梯度的集合化。 \\
+12.3Fenchel & 18.1凸松弛 & Fenchel 对偶用于凸松弛。 \\
+\bottomrule
+\end{tabular}
+\end{center}

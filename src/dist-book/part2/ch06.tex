@@ -1,0 +1,76 @@
+\chapter{2000s：Dynamo 与最终一致}
+\markboth{第 6 章\quad 2000s：Dynamo 与最终一致}{第 6 章\quad 2000s：Dynamo 与最终一致}
+
+2007 年 Dynamo 论文公开：为可用性放弃强一致，用一致性哈希、向量时钟与 hinted handoff 撑起购物车。
+
+\section{去中心的设计}
+
+每个节点对等，用一致性哈希分配键，用偏好列表复制。没有主节点，写总能在某个副本落地。
+
+\section{冲突与合并}
+
+并发写产生多版本，向量时钟检测冲突，应用层合并（如购物车取并集）。这把一致性责任交给业务。
+
+\section{代价}
+
+读需读多个副本并合并，延迟上升；运维要处理反熵与读修复。可用性换来的是复杂度。
+
+\begin{keypoint}
+\kp{为可用性把一致性交给应用}
+\textbf{一致性哈希分配键}，节点增减影响局部。
+\textbf{偏好列表决定副本}，无主节点。
+\textbf{向量时钟检测冲突}，并发写留多版本。
+\textbf{合并策略由应用决定}，购物车取并集。
+\textbf{可用性换来复杂度}，反熵与读修复。
+\end{keypoint}
+
+\section{算例：一次并发加购}
+
+两个客户端同时向同一购物车加商品，产生两个版本。读时返回两版，应用合并为并集，两件商品都在。若业务是「余额扣减」，同样合并会出错，需换策略。
+
+\section{深入：合并函数的重要性}
+
+合并必须满足交换、结合、幂等，否则重放会得到不同结果。这一约束后来被 CRDT 系统化。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、2007 年。}Amazon 的 Dynamo 论文在 SOSP 发表。
+
+\noindent\textbf{二、2008 年。}Cassandra 借鉴其设计并开源。
+
+\noindent\textbf{三、2010s。}最终一致成为大规模存储的默认选择之一。
+
+\section{格局判断}
+
+本书判断：Dynamo 的意义在于证明「可用性优先」可以工程化，代价是把一致性从系统保证降级为应用责任。它适合购物车，不适合账本——选择取决于业务能否定义合并。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「最终一致就是不可靠」。}它保证收敛，只是不保证时点。
+
+\noindent\textbf{二、「Dynamo 适用于所有场景」。}账本类不适合。
+
+\noindent\textbf{三、「合并很简单」。}需满足交换结合幂等。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说明一致性哈希的作用。
+  \item 解释偏好列表与副本。
+  \item 举一个冲突合并的例子。
+  \item 说明合并函数的三条性质。
+  \item 讨论 Dynamo 的适用边界。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+6.1去中心的设计 & 部一 3.1状态机复制 & 复制的两种路线 \ \\
+6.2冲突与合并 & 部一 2.2向量时钟 & 并发检测 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

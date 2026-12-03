@@ -1,0 +1,79 @@
+\chapter{哈密顿与四色：结构性猜想}
+
+哈密顿路径走遍每个顶点一次；四色定理说平面地图可用四色染色。两者都把「结构限制」变成组合命题。
+
+本章讲哈密顿圈、四色定理与平面图；重点是「存在性为什么难」。
+
+\section{哈密顿路径与圈}
+
+哈密顿路径经过每个顶点恰一次；哈密顿圈是闭合的。判定哈密顿圈是 NP 完全问题。
+
+Dirac 定理：$n\ge3$ 且每个顶点度至少 $n/2$，则有哈密顿圈。这是充分条件，不是必要。
+
+\section{四色定理}
+
+平面图可用四色染色，使相邻顶点异色。1852 年 Guthrie 提出，1976 年 Appel–Haken 用计算机验证。
+
+证明把地图化为不可避免集与可约构型，计算机检查 1936 种构型；这是首个计算机辅助证明。
+
+\section{平面图}
+
+平面图可画在平面上无边相交。Euler 公式 $V-E+F=2$（连通）。
+
+Kuratowski 定理：平面图当且仅当不含 $K_5$ 或 $K_{3,3}$ 的细分。
+
+\begin{keypoint}
+\textbf{哈密顿圈判定 NP 完全}。
+\textbf{Dirac 定理是充分条件}。
+\textbf{四色定理 1976 年计算机辅助证明}。
+\textbf{平面图满足 Euler 公式}。
+\textbf{Kuratowski 用两个禁图刻画平面性}。
+\end{keypoint}
+
+\section{算例：$K_4$ 的平面性与染色}
+$K_4$ 可画成三角形内一点连三边，无交叉。$V=4,E=6,F=4$，Euler 公式成立。
+
+$K_4$ 需要 4 色；平面图四色足够，$K_4$ 达到界。
+
+\section{深入：计算机辅助证明的边界}
+四色证明依赖程序正确性与构型表；形式化验证直到 2005 年 Gonthier 才完成。
+
+「计算机验证」不等于「人类可读证明」；它改变了证明的社会学，但没有改变数学标准。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Hamilton 1857 年提出「绕行世界」游戏，即哈密顿圈问题；他并非第一个研究顶点遍历的人。
+\item Guthrie 1852 年提出四色猜想；Kempe 1879 年的证明有漏洞，1976 年 Appel–Haken 补上。
+\item Kuratowski 1930 年给出平面图的两个禁图刻画；Euler 公式 1750 年已出现。
+\end{enumerate}
+
+\section{格局判断}
+四色定理不是「地图只需要四色」的经验总结，而是「平面性限制了染色数」。判断一个染色问题，先看底层图是否平面；平面性给出强约束，非平面图可能需要更多颜色。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}四色定理对所有图成立\quad \textbf{校正：}只对平面图；$K_5$ 需要 5 色。
+\item \textbf{误解：}哈密顿圈有简单的充要条件\quad \textbf{校正：}判定 NP 完全；Dirac 只是充分。
+\item \textbf{误解：}Euler 公式对所有图成立\quad \textbf{校正：}要求连通平面图。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item Dirac 定理的条件？\\ \textit{提示：}$n\ge3$，每个顶点度至少 $n/2$。
+\item 四色定理的证明年份？\\ \textit{提示：}1976。
+\item $K_5$ 是否平面？\\ \textit{提示：}不是。
+\item Euler 公式？\\ \textit{提示：}$V-E+F=2$。
+\item Kuratowski 的两个禁图？\\ \textit{提示：}$K_5$ 与 $K_{3,3}$。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+10.1哈密顿 & 9.2欧拉 & 点遍历 vs 边遍历。 \\
+10.2四色 & 13.1随机图 & 染色是图的结构约束。 \\
+10.3平面 & 19.3平面性 & 平面性算法。 \\
+\bottomrule
+\end{tabular}
+\end{center}

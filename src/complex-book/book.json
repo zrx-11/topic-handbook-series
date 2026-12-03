@@ -1,0 +1,16 @@
+{
+  "slug": "complex-book",
+  "title": "复杂性",
+  "subtitle": "",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 29,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 57,
+    "bookmarks": 186,
+    "cjk_chars": 17628
+  },
+  "src_hash": "64170de6acd96b495451bd74fb88a5d7966640aafb368d2aa7ddb6d9890e4ee0"
+}

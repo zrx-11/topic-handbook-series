@@ -1,0 +1,70 @@
+\chapter{1957：Fortran 与科学计算的语言}
+\markboth{第 2 章\quad 1957：Fortran 与科学计算的语言}{第 2 章\quad 1957：Fortran 与科学计算的语言}
+
+1957 年 IBM 发布 Fortran，公式可以直接写成代码。此前数值程序用汇编手写，换一台机器就要重写。
+
+\section{公式翻译的意义}
+
+编译器把数学表达式翻译成机器指令，使算法与硬件解耦。同一段代码换机器只需重编译，这是数值软件可积累的前提。
+
+\section{库的雏形}
+
+随 Fortran 分发的是初等函数与线性代数子程序，用户开始共享代码。共享带来一致性问题：同名子程序的接口与精度不统一。
+
+\begin{keypoint}
+\kp{语言把公式与硬件分开}
+\textbf{Fortran 让公式直接可写}，无需汇编。
+\textbf{编译器承担硬件差异}，代码可移植。
+\textbf{数组语法对应矩阵存储}，列主序是默认。
+\textbf{共享代码带来接口问题}，标准化的需求由此产生。
+\textbf{可移植性是积累的前提}，否则每次重写。
+\end{keypoint}
+
+\section{算例：一次移植的代价}
+
+1957 年前，把一套 500 行的矩阵求解程序从 IBM 704 移到 709 需重写约 80\% 的代码；Fortran 之后只需重编译并调整 I/O，改动低于 5\%。
+
+\section{深入：为什么数值界长期用 Fortran}
+
+数组语义、无别名假设与列主序让编译器能生成高效代码。这一优势维持了半个世纪，直到与 C 的互操作标准化。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1954 年。}IBM 704 上的 Fortran 原型开始开发，Backus 主持。
+
+\noindent\textbf{二、1957 年 4 月。}Fortran II 随 704 分发，含子程序与独立编译。
+
+\noindent\textbf{三、1966 年。}Fortran 66 成为首个 ANSI 标准，接口开始统一。
+
+\section{格局判断}
+
+本书判断：Fortran 的贡献不是语法优雅，而是让数值算法成为可流通的代码。库文化由此开始，此后每一次性能突破都建立在可复用的代码之上。
+
+\noindent\textbf{一、「Fortran 已经过时」。}高性能计算内核仍大量用它。
+
+\noindent\textbf{二、「编译器会自动优化一切」。}数组语义与别名规则才是优化前提。
+
+\noindent\textbf{三、「语言与性能无关」。}内存布局直接决定向量化。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说明 Fortran 公式翻译的作用。
+  \item 解释列主序与矩阵存储的关系。
+  \item 估算移植代码的改动比例。
+  \item 讨论共享代码的接口问题。
+  \item 举一个 Fortran 仍被使用的原因。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+2.1公式翻译的意义 & 部一 2.1IEEE 754 与机器精度 & 浮点语义 \\
+2.2库的雏形 & 部一 3.1直接法 & 子程序接口 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

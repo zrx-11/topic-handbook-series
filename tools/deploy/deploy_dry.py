@@ -37,7 +37,8 @@ def main():
     args = ap.parse_args()
 
     problems = []
-    for rel in ("index.html", "catalog/catalog-44.pdf", "data/pdf-links.json"):
+    n_books = len(load_json("data/books.json")["books"])
+    for rel in ("index.html", f"catalog/catalog-{n_books}.pdf", "data/pdf-links.json"):
         if not os.path.exists(path(rel)):
             problems.append(f"缺交付物：{rel}")
 

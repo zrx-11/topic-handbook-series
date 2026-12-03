@@ -1,0 +1,19 @@
+{
+  "slug": "number-book",
+  "title": "数论",
+  "subtitle": "",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "algebra-book",
+    "crypto-book"
+  ],
+  "metrics": {
+    "pages": 101,
+    "bookmarks": 220,
+    "cjk_chars": 50059
+  },
+  "src_hash": "5aa7ac63a4fa231a53599a6a6a189fdc7acc8f8183594f6be8b3f8bfd7b9a00f"
+}

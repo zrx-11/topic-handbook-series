@@ -1,0 +1,79 @@
+\chapter{拉姆齐理论：无序中的秩序}
+
+拉姆齐理论说：足够大的结构里，必然出现某种有序子结构。完全的无序是不可能的。
+
+本章讲 Ramsey 数、Ramsey 定理与概率方法；重点是「存在性非构造」。
+
+\section{Ramsey 数}
+
+$R(s,t)$ 是最小的 $n$，使任意红蓝染色的 $K_n$ 含红色 $K_s$ 或蓝色 $K_t$。
+
+$R(3,3)=6$：六人聚会必有三人互相认识或互相不认识。
+
+\section{Ramsey 定理}
+
+对任意 $s,t$，$R(s,t)$ 有限。证明用归纳与抽屉原理：$R(s,t)\le R(s-1,t)+R(s,t-1)$。
+
+无限版本：任意无限图含无限团或无限独立集。
+
+\section{概率方法}
+
+Erdős 1947 年用随机染色证明 $R(s,s)>2^{s/2}$：随机图以正概率无大团也无大独立集。
+
+概率方法给存在性，不给构造；这是组合学的方法论转向。
+
+\begin{keypoint}
+\textbf{Ramsey 数：保证有序子结构的最小规模}。
+\textbf{$R(3,3)=6$}。
+\textbf{归纳界 $R(s,t)\le R(s-1,t)+R(s,t-1)$}。
+\textbf{概率方法给下界，非构造}。
+\textbf{存在性不等于可构造}。
+\end{keypoint}
+
+\section{算例：$R(3,3)=6$}
+五边形染色证明 $R(3,3)>5$：把 $K_5$ 染成五边形红、对角线蓝，无红三角也无蓝三角。
+
+六点任一点连五条边，至少三条同色；这三点的另一端若同色则成三角，否则另两边同色成三角。
+
+\section{深入：概率方法的力量与边界}
+随机对象以正概率满足性质，就证明存在。这个方法不告诉你怎么找。
+
+概率方法的下界常与构造上界差很多；$R(s,s)$ 的确切值至今只知道很小。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Ramsey 1930 年证明有限与无限 Ramsey 定理，当时关注逻辑与判定问题。
+\item Erdős–Szekeres 1935 年给出 Erdős–Szekeres 定理；Erdős 1947 年用概率方法给 Ramsey 数下界。
+\item $R(3,3)=6$ 的聚会版本成为科普经典；$R(4,4)=18$、$R(5,5)$ 未知。
+\end{enumerate}
+
+\section{格局判断}
+Ramsey 理论的价值在「保证存在」，不在「给出构造」。判断一个组合问题，先问「要不要构造」；只要存在性，概率方法可能最快；要算法，概率方法不够。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}Ramsey 数都有闭式\quad \textbf{校正：}绝大多数未知。
+\item \textbf{误解：}概率方法给出构造\quad \textbf{校正：}只给存在性。
+\item \textbf{误解：}$R(3,3)=6$ 是上界\quad \textbf{校正：}是精确值。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item $R(3,3)$ 是多少？\\ \textit{提示：}6。
+\item Ramsey 归纳界？\\ \textit{提示：}$R(s,t)\le R(s-1,t)+R(s,t-1)$。
+\item 概率方法证明什么？\\ \textit{提示：}存在性下界。
+\item $R(4,4)$ 是多少？\\ \textit{提示：}18。
+\item Ramsey 定理的无限版本？\\ \textit{提示：}无限图含无限团或独立集。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+11.1Ramsey 数 & 13.1随机图 & 随机图是概率方法的舞台。 \\
+11.2Ramsey 定理 & 1.1抽屉原理 & 归纳证明用抽屉。 \\
+11.3概率方法 & 14.1谱 & 概率与谱是两种存在性工具。 \\
+\bottomrule
+\end{tabular}
+\end{center}

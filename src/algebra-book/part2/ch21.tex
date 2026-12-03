@@ -1,0 +1,79 @@
+\chapter{范畴与函子：结构的语言}
+
+范畴把「对象」与「态射」分开，函子把两个范畴连起来，自然变换把两个函子连起来。它不增加定理，但改变你看结构的方式。
+
+本章讲范畴、函子、极限与伴随。目标是能用统一语言重述前面的构造，而不是背定义。
+
+\section{范畴、函子、自然变换}
+
+范畴由对象、态射、复合与单位组成，满足结合律与单位律。群、环、模、拓扑空间各自成范畴。
+
+函子保复合与单位；自然变换是函子之间的态射，给每个对象一个相容的箭头。
+
+\section{极限与余极限}
+
+积、纤维积、等化子是极限；余积、推出、余等化子是余极限。它们用普遍性质定义，不依赖具体构造。
+
+伴随 $F\dashv G$ 指 $\mathrm{Hom}(F A,B)\cong\mathrm{Hom}(A,G B)$ 自然同构。自由群与遗忘函子、局部化与限制都是伴随。
+
+\section{阿贝尔范畴与导出函子}
+
+阿贝尔范畴有零对象、核、余核，且单射=核、满射=余核。模范畴是原型。
+
+在阿贝尔范畴上可以定义复形、同调与导出函子；Ext/Tor 是 Hom 与张量的导出。
+
+\begin{keypoint}
+\textbf{范畴 = 对象 + 态射 + 复合}。
+\textbf{函子保结构，自然变换比较函子}。
+\textbf{极限用普遍性质定义}。
+\textbf{伴随是一对函子的双向自然同构}。
+\textbf{阿贝尔范畴让同调代数可公理化}。
+\end{keypoint}
+
+\section{算例：自由群与遗忘函子的伴随}
+设 $F:\mathbf{Set}\to\mathbf{Grp}$ 把集合送到自由群，$U:\mathbf{Grp}\to\mathbf{Set}$ 遗忘群结构。
+
+$\mathrm{Hom}_{\mathbf{Grp}}(F(S),G)\cong\mathrm{Hom}_{\mathbf{Set}}(S,U(G))$：给生成元指定像，唯一决定群同态。
+
+\section{深入：范畴化的代价}
+范畴语言统一，但会把具体计算藏进「普遍性质」。初学时容易只画交换图，不知道元素怎么算。
+
+判断一个范畴论证是否有效，要检查它是否真的用到普遍性质，还是只在具体范畴里成立。把「自然」当口头禅，是范畴论最常见的误用。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Eilenberg–MacLane 1945 年引入范畴、函子与自然变换，最初是为了给代数拓扑的公理化找语言。
+\item Kan 1958 年引入伴随函子；Grothendieck 1957 年在 Tohoku 论文中用阿贝尔范畴重写同调代数。
+\item Lawvere 1960 年代把范畴论用于逻辑与代数理论；此后范畴论进入计算机科学类型论。
+\end{enumerate}
+
+\section{格局判断}
+范畴论是「组织工具」，不是「自动证明机」。它能把散落的构造统一，但具体定理仍要具体证明。判断要不要用范畴语言，看它是否减少了重复；如果只是增加术语，就不必用。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}范畴就是集合的推广\quad \textbf{校正：}范畴的对象不必是集合，态射也不必是函数。
+\item \textbf{误解：}函子就是映射\quad \textbf{校正：}函子还要保复合与单位，作用在两个层次上。
+\item \textbf{误解：}伴随就是同构\quad \textbf{校正：}伴随是自然同构的 Hom 集，不是对象同构。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 举一个不是集合范畴的例子。\\ \textit{提示：}群范畴 $\mathbf{Grp}$。
+\item 自由群函子与遗忘函子是否伴随？\\ \textit{提示：}是，$F\dashv U$。
+\item 积的普遍性质是什么？\\ \textit{提示：}到积的映射由到各分量的映射唯一决定。
+\item 阿贝尔范畴的原型是什么？\\ \textit{提示：}模范畴。
+\item 自然变换定义在哪两个函子之间？\\ \textit{提示：}同一对范畴之间的两个函子。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+21.1范畴 & 9.1表示 & 表示是函子 $G\to\mathbf{Vect}$。 \\
+21.2伴随 & 12.3局部化 & 局部化与限制函子伴随。 \\
+21.3阿贝尔 & 13.3Ext & Ext 是阿贝尔范畴上的导出函子。 \\
+\bottomrule
+\end{tabular}
+\end{center}

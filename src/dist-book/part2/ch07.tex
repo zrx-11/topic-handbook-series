@@ -1,0 +1,76 @@
+\chapter{2013：Raft 与可理解性}
+\markboth{第 7 章\quad 2013：Raft 与可理解性}{第 7 章\quad 2013：Raft 与可理解性}
+
+Raft 的设计目标写得很直白：可理解。它把共识拆成领导者选举、日志复制与安全性三块，各自可独立讲解。
+
+\section{强领导者}
+
+任一时刻至多一个领导者，所有写经它排序。选举用随机超时避免分裂投票，任期号防止旧领导者干扰。
+
+\section{日志复制}
+
+领导者追加日志，多数确认后提交。日志匹配性质保证：若两条日志在某一位置相同，则此前全部相同。
+
+\section{成员变更与快照}
+
+单步变更避免多数派重叠出错；快照压缩日志，降低重放成本。
+
+\begin{keypoint}
+\kp{把共识拆成三块可讲的部分}
+\textbf{至多一个领导者排序写}，简化理解与实现。
+\textbf{随机超时避免分裂投票}，工程技巧换活性。
+\textbf{任期号隔离旧领导者}，防止过期提案。
+\textbf{日志匹配性质保证一致}，归纳法可证。
+\textbf{单步成员变更避免重叠错误}，一次只改一个。
+\end{keypoint}
+
+\section{算例：一次选举的耗时}
+
+随机超时 150–300 毫秒，心跳 50 毫秒。领导者故障后，平均约 200 毫秒触发选举，加一轮投票约 40 毫秒，总中断约 250 毫秒。
+
+\section{深入：可理解性是否可测}
+
+Raft 作者用学生测验比较理解程度，这是少见的以人为对象的评估。它不能证明工程更优，但解释了为何 Raft 迅速取代 Paxos 实现。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、2013 年。}Ongaro 与 Ousterhout 的 Raft 论文在 USENIX ATC 发表。
+
+\noindent\textbf{二、2014 年。}etcd 采用 Raft，成为云原生基础设施的核心。
+
+\noindent\textbf{三、2015 年后。}TiKV、CockroachDB 等相继采用。
+
+\section{格局判断}
+
+本书判断：Raft 的贡献不在理论新意，而在降低实现门槛。它让「正确实现共识」从少数团队的能力变成可复制的工程，代价是牺牲了 Paxos 的通用性。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「Raft 比 Paxos 强」。}它更易实现，理论等价。
+
+\noindent\textbf{二、「随机超时不够严谨」。}活性本就依赖假设。
+
+\noindent\textbf{三、「可理解性不影响正确性」。}它影响实现是否正确。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 列举 Raft 的三块结构。
+  \item 说明随机超时的作用。
+  \item 写出日志匹配性质。
+  \item 解释单步成员变更的理由。
+  \item 比较 Raft 与 Paxos 的取舍。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+7.1强领导者 & 部一 4.3Paxos & 领导者角色 \ \\
+7.2日志复制 & 部一 3.1状态机复制 & 命令同序 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

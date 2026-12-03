@@ -1,0 +1,79 @@
+\chapter{大数据：从单机到集群}
+
+数据超过单机内存后，计算要分发。MapReduce 把「分而治之」写成两个函数，Spark 把中间结果放进内存。
+
+本章讲分片、 shuffle、容错与执行模型。大数据的核心不是「大」，而是「可扩展的代价结构」。
+
+\section{分片与 shuffle}
+
+数据按 key 分片到多机；map 在各片本地算，reduce 按 key 汇总。shuffle 是跨网络的重分布，常是瓶颈。
+
+分片键选错会倾斜：少数 key 承载大部分数据，拖慢整个作业。
+
+\section{容错}
+
+MapReduce 用重算：任务失败就重跑。Spark 用 lineage：记录 RDD 的变换链，丢失分区可重算。
+
+checkpoint 截断 lineage，避免重算链过长。
+
+\section{执行模型}
+
+批处理优化吞吐，流处理优化延迟。Spark 的微批是折中：把小批当流，延迟秒级。
+
+代价模型要看 shuffle 量、序列化与 GC；CPU 常不是瓶颈。
+
+\begin{keypoint}
+\textbf{分片把数据放到多机}。
+\textbf{shuffle 是跨网络重分布，常为瓶颈}。
+\textbf{分片键倾斜拖慢作业}。
+\textbf{MapReduce 重算，Spark 用 lineage}。
+\textbf{批优化吞吐，流优化延迟}。
+\end{keypoint}
+
+\section{算例：词频统计的 shuffle}
+map 输出 (词,1)，按词分区；reduce 对每个词求和。
+
+所有同词记录要进同一 reducer；热门词会造成单点热点。
+
+\section{深入：为什么大数据框架总在谈 shuffle}
+本地计算便宜，跨网络搬数据贵。作业的墙钟时间常由 shuffle 的数据量决定。
+
+优化手段：提前聚合（combiner）、广播小表、按 key 预分区。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item 2004 年 Google 发表 MapReduce 论文；2006 年 Hadoop 开源。
+\item 2010 年 Spark 论文提出内存 RDD，2014 年成为 Apache 顶级项目。
+\item 2010 年代后，数据湖、湖仓一体与向量化引擎把批流边界进一步模糊。
+\end{enumerate}
+
+\section{格局判断}
+「大数据」不是规模标签，而是「单机不够用」后的工程范式。判断一个栈，先看它的 shuffle 与容错代价，不看它支持多少算子。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}大数据一定比小数据准\quad \textbf{校正：}规模不消除偏差。
+\item \textbf{误解：}Spark 比 MapReduce 快因为内存\quad \textbf{校正：}还因为 DAG 优化与减少落盘。
+\item \textbf{误解：}分片越多越快\quad \textbf{校正：}调度与 shuffle 开销上升。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item shuffle 是什么？\\ \textit{提示：}按 key 跨网络重分布。
+\item 数据倾斜的根源？\\ \textit{提示：}分片键分布不均。
+\item Spark 的容错机制？\\ \textit{提示：}lineage 重算。
+\item checkpoint 的作用？\\ \textit{提示：}截断 lineage。
+\item 批与流的主要差别？\\ \textit{提示：}吞吐 vs 延迟。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+11.1分片 & 10.3OLAP & 分片是分布式聚合。 \\
+11.2容错 & 13.2血缘 & lineage 与数据血缘同构。 \\
+11.3执行 & 12.1流 & 批流在执行层汇合。 \\
+\bottomrule
+\end{tabular}
+\end{center}

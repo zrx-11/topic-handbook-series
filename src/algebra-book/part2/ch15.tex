@@ -1,0 +1,79 @@
+\chapter{域论与算术：有限域、分圆域}
+
+有限域是「元素个数为素数幂」的域，结构完全由 $q=p^n$ 决定。分圆域是有理域添加单位根，是伽罗瓦理论最具体的试验场。
+
+本章讲有限域、分圆域与 Frobenius。它们是数论、编码与密码的共同基础设施。
+
+\section{有限域}
+
+有限域的阶必为 $p^n$，且每个 $p^n$ 阶有限域在同构下唯一，记 $\mathbb{F}_q$。乘法群 $\mathbb{F}_q^\times$ 循环，阶 $q-1$。
+
+$\mathbb{F}_{p^n}$ 是 $x^{p^n}-x$ 的分裂域；子域对应 $n$ 的因子。
+
+\section{分圆域}
+
+$\mathbb{Q}(\zeta_n)$ 是 $n$ 次单位根生成的域，次数 $\varphi(n)$，伽罗瓦群 $(\mathbb{Z}/n)^\times$。
+
+分圆多项式 $\Phi_n(x)$ 是 $\zeta_n$ 的极小多项式，整系数不可约。$\Phi_p(x)=1+x+\cdots+x^{p-1}$。
+
+\section{Frobenius}
+
+$\mathbb{F}_q$ 上 $x\mapsto x^p$ 是自同构，固定 $\mathbb{F}_p$；它的 $n$ 次幂固定 $\mathbb{F}_{p^n}$。
+
+Frobenius 生成有限域的伽罗瓦群。在数域中，Frobenius 共轭类决定素理想的分裂类型，这是 Chebotarev 的入口。
+
+\begin{keypoint}
+\textbf{有限域阶为素数幂，且同构唯一}。
+\textbf{乘法群循环，生成元叫本原元}。
+\textbf{分圆域次数 $\varphi(n)$，群 $(\mathbb{Z}/n)^\times$}。
+\textbf{Frobenius 生成有限域伽罗瓦群}。
+\textbf{Frobenius 共轭类决定分裂}。
+\end{keypoint}
+
+\section{算例：$\mathbb{F}_{16}$ 的构造}
+$\mathbb{F}_{16}=\mathbb{F}_2[x]/(x^4+x+1)$。$x$ 的阶为 $15$，是本原元；乘法群由 $x$ 生成。
+
+子域有 $\mathbb{F}_2,\mathbb{F}_4,\mathbb{F}_{16}$，对应 $4$ 的因子 $1,2,4$。每个子域由 $x^{15/(q-1)}$ 生成。
+
+\section{深入：有限域为什么唯一}
+任何 $q=p^n$ 阶域都是 $x^q-x$ 的分裂域，因为非零元都满足 $x^{q-1}=1$。分裂域在同构下唯一，故有限域唯一。
+
+存在性由 $x^q-x$ 无重根保证：导数 $qx^{q-1}=-x^{q-1}$ 在 $p$ 特征下不为零，根互异。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item 伽罗瓦 1830 年在遗稿中构造有限域，指出 $p^n$ 阶域的存在与唯一；当时没有「有限域」这个名字。
+\item 分圆多项式的高斯构造见于 1801 年《算术研究》第七篇；他用来证明正十七边形可尺规作图。
+\item Frobenius 1896 年研究有限群与有限域的自同构，Frobenius 元后来成为数论的标准工具。
+\end{enumerate}
+
+\section{格局判断}
+有限域是「完全可计算」的域：加法是向量空间，乘法是循环群，Frobenius 是显式自同构。判断一个有限域问题能不能算，先看它是否可化成这两条结构；不能化，才需要一般域论。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}有限域就是 $\mathbb{Z}/p$\quad \textbf{校正：}$\mathbb{Z}/p$ 只是素域；$p^n$ 阶域不是 $\mathbb{Z}/p^n$。
+\item \textbf{误解：}分圆域次数是 $n$\quad \textbf{校正：}次数是 $\varphi(n)$，不是 $n$。
+\item \textbf{误解：}Frobenius 只是 $x\mapsto x^p$\quad \textbf{校正：}它是自同构，且生成伽罗瓦群；在数域中还有共轭类版本。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 构造 $\mathbb{F}_8$。\\ \textit{提示：}$\mathbb{F}_2[x]/(x^3+x+1)$。
+\item $\mathbb{F}_{16}^\times$ 的阶是多少？\\ \textit{提示：}$15$。
+\item $\Phi_5(x)$ 是什么？\\ \textit{提示：}$x^4+x^3+x^2+x+1$。
+\item $\mathbb{Q}(\zeta_7)$ 的次数是多少？\\ \textit{提示：}$\varphi(7)=6$。
+\item Frobenius 固定哪个子域？\\ \textit{提示：}$\mathbb{F}_p$。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+15.1有限域 & 9.1表示 & 有限域是表示论与编码的系数域。 \\
+15.2分圆域 & 10.2可解性 & 分圆域是可解扩张的原型。 \\
+15.3Frobenius & 20.2分解 & Frobenius 共轭类决定素理想分解。 \\
+\bottomrule
+\end{tabular}
+\end{center}

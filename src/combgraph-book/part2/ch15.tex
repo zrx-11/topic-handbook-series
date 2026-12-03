@@ -1,0 +1,79 @@
+\chapter{拟阵与组合优化}
+
+拟阵把「线性无关」抽象成组合公理：独立集、基、环。它统一了图、矩阵与匹配的贪心结构。
+
+本章讲拟阵公理、贪心算法与拟阵交；重点是「贪心什么时候正确」。
+
+\section{拟阵公理}
+
+拟阵 $(E,\mathcal{I})$：独立集 hereditary，且交换公理：$|A|<|B|$ 时存在 $e\in B\setminus A$ 使 $A\cup\{e\}$ 独立。
+
+图拟阵：无圈子集；线性拟阵：线性无关向量组；分割拟阵：每类至多一个。
+
+\section{贪心与拟阵}
+
+拟阵上按权重从大到小贪心，得到最大权独立集。这是 Kruskal 的正确性来源。
+
+贪心正确当且仅当独立系统是拟阵（Rado–Edmonds）。
+
+\section{拟阵交}
+
+两个拟阵的交不是拟阵；最大公共独立集可用拟阵交算法多项式求解。
+
+匹配是分割拟阵交的特例；拟阵交是组合优化的统一框架。
+
+\begin{keypoint}
+\textbf{拟阵 = hereditary + 交换公理}。
+\textbf{图拟阵的独立集是无圈子集}。
+\textbf{拟阵上贪心给最大权独立集}。
+\textbf{贪心正确 ⇔ 拟阵（Rado–Edmonds）}。
+\textbf{拟阵交统一匹配与网络设计}。
+\end{keypoint}
+
+\section{算例：图拟阵上的 Kruskal}
+边集 $E$，独立集是无圈子集。按权重从大到小加边，若成圈则跳过。
+
+交换公理保证贪心不被局部卡住；结果是最小生成树（取负权重即最大权）。
+
+\section{深入：拟阵的边界}
+拟阵交不是拟阵，贪心不再正确；但多项式算法存在。
+
+一般独立系统（如背包）不是拟阵，贪心可能差很远。判断贪心是否可用，先验拟阵公理。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Whitney 1935 年引入拟阵，统一线性无关与图的无圈结构。
+\item Rado 1957、Edmonds 1971 年给出拟阵贪心的正确性定理。
+\item Edmonds 1970 年代发展拟阵交与多面体理论，把组合优化纳入 LP。
+\end{enumerate}
+
+\section{格局判断}
+拟阵是「贪心可用的结构」，不是「所有组合结构」。判断一个优化问题能否贪心，先看独立系统是否满足交换公理；不满足就要用 LP、匹配或整数规划。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}所有独立系统都是拟阵\quad \textbf{校正：}交换公理可能失败。
+\item \textbf{误解：}拟阵交还是拟阵\quad \textbf{校正：}交一般不闭包。
+\item \textbf{误解：}贪心对所有图问题正确\quad \textbf{校正：}只对拟阵结构正确。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 拟阵的交换公理？\\ \textit{提示：}$|A|<|B|$ 时存在 $e\in B\setminus A$ 使 $A\cup e$ 独立。
+\item 图拟阵的独立集？\\ \textit{提示：}无圈子集。
+\item 贪心正确的条件？\\ \textit{提示：}独立系统是拟阵。
+\item 匹配是哪种拟阵交？\\ \textit{提示：}分割拟阵交。
+\item 拟阵交是否多项式？\\ \textit{提示：}是。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+15.1公理 & 8.1匹配 & 匹配是拟阵交的特例。 \\
+15.2贪心 & 7.2生成树 & Kruskal 是拟阵贪心。 \\
+15.3拟阵交 & 17.3整数规划 & 拟阵交是整数多面体的特例。 \\
+\bottomrule
+\end{tabular}
+\end{center}

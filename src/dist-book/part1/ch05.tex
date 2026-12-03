@@ -1,0 +1,55 @@
+\chapter{分区与 CAP：取舍的三个角}
+\markboth{第 5 章\quad 分区与 CAP：取舍的三个角}{第 5 章\quad 分区与 CAP：取舍的三个角}
+
+网络会分区，分区时副本无法通信。CAP 说的是：此时只能在一致与可用之间选一个。
+
+\section{CAP 的准确表述}
+
+\textbf{CAP} 指一致性（C）、可用性（A）、分区容忍（P）。分区发生时，系统必须在 C 与 A 之间放弃一个；CAP 的 P 不是可选项：网络分区不由系统决定。
+
+把 CAP 读成「三选二」是常见误读：P 必须接受，真正的取舍只在分区期间。
+
+\section{PACELC 与延迟}
+
+\textbf{PACELC} 补充：未分区时，一致性与延迟之间也有取舍。跨区强一致必然付出往返延迟。
+
+\section{工程取舍}
+
+银行转账选 CP，购物车选 AP。取舍不在系统层一次决定，而在每个操作上分别决定。
+
+\begin{keypoint}
+\kp{分区时只能选一致或可用}
+\textbf{CAP 的 P 不是可选项}，网络分区不受系统控制。
+\textbf{取舍只在分区期间发生}，平时可以两者兼得。
+\textbf{PACELC 补上延迟维度}，未分区也有代价。
+\textbf{取舍可按操作分别决定}，不必全局一刀切。
+\textbf{三选二是误读}，准确说法是二选一。
+\end{keypoint}
+
+\section{算例：分区时的两种行为}
+
+三副本分布在两区，分区后一侧只有一副本。选 CP：该侧拒绝写，可用性下降；选 AP：该侧接受写，恢复后需合并冲突。前者丢可用，后者丢一致。
+
+\section{深入：CAP 之后}
+
+CAP 只谈极端情形。实践中更常用的是「分区期间的行为」与「恢复后的收敛」，这才是工程规格该写清的部分。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「CAP 是三选二」。}P 必须接受。
+
+\noindent\textbf{二、「选了 AP 就不一致」。}分区结束后会收敛。
+
+\noindent\textbf{三、「CAP 决定一切」。}延迟与运维同样重要。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出 CAP 三个字母的准确含义。
+  \item 解释为何 P 不可放弃。
+  \item 说明 PACELC 补充了什么。
+  \item 举一个 CP 与 AP 的选择例子。
+  \item 讨论按操作取舍的好处。
+\end{enumerate}
+
+\needspace{15\baselineskip}

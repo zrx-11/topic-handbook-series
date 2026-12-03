@@ -1,0 +1,98 @@
+\chapter{贝叶斯复兴与计算}
+\markboth{第 8 章\quad 贝叶斯复兴与计算}{第 8 章\quad 贝叶斯复兴与计算}
+
+贝叶斯公式在 18 世纪就写出来了，但两百年里它多半停留在「已知先验、可解析求解」的少数问题上。真正改变格局的是计算：当后验写不出闭式解时，用抽样把它近似出来。方法普及在先，先验之争在後。
+
+\section{逆概率与贝叶斯公式}
+
+\textbf{先验分布}（prior distribution）是指在看到数据之前对参数的信念分布。\textbf{后验分布}（posterior distribution）是指结合数据后更新的分布，由贝叶斯公式
+\[
+p(\theta\mid x)\propto p(x\mid\theta)\,p(\theta)
+\]
+给出。Thomas Bayes 的短文由 Richard Price 在 1763 年整理发表，Laplace 在 1774 年与 1812 年的工作中把它发展为系统的「逆概率」方法。
+
+后验是似然与先验的乘积归一化。似然管数据说了什么，先验管数据之外的信息；两者的相对权重由样本量决定。
+
+\section{从公式到抽样：MCMC}
+
+\textbf{马尔可夫链蒙特卡洛}（Markov chain Monte Carlo, MCMC）是指构造一条以目标分布为平稳分布的马尔可夫链，用它的样本近似后验。Metropolis 等人在 1953 年为统计物理计算提出算法；Hastings 在 1970 年推广到非对称提议分布。
+
+Geman 与 Geman 在 1984 年把 Gibbs 采样用于图像；Gelfand 与 Smith 在 1990 年把它系统引入贝叶斯统计，此后 BUGS 等软件让普通研究者也能跑模型。
+
+\section{先验、层级模型与批评}
+
+\textbf{无信息先验}（non-informative prior）是指尽量让数据主导后验的先验，Jeffreys 在 1939 年提出按 Fisher 信息构造的方案。\textbf{层级模型}（hierarchical model）是指把参数的先验再参数化，用超参数共享信息，从而在小组样本少时借用整体信息。
+
+批评集中在两点：先验从哪来，以及后验对先验是否敏感。前者是建模判断，后者可以检验——做先验敏感性分析，是贝叶斯工作流的标准步骤。
+
+\begin{keypoint}
+\kp{贝叶斯方法的普及由算法推动}
+\textbf{后验是似然与先验的乘积}，归一化常数常可忽略。
+\textbf{先验与数据的相对权重由样本量决定}，小样本时先验影响大。
+\textbf{MCMC 用样本近似后验}，收敛诊断不可省。
+\textbf{层级模型借整体信息稳定小组估计}，代价是引入超参数。
+\textbf{先验敏感性必须检验}，否则结论依赖未言明的假设。
+\end{keypoint}
+
+\section{算例：Beta–二项共轭}
+
+设成功概率 $p$ 的先验为 $\mathrm{Beta}(2,2)$（均值 0.5），观测 20 次试验、14 次成功。后验为
+\[
+p\mid x\sim\mathrm{Beta}(2+14,\ 2+6)=\mathrm{Beta}(16,8),
+\]
+后验均值 $16/24\approx0.667$，后验标准差
+\[
+\sqrt{\frac{16\times8}{24^2\times25}}\approx0.094,
+\]
+95\% 可信区间约 $[0.48,\ 0.85]$。
+
+与第 7 章的 MLE 区间 $[0.50,0.90]$ 相比，贝叶斯区间略窄且不对称，因为先验把估计往 0.5 拉了一点。口径写明：先验为弱信息、二项模型成立；换先验，区间会移动。
+
+\section{深入：收敛诊断与计算代价}
+
+MCMC 的样本不是独立样本，有效样本量远小于迭代次数。诊断要看多条链的 $\hat R$、轨迹图与自相关；$\hat R$ 接近 1 只说明链之间一致，不保证收敛到正确分布。
+
+计算代价随维度上升。高维、强相关的后验需要重参数化或变分近似；变分法快，但给的是近似下界，不保证覆盖。选择方法时要写清精度要求与可接受的偏差。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1763 年的论文。}《An Essay towards solving a Problem in the Doctrine of Chances》由 Price 在 Bayes 去世后整理，载《Philosophical Transactions》53 卷。
+
+\noindent\textbf{二、1953 年的算法。}Metropolis、Rosenbluth 夫妇、Teller 夫妇与 Teller 的论文载《Journal of Chemical Physics》21 卷，用于计算状态方程，当时未称「统计」方法。
+
+\noindent\textbf{三、1990 年的转折。}Gelfand 与 Smith 的《Sampling-based approaches to calculating marginal densities》载《JASA》85 卷，把 Gibbs 采样写成通用贝叶斯工具，引用量迅速上升。
+
+\section{格局判断}
+
+本书判断：贝叶斯方法在 1990 年代进入应用统计的主流，直接原因是计算成本下降与软件可用，而不是先验哲学被接受。先验之争从未真正解决，只是被「做敏感性分析」这一工程习惯绕开。代价是模型的透明性下降——后验由代码与先验共同决定，读者往往只看到结果。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「贝叶斯方法不需要假设」。}它需要先验与似然两类假设，只是把先验写得更显式。
+
+\noindent\textbf{二、「后验概率就是客观概率」。}后验依赖先验与模型，换一个先验会得到不同后验。
+
+\noindent\textbf{三、「MCMC 跑得久就收敛」。}迭代次数不等于有效样本量，收敛要靠诊断与多链比较。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出贝叶斯公式的 proportional 形式，说明归一化常数为什么可省。
+  \item 用 Beta(1,1) 先验与 20 次 14 成功，算后验均值与 95\% 可信区间。
+  \item 解释 Metropolis–Hastings 的接受概率，说明提议分布过窄或过宽的后果。
+  \item 什么是有效样本量？它与迭代次数、自相关的关系如何？
+  \item 给一个先验敏感性分析的方案，说明要报告哪些量。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+8.1逆概率与贝叶斯公式 & 部一 7.1似然函数 & 似然与先验的区分 \\
+8.3先验、层级模型与批评 & 部一 4.2偏差与方差的权衡 & 收缩估计的口径 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

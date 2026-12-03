@@ -1,0 +1,179 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\section{怎么判断该手写还是用生成器}
+
+看错误信息要求与增量需求：教学与原型用生成器，IDE 与生产编译器多手写。
+
+\section{怎么读一个优化是否合法}
+
+查三件事：别名关系、异常语义、浮点舍入。三者任一不满足，变换就可能改变行为。
+
+\section{怎么估一次优化的收益}
+
+用运算次数与访存次数两个指标，乘以各自的单价。缓存效应常使访存项的权重高于运算项。
+
+\section{怎么设计一个 IR}
+
+先定优化需要的分析（定值、活跃、别名），再定表示能否低成本支持它们。IR 是分析的产物，不是反过来。
+
+\section{怎么记录一次编译实验}
+
+记录五项：源码与版本、编译选项、目标架构、基准与度量、预热状态。缺一项，性能数字不可比。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{4.6cm}p{3.6cm}p{7.55cm}@{}}
+\caption{常用参数与典型取值}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{项目} & \textbf{典型值} & \textbf{说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{项目} & \textbf{典型值} & \textbf{说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+词法器状态数 & 约 200 & 常见语言合并后\\
+LALR 状态数 & 约 300 & 100 条产生式\\
+递归下降代码量 & 约 3000 行 & 中等语言\\
+SSA 变量增幅 & 约 20\% & 插入 $\phi$ 后\\
+数据流迭代轮数 & 3–7 & 常见函数规模\\
+寄存器数（通用） & 16–32 & x86-64 为 16\\
+软流水提升 & 约 2–3 倍 & 访存密集循环\\
+JIT 预热时间 & 数十秒至数分钟 & 服务端应用\\
+LLVM 前端规模 & 约 5 万行 & 中等语言\\
+融合后内核数 & 原算子数的 1/4 & 典型推理图\\
+TVM 调优搜索 & $10^3$ 次试验 & 自动调优预算\\
+编译前端耗时 & 数百毫秒 & 10 万行源文件\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{3.0cm}p{5.2cm}p{7.55cm}@{}}
+\caption{方法与谱系}\label{tab:geneG}\\
+\toprule
+\theadrow
+\textbf{谱系} & \textbf{代表} & \textbf{留下的东西}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{谱系} & \textbf{代表} & \textbf{留下的东西}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+翻译自动化 & Hopper & 编译器作为一种程序\\
+形式语法 & Chomsky、Naur & BNF 与分层\\
+分析算法 & Knuth、DeRemer & LR 与 LALR\\
+优化理论 & Kildall、Cytron & 数据流与 SSA\\
+工具链 & Johnson、Lesk & yacc 与 lex\\
+可移植 & Ritchie & 自举与最小后端\\
+体系结构 & Patterson & RISC 与调度\\
+运行时 & HotSpot 团队 & JIT 与去优化\\
+基础设施 & Lattner & LLVM 与模块化\\
+张量编译 & TVM、MLIR 社区 & 方言体系与自动调优\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章：词法出记号流、语法出语法树、语义分析出带类型的中间表示、代码生成出目标码。
+  \item 第 2 章：标识符为字母开头的字母数字串：$[A-Za-z][A-Za-z0-9]^*$。
+  \item 第 3 章：$a+b\times c$ 可先乘后加或先加后乘，两棵树对应不同求值顺序。
+  \item 第 4 章：LL 要求无左递归、无公共前缀；LR 用移进-归约表，可处理更多文法。
+  \item 第 5 章：符号表记录名字、类型、存储位置；进块压栈、出块弹栈。
+  \item 第 6 章：三地址码例：$t_1=a+b$，$t_2=t_1\times c$；基本块是单入口单出口的直线段。
+  \item 第 7 章：常量折叠、CSE、循环不变外提、强度削弱；数据流分析给到达定值与活跃变量。
+  \item 第 8 章：A-0 输入数学记号公式，输出机器指令序列，不含优化。
+  \item 第 9 章：Fortran I 内置寄存器分配与公共子表达式消除，目标接近手写代码。
+  \item 第 10 章：三条产生式，左部为 expr 与 term，右部含递归。
+  \item 第 11 章：3 型正则与有限自动机、2 型与下推自动机、1 型与线性有界、0 型与图灵机。
+  \item 第 12 章：词法用 lex、语法用 yacc，以记号流接口相连。
+  \item 第 13 章：自举先用旧编译器编译新编译器，再用新编译器编译自身。
+  \item 第 14 章：到达定值传递函数 $\mathrm{OUT}[B]=GEN\cup(\mathrm{IN}-KILL)$。
+  \item 第 15 章：RISC 定长指令、加载-存储结构、大量寄存器；延迟槽需编译器填。
+  \item 第 16 章：字节码与机器无关，JIT 在运行时编译热点，去优化在其假设失效时回退。
+  \item 第 17 章：IR 带类型且为 SSA，pass 以 IR 为接口，AOT 与 JIT 共用同一 IR。
+  \item 第 18 章：MLIR 用多层方言逐级下降；融合减少访存；动态形状与跨后端可移植性属未评审。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+
+Hopper 关于 A-0 的报告（1952）；Backus 等 Fortran 报告（1957）；Naur 编 ALGOL 60 修订报告（1963）；Knuth（1965）；Kildall（1973）；Cytron 等（1991）。
+
+\noindent\textbf{二、教材与综述}
+
+Aho、Lam、Sethi、Ullman《Compilers: Principles, Techniques, and Tools》；Cooper 与 Torczon《Engineering a Compiler》；Muchnick《Advanced Compiler Design and Implementation》。
+
+\noindent\textbf{三、史料与实践}
+
+LLVM 与 MLIR 官方文档；TVM 论文与文档；《Communications of the ACM》中的编译器史文章。
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{12.3cm}@{}}
+\caption{缩写与符号}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写} & \textbf{含义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写} & \textbf{含义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+BNF & 巴科斯范式\\
+CFG & 上下文无关文法或控制流图\\
+LL & 自顶向下分析\\
+LR & 自底向上分析\\
+LALR & 向前看 LR\\
+AST & 抽象语法树\\
+IR & 中间表示\\
+SSA & 静态单赋值\\
+CSE & 公共子表达式消除\\
+LICM & 循环不变代码外提\\
+JIT & 即时编译\\
+AOT & 提前编译\\
+RISC & 精简指令集\\
+MLIR & 多层中间表示\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{一、从 A-0 到 Fortran：翻译到优化的十年。}1952 年证明能翻，1957 年证明翻得好。复盘要点：范式确立后，竞争标准立刻从「能不能」变成「好不好」。
+
+\noindent\textbf{二、从 BNF 到 yacc：语法可生成。}1960 年文法形式化，1975 年分析器可生成，编译器前端从手艺变成流程。复盘要点：形式化是把经验转成工具的前提。
+
+\noindent\textbf{三、从 LLVM 到 MLIR：抽象的再分层。}2000 年库化，2019 年多层方言。复盘要点：单一抽象用久了会僵化，分层是可扩展性的解法。
+
+\needspace{15\baselineskip}

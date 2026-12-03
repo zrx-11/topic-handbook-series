@@ -1,0 +1,69 @@
+\chapter{递推与主定理}
+
+递推用前面的项定义后面的项；主定理把分治算法的递推直接给出阶。
+
+本章讲线性递推、特征根与主定理；重点是「什么时候能用主定理」。
+
+\section{线性递推}
+
+$a_n=c_1a_{n-1}+\cdots+c_ka_{n-k}$ 的特征方程 $x^k=c_1x^{k-1}+\cdots+c_k$。根给出通解。
+
+重根要乘 $n$ 的幂；非齐次项用特解加齐次解。
+
+\section{主定理}
+
+$T(n)=aT(n/b)+f(n)$。比较 $f(n)$ 与 $n^{\log_ba}$：小则 $T=\Theta(n^{\log_ba})$，等则乘 $\log n$，大则 $T=\Theta(f)$（需正则条件）。
+
+主定理不处理所有 $f$；递归树与 Akra–Bazzi 更一般。
+
+\section{递推的边界}
+
+递推的初值决定唯一解；没有初值，通解含自由常数。
+
+非线性递推一般无闭式，只能数值或渐近。
+
+\begin{keypoint}
+\textbf{线性递推用特征方程解}。
+\textbf{重根乘 $n$ 的幂}。
+\textbf{主定理比较 $f(n)$ 与 $n^{\log_ba}$}。
+\textbf{主定理有正则条件，不是万能}。
+\textbf{初值决定唯一解}。
+\end{keypoint}
+
+\section{算例：归并排序的递推}
+$T(n)=2T(n/2)+O(n)$。$a=2,b=2$，$n^{\log_ba}=n$，与 $f(n)=n$ 同阶。
+
+主定理第二情形给 $T(n)=\Theta(n\log n)$。
+
+\section{深入：主定理的边界}
+$f(n)=n\log n$ 时，与 $n$ 的比不是多项式因子，主定理第二情形不直接适用；要用扩展情形。
+
+递归树能给出更细的常数；主定理只给阶。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}主定理适用于所有递推\quad \textbf{校正：}只适用于分治形式且满足条件。
+\item \textbf{误解：}特征根法适用于非线性\quad \textbf{校正：}只适用于线性常系数。
+\item \textbf{误解：}递推解唯一\quad \textbf{校正：}没有初值不唯一。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item $T(n)=2T(n/2)+n$ 的解？\\ \textit{提示：}$\Theta(n\log n)$。
+\item 斐波那契的特征方程？\\ \textit{提示：}$x^2=x+1$。
+\item $T(n)=T(n-1)+1$ 的解？\\ \textit{提示：}$\Theta(n)$。
+\item 重根怎么处理？\\ \textit{提示：}乘 $n$ 的幂。
+\item 主定理第三情形的条件？\\ \textit{提示：}$f$ 正则且多项式增长。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+5.1线性递推 & 4.3生成函数 & 生成函数解线性递推。 \\
+5.2主定理 & 17.1复杂度 & 主定理给分治复杂度。 \\
+5.3边界 & 19.1算法 & 实际算法常用递归树。 \\
+\bottomrule
+\end{tabular}
+\end{center}

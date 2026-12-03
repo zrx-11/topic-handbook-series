@@ -1,0 +1,79 @@
+\chapter{机器学习系统：新战场与未定论}
+
+神经网络没有源代码式的控制流，只有参数与算子。形式化验证在这里问的是：在输入扰动范围内，输出是否保持性质。
+
+本章讲鲁棒性验证、抽象解释与 SMT 编码，并明确哪些结论仍是「未评审」。
+
+\section{鲁棒性作为规范}
+
+给定输入 $x$ 与扰动半径 $\epsilon$，要求 $\|x'-x\|\le\epsilon$ 时分类不变。这是局部规范。
+
+全局规范如「所有输入都满足」通常不可证；工程上先做局部、再做统计。
+
+\section{抽象解释与 SMT}
+
+DeepPoly 用多面体抽象传播区间与线性约束；CROWN 系列用线性松弛给上下界。
+
+SMT 编码把 ReLU 的分段线性写成析取，规模大时用分支限界。
+
+\section{边界与未评审}
+
+这些方法能证小网络、局部性质；大模型的全域鲁棒性仍不可行。
+
+「验证过的模型更安全」这一因果结论未评审：验证的是局部性质，不是部署行为。
+
+\begin{keypoint}
+\textbf{ML 验证的规范多是局部鲁棒性}。
+\textbf{抽象解释给可计算的输出界}。
+\textbf{SMT 编码 ReLU 的分段线性}。
+\textbf{大模型全域验证仍不可行}。
+\textbf{「验证即安全」的结论未评审}。
+\end{keypoint}
+
+\section{算例：$\epsilon$-球内的分类不变}
+输入 $x$，半径 $\epsilon=0.01$，要求 $\|x'-x\|_\infty\le\epsilon$ 时标签不变。
+
+抽象解释给出 logit 上下界；若正确类下界大于其他类上界，性质成立。
+
+\section{深入：验证与对抗训练的区别}
+对抗训练改模型，让攻击更难；验证给证明，说某范围内无对抗样本。前者是经验，后者是保证。
+
+两者都受范围限制：超出 $\epsilon$ 或分布外，保证失效。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item 2010 年代，对抗样本被发现，鲁棒性验证成为热点。
+\item 2019 年 DeepPoly、2021 年 $\alpha,\beta$-CROWN 等工具推进可扩展性。
+\item 2020s，ML 验证进入标准讨论（如 AI 安全认证），但结论多为「未评审」。
+\end{enumerate}
+
+\section{格局判断}
+ML 验证目前是「局部保证」的工程：能证一小块，不能证整体。判断一个宣称，先问它的 $\epsilon$、网络规模与性质，再看「验证」二字。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}验证通过说明模型安全\quad \textbf{校正：}只证局部性质，不证部署行为。
+\item \textbf{误解：}抽象解释只能用于程序\quad \textbf{校正：}也用于神经网络的值域传播。
+\item \textbf{误解：}大模型也能全域验证\quad \textbf{校正：}目前不可行。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item ML 鲁棒性规范的常见形式？\\ \textit{提示：}$\epsilon$-球内标签不变。
+\item DeepPoly 用什么抽象？\\ \textit{提示：}多面体/线性约束。
+\item ReLU 在 SMT 里怎么编码？\\ \textit{提示：}分段线性析取。
+\item 验证与对抗训练的区别？\\ \textit{提示：}保证 vs 经验。
+\item 「验证即安全」的结论状态？\\ \textit{提示：}未评审。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+16.1规范 & 6.1契约 & 局部规范也是契约。 \\
+16.2抽象 & 10.1抽象域 & 抽象解释跨到 ML。 \\
+16.3边界 & 18.3边界 & 边界判断同样适用。 \\
+\bottomrule
+\end{tabular}
+\end{center}

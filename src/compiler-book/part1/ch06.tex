@@ -1,0 +1,53 @@
+\chapter{中间表示：三地址码与 SSA}
+\markboth{第 6 章\quad 中间表示：三地址码与 SSA}{第 6 章\quad 中间表示：三地址码与 SSA}
+
+源语言与目标机器都不能直接对接，中间表示承担翻译与优化的双重重任。它的形状决定了优化能做什么。
+
+\section{三地址码}
+
+\textbf{三地址码}（three-address code）把每个运算限制为至多三个操作数，结果写入临时变量。它接近汇编，又保留变量名，便于分析与变换。
+
+基本块与流图把程序组织成图，控制流显式，数据流分析才有对象。
+
+\section{SSA 形式}
+
+\textbf{静态单赋值}（static single assignment）要求每个变量只赋值一次，多次赋值用不同下标。$\phi$ 函数在汇合点合并不同路径的值。
+
+SSA 让定值-使用关系变成显式边，常量传播、死代码消除与寄存器分配都变简单。
+
+\begin{keypoint}
+\kp{IR 的形状决定优化的上限}
+\textbf{三地址码限制操作数个数}，便于逐条分析。
+\textbf{基本块与流图使控制流显式}，数据流分析的前提。
+\textbf{SSA 每个变量只赋值一次}，定值使用关系变显式。
+\textbf{φ 函数在汇合点合并}，SSA 的关键构造。
+\textbf{SSA 简化寄存器分配}，活跃区间更清晰。
+\end{keypoint}
+
+\section{算例：SSA 的规模}
+
+一个 1000 行的函数约 5000 条三地址码，转 SSA 后新增约 500 个 $\phi$ 函数，变量数增至约 3000。图规模上升约 20\%，分析速度提升数倍。
+
+\section{深入：SSA 的代价}
+
+$\phi$ 函数在离开 SSA 时要消除（寄存器分配或复制插入），这一步可能引入冗余复制。SSA 不是免费的结构，它把复杂度从分析搬到了消除。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「IR 只是过渡形式」。}它决定了可做的优化集合。
+
+\noindent\textbf{二、「SSA 只对优化有用」。}它还简化了类型与别名分析。
+
+\noindent\textbf{三、「φ 函数可以直接执行」。}它必须在离开 SSA 时消除。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出三地址码的四元式形式。
+  \item 画一个含分支的流图。
+  \item 把一段代码转成 SSA。
+  \item 说明 φ 函数的作用。
+  \item 解释 SSA 消除的代价。
+\end{enumerate}
+
+\needspace{15\baselineskip}

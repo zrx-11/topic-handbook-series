@@ -1,0 +1,78 @@
+\chapter{1970s：yacc、lex 与 UNIX 工具链}
+\markboth{第 5 章\quad 1970s：yacc、lex 与 UNIX 工具链}{第 5 章\quad 1970s：yacc、lex 与 UNIX 工具链}
+
+语法分析器曾是手写的庞然大物。yacc 把它变成「写文法、生成表」，编译器构造从此可流水线化。
+
+\section{生成器的分工}
+
+lex 由正则生成词法器，yacc 由 LALR 文法生成分析器，两者以记号接口相连。分工对应词法与语法的分层。
+
+生成器的代价是错误处理弱：表驱动的分析器难以给出好的错误信息。
+
+\section{工具链的扩散}
+
+UNIX 把编译器工具放进默认环境，C 编译器自带 lex 与 yacc。这使「写一个小语言」成为课程作业，而不是研究项目。
+
+\section{影响}
+
+此后三十年，多数语言的第一版分析器由 yacc 或 bison 生成，稳定但难以优化错误信息。
+
+\begin{keypoint}
+\kp{生成器让编译器可流水线化}
+\textbf{lex 管词法、yacc 管语法}，分工对应理论分层。
+\textbf{表驱动分析器错误信息弱}，这是长期代价。
+\textbf{工具链进入默认环境}，小语言成为课程作业。
+\textbf{第一版多用生成器}，稳定优先于体验。
+\textbf{后续常改手写}，为错误恢复与速度。
+\end{keypoint}
+
+\section{算例：生成一个分析器}
+
+一个 80 条产生式的语言，bison 生成约 300 个状态的 LALR 表，代码约 2000 行；手写递归下降约 3000 行，但错误信息可精细到期望的记号集合。
+
+\section{深入：生成器为何失势}
+
+现代编译器多手写前端，原因有三：错误信息、增量解析、与 IDE 的集成。生成器的表驱动结构在这三点上都吃亏。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1975 年。}Johnson 在 AT\&T 贝尔实验室完成 yacc。
+
+\noindent\textbf{二、1975 年。}Lesk 与 Schmidt 完成 lex。
+
+\noindent\textbf{三、1985 年。}GNU bison 与 flex 成为自由软件替代。
+
+\section{格局判断}
+
+本书判断：yacc/lex 把编译器从「专家手艺」变成「可教学流程」，这是它们最大的贡献。代价是把错误处理固定在最后，导致此后二十年编译器错误信息的整体质量偏低。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「生成器已被淘汰」。}嵌入式与教学仍大量使用。
+
+\noindent\textbf{二、「表驱动一定慢」。}速度差距在现代硬件上很小。
+
+\noindent\textbf{三、「错误信息不重要」。}它直接影响开发效率。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说明 lex 与 yacc 的接口。
+  \item 解释表驱动分析器的错误信息为何弱。
+  \item 比较生成与手写的代码量。
+  \item 列举手写前端的三个理由。
+  \item 举一个小语言用生成器的例子。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+5.1生成器的分工 & 部一 4.2LR 分析 & LALR 表 \ \\
+5.2工具链的扩散 & 部一 2.1正则与自动机 & 词法生成 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

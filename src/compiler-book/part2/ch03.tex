@@ -1,0 +1,78 @@
+\chapter{1960：ALGOL 60 与 BNF}
+\markboth{第 3 章\quad 1960：ALGOL 60 与 BNF}{第 3 章\quad 1960：ALGOL 60 与 BNF}
+
+ALGOL 60 用一套形式文法定义自己，语言第一次有了可机械检验的语法描述。BNF 由此成为标准写法。
+
+\section{BNF 的意义}
+
+\textbf{巴科斯范式}（Backus–Naur form）用产生式写文法：左部非终结符，右部终结符与递归。它让语法从散文变成可分析的对象。
+
+有了形式文法，语法分析器才能被系统构造，而不是逐个手写。
+
+\section{语言设计的自觉}
+
+ALGOL 60 引入块结构、递归与值调用/名调用。块结构直接对应作用域栈，递归直接对应运行时栈，语言特性与实现结构第一次对齐。
+
+\section{分叉}
+
+ALGOL 未在工业上普及，但它的文法、块结构与递归进入了此后几乎所有语言。
+
+\begin{keypoint}
+\kp{形式文法让语法可机械处理}
+\textbf{BNF 用产生式写文法}，语法第一次可机械检验。
+\textbf{形式文法使分析器可构造}，手写让位于生成。
+\textbf{块结构对应作用域栈}，语言与实现对位。
+\textbf{递归对应运行时栈}，实现结构被语言决定。
+\textbf{ALGOL 影响大于使用}，工业失败，血统成功。
+\end{keypoint}
+
+\section{算例：用 BNF 写表达式}
+
+$\langle\text{expr}\rangle::=\langle\text{term}\rangle\mid\langle\text{expr}\rangle+\langle\text{term}\rangle$，$\langle\text{term}\rangle::=\langle\text{factor}\rangle\mid\langle\text{term}\rangle\times\langle\text{factor}\rangle$。三条产生式给出优先级，无需额外规则。
+
+\section{深入：文法的实现负担}
+
+左递归文法便于书写，却不适合 LL 分析，需要改写。这一「书写友好与实现友好不一致」的张力，催生了大量文法变换技巧。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1958 年。}ALGOL 58 在苏黎世会议上成形。
+
+\noindent\textbf{二、1960 年。}ALGOL 60 报告发表，BNF 随文给出。
+
+\noindent\textbf{三、1963 年。}Naur 编辑修订报告，BNF 得名 Backus–Naur。
+
+\section{格局判断}
+
+本书判断：BNF 的贡献是把「语法」从作者的解释变成读者可验证的规则。这让编译器的前端得以工程化，也让语言标准化有了共同文本。代价是文法与语义的割裂自此固定。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「ALGOL 是失败的语言」。}工业失败，血统成功。
+
+\noindent\textbf{二、「BNF 只是记法」。}它改变了语法可处理的方式。
+
+\noindent\textbf{三、「文法决定语义」。}文法只给结构，语义另定。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出一段 BNF 并解释各符号。
+  \item 说明左递归为何要改写。
+  \item 列举 ALGOL 60 的三个特性。
+  \item 解释块结构与作用域栈的对应。
+  \item 讨论文法与语义的分工。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+3.1BNF 的意义 & 部一 3.1文法与推导 & 产生式与推导 \ \\
+3.2语言设计的自觉 & 部一 5.1符号表 & 块结构与作用域 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

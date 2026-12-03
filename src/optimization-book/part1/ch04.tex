@@ -1,0 +1,69 @@
+\chapter{二阶条件与曲率}
+
+一阶条件找驻点，二阶条件判断它是极小、极大还是鞍点。曲率决定算法的收敛速度与稳定性。
+
+本章讲 Hessian、二阶条件与条件数。核心是「局部形状如何影响步长」。
+
+\section{Hessian 与二阶条件}
+
+Hessian $\nabla^2f(x)$ 是对称矩阵。驻点处 Hessian 正定则严格局部极小，负定则局部极大，不定则鞍点。
+
+半正定时二阶条件不足，要看高阶项。$x^4$ 在 $0$ 的 Hessian 为零，仍是极小。
+
+\section{曲率与条件数}
+
+条件数 $\kappa=\lambda_{\max}/\lambda_{\min}$ 衡量椭球的长短轴比。条件数大，梯度下降在窄方向震荡。
+
+牛顿法用 Hessian 校正曲率，条件数大时仍快；但每步要解线性系统，代价高。
+
+\section{鞍点与逃逸}
+
+高维非凸问题中，鞍点比局部极小更常见。鞍点的负曲率方向是逃逸方向。
+
+扰动梯度、动量、噪声都能帮助逃离鞍点；但逃逸速度依赖曲率与噪声强度。
+
+\begin{keypoint}
+\textbf{Hessian 正定 → 严格局部极小}。
+\textbf{半正定不够，要看高阶项}。
+\textbf{条件数决定梯度法的震荡与速度}。
+\textbf{牛顿法用曲率校正，代价是解线性系统}。
+\textbf{高维非凸中鞍点比局部极小更常见}。
+\end{keypoint}
+
+\section{算例：$f(x,y)=x^2-y^2$ 的鞍点}
+在 $(0,0)$，梯度为零，Hessian 为 $\mathrm{diag}(2,-2)$，不定，是鞍点。
+
+沿 $x$ 方向上升，沿 $y$ 方向下降。梯度下降从 $(1,1)$ 出发会先靠近 $x=0$，再沿 $y$ 逃逸。
+
+\section{深入：二阶条件的边界}
+二阶条件只给局部结论；全局最优仍要凸性或全局搜索。Hessian 计算在 $n$ 大时不可行，拟牛顿法用低秩更新近似。
+
+鞍点的二阶条件不是「不是极小」，而是「存在负曲率方向」；在数值上，负曲率可能被噪声淹没。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}Hessian 正定就是全局最优\quad \textbf{校正：}只是局部；全局要凸性或额外论证。
+\item \textbf{误解：}Hessian 半正定就是极小\quad \textbf{校正：}$x^4$ 是反例，二阶条件不足。
+\item \textbf{误解：}鞍点很少见\quad \textbf{校正：}高维非凸中鞍点普遍存在。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 判断 $f(x)=x^3$ 在 $0$ 的二阶条件。\\ \textit{提示：}Hessian 为 $0$，二阶条件不足，不是极值。
+\item $f(x,y)=x^2+y^2$ 的 Hessian 是什么？\\ \textit{提示：}$2I$，正定。
+\item 条件数大时梯度法为什么慢？\\ \textit{提示：}窄方向步长受限，震荡。
+\item 牛顿法每步代价是什么？\\ \textit{提示：}解 $Hd=-g$ 的线性系统。
+\item 鞍点的判定条件？\\ \textit{提示：}Hessian 不定。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+4.1二阶条件 & 7.2KKT & 约束问题的二阶条件还要看边界曲率。 \\
+4.2条件数 & 6.2牛顿法 & 条件数解释牛顿法与梯度法的差异。 \\
+4.3鞍点 & 16.1随机梯度 & 噪声帮助逃离鞍点。 \\
+\bottomrule
+\end{tabular}
+\end{center}

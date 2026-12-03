@@ -12,6 +12,7 @@
     "llm-book",
     "measure-book",
     "nonlinear-book",
+    "optimization-book",
     "quantum-book"
   ],
   "metrics": {

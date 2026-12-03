@@ -1,0 +1,16 @@
+{
+  "slug": "eqn-book",
+  "title": "方程",
+  "subtitle": "",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 29,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 69,
+    "bookmarks": 195,
+    "cjk_chars": 24161
+  },
+  "src_hash": "d90c0e0d55febb00066e735fd960cda4d675b083987e9a76356ccba81adb1d9e"
+}

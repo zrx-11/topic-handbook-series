@@ -1,0 +1,181 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\section{怎么判断一个问题该不该先查完全性}
+
+先看结构：是否是组合选择（子集、排列、覆盖）、是否是约束满足。是则先查已知完全问题清单，再决定是否投入精确算法。
+
+\section{怎么读一个复杂性结论}
+
+读四样：模型（图灵机还是电路）、资源（时间、空间、随机）、刻度（多项式还是细粒度）、假设（是否有条件）。缺一项，结论不可比。
+
+\section{怎么估一个算法的实际代价}
+
+三步：写出增长阶、估常数、定规模范围。三者相乘才是可比较的代价，只看阶会误判小规模情形。
+
+\section{怎么用归约证明新问题难}
+
+找已知完全问题，构造保答案的多项式映射，验证双向与规模。三步缺一不可，方向写错则结论反。
+
+\section{怎么记录一次求解实验}
+
+记录五项：实例来源与规模、算法与参数、硬件与时限、成功判据、随机种子。缺一项，结果不可复现。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{4.6cm}p{3.6cm}p{7.55cm}@{}}
+\caption{常用参数与典型取值}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{项目} & \textbf{典型值} & \textbf{说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{项目} & \textbf{典型值} & \textbf{说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+随机 3-SAT 临界比 & 4.26 & 满足与不满足的相变点\\
+工业 SAT 变量数 & $10^5$–$10^6$ & 硬件验证与配置\\
+Miller–Rabin 单轮错误 & $\le1/4$ & 合数被判为素数的概率\\
+BPP 重复轮数 & 20–40 & 错误率降到 $10^{-12}$ 以下\\
+RSA 常用模长 & 2048 位 & 1024 位已不推荐\\
+分解代价（100 位十进制） & 约 $10^{20}$ 次操作 & 数域筛估计\\
+集合覆盖贪心比 & $\ln m$ & $m=10^4$ 时约 9.8\\
+最大割近似比 & 0.878 & Goemans–Williamson\\
+PCP 查询位数 & 常数（约 3） & 随机位 $O(\log n)$\\
+CDCL 冲突数（工业） & $10^5$ 量级 & 数分钟求解\\
+Sycamore 量子位 & 53 & 2019 年演示\\
+编辑距离规模 & $10^5$ 字符 & $O(n^2)$ 即 $10^{10}$\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{3.0cm}p{5.2cm}p{7.55cm}@{}}
+\caption{方法与谱系}\label{tab:geneG}\\
+\toprule
+\theadrow
+\textbf{谱系} & \textbf{代表} & \textbf{留下的东西}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{谱系} & \textbf{代表} & \textbf{留下的东西}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+可计算性 & Turing、Church、Kleene & 可计算的定义与不可判定\\
+类与分层 & Hartmanis、Stearns & 谱系定理与类的语法\\
+完全性 & Cook、Karp、Levin & 归约网络与代表问题\\
+密码学 & Diffie–Hellman、RSA & 单向函数与密钥长度\\
+交互与随机 & Babai、GMR、Shamir & 交互证明与零知识\\
+近似 & PCP 学派、Håstad & 近似下界\\
+工程求解 & Chaff、MiniSat & CDCL 与竞赛基准\\
+细粒度 & Impagliazzo、Paturi & 条件下界\\
+量子 & Shor、Sycamore 团队 & 采样优势与 BQP\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章：判定问题只答是或否；把「找最大元素」改成「是否有元素大于 k」。
+  \item 第 2 章：图灵机五元组为（状态、读符、写符、方向、新状态）；模拟代价多项式。
+  \item 第 3 章：取 $C=15$、$n_0=1$，则 $3n^2+5n+7\le15n^2$ 对 $n\ge1$ 成立。
+  \item 第 4 章：w∈L 当且仅当存在长度 ≤p(|w|) 的证书 c 使 V(w,c)=1。
+  \item 第 5 章：A≤pB 表示 B 至少同难；若 B 有多项式算法，复合即得 A 的算法。
+  \item 第 6 章：NPC 需 L∈NP 且一切 A∈NP 有 A≤pL；任一 NPC 变易则 P=NP。
+  \item 第 7 章：包含链为 L⊆P⊆NP⊆PSPACE；空间可复用是 P⊆PSPACE 的直观来源。
+  \item 第 8 章：编码需状态、纸带、读写头三类变量，规模 $O(T^3)$ 个子句。
+  \item 第 9 章：$n=50$ 时需枚举的算法数随 n 指数增长，且须对每个证明失败。
+  \item 第 10 章：CDCL 组件为传播、冲突分析、子句学习、回跳与重启。
+  \item 第 11 章：细粒度归约必须保指数，编码规模的常数倍不得淹没主项。
+  \item 第 12 章：$|V|=200$ 时 $\binom{200}{20}\approx1.6\times10^{27}$，验证仅 190 条边。
+  \item 第 13 章：解 $g^{ab}$ 需离散对数，$g^a$、$g^b$ 公开不泄 $a$、$b$。
+  \item 第 14 章：交互证明三要素为验证者、证明者、多轮问答与接受概率。
+  \item 第 15 章：20 轮 Miller–Rabin 错误率约 $9\times10^{-13}$。
+  \item 第 16 章：随机赋值满足比例期望 $7/8$，故 $7/8+\epsilon$ 即蕴含 $P=NP$。
+  \item 第 17 章：三道壁垒为相对化、自然证明、代数化，各排除一类技术。
+  \item 第 18 章：量子优势是任务特定比较；容错规模与工业加速属未评审。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+
+Turing（1936）；Church（1936）；Hartmanis 与 Stearns（1965）；Cook（1971）；Karp（1972）；Diffie 与 Hellman（1976）；Shamir（1990）；Arora 与 Safra（1992）；Shor（1994）；Impagliazzo 与 Paturi（2010）。
+
+\noindent\textbf{二、教材与综述}
+
+Arora 与 Barak《Computational Complexity: A Modern Approach》；Papadimitriou《Computational Complexity》；Garey 与 Johnson《Computers and Intractability》；Goldreich《Foundations of Cryptography》。
+
+\noindent\textbf{三、史料与普及}
+
+Sipser《Introduction to the Theory of Computation》的历史注；Fortnow《The Golden Ticket》；Aaronson 的综述与博客。
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{12.3cm}@{}}
+\caption{缩写与符号}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写} & \textbf{含义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写} & \textbf{含义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+P & 多项式时间可判定\\
+NP & 多项式时间可验证\\
+coNP & 补问题属于 NP\\
+NPC & NP 完全\\
+PSPACE & 多项式空间\\
+BPP & 有界错误随机多项式时间\\
+BQP & 量子多项式时间\\
+PCP & 概率可检验证明\\
+SAT & 布尔可满足性\\
+3-SAT & 每句三个文字的可满足性\\
+SETH & 强指数时间假设\\
+CDCL & 冲突驱动子句学习\\
+VSIDS & 变量衰减打分\\
+UGC & 唯一游戏猜想\\
+$\le_p$ & 多项式归约\\
+$O,\Omega,\Theta$ & 渐近上界、下界、确界\\
+$H_m$ & 调和数\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{一、从停机到 SAT：编码的两次使用。}1936 年把程序编码成数，1971 年把计算编码成公式。同一手法换了对象，前者给不可判定，后者给完全性。复盘要点：编码是可计算性理论的核心技术。
+
+\noindent\textbf{二、从分解到 RSA：难度的商品化。}1976 年交换协议、1977 年 RSA、2010 年代密钥迁移。理论没有证明 $P\ne NP$，工程照样把难度卖成了服务。复盘要点：弱假设足以支撑产业，但迁移成本必须计入。
+
+\noindent\textbf{三、从 NP 完全到 MiniSat：最坏与平均的分家。}1971 年判难，2003 年求解器普及，两件事并不矛盾。复盘要点：最坏情形结论不决定工程可行性，结构才是。
+
+\needspace{15\baselineskip}

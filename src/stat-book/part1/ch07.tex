@@ -1,0 +1,67 @@
+\chapter{似然与信息}
+\markboth{第 7 章\quad 似然与信息}{第 7 章\quad 似然与信息}
+
+前几章用矩（均值、方差）汇总数据，似然换个做法：不压缩数据，而是把「在这些参数下，看到这组数据的相对可能性」写成一个关于参数的函数。这个函数携带的信息比任何几个矩都多，代价是它依赖模型设定，模型错了，函数再光滑也没有意义。
+
+\section{似然函数}
+
+\textbf{似然函数}（likelihood function）是指在观测固定之后，把联合密度或概率视为参数的函数，$L(\theta)=f(x_1,\dots,x_n;\theta)$。\textbf{对数似然}（log-likelihood）是指 $\ell(\theta)=\log L(\theta)$，把乘积变成求和，便于求导与数值计算。
+
+似然不是概率：它对 $\theta$ 积分不必等于 1，只有对数据积分才归一。似然只用于比较不同参数下同一组数据的相对可能性，不能直接读成「参数的概率」。
+
+\section{最大似然与 Fisher 信息}
+
+\textbf{最大似然估计}（maximum likelihood estimate, MLE）是指使 $L(\theta)$ 最大的参数值 $\hat\theta_{\mathrm{MLE}}$。在正则条件下，MLE 相合、渐近正态，且渐近方差达到 Cramér–Rao 下界。
+
+\textbf{Fisher 信息}（Fisher information）是指对数似然二阶导的期望的负值，$I(\theta)=-\E[\ell''(\theta)]$，度量数据对参数的分辨能力。MLE 的渐近方差为 $1/(nI_1(\theta))$，样本量越大，信息线性增长，标准误按 $\sqrt n$ 缩小。
+
+\section{似然比与模型比较}
+
+\textbf{似然比}（likelihood ratio）是指两个参数点或两个模型下似然之比。嵌套模型下，$-2\log\Lambda$ 渐近服从卡方分布，自由度等于参数个数之差。
+
+\textbf{AIC}（Akaike information criterion）是指 $-2\ell(\hat\theta)+2k$，用参数个数 $k$ 惩罚复杂度；\textbf{BIC} 用 $k\log n$ 惩罚。两者都衡量「拟合与复杂度的折中」，不衡量模型是否真实，也不保证选出的模型可解释。
+
+\begin{keypoint}
+\kp{似然把数据说了什么写成参数的形状}
+\textbf{似然不是概率}，对参数积分不必为 1。
+\textbf{最大似然估计渐近有效}，方差达到 Cramér–Rao 下界。
+\textbf{Fisher 信息度量分辨能力}，样本量越大信息线性增长。
+\textbf{似然比检验要求模型嵌套}，否则卡方近似不成立。
+\textbf{两者都衡量拟合与复杂度的折中}，不衡量模型是否真实。
+\end{keypoint}
+
+\section{算例：20 次投掷里的 14 次成功}
+
+二项模型 $n=20$、观测到 $k=14$ 次成功，似然 $L(p)=p^{14}(1-p)^{6}$。求导得 MLE $\hat p=14/20=0.7$。单次观测的 Fisher 信息为 $1/(p(1-p))$，$n$ 次为
+\[
+I(p)=\frac{n}{p(1-p)}=\frac{20}{0.7\times0.3}\approx 95.2,
+\]
+故 $\widehat{\mathrm{SE}}(\hat p)=1/\sqrt{95.2}\approx 0.102$。Wald 区间 $0.7\pm1.96\times0.102$，即 $[0.50,\ 0.90]$。
+
+这个区间宽得说明：20 次投掷只能把 $p$ 定位到 ±0.2 左右。口径写明：独立同分布、二项模型成立；若投掷有记忆或设备有偏，模型不成立。
+
+\section{深入：边界参数与误设模型}
+
+当 MLE 落在参数空间边界（如比例估计得到 0 或 1），正则条件破坏，Wald 区间失效，似然比的卡方近似也变形。此时应改用得分区间、精确法或剖面似然。
+
+模型误设时，MLE 收敛到「最接近真分布的参数」，方差要用三明治估计（sandwich estimator）：夹在中间的 Hessian 被外层得分的外积修正。代价是需要更多数据，小样本下三明治估计本身也不稳。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「似然就是概率」。}概率对数据归一，似然对参数不归一。$L(0.7)=0.19$ 不表示「$p=0.7$ 的概率是 19\%」。
+
+\noindent\textbf{二、「MLE 一定无偏」。}MLE 一般有偏，方差估计 $\hat\sigma^2$ 除以 $n$ 就是例子；无偏要靠修正。
+
+\noindent\textbf{三、「AIC 更小的模型更对」。}AIC 只估计预测损失，不检验模型真伪；两个都错的模型里，它也会选一个。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出二项模型的似然与对数似然，求 MLE 并验证是极大值。
+  \item 说明似然函数与概率密度在归一化上的区别，各举一个反例。
+  \item 计算 $n=50$、$\hat p=0.2$ 时的 Fisher 信息与 MLE 标准误。
+  \item 嵌套模型似然比检验的自由度如何确定？给出一个具体例子。
+  \item 解释三明治方差估计为什么在误设模型下仍可用，代价是什么。
+\end{enumerate}
+
+\needspace{15\baselineskip}

@@ -1,0 +1,16 @@
+{
+  "slug": "neuro-book",
+  "title": "神经科学",
+  "subtitle": "",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 32,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 79,
+    "bookmarks": 212,
+    "cjk_chars": 28729
+  },
+  "src_hash": "825b801cf00985fc5c5bb5bb692b5822a10db333dda4043512ed3a997f2891e5"
+}

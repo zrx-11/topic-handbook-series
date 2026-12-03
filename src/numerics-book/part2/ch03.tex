@@ -1,0 +1,70 @@
+\chapter{1961：Wilkinson 与后向误差分析}
+\markboth{第 3 章\quad 1961：Wilkinson 与后向误差分析}{第 3 章\quad 1961：Wilkinson 与后向误差分析}
+
+1961 年 Wilkinson 的《Rounding Errors in Algebraic Processes》把误差分析从经验变成理论。核心概念是后向误差：不问「差多少」，问「等于哪个邻近问题的精确解」。
+
+\section{后向误差框架}
+
+把计算结果解释为扰动问题的精确解，扰动的大小即后向误差。若后向误差与机器精度同阶，算法称为后向稳定。这一转向使误差分析可组合：每个子过程的后向误差相加，得到整体界。
+
+\section{主元增长与稳定性}
+
+Gauss 消元的稳定性取决于主元增长因子。Wilkinson 证明部分主元法的增长因子上界为 $2^{n-1}$，实际远小。
+
+\begin{keypoint}
+\kp{不问差多少，问等于哪个邻近问题}
+\textbf{后向误差把结果解释为扰动解}，扰动小则可信。
+\textbf{后向稳定可与机器精度同阶}，这是好算法的标志。
+\textbf{误差界可以组合}，子过程逐级相加。
+\textbf{部分主元增长因子上界为 2 的 n−1 次}，实际远小。
+\textbf{最坏界与典型行为分离}，这是数值分析的常态。
+\end{keypoint}
+
+\section{算例：增长因子}
+
+对 $n=100$ 的随机矩阵，部分主元法的增长因子实测多在 10 以内，而上界 $2^{99}\approx6\times10^{29}$。最坏情形需刻意构造，实践中罕见。
+
+\section{深入：为什么这套语言胜出}
+
+前向误差依赖问题的条件数，随问题变化；后向误差只依赖算法，可与问题分离。分离使「算法质量」成为独立可评的对象，这是软件化的前提。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1961 年。}Wilkinson《Rounding Errors in Algebraic Processes》出版。
+
+\noindent\textbf{二、1963 年。}《The Algebraic Eigenvalue Problem》系统给出特征值算法的后向分析。
+
+\noindent\textbf{三、1970 年。}Wilkinson 获图灵奖，颁奖词强调其对数值软件的贡献。
+
+\section{格局判断}
+
+本书判断：Wilkinson 的贡献是给数值算法一把可比的尺子——后向误差。有了它，算法可以脱离具体问题被评价，库才能按质量分级。代价是它掩盖了前向误差，而使用者真正关心的往往是后者。
+
+\noindent\textbf{一、「后向稳定就等于准」。}病态问题上前向误差仍大。
+
+\noindent\textbf{二、「增长因子上界意味着不可用」。}最坏情形需构造。
+
+\noindent\textbf{三、「误差分析只是理论」。}它决定了库的分级与选用。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出后向误差的定义。
+  \item 说明后向稳定与机器精度的关系。
+  \item 解释增长因子的含义。
+  \item 讨论后向误差与前向误差的差别。
+  \item 举一个后向稳定但前向误差大的例子。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+3.1后向误差框架 & 部一 1.3前向与后向 & 两类误差的定义 \\
+3.2主元增长与稳定性 & 部一 3.1直接法 & 主元选择 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

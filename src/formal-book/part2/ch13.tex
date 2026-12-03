@@ -1,0 +1,79 @@
+\chapter{形式化数学：从四色到奇偶}
+
+形式化数学不是把教材翻译成代码，而是把证明的每一步降到公理。它检验的不只是定理，还有数学共同体的默认。
+
+本章看四个里程碑：四色定理、开普勒猜想、奇阶定理、液态张量实验。它们分别代表计算、工程、结构与前沿。
+
+\section{四色与开普勒}
+
+Gonthier 2005 年在 Coq 里完成四色定理，包含可约构型的程序检查。Flyspeck 2014 年完成开普勒猜想的形式化。
+
+两者的共同点：大量计算与案例检查被纳入证明，机检把「信程序」变成「信内核 + 信代码」。
+
+\section{奇阶定理与结构}
+
+奇阶定理（Feit–Thompson）的形式化由 Gonthier 团队 2012 年完成，用了大量群论库与局部推理。
+
+它证明的不只是定理，还有「大结构证明可以模块化」：局部子群分析可以分层。
+
+\section{液态张量与前沿}
+
+Liquid Tensor Experiment 2022 年在 Lean 中验证了 Clausen–Scholze 的一个关键引理，说明前沿数学也能进证明助手。
+
+前沿形式化的瓶颈不是工具，而是人：懂数学又懂证明助手的人少。
+
+\begin{keypoint}
+\textbf{四色 2005、开普勒 2014 完成机检}。
+\textbf{奇阶定理展示结构证明的模块化}。
+\textbf{液态张量说明前沿数学可形式化}。
+\textbf{机检把信任转移到内核与代码}。
+\textbf{瓶颈是人，不是工具}。
+\end{keypoint}
+
+\section{算例：四色的可约构型}
+证明把无限图类归约到 1936 个构型，每个构型用程序检查可约性。
+
+机检要同时信内核与那段程序；Gonthier 用 Coq 的反射机制把程序检查也纳入证明项。
+
+\section{深入：形式化数学改变了什么}
+它不改变定理的真，而改变「相信」的成本结构：读者不必逐行验算，但必须信内核与形式化。
+
+它也让数学库成为基础设施：定义、引理、记号被复用，错误在早期暴露。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Appel–Haken 1976 年用计算机证明四色，引发「算不算证明」的争论。
+\item Gonthier 2005 年完成 Coq 形式化；Hales 的 Flyspeck 2014 年完成开普勒猜想形式化。
+\item 2012 年奇阶定理形式化完成；2022 年 Liquid Tensor Experiment 完成关键引理。
+\end{enumerate}
+
+\section{格局判断}
+形式化数学的里程碑不该按「定理大小」排，而该按「把哪类默认知识显式化」排。四色显式化计算，奇阶显式化结构，液态张量显式化前沿。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}形式化数学只是翻译\quad \textbf{校正：}它要补全默认推理，常发现原证明的缺口。
+\item \textbf{误解：}机检通过就没有争议\quad \textbf{校正：}规范与基础系统仍可争。
+\item \textbf{误解：}前沿数学不能形式化\quad \textbf{校正：}液态张量说明可以，只是昂贵。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 四色形式化谁完成？\\ \textit{提示：}Gonthier，2005。
+\item Flyspeck 对应哪个猜想？\\ \textit{提示：}开普勒猜想。
+\item 奇阶定理形式化的意义？\\ \textit{提示：}展示结构证明可模块化。
+\item 液态张量实验用什么系统？\\ \textit{提示：}Lean。
+\item 形式化的瓶颈？\\ \textit{提示：}人。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+13.1四色 & 7.3符号化 & 计算检查与状态搜索同源。 \\
+13.2奇阶 & 12.1库 & 大证明依赖群论库。 \\
+13.3前沿 & 18.3边界 & 前沿形式化的成本判断。 \\
+\bottomrule
+\end{tabular}
+\end{center}

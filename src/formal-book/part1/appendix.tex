@@ -1,0 +1,159 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表：本册用到的词}
+
+\begin{longtable}{@{}p{3.35cm}p{9.55cm}@{}}\toprule
+\theadrow 术语 & 一句定义 \\ \midrule\endhead
+形式化验证 & 用机器可检查的推导证明系统满足规范。 \\
+形式语句 & 按语法规则构造的合式公式。 \\
+语义 & 结构中的真值解释。 \\
+证明系统 & 公理与推理规则，生成定理。 \\
+健全性 & 可证蕴含真。 \\
+完备性 & 真蕴含可证。 \\
+可信基 & 必须无条件相信的内核、公理与工具。 \\
+de Bruijn 判据 & 证明由小内核独立重建即可信。 \\
+自然演绎 & 引入/消去成对的证明系统。 \\
+重言式 & 所有赋值下为真的命题。 \\
+一阶逻辑 & 量词只作用于对象的逻辑。 \\
+结构 & 给语言符号以域与解释。 \\
+紧致性 & 有限可满足则整体可满足。 \\
+非标准模型 & 满足算术公理但含无穷大元素的结构。 \\
+Curry–Howard & 命题即类型，证明即程序。 \\
+归纳构造演算 & 依赖类型 + 归纳类型 + 宇宙分层。 \\
+证明助手 & 人写证明、机器检查的交互系统。 \\
+tactic & 构造证明项的脚本命令。 \\
+证明项 & 类型检查器验证的证明对象。 \\
+规范 & 前置、后置与不变式组成的契约。 \\
+最弱前置条件 & 使程序终止且满足后置的最弱断言。 \\
+循环不变式 & 每轮迭代前后都成立的断言。 \\
+变式 & 每轮严格下降、证明终止的量。 \\
+精化 & 实现行为包含于抽象规范。 \\
+模型检验 & 有限状态图上搜索违反性质的状态。 \\
+状态转移系统 & 状态、初始、转移与标签的四元组。 \\
+LTL & 线性时序逻辑，路径上的性质。 \\
+CTL & 分支时序逻辑，路径与状态量词分开。 \\
+状态爆炸 & 状态数随变量指数增长。 \\
+有界模型检验 & 只查长度 $k$ 内反例。 \\
+霍尔三元组 & $\{P\}S\{Q\}$，部分正确性断言。 \\
+赋值公理 & $\{Q[x/e]\}x:=e\{Q\}$。 \\
+相对完备 & 依赖算术真值可表达时的完备。 \\
+分离合取 & $P*Q$，堆分成不相交两块。 \\
+框架规则 & 局部证明可嵌入任意环境。 \\
+并发分离逻辑 & 用资源与锁扩展分离逻辑。 \\
+抽象解释 & 具体语义在抽象域上的可靠近似。 \\
+Galois 连接 & $\alpha\dashv\gamma$，保证抽象安全。 \\
+widening & 加速无限格上不动点迭代。 \\
+误报 & 抽象把安全程序判为不安全。 \\
+漏报 & 抽象放过真实违例，可靠抽象不应发生。 \\
+依赖类型 & 类型可以依赖值。 \\
+精化类型 & 基础类型加谓词约束。 \\
+验证条件 & 类型检查生成的待证命题。 \\
+证明重建 & 把外部求解器结果变成内核可查证明。 \\
+证明腐烂 & 依赖升级导致旧证明失效。 \\
+反射 & 在证明助手里执行程序检查并纳入证明。 \\
+等价性检查 & 证明两个电路所有输入下输出一致。 \\
+协议验证 & 证明协议在任意会话与攻击下满足性质。 \\
+语义保持 & 编译步骤不引入新行为。 \\
+功能正确性 & 实现满足抽象规范。 \\
+鲁棒性验证 & 扰动范围内输出性质不变。 \\
+抽象域 & 性质的可计算表示，如区间、多面体。 \\
+DO-333 & DO-178C 的形式化补充文档。 \\
+EAL & Common Criteria 的保证等级。 \\
+SIL & 安全完整性等级。 \\
+工具鉴定 & 认证中确认工具输出可信的流程。 \\
+AI 安全认证 & 对机器学习系统安全属性的认证讨论（未评审）。 \\
+\bottomrule
+\end{longtable}
+
+% @appendix B
+\chapter{公式与恒等式}
+
+\begin{longtable}{@{}p{4.2cm}p{8.7cm}@{}}\toprule
+\theadrow 名称 & 式子 \\ \midrule\endhead
+赋值公理 & $\{Q[x/e]\}x:=e\{Q\}$ \\
+顺序规则 & $\{P\}S_1\{R\},\{R\}S_2\{Q\}\Rightarrow\{P\}S_1;S_2\{Q\}$ \\
+条件规则 & $\{P\land b\}S_1\{Q\},\{P\land\neg b\}S_2\{Q\}\Rightarrow\{P\}\mathbf{if}\,b\,S_1\,\mathbf{else}\,S_2\{Q\}$ \\
+循环规则 & $\{I\land b\}S\{I\}\Rightarrow\{I\}\mathbf{while}\,b\,S\{\neg b\land I\}$ \\
+分离合取 & $P*Q$ \\
+单地址断言 & $e\mapsto v$ \\
+框架规则 & $\{P\}C\{Q\}\Rightarrow\{P*R\}C\{Q*R\}$ \\
+抽象安全 & $\alpha(S)\le a\Rightarrow S\subseteq\gamma(a)$ \\
+不动点 & $\mathrm{lfp}(F)=\bigsqcup_{n}F^n(\bot)$ \\
+区间加法 & $[l_1,u_1]+[l_2,u_2]=[l_1+l_2,u_1+u_2]$ \\
+依赖函数类型 & $\Pi x:A.B(x)$ \\
+依赖对类型 & $\Sigma x:A.B(x)$ \\
+向量追加 & $\mathrm{append}:\mathrm{Vec}\,A\,m\to\mathrm{Vec}\,A\,n\to\mathrm{Vec}\,A\,(m+n)$ \\
+精化子类型 & $\{x:A\mid P(x)\}\le A$ \\
+鲁棒性 & $\|x'-x\|\le\epsilon\Rightarrow f(x')=f(x)$ \\
+输出界 & $l\le f(x)\le u$ \\
+语义保持 & $S\Downarrow v\Rightarrow C(S)\Downarrow v$ \\
+精化关系 & $\mathrm{beh}(I)\subseteq\mathrm{beh}(A)$ \\
+模型检验 & $\forall s\in\mathrm{Reach}(S_0).\,s\models\varphi$ \\
+LTL 总是 & $\Box p$ \\
+LTL 最终 & $\Diamond p$ \\
+LTL 直到 & $p\,\mathcal{U}\,q$ \\
+EAL 等级 & EAL1–EAL7 \\
+DAL 等级 & A–E，A 最严 \\
+\bottomrule
+\end{longtable}
+
+% @appendix C
+\chapter{年表}
+
+\begin{longtable}{@{}p{2.4cm}p{10.5cm}@{}}\toprule
+\theadrow 年份 & 事件 \\ \midrule\endhead
+1967 & Floyd 用断言证明流程图程序正确。 \\
+1968 & de Bruijn 的 Automath 首次机检完整数学证明。 \\
+1969 & Hoare 发表公理系统，三元组成型。 \\
+1972 & Martin-Löf 提出直觉主义类型论；LCF 确立小内核传统。 \\
+1975 & Dijkstra 的《纪律的编程》推广最弱前置条件。 \\
+1976 & Appel–Haken 计算机辅助证明四色定理。 \\
+1977 & Cousot 与 Cousot 提出抽象解释。 \\
+1981 & Clarke–Emerson 提出模型检验。 \\
+1989 & Coq 首次发布，基于归纳构造演算。 \\
+1994 & Pentium FDIV 缺陷曝光，推动形式等价检查。 \\
+1999 & Common Criteria 发布，含形式化保证等级。 \\
+2002 & Reynolds 提出分离逻辑。 \\
+2003 & Astrée 用于空客飞控代码验证。 \\
+2004 & O'Hearn 提出并发分离逻辑。 \\
+2005 & Gonthier 完成四色定理 Coq 形式化。 \\
+2009 & seL4 完成微内核完整验证。 \\
+2011 & DO-178C 与 DO-333 发布。 \\
+2012 & 奇阶定理形式化完成。 \\
+2014 & CompCert 完整验证；Flyspeck 完成开普勒猜想。 \\
+2015 & IronFleet 发表分布式系统端到端验证。 \\
+2019 & DeepPoly 等神经网络抽象验证工具出现。 \\
+2021 & $\alpha,\beta$-CROWN 推进鲁棒性验证规模。 \\
+2022 & Liquid Tensor Experiment 完成关键引理。 \\
+2020s & AI 辅助证明与 ML 验证标准讨论（已观测事实，效果未评审）。 \\
+\bottomrule
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+
+\begin{enumerate}
+\item \textbf{形式化证明一定更正确。} 它把错误转移到规范与可信基。
+\item \textbf{机检通过说明命题有意义。} 机检只查推导，不查建模。
+\item \textbf{可信基可以为零。} 总要相信内核、硬件与公理。
+\item \textbf{命题逻辑能表达所有数学。} 没有量词。
+\item \textbf{真值表能判定一切公式。} 只限命题逻辑。
+\item \textbf{一阶逻辑可判定。} 有效性不可判定。
+\item \textbf{完备性定理说明算术完备。} 只说明逻辑有效式可证。
+\item \textbf{Curry–Howard 只是类比。} 它是精确同构。
+\item \textbf{证明助手能自动证明一切。} 它检查证明，自动化只补步骤。
+\item \textbf{规范就是注释。} 规范要被证明器消费。
+\item \textbf{霍尔三元组保证终止。} 它只管部分正确。
+\item \textbf{循环不变式可以自动生成。} 一般不能。
+\item \textbf{$*$ 就是合取。} $*$ 要求堆不相交。
+\item \textbf{框架规则无条件成立。} 要求不访问框架堆。
+\item \textbf{静态分析就是抽象解释。} 抽象解释只是其中一类。
+\item \textbf{误报越少越好。} 若以漏报为代价则更危险。
+\item \textbf{依赖类型就是精化类型。} 一个含值，一个含谓词。
+\item \textbf{CompCert 保证程序正确。} 只保证编译不引入新行为。
+\item \textbf{验证通过说明模型安全。} 只证局部性质。
+\item \textbf{形式化能消除所有风险。} 规范与环境假设仍在。
+\end{enumerate}

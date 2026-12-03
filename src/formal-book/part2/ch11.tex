@@ -1,0 +1,79 @@
+\chapter{依赖类型与精化类型}
+
+依赖类型让类型依赖值：长度为 $n$ 的向量类型是 $\mathrm{Vec}\,A\,n$。精化类型让类型带谓词：$\{x:\mathbb{Z}\mid x>0\}$。
+
+两者都把规范写进类型，把验证变成类型检查。区别在表达力、可判定性与工程可用性。
+
+\section{依赖类型}
+
+$\Pi$ 类型是全称，$\Sigma$ 类型是存在。`Vec A n` 的类型含 $n$，追加函数的类型写明长度相加。
+
+表达力强，但类型检查可能不可判定；实践用全递归与宇宙分层保证终止。
+
+\section{精化类型}
+
+基础类型加谓词，子类型规则生成验证条件，交给 SMT 求解。F*、Liquid Haskell 是代表。
+
+它不追求全表达力，换自动化：SMT 能解的多，解不了的留给人。
+
+\section{取舍}
+
+依赖类型适合数学结构与强规范，学习曲线陡；精化类型适合 API 契约与安全属性，自动化好但表达受限。
+
+工程上常混用：外层精化做接口，内层依赖类型做核心算法。
+
+\begin{keypoint}
+\textbf{依赖类型让类型含值}。
+\textbf{精化类型让类型含谓词}。
+\textbf{依赖类型表达强，检查未必可判定}。
+\textbf{精化类型靠 SMT，自动化好但受限}。
+\textbf{工程上可混用两层}。
+\end{keypoint}
+
+\section{算例：向量追加的长度}
+`append : Vec A m -> Vec A n -> Vec A (m+n)`。类型即规范：长度相加不用额外证明。
+
+精化版写 `{v: Vec A | length v = m+n}`，验证条件交给 SMT。
+
+\section{深入：类型检查为什么可能不可判}
+依赖类型里的类型相等可能涉及任意项的计算；若允许一般递归，相等判定可能不停。
+
+因此系统限制递归（全函数）或加终止检查。表达力与可判定性在此消彼长。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Martin-Löf 1970 年代提出直觉主义类型论；Coq 1989 年实现 CIC。
+\item 2000 年代，Liquid Types 与 F* 把精化类型工程化；2010 年代进入工业试点。
+\item 2020s，依赖类型在数学库与区块链合约验证中扩散（已观测事实，效果未评审）。
+\end{enumerate}
+
+\section{格局判断}
+依赖类型与精化类型不是新旧替代，而是两种代价：前者把证明写进项，后者把证明交给求解器。判断一个项目该用哪种，看规范里有多少算术与多少结构。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}依赖类型就是精化类型\quad \textbf{校正：}一个类型含值，一个类型含谓词。
+\item \textbf{误解：}精化类型能表达所有依赖\quad \textbf{校正：}它通常限制在可判定片段。
+\item \textbf{误解：}类型检查一定终止\quad \textbf{校正：}依赖类型加一般递归可能不终止。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item $\Pi$ 类型对应什么逻辑？\\ \textit{提示：}全称量词。
+\item `Vec A n` 的 $n$ 在哪层？\\ \textit{提示：}类型层，是值。
+\item 精化类型靠什么求解？\\ \textit{提示：}SMT。
+\item 依赖类型为什么限制递归？\\ \textit{提示：}保证类型检查终止。
+\item 两层混用的典型结构？\\ \textit{提示：}精化接口 + 依赖核心。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+11.1依赖 & 4.1对应 & 依赖类型是 Curry–Howard 的扩展。 \\
+11.2精化 & 12.2自动化 & SMT 是精化类型的引擎。 \\
+11.3取舍 & 18.2代价 & 选型是代价判断。 \\
+\bottomrule
+\end{tabular}
+\end{center}

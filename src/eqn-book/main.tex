@@ -1,0 +1,57 @@
+\documentclass[11pt,oneside,openany]{book}
+\input{preamble}
+
+\begin{document}
+\def\CTEXthechapter{第\chinese{chapter}章}
+
+% ======================= 封面 =======================
+\input{cover/cover.tex}
+
+% ======================= 目录 =======================
+\frontmatter
+\begingroup
+\linespread{0.99}\selectfont
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+
+\mainmatter
+\pagestyle{fancy}
+
+% ======================= 第一部（7 章 + 附录 A–D） =======================
+\part[第一部　约束、解与可解性]{第一部　约束、解与可解性\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}约束与可解性\quad·\quad 7 章 + 4 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}先把方程写成约束：解集在哪个空间、凭什么存在、怎么判可解。}}
+\clearpage
+\setcounter{page}{1}
+\input{part1/ch01}
+\input{part1/ch02}
+\input{part1/ch03}
+\input{part1/ch04}
+\input{part1/ch05}
+\input{part1/ch06}
+\input{part1/ch07}
+\input{part1/appendix}
+
+% ======================= 第二部（11 章 + 附录 E–K） =======================
+\clearpage
+\setcounter{chapter}{0}
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\theHchapter}{II\arabic{chapter}}
+\makeatletter\renewcommand{\@chapapp}{Chapter}\makeatother
+\def\CTEXthechapter{第\chinese{chapter}章}
+\chapstyle
+\part[第二部　谱系与判断]{第二部　谱系与判断\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}约前1800—2021\quad·\quad 11 章 + 7 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}看「解」这个词如何从根式走到弱解与数值近似。}}
+\clearpage
+\input{part2/ch01}
+\input{part2/ch02}
+\input{part2/ch03}
+\input{part2/ch04}
+\input{part2/ch05}
+\input{part2/ch06}
+\input{part2/ch07}
+\input{part2/ch08}
+\input{part2/ch09}
+\input{part2/ch10}
+\input{part2/ch11}
+\input{part2/appendix}
+
+\end{document}

@@ -1,0 +1,59 @@
+\chapter{最小二乘与 QR}
+\markboth{第 4 章\quad 最小二乘与 QR}{第 4 章\quad 最小二乘与 QR}
+
+超定方程组一般无解，最小二乘给「最接近」的解。怎么算这个解，决定了它在病态时的可信度。
+
+\section{正规方程与它的代价}
+
+\textbf{正规方程}（normal equations）$A^\top A x=A^\top b$ 给出最小二乘解。它把条件数平方：$\kappa(A^\top A)=\kappa(A)^2$。
+
+这是它在病态问题上失效的原因：$\kappa(A)=10^4$ 时，正规方程的条件数达 $10^8$。
+
+\section{QR 分解}
+
+\textbf{QR 分解}（QR factorization）把 $A$ 写成正交矩阵与上三角之积，用回代求解，条件数不平方。
+
+Householder 变换是稳定实现，代价约 $2mn^2$ 次运算，是工程标准。
+
+\section{正则化}
+
+\textbf{岭回归}（ridge regression）在目标里加 $\lambda\|x\|^2$，把条件数从 $\kappa$ 压到 $(\sigma_1^2+\lambda)/(\sigma_n^2+\lambda)$。
+
+代价是引入偏差，$\lambda$ 的选择靠交叉验证或广义交叉验证。
+
+\begin{keypoint}
+\kp{别用正规方程解病态问题}
+\textbf{正规方程把条件数平方}，这是它失效的根源。
+\textbf{QR 保持条件数}，正交变换不放大误差。
+\textbf{Householder 是稳定实现}，工程默认选择。
+\textbf{岭回归用偏差换稳定}，λ 控制折中。
+\textbf{λ 的选择需要外部准则}，交叉验证是常用办法。
+\end{keypoint}
+
+\section{算例：病态最小二乘}
+
+取 $\kappa(A)=10^5$，正规方程条件数 $10^{10}$，双精度只剩 6 位；QR 保持 $10^5$，仍有 11 位。同一数据、同一模型，差 5 位有效数字。
+
+\section{深入：稀疏最小二乘}
+
+大规模问题上 $A$ 稀疏，LSQR 与 LSMR 用 Krylov 子空间迭代，每步只需矩阵向量乘。代价是收敛依赖条件数，需预条件配合。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「正规方程最简单所以最好」。}病态时精度尽失。
+
+\noindent\textbf{二、「QR 比正规方程慢所以不用」。}稳定性收益远超常数代价。
+
+\noindent\textbf{三、「正则化只是技巧」。}它改变问题的条件数。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出正规方程并说明条件数关系。
+  \item 用 Householder 构造 3×2 的 QR。
+  \item 估算 κ=1e5 时两种方法的有效位数。
+  \item 说明岭回归的偏差来源。
+  \item 比较交叉验证与广义交叉验证。
+\end{enumerate}
+
+\needspace{15\baselineskip}

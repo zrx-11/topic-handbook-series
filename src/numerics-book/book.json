@@ -1,0 +1,16 @@
+{
+  "slug": "numerics-book",
+  "title": "数值分析",
+  "subtitle": "",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 29,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 56,
+    "bookmarks": 169,
+    "cjk_chars": 14639
+  },
+  "src_hash": "05a8d1aad909fba302ea1404072e7855c020e4cd5a6e8675f37579c51f95c830"
+}

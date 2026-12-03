@@ -1,0 +1,70 @@
+\chapter{2010s：GPU 与低精度}
+\markboth{第 9 章\quad 2010s：GPU 与低精度}{第 9 章\quad 2010s：GPU 与低精度}
+
+GPU 把算力从「少而快」变成「多而慢」：数千个简单核心并行，单核性能低但吞吐高。数值算法随之改写。
+
+\section{吞吐优先的架构}
+
+单指令多线程（SIMT）是 GPU 的执行模型：一组线程同步执行同一指令，分支会串行化。适合规则、密集的运算；稀疏与不规则问题则需重排。
+
+\section{低精度}
+
+半精度（16 位浮点）与 bfloat16（截断指数的 16 位格式）把存储与运算减半。深度学习推动了它们，因为梯度对精度不敏感。数值上要小心：低精度下累加会丢有效位，需用高精度累加器。
+
+\begin{keypoint}
+\kp{吞吐与精度同时被重新权衡}
+\textbf{GPU 用数千核心换吞吐}，单核性能反而低。
+\textbf{分支会串行化}，规则运算才适配。
+\textbf{低精度减半存储与带宽}，深度学习推动普及。
+\textbf{累加需高精度}，否则有效位被吞。
+\textbf{算法需按架构重排}，不是简单移植。
+\end{keypoint}
+
+\section{算例：矩阵乘法的吞吐}
+
+双精度在 A100 上约 19 TFLOPS，单精度约 156 TFLOPS，bfloat16 张量核约 312 TFLOPS。同一矩阵乘法，精度降一档，吞吐升约 16 倍。
+
+\section{深入：精度的分层使用}
+
+混合精度训练的做法是：权重存低精度、累加用高精度、关键步骤用单精度。分层的依据是各步骤对误差的敏感度，而非统一降精度。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、2007 年。}CUDA 发布，GPU 通用计算开始普及。
+
+\noindent\textbf{二、2012 年。}AlexNet 用 GPU 训练，深度学习与 GPU 绑定。
+
+\noindent\textbf{三、2018 年。}bfloat16 由 Google 提出，成为张量运算常用格式。
+
+\section{格局判断}
+
+本书判断：GPU 把数值计算的重心从「减少运算」转向「提高吞吐」，这让低精度从禁忌变成策略。代价是传统误差界需按新格式重算，旧结论不能直接搬。
+
+\noindent\textbf{一、「GPU 只是更快的 CPU」。}执行模型不同，算法需重写。
+
+\noindent\textbf{二、「低精度必然不准」。}分层使用可保精度。
+
+\noindent\textbf{三、「移植即可获得加速」。}不规则问题常无收益。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说明 SIMT 模型的特点。
+  \item 解释分支为何会串行化。
+  \item 比较三种精度的吞吐。
+  \item 讨论混合精度的分层依据。
+  \item 举一个不适合 GPU 的数值问题。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+9.1吞吐优先的架构 & 部一 2.1IEEE 754 与机器精度 & 浮点格式 \\
+9.2低精度 & 部一 1.2误差的传播 & 误差累积 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

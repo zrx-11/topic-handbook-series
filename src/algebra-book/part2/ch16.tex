@@ -1,0 +1,79 @@
+\chapter{表示论：特征标与不可约}
+
+表示论把群作用线性化，特征标把表示压成迹函数。有限群的特征标表是有限数据，却决定全部复表示。
+
+本章讲特征标理论、诱导表示与紧群。目标是能读特征标表，并知道诱导在算什么。
+
+\section{特征标理论}
+
+特征标是类函数，不可约特征标构成类函数空间的正交基。维数平方和等于群阶：$\sum d_i^2=|G|$。
+
+特征标表每行是一个不可约表示，每列是一个共轭类。正交关系让分解系数可直接内积计算。
+
+\section{诱导表示}
+
+从子群 $H$ 的表示诱导到 $G$，维数乘以指数。诱导特征标公式：$\chi_{\mathrm{Ind}}(g)=\frac1{|H|}\sum_{x\in G,x^{-1}gx\in H}\chi(x^{-1}gx)$。
+
+Frobenius 互反：$\langle\mathrm{Ind}_H^G\psi,\chi\rangle_G=\langle\psi,\mathrm{Res}_H^G\chi\rangle_H$。它把诱导与限制变成一对伴随。
+
+\section{紧群与 Haar 测度}
+
+紧群用 Haar 测度替代有限群的平均，Peter–Weyl 定理给出不可约表示的完备正交基。
+
+$S^1$ 的表示由整数频率给出，$SU(2)$ 的表示由自旋 $j$ 标记。连续群的表示维数可以无限。
+
+\begin{keypoint}
+\textbf{不可约特征标是类函数空间的正交基}。
+\textbf{$\sum d_i^2=|G|$ 是维数预算}。
+\textbf{诱导与限制互为伴随（Frobenius 互反）}。
+\textbf{紧群用 Haar 测度做平均}。
+\textbf{Peter–Weyl 是有限群正交关系的连续版本}。
+\end{keypoint}
+
+\section{算例：$S_3$ 的特征标表}
+共轭类有三：恒等、对换、三轮换。不可约表示有三：平凡（维 $1$）、符号（维 $1$）、标准（维 $2$）。
+
+表为：恒等 $1,1,2$；对换 $1,-1,0$；三轮换 $1,1,-1$。每行范数为 $1$，列正交，维数平方和 $1+1+4=6$。
+
+\section{深入：诱导的代价}
+诱导表示的维数乘指数，特征标公式要对整个群求和；直接算代价高。Frobenius 互反把它转成子群上的内积，通常更便宜。
+
+诱导不保持不可约：子群的不可约诱导后可能分解。判断何时不可约，要用 Mackey 理论或互反计算重数。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Frobenius 1896 年引入特征标，最初是为了研究群的行列式因子；他定义了「群特征标」并证明正交关系。
+\item Schur 1905 年用特征标证明有限群的投影表示理论；他与 Frobenius 的通信推动了表示论的公理化。
+\item Weyl 1920 年代把特征标用于紧群与量子力学，Peter–Weyl 定理 1927 年给出连续群的完备性。
+\end{enumerate}
+
+\section{格局判断}
+特征标表是有限群的「指纹」，但不是全部信息：它决定复表示，不决定群同构。判断两个群是否同构，特征标表相同只是强证据，不是证明。把特征标表当成群分类的万能工具，会漏掉非复表示与算法结构。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}特征标表决定群\quad \textbf{校正：}特征标表相同不一定同构；它只决定复表示。
+\item \textbf{误解：}诱导保持不可约\quad \textbf{校正：}诱导后可能分解，重数由互反公式计算。
+\item \textbf{误解：}紧群的表示都是有限维\quad \textbf{校正：}$S^1$ 的表示是一维，但一般紧群有无限维表示。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item $S_4$ 的不可约表示维数有哪些？\\ \textit{提示：}$1,1,2,3,3$，平方和 $24$。
+\item 用正交关系求平凡表示在正则表示中的重数。\\ \textit{提示：}$\langle1,\chi_{\mathrm{reg}}\rangle=1$。
+\item Frobenius 互反说什么？\\ \textit{提示：}诱导与限制的内积相等。
+\item $S^1$ 的不可约表示由什么标记？\\ \textit{提示：}整数频率。
+\item $A_5$ 的最小非平凡表示维数是多少？\\ \textit{提示：}$3$。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+16.1特征标 & 9.3特征标 & 本章把定义展开成完整理论。 \\
+16.2诱导 & 11.1Sylow & 诱导常用在指数小的子群上，Sylow 提供这类子群。 \\
+16.3紧群 & 17.1李群 & 紧李群的表示是有限群表示的连续 analog。 \\
+\bottomrule
+\end{tabular}
+\end{center}

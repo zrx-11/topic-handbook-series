@@ -1,0 +1,76 @@
+\chapter{2015：形式化验证走进工业}
+\markboth{第 10 章\quad 2015：形式化验证走进工业}{第 10 章\quad 2015：形式化验证走进工业}
+
+协议的正确性靠测试难以保证，因为故障组合太多。形式化验证把「所有执行」交给模型检查器，把概率换成了证明。
+
+\section{TLA+ 与模型检查}
+
+\textbf{TLA+} 用状态机描述协议，TLC 穷举有限状态空间，找违反不变量的执行。它找 bug 比证明强，成本比测试高。
+
+\section{工业用例}
+
+Amazon 用 TLA+ 验证 S3 与 DynamoDB 的部分协议，发现过设计级缺陷；微软用 IronFleet 验证实现级正确性。
+
+\section{边界}
+
+模型检查受状态空间限制，需抽象与对称性约简；实现级验证成本高，覆盖有限。
+
+\begin{keypoint}
+\kp{把所有执行交给检查器}
+\textbf{TLA+ 用状态机描述协议}，规格与实现分离。
+\textbf{模型检查穷举有限状态}，能找到反例。
+\textbf{工业用例已存在}，S3 与 DynamoDB。
+\textbf{状态爆炸是主要限制}，需抽象与约简。
+\textbf{实现级验证成本高}，覆盖有限。
+\end{keypoint}
+
+\section{算例：一次模型检查的规模}
+
+三副本、两个客户端、每方三个操作，状态空间约 $10^6$；加上故障注入后升至 $10^8$，需对称性约简才能在一小时内跑完。
+
+\section{深入：规格与代码的距离}
+
+验证的是规格，不是代码。规格写错，证明再漂亮也无用。这使「写规格」成为新的技能门槛。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1999 年。}Lamport 的 TLA+ 语言与《Specifying Systems》出版。
+
+\noindent\textbf{二、2011 年。}Amazon 内部开始用 TLA+ 验证服务协议。
+
+\noindent\textbf{三、2015 年。}IronFleet 给出实现级验证的完整案例。
+
+\section{格局判断}
+
+本书判断：形式化验证的工业价值不在证明「完全正确」，而在把设计缺陷提前到编码之前暴露。代价是规格本身要维护，且只覆盖建模到的部分。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「验证等于没有 bug」。}只覆盖建模的部分。
+
+\noindent\textbf{二、「模型检查能处理任意规模」。}状态爆炸是硬限制。
+
+\noindent\textbf{三、「规格写起来很便宜」。}它是新的成本项。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说明 TLA+ 的两个组成部分。
+  \item 解释模型检查与定理证明的差别。
+  \item 举一个工业验证案例。
+  \item 说明状态爆炸的应对方法。
+  \item 讨论规格与实现的距离。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+10.1TLA+ 与模型检查 & 部一 4.1问题与性质 & 协议性质 \ \\
+10.3边界 & 部一 6.1崩溃与拜占庭 & 故障建模 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

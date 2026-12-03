@@ -1,0 +1,181 @@
+% @appendix E
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\section{语义直觉的判定}
+构造最小对立对：只改一个成分，看意义或可接受度是否变化。若变化，说明该成分承载语义；若不变，说明分析有误。每个判断至少找两个母语者独立复核，记录分歧点，不把单人直觉当结论。
+
+\section{语料抽样}
+按语体与年代分层抽样，每层不少于 200 句。标注前先固定判定手册，抽 10％ 双人标注计算一致率；一致率低于 0.7 时先改手册，不急着扩样本。
+
+\section{探针实验}
+固定表示与数据划分，只改探针复杂度；同时报告多数类基线。探针准确率高不等于模型使用该信息，需再做消融或干预，观察输出是否随表示变化。
+
+\section{跨语言比较}
+先确定比较的范畴，再找各语言的形式，避免把一种语言的形式当成普遍范畴。每个范畴至少用两个独立测试句，记录反例；反例多的范畴降级为倾向性描述。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{4.2cm}p{5.2cm}p{5.6cm}@{}}
+\toprule\theadrow\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule\endfirsthead\toprule\theadrow\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule\endhead\bottomrule\endlastfoot
+共现窗口 & 2 到 10 词 & 小窗口偏句法搭配，大窗口偏话题相似\\
+共现加权 & PMI 或 PPMI & 抑制高频泛词，需设负值截断\\
+LSA 维度 & 100 到 300 & 按语料规模与任务调，维度过高过拟合\\
+词向量维度 & 100 到 300 & 经典词向量常用区间，需与语料规模匹配\\
+句向量维度 & 384 到 768 & 常见句编码器输出维度\\
+探针复杂度 & 线性或一层 MLP & 复杂度越高越容易过拟合，需报告基线\\
+标注一致率 & Kappa 不低于 0.7 & 低于此值先改手册\\
+评估样本量 & 每层不少于 200 句 & 低于此值置信区间过宽\\
+时态三点 & 说话、事件、参照 & Reichenbach 1947 的分析框架\\
+量词辖域测试 & 改写与重音 & 用显式改写确认读法\\
+预设测试 & 否定与疑问保持 & 预设通常在否定下保留\\
+含义测试 & 追加取消句 & 不矛盾则可取消\\
+\end{longtable}}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{2.8cm}p{4.4cm}p{7.8cm}@{}}
+\toprule\theadrow\textbf{时段} & \textbf{名称版本} & \textbf{关键变化与动因}\\
+\midrule\endfirsthead\toprule\theadrow\textbf{时段} & \textbf{名称版本} & \textbf{关键变化与动因}\\
+\midrule\endhead\bottomrule\endlastfoot
+1786–1900 & 历史比较语言学 & 琼斯演讲、格里姆定律；意义研究服务于词源\\
+1892–1905 & 指称理论 & Frege 涵义与指称、Russell 摹状词理论\\
+1916–1960 & 结构主义 & 索绪尔差异系统、特里尔词场\\
+1963–1970 & 生成语法与语义特征 & Katz-Fodor 分解、Fillmore 格语法、生成与解释语义学之争\\
+1970–1973 & 形式语义 & 蒙塔古语法、类型论、内涵逻辑\\
+1962–1975 & 语用学转向 & Austin 言语行为、Grice 合作原则\\
+1975–1987 & 认知语义 & 原型、基本层次、隐喻与意象图式\\
+1981–1991 & 动态语义 & 情境语义、话语表征、文件变更语义\\
+1967–1990 & 事件语义 & 戴维森事件变量、词汇分解、体与结果状态\\
+1954–2014 & 分布语义 & 分布假设、LSA、word2vec\\
+2018–2023 & 上下文表示 & BERT、句向量、探针与对抗评估\\
+2020–2024 & 语义能力评估 & 角色标注、蕴含、对抗集与可解释性\\
+\end{longtable}}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：晨星与暮星指同一颗行星，涵义不同，故等同陈述提供信息；指称相同不足以说明信息差。
+  \item 第 2 章选题：“a=a”先验，“a=b”可扩展知识；若意义只是对象，两者应同义，故需涵义说明信息差。
+  \item 第 3 章选题：整体意义由部件与组合方式决定；习语作为整体词条处理，原则在词条层面仍成立。
+  \item 第 4 章选题：动物是上位、狗是同位、喵是搭配；立刻与马上受语体限制，不能在所有语境互换。
+  \item 第 5 章选题：给者、受者、给的东西；刀在一句是工具、在另一句是施事，角色由结构与测试句共同确定。
+  \item 第 6 章选题：事件早于参照、参照晚于说话；汉语“了”更接近完整体，不能一律译成过去时。
+  \item 第 7 章选题：两种读法为同一本书共用与各读一本；改写“有一本书，每个学生都读了它”可显式化宽域读法。
+  \item 第 8 章选题：“他又迟到了”预设他之前迟到过；追加“其实全部”可取消“有些”的含义。
+  \item 第 9 章选题：论域 {a,b} 且 b 是学生但没来时句子为假；去掉 b 后为真。真值由模型与说明共同决定。
+  \item 第 10 章选题：father、pater、pitar 呈规律对应；多语言系统对应使借词解释成本上升，故判为同源。
+  \item 第 11 章选题：拆成存在、唯一与属性三个条件；法国现为共和国，存在条件假，故整句为假。
+  \item 第 12 章选题：英语 uncle 一词覆盖汉语五种亲属称谓；系统用不同区分规则切分同一概念域，翻译只能近似。
+  \item 第 13 章选题：人类、成年、男性；“喝石头”违反液体限制；吃药是原型性例外。
+  \item 第 14 章选题：“所有学生”是从个体性质到真值的函数；必然作用于内涵，需检查所有可能世界。
+  \item 第 15 章选题：“我道歉”说出即完成道歉；追加“其实全部”可取消“有些”的数量含义。
+  \item 第 16 章选题：知更鸟判断更快、错误更少，说明成员资格有梯度；原型解释典型性，定义解释边界。
+  \item 第 17 章选题：第一句把学生实体加入语境，第二句的代词取该实体；顺序颠倒则无先行词，更新失败。
+  \item 第 18 章选题：存在关门事件 e，主体是他、方式是轻；词汇分解为原因、过程、结果三段。
+  \item 第 19 章选题：相同语境中的词意义相近；热与冷分布相似但反义，说明相似度不等于同义。
+  \item 第 20 章选题：河岸与银行语境不同故向量不同；句向量压掉词序与否定，探针只证信息可解码，不证被使用。
+  \item 第 21 章选题：探针找信息、消融看必要性、干预看充分性；角色标注受规范影响，蕴含需对抗集补充。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\section{一手}
+\begin{itemize}
+  \item Frege, G. Über Sinn und Bedeutung. 1892.
+  \item Russell, B. On Denoting. Mind, 1905.
+  \item Montague, R. The Proper Treatment of Quantification in Ordinary English. 1973.
+  \item Davidson, D. The Logical Form of Action Sentences. 1967.
+  \item Grice, H. P. Logic and Conversation. 1975.
+\end{itemize}
+
+\section{综述}
+\begin{itemize}
+  \item Partee, B. Montague Grammar. 1976.
+  \item Heim, I., Kratzer, A. Semantics in Generative Grammar. 1998.
+  \item Lappin, S. (ed.) The Handbook of Contemporary Semantic Theory. 1996.
+  \item Boleda, G. Distributional Semantics and Linguistic Theory. Annual Review of Linguistics, 2020.
+\end{itemize}
+
+\section{教材}
+\begin{itemize}
+  \item Kearns, K. Semantics. 2nd ed., 2011.
+  \item Saeed, J. Semantics. 4th ed., 2015.
+  \item Winter, Y. Elements of Formal Semantics. 2016.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{3.2cm}p{10.0cm}p{1.8cm}@{}}
+\toprule\theadrow\textbf{缩写符号} & \textbf{全称与说明} & \textbf{首现}\\
+\midrule\endfirsthead\toprule\theadrow\textbf{缩写符号} & \textbf{全称与说明} & \textbf{首现}\\
+\midrule\endhead\bottomrule\endlastfoot
+Sinn & Frege 的涵义概念，给出对象的方式 & 第 1 章\\
+Bedeutung & Frege 的指称概念，表达式指向的对象 & 第 1 章\\
+PTQ & Proper Treatment of Quantification，蒙塔古 1973 年系统 & 第 14 章\\
+DRT & Discourse Representation Theory，话语表征理论 & 第 17 章\\
+LSA & Latent Semantic Analysis，潜在语义分析 & 第 19 章\\
+PMI & Pointwise Mutual Information，点互信息 & 第 19 章\\
+SVD & Singular Value Decomposition，奇异值分解 & 第 19 章\\
+BERT & Bidirectional Encoder Representations from Transformers & 第 20 章\\
+SBERT & Sentence-BERT，句向量模型 & 第 20 章\\
+NLI & Natural Language Inference，自然语言推断 & 第 21 章\\
+SRL & Semantic Role Labeling，语义角色标注 & 第 21 章\\
+e & 类型论中的个体类型 & 第 14 章\\
+t & 类型论中的真值类型 & 第 14 章\\
+λ & 函数抽象算子 & 第 14 章\\
+∂ & 预设算子记号 & 第 8 章\\
+Kappa & 标注者一致率统计量 & 附录 E\\
+PPMI & Positive PMI，截断负值的点互信息 & 第 19 章\\
+MLP & 多层感知机，常用探针分类器 & 第 21 章\\
+OOD & Out-of-Distribution，分布外测试 & 第 21 章\\
+UG & Universal Grammar，蒙塔古 1970 年论文标题用语 & 第 14 章\\
+\end{longtable}}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：涵义与指称的分离}
+\begin{itemize}
+  \item 时间线：1892 年 Frege 发表《论涵义与指称》；1905 年 Russell 提出摹状词理论；1950 年 Strawson 以预设回应。
+  \item 根因：若意义只是指称，等同陈述与空名都无法解释；把涵义或使用条件引入，才能说明信息差与真值空缺。
+  \item 可迁移教训：遇到“同一对象不同说法”的问题，先问信息差来自哪一层，不要直接归因于对象本身。
+\end{itemize}
+
+\noindent\textbf{案例二：蒙塔古把英语变成形式语言}
+\begin{itemize}
+  \item 时间线：1970 年《Universal Grammar》提出英语片段；1973 年 PTQ 给出完整句法语义规则；1970 年代 Partee 等推动建制化。
+  \item 根因：自然语言表面歧义多，但可用类型论与内涵逻辑逐条规则翻译；关键是把句法组合与语义组合对齐。
+  \item 可迁移教训：形式化不是把语言变简单，而是把每个组合步骤写清楚；写不清的地方就是理论缺口。
+\end{itemize}
+
+\noindent\textbf{案例三：上下文嵌入与探针的边界}
+\begin{itemize}
+  \item 时间线：2018 年 BERT 发表；2019 年 Sentence-BERT 与探针研究公开；2020 年起对抗集揭示否定与词序脆弱性。
+  \item 根因：上下文表示改善了词义消歧，但探针只能证明信息可解码，不能证明模型在任务中使用该信息。
+  \item 可迁移教训：评估语义能力要区分“信息存在”“信息被使用”“能力可泛化”三件事，缺一件就不能下结论。
+\end{itemize}

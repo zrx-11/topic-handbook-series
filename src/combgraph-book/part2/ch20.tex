@@ -1,0 +1,79 @@
+\chapter{组合与信息：编码、压缩与计数}
+
+组合计数与信息论在「多少种可能」处相遇：编码要区分消息，压缩要接近熵，计数给上下界。
+
+本章讲编码的计数界、熵与压缩极限；重点是「计数如何决定信息量」。
+
+\section{编码与计数}
+
+$q$ 元长度为 $n$ 的串有 $q^n$ 个；要区分 $M$ 条消息，需要 $q^n\ge M$。
+
+Hamming 界：码距 $d$ 的码，球半径 $\lfloor(d-1)/2\rfloor$ 不交，故 $M\cdot V_q(n,r)\le q^n$。
+
+\section{熵与压缩}
+
+熵 $H=-\sum p_i\log p_i$ 是平均信息量；无损压缩的极限是熵。
+
+Huffman 码给最优前缀码；算术编码接近熵。
+
+\section{计数与随机}
+
+概率方法用计数给存在性；熵方法给典型集大小。
+
+计数界常不紧，但是第一个可算的界；改进靠结构。
+
+\begin{keypoint}
+\textbf{$q^n$ 是长度 $n$ 的串数}。
+\textbf{Hamming 界：纠错球的 packing}。
+\textbf{熵是无损压缩的极限}。
+\textbf{Huffman 码最优前缀码}。
+\textbf{计数界给存在性，不一定紧}。
+\end{keypoint}
+
+\section{算例：重复码的纠错}
+把 0 编成 000，1 编成 111，码距 3，可纠 1 位错。
+
+长度 3 的二元串有 8 个，码只用了 2 个；Hamming 球半径 1 各有 4 个串，两个球不交，$2\times4=8$，达到界。
+
+\section{深入：熵的边界}
+熵是渐近极限，有限块长有冗余；实际压缩器要看块长与计算代价。
+
+计数界忽略结构；有结构的码可以超过朴素计数界。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Shannon 1948 年《通信的数学理论》给出熵与信道容量，奠信息论。
+\item Hamming 1950 年提出纠错码与 Hamming 界；他因继电器故障而研究纠错。
+\item Huffman 1952 年给出最优前缀码；算术编码 1970s–80s 成熟。
+\end{enumerate}
+
+\section{格局判断}
+组合计数给信息论的「上限与下限」，信息论给组合计数的「典型规模」。判断一个编码方案，先看码率与码距的计数界；界不满足，方案不可能好。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}熵是具体压缩比\quad \textbf{校正：}是渐近极限，有限块长有差距。
+\item \textbf{误解：}Hamming 界总是可达\quad \textbf{校正：}多数情形不可达，需具体构造。
+\item \textbf{误解：}计数界越紧越好\quad \textbf{校正：}紧界难证；松界也能排除不可能。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 长度 4 的二元串有多少？\\ \textit{提示：}16。
+\item Hamming 界的形式？\\ \textit{提示：}$M\cdot V_q(n,r)\le q^n$。
+\item 熵的单位？\\ \textit{提示：}比特（底 2）。
+\item Huffman 码的最优性？\\ \textit{提示：}前缀码中平均长度最小。
+\item 重复码 000/111 的码距？\\ \textit{提示：}3。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+20.1编码计数 & 1.1乘法原理 & 编码计数是乘法原理。 \\
+20.2熵 & 13.1随机图 & 熵与随机性相连。 \\
+20.3计数界 & 17.1复杂度 & 计数界用于下界。 \\
+\bottomrule
+\end{tabular}
+\end{center}

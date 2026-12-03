@@ -1,0 +1,181 @@
+% @appendix E
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\section{收益表的构造}
+先列参与人与策略，再逐格写结果。每个格子的数值必须来自同一参与人的排序，不要求人际可比。构造后做一次单方面偏离检查，确认没有漏写的行动。
+
+\section{均衡求解}
+先找占优策略，再找最佳回应，最后解混合无差异条件。每步记录假设：信息是否完全、是否同时、是否允许混合。求解结果要写清是哪一个均衡，不能只说“均衡”。
+
+\section{实验设计}
+设置对照组与处理组，只改一个变量，如信息、沟通或支付。样本量按效应量估算，预先登记分析。报告要区分平均效应与个体差异，避免把小样本当成普遍规律。
+
+\section{机制评估}
+先写目标函数，再写约束：激励相容、个体理性、预算平衡。用模拟或现场数据检验，报告对分布假设的敏感性。评估不只看收益，也看策略防伪与计算可行性。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{4.2cm}p{5.2cm}p{5.6cm}@{}}
+\toprule\theadrow\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule\endfirsthead\toprule\theadrow\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule\endhead\bottomrule\endlastfoot
+折现因子 & 0.9 到 0.99 & 越接近 1 越重视未来，合作越易维持\\
+重复轮数 & 10 到 100 & 有限公开轮数会触发逆向归纳\\
+拍卖竞买人数 & 3 到 10 & 人数影响竞争强度与收益\\
+保留价 & 接近卖方价值 & 过低损失收益，过高降低成交率\\
+CFR 迭代次数 & 10 万到 1000 万 & 按博弈规模与精度要求调\\
+抽象桶数 & 10 到 1000 & 桶越多越精确，计算越重\\
+实验样本量 & 每组不少于 30 & 小样本效应量估计不稳\\
+最后通牒提议比例 & 常见 40％ 到 50％ & 低于 30％ 常被拒，跨文化差异大\\
+损失厌恶系数 & 约 2 到 2.5 & 同额损失的心理权重约为收益的两倍\\
+匹配市场规模 & 数十到数万 & 延迟接受算法在多项式时间可算\\
+演化仿真步数 & 1000 到 10000 & 看比例是否稳定，不只看终点\\
+机制模拟次数 & 不少于 1000 & 估计期望收益与风险\\
+\end{longtable}}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{2.8cm}p{4.4cm}p{7.8cm}@{}}
+\toprule\theadrow\textbf{时段} & \textbf{名称版本} & \textbf{关键变化与动因}\\
+\midrule\endfirsthead\toprule\theadrow\textbf{时段} & \textbf{名称版本} & \textbf{关键变化与动因}\\
+\midrule\endhead\bottomrule\endlastfoot
+1838–1928 & 前史 & 古诺、策梅洛、博雷尔、冯诺依曼最小最大\\
+1928–1944 & 奠基 & 期望效用公理、1944 年一书、合作博弈\\
+1944–1960 & 均衡 & 纳什存在性、囚徒困境、焦点\\
+1965–1975 & 精炼 & 子博弈精炼、贝叶斯博弈、颤抖手、序贯均衡\\
+1970–1973 & 信息 & 柠檬市场、信号、筛选\\
+1961–1981 & 机制 & 维克里拍卖、克拉克税、格罗夫斯、迈尔森最优拍卖\\
+1959–1984 & 重复 & 民间定理、阿克塞尔罗德竞赛、以牙还牙\\
+1973–1992 & 演化 & ESS、复制者动态、学习模型\\
+1950–1990 & 行为 & 阿莱悖论、前景理论、最后通牒\\
+1994–2010 & 计算 & PPAD 完全、CFR、抽象\\
+1962–2012 & 匹配 & 稳定匹配、延迟接受、市场设计\\
+2015–2024 & 大规模 & Libratus、Pluribus、自动出价\\
+\end{longtable}}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：三要素是参与人、策略、收益；固定对方选择后逐行比较即可找最佳回应。
+  \item 第 2 章选题：背叛是双方的占优策略，故均衡为都背叛，收益 1 低于合作的 3。
+  \item 第 3 章选题：令正面与反面的期望收益相等，解得 p 为 0.5；双方各半，期望收益 0.5。
+  \item 第 4 章选题：打价格战使在位者收益下降，威胁不可信；逆向归纳得进入者进入。
+  \item 第 5 章选题：进入者按先验计算容忍与损失的加权收益，为正则进入；均衡由信念与在位者策略共同决定。
+  \item 第 6 章选题：使合作折算值不小于背叛一次性收益加惩罚后收益，解出折现因子下限。
+  \item 第 7 章选题：第二价格下按真实价值出价弱占优；第一价格下需低于价值出价以权衡收益与概率。
+  \item 第 8 章选题：双边交易中效率、预算平衡与自愿参与无法同时满足，设计只能取舍。
+  \item 第 9 章选题：三人对称、两人联盟价值为 0 时，每人边际贡献平均为三分之一。
+  \item 第 10 章选题：双方各半混合，期望收益 0，等于最大最小与最小最大。
+  \item 第 11 章选题：期望效用是概率加权；阿莱悖论针对独立性；稳定集因多重性与空集问题被替代。
+  \item 第 12 章选题：有限博弈存在混合均衡；不动点是证明工具；焦点解释选择，不解释存在。
+  \item 第 13 章选题：打价格战使在位者收益下降，不构成子博弈均衡，故威胁被排除。
+  \item 第 14 章选题：买方按平均质量出价，高质量退出，均衡只剩低质量；信号靠成本差异起效。
+  \item 第 15 章选题：按真实价值出价；克拉克税支付外部成本；迈尔森解最大化虚拟价值。
+  \item 第 16 章选题：先合作后复制；它对合作者友好、对背叛者报复、对误判会陷入循环。
+  \item 第 17 章选题：鹰的适应度随鹰比例上升而下降，交点给出混合 ESS；比例由收益参数决定。
+  \item 第 18 章选题：独立性；参照点、损失厌恶、概率权重；自利预测给最小单位，实验常见对半。
+  \item 第 19 章选题：PPAD 完全是计算难；CFR 按信息集更新遗憾，平均策略收敛；抽象降规模但有精度损失。
+  \item 第 20 章选题：提议、保留、拒绝、继续；提议方更有利；稳定不保证总效用最大。
+  \item 第 21 章选题：单挑与六人桌；规模爆炸使枚举不可行；不可利用性指对手无法通过最佳回应获利。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\section{一手}
+\begin{itemize}
+  \item von Neumann, J., Morgenstern, O. Theory of Games and Economic Behavior. 1944.
+  \item Nash, J. Equilibrium Points in N-Person Games. PNAS, 1950.
+  \item Selten, R. Spieltheoretische Behandlung eines Oligopolmodells mit Nachfrageträgheit. 1965.
+  \item Akerlof, G. The Market for Lemons. QJE, 1970.
+  \item Myerson, R. Optimal Auction Design. Mathematics of Operations Research, 1981.
+\end{itemize}
+
+\section{综述}
+\begin{itemize}
+  \item Fudenberg, D., Tirole, J. Game Theory. 1991.
+  \item Myerson, R. Game Theory: Analysis of Conflict. 1991.
+  \item Bolton, G., Dewatripont, M. Contract Theory. 2005.
+  \item Sandholm, T. Solving Large Imperfect-Information Games. 2010 年代系列论文与综述。
+\end{itemize}
+
+\section{教材}
+\begin{itemize}
+  \item Osborne, M. An Introduction to Game Theory. 2004.
+  \item Tadelis, S. Game Theory: An Introduction. 2013.
+  \item Maschler, M., Solan, E., Zamir, S. Game Theory. 2013.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{3.2cm}p{10.0cm}p{1.8cm}@{}}
+\toprule\theadrow\textbf{缩写符号} & \textbf{全称与说明} & \textbf{首现}\\
+\midrule\endfirsthead\toprule\theadrow\textbf{缩写符号} & \textbf{全称与说明} & \textbf{首现}\\
+\midrule\endhead\bottomrule\endlastfoot
+ESS & Evolutionarily Stable Strategy，演化稳定策略 & 第 17 章\\
+CFR & Counterfactual Regret Minimization，反事实遗憾最小化 & 第 19 章\\
+PPAD & 一类总存在解的不动点问题复杂性类 & 第 19 章\\
+VCG & Vickrey-Clarke-Groves，激励相容机制族 & 第 15 章\\
+BNE & Bayesian Nash Equilibrium，贝叶斯纳什均衡 & 第 5 章\\
+SPE & Subgame Perfect Equilibrium，子博弈精炼均衡 & 第 4 章\\
+PBE & Perfect Bayesian Equilibrium，完美贝叶斯均衡 & 第 13 章\\
+DA & Deferred Acceptance，延迟接受算法 & 第 20 章\\
+IPV & Independent Private Values，独立私人价值 & 第 7 章\\
+CV & Common Value，共同价值 & 第 7 章\\
+PDF & 概率密度函数，用于连续类型分布 & 第 15 章\\
+δ & 折现因子 & 第 6 章\\
+p & 混合策略概率 & 第 3 章\\
+K & 类型空间大小 & 第 5 章\\
+NE & Nash Equilibrium，纳什均衡 & 第 2 章\\
+PSNE & Pure Strategy Nash Equilibrium，纯策略纳什均衡 & 第 2 章\\
+MSNE & Mixed Strategy Nash Equilibrium，混合策略纳什均衡 & 第 3 章\\
+OOS & Out-of-Sample，样本外检验 & 第 21 章\\
+MDP & 马尔可夫决策过程，单智能体决策框架 & 第 19 章\\
+RL & Reinforcement Learning，强化学习 & 第 19 章\\
+\end{longtable}}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：纳什均衡的存在性}
+\begin{itemize}
+  \item 时间线：1950 年纳什在博士论文与 PNAS 短文中证明有限博弈存在混合策略均衡；1951 年给出完整证明。
+  \item 根因：证明用不动点定理，把最佳回应映射的不动点识别为均衡；它保证存在，不保证唯一或可计算。
+  \item 可迁移教训：遇到“这个博弈有没有均衡”的问题，先确认是否有限；有均衡不等于能算出，更不等于会被选中。
+\end{itemize}
+
+\noindent\textbf{案例二：柠檬市场与信号}
+\begin{itemize}
+  \item 时间线：1970 年阿克罗夫发表柠檬市场；1973 年斯宾塞发表教育信号模型；1976 年罗斯柴尔德与斯蒂格利茨发表筛选模型。
+  \item 根因：信息不对称会改变市场存在性；信号靠类型间成本差异起效，筛选靠合同菜单让类型自选。
+  \item 可迁移教训：分析信息问题时先问：谁在什么时候知道什么；再问：行动能否被观察、成本是否因类型而异。
+\end{itemize}
+
+\noindent\textbf{案例三：从 CFR 到 Libratus}
+\begin{itemize}
+  \item 时间线：2007 年 CFR 提出；2017 年 Libratus 在单挑无限注德州扑克击败职业选手；2019 年 Pluribus 在六人桌取得优势。
+  \item 根因：大规模不完全信息博弈靠抽象、CFR 与深度学习近似；目标是不可利用性，不是某个唯一均衡。
+  \item 可迁移教训：评估这类系统要问：赛制、对手、样本与抽象质量；一场胜利不等于解决博弈。
+\end{itemize}

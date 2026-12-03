@@ -1,0 +1,76 @@
+\chapter{1990s：Paxos 与部分同步}
+\markboth{第 4 章\quad 1990s：Paxos 与部分同步}{第 4 章\quad 1990s：Paxos 与部分同步}
+
+Paxos 在 1989 年写出，1998 年才正式发表。它解决的是「异步加崩溃下如何达成一致」，答案依赖一个额外假设：部分同步。
+
+\section{两阶段的结构}
+
+准备阶段收集承诺，接受阶段提交值。多数派交集保证新提案能看到旧决定，编号保证只向前。
+
+\section{活性的来源}
+
+安全性不依赖时间，活性依赖「最终有一个稳定的领导者」。这就是部分同步假设：网络最终会给出足够的稳定窗口。
+
+\section{理解的代价}
+
+Paxos 的原始表述抽象，工程实现常有偏差。这催生了 Raft 这类以可理解性为目标的重述。
+
+\begin{keypoint}
+\kp{安全性不依赖时间，活性依赖假设}
+\textbf{准备与接受构成两阶段}，这是协议骨架。
+\textbf{多数派交集保证安全}，新提案能看到旧决定。
+\textbf{活性需要稳定领导者}，部分同步假设。
+\textbf{安全性不依赖时钟}，这是它的强项。
+\textbf{实现偏差是主要风险}，抽象难懂导致。
+\end{keypoint}
+
+\section{算例：一次提案的往返}
+
+五副本、单程 40 毫秒：准备一轮 80 毫秒，接受一轮 80 毫秒，共约 160 毫秒。若无竞争，可跳过准备直接接受，约 80 毫秒。
+
+\section{深入：为什么难懂}
+
+Paxos 同时处理提案编号、多数派与失败重试，三者交织。教学上常先讲「单值共识」，再讲「多值日志」，最后才是工程优化。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1989 年。}Lamport 写出 Paxos 草稿，因表述抽象被拒稿。
+
+\noindent\textbf{二、1998 年。}《The Part-Time Parliament》正式发表。
+
+\noindent\textbf{三、2001 年。}《Paxos Made Simple》给出简化叙述。
+
+\section{格局判断}
+
+本书判断：Paxos 的贡献是把共识从「工程技巧」变成「有安全性证明的协议」。代价是它的表述方式把大量读者挡在门外，导致同一问题被反复重新发明。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「Paxos 能在纯异步下终止」。}活性需要部分同步。
+
+\noindent\textbf{二、「Paxos 只有一种实现」。}变体极多，常被误认。
+
+\noindent\textbf{三、「理解不重要，跑通就行」。}实现偏差是主要故障源。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出 Paxos 两个阶段的消息。
+  \item 说明多数派交集的作用。
+  \item 解释活性依赖的假设。
+  \item 比较 Paxos 与 Raft 的表述。
+  \item 举一个实现偏差的例子。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+4.1两阶段的结构 & 部一 4.3Paxos & 协议结构 \ \\
+4.2活性的来源 & 部一 1.2时延与不确定性 & 部分同步假设 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

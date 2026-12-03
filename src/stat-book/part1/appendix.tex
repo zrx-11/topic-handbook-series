@@ -1,0 +1,243 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+总体 & population & 研究想要下结论的全部对象，可分有限与设想无限两种。\\
+样本 & sample & 实际观测到的子集，容量记为 n。\\
+观测单位 & unit & 一次独立记录对应的最小对象。\\
+抽样框 & sampling frame & 能实际接触到总体的名单、地图或登记册。\\
+分布 & distribution & 变量取各可能值的相对频次规则。\\
+经验分布 & empirical distribution & 用样本中不超过 x 的比例估计的分布函数。\\
+统计量 & statistic & 只由样本算出、不含未知参数的函数。\\
+抽样分布 & sampling distribution & 统计量在重复抽样下的分布。\\
+均值 & mean & 观测之和除以样本量。\\
+中位数 & median & 排序后位于中间的值，只依赖秩。\\
+众数 & mode & 出现频次最高的取值。\\
+方差 & variance & 偏离均值平方的平均，样本口径分母取 n-1。\\
+标准差 & standard deviation & 方差的正平方根，与原始数据同量纲。\\
+四分位距 & interquartile range & 上四分位与下四分位之差，抗尾部影响。\\
+平均绝对偏差 & mean absolute deviation & 偏离中位数绝对值的平均，对重尾更稳健。\\
+偏度 & skewness & 三阶标准矩，度量分布两侧不对称。\\
+峰度 & kurtosis & 四阶标准矩减三，度量尾部厚薄。\\
+简单随机抽样 & simple random sampling & 每个同容量子集等概率被抽中。\\
+有限总体校正 & finite population correction & 无放回抽样时对方差乘的因子。\\
+标准误 & standard error & 统计量抽样分布的标准差。\\
+中心极限定理 & central limit theorem & 独立同分布、方差有限时标准化均值趋于正态。\\
+设计效应 & design effect & 复杂设计与简单随机抽样的方差之比。\\
+无偏 & unbiased & 估计量的期望等于参数。\\
+相合 & consistent & 样本量趋于无穷时估计量依概率收敛到参数。\\
+有效 & efficient & 在无偏估计中方差达到 Cramér–Rao 下界。\\
+稳健 & robust & 数据被少量污染或模型轻微偏离时表现不大变。\\
+均方误差 & mean squared error & 偏差平方与方差之和。\\
+收缩估计 & shrinkage estimator & 把估计往中心拉，以偏差换方差。\\
+枢轴量 & pivotal quantity & 分布不依赖未知参数的样本函数。\\
+置信区间 & confidence interval & 由枢轴量反解出的参数范围。\\
+覆盖概率 & coverage probability & 重复抽样下区间包含真值的比例。\\
+零假设 & null hypothesis & 待检验的、通常表示无差异的参数集合。\\
+检验统计量 & test statistic & 把样本压成一个数且零假设下分布已知的量。\\
+p 值 & p-value & 零假设成立时统计量不亚于观测值的概率。\\
+显著性水平 & significance level & 事先承诺的第一类错误率上限。\\
+第二类错误 & type II error & 零假设为假时未能拒绝的概率。\\
+功效 & power & 正确拒绝零假设的概率，等于 1 减第二类错误率。\\
+可选停止 & optional stopping & 边收数据边看显著性、显著即停的做法。\\
+似然函数 & likelihood function & 观测固定后把联合密度视为参数的函数。\\
+对数似然 & log-likelihood & 似然的对数，把乘积化成求和。\\
+最大似然估计 & maximum likelihood estimate & 使似然最大的参数值。\\
+Fisher 信息 & Fisher information & 对数似然二阶导期望的负值，度量分辨能力。\\
+似然比 & likelihood ratio & 两个参数点或模型下似然之比。\\
+AIC & Akaike information criterion & 负二倍对数似然加二倍参数个数。\\
+BIC & Bayesian information criterion & 负二倍对数似然加参数个数乘样本量对数。\\
+死亡公报 & bills of mortality & 教区按周登记的死亡名单，最初用于追踪瘟疫。\\
+比例推理 & proportional inference & 用稳定的小比例推算看不到的总量。\\
+生命表 & life table & 按年龄列出生存概率与预期余命。\\
+政治算术 & political arithmetic & 用数字描述国家人口、财富与实力的做法。\\
+残差 & residual & 观测值与模型预测值之差。\\
+最小二乘 & least squares & 使残差平方和最小的参数选择。\\
+正态误差 & normal error & 误差服从均值为零的正态分布。\\
+Gauss–Markov 定理 & Gauss–Markov theorem & 同方差无相关下最小二乘是线性无偏估计中最优。\\
+相关系数 & correlation coefficient & 标准化后的协方差，取值在负一到一之间。\\
+多重回归 & multiple regression & 用多个自变量线性预测一个因变量。\\
+均值回退 & regression toward the mean & 极端一代的下一代平均值更接近总体均值。\\
+混杂 & confounding & 同时影响自变量与因变量的第三变量。\\
+辛普森悖论 & Simpson's paradox & 分组内方向一致而合并后反转的现象。\\
+卡方统计量 & chi-squared statistic & 观测与期望频数差的平方除以期望之和。\\
+自由度 & degrees of freedom & 独立信息个数减去已估计参数个数。\\
+列联表 & contingency table & 按两个分类变量交叉计数的表。\\
+独立性检验 & test of independence & 以两变量独立为零假设的卡方检验。\\
+t 分布 & Student's t distribution & 方差未知时标准化均值的精确分布，尾部比正态厚。\\
+随机化 & randomization & 用随机机制分配处理，使未观测因素期望平衡。\\
+重复 & replication & 每个处理有多个独立单元，用于估计误差。\\
+区组 & blocking & 把相似单元分成一组，组内比较、组间剔除差异。\\
+方差分析 & analysis of variance & 把总平方和分解为处理、区组与残差。\\
+交互作用 & interaction & 一个处理的效应随另一因素水平而变。\\
+最优势检验 & most powerful test & 给定第一类错误率下功效最大的检验。\\
+功效函数 & power function & 拒绝零假设的概率作为真实参数的函数。\\
+统计决策论 & statistical decision theory & 把推断写成行动与损失的选择问题。\\
+代表性抽样 & representative sampling & 按已知机制抽样使样本结构接近总体。\\
+分层抽样 & stratified sampling & 把总体分层后各层独立抽样再加权合并。\\
+最优分配 & optimal allocation & 按各层规模与标准差分配样本量。\\
+多阶段抽样 & multistage sampling & 先抽群再在群内抽单位，逐级下降。\\
+事后分层 & post-stratification & 用普查边际分布调整权重。\\
+先验分布 & prior distribution & 看到数据前对参数的信念分布。\\
+后验分布 & posterior distribution & 结合数据后更新的分布。\\
+马尔可夫链蒙特卡洛 & Markov chain Monte Carlo & 构造以目标分布为平稳分布的链做抽样。\\
+无信息先验 & non-informative prior & 尽量让数据主导后验的先验。\\
+层级模型 & hierarchical model & 给参数再设先验，用超参数共享信息。\\
+潜在结果 & potential outcomes & 每个单位在各处理水平下各自的结果。\\
+个体处理效应 & individual treatment effect & 同一单位两种处理结果的差，永不可直接观测。\\
+平均处理效应 & average treatment effect & 群体层面处理效应的期望。\\
+识别 & identification & 用可观测分布唯一确定目标量。\\
+倾向得分 & propensity score & 给定协变量后接受处理的概率。\\
+结构因果模型 & structural causal model & 用带方向的函数与噪声描述变量生成。\\
+工具变量 & instrumental variable & 只通过处理影响结果且与未观测混杂无关的变量。\\
+发表偏倚 & publication bias & 显著结果更容易被写出与发表。\\
+选择自由度 & researcher degrees of freedom & 分析中可合法做出的多种选择。\\
+阳性预测值 & positive predictive value & 显著结果中真实效应存在的比例。\\
+预注册 & pre-registration & 收数前公开假设、样本量与分析计划。\\
+注册报告 & registered report & 把审稿提前到收数之前。\\
+差分隐私 & differential privacy & 相邻数据集输出分布比值受 ε 约束的发布机制。\\
+敏感度 & sensitivity & 单条记录改动对查询结果的最大影响。\\
+数据访问接口 & data access interface & 监管要求平台向合资格研究者开放数据的机制。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+样本均值 & $\bar X=\frac1n\sum_{i=1}^n X_i$\\
+样本方差 & $S^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2$\\
+均值的标准误 & $\mathrm{SE}(\bar X)=\sigma/\sqrt n$，估计用 $s/\sqrt n$\\
+有限总体校正 & $\sqrt{(N-n)/(N-1)}$\\
+经验分布 & $\hat F_n(x)=\frac1n\sum_i\mathbf 1\{X_i\le x\}$\\
+均方误差 & $\mathrm{MSE}=\mathrm{bias}^2+\mathrm{Var}$\\
+枢轴量（正态均值） & $(\bar X-\mu)/(S/\sqrt n)\sim t_{n-1}$\\
+Wald 区间 & $\hat p\pm z_{1-\alpha/2}\sqrt{\hat p(1-\hat p)/n}$\\
+Wilson 区间 & $\frac{\hat p+z^2/2n}{1+z^2/n}\pm\frac{z}{1+z^2/n}\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{z^2}{4n^2}}$\\
+t 统计量 & $t=(\bar X-\mu_0)/(S/\sqrt n)$，自由度 $n-1$\\
+功效（单侧 z） & $1-\beta=\Phi(\delta\sqrt n/\sigma-z_{1-\alpha})$\\
+似然 & $L(\theta)=\prod_i f(x_i;\theta)$\\
+Fisher 信息 & $I(\theta)=-\E[\ell''(\theta)]$\\
+MLE 标准误 & $1/\sqrt{nI_1(\theta)}$\\
+似然比统计量 & $-2\log\Lambda\sim\chi^2_k$\\
+最小二乘解 & $\hat\beta=(X^\top X)^{-1}X^\top y$\\
+相关系数与斜率 & $r=\mathrm{Cov}(X,Y)/(\sigma_X\sigma_Y)$，$b=r\sigma_y/\sigma_x$\\
+卡方统计量 & $\chi^2=\sum_i (O_i-E_i)^2/E_i$\\
+列联表期望频数 & $E_{ij}=n_i n_j/n$\\
+差分隐私 & $P(\mathcal M(D)\in S)\le e^\varepsilon P(\mathcal M(D')\in S)$\\
+拉普拉斯尺度 & 噪声尺度 $=\Delta f/\varepsilon$\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{统计方法大事年表（1662–2020）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1662 & Graunt《Natural and Political Observations upon the Bills of Mortality》 & 比例推理的起点\\
+1693 & Halley 用布雷斯劳登记构造生命表 & 生存概率按年龄分解\\
+1741 & Süßmilch 用普鲁士教会登记论证性别比稳定 & 大数稳定性的早期观察\\
+1763 & Bayes 论文由 Price 整理发表 & 逆概率的公式起点\\
+1790 & 美国首次人口普查 & 普查制度化\\
+1801 & 英国首次人口普查 & 只计数量，不问姓名\\
+1805 & Legendre 发表最小二乘 & 超定方程组的通用解法\\
+1809 & Gauss《Theoria motus》以正态推出平方和 & 平方损失与似然相连\\
+1812 & Laplace《概率的分析理论》 & 逆概率系统化\\
+1835 & Quetelet《论人》提出平均人 & 社会统计学的想象\\
+1886 & Galton 父子身高与均值回退 & 回归概念诞生\\
+1896 & Pearson 给出乘积矩相关系数 & 相关成为标准量\\
+1897 & Yule 用普查数据做多重回归 & 控制变量的早期实例\\
+1900 & Pearson 提出卡方统计量 & 拟合优度可检验\\
+1908 & Gosset 以 Student 署名发表 t 分布 & 小样本有了精确分布\\
+1922 & Fisher 修正卡方自由度 & 自由度按估计参数扣减\\
+1923 & Neyman 提出潜在结果框架 & 因果推断的数学起点\\
+1925 & Fisher《研究工作者的统计方法》 & 方法手册化\\
+1933 & Neyman–Pearson 最优势检验 & 两类错误的框架\\
+1934 & Neyman 分层抽样与最优分配 & 抽样设计可优化\\
+1935 & Fisher《实验设计》 & 随机化、重复、区组三原则\\
+1937 & Neyman 给出置信区间的频率解释 & 覆盖概率的表述\\
+1951 & Simpson 表述分组反转现象 & 混杂的经典提醒\\
+1953 & Metropolis 等提出 MCMC & 高维积分可抽样\\
+1970 & Hastings 推广提议分布 & 算法适用范围扩大\\
+1974 & Rubin 系统表述潜在结果 & 因果推断进入主流\\
+1983 & Rosenbaum–Rubin 倾向得分 & 观测研究的平衡工具\\
+1990 & Gelfand–Smith 把 Gibbs 采样引入统计 & 贝叶斯计算普及\\
+2005 & Ioannidis 论多数发表结果为假 & 可重复性争论开端\\
+2015 & 开放科学合作组织重复 100 项研究 & 36\% 得到显著结果\\
+2016 & ASA 关于 p 值的六条原则 & 口径的官方澄清\\
+2020 & 美国普查在 PL94-171 中使用差分隐私 & 发布机制的转向\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「样本大就一定准」。偏差不随样本量消失，1936 年《文学文摘》240 万份回收仍预测错误。
+  \item 「统计就是算平均数」。均值只是位置量之一，右偏分布下它不代表典型值。
+  \item 「分布就是直方图」。直方图是画法，箱宽改变外观，不改变分布。
+  \item 「标准差大说明数据差」。标准差描述离散，好坏取决于目标。
+  \item 「标准误就是标准差」。前者是统计量的散布，后者是单个观测的散布。
+  \item 「抽样分布是数据的分布」。它描述反复抽样时统计量怎么变。
+  \item 「样本量翻倍精度翻倍」。精度按根号 n 增长，翻四倍才翻倍。
+  \item 「无偏估计一定更好」。方差巨大时均方误差可能更差。
+  \item 「相合就等于小样本可靠」。相合只是无穷样本的性质。
+  \item 「稳健就是抗异常值」。稳健指对模型偏离不敏感，范围更宽。
+  \item 「95\% 区间有 95\% 概率含真值」。概率描述规则，不描述已算出的区间。
+  \item 「区间越窄越准」。窄可能来自假设过强或忽略设计效应。
+  \item 「p 小于 0.05 说明假设有 95\% 概率为真」。方向反了，p 值是数据在假设下的概率。
+  \item 「p 大就说明没有效应」。样本小、噪声大时真实效应也会给出大 p。
+  \item 「显著就是重要」。p 值随样本量下降，与效应量无关。
+  \item 「相关系数为 0 就无关」。它只排除线性关联。
+  \item 「回归系数就是因果效应」。系数是控制变量后的条件关联。
+  \item 「均值回退说明干预有效」。回退是统计必然而非干预效果。
+  \item 「贝叶斯方法不需要假设」。先验与似然都是假设，只是写得更显式。
+  \item 「差分隐私只是加随机数」。噪声尺度须与敏感度和 ε 匹配，并计入预算。
+\end{enumerate}

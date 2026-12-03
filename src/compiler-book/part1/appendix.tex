@@ -1,0 +1,185 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+词法分析 & lexical analysis & 把字符流切成记号。\\
+记号 & token & 词法单元，类别加值。\\
+正则表达式 & regular expression & 并、连接、闭包构成的描述。\\
+有限自动机 & finite automaton & 状态与转移构成的识别器。\\
+最长匹配 & longest match & 每次取能匹配的最长前缀。\\
+语法分析 & syntax analysis & 把记号组织成语法树。\\
+上下文无关文法 & context-free grammar & 产生式集合，描述嵌套结构。\\
+推导 & derivation & 从开始符号替换到句子。\\
+语法树 & parse tree & 记录推导层次的树。\\
+二义性 & ambiguity & 同一句子有两棵树。\\
+LL 分析 & LL parsing & 自顶向下、最左推导。\\
+LR 分析 & LR parsing & 自底向上、最右推导的逆。\\
+移进-归约 & shift-reduce & LR 的两个基本动作。\\
+LALR & look-ahead LR & 合并同核心状态的 LR 表。\\
+递归下降 & recursive descent & 一个非终结符一个函数。\\
+语义分析 & semantic analysis & 检查名字、类型与作用域。\\
+符号表 & symbol table & 名字到类型与位置的映射。\\
+作用域 & scope & 名字可见的代码范围。\\
+类型检查 & type checking & 验证操作与类型相容。\\
+属性文法 & attribute grammar & 在文法符号上挂属性的语义描述。\\
+中间表示 & intermediate representation & 前后端之间的程序形式。\\
+三地址码 & three-address code & 每条指令至多三个操作数。\\
+基本块 & basic block & 单入口单出口的直线代码段。\\
+控制流图 & control flow graph & 基本块与跳转边构成的图。\\
+静态单赋值 & static single assignment & 每个变量只赋值一次。\\
+φ 函数 & phi function & 在汇合点合并不同路径的值。\\
+数据流分析 & data flow analysis & 在流图上迭代到不动点。\\
+到达定值 & reaching definitions & 哪些赋值能到达某点。\\
+活跃变量 & live variables & 某点之后还会被使用的变量。\\
+常量折叠 & constant folding & 编译期算出常量表达式。\\
+公共子表达式消除 & common subexpression elimination & 复用已算过的相同表达式。\\
+循环不变代码外提 & loop-invariant code motion & 把循环内不变的计算移到外面。\\
+强度削弱 & strength reduction & 用便宜运算替换昂贵运算。\\
+内联 & inlining & 把被调函数体展开到调用点。\\
+寄存器分配 & register allocation & 把变量映射到有限寄存器。\\
+图着色 & graph coloring & 寄存器分配的图论模型。\\
+溢出 & spilling & 寄存器不足时把变量写回内存。\\
+指令选择 & instruction selection & 把 IR 匹配到目标指令。\\
+指令调度 & instruction scheduling & 重排指令以填满流水线。\\
+软流水 & software pipelining & 交错不同迭代以隐藏延迟。\\
+精简指令集 & RISC & 定长指令与加载-存储结构。\\
+自举 & bootstrapping & 用语言自身写其编译器。\\
+即时编译 & just-in-time compilation & 运行时生成机器码。\\
+去优化 & deoptimization & 激进假设失效时退回解释。\\
+字节码 & bytecode & 与机器无关的中间指令。\\
+多层 IR & multi-level IR & 可组合的多层方言体系。\\
+算子融合 & operator fusion & 把多个算子合成一个内核。\\
+自动调优 & auto-tuning & 搜索分块与向量化参数。\\
+\end{longtable}
+}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.4cm}p{11.4cm}@{}}
+\caption{核心公式与结构}\label{tab:formB}\\
+\toprule
+\theadrow
+\textbf{名称} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{名称} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+文法四元组 & $G=(V,\Sigma,P,S)$\\
+推导 & $S\Rightarrow^* w$\\
+FIRST 集 & $\mathrm{FIRST}(\alpha)$ 为 $\alpha$ 可开头的终结符集\\
+FOLLOW 集 & $\mathrm{FOLLOW}(A)$ 为 $A$ 之后可能出现的终结符集\\
+LL(1) 条件 & 各产生式的 FIRST 不相交且不含左递归\\
+LR 项目 & $[A\to\alpha\cdot\beta,\ a]$\\
+移进-归约冲突 & 同一状态同时要求移进与归约\\
+SSA 形式 & 每变量仅一个定值点，汇合处插 $\phi$\\
+到达定值 & $\mathrm{IN}[B]=\bigcup_{P\in pred(B)}\mathrm{OUT}[P]$\\
+活跃变量 & $\mathrm{LIVE_{in}}=\mathrm{USE}\cup(\mathrm{LIVE_{out}}-\mathrm{DEF})$\\
+不动点 & 迭代至 $F(x)=x$\\
+图着色 & 冲突图 $k$ 可着色即有 $k$ 寄存器方案\\
+Amdahl 定律（并行编译） & $S=1/(s+(1-s)/p)$\\
+算子融合收益 & 访存从 $k$ 次降为 1 次\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{9.2cm}p{4.55cm}@{}}
+\caption{编译技术大事年表（1952–2021）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1952 & Hopper 的 A-0 翻译器 & 翻译可自动化\\
+1956 & Chomsky 的语言分层 & 语法有表达力刻度\\
+1957 & Fortran 编译器发布 & 生成代码接近手写\\
+1958 & ALGOL 58 会议 & 语言标准化起步\\
+1960 & ALGOL 60 报告与 BNF & 文法形式化\\
+1962 & Conway 提出分离编译 & 模块化编译\\
+1965 & Knuth 的 LR 分析 & 自底向上可生成\\
+1968 & 结构化编程争论 & 控制流与优化 \\
+1969 & UNIX 与 C 的早期 & 编译器随系统扩散\\
+1970 & Wirth 的 Pascal & 教学语言与单遍编译\\
+1973 & Kildall 的数据流框架 & 优化系统化\\
+1974 & C 与可移植编译器 & 移植降到后端\\
+1975 & yacc 与 lex & 分析器可生成\\
+1977 & Dragon Book 首版 & 编译课程定型\\
+1980 & RISC 思想提出 & 复杂度转移\\
+1985 & MIPS R2000 & RISC 商用\\
+1986 & 超标量处理器 & 动态调度回归\\
+1991 & Cytron 等的 SSA 构造 & IR 形态定型\\
+1995 & Java 与字节码 & 跨平台与 JIT\\
+1999 & HotSpot 分层编译 & 自适应优化\\
+2000 & LLVM 项目启动 & 编译器库化\\
+2003 & LLVM 1.0 & 宽松许可扩散\\
+2007 & LLVM 用于 Clang & 前端复用后端\\
+2017 & TVM 张量编译 & 算子级优化\\
+2019 & MLIR 公开 & 多层方言\\
+2021 & 主流框架内置编译器后端 & 推理编译化\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「编译器就是一个翻译程序」。四段划分决定了可维护性。
+  \item 「词法分析很简单」。Unicode 与错误恢复使其复杂。
+  \item 「正则能处理所有切分」。嵌套结构必须交给语法。
+  \item 「文法越强越好」。分析代价随之上升。
+  \item 「二义性只是理论问题」。它直接导致语义不唯一。
+  \item 「LR 比 LL 强所以总用它」。LL 的错误信息更好写。
+  \item 「语法错误只能报一行」。恢复策略可继续分析。
+  \item 「语义分析只是检查」。它还产出优化所需信息。
+  \item 「动态类型不需要类型系统」。运行期检查也是类型系统。
+  \item 「中间表示只是过渡」。它决定优化上限。
+  \item 「SSA 只对优化有用」。它还简化别名与类型分析。
+  \item 「φ 函数可以直接执行」。离开 SSA 时必须消除。
+  \item 「优化总是让程序更快」。可能恶化缓存与体积。
+  \item 「优化不改变语义」。浮点与异常下会改变。
+  \item 「编译器必须先有理论」。A-0 早于理论十年。
+  \item 「生成器已被淘汰」。嵌入式与教学仍大量使用。
+  \item 「C 是可移植语言」。可移植的是编译器，不是行为。
+  \item 「自举只是技巧」。它决定语言的扩散速度。
+  \item 「解释执行一定慢」。JIT 后接近本地代码。
+  \item 「张量编译只是算子库」。它做的是程序变换。
+\end{enumerate}
+
+\needspace{15\baselineskip}

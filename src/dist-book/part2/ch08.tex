@@ -1,0 +1,78 @@
+\chapter{2010s：CRDT 与无协调复制}
+\markboth{第 8 章\quad 2010s：CRDT 与无协调复制}{第 8 章\quad 2010s：CRDT 与无协调复制}
+
+如果合并函数足够好，就不需要协调。CRDT 把这句直觉变成了可证明的类型系统。
+
+\section{两类 CRDT}
+
+\textbf{基于状态的 CRDT}（CvRDT）合并整个状态，要求合并满足交换、结合、幂等；\textbf{基于操作的 CRDT}（CmRDT）传播操作，要求操作可交换。
+
+计数器、集合、寄存器各有对应实现，如 G-Counter、OR-Set、LWW-Register。
+
+\section{代价}
+
+收敛不需要协调，但需要元数据：版本向量、墓碑、唯一标识。元数据随参与者增长，垃圾回收困难。
+
+\section{适用边界}
+
+适合可交换的合并（集合、计数），不适合需要不变量的操作（余额不为负）。
+
+\begin{keypoint}
+\kp{合并够好就不需要协调}
+\textbf{状态型要求合并幂等}，操作型要求操作可交换。
+\textbf{常见类型各有实现}，计数器、集合、寄存器。
+\textbf{收敛的代价是元数据}，随参与者增长。
+\textbf{墓碑回收困难}，删除需保留痕迹。
+\textbf{不变量类操作不适合}，如余额不为负。
+\end{keypoint}
+
+\section{算例：OR-Set 的元数据}
+
+100 个副本、每副本 1000 次增删，OR-Set 需为每个元素保留增删标记，元数据规模与操作数成正比，可达数 MB。GC 需确认所有副本已见删除。
+
+\section{深入：协调的替代而非取消}
+
+CRDT 把协调从运行时移到设计时：合并函数必须在写代码前定好。这是一种「预付复杂度」的工程。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、2011 年。}Shapiro 等系统化 CRDT 的形式定义。
+
+\noindent\textbf{二、2012 年。}Riak 等系统采用 CRDT 数据类型。
+
+\noindent\textbf{三、2020s。}协同编辑与本地优先软件大量使用 CRDT。
+
+\section{格局判断}
+
+本书判断：CRDT 把「最终一致」从口号变成类型，代价是要求业务能表达可交换的合并。它扩大了无协调系统的边界，但没有取消边界——不变量仍在边界之外。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「CRDT 不需要任何协调」。}设计期要定合并函数。
+
+\noindent\textbf{二、「CRDT 适用于所有数据」。}不变量类不行。
+
+\noindent\textbf{三、「元数据可以忽略」。}它决定可扩展性。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 区分状态型与操作型 CRDT。
+  \item 写出合并的三条性质。
+  \item 举一个 G-Counter 的实现。
+  \item 说明墓碑回收的困难。
+  \item 举一个不适合 CRDT 的操作。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+8.1两类 CRDT & 部一 6.2冲突与合并 & 合并函数 \ \\
+8.3适用边界 & 部一 3.2一致性模型 & 最终一致 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

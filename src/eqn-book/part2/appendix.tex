@@ -1,0 +1,186 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+% @appendix F 前先写五节
+\section{怎么判断该用哪种解法}
+
+先问三件事：方程是否线性、区域是否规则、需要闭式还是数值。线性加规则区域可用分离变量与级数；线性加不规则区域走弱形式加有限元；非线性先看有无对称与守恒量，无则走数值。
+
+% 修正：E 章节标题在前
+\section{怎么读存在性定理}
+
+存在性定理要读四样：函数空间、正则性假设、区间长度、唯一性条件。局部存在与全局存在是两回事，后者需要先验界。
+
+\section{怎么估数值误差}
+
+误差分三类：截断（格式）、舍入（精度）、模型（方程本身）。前两类可按阶估计，第三类只能靠与实验或更高精度解对比。
+
+\section{怎么用对称性}
+
+先写作用量，再列连续变换，再看哪些使作用量不变。若方程没有变分结构，只能逐个检验候选守恒量。
+
+\section{怎么记录求解口径}
+
+记录五项：方程与参数、离散格式与步长、边界与初值、误差度量、收敛判据。缺一项，结果不可复现。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{4.6cm}p{3.6cm}p{7.55cm}@{}}
+\caption{常用参数与典型取值}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{项目} & \textbf{典型值} & \textbf{说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{项目} & \textbf{典型值} & \textbf{说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+四次格式稳定界 & $|\lambda h|\le2.78$ & 实轴方向，线性测试方程\\
+隐式 Euler 稳定域 & 全左半平面 & 无条件稳定，一阶\\
+BDF2 稳定域 & 含负实轴大部分 & 二阶，A 稳定但不含虚轴远处\\
+多重网格收敛因子 & 0.1–0.3 & 每轮残差下降比\\
+一维线性元收敛阶 & $O(h)$（$H^1$） & 光滑解，均匀网格\\
+二次元收敛阶 & $O(h^2)$（$H^1$） & 需解属于 $H^3$\\
+条件数经验界 & $\kappa\approx h^{-2}$ & 二阶椭圆问题，线性元\\
+PINN 常用层数 & 4–8 层 & 每层 32–128 神经元\\
+PINN 训练点数 & $10^3$–$10^4$ & 配点，随维数上升\\
+神经算子训练样本 & $10^2$–$10^3$ 例 & 一族参数，需覆盖分布\\
+洛伦兹 $\lambda$ & 约 0.9 & 经典参数下最大指数\\
+双精度舍入 & $2.2\times10^{-16}$ & 误差下界来源\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{3.0cm}p{5.2cm}p{7.55cm}@{}}
+\caption{方法谱系}\label{tab:geneG}\\
+\toprule
+\theadrow
+\textbf{谱系} & \textbf{代表} & \textbf{留下的东西}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{谱系} & \textbf{代表} & \textbf{留下的东西}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+代数求解 & 花拉子米、Cardano、Ferrari & 配方、降次、根与系数关系\\
+不可能性 & Abel、Galois & 群、域扩张、可解性判据\\
+定性理论 & Poincaré、Lyapunov & 相空间、稳定性、周期轨道\\
+泛函分析 & Fredholm、Hilbert & 算子、谱、弱解\\
+变分与对称 & Noether、Hilbert & 作用量、守恒量、诺特荷\\
+可积系统 & KdV 学派 & 逆散射、孤子\\
+数值离散 & Runge、Kutta、Gear & 阶、稳定性、刚性\\
+区域离散 & Courant、Clough & 单元、弱形式、刚度矩阵\\
+符号计算 & Buchberger、Macsyma & 理想、标准形、精确算术\\
+动力系统 & Lorenz、Li–Yorke & 敏感依赖、吸引子\\
+学习型求解 & Raissi、Li、Lu & 网络表示、算子学习\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章：方程给约束，恒等式给恒真关系；约束数少于未知量则解集维数为正。
+  \item 第 2 章：消元取主元做行变换，解集不变；零主元说明秩不足。
+  \item 第 3 章：$x^3-6x^2+11x-6$ 的根为 1、2、3，和为 6，积为 6，与韦达一致。
+  \item 第 4 章：三次方程的根式解对应 $S_3$，可解列长度为 2；四次对应 $S_4$，长度 3。
+  \item 第 5 章：$y'=y^2$、$y(0)=1$ 的解 $y=1/(1-t)$ 在 $t=1$ 爆破。
+  \item 第 6 章：弱形式把二阶导转移到检验函数，只需 $u\in H^1$。
+  \item 第 7 章：$\lambda=10^{-3}$ 时岭解与最小二乘解的相对差约 $10^{-3}\kappa$。
+  \item 第 8 章：比例推理假设死亡登记完整且死亡率可类比，漏登会使人口被低估。
+  \item 第 9 章：平方损失对应正态似然，绝对值损失对应拉普拉斯似然。
+  \item 第 10 章：$r=0.5$、$\sigma_y/\sigma_x=2$ 时斜率 1，均值回退使预测向均值收缩。
+  \item 第 11 章：$\chi^2$ 自由度等于格数减一，再减去由数据估计的参数个数。
+  \item 第 12 章：$n=8$ 时 $t$ 双侧临界值约 2.36，比正态的 1.96 宽。
+  \item 第 13 章：两类错误此消彼长，样本量固定时只能按代价分配。
+  \item 第 14 章：分层按比例分配方差小于简单随机，设计效应用于折算。
+  \item 第 15 章：共轭先验使后验同族，Beta 与二项是标准例子。
+  \item 第 16 章：随机化使处理与潜在结果独立，识别 ATE。
+  \item 第 17 章：功效低时阳性结果的可信度下降，需预注册与重复。
+  \item 第 18 章：$\varepsilon=1$、敏感度 1 时噪声尺度为 1，误差随查询数累积。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+
+花拉子米《代数学》（约 820）；Cardano《大术》（1545）；Galois 手稿（1830 年代，1846 年发表）；Noether《Invariante Variationsprobleme》（1918）；Lorenz《Deterministic Nonperiodic Flow》（1963）；Zabusky 与 Kruskal（1965）；Matiyasevich（1970）；Gear（1971）。
+
+\noindent\textbf{二、教材与综述}
+
+Strang《Linear Algebra and Its Applications》；Evans《Partial Differential Equations》；Hairer、Nørsett、Wanner《Solving Ordinary Differential Equations》；Brenner 与 Scott《The Mathematical Theory of Finite Element Methods》；Raissi 等（2019）与 Li 等（2021）的原始论文。
+
+\noindent\textbf{三、史料与传记}
+
+van der Waerden《Algebra》中的历史注；Kline《Mathematical Thought from Ancient to Modern Times》；Boyer《A History of Mathematics》。
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{12.3cm}@{}}
+\caption{缩写与符号}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写} & \textbf{含义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写} & \textbf{含义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+ODE & 常微分方程\\
+PDE & 偏微分方程\\
+IVP & 初值问题\\
+BVP & 边界值问题\\
+KdV & Korteweg–de Vries 方程\\
+RK & Runge–Kutta 方法\\
+BDF & 后向差分公式\\
+FEM & 有限元方法\\
+CG & 共轭梯度法\\
+CFL & Courant–Friedrichs–Lewy 条件\\
+PINN & 物理信息神经网络\\
+FNO & Fourier 神经算子\\
+$H^1$ & 一阶索伯列夫空间\\
+$L^2$ & 平方可积函数空间\\
+$\kappa(A)$ & 矩阵条件数\\
+$\lambda$ & 特征值或李雅普诺夫指数\\
+$\Delta$ & 判别式或拉普拉斯算子\\
+$\mathcal N[u]$ & 方程的残差算子\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{一、三次方程：从公式到群。}1545 年 Cardano 公布解法，1572 年 Bombelli 用虚数处理不可约情形，1830 年 Galois 说明为何四次以上失效。复盘要点：公式解不是终点，失效原因才是理论的入口。
+
+\noindent\textbf{二、KdV：从观察到结构。}1834 年 Russell 在运河边看到孤立的波峰，1895 年方程写出，1965 年数值实验看到碰撞后保持形状，1967 年逆散射给出解释。复盘要点：现象先于方程，方程先于结构。
+
+\noindent\textbf{三、有限元：从工程到定理。}1943 年 Courant 的分片想法、1960 年 Clough 的命名、1970 年代的收敛性理论，三段相隔数十年。复盘要点：可用的方法会先扩散，严格性后补，但补上之后才可教、可改进。
+
+\needspace{15\baselineskip}

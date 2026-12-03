@@ -1,0 +1,81 @@
+\chapter{1990s：PCP 定理与近似困难}
+\markboth{第 7 章\quad 1990s：PCP 定理与近似困难}{第 7 章\quad 1990s：PCP 定理与近似困难}
+
+1990 年代初的结论把两件事绑在一起：验证只需读几个比特，近似却做不到任意好。前者是技术，后者是后果，合起来改写了近似算法的边界。
+
+\section{PCP 定理}
+
+\textbf{PCP 定理}（PCP theorem）是指 NP 中的每个命题都有「概率可检验证明」：验证者只随机读常数个比特，就能以高概率判定。记作 $NP=PCP[O(\log n),O(1)]$。
+
+Arora–Safra 与 Arora–Lund–Motwani–Sudan–Szegedy 在 1992 年给出证明，此前 Feige 等人的工作已接近。
+
+\section{近似困难}
+
+由 PCP 可推出：3-SAT 的近似版本在 $P\ne NP$ 下无法做到 $7/8+\epsilon$ 以内。类似结论覆盖顶点覆盖、最大割、集合覆盖。
+
+这把「近似比」从算法设计问题变成了复杂度下界问题。
+
+\section{上下界的夹逼}
+
+以最大割为例：Goemans–Williamson 1994 年给出 0.878 的近似算法，Håstad 2001 年证明在 UGC 下不能超过 0.878。上下界在此合拢。
+
+合拢是罕见的，多数问题仍有间隙。
+
+\begin{keypoint}
+\kp{近似也有硬下界}
+\textbf{PCP 让验证只读常数比特}，对数随机位、常数查询。
+\textbf{近似困难由此推出}，3-SAT 的 7/8 界是标准例子。
+\textbf{近似比变成下界问题}，不再只是算法技巧。
+\textbf{最大割的上下界合拢}，0.878 两侧夹住。
+\textbf{合拢是罕见情形}，多数问题仍有间隙。
+\end{keypoint}
+
+\section{算例：7/8 界的含义}
+
+随机赋值的 3-SAT 期望满足比例为 $7/8=0.875$。PCP 推出：若有多项式算法保证满足 $0.875+\epsilon$ 比例，则 $P=NP$。故随机猜测在此已接近最优，提升的代价是整类问题崩塌。
+
+\section{深入：唯一游戏猜想}
+
+UGC（unique games conjecture，2002）若成立，可把大量近似界收紧到与 PCP 一致的形态。它至今未证，是近似算法领域的中心假设。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1991 年。}Feige、Goldwasser、Lund、Lovász、Motwani、Sudan、Szegedy 的预印本给出 PCP 的雏形。
+
+\noindent\textbf{二、1992 年。}Arora–Safra 与 ALMSS 两篇独立完成定理。
+
+\noindent\textbf{三、2001 年。}Håstad《Some Optimal Inapproximability Results》给出紧界。
+
+\section{格局判断}
+
+本书判断：PCP 的意义是把「近似」纳入了复杂性版图，从此近似比不是工程调参，而是有硬边界的量。代价是它给出的界常常悲观，实践中仍靠启发式突破平均情形。
+
+\noindent\textbf{一、「近似总能逼近最优」。}PCP 给出硬边界。
+
+\noindent\textbf{二、「PCP 只是理论玩具」。}它决定近似算法的目标值。
+
+\noindent\textbf{三、「上下界合拢是常态」。}只有少数问题做到。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出 PCP 定理的记号含义。
+  \item 推导 7/8 界的直觉来源。
+  \item 说明最大割的上下界。
+  \item 解释 UGC 的作用。
+  \item 举一个近似界仍开放的问题。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+7.1PCP 定理 & 部一 7.3近似 & 近似比的定义 \\
+7.2近似困难 & 部一 6.1NP 完全的定义 & 完全性的用法 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}
+

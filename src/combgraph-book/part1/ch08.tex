@@ -1,0 +1,69 @@
+\chapter{匹配与网络流}
+
+匹配是「不共享端点的边集」，网络流是「带容量的有向运输」。两者是组合优化的核心模型。
+
+本章讲匹配、最大流最小割与二分图；重点是「对偶」在组合里的形态。
+
+\section{匹配}
+
+匹配是两两不共享端点的边集；最大匹配大小是匹配数。二分图的匹配可用增广路求。
+
+Hall 定理：二分图有饱和左部的匹配，当且仅当任意左部子集的邻居不少于其大小。
+
+\section{网络流}
+
+流满足容量约束与守恒；最大流等于最小割（Ford–Fulkerson）。
+
+增广路算法不断找残量路径；容量为整数时，流也整数。
+
+\section{二分图与 König}
+
+二分图中最大匹配等于最小顶点覆盖（König 定理）。这是 LP 对偶的组合版本。
+
+匹配、覆盖、独立集在二分图里互相转化；一般图更复杂（Tutte 定理）。
+
+\begin{keypoint}
+\textbf{匹配：边两两不共享端点}。
+\textbf{Hall 定理给二分图匹配的充要条件}。
+\textbf{最大流 = 最小割}。
+\textbf{整数容量给整数流}。
+\textbf{二分图最大匹配 = 最小顶点覆盖}。
+\end{keypoint}
+
+\section{算例：一个最大流}
+源 $s$ 到 $a,b$ 各容量 2，$a,b$ 到 $t$ 各容量 2，中间 $a\to b$ 容量 1。
+
+最大流为 3：$s\to a\to t$ 2，$s\to b\to t$ 1。最小割也是 3。
+
+\section{深入：对偶的统一}
+最大流最小割、最大匹配最小覆盖、LP 对偶，都是「一个最大化等于一个最小化」。
+
+组合对偶不是巧合，而是线性规划对偶在整数多面体上的体现。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}最大流等于最大容量边\quad \textbf{校正：}是全局容量约束，不是单边。
+\item \textbf{误解：}Hall 定理对一般图成立\quad \textbf{校正：}只对二分图。
+\item \textbf{误解：}匹配数等于顶点覆盖数\quad \textbf{校正：}只对二分图（König）。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item Hall 定理的条件？\\ \textit{提示：}任意左部子集的邻居不少于其大小。
+\item 最大流最小割定理？\\ \textit{提示：}最大流值等于最小割容量。
+\item 二分图匹配用什么算法？\\ \textit{提示：}增广路（匈牙利算法）。
+\item 整数容量时流是否整数？\\ \textit{提示：}是。
+\item König 定理说什么？\\ \textit{提示：}二分图最大匹配 = 最小顶点覆盖。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+8.1匹配 & 15.1拟阵 & 匹配是拟阵交的特例。 \\
+8.2网络流 & 16.1Ford-Fulkerson & 本章给定义，部二给历史。 \\
+8.3König & 17.1LP & König 是 LP 对偶的组合版。 \\
+\bottomrule
+\end{tabular}
+\end{center}

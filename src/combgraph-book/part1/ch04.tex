@@ -1,0 +1,69 @@
+\chapter{生成函数}
+
+生成函数把数列编码成形式幂级数，把计数问题变成代数运算。加法对应并，乘法对应卷积。
+
+本章讲普通生成函数、指数生成函数与卷积；重点是「系数怎么读」。
+
+\section{普通生成函数}
+
+$A(x)=\sum a_nx^n$。若 $a_n$ 是计数，$A(x)$ 的系数就是答案；形式幂级数不必收敛。
+
+$\frac1{1-x}=1+x+x^2+\cdots$ 对应「每个大小恰一个对象」；$\frac1{(1-x)^k}$ 对应 $k$ 类对象。
+
+\section{卷积与乘积}
+
+两个生成函数相乘，系数是卷积 $c_n=\sum a_ib_{n-i}$。这对应「把对象分成两部分」的计数。
+
+指数生成函数 $\sum a_nx^n/n!$ 用于「对象有标号」的情形；乘积对应二项卷积。
+
+\section{经典序列}
+
+斐波那契 $F(x)=x/(1-x-x^2)$；卡特兰 $C(x)=1+xC^2$，解出 $C=(1-\sqrt{1-4x})/(2x)$。
+
+生成函数给出闭式、渐近与恒等式；但形式运算要说明收敛或截断。
+
+\begin{keypoint}
+\textbf{生成函数把数列变成形式幂级数}。
+\textbf{加法对应并，乘法对应卷积}。
+\textbf{$1/(1-x)^k$ 对应 $k$ 类无标号对象}。
+\textbf{指数生成函数处理有标号对象}。
+\textbf{形式运算不必收敛，但要说明截断}。
+\end{keypoint}
+
+\section{算例：用生成函数数硬币}
+1 元与 2 元硬币，求凑 $n$ 元的方案数。生成函数 $\frac1{1-x}\cdot\frac1{1-x^2}$。
+
+部分分式分解得 $a_n=\lfloor n/2\rfloor+1$。系数读出答案。
+
+\section{深入：形式与解析}
+形式幂级数只做代数运算，不谈收敛；解析生成函数用收敛半径与奇点分析渐近。
+
+两种用法不能混：形式运算中除以 $1-x$ 是合法的，解析中要先看 $|x|<1$。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}生成函数必须收敛\quad \textbf{校正：}形式幂级数不必；解析用法才谈收敛。
+\item \textbf{误解：}乘积就是相加\quad \textbf{校正：}乘积对应卷积，不是逐项相加。
+\item \textbf{误解：}指数生成函数只是换个写法\quad \textbf{校正：}它对应有标号对象的二项卷积。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item $1/(1-x)^2$ 的系数？\\ \textit{提示：}$n+1$。
+\item 斐波那契的生成函数？\\ \textit{提示：}$x/(1-x-x^2)$。
+\item 卡特兰数的生成函数方程？\\ \textit{提示：}$C=1+xC^2$。
+\item 普通与指数生成函数的区别？\\ \textit{提示：}后者除以 $n!$，处理标号。
+\item 卷积公式？\\ \textit{提示：}$c_n=\sum a_ib_{n-i}$。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+4.1普通生成 & 2.2二项式 & 二项式是 $(1+x)^n$。 \\
+4.2卷积 & 3.1容斥 & 容斥可用生成函数组织。 \\
+4.3经典序列 & 5.1递推 & 生成函数解递推。 \\
+\bottomrule
+\end{tabular}
+\end{center}

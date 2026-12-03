@@ -1,0 +1,249 @@
+% ============================================================
+%  preamble.tex — 版式、字体、颜色、宏包（脚手架母版，禁止改版式常量）
+%  待改字段仅四处，均以 \TODO 标出：
+%    1. \fancyhead[R] 页眉书名简称
+%    2. pdftitle
+%    3. pdfsubject
+%    4. pdfkeywords
+% ============================================================
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}[Scale=0.94]
+
+\usepackage[UTF8, heading=true]{ctex}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans CJK SC}
+
+\usepackage[a4paper,top=2.55cm,bottom=2.6cm,left=2.35cm,right=2.35cm,
+            headheight=16pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+% ---------- 宏单一真源（双轨，见 ADR-007） ----------
+% 取消下一行注释并删除本文件下方的内联宏副本，即改为引用共享宏真源；
+% 保留内联副本可保证单册脱离 src/_shared/ 后仍独立编译。两条路径均可。
+% \input{../_shared/macros.tex}
+
+% ---------- 配色 ----------
+\definecolor{ink}{HTML}{1B3A57}      % 主色：深墨蓝
+\definecolor{rust}{HTML}{8C4B2F}     % 辅色：赭石
+\definecolor{mist}{HTML}{EDF1F5}     % 表头浅底
+\definecolor{graytx}{HTML}{5A6169}   % 次要文字
+\definecolor{rule}{HTML}{C9D1D9}     % 细线
+\definecolor{tabrule}{HTML}{9BA7B0}  % 表格线
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{eso-pic}
+
+% ---------- 标题层级 ----------
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{ink}}
+  {\filright\sffamily\bfseries\fontsize{9.5}{11}\selectfont\color{graytx}第\,\thechapter\,章}
+  {1.4ex}
+  {\filright\fontsize{20}{25}\selectfont}
+  [\vspace{1.2ex}{\color{ink}\titlerule[1.1pt]}]
+\titlespacing{\chapter}{0pt}{0.4em}{2.1em}
+
+\titleformat{\section}[hang]
+  {\sffamily\bfseries\fontsize{15}{17}\selectfont\color{ink}}
+  {\thesection\quad}{0pt}{}
+\titlespacing{\section}{0pt}{2.6ex plus .6ex minus .1ex}{1.3ex plus .2ex}
+
+\titleformat{\subsection}[hang]
+  {\sffamily\bfseries\fontsize{12.4}{15}\selectfont\color{ink}}
+  {\thesubsection\quad}{0pt}{}
+\titlespacing{\subsection}{0pt}{2.1ex plus .4ex minus .1ex}{0.8ex plus .2ex}
+
+\titleformat{\subsubsection}[hang]
+  {\sffamily\bfseries\fontsize{11}{14}\selectfont\color{rust}}
+  {\thesubsubsection\quad}{0pt}{}
+\titlespacing{\subsubsection}{0pt}{1.7ex plus .3ex}{0.55ex plus .1ex}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- 目录 ----------
+\makeatletter
+\renewcommand{\@dotsep}{2.2}
+\let\orig@l@chapter\l@chapter
+\renewcommand*\l@chapter[2]{\addvspace{0.02em}\orig@l@chapter{#1}{#2}}
+\renewcommand*\l@section[2]{%
+  \begingroup
+    \addvspace{0.00em}%
+    \fontsize{10.0}{11.5}\selectfont\color{ink}%
+    \@dottedtocline{1}{1.7em}{2.6em}{#1}{#2}%
+  \endgroup}
+\renewcommand*\l@subsubsection[2]{}
+\renewcommand*\l@subsection[2]{}
+\makeatother
+
+% ---------- 浮动体 ----------
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.78}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+% ---------- 正文 ----------
+\linespread{1.33}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.3em}
+\setlength{\abovedisplayskip}{9pt plus 2.5pt minus 2.5pt}
+\setlength{\belowdisplayskip}{9pt plus 2.5pt minus 2.5pt}
+\setlength{\abovedisplayshortskip}{5pt plus 1.5pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1.5pt}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\setlist[itemize]{leftmargin=2.3em,itemsep=0.22em,topsep=0.42em,parsep=0pt}
+\setlist[enumerate]{leftmargin=2.6em,itemsep=0.22em,topsep=0.42em,parsep=0pt}
+
+\captionsetup{font=small,labelfont={sf,bf,color=ink},labelsep=quad,skip=6pt}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{graytx}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\color{graytx}最优化}
+\fancyfoot[C]{\footnotesize\sffamily\color{graytx}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rule}\leaders\hrule height \headrulewidth\hfill}}
+% 章首页：无页眉，保留页码
+\fancypagestyle{plain}{\fancyhf{}%
+  \fancyfoot[C]{\footnotesize\sffamily\color{graytx}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+
+% ---------- 盒子 ----------
+\newtcolorbox{keypoint}[1][]{
+  enhanced, breakable, colback=ink!4, colframe=ink!4,
+  boxrule=0pt, leftrule=2.6pt, arc=0pt, outer arc=0pt,
+  left=12pt, right=10pt, top=8pt, bottom=8pt,
+  before skip=10pt, after skip=10pt,
+  fontupper=\small,
+  overlay={\draw[ink!70,line width=2.6pt] (frame.north west)--(frame.south west);},
+  #1
+}
+
+\newtcolorbox{paperbox}[1][]{
+  enhanced, breakable, colback=white, colframe=rule,
+  boxrule=0.5pt, leftrule=0.5pt, arc=1pt,
+  left=10pt, right=9pt, top=6pt, bottom=6pt,
+  before skip=9pt, after skip=9pt,
+  fontupper=\footnotesize\color{graytx},
+  #1
+}
+
+\newtcolorbox{warnbox}[1][]{
+  enhanced, breakable, colback=rust!5, colframe=rust!5,
+  boxrule=0pt, leftrule=2.2pt, arc=0pt,
+  left=11pt, right=9pt, top=7pt, bottom=7pt,
+  before skip=10pt, after skip=10pt,
+  fontupper=\small,
+  overlay={\draw[rust!75,line width=2.2pt] (frame.north west)--(frame.south west);},
+  #1
+}
+
+% 提示：keypoint / warnbox 的首行用 \textbf 加粗小标签
+\newcommand{\kp}[1]{\textbf{\textcolor{ink}{#1}}\textcolor{ink}{：}\quad}
+
+% ---------- 表格样式 ----------
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{tabrule}
+\newcommand{\tabfont}{\small}
+\newcommand{\theadrow}{\rowcolor{mist}}
+% 表格内不使用连字符断词
+\AtBeginEnvironment{tabular}{\hyphenpenalty=10000\exhyphenpenalty=10000\relax}
+\AtBeginEnvironment{longtable}{\hyphenpenalty=10000\exhyphenpenalty=10000\relax}
+
+% ---------- 行内强调 ----------
+\newcommand{\term}[1]{\textbf{#1}}
+\newcommand{\en}[1]{\textsf{\small #1}}
+% 占位标记：完稿时所有 \TODO 必须被真实内容替换；newbook-check 按残留计数判失败。
+\newcommand{\TODO}[1]{\textbf{[未写：#1]}}
+
+% ---------- 数学常用（仅保留通用记号；主题专属记号在正文局部定义） ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\operatorname{\mathbb{E}}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+% ---------- 代码 ----------
+\usepackage{listings}
+\lstdefinestyle{py}{
+  language=Python,
+  basicstyle=\ttfamily\fontsize{7.9}{9.9}\selectfont,
+  keywordstyle=\color{ink}\bfseries,
+  commentstyle=\color{graytx}\itshape,
+  stringstyle=\color{rust},
+  numbers=left, numberstyle=\tiny\color{graytx}, numbersep=9pt,
+  xleftmargin=16pt, framexleftmargin=16pt,
+  backgroundcolor=\color{ink!3},
+  frame=leftline, framerule=2pt, rulecolor=\color{ink!55},
+  breaklines=true, showstringspaces=false,
+  columns=fullflexible, keepspaces=true,
+  aboveskip=1.3em, belowskip=1.3em
+}
+
+% ---------- 超链接与书签 ----------
+\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true,bookmarksdepth=3,pdfencoding=auto]{hyperref}
+\hypersetup{
+  pdftitle={最优化：约束、对偶与可计算的最好},
+  pdfsubject={以「变量—目标—约束」为主线，讲清凸性、对偶与算法代价三本账；从费马到内点法与大模型训练，历史只作格局判断，前沿结论标未评审。},
+  pdfkeywords={优化, 凸性, 线性规划, 对偶, KKT, 内点法, 整数规划, 随机梯度},
+  pdfcreator={XeLaTeX}
+}
+
+% ---------- 合订本：部 ----------
+\renewcommand{\thepart}{\Roman{part}}
+\def\CTEXthepart{第\Roman{part} 部}
+\titleformat{\part}[display]
+  {\thispagestyle{empty}\centering\sffamily\bfseries\color{ink}}
+  {\fontsize{9.6}{12}\selectfont\color{graytx}\CTEXthepart}
+  {0.9ex}
+  {\fontsize{25}{31}\selectfont}
+  [\vspace{0.7ex}{\color{ink}\titlerule[1.1pt]}]
+\titlespacing*{\part}{0pt}{8.3cm}{1.0cm}
+
+\newcommand{\chapstyle}{%
+  \titleformat{\chapter}[display]
+    {\sffamily\bfseries\color{ink}}
+    {\filright\sffamily\bfseries\fontsize{9.5}{11}\selectfont\color{graytx}第\,\thechapter\,章}
+    {1.4ex}
+    {\filright\fontsize{20}{25}\selectfont}
+    [\vspace{1.2ex}{\color{ink}\titlerule[1.1pt]}]
+  \titlespacing{\chapter}{0pt}{0.4em}{2.1em}}
+
+\newcommand{\appstyle}{%
+  \titleformat{\chapter}[display]
+    {\sffamily\bfseries\color{ink}}
+    {\filright\footnotesize\sffamily\bfseries\color{graytx} 附录\,\thechapter}
+    {0.6ex}
+    {\LARGE\filright}
+    [\vspace{0.5ex}{\color{ink}\titlerule[1.3pt]}]}

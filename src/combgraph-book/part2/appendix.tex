@@ -1,0 +1,138 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法清单：遇到问题先查哪一张}
+
+\begin{longtable}{@{}p{4.0cm}p{8.9cm}@{}}\toprule
+\theadrow 方法 & 适用与代价 \\ \midrule\endhead
+双射 & 把计数对象编码成已知对象，证明一一对应。 \\
+容斥 & 并集计数；交集可算时有效。 \\
+生成函数 & 把递推/卷积变成代数运算，读系数。 \\
+主定理 & 分治递推快速定阶；检查条件。 \\
+握手引理 & 用度数和 parity 排除不可能。 \\
+贪心 & 拟阵或割/环性质下正确；否则要验证。 \\
+最大流 & 建模为容量网络，用增广路/最小割。 \\
+概率方法 & 随机对象以正概率满足性质，给存在性。 \\
+谱方法 & 用特征值给连通/膨胀界。 \\
+归约 & 把新问题化成已知 NP 完全问题，证明难度。 \\
+\bottomrule
+\end{longtable}
+
+% @appendix F
+\chapter{参数与量级}
+
+\begin{longtable}{@{}p{4.2cm}p{4.0cm}p{4.7cm}@{}}\toprule
+\theadrow 量 & 数值/区间 & 口径 \\ \midrule\endhead
+$R(3,3)$ & 6 & Ramsey 数 \\
+$R(4,4)$ & 18 & Ramsey 数 \\
+Cayley 树数 & $n^{n-2}$ & 标号树 \\
+平面图边界 & $3V-6$ & $V\ge3$ \\
+Turán 三角形界 & $\lfloor n^2/4\rfloor$ & 不含三角形 \\
+连通阈值 & $\log n/n$ & $G(n,p)$ \\
+巨分量阈值 & $1/n$ & $G(n,p)$ \\
+Max-Cut 近似 & $0.878$ & SDP \\
+Hamming 界 & $M V_q(n,r)\le q^n$ & 纠错码 \\
+Steiner 三系条件 & $v\equiv1,3\pmod6$ & STS \\
+Fano 平面阶 & $q=2$，7 点 & $PG(2,2)$ \\
+Dijkstra 复杂度 & $O(E\log V)$ & 优先队列 \\
+\bottomrule
+\end{longtable}
+
+% @appendix G
+\chapter{谱系：谁把问题交给了谁}
+
+\begin{longtable}{@{}p{3.4cm}p{3.4cm}p{5.1cm}@{}}\toprule
+\theadrow 先行 & 后继 & 交接内容 \\ \midrule\endhead
+欧拉 & Listing & 图论到拓扑 \\
+Kirkman & Steiner & 女生问题到三元系 \\
+Turán & Erdős–Stone & 完全图到任意禁图 \\
+Erdős & Rényi & 概率方法到随机图 \\
+Whitney & Edmonds & 拟阵到组合优化 \\
+Ford–Fulkerson & Dinic & 最大流到分层算法 \\
+Kuratowski & Hopcroft–Tarjan & 平面性刻画到线性算法 \\
+Shannon & Hamming & 信息论到纠错码 \\
+Cook & Karp & NP 完全到问题清单 \\
+Szemerédi & 现代极值 & 正则性引理到渐近结构 \\
+\bottomrule
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案}
+
+\begin{enumerate}
+\item $\binom53=10$。
+\item $120$。
+\item $|A|+|B|-|A\cap B|$。
+\item $1/(1-x)^2$ 的系数为 $n+1$。
+\item $T(n)=\Theta(n\log n)$。
+\item $\sum d(v)=2|E|$。
+\item $n-1$ 条边。
+\item Hall 条件：任意左部子集邻居不少于其大小。
+\item 连通且所有度数为偶。
+\item Dirac：$n\ge3$，每个顶点度至少 $n/2$。
+\item $R(3,3)=6$。
+\item $\lfloor n^2/4\rfloor$。
+\item $p\binom n2$。
+\item $d$。
+\item 交换公理：$|A|<|B|$ 时存在 $e\in B\setminus A$ 使 $A\cup e$ 独立。
+\item 最大流值等于最小割容量。
+\item SAT 是第一个 NP 完全问题。
+\item $v\equiv1,3\pmod6$。
+\item 非负权。
+\item $q^n$ 个串。
+\end{enumerate}
+
+% @appendix I
+\chapter{文献三层：原典、史书、前沿}
+
+\begin{enumerate}
+\item \textbf{原典。}Euler 1736 七桥论文；Cayley 1889 树计数；Turán 1941；Erdős–Rényi 1959–1960；Ford–Fulkerson 1956。
+\item \textbf{史书与综述。}Diestel《图论》；Bollobás《现代图论》；Stanley《枚举组合学》。
+\item \textbf{前沿与工具。}Alon–Spencer《概率方法》；Lovász《组合问题与练习》；Karp 1972；Szemerédi 1975。
+\end{enumerate}
+
+% @appendix J
+\chapter{符号索引}
+
+\begin{longtable}{@{}p{2.4cm}p{7.9cm}p{2.6cm}@{}}\toprule
+\theadrow 符号 & 含义 & 首现 \\ \midrule\endhead
+$G=(V,E)$ & 图 & 6.1 \\
+$d(v)$ & 度 & 6.2 \\
+$A$ & 邻接矩阵 & 6.1 \\
+$L$ & Laplacian & 14.2 \\
+$\mu_2$ & 谱隙 & 14.2 \\
+$R(s,t)$ & Ramsey 数 & 11.1 \\
+$\chi(G)$ & 色数 & 10.2 \\
+$ex(n,H)$ & 极值边数 & 12.1 \\
+$G(n,p)$ & 随机图 & 13.1 \\
+$\mathcal{I}$ & 独立集族 & 15.1 \\
+$c(u,v)$ & 容量 & 8.2 \\
+$f(u,v)$ & 流 & 8.2 \\
+$s,t$ & 源/汇 & 8.2 \\
+$D_n$ & 错排数 & 3.2 \\
+$\binom nk$ & 组合数 & 2.1 \\
+$[x^n]A(x)$ & 生成函数系数 & 4.1 \\
+$T(n)$ & 递推时间 & 5.2 \\
+$H$ & 熵 & 20.2 \\
+$V_q(n,r)$ & Hamming 球大小 & 20.1 \\
+$\mathrm{STS}(v)$ & Steiner 三元系 & 18.1 \\
+$PG(2,q)$ & 射影平面 & 18.3 \\
+$P,NPC$ & 复杂度类 & 17.1 \\
+$\le_p$ & 多项式归约 & 17.2 \\
+$h(G)$ & 边膨胀 & 14.3 \\
+\bottomrule
+\end{longtable}
+
+% @appendix K
+\chapter{三个案例：把方法用到底}
+
+\section{七桥：抽象的第一步}
+欧拉把四块陆地缩成顶点、七座桥缩成边，问题变成「是否存在欧拉路径」。结论由奇度顶点数决定，与桥的长度、城市形状无关。这个案例说明：建模的关键是选对不变量，而不是算得快。
+
+\section{最大流：从运输到图像分割}
+把源、汇、中间节点与容量建好，最大流给最大运输量，最小割给瓶颈。图像分割把像素当节点、相似度当容量，最小割对应最优分割。同一算法跨了两个领域，因为结构相同。
+
+\section{四色：计算机辅助证明的争议}
+Appel–Haken 用 1936 种可约构型与程序检查证明四色定理，引发「计算机证明算不算证明」的争论。2005 年 Gonthier 用 Coq 形式化验证，把争议转成「证明工程」问题：代码、构型表与逻辑都要可信。

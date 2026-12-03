@@ -1,0 +1,136 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法清单：遇到问题先查哪一张}
+
+\begin{longtable}{@{}p{4.0cm}p{8.9cm}@{}}\toprule
+\theadrow 方法 & 适用与代价 \\ \midrule\endhead
+凸性检查 & 验 Hessian 半正定或保凸运算；凸则局部即全局。 \\
+一阶条件 & 无约束看梯度零；有约束看可行方向无下降。 \\
+二阶条件 & Hessian 正定给局部极小；半正定需高阶。 \\
+对偶验证 & 用弱对偶给界，强对偶/互补松弛验最优。 \\
+KKT & 解平稳/可行/互补方程组；凸+品性才充分。 \\
+线搜索 & Armijo/ Wolfe 条件选步长，保证下降。 \\
+拟牛顿 & L-BFGS 低内存近似 Hessian，适合中等规模。 \\
+内点法 & 大规模稀疏凸问题；跟踪中心路径。 \\
+分支定界 & 整数规划：LP 松弛给界，分支剪枝。 \\
+凸松弛 & 非凸问题放松成 SDP/LP，配合舍入与近似比。 \\
+\bottomrule
+\end{longtable}
+
+% @appendix F
+\chapter{参数与量级}
+
+\begin{longtable}{@{}p{4.2cm}p{4.0cm}p{4.7cm}@{}}\toprule
+\theadrow 量 & 数值/区间 & 口径 \\ \midrule\endhead
+梯度下降收敛率 & $(1-\mu/L)^k$ & 强凸光滑 \\
+牛顿法局部收敛 & 二次 & Hessian 可逆 \\
+内点法迭代数 & $O(\sqrt n\log(1/\epsilon))$ & 线性/凸 \\
+Max-Cut 近似比 & $0.878$ & Goemans–Williamson \\
+SGD 步长 & $\alpha_k\propto1/k$ & Robbins–Monro \\
+Adam 默认 $\beta_1$ & $0.9$ & Kingma–Ba 2014 \\
+Adam 默认 $\beta_2$ & $0.999$ & 同上 \\
+双精度相对精度 & $10^{-16}$ & IEEE 754 \\
+中心差分最优步长 & $\epsilon^{1/3}$ & 舍入与截断平衡 \\
+整数规划复杂度 & NP 难 & 一般情形 \\
+线性规划多项式界 & $O(n^{3.5}L)$ & 内点法量级 \\
+半定规划多项式 & 是 & 内点法 \\
+\bottomrule
+\end{longtable}
+
+% @appendix G
+\chapter{谱系：谁把问题交给了谁}
+
+\begin{longtable}{@{}p{3.4cm}p{3.4cm}p{5.1cm}@{}}\toprule
+\theadrow 先行 & 后继 & 交接内容 \\ \midrule\endhead
+费马 & 拉格朗日 & 极值条件从无约束到约束 \\
+拉格朗日 & KKT & 等式乘子到不等式条件 \\
+冯·诺依曼 & Dantzig & 极小极大到线性规划对偶 \\
+Dantzig & Karmarkar & 单纯形到内点法 \\
+Moreau & Rockafellar & 次梯度到凸分析 \\
+Rockafellar & Nesterov & 凸分析到多项式内点法 \\
+Pontryagin & Bellman & 极大值原理到动态规划 \\
+Land–Doig & 现代求解器 & 分支定界到分支割 \\
+Robbins–Monro & Adam & 随机逼近到自适应方法 \\
+\bottomrule
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案}
+
+\begin{enumerate}
+\item 可行域 $[1,\infty)$，最优 $x=1$。
+\item 两个凸集连线同时在两集合内，故交凸。
+\item 梯度 $(2x,4y)$，在 $(1,2)$ 为 $(2,8)$。
+\item $x^3$ 在 $0$ 的 Hessian 为 $0$，二阶条件不足。
+\item 对偶 $\max b^\top y$，$A^\top y\le c$，$y\ge0$。
+\item 步长过大发散，过小慢；线搜索自适应。
+\item KKT：平稳、原始可行、对偶可行、互补松弛。
+\item 中心差分最优步长 $\epsilon^{1/3}\approx6\times10^{-6}$。
+\item $x=y=1/2$，$\lambda=1$。
+\item 从 $(0,0)$ 到 $(2,0)$ 再到 $(2,2)$，最优值 $10$。
+\item 弱对偶：对偶可行值不超过原可行值。
+\item $f(x)=x^2/2$ 的共轭为 $y^2/2$。
+\item $x=y=1/2$，$\lambda=1$。
+\item 中心路径 $x=1+\mu$，趋近 $1$。
+\item LP 松弛最优 $1.5$；分支后整数最优 $1$。
+\item 固定步长收敛到 $\alpha\sigma^2/(2-\alpha)$ 的邻域。
+\item 最短时间控制为 bang-bang，$u=\mathrm{sign}(p)$。
+\item SDP 松弛给 Max-Cut 上界，随机超平面舍入得 $0.878$ 保证。
+\item 线性缩放：批量乘 $k$，学习率乘 $k$（范围内）。
+\end{enumerate}
+
+% @appendix I
+\chapter{文献三层：原典、史书、前沿}
+
+\begin{enumerate}
+\item \textbf{原典。}Fermat《求极大与极小的方法》；Lagrange《分析力学》；Dantzig 1947 单纯形论文；Karmarkar 1984；Pontryagin 1956。
+\item \textbf{史书与综述。}Rockafellar《凸分析》；Nocedal–Wright《数值优化》；Boyd–Vandenberghe《凸优化》。
+\item \textbf{前沿与工具。}Nesterov《凸优化讲义》；Ben-Tal–Nemirovski《鲁棒优化》；Goemans–Williamson 1995；Kingma–Ba 2014。
+\end{enumerate}
+
+% @appendix J
+\chapter{符号索引}
+
+\begin{longtable}{@{}p{2.4cm}p{7.9cm}p{2.6cm}@{}}\toprule
+\theadrow 符号 & 含义 & 首现 \\ \midrule\endhead
+$x$ & 变量/决策向量 & 1.1 \\
+$f$ & 目标函数 & 1.1 \\
+$\mathcal{X}$ & 可行域 & 1.1 \\
+$\nabla f$ & 梯度 & 3.1 \\
+$\nabla^2f$ & Hessian & 4.1 \\
+$\kappa$ & 条件数 & 4.2 \\
+$c,A,b$ & 线性规划数据 & 5.1 \\
+$y$ & 对偶变量 & 5.2 \\
+$L$ & 拉格朗日函数 & 7.1 \\
+$\lambda,\mu$ & 乘子 & 7.1 \\
+$\alpha$ & 步长/学习率 & 6.1 \\
+$g_k$ & 随机梯度 & 16.1 \\
+$m_k,v_k$ & Adam 矩估计 & 16.2 \\
+$\mu$ & 障碍参数 & 14.1 \\
+$X$ & 半定矩阵变量 & 18.2 \\
+$p$ & 协态 & 17.2 \\
+$H$ & 哈密顿函数 & 17.2 \\
+$V$ & 值函数 & 17.3 \\
+$f^*$ & 共轭函数 & 12.1 \\
+$\partial f$ & 次微分 & 12.2 \\
+$\eta$ & 对偶间隙/容忍度 & 8.3 \\
+$\epsilon$ & 精度 & 8.1 \\
+$\mathcal{O}$ & 复杂度记号 & 10.3 \\
+$\succeq$ & 半正定序 & 4.1 \\
+\bottomrule
+\end{longtable}
+
+% @appendix K
+\chapter{三个案例：把方法用到底}
+
+\section{航班恢复：从 LP 到整数}
+航班延误后，要重排飞机与机组。连续松弛给下界与影子价格，整数约束（飞机不可拆）用分支定界。实际系统把 LP 松弛、割平面与启发式结合，在分钟级给出可行计划；最优性让位于实时性。
+
+\section{训练一个分类器：SGD 的取舍}
+小数据集上全梯度+牛顿法可精确到高精度；大规模数据用 SGD/Adam，每步只看一个批量。学习率调度与批量大小决定收敛；验证集决定早停。训练损失下降到零不代表泛化，正则化与数据增强是另一本账。
+
+\section{Max-Cut：SDP 松弛的边界}
+Goemans–Williamson 用 SDP 给 0.878 近似；随机超平面舍入。SDP 解需要内点法，规模大时用近似求解或谱方法。松弛界不是实际误差：某些图接近界，某些远好；判断方法要看图结构与规模。

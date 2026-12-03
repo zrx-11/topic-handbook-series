@@ -1,0 +1,79 @@
+\chapter{内点法：Karmarkar 与多项式时间}
+
+内点法不走顶点，而是在可行域内部沿中心路径逼近最优。Karmarkar 1984 年的算法让线性规划进入多项式时间时代。
+
+本章讲中心路径、障碍函数与原始-对偶内点法；重点是「为什么内点法快」。
+
+\section{障碍函数与中心路径}
+
+对数障碍 $-\mu\sum\log(-g_i(x))$ 把不等式约束变成目标惩罚。$\mu\to0$ 时，障碍问题的解沿中心路径趋近最优。
+
+中心路径是「解析中心」的轨迹，内点法用牛顿法跟踪它。
+
+\section{原始-对偶内点法}
+
+同时更新原始变量与对偶变量，保持互补松弛的近似。每步解一个线性系统，迭代次数 $O(\sqrt n\log(1/\epsilon))$。
+
+路径跟踪法用预测-校正加速，实际迭代几十步。
+
+\section{复杂度与实现}
+
+内点法多项式时间，适合大规模稀疏问题；每步线性代数代价高，需要稀疏分解。
+
+热启动困难：问题稍变，中心路径变，内点法不如单纯形容易热启动。
+
+\begin{keypoint}
+\textbf{对数障碍把约束变成惩罚}。
+\textbf{中心路径连接障碍解与最优解}。
+\textbf{原始-对偶同时更新两套变量}。
+\textbf{迭代次数 $O(\sqrt n\log(1/\epsilon))$}。
+\textbf{内点法适合大规模稀疏，热启动难}。
+\end{keypoint}
+
+\section{算例：$\min x$ s.t. $x\ge1$ 的障碍路径}
+障碍问题 $\min x-\mu\log(x-1)$。一阶条件 $1-\mu/(x-1)=0$，解 $x=1+\mu$。
+
+$\mu\to0$ 时 $x\to1$。中心路径是 $x=1+\mu$，一条直线。
+
+\section{深入：内点法为什么快}
+单纯形沿边界走，最坏指数；内点法在内部走，每步用二阶信息，路径短。
+
+多项式时间保证是「最坏情形」；实际速度还看稀疏性与线性代数。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Karmarkar 1984 年提出投影尺度算法，证明线性规划多项式时间，并宣称实际快于单纯形。
+\item 1980s–90s，Renegar、Gonzaga、Nesterov–Nemirovski 发展路径跟踪与自 concordant 理论。
+\item 1990s，内点法进入商业求解器（CPLEX、Gurobi），成为大规模线性/凸优化的主力。
+\end{enumerate}
+
+\section{格局判断}
+内点法不是「取代单纯形」：小问题单纯形更快，需要顶点解时单纯形直接给；大规模稀疏凸问题内点法更强。判断用哪个，看规模、稀疏性与是否需要热启动。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}内点法总比单纯形快\quad \textbf{校正：}小问题/热启动场景单纯形更优。
+\item \textbf{误解：}内点法给顶点解\quad \textbf{校正：}它给内点近似，取顶点要额外步骤。
+\item \textbf{误解：}多项式时间就等于实际快\quad \textbf{校正：}常数与线性代数代价可能很大。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 对数障碍的作用？\\ \textit{提示：}把不等式约束变成目标惩罚。
+\item 中心路径是什么？\\ \textit{提示：}障碍问题解的轨迹。
+\item 内点法迭代复杂度？\\ \textit{提示：}$O(\sqrt n\log(1/\epsilon))$。
+\item 内点法的弱点？\\ \textit{提示：}热启动难，每步线性代数贵。
+\item Karmarkar 的年份？\\ \textit{提示：}1984。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+14.1障碍 & 5.2对偶 & 障碍方法与对偶结合。 \\
+14.2原始对偶 & 13.1KKT & 内点法解 KKT 系统。 \\
+14.3复杂度 & 10.3复杂度 & 内点法给多项式时间。 \\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -1,0 +1,69 @@
+\chapter{证明助手：Coq、Isabelle、Lean}
+
+证明助手不是一个软件，而是一族系统：共同点是「人写证明，机器检查」，差异在基础理论、自动化风格与工程生态。
+
+本章比较三家的取舍：Coq 的归纳构造演算、Isabelle 的 LCF 风格与高阶重写、Lean 的依赖类型与元编程。
+
+\section{Coq：归纳构造演算}
+
+Coq 的基础是归纳构造演算（CIC）：依赖类型、归纳类型、宇宙分层。证明用 tactic 写，生成证明项，内核检查。
+
+`Prop` 与 `Type` 分开：证明无关的命题在提取时被擦除。四色定理与 CompCert 都在 Coq 里做过。
+
+\section{Isabelle：LCF 与高阶重写}
+
+Isabelle 沿用 LCF 传统：ML 里的小内核生成定理，用户看到的是 Isar 结构化证明语言。
+
+它强在自动化：simp、auto、sledgehammer 把外部求解器的结果重建成内核可查的证明。
+
+\section{Lean：依赖类型与元编程}
+
+Lean 4 用依赖类型，编译器与 elaborator 可扩展，mathlib 是最大的形式化数学库之一。
+
+它把「写 tactic」变成写程序：元编程与证明在同一语言里，工程化程度高，但可信基包含较多实现。
+
+\begin{keypoint}
+\textbf{三家都是「人写、机检」}。
+\textbf{Coq 基于 CIC，Prop 可擦除}。
+\textbf{Isabelle 是 LCF 风格 + 强自动化}。
+\textbf{Lean 依赖类型 + 元编程 + mathlib}。
+\textbf{选型看基础、自动化与生态，不看排名}。
+\end{keypoint}
+
+\section{算例：同一个引理在三家的写法}
+Coq 用归纳 tactic 后接化简与自动；Isabelle 用 induct 后接 simp；Lean 用 induction 后接 simp。
+
+写法不同，内核做的事相同：构造证明项并类型检查。差异在自动化替你补多少步。
+
+\section{深入：可信基的差别}
+Coq 的内核小，但提取与编译器在外；Isabelle 的内核更小，自动化产物要重放；Lean 的内核用 C++ 实现，速度快但可信基更大。
+
+没有免费的选择：可信基越小，工程越慢；自动化越强，重建证明的代码越多。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}证明助手能自动证明一切\quad \textbf{校正：}它检查证明，自动化只补部分步骤。
+\item \textbf{误解：}三家基础理论相同\quad \textbf{校正：}CIC、LCF 风格、依赖类型元编程差别很大。
+\item \textbf{误解：}mathlib 已经覆盖全部本科数学\quad \textbf{校正：}覆盖很多，但仍有大量缺口。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item Coq 的基础理论是什么？\\ \textit{提示：}归纳构造演算。
+\item Isabelle 的证明语言叫什么？\\ \textit{提示：}Isar。
+\item Lean 的最大数学库？\\ \textit{提示：}mathlib。
+\item Prop 擦除发生在什么时候？\\ \textit{提示：}提取程序时。
+\item LCF 的核心思想？\\ \textit{提示：}小内核生成定理，外部只信内核。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+5.1Coq & 15.1CompCert & CompCert 是 Coq 工程。 \\
+5.2Isabelle & 14.1硬件 & Isabelle 常用于硬件与协议。 \\
+5.3Lean & 13.2mathlib & mathlib 推动形式化数学。 \\
+\bottomrule
+\end{tabular}
+\end{center}

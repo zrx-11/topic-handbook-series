@@ -1,0 +1,16 @@
+{
+  "slug": "bio-book",
+  "title": "生物学",
+  "subtitle": "",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 32,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 75,
+    "bookmarks": 212,
+    "cjk_chars": 26290
+  },
+  "src_hash": "b94a83822443dae0e5627499ea105059c9eb61b028245bd4e0cb93394d080452"
+}

@@ -1,0 +1,70 @@
+\chapter{1965：Cooley–Tukey 与 FFT}
+\markboth{第 4 章\quad 1965：Cooley–Tukey 与 FFT}{第 4 章\quad 1965：Cooley–Tukey 与 FFT}
+
+1965 年一篇九页论文把傅里叶变换的代价从 $O(n^2)$ 降到 $O(n\log n)$。信号处理、图像与数值求解同时被改写。
+
+\section{分治与旋转因子}
+
+利用旋转因子的周期性，把长度 $n$ 的变换拆成两个长度 $n/2$ 的变换，递归合并。代价递推 $T(n)=2T(n/2)+O(n)$，解得 $O(n\log n)$。
+
+\section{实际影响}
+
+$n=10^6$ 时，直接变换约 $10^{12}$ 次运算，FFT 约 $2\times10^7$，差五个量级。谱方法解偏微分方程、卷积网络、音频压缩都建立在此之上。
+
+\begin{keypoint}
+\kp{分治把平方变成 n log n}
+\textbf{旋转因子的周期性是拆分依据}，这是算法的全部技巧。
+\textbf{递推解得 O(n log n)}，比直接法快数个量级。
+\textbf{规模越大收益越大}，$n=10^6$ 时差五个量级。
+\textbf{频域方法因此可用}，谱方法与卷积都依赖它。
+\textbf{实现细节决定常数}，位反转与缓存直接影响性能。
+\end{keypoint}
+
+\section{算例：一次变换的耗时}
+
+$n=2^{20}$ 的单精度 FFT 在现代 CPU 上约 20 毫秒，直接变换估计需数小时。口径写明：单核、含位反转、不含输入输出。
+
+\section{深入：算法早于论文}
+
+Gauss 在 1805 年的手稿里已有类似分治，Runge 1903 年也给出过。Cooley–Tukey 的贡献是把它放进计算机时代的语境，并给出可实现的步骤。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1965 年。}Cooley 与 Tukey 在《Mathematics of Computation》发表论文。
+
+\noindent\textbf{二、1967 年。}FFT 进入信号处理教材，硬件实现随即出现。
+
+\noindent\textbf{三、1805 年。}Gauss 手稿含未发表的分治计算，1960 年代后被重新发现。
+
+\section{格局判断}
+
+本书判断：FFT 是「算法改变学科」的典型：同一个数学对象，代价降五个量级后，整个工程领域重新组织。代价是它把注意力引向频域，时域局部性反而常被忽略。
+
+\noindent\textbf{一、「FFT 是近似算法」。}它在浮点下精确到舍入。
+
+\noindent\textbf{二、「Cooley 与 Tukey 首创」。}Gauss 早有类似思想。
+
+\noindent\textbf{三、「FFT 只用于信号处理」。}谱方法与整数乘法都用它。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出 FFT 的递推式并求解。
+  \item 估算 $n=10^6$ 时两种方法的运算量比。
+  \item 解释位反转的作用。
+  \item 说明旋转因子的周期性。
+  \item 举一个非信号领域的 FFT 应用。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+4.1分治与旋转因子 & 部一 6.1多项式插值 & 多项式求值的结构 \\
+4.2实际影响 & 部一 7.1求积公式 & 快速变换的另一用途 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

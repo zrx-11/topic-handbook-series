@@ -1,0 +1,80 @@
+\chapter{1970s–80s：数据流分析与优化理论}
+\markboth{第 7 章\quad 1970s–80s：数据流分析与优化理论}{第 7 章\quad 1970s–80s：数据流分析与优化理论}
+
+优化从零散技巧变成系统方法，靠的是一套统一的分析框架：把「程序在某点的信息」写成格上的不动点问题。
+
+\section{数据流框架}
+
+\textbf{数据流分析}（data flow analysis）在流图上迭代传播信息，直到不动点。到达定值、活跃变量、可用表达式是三个典型问题。
+
+格的单调性与有限高度保证迭代终止，这是框架可靠的根本。
+
+\section{分析精度与代价}
+
+\textbf{流敏感}分析区分语句顺序，\textbf{流不敏感}只按图结构；精度与代价此消彼长。
+
+1980 年代的工作把这套框架系统化，Kildall 1973 年的论文给出统一表述。
+
+\section{SSA 的接续}
+
+1991 年 Cytron 等人给出 SSA 的构造算法，把数据流分析的结果固化成显式边，此后成为主流 IR。
+
+\begin{keypoint}
+\kp{数据流分析给优化统一框架}
+\textbf{在流图上迭代到不动点}，这是分析的基本形态。
+\textbf{格与单调性保证终止}，有限高度是前提。
+\textbf{流敏感与流不敏感是精度刻度}，代价随之变化。
+\textbf{Kildall 给出统一表述}，1973 年的框架论文。
+\textbf{SSA 把分析结果固化}，1991 年构造算法。
+\end{keypoint}
+
+\section{算例：一次定值到达分析}
+
+一个含 200 个基本块、1000 条语句的函数，迭代约 5 轮收敛，每轮 $10^3$ 次集合运算，总计 $5\times10^3$ 次，耗时可忽略。
+
+\section{深入：精度的收益递减}
+
+从流不敏感升到流敏感，精度提升明显；再往路径敏感走，状态数指数增长，收益却有限。多数编译器停在流敏感加少量路径特化。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1973 年。}Kildall《A Unified Approach to Global Program Optimization》给出格框架。
+
+\noindent\textbf{二、1976 年。}Kam 与 Ullman 分析数据流问题的复杂度。
+
+\noindent\textbf{三、1991 年。}Cytron 等给出 SSA 构造与 φ 插入算法。
+
+\section{格局判断}
+
+本书判断：数据流框架把优化从「技巧集」变成「可按精度与代价调参的体系」，这是编译理论最实在的成果。代价是框架只覆盖保守近似，激进优化仍需专门的正确性论证。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「数据流分析已经过时」。}SSA 与指针分析都建立在它之上。
+
+\noindent\textbf{二、「精度越高越好」。}代价指数增长。
+
+\noindent\textbf{三、「框架保证优化正确」。}它只保证分析收敛。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出到达定值的传递函数。
+  \item 说明格的高度为何保证终止。
+  \item 比较流敏感与流不敏感。
+  \item 解释 SSA 与数据流的关系。
+  \item 举一个路径敏感分析的代价。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+7.1数据流框架 & 部一 7.2数据流分析 & 不动点迭代 \ \\
+7.3SSA 的接续 & 部一 6.2SSA 形式 & φ 函数 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

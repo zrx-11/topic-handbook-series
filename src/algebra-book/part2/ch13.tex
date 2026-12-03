@@ -1,0 +1,79 @@
+\chapter{模与同调：正合列、Ext/Tor}
+
+同调代数把「核与像的差」变成可计算的不变量。正合列记录结构，Ext 与 Tor 记录「差多少」。
+
+本章讲正合列、投射/内射模与导出函子。目标是能读懂一条长正合列，并知道每一项在算什么。
+
+\section{正合列}
+
+序列 $\cdots\to M_{i+1}\xrightarrow{f}M_i\xrightarrow{g}M_{i-1}\to\cdots$ 正合，指每处 $\ker g=\mathrm{im}\,f$。短正合列 $0\to A\to B\to C\to0$ 是基本单元。
+
+正合列把「核」「像」「商」串成一条链；分裂短正合列对应直和分解。
+
+\section{投射模与内射模}
+
+投射模让 Hom 函子保持满射：任何到 $M$ 的满射都能被提升。自由模投射，投射模是自由模的直和项。
+
+内射模让 Hom 函子保持单射，是投射的对偶。$\mathbb{Q}/\mathbb{Z}$ 是 $\mathbb{Z}$-内射模。
+
+\section{Ext 与 Tor}
+
+Ext$^n$ 是 Hom 的右导出函子，衡量「提升失败」；Tor$_n$ 是张量积的左导出函子，衡量「张量不左正合」。
+
+对 $\mathbb{Z}$-模，Tor$_1(\mathbb{Z}/m,\mathbb{Z}/n)=\mathbb{Z}/\gcd(m,n)$；Ext$^1(\mathbb{Z}/m,\mathbb{Z}/n)=\mathbb{Z}/\gcd(m,n)$。
+
+\begin{keypoint}
+\textbf{正合 = 核等于像}。
+\textbf{短正合列分裂等价于直和}。
+\textbf{投射模让 Hom 保满射}。
+\textbf{Ext 衡量提升失败，Tor 衡量张量不正合}。
+\textbf{$\mathbb{Z}$-模的 Ext/Tor 可用 gcd 计算}。
+\end{keypoint}
+
+\section{算例：$0\to\mathbb{Z}\xrightarrow{2}\mathbb{Z}\to\mathbb{Z}/2\to0$}
+乘以 $2$ 的像为偶数，核为 $0$；商为 $\mathbb{Z}/2$。序列正合。
+
+它不分裂：若 $\mathbb{Z}\cong2\mathbb{Z}\oplus\mathbb{Z}/2$，右边有挠元，左边没有。Ext$^1(\mathbb{Z}/2,\mathbb{Z})=\mathbb{Z}/2$ 正是这个失败的度量。
+
+\section{深入：导出函子的代价}
+要定义 Ext/Tor，先取投射消解或内射消解；不同消解给出同构的结果，但要证明「消解无关」。这一步用比较定理，是 Hom 代数最技术性的部分。
+
+计算上，Ext/Tor 可能很难；但对 $\mathbb{Z}$-模与域上模，有简单的消解，代价可控。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Eilenberg–MacLane 1942 年引入范畴与函子的语言，为同调代数奠基；Ext 与 Tor 的名字在 1940 年代后期固定。
+\item Cartan–Eilenberg 1956 年《同调代数》系统化导出函子；这本书把「正合列」变成标准工具。
+\item Grothendieck 1957 年用 Abel 范畴重写同调代数，为代数几何的上同调铺路。
+\end{enumerate}
+
+\section{格局判断}
+同调代数的力量在「把结构问题变成不变量」。代价是抽象层次高，初学者容易只记长正合列而不知道在算什么。判断一个同调计算是否有用，要看它是否回答了一个具体的扩张或障碍问题。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}正合列就是每项都同构\quad \textbf{校正：}正合只要求核等于像，中间项可以很大。
+\item \textbf{误解：}投射模就是自由模\quad \textbf{校正：}投射是自由模的直和项；$\mathbb{Z}/2$ 作为 $\mathbb{Z}/6$-模投射但不自由。
+\item \textbf{误解：}Ext 总是零\quad \textbf{校正：}Ext$^1$ 为零当且仅当短正合列分裂；一般不零。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 判断 $0\to\mathbb{Z}\xrightarrow{2}\mathbb{Z}\to\mathbb{Z}/2\to0$ 是否分裂。\\ \textit{提示：}不分裂，Ext$^1=\mathbb{Z}/2$。
+\item 计算 Tor$_1(\mathbb{Z}/4,\mathbb{Z}/6)$。\\ \textit{提示：}$\mathbb{Z}/\gcd(4,6)=\mathbb{Z}/2$。
+\item 自由模是否投射？\\ \textit{提示：}是。
+\item 短正合列分裂的等价条件是什么？\\ \textit{提示：}中间项同构于两端直和。
+\item Ext$^1(\mathbb{Z}/3,\mathbb{Z})$ 是多少？\\ \textit{提示：}$\mathbb{Z}/3$。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+13.1正合列 & 3.3同态定理 & 同态基本定理是最短的短正合列。 \\
+13.2投射 & 5.3自由模 & 自由模是投射模的原型。 \\
+13.3Ext & 14.3层上同调 & 层上同调是 Ext 的几何版本。 \\
+\bottomrule
+\end{tabular}
+\end{center}

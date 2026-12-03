@@ -1,0 +1,90 @@
+\chapter{因果：潜在结果与随机化}
+\markboth{第 9 章\quad 因果}{第 9 章\quad 因果}
+
+「吃药的人活得久」不是因果结论：吃药的人可能本来就更注意健康。因果推断要回答的是「同一个人，吃药与不吃药，结果差多少」——而一个人只能经历其中一种。全部方法都在处理这个看不见的反事实。
+
+\section{潜在结果}
+
+\textbf{潜在结果}（potential outcomes）是指每个单位在两个处理水平下各自的结果 $Y_i(1)$ 与 $Y_i(0)$，实际观测到的只是其中一个。\textbf{个体处理效应}（individual treatment effect）是指 $Y_i(1)-Y_i(0)$，永远不可直接观测。
+
+\textbf{平均处理效应}（average treatment effect, ATE）是指 $\E[Y(1)-Y(0)]$，可在群体层面识别。Neyman 在 1923 年的论文里给出这一框架，Rubin 在 1974 年把它系统化，故常称 Neyman–Rubin 模型。
+
+\section{随机化与识别}
+
+\textbf{识别}（identification）是指用可观测的分布唯一确定目标量。随机化使处理分配与潜在结果独立，于是
+\[
+\E[Y\mid T=1]-\E[Y\mid T=0]=\E[Y(1)-Y(0)],
+\]
+差值即 ATE。这是随机化最重要的性质：它不保证两组「一样」，只保证期望上无系统差异。
+
+观测数据里，处理分配常与协变量相关。\textbf{倾向得分}（propensity score）是指给定协变量后接受处理的概率，Rosenbaum 与 Rubin 在 1983 年证明：按倾向得分分层或匹配，可使处理组与对照组在协变量上平衡。
+
+\section{结构模型与 do 算子}
+
+\textbf{结构因果模型}（structural causal model）是指用一组带方向的函数与噪声描述变量如何生成。Judea Pearl 在 1995 年用有向图与 do 算子表述干预：$P(Y\mid do(T=t))$ 表示「强制设定 T=t」后的分布，与条件概率 $P(Y\mid T=t)$ 不同。
+
+图的作用是把识别假设画出来：后门路径需要阻断，前门路径可以绕行。图画错，识别就错，估计量再精细也无效。
+
+\begin{keypoint}
+\kp{因果的困难在识别，不在估计}
+\textbf{个体处理效应永不可观测}，只能谈群体平均。
+\textbf{随机化使分配与潜在结果独立}，差值即平均处理效应。
+\textbf{倾向得分把高维协变量压成一维}，平衡后才可比。
+\textbf{do 算子与条件概率不同}，干预改变生成机制。
+\textbf{识别假设必须写在图里}，图画错估计再精也无效。
+\end{keypoint}
+
+\section{算例：四个人的小样本}
+
+四个人，处理组两人观测结果 10 与 12，对照组两人 8 与 9。差值估计为 $(10+12)/2-(8+9)/2=2.5$。
+
+这 2.5 只有在「分配与潜在结果无关」时才等于 ATE。若身体较好的人更可能被分到处理组，差值会把「本来就好」算成「处理有效」。四个人的样本无法检验这一点，只能靠设计（随机化）或假设（无未观测混杂）。
+
+\section{深入：未观测混杂与工具变量}
+
+倾向得分只能平衡可观测变量。未观测混杂存在时，匹配与回归都无法修正，需要额外结构：\textbf{工具变量}（instrumental variable）是指只通过处理影响结果、且与未观测混杂无关的变量；\textbf{断点回归}（regression discontinuity）利用分配规则在阈值处的跳跃。
+
+两种方法都依赖强假设，且假设不可用数据检验。报告必须写明假设，并做敏感性分析——例如「混杂需要多强才能推翻结论」。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、Neyman 1923 的论文。}《On the application of probability theory to agricultural experiments: essay on principles》，波兰语发表于《Roczniki Nauk Rolniczych》，1990 年才有英文节译，长期未被阅读。
+
+\noindent\textbf{二、Rubin 1974 的表述。}《Estimating causal effects of treatments in randomized and nonrandomized studies》，载《Journal of Educational Psychology》66 卷，明确把因果效应写成潜在结果的比较。
+
+\noindent\textbf{三、1983 年的倾向得分。}Rosenbaum 与 Rubin 的《The central role of the propensity score in observational studies for causal effects》，载《Biometrika》70 卷。
+
+\section{格局判断}
+
+本书判断：因果推断在 1990 年代后成为独立领域，不是因为有了新估计量，而是因为「识别」被写成可讨论的假设——图、潜在结果、设计，三种语言都指向同一件事：你凭什么把相关当因果。代价是方法门槛上升，读者必须读懂假设才能判断结论。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「随机化保证两组完全相同」。}只保证期望平衡；有限样本仍有波动，基线表要检查。
+
+\noindent\textbf{二、「控制更多变量就更像因果」。}控制变量可能引入新偏（对撞变量），也会放大测量误差。
+
+\noindent\textbf{三、「有显著效应就是因果」。}显著性不解决识别；观测研究里的显著差异仍可能是混杂。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出 ATE 的定义，并说明为什么个体效应不可识别。
+  \item 用四个人的数据算差值估计，指出它等于 ATE 所需的条件。
+  \item 解释倾向得分的平衡性质，说明为什么按得分分层可以替代高维匹配。
+  \item 画一个后门路径的例子，说明如何用协变量阻断。
+  \item 工具变量需要哪两个假设？各举一个可能违反的场景。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+9.1潜在结果 & 部一 4.1四条性质 & 估计量与参数的区别 \\
+9.2随机化与识别 & 部一 6.2显著性水平与两类错误 & 设计阶段的错误率 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

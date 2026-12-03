@@ -1,0 +1,19 @@
+{
+  "slug": "formal-book",
+  "title": "形式化验证",
+  "subtitle": "",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 29,
+  "parts": 2,
+  "deps": [
+    "combgraph-book",
+    "logic-book"
+  ],
+  "metrics": {
+    "pages": 67,
+    "bookmarks": 200,
+    "cjk_chars": 19307
+  },
+  "src_hash": "ffe38f39053bd84e507b972beb1c19037b1c5d6fc9163de1ed7e1a27a09a2443"
+}

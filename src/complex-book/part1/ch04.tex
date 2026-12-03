@@ -1,0 +1,63 @@
+\chapter{P 与 NP：可验证与可求解}
+\markboth{第 4 章\quad P 与 NP}{第 4 章\quad P 与 NP}
+
+有一类问题，答案一旦给出就很容易检查：数独填好一眼能验，但从头填很难。P 与 NP 就是把「容易解」与「容易验」分开的两个类。
+
+\section{两个类的定义}
+
+\textbf{P}（polynomial time）是指存在多项式时间算法判定的问题类。\textbf{NP}（nondeterministic polynomial time）是指存在多项式时间验证器的问题类：给定候选解，能在多项式时间内验证其正确。
+
+等价说法：NP 是「能被非确定图灵机在多项式时间内接受」的问题类。两种定义等价，前者更好用。
+
+\section{P 与 NP 的关系}
+
+$P\subseteq NP$ 显然：能解就能验。是否 $P=NP$ 未知，这是千禧年七问题之一（2000 年，悬赏一百万美元）。
+
+多数人相信 $P\ne NP$，理由是若相等，则密码学、优化、定理证明的难度结构都会崩塌。这是信念，不是证明。
+
+\section{coNP 与中间地带}
+
+\textbf{coNP}（complement of NP）是指其补问题属于 NP 的类。若 $P=NP$，则 $NP=coNP$；反之未知。
+
+若 $P\ne NP$，NP 中仍有不属于 P 也不属于 NPC（完全）的问题候选，如整数分解与图同构，被称为中间问题。
+
+\begin{keypoint}
+\kp{容易解与容易验是两道门}
+\textbf{P 是多项式时间可判定}，NP 是多项式时间可验证。
+\textbf{能解就能验}，故 $P\subseteq NP$。
+\textbf{是否相等未知}，属千禧年问题。
+\textbf{coNP 是补类}，$NP=coNP$ 与 $P=NP$ 相关但不等价。
+\textbf{中间问题存在候选}，整数分解与图同构是例子。
+\end{keypoint}
+
+\section{算例：数独的规模}
+
+9×9 数独有 $6.67\times10^{21}$ 种填法，穷举不可行；但给定一个填法，验证只需 27 组约束检查，约 $10^2$ 次操作。
+
+这就是 NP 的直观含义：搜索空间巨大，验证极快。口径写明：标准 9×9、行列宫各 9 格。
+
+\section{深入：非确定性的含义}
+
+非确定图灵机每步可「猜」一个分支，只要有一条路径接受即接受。它不是真实机器，是定义工具：把「存在一个解」写成「存在一条接受路径」。
+
+这一抽象使 NP 的定义不依赖搜索策略，也让归约成为可能。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「NP 就是不可解」。}NP 问题都可解，只是可能很慢。
+
+\noindent\textbf{二、「NP 就是非多项式」。}N 指非确定，不是「不」。
+
+\noindent\textbf{三、「P=NP 已被证明不可能」。}仍是开放问题。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 用验证器定义写出 NP 的形式化表述。
+  \item 说明为什么 $P\subseteq NP$。
+  \item 举一个 coNP 问题，说明其补问题。
+  \item 估算 9×9 数独的搜索空间与验证代价。
+  \item 讨论 $P=NP$ 对密码学的后果。
+\end{enumerate}
+
+\needspace{15\baselineskip}

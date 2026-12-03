@@ -1,0 +1,69 @@
+\chapter{无约束下降法}
+
+无约束优化只问「往哪走、走多远」。梯度下降、牛顿法、拟牛顿法，差别在方向与步长。
+
+本章讲三类方法的结构与代价。核心不是公式，而是「什么条件下收敛、收敛多快」。
+
+\section{梯度下降}
+
+$x_{k+1}=x_k-\alpha_k\nabla f(x_k)$。步长固定时，光滑强凸下线性收敛，收敛率依赖条件数。
+
+步长太大发散，太小慢。回溯线搜索用 Armijo 条件自适应步长。
+
+\section{牛顿法与拟牛顿}
+
+牛顿法用 $x_{k+1}=x_k-[\nabla^2f(x_k)]^{-1}\nabla f(x_k)$，局部二次收敛。每步解线性系统，代价 $O(n^3)$。
+
+拟牛顿法（BFGS、L-BFGS）用低秩矩阵近似 Hessian，代价 $O(n^2)$ 或 $O(n)$，超线性收敛。
+
+\section{收敛与停止}
+
+停止准则：梯度范数、步长、函数下降量。单一准则可能误停；组合准则更稳。
+
+非凸问题只保证收敛到稳定点；凸问题才保证全局最优。
+
+\begin{keypoint}
+\textbf{梯度下降：方向对，步长决定成败}。
+\textbf{牛顿法局部二次收敛，每步解线性系统}。
+\textbf{拟牛顿用低秩近似换代价}。
+\textbf{线搜索保证下降与步长合理}。
+\textbf{非凸只保证稳定点，不保证全局}。
+\end{keypoint}
+
+\section{算例：二次函数上的三种方法}
+$f(x)=\frac12x^\top Ax-b^\top x$，$A=\mathrm{diag}(1,100)$。梯度下降在窄方向步长受限，条件数 $100$ 导致震荡。
+
+牛顿法一步到位；L-BFGS 几步收敛。条件数越大，差别越明显。
+
+\section{深入：收敛率的含义}
+线性收敛指误差每步乘一个小于 $1$ 的常数；二次收敛指误差平方级下降。它们都是局部速率，不说明全局步数。
+
+条件数把「局部速率」与「实际问题规模」连起来：条件数 $10^6$ 时，梯度下降可能需要百万步。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}梯度下降总收敛\quad \textbf{校正：}步长过大或函数无下界时会发散。
+\item \textbf{误解：}牛顿法总比梯度快\quad \textbf{校正：}每步代价高，远离最优时可能不收敛。
+\item \textbf{误解：}停止准则越严越好\quad \textbf{校正：}过严会被数值噪声卡住，浪费计算。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 梯度下降的更新式？\\ \textit{提示：}$x_{k+1}=x_k-\alpha\nabla f$。
+\item 牛顿法为什么二次收敛？\\ \textit{提示：}在最优附近泰勒展开，误差平方。
+\item L-BFGS 的优点？\\ \textit{提示：}低内存近似 Hessian。
+\item Armijo 条件的作用？\\ \textit{提示：}保证充分下降。
+\item 非凸梯度下降收敛到什么？\\ \textit{提示：}稳定点。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+6.1梯度下降 & 16.1随机梯度 & 随机梯度是梯度下降的采样版本。 \\
+6.2牛顿法 & 4.2条件数 & 条件数解释牛顿法的优势。 \\
+6.3停止 & 8.1精度 & 停止准则与数值精度相互制约。 \\
+\bottomrule
+\end{tabular}
+\end{center}

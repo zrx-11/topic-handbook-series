@@ -1,0 +1,78 @@
+\chapter{2000s：LLVM 与模块化基础设施}
+\markboth{第 10 章\quad 2000s：LLVM 与模块化基础设施}{第 10 章\quad 2000s：LLVM 与模块化基础设施}
+
+LLVM 把编译器拆成可复用的库：IR、优化、后端各自独立，语言前端只负责下降到 IR。编译器从此可以拼装。
+
+\section{库化的编译器}
+
+LLVM IR 是带类型的 SSA 形式，文本与二进制两种表示。优化 pass 以 IR 为接口，前后端可自由组合。
+
+这把「一个编译器」变成「一套组件」，Clang、Rust、Swift 都建在其上。
+
+\section{JIT 与静态的统一}
+
+同一套 IR 既可用于提前编译，也可用于即时编译，差异只在代码生成时机。架构统一降低了维护成本。
+
+\section{许可与生态}
+
+宽松许可促成了广泛采用，也引发了「谁维护」的问题。基础设施的中立性因此成为工程议题。
+
+\begin{keypoint}
+\kp{编译器变成可拼装的库}
+\textbf{LLVM IR 是带类型的 SSA}，文本与二进制双表示。
+\textbf{优化以 IR 为接口}，前后端可自由组合。
+\textbf{同一 IR 支持 AOT 与 JIT}，差异只在时机。
+\textbf{库化降低重复劳动}，新语言只需写前端。
+\textbf{许可影响生态}，中立性成为议题。
+\end{keypoint}
+
+\section{算例：一个新语言前端的规模}
+
+一个中等规模语言的前端约 5 万行，复用 LLVM 后端与优化；若自建后端，同等功能约 20 万行。工作量差四倍。
+
+\section{深入：IR 的稳定性代价}
+
+IR 成为公共接口后，改动要兼顾所有使用者，演进变慢。MLIR 的出现部分是对这一僵化的回应：用可扩展的多层 IR 替代单一 IR。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、2000 年。}Lattner 在伊利诺伊大学开始 LLVM 项目。
+
+\noindent\textbf{二、2003 年。}LLVM 1.0 发布，采用类 BSD 许可。
+
+\noindent\textbf{三、2010s。}Clang、Rust、Swift 相继采用，成为事实标准。
+
+\section{格局判断}
+
+本书判断：LLVM 的意义不在某个优化更强，而在把编译器变成可组合的基础设施。这让新语言的成本从「造一台编译器」降到「写一个前端」。代价是所有人共用一套抽象，抽象之外的特性很难表达。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「LLVM 是一个编译器」。}它是一套库与 IR。
+
+\noindent\textbf{二、「复用后端没有代价」。}抽象不匹配时成本很高。
+
+\noindent\textbf{三、「IR 越稳定越好」。}稳定与演进存在张力。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说明 LLVM IR 的两个特征。
+  \item 解释 pass 的接口形式。
+  \item 比较 AOT 与 JIT 在同一 IR 上的差别。
+  \item 讨论库化的收益与代价。
+  \item 举一个抽象不匹配的例子。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+10.1库化的编译器 & 部一 6.2SSA 形式 & IR 的形态 \ \\
+10.2JIT 与静态的统一 & 部一 1.3编译器与解释器 & 执行时机 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

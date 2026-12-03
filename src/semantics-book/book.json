@@ -1,0 +1,16 @@
+{
+  "slug": "semantics-book",
+  "title": "语义学",
+  "subtitle": "",
+  "category": "语言与符号",
+  "group": "new",
+  "chapters": 32,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 85,
+    "bookmarks": 212,
+    "cjk_chars": 31647
+  },
+  "src_hash": "b990913e2326a243319a75b41460e2c2ed7302c7fc0c86dc18b639246b9e3480"
+}

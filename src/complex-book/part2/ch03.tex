@@ -1,0 +1,79 @@
+\chapter{1971：Cook 与 Karp}
+\markboth{第 3 章\quad 1971：Cook 与 Karp}{第 3 章\quad 1971：Cook 与 Karp}
+
+1971 年，Cook 在一个会议上给出结论：SAT 是 NP 中最难的问题。次年 Karp 把这句话变成 21 个具体例子。两次发表相隔一年，把复杂性理论从定义推到了版图。
+
+\section{Cook 的编码}
+
+证明的核心是把非确定图灵机的 $T$ 步计算写成一个布尔公式：每个时刻的纸带内容、读写头位置、状态各用一组变量表示，转移规则写成子句。公式可满足当且仅当机器接受。
+
+规模是 $O(T^2)$ 个变量、$O(T^3)$ 个子句，都是多项式，故归约有效。
+
+\section{Karp 的扩张}
+
+Karp 从 SAT 出发，逐个构造到团、顶点覆盖、哈密顿回路、划分等问题的归约。每一步只需保答案且多项式，链条就此铺开。
+
+这确立了「证明一个问题难」的标准动作：找到已知 NPC 问题，构造归约。
+
+\section{完全性的意义}
+
+完全问题是一类中的「代表」：它的算法就是全类的算法，它的下界就是全类的下界。寻找代表比逐个研究省力，这是理论经济学的胜利。
+
+\begin{keypoint}
+\kp{完全性给了一个代表}
+\textbf{SAT 是第一个完全问题}，由 Cook 与 Levin 独立得到。
+\textbf{编码整段计算是核心}，纸带、读写头、状态都要变量化。
+\textbf{公式规模是多项式的}，变量 $O(T^2)$，子句 $O(T^3)$。
+\textbf{归约链条逐个铺开}，Karp 从 SAT 推到 21 个问题。
+\textbf{代表问题决定全类}，有算法或下界都可传递。
+\end{keypoint}
+
+\section{算例：三步计算的公式规模}
+
+取 $T=100$、纸带宽度 100、状态数 10、字母表 2。变量数约 $100\times100\times2=2\times10^4$，子句数按转移约束约 $10^6$ 量级。编码后公式可写入几兆字节，验证一次赋值是线性的。
+
+\section{深入：Levin 的独立发现}
+
+Levin 1960 年代在苏联已得到同样结论，1973 年才发表。两边的表述不同：Cook 用公式，Levin 用「最优搜索问题」。独立发现说明结论不依赖具体编码。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1971 年 5 月。}Cook 在 ACM 计算理论研讨会（STOC）报告《The Complexity of Theorem-Proving Procedures》。
+
+\noindent\textbf{二、1972 年。}Karp 在《Complexity of Computer Computations》文集发表《Reducibility Among Combinatorial Problems》，列 21 个问题。
+
+\noindent\textbf{三、Levin 的 1973 年。}Levin《Universal Sequential Search Problems》英译发表于《Problems of Information Transmission》。
+
+\section{格局判断}
+
+本书判断：Cook–Levin 的价值不在 SAT 本身，而在给出「锚点」这一制度。有了锚点，难度可以搬运，理论从个案研究变成网络。代价是网络越密，越难看出单个问题的特殊结构。
+
+\noindent\textbf{一、「SAT 只是逻辑问题」。}它是所有 NP 问题的编码目标。
+
+\noindent\textbf{二、「完全问题都一样难」。}归约只保多项式，常数与结构差异巨大。
+
+\noindent\textbf{三、「有归约就不必研究原问题」。}特殊结构常带来实用算法。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出 Cook 编码的三类变量。
+  \item 估算 T=100 时公式的规模。
+  \item 说明 Karp 归约链的第一步。
+  \item 解释完全问题为何是代表。
+  \item 比较 Cook 与 Levin 的表述差异。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+3.1Cook 的编码 & 部一 2.1图灵机 & 计算过程的编码 \\
+3.2Karp 的扩张 & 部一 5.1多项式归约 & 归约的构造 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}
+

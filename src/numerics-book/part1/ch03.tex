@@ -1,0 +1,53 @@
+\chapter{线性方程组：LU 与迭代}
+\markboth{第 3 章\quad 线性方程组：LU 与迭代}{第 3 章\quad 线性方程组：LU 与迭代}
+
+解 $Ax=b$ 有两条路：把矩阵分解掉，或一步步逼近。前者适合中小规模，后者适合稀疏与大规模。
+
+\section{直接法}
+
+\textbf{LU 分解}（LU factorization）是指把 $A$ 写成下三角与上三角之积，再前代与回代。带主元交换的版本（PLU）是标准实现。
+
+代价约 $2n^3/3$ 次浮点运算，$n=10^4$ 时约 $6.7\times10^{11}$，单核需数分钟。
+
+\section{迭代法}
+
+\textbf{迭代法}（iterative method）是指从一个初值出发，每步用矩阵向量乘逼近解。Jacobi、Gauss–Seidel 与共轭梯度是代表。
+
+共轭梯度（CG）对对称正定矩阵在 $n$ 步内精确收敛，实际按条件数的平方根收敛。
+
+\begin{keypoint}
+\kp{分解与迭代各管一段}
+\textbf{LU 代价约 2n³/3 次运算}，中小规模首选。
+\textbf{主元交换保证稳定}，否则小主元放大误差。
+\textbf{迭代法每步只需矩阵向量乘}，适合稀疏矩阵。
+\textbf{CG 按条件数平方根收敛}，κ 大则慢。
+\textbf{预条件改变收敛速度}，是工程关键。
+\end{keypoint}
+
+\section{算例：CG 的迭代次数}
+
+取一维 Poisson 矩阵 $n=10^4$，条件数约 $4n^2/\pi^2\approx4\times10^7$，CG 迭代次数约 $\sqrt\kappa/2\approx10^3$；加不完全 Cholesky 预条件后降到约 $10^2$。
+
+\section{深入：稀疏性}
+
+有限元与网络问题产生的矩阵非零元只有 $O(n)$ 个，稠密分解会填出 $O(n^2)$ 个非零元。稀疏直接法（如 Cholesky 的消去树）与迭代法的选择，取决于填充与条件数。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「直接法总是更准」。}稠密分解在病态时同样失效。
+
+\noindent\textbf{二、「迭代法不精确」。}可按残差判据控制精度。
+
+\noindent\textbf{三、「矩阵越大越该用直接法」。}稀疏大矩阵通常相反。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出 LU 分解的运算量。
+  \item 说明主元交换的必要性。
+  \item 估算 CG 在 κ=1e8 时的迭代次数。
+  \item 比较直接法与迭代法的适用规模。
+  \item 解释预条件的作用。
+\end{enumerate}
+
+\needspace{15\baselineskip}

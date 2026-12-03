@@ -1,0 +1,173 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表：本册用到的词}
+
+\begin{longtable}{@{}p{3.35cm}p{9.55cm}@{}}\toprule
+\theadrow 术语 & 一句定义 \\ \midrule\endhead
+优化 & 在可行选择中按目标找最好。 \\
+可行域 & 满足全部约束的点集。 \\
+目标函数 & 把方案映射为可比较数值的函数。 \\
+局部最优 & 邻域内没有更好的可行点。 \\
+全局最优 & 整个可行域内最好的点。 \\
+凸集 & 两点连线仍在集合内。 \\
+凸函数 & 图像在弦下方，$f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$。 \\
+拟凸 & 下水平集为凸集，函数本身可非凸。 \\
+梯度 & 偏导组成的向量，指向最速上升。 \\
+方向导数 & $\nabla f(x)^\top v$，沿 $v$ 的瞬时变化率。 \\
+次梯度 & 凸函数不可微点的广义斜率。 \\
+Hessian & 二阶偏导矩阵，描述曲率。 \\
+正定 & 二次型恒正，所有特征值为正。 \\
+条件数 & 最大与最小特征值之比，衡量椭球扁度。 \\
+线性规划 & 目标与约束都线性的优化。 \\
+标准形 & 等式约束 + 非负变量的线性规划形式。 \\
+顶点 & 多面体的极点，对应基可行解。 \\
+单纯形法 & 沿顶点边移动的线性规划算法。 \\
+对偶问题 & 把约束吸收进目标的伴随优化。 \\
+弱对偶 & 对偶可行值不超过原可行值。 \\
+强对偶 & 原问题与对偶问题最优值相等。 \\
+互补松弛 & 原变量与对偶松弛不能同时为正。 \\
+影子价格 & 约束右端的边际价值，即对偶变量。 \\
+拉格朗日函数 & $f+\sum\lambda g+\sum\mu h$。 \\
+KKT 条件 & 平稳、原始/对偶可行、互补松弛。 \\
+约束品性 & 保证 KKT 必要的正则条件。 \\
+Slater 条件 & 凸问题存在严格可行内点。 \\
+LICQ & 紧约束梯度线性无关。 \\
+梯度下降 & 沿负梯度更新。 \\
+牛顿法 & 用 Hessian 逆校正方向。 \\
+拟牛顿 & 低秩近似 Hessian 的方法。 \\
+线搜索 & 选择步长以保证下降。 \\
+Armijo 条件 & 充分下降的步长判据。 \\
+收敛率 & 误差每步下降的速度。 \\
+随机梯度 & 用无偏样本梯度替代全梯度。 \\
+动量 & 累积历史梯度以平滑更新。 \\
+Adam & 按坐标自适应步长的一阶方法。 \\
+在线学习 & 每步预测后见损失的序列决策。 \\
+regret & 累计损失与最优固定点之差。 \\
+整数规划 & 变量取整数的优化。 \\
+LP 松弛 & 去掉整数约束得到的线性规划。 \\
+分支定界 & 用界剪枝的整数规划搜索。 \\
+割平面 & 切掉分数解、保留整数解的有效不等式。 \\
+内点法 & 在可行域内部沿中心路径逼近最优。 \\
+中心路径 & 障碍问题最优解的轨迹。 \\
+对数障碍 & 把不等式约束变成目标惩罚。 \\
+半定规划 & 在半正定锥上的凸优化。 \\
+凸松弛 & 把非凸可行域放大成凸集。 \\
+近似比 & 近似解与最优解的最坏比值。 \\
+随机舍入 & 把松弛解随机化为可行解。 \\
+变分法 & 在函数空间求极值。 \\
+Euler–Lagrange 方程 & 变分问题的驻点条件。 \\
+庞特里亚金极大值原理 & 控制约束下的逐点最优条件。 \\
+协态 & 动态约束的乘子。 \\
+HJB 方程 & 值函数满足的一阶偏微分方程。 \\
+bang-bang 控制 & 控制取边界值的开关式策略。 \\
+共轭函数 & $f^*(y)=\sup_x(y^\top x-f(x))$。 \\
+次微分 & 次梯度的集合。 \\
+Fenchel 对偶 & 复合目标的共轭对偶。 \\
+ADMM & 交替方向乘子法，基于增广拉格朗日。 \\
+尺度化 & 把变量与约束归一化以改善条件数。 \\
+预条件 & 换内积或变量以加速收敛。 \\
+停止准则 & 判断迭代是否结束的条件。 \\
+对偶间隙 & 原值与对偶值之差。 \\
+可行残差 & 约束违反量。 \\
+过参数化 & 参数多于数据，带来大量等价解。 \\
+平坦极小 & 邻域曲率小的局部极小。 \\
+\bottomrule
+\end{longtable}
+
+% @appendix B
+\chapter{公式与恒等式}
+
+\begin{longtable}{@{}p{4.2cm}p{8.7cm}@{}}\toprule
+\theadrow 名称 & 式子 \\ \midrule\endhead
+凸函数定义 & $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ \\
+一阶凸条件 & $f(y)\ge f(x)+\nabla f(x)^\top(y-x)$ \\
+二阶凸条件 & $\nabla^2f(x)\succeq0$ \\
+方向导数 & $D_vf(x)=\nabla f(x)^\top v$ \\
+无约束一阶条件 & $\nabla f(x)=0$ \\
+牛顿步 & $x_{k+1}=x_k-[\nabla^2f(x_k)]^{-1}\nabla f(x_k)$ \\
+Armijo 条件 & $f(x+\alpha d)\le f(x)+c\alpha\nabla f^\top d$ \\
+梯度下降收敛率 & $f(x_k)-f^*\le(1-\mu/L)^k(f(x_0)-f^*)$ \\
+弱对偶 & $b^\top y\le c^\top x$ \\
+互补松弛 & $x_i(c-A^\top y)_i=0$ \\
+KKT 平稳性 & $\nabla f+\sum\lambda_i\nabla g_i+\sum\mu_j\nabla h_j=0$ \\
+KKT 对偶可行 & $\lambda_i\ge0$ \\
+Slater 条件 & $\exists x:g_i(x)<0$ \\
+对数障碍 & $-\mu\sum_i\log(-g_i(x))$ \\
+中心路径 & $\mu\to0$ 时障碍解的极限 \\
+内点迭代数 & $O(\sqrt n\log(1/\epsilon))$ \\
+共轭函数 & $f^*(y)=\sup_x(y^\top x-f(x))$ \\
+Fenchel 对偶 & $\min f+g\circ A$ 的对偶 \\
+SGD 步长条件 & $\sum\alpha_k=\infty$，$\sum\alpha_k^2<\infty$ \\
+动量更新 & $v_{k+1}=\beta v_k+\eta\nabla f$，$x_{k+1}=x_k-v_{k+1}$ \\
+Adam 一阶矩 & $m_k=\beta_1m_{k-1}+(1-\beta_1)g_k$ \\
+Adam 二阶矩 & $v_k=\beta_2v_{k-1}+(1-\beta_2)g_k^2$ \\
+Euler–Lagrange & $\partial_xL-\frac{d}{dt}\partial_{\dot x}L=0$ \\
+PMP 哈密顿 & $H=L+p^\top f$ \\
+HJB 方程 & $-\partial_tV=\min_u(L+\nabla_xV^\top f)$ \\
+SDP 标准形 & $\min\langle C,X\rangle$，$\langle A_i,X\rangle=b_i$，$X\succeq0$ \\
+Max-Cut 近似比 & $0.878$ \\
+Burnside 型计数 & $|X/G|=\frac1{|G|}\sum_g|X^g|$ \\
+\bottomrule
+\end{longtable}
+
+% @appendix C
+\chapter{年表}
+
+\begin{longtable}{@{}p{2.4cm}p{10.5cm}@{}}\toprule
+\theadrow 年份 & 事件 \\ \midrule\endhead
+1636 & 费马《求极大与极小的方法》写成，1638 年寄笛卡尔。 \\
+1744 & 欧拉系统化变分法。 \\
+1755 & 拉格朗日发展变分法。 \\
+1788 & 拉格朗日《分析力学》用乘子处理约束。 \\
+1928 & 冯·诺依曼证明零和博弈极小极大定理。 \\
+1939 & Kantorovich 提出线性规划模型；Karush 给出不等式约束条件。 \\
+1947 & Dantzig 提出单纯形法。 \\
+1948 & Fritz John 给出更弱品性下的必要条件。 \\
+1951 & Kuhn–Tucker 发表 KKT 条件；Robbins–Monro 随机逼近。 \\
+1956 & Pontryagin 提出极大值原理。 \\
+1957 & Bellman 动态规划与 HJB 方程。 \\
+1958 & Gomory 割平面法。 \\
+1960 & Land–Doig 分支定界。 \\
+1962 & Moreau 次梯度与邻近算子。 \\
+1964 & Polyak 动量法。 \\
+1970 & Rockafellar《凸分析》。 \\
+1979 & Khachiyan 椭球法，线性规划多项式时间。 \\
+1983 & Nesterov 加速梯度法。 \\
+1984 & Karmarkar 内点法。 \\
+1994 & Nesterov–Nemirovski 系统化 SDP 内点法。 \\
+1995 & Goemans–Williamson Max-Cut SDP 近似。 \\
+2011 & AdaGrad 提出。 \\
+2012 & AlexNet 用 GPU+SGD 推动深度学习。 \\
+2014 & Adam 提出。 \\
+2020s & 大模型训练把优化推向极端规模（已观测事实，未评审效果）。 \\
+\bottomrule
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+
+\begin{enumerate}
+\item \textbf{优化就是求导令其为零。} 求导只给无约束内部驻点；约束、边界、不可微点要单独处理。
+\item \textbf{局部最优就是全局最优。} 只有凸问题才成立。
+\item \textbf{可行域总是有界闭集。} 可能空、无界、非闭；最优值可能取不到。
+\item \textbf{凸函数就是二次函数。} 包括 $|x|$、$e^x$、范数等。
+\item \textbf{凸集的并是凸集。} 并通常不凸。
+\item \textbf{拟凸就是凸。} 拟凸只要求下水平集凸。
+\item \textbf{梯度为零就是全局最优。} 只是驻点，可能鞍点或极大。
+\item \textbf{负梯度总是可行。} 有约束时可能指向可行域外。
+\item \textbf{次梯度唯一。} 不可微点是集合。
+\item \textbf{Hessian 正定就是全局最优。} 只是局部；全局要凸性。
+\item \textbf{Hessian 半正定就是极小。} $x^4$ 是反例。
+\item \textbf{鞍点很少见。} 高维非凸中普遍。
+\item \textbf{线性规划最优总在顶点。} 无界时可能无最优；有最优才在顶点。
+\item \textbf{强对偶对所有问题成立。} 非凸/整数常不成立。
+\item \textbf{KKT 解就是最优解。} 非凸时只是候选。
+\item \textbf{乘子都必须非负。} 等式约束乘子自由。
+\item \textbf{内点法总比单纯形快。} 小问题/热启动单纯形更优。
+\item \textbf{整数规划就是 LP 四舍五入。} 四舍五入可能不可行或远离最优。
+\item \textbf{SGD 总收敛到全局最优。} 非凸只到稳定点。
+\item \textbf{训练损失越小模型越好。} 过拟合时相反。
+\end{enumerate}

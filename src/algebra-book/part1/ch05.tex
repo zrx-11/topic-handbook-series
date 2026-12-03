@@ -1,0 +1,69 @@
+\chapter{模与线性映射}
+
+模是环作用在交换群上：把「标量乘法」从域推广到环。：把「标量乘法」从域推广到环。向量空间是域上的模，阿贝尔群是整数上的模。
+
+本章讲子模、商模、直和与自由模。核心差异是「基不总存在」，这使模论比线性代数复杂一层。
+
+\section{模的定义}
+
+环 $R$ 作用在交换群 $M$ 上，满足分配律与结合律，就是 $R$-模。$\mathbb{Z}$-模就是阿贝尔群；$\mathbb{F}$-模就是向量空间。
+
+模的元素可以乘环元素，但不能除。$\mathbb{Z}/6$ 是 $\mathbb{Z}$-模，$2$ 乘 $3$ 得 $0$，这在向量空间里不会发生。
+
+\section{子模、商模与直和}
+
+子模对加法与环作用封闭。商模 $M/N$ 的元素是陪集，环作用良定义靠子模的吸收。
+
+直和 $M\oplus N$ 是分量各自运算。向量空间的直和分解总成立（选基），模不一定：$\mathbb{Z}/6\cong\mathbb{Z}/2\oplus\mathbb{Z}/3$ 成立，$\mathbb{Z}/4$ 不能分解。
+
+\section{自由模与基}
+
+有基的模叫自由模，$R^n$ 是标准例子。自由模的基不唯一，但基数在交换环上固定。
+
+不是所有模都自由。$\mathbb{Z}/6$ 作为 $\mathbb{Z}$-模没有基：任何元素都被 $6$ 杀掉，线性无关与生成无法同时满足。
+
+\begin{keypoint}
+\textbf{模是环作用在交换群上}。
+\textbf{向量空间是域上的模，阿贝尔群是 $\mathbb{Z}$-模}。
+\textbf{子模与商模是模论的基本操作}。
+\textbf{自由模有基，非自由模没有}。
+\textbf{有限生成不等于自由}。
+\end{keypoint}
+
+\section{算例：$\mathbb{Z}/6\mathbb{Z}$ 的模结构}
+作为 $\mathbb{Z}$-模，$\mathbb{Z}/6$ 由 $1$ 生成，但 $1$ 不被 $6$ 杀掉之外的线性关系束缚。$\mathbb{Z}/6$ 同构于 $\mathbb{Z}/2\oplus\mathbb{Z}/3$，由中国剩余定理给出。
+
+$\mathbb{Z}/4$ 不能这样分解：它的子模只有 $\{0\}$ 与 $\{0,2\}$，没有与 $\mathbb{Z}/2$ 互补的块。
+
+\section{深入：自由模为什么重要}
+自由模有基，线性映射由基上的取值唯一决定；这让「矩阵表示」成为可能。一般模没有基，只能用生成元与关系描述，即正合列。
+
+同调代数因此把模的问题转成「自由模逼近」：取自由消解，把缺失的基的代价记成 Ext 与 Tor。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}模就是向量空间\quad \textbf{校正：}向量空间要求标量在域里可除；模的标量环可以有零因子，基不总存在。
+\item \textbf{误解：}子模都有补\quad \textbf{校正：}$\mathbb{Z}/4$ 的子模 $\{0,2\}$ 没有补；向量空间才有补。
+\item \textbf{误解：}有限生成模就是自由模\quad \textbf{校正：}$\mathbb{Z}/6$ 有限生成但不自由。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 把 $\mathbb{Z}/n\mathbb{Z}$ 看成 $\mathbb{Z}$-模，求它的生成元。\\ \textit{提示：}$1$ 是生成元，且 $n\cdot1=0$。
+\item 证明 $\mathbb{Z}/6\cong\mathbb{Z}/2\oplus\mathbb{Z}/3$。\\ \textit{提示：}中国剩余定理给出环同构，也是模同构。
+\item $\mathbb{Z}/4$ 是否有基？\\ \textit{提示：}没有；任何单元素都被 $4$ 或 $2$ 杀掉，无法线性无关地生成。
+\item 举一个非自由模。\\ \textit{提示：}$\mathbb{Z}/2$ 作为 $\mathbb{Z}$-模。
+\item 自由模的基是否唯一？\\ \textit{提示：}不唯一，但基数唯一（交换环）。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+5.1模定义 & 9.1群表示 & 群表示就是群代数上的模。 \\
+5.3自由模 & 13.2投射模 & 自由模是投射模的原型。 \\
+5.2直和 & 12.3局部化 & 局部化把模分成局部块再拼。 \\
+\bottomrule
+\end{tabular}
+\end{center}

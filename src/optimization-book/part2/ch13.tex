@@ -1,0 +1,79 @@
+\chapter{非线性规划：Karush-Kuhn-Tucker}
+
+1939 年 Karush 在硕士论文中给出不等式约束的最优性条件，1951 年 Kuhn–Tucker 独立发表并推广。KKT 成为非线性规划的标准语言。
+
+本章讲 KKT 的完整形式、约束品性与二阶条件；重点是「什么时候 KKT 充分」。
+
+\section{KKT 的完整形式}
+
+平稳性、原始可行、对偶可行、互补松弛，四组条件。等式与不等式约束分别用自由乘子与非负乘子。
+
+KKT 是拉格朗日乘子的不等式版本；互补松弛是新增的核心。
+
+\section{约束品性}
+
+LICQ：紧约束梯度线性无关；Slater：凸问题存在严格内点。两者都保证 KKT 必要。
+
+品性失效时，最优解可能不满足 KKT；需要更弱的形式（Fritz John）。
+
+\section{二阶充分条件}
+
+在 KKT 点，若拉格朗日函数在临界锥上 Hessian 正定，则严格局部极小。
+
+二阶条件只给局部；全局仍要凸性。
+
+\begin{keypoint}
+\textbf{KKT 四组条件：平稳/原始/对偶/互补}。
+\textbf{LICQ 或 Slater 保证必要性}。
+\textbf{品性失效要用 Fritz John}。
+\textbf{二阶充分条件看临界锥上的 Hessian}。
+\textbf{凸问题 KKT 充分必要}。
+\end{keypoint}
+
+\section{算例：$\min x^2+y^2$ s.t. $x+y\ge1$}
+$L=x^2+y^2+\lambda(1-x-y)$。平稳性 $2x=\lambda,2y=\lambda$，故 $x=y$。
+
+互补松弛：若 $\lambda>0$，$x+y=1$，得 $x=y=1/2,\lambda=1$；若 $\lambda=0$，$x=y=0$ 不可行。
+
+\section{深入：品性为什么重要}
+LICQ 失效的经典例子：约束 $x^2\le0$ 与 $x\le0$ 在 $0$ 处梯度线性相关，KKT 可能不成立。
+
+品性不是技术细节，而是「约束是否退化」的几何条件。建模时应尽量避免冗余约束。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Karush 1939 年在芝加哥大学硕士论文中给出不等式约束条件，未发表，长期被忽视。
+\item Kuhn–Tucker 1951 年在伯克利会议上独立给出并推广，KKT 由此得名。
+\item Fritz John 1948 年给出更弱品性下的必要条件；后续成为非光滑优化的基础。
+\end{enumerate}
+
+\section{格局判断}
+KKT 是必要条件，不是万能判据。凸问题+品性才充分；非凸问题要配合二阶条件与全局搜索。把 KKT 解当成最优解，是工程上常见的过度自信。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}KKT 解就是最优解\quad \textbf{校正：}非凸时只是候选，需二阶/全局检查。
+\item \textbf{误解：}乘子都必须非负\quad \textbf{校正：}等式约束乘子自由。
+\item \textbf{误解：}约束品性总成立\quad \textbf{校正：}冗余或退化约束会让它失效。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item KKT 的四组条件？\\ \textit{提示：}平稳、原始可行、对偶可行、互补松弛。
+\item LICQ 是什么？\\ \textit{提示：}紧约束梯度线性无关。
+\item Slater 条件？\\ \textit{提示：}凸问题存在严格可行内点。
+\item 品性失效用什么？\\ \textit{提示：}Fritz John 条件。
+\item 二阶充分条件看什么？\\ \textit{提示：}临界锥上的 Hessian 正定。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+13.1KKT & 7.2KKT & 本章给历史与完整形式。 \\
+13.2品性 & 18.2Slater & Slater 是凸优化的常用品性。 \\
+13.3二阶 & 4.1二阶条件 & 约束二阶条件是无约束的推广。 \\
+\bottomrule
+\end{tabular}
+\end{center}

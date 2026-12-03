@@ -1,0 +1,59 @@
+\documentclass[11pt,oneside,openany]{book}
+\input{preamble}
+
+\begin{document}
+\def\CTEXthechapter{第\chinese{chapter}章}
+
+% ======================= 封面 =======================
+\input{cover/cover.tex}
+
+% ======================= 目录 =======================
+\frontmatter
+\begingroup
+\linespread{0.99}\selectfont
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+
+\mainmatter
+\pagestyle{fancy}
+
+% ======================= 第一部（8 章 + 附录 A–D） =======================
+\part[整数、同余与两台引擎]{整数、同余与两台引擎\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}整除·同余·理想·L 函数\quad·\quad 8 章 + 4 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}同一句「$a$ 整除 $b$」，在证明里是序关系，在机器上是循环次数；两本账要分开记。}}
+\clearpage
+\setcounter{page}{1}
+\input{part1/ch01}
+\input{part1/ch02}
+\input{part1/ch03}
+\input{part1/ch04}
+\input{part1/ch05}
+\input{part1/ch06}
+\input{part1/ch07}
+\input{part1/ch08}
+\input{part1/appendix}
+
+% ======================= 第二部（12 章 + 附录 E–K） =======================
+\clearpage
+\setcounter{chapter}{8}
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\theHchapter}{II\arabic{chapter}}
+\makeatletter\renewcommand{\@chapapp}{Chapter}\makeatother
+\def\CTEXthechapter{第\chinese{chapter}章}
+\chapstyle
+\part[从公理到纲领]{从公理到纲领\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}希腊·中国·近代·现代\quad·\quad 12 章 + 7 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}数论史不是猜想清单，而是一层层把「算得动」变成「证得出」的制度史。}}
+\clearpage
+\input{part2/ch09}
+\input{part2/ch10}
+\input{part2/ch11}
+\input{part2/ch12}
+\input{part2/ch13}
+\input{part2/ch14}
+\input{part2/ch15}
+\input{part2/ch16}
+\input{part2/ch17}
+\input{part2/ch18}
+\input{part2/ch19}
+\input{part2/ch20}
+\input{part2/appendix}
+
+\end{document}

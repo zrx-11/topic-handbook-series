@@ -1,0 +1,16 @@
+{
+  "slug": "game-book",
+  "title": "博弈论",
+  "subtitle": "",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 32,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 81,
+    "bookmarks": 212,
+    "cjk_chars": 30599
+  },
+  "src_hash": "d1e3a3fd9192e7e90194d6e1c14ce7a11650fe0c10f8abcaf341c71ab92abe04"
+}

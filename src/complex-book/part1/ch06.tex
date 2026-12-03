@@ -1,0 +1,63 @@
+\chapter{NP 完全：Cook–Levin 与第一批难问题}
+\markboth{第 6 章\quad NP 完全}{第 6 章\quad NP 完全}
+
+1971 年 Cook 证明：有一个问题，NP 里所有问题都能归约到它。这一个问题成了难度的锚点，此后「难」不必逐个证明，只要归约到它。
+
+\section{NP 完全的定义}
+
+\textbf{NP 完全}（NP-complete）是指问题 $L\in NP$，且对一切 $A\in NP$ 有 $A\le_p L$。这样的 $L$ 是 NP 中最难的一类。
+
+若任一 NPC 问题有多项式算法，则 $P=NP$。
+
+\section{Cook–Levin 定理}
+
+\textbf{Cook–Levin 定理}（Cook–Levin theorem）是指布尔可满足性问题 SAT 是 NP 完全的。证明思路：把非确定图灵机的整个计算过程编码成一个布尔公式，接受路径对应可满足赋值。
+
+公式规模是步数的多项式，故归约在多项式时间内完成。
+
+\section{Karp 的 21 个问题}
+
+1972 年 Karp 把 NPC 从 SAT 扩展到 21 个组合问题：团、顶点覆盖、哈密顿回路、划分、背包判定版等。方法是对 SAT 逐个构造归约。
+
+这批问题让 NPC 成为「常见现象」而非孤例，也让算法设计者学会先判难度再动手。
+
+\begin{keypoint}
+\kp{NP 完全是一个锚点}
+\textbf{NPC 要求属于 NP 且最难}，两个条件缺一不可。
+\textbf{SAT 是第一个 NPC 问题}，由 Cook 与 Levin 独立得到。
+\textbf{编码整段计算是证明的核心}，接受路径对应赋值。
+\textbf{Karp 把 NPC 扩展到 21 个问题}，归约成为标准动作。
+\textbf{若任一 NPC 问题有多项式算法}，则整类崩塌。
+\end{keypoint}
+
+\section{算例：顶点覆盖的判定规模}
+
+图 $G=(V,E)$，$|V|=1000$、$|E|=5000$，问是否有大小 $\le100$ 的顶点覆盖。穷举 $\binom{1000}{100}$ 不可行；验证一个给定集合只需检查 5000 条边，约 $5\times10^3$ 次操作。
+
+这就是 NP 的形态：验证线性，搜索指数。口径写明：无向简单图。
+
+\section{深入：为什么 NPC 不阻止实践}
+
+NPC 是最坏情形结论。实际输入常有结构：工业 SAT 实例常在上万变量上可解。最坏与典型之间的间隙，是启发式与精确算法共存的空间。
+
+这一点在部二讲 SAT 求解器时展开。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「NPC 就是不可解」。}它们可解，只是没有已知多项式算法。
+
+\noindent\textbf{二、「NPC 问题都同样难」。}归约只保多项式，实际难度差别巨大。
+
+\noindent\textbf{三、「证明了 NPC 就放弃」。}还要看实例结构与近似。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出 NPC 的两个条件。
+  \item 复述 Cook–Levin 的编码思路。
+  \item 说明为什么 NPC 中任一问题变易会导致 $P=NP$。
+  \item 估算顶点覆盖判定实例的穷举与验证代价。
+  \item 举一个实际中可解的 NPC 实例类型。
+\end{enumerate}
+
+\needspace{15\baselineskip}

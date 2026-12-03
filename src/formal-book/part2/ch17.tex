@@ -1,0 +1,79 @@
+\chapter{标准与认证：形式化进入流程}
+
+标准决定形式化在工业里「怎么用、用到什么程度、谁来签字」。它把数学保证变成可审计的流程。
+
+本章讲 DO-178C、Common Criteria 与铁路标准，说明「补充方法」如何被条款化。
+
+\section{DO-178C 与形式化补充}
+
+航空软件按 DAL 分级，DO-178C 的补充文档 DO-333 承认形式化方法可作为验证证据。
+
+它不是「必须形式化」，而是「若用，要满足什么」：工具鉴定、目标覆盖、独立审查。
+
+\section{Common Criteria}
+
+CC 的 EAL 等级衡量保证深度，EAL7 要求形式化设计与验证。
+
+高等级认证昂贵，通常用于安全芯片、智能卡与隔离设备。
+
+\section{铁路与其他}
+
+EN 50128 把形式化方法列为 SIL 3/4 的可选技术；CBTC 等信号系统有形式化验证案例。
+
+标准的共同点：不规定工具，规定证据与流程。
+
+\begin{keypoint}
+\textbf{DO-333 承认形式化作为验证证据}。
+\textbf{CC 的 EAL7 要求形式化设计验证}。
+\textbf{EN 50128 把形式化列为高 SIL 可选}。
+\textbf{标准管证据与流程，不管工具}。
+\textbf{认证成本与保证深度成正比}。
+\end{keypoint}
+
+\section{算例：EAL7 的证据链}
+形式化规范、精化证明、实现映射、工具鉴定、独立评估，每一环都要文档。
+
+数学证明只是其中一环；流程与审查同样决定能否发证。
+
+\section{深入：标准为什么慢}
+标准要覆盖多供应商、多工具、多代产品，因此倾向保守：承认成熟方法，不追新工具。
+
+这让形式化在安全关键领域稳但慢；新技术常先在非认证场景验证，再进标准。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item 1990 年代，CC 前身 ITSEC 已含形式化等级；1999 年 CC 发布。
+\item 2011 年 DO-178C 及 DO-333 发布，形式化方法正式进入航空软件验证。
+\item 2000 年代后，EN 50128 在铁路信号领域推广，形式化验证用于部分 CBTC 项目。
+\end{enumerate}
+
+\section{格局判断}
+标准是形式化的「社会化接口」：它把「信数学」转成「信流程」。判断一个认证项目，先看证据链，不只看证明。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}DO-178C 要求所有软件形式化\quad \textbf{校正：}它承认形式化，不强制。
+\item \textbf{误解：}EAL 越高越安全\quad \textbf{校正：}等级衡量保证深度，不衡量设计质量。
+\item \textbf{误解：}认证一次永久有效\quad \textbf{校正：}产品与流程变化要重新评估。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item DO-333 是什么？\\ \textit{提示：}DO-178C 的形式化补充文档。
+\item EAL7 要求什么？\\ \textit{提示：}形式化设计与验证。
+\item EN 50128 的形式化地位？\\ \textit{提示：}高 SIL 的可选技术。
+\item 标准管工具还是证据？\\ \textit{提示：}证据与流程。
+\item 认证为什么慢？\\ \textit{提示：}覆盖多供应商、保守。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+17.1DO & 14.1硬件 & 航空与硬件认证同构。 \\
+17.2CC & 12.3可信基 & 认证审可信基。 \\
+17.3铁路 & 15.1CompCert & 铁路工具有编译器验证案例。 \\
+\bottomrule
+\end{tabular}
+\end{center}

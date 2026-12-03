@@ -7,8 +7,10 @@
   "chapters": 31,
   "parts": 2,
   "deps": [
+    "data-book",
     "measure-book",
     "nonlinear-book",
+    "optimization-book",
     "prob-book",
     "science-book",
     "sys-book",

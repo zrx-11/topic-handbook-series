@@ -1,0 +1,79 @@
+\chapter{最优控制：变分法与庞特里亚金}
+
+最优控制是动态系统的优化：选择控制轨迹，使状态按微分方程演化并最小化代价。它是优化与微分方程的交汇。
+
+本章讲变分法、哈密顿函数与庞特里亚金极大值原理；重点是「控制问题为什么需要新条件」。
+
+\section{变分法与欧拉–拉格朗日}
+
+泛函 $J[x]=\int L(t,x,\dot x)dt$ 的极值满足 Euler–Lagrange 方程 $\partial_xL-\frac{d}{dt}\partial_{\dot x}L=0$。
+
+这是无约束变分问题的「一阶条件」，对应最优控制的内部情形。
+
+\section{庞特里亚金极大值原理}
+
+控制 $u(t)$ 受约束时，引入协态 $p(t)$ 与哈密顿函数 $H=L+p^\top f$。最优控制使 $H$ 逐点极大。
+
+极大值原理是「逐点」条件，比全局变分更强；它把控制约束纳入。
+
+\section{HJB 与动态规划}
+
+Hamilton–Jacobi–Bellman 方程给值函数 $V(t,x)$ 的偏微分方程：$-\partial_tV=\min_u(L+\nabla_xV^\top f)$。
+
+HJB 给全局值函数，但高维难解；PMP 给轨迹条件，数值上更常用。
+
+\begin{keypoint}
+\textbf{变分法给无约束轨迹的 Euler–Lagrange 方程}。
+\textbf{控制受约束时用 PMP，逐点极大哈密顿}。
+\textbf{协态是状态约束的乘子}。
+\textbf{HJB 给值函数，PMP 给轨迹}。
+\textbf{高维 HJB 难解，PMP 更常用}。
+\end{keypoint}
+
+\section{算例：最短时间控制}
+$\dot x=u$，$|u|\le1$，最小化 $\int1dt$。哈密顿 $H=1+p u$。
+
+$H$ 对 $u$ 线性，最优 $u=\mathrm{sign}(p)$：bang-bang 控制。协态 $\dot p=0$，故 $p$ 常数，控制不变号。
+
+\section{深入：PMP 的必要性}
+PMP 是必要条件，不充分；可能有多条候选轨迹。充分性需要凸性或其他条件。
+
+HJB 给充分条件（值函数可微时），但高维求解困难。两者互补：PMP 找候选，HJB 验证。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Euler 1744 年系统化变分法；Lagrange 1755 年给出更一般的处理。
+\item Pontryagin 1956 年提出极大值原理，处理控制约束；此前变分法只能处理内部解。
+\item Bellman 1957 年提出动态规划与 HJB 方程，把控制问题变成值函数递推。
+\end{enumerate}
+
+\section{格局判断}
+最优控制不是「变分法的特例」：控制约束让内部变分失效，PMP 的逐点极大是必要的推广。判断用 PMP 还是 HJB，看维数与约束：高维轨迹优化用 PMP，低维全局值函数用 HJB。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}PMP 是充分条件\quad \textbf{校正：}只是必要；候选轨迹需验证。
+\item \textbf{误解：}变分法能处理控制约束\quad \textbf{校正：}约束使变分失效，需要 PMP。
+\item \textbf{误解：}HJB 总可解\quad \textbf{校正：}高维偏微分方程通常不可解。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item Euler–Lagrange 方程？\\ \textit{提示：}$\partial_xL-\frac{d}{dt}\partial_{\dot x}L=0$。
+\item PMP 的哈密顿函数？\\ \textit{提示：}$H=L+p^\top f$。
+\item bang-bang 控制何时出现？\\ \textit{提示：}哈密顿对控制线性且控制有界。
+\item HJB 的值函数满足什么？\\ \textit{提示：}一阶偏微分方程。
+\item PMP 的必要性来自什么？\\ \textit{提示：}控制约束下的逐点变分。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+17.1变分 & 9.1费马 & 变分法是费马条件的函数空间版本。 \\
+17.2PMP & 7.2KKT & 协态是动态约束的乘子。 \\
+17.3HJB & 12.1共轭 & HJB 与凸对偶在最优控制中相遇。 \\
+\bottomrule
+\end{tabular}
+\end{center}

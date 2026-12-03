@@ -1,0 +1,79 @@
+\chapter{抽象解释：静态分析的理论}
+
+抽象解释不问「这个程序对不对」，而问「在所有可能输入下，这个性质是否成立」。它把具体语义抽象成有限格上的计算。
+
+本章讲抽象域、Galois 连接与不动点。它是所有静态分析器的数学骨架，也是「误报」与「漏报」的来源。
+
+\section{抽象域与具体化}
+
+抽象域是性质的可计算表示，如区间、八边形、多面体。具体化映射 $\gamma$ 把抽象元素变回具体状态集。
+
+抽象化映射 $\alpha$ 把具体集合作最紧的抽象表示。$\alpha$ 与 $\gamma$ 构成 Galois 连接时，抽象计算是安全的。
+
+\section{不动点与 widening}
+
+循环要算不动点：从下界开始迭代 $F$，直到稳定。格的高度有限则必停；无限格要 widening 加速。
+
+widening 牺牲精度换终止，narrowing 再往回修。精度与终止是抽象解释的两本账。
+
+\section{误报与漏报}
+
+抽象丢失信息，可能把安全程序判为不安全（误报）；只要抽象是安全的，就不会漏报。
+
+工业工具的目标通常是「零漏报、可接受误报」，因为漏报是事故，误报只是人工成本。
+
+\begin{keypoint}
+\textbf{抽象解释 = 具体语义的可靠近似}。
+\textbf{$\alpha\dashv\gamma$ 保证安全}。
+\textbf{循环用不动点，无限格用 widening}。
+\textbf{抽象安全则无漏报，但可能误报}。
+\textbf{精度与终止要权衡}。
+\end{keypoint}
+
+\section{算例：区间分析}
+变量 $x$ 的抽象值是 $[l,u]$。加法 $[l_1,u_1]+[l_2,u_2]=[l_1+l_2,u_1+u_2]$，乘法要分符号。
+
+循环 $x:=x+1$ 在 $[0,10]$ 上迭代会到 $[0,+\infty]$；widening 把它推到无穷，再 narrowing 修回。
+
+\section{深入：为什么工业静态分析能零漏报}
+可靠抽象保证「具体行为都在抽象里」，所以抽象说不违例就真不违例；反之抽象说违例可能是假的。
+
+零漏报的前提是抽象覆盖所有路径，包括并发、异常与未定义行为。漏掉一条路径，保证就没了。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Cousot 与 Cousot 1977 年提出抽象解释的格论框架。
+\item Astrée 2003 年起用于空客飞控代码，验证无运行时错误，是工业规模的标志案例。
+\item 2010 年代，抽象解释与 SMT、CEGAR 结合，形成软件模型检验的工具链。
+\end{enumerate}
+
+\section{格局判断}
+抽象解释是「用可计算的近似换保证」的范式。判断一个静态分析器，先问它的抽象域覆盖什么性质、是否可靠，再问精度；只谈误报率不谈可靠性，是把安全工具当 lint。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}静态分析就是抽象解释\quad \textbf{校正：}抽象解释是其中一类，还有符号执行、模型检验。
+\item \textbf{误解：}误报越少越好\quad \textbf{校正：}若以漏报为代价，越少越危险。
+\item \textbf{误解：}抽象域越精确越好\quad \textbf{校正：}精确域可能不终止或太慢。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item $\alpha$ 与 $\gamma$ 的方向？\\ \textit{提示：}$\alpha$ 具体到抽象，$\gamma$ 抽象到具体。
+\item Galois 连接保证什么？\\ \textit{提示：}抽象计算是具体计算的可靠近似。
+\item widening 的作用？\\ \textit{提示：}加速无限格上的不动点迭代。
+\item 抽象安全为什么无漏报？\\ \textit{提示：}具体行为都包含在抽象里。
+\item Astrée 的用途？\\ \textit{提示：}验证飞控代码无运行时错误。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+10.1抽象域 & 7.1状态空间 & 抽象把无限状态压成有限格。 \\
+10.2不动点 & 12.2自动化 & 不动点是自动化的核心循环。 \\
+10.3误报 & 17.3认证 & 认证要求说清工具保证。 \\
+\bottomrule
+\end{tabular}
+\end{center}

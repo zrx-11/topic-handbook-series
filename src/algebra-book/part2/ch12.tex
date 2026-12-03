@@ -1,0 +1,79 @@
+\chapter{环论的谱系：Noether、Dedekind、局部化}
+
+环论从「唯一分解」的失败中长出三条补救路线：Noether 的公理化的链条件、Dedekind 的理想分解、局部化的分块计算。
+
+本章给这三条线的接口与代价，不重复数论册的理想分解细节。
+
+\section{Noether 环与链条件}
+
+Noether 环是理想升链稳定的环：每个理想升链稳定。：每个理想升链稳定。等价地，每个理想有限生成。
+
+Hilbert 基定理：Noether 环上的多项式环仍 Noether。这条定理让代数几何的坐标环可以有限生成。
+
+\section{Dedekind 整环}
+
+Dedekind 整环是 Noether、整闭、维数一。它的每个非零理想唯一分解为素理想。
+
+整数环、代数整数环、$\mathbb{F}_q[x]$ 都是 Dedekind。$\mathbb{Z}[\sqrt{-5}]$ 是 Dedekind，但元素分解不唯一。
+
+\section{局部化}
+
+在乘法子集 $S$ 上局部化，得到 $S^{-1}R$，把 $S$ 中元素变成可逆。$\mathbb{Z}$ 在素数 $p$ 处局部化得到 $\mathbb{Z}_{(p)}$。
+
+局部化把整体问题拆成局部问题；局部—整体原则在交换代数里就是「局部性质能否拼回整体」。
+
+\begin{keypoint}
+\textbf{理想升链稳定是 Noether 环的定义，等价于理想有限生成}。
+\textbf{Hilbert 基定理保证多项式环仍 Noether}。
+\textbf{Dedekind 整环的理想唯一分解}。
+\textbf{局部化把指定元素变成可逆}。
+\textbf{局部性质不一定能拼回整体}。
+\end{keypoint}
+
+\section{算例：$\mathbb{Z}$ 在 $(p)$ 处的局部化}
+$\mathbb{Z}_{(p)}=\{a/b:p\nmid b\}$。它的唯一极大理想是 $p\mathbb{Z}_{(p)}$，其余非零理想由 $p$ 的幂生成。
+
+局部化把「所有素数」压成「一个素数」，让 $p$ 进信息单独可见。这是 $p$ 进分析的标准入口。
+
+\section{深入：链条件的代价}
+Noether 环保证理想有限生成，但不保证分解唯一。$\mathbb{Z}[\sqrt{-5}]$ 是 Noether，元素分解仍失败；补救要加整闭与维数一。
+
+链条件是「有限性」的公理，不是「结构性」的定理。它排除无限上升，但不排除多种分解。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Noether 1921 年《环论中的理想理论》把链条件公理化，奠现代交换代数；她的工作最初被哥廷根同事视为「抽象废话」。
+\item Dedekind 1871 年为补唯一分解引入理想；他的「理想」一词来自 Kummer 的「理想数」，但对象从数换成了集合。
+\item 局部化技术 1940 年代由 Chevalley、Zariski 等系统使用；Grothendieck 的概形理论把它变成几何语言。
+\end{enumerate}
+
+\section{格局判断}
+把 Noether 环当成「好环」是过度简化。它只保证有限生成，不保证唯一分解、不保证正则。判断一个环能不能算，要同时看链条件、整闭性与维数，不能只看一个标签。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}Noether 环就是唯一分解环\quad \textbf{校正：}Noether 只保证理想有限生成；$\mathbb{Z}[\sqrt{-5}]$ 是 Noether 但元素分解不唯一。
+\item \textbf{误解：}Dedekind 整环就是主理想整环\quad \textbf{校正：}Dedekind 的理想唯一分解，但理想不必主；$\mathbb{Z}[\sqrt{-5}]$ 不是 PID。
+\item \textbf{误解：}局部化就是取分数\quad \textbf{校正：}局部化是把指定元素变成可逆，分母集合可以不是全体非零元。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 证明域是 Noether 环。\\ \textit{提示：}只有两个理想，链必稳定。
+\item $\mathbb{Z}[x]$ 是否 Noether？\\ \textit{提示：}是，Hilbert 基定理。
+\item $\mathbb{Z}[\sqrt{-5}]$ 是否 Dedekind？\\ \textit{提示：}是；它是代数整数环，维数一、整闭、Noether。
+\item $\mathbb{Z}_{(p)}$ 的极大理想是什么？\\ \textit{提示：}$p\mathbb{Z}_{(p)}$。
+\item 局部化的泛性质是什么？\\ \textit{提示：}到任何使 $S$ 可逆的环的映射唯一穿过局部化。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+12.1Noether & 14.1坐标环 & 代数几何的坐标环通常是 Noether 环。 \\
+12.2Dedekind & 20.1整数环 & 代数整数环是 Dedekind 整环的原型。 \\
+12.3局部化 & 14.3概形 & 概形的局部环由局部化给出。 \\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -1,0 +1,79 @@
+\chapter{代数组合：不变量与对称函数}
+
+代数组合用群作用数轨道，用对称函数组织不变量。它把「计数」写成代数恒等式，让组合问题可以计算。
+
+本章讲 Burnside、对称函数与不变量环。目标是知道「对称性如何压缩计数」。
+
+\section{群作用与 Burnside}
+
+有限群 $G$ 作用在集合 $X$ 上，轨道数等于 $\frac1{|G|}\sum_{g\in G}|X^g|$，$X^g$ 是被 $g$ 固定的点。
+
+这就是 Burnside 引理（更早由 Cauchy 与 Frobenius 知道）。它把「数不同对象」转成「数固定点」，通常更容易。
+
+\section{对称函数}
+
+对称函数在变量置换下不变。初等对称函数 $e_k$、完全齐次 $h_k$、幂和 $p_k$ 是三组基，彼此由 Newton 恒等式联系。
+
+Schur 函数 $s_\lambda$ 是表示论与交错的桥：它是 $GL(n)$ 不可约表示的特征标，也是 Schubert 类的代表。
+
+\section{不变量环}
+
+群 $G$ 线性作用在 $V$ 上，不变量环 $K[V]^G$ 是多项式环的子环。Noether 定理说有限群的不变量环有限生成。
+
+不变量环可能不是多项式环：$\mathbb{Z}/2$ 在 $\mathbb{C}^2$ 上以 $-1$ 作用，不变量由 $x^2,xy,y^2$ 生成，有关系 $x^2y^2=(xy)^2$。
+
+\begin{keypoint}
+\textbf{Burnside 引理：轨道数 = 固定点平均}。
+\textbf{对称函数三组基由 Newton 恒等式联系}。
+\textbf{Schur 函数连接表示论与 Schubert 演算}。
+\textbf{有限群不变量环有限生成（Noether）}。
+\textbf{不变量环不一定是多项式环}。
+\end{keypoint}
+
+\section{算例：用 Burnside 数项链}
+用 $q$ 种颜色给 $n$ 颗珠子的项链染色，旋转视为相同。群 $\mathbb{Z}/n$ 作用在 $q^n$ 种染色上。
+
+Burnside 给出 $\frac1n\sum_{d\mid n}\varphi(d)q^{n/d}$。$n=4,q=2$ 时为 $(2^4+2^2+2\cdot2)/4=6$。
+
+\section{深入：不变量环的有限生成}
+Noether 的证明用「对称化」：对每个单项式取群平均，得到不变量；再用 Hilbert 基定理保证有限生成。
+
+有限生成不等于自由。关系理想（syzygy）可能很复杂；不变量理论的核心就是描述这些关系。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Burnside 1897 年把轨道计数引理写进《有限群论》；引理本身更早由 Cauchy 1845 年用于置换计数。
+\item Littlewood 1930 年代与 Richardson 发展 Schur 函数运算；Littlewood–Richardson 系数后来成为表示论与 Schubert 演算的共同工具。
+\item Noether 1916 年证明有限群不变量环有限生成；她的方法把不变量理论从计算推向公理化。
+\end{enumerate}
+
+\section{格局判断}
+Burnside 引理不是「万能计数公式」：它要求群有限、作用明确、固定点可数。面对无限群或连续作用，要换成积分或表示论。把组合计数当成纯技巧，会漏掉背后的群作用结构。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}Burnside 引理是 Burnside 首先发现的\quad \textbf{校正：}Cauchy 与 Frobenius 更早；Burnside 的工作是系统化与命名。
+\item \textbf{误解：}不变量环总是多项式环\quad \textbf{校正：}有限群也可能有复杂关系，如 $\mathbb{Z}/2$ 在 $\mathbb{C}^2$ 上的不变量。
+\item \textbf{误解：}对称函数只有一种基\quad \textbf{校正：}$e,h,p,s$ 多组基，各有用途。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 用 Burnside 数 $n=3,q=2$ 的项链。\\ \textit{提示：}$(2^3+2\cdot2)/3=4$。
+\item $e_2$ 用 $p_1,p_2$ 表示。\\ \textit{提示：}$e_2=(p_1^2-p_2)/2$。
+\item $S_3$ 作用在三个字母上，轨道数是多少？\\ \textit{提示：}$1$。
+\item 有限群不变量环是否有限生成？\\ \textit{提示：}是，Noether 定理。
+\item Schur 函数 $s_{(2)}$ 等于什么？\\ \textit{提示：}$h_2$。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+18.1Burnside & 2.2陪集 & Burnside 的平均就是陪集上的轨道计数。 \\
+18.2对称函数 & 16.1特征标 & Schur 函数是 $GL(n)$ 的特征标。 \\
+18.3不变量 & 14.1坐标环 & 不变量环是商簇的坐标环。 \\
+\bottomrule
+\end{tabular}
+\end{center}

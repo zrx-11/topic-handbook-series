@@ -1,0 +1,79 @@
+\chapter{计算复杂性：P/NP 与组合问题}
+
+组合问题常问「有没有」「有多少」「最短是多少」。P/NP 把「容易验证」与「容易求解」分开。
+
+本章讲 P、NP、NP 完全与归约；重点是「为什么有些组合问题难」。
+
+\section{P 与 NP}
+
+P 是多项式时间可解；NP 是多项式时间可验证。$P\subseteq NP$，是否相等未知。
+
+NP 完全问题是 NP 中最难的一类：任何 NP 问题可多项式归约到它。
+
+\section{Cook–Levin 与 Karp}
+
+Cook 1971 证明 SAT 是 NP 完全；Levin 独立给出。Karp 1972 列出 21 个 NP 完全问题。
+
+归约把「解 A」化成「解 B」，故 B 难则 A 难；反向不成立。
+
+\section{组合问题的位置}
+
+匹配、最短路、最大流在 P；哈密顿圈、旅行商、3-着色是 NP 完全。
+
+NP 难不等于「无算法」；近似、参数化、启发式都是应对方式。
+
+\begin{keypoint}
+\textbf{P：多项式可解；NP：多项式可验证}。
+\textbf{NP 完全：NP 中最难，SAT 是第一个}。
+\textbf{归约把难题的难度传给目标}。
+\textbf{匹配/流在 P，哈密顿/TSP 是 NP 难}。
+\textbf{NP 难不等于无算法}。
+\end{keypoint}
+
+\section{算例：3-SAT 到独立集}
+每个子句建三个顶点（文字），同子句内两两连边；互补文字连边。
+
+可满足赋值对应独立集：每子句选一个真文字，互不冲突。故独立集 NP 完全。
+
+\section{深入：复杂性的边界}
+P/NP 是渐进、最坏情形口径；实际问题可能因结构可解。
+
+平均情形、参数化、近似比是更细的口径；说「NP 难所以没法做」是过度简化。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Cook 1971 年证明 SAT NP 完全；Levin 1973 年独立发表。
+\item Karp 1972 年给出 21 个 NP 完全问题，推动复杂性理论进入组合优化。
+\item Garey–Johnson 1979 年《计算机与难解性》成为标准参考。
+\end{enumerate}
+
+\section{格局判断}
+P/NP 是「最坏情形」的分类，不是工程判决。判断一个组合问题能否做，先看规模、结构、近似要求；NP 难问题常有可用的特殊算法。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}NP 就是不可解\quad \textbf{校正：}NP 是可验证，不是不可解。
+\item \textbf{误解：}NP 完全问题没有算法\quad \textbf{校正：}有指数算法与启发式。
+\item \textbf{误解：}P=NP 已解决\quad \textbf{校正：}未知。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item P 与 NP 的定义？\\ \textit{提示：}多项式可解 / 可验证。
+\item 第一个 NP 完全问题？\\ \textit{提示：}SAT。
+\item 归约的方向？\\ \textit{提示：}从已知难题到目标问题。
+\item 匹配是否 NP 完全？\\ \textit{提示：}否，在 P。
+\item TSP 是否 NP 难？\\ \textit{提示：}是。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+17.1P/NP & 8.1匹配 & 匹配是 P 中的组合问题。 \\
+17.2Cook & 15.1拟阵 & 拟阵贪心是多项式特例。 \\
+17.3应对 & 18.1近似 & 近似算法应对 NP 难。 \\
+\bottomrule
+\end{tabular}
+\end{center}

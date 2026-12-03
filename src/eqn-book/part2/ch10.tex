@@ -1,0 +1,86 @@
+\chapter{混沌：洛伦兹与不可预测}
+\markboth{第 10 章\quad 混沌}{第 10 章\quad 混沌}
+
+方程有唯一解，不等于解可预测。1963 年洛伦兹在三个非线性常微分方程里发现：初值差百万分之一，几周后的轨道完全无关。确定性因此分成两种——有解，和可算。
+
+\section{对初值的敏感依赖}
+
+\textbf{混沌}（chaos）是指确定性系统对初值敏感依赖，且轨道有界不复周期。判据是最大 Lyapunov 指数为正：邻近轨道以指数速率分离。
+
+\textbf{Lyapunov 指数}（Lyapunov exponent）$\lambda$ 给出分离速率 $e^{\lambda t}$。$\lambda>0$ 时，初值误差 $10^{-6}$ 放大到 $O(1)$ 需要 $t\approx\ln10^6/\lambda$。
+
+\section{洛伦兹系统}
+
+\textbf{洛伦兹系统}（Lorenz system）是指 $\dot x=\sigma(y-x)$、$\dot y=x(\rho-z)-y$、$\dot z=xy-\beta z$，取 $\sigma=10,\rho=28,\beta=8/3$。它有奇异吸引子，维数约 2.06。
+
+吸引子不是轨道，是轨道的闭包。它体积为零、结构分形，说明系统长期行为被限制在一个低维集合上。
+
+\section{可预测性的边界}
+
+\textbf{可预测时域}（predictability horizon）是指误差增长到容忍值之前的时间，约为 $\ln(1/\delta)/\lambda$。提高初值精度只能按对数延长预测。
+
+这不是算法问题：即使精确积分，误差也来自初值本身。
+
+\begin{keypoint}
+\kp{确定性不等于可预测性}
+\textbf{敏感依赖是混沌的判据}，由最大 Lyapunov 指数符号决定。
+\textbf{误差按指数增长}，预测时域随精度只对数延长。
+\textbf{吸引子是轨道的闭包}，维数可以不是整数。
+\textbf{不可预测不是不可计算}，短期轨道仍可算准。
+\textbf{提高精度收益极低}，这是混沌的实践结论。
+\end{keypoint}
+
+\section{算例：洛伦兹的预测时域}
+
+取 $\lambda\approx0.9$/时间单位，初值误差 $10^{-6}$，容忍误差 $1$。预测时域约 $\ln10^6/0.9\approx15.3$ 个时间单位。
+
+若把初值精度提到 $10^{-12}$，时域只延长到约 $30.7$，翻倍。口径写明：参数取经典值、双精度、以 $L_2$ 范数度量误差。
+
+\section{深入：混沌与统计}
+
+虽然单条轨道不可预测，集合的统计量可以稳定：洛伦兹系统的吸引子上的时间平均收敛。这给出第三条路——不算轨道，算分布。
+
+气候模拟走的就是这条路：单次预报有时域，集合预报给概率。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1963 年。}Lorenz 在《Journal of the Atmospheric Sciences》发表《Deterministic Nonperiodic Flow》，给出三变量系统与敏感依赖的数值证据。
+
+\noindent\textbf{二、1972 年的演讲标题。}Lorenz 在美国科学促进会的演讲题为《Predictability: Does the Flap of a Butterfly's Wings in Brazil Set Off a Tornado in Texas?》，蝴蝶效应由此流行。
+
+\noindent\textbf{三、1975 年「混沌」一词。}Li 与 Yorke 的论文《Period Three Implies Chaos》把 chaos 引入数学文献。
+
+\section{格局判断}
+
+本书判断：混沌的意义不在「世界随机」，而在给确定性模型划了一条预测边界。它把「算得准」与「预测得准」分成两件事，工程上的后果是：长期预测要靠集合与统计，不能靠单条轨道。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「混沌等于随机」。}方程完全确定，只是误差放大。
+
+\noindent\textbf{二、「算得更准就能预测更久」。}时域只随精度对数增长。
+
+\noindent\textbf{三、「混沌系统不可计算」。}短期轨道可以算得很准，长期统计量也稳定。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出洛伦兹系统，说明三个参数的作用。
+  \item 由 Lyapunov 指数估算 $10^{-6}$ 初值误差的预测时域。
+  \item 解释吸引子与轨道的区别，说明维数为何可以非整数。
+  \item 讨论集合预报如何绕开单轨道的不可预测。
+  \item 举一个工程系统，判断它是否该按混沌处理。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+10.1对初值的敏感依赖 & 部一 5.2存在唯一性 & 唯一性不蕴含稳定性 \\
+10.2洛伦兹系统 & 部一 5.3延拓与爆破 & 有界轨道的长期行为 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

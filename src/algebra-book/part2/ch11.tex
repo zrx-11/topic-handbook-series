@@ -1,0 +1,79 @@
+\chapter{群论的谱系：Sylow、可解、单群}
+
+群论在 19 世纪从方程论中长出来，随后分成三条线：用素数幂切群的 Sylow 理论、用正规列衡量可解性的理论、以及把单群分类的庞大工程。
+
+本章给谱系，不给完整证明。目标是知道每条线回答什么问题、代价在哪里。
+
+\section{Sylow 定理}
+
+有限群 $G$ 的阶为 $p^am$，$p\nmid m$。Sylow 定理说 $p^a$ 阶子群存在，它们互相共轭，个数 $\equiv1\pmod p$ 且整除 $m$。
+
+Sylow 子群是「素数幂部分」的最大子群。它把群的存在性问题化成数数，是有限群论的第一把工具。
+
+\section{可解与合成列}
+
+合成列是极大正规列，其商为单群。Jordan–Hölder 定理说合成因子与顺序无关。
+
+可解群的合成因子都是素数阶循环群：群可解当且仅当如此。这把「可解」变成可检查的清单。
+
+\section{单群分类}
+
+有限单群分类在 1983 年宣布完成，包含循环群、交错群、Lie 型群与 26 个散在群。证明超过一万页，至今仍在修订。
+
+分类是「清单」而非「统一结构定理」：它列出所有单群，但不解释为什么只有这些。
+
+\begin{keypoint}
+\textbf{Sylow 子群存在、共轭、计数同余}。
+\textbf{合成因子与顺序无关（Jordan–Hölder）}。
+\textbf{可解群的合成因子都是素数阶}。
+\textbf{单群是群的「原子」}。
+\textbf{有限单群分类是清单，不是统一理论}。
+\end{keypoint}
+
+\section{算例：用 Sylow 证明 $pq$ 阶群可解}
+设 $|G|=pq$，$p<q$ 素数。Sylow $q$-子群个数 $n_q\equiv1\pmod q$ 且整除 $p$，故 $n_q=1$，正规。
+
+商群阶为 $p$，循环；正规子群阶为 $q$，循环。故 $G$ 可解。这是 Sylow 计数最典型的用法。
+
+\section{深入：分类定理的代价}
+分类证明依赖大量个案与计算机检查，学界仍在做「有限单群分类的简化」项目。引用分类定理时要说清版本与修订状态，不能把它当成一条短证明。
+
+分类的哲学后果是：有限群问题可以化归为单群与扩张问题。但化归不等于解决，扩张问题仍可能很难。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Sylow 1872 年证明素数幂子群的存在与共轭；他的论文只有十几页，却奠定了有限群论的计数方法。
+\item 伽罗瓦 1831 年引入「可解群」的思想，但「可解群」一词是后来定名；Jordan 1870 年系统化合成列。
+\item 有限单群分类 1983 年由 Gorenstein 宣布完成；2004 年 Aschbacher–Smith 补上 quasithin 情形，分类才算闭合。
+\end{enumerate}
+
+\section{格局判断}
+把单群分类当成「群论已完结」是误解。分类给出原子清单，但群扩张、表示、算法仍大量开放。真正的工程判断是：遇到有限群先问「能否化归到单群」，再问「扩张是否可算」，不要直接背清单。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}Sylow 子群唯一就正规\quad \textbf{校正：}唯一性确实推出正规（共轭仍唯一），但「存在」不推正规。
+\item \textbf{误解：}可解群就是交换群\quad \textbf{校正：}$S_3$ 可解但非交换；可解比交换宽。
+\item \textbf{误解：}单群分类完成，群论就没有问题了\quad \textbf{校正：}分类只解决「原子」清单，扩张与表示仍开放。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item $|G|=15$，证明 $G$ 循环。\\ \textit{提示：}Sylow $5$-子群与 $3$-子群都唯一，均正规，交为平凡，故直积 $\mathbb{Z}/5\times\mathbb{Z}/3\cong\mathbb{Z}/15$。
+\item $A_5$ 的合成列是什么？\\ \textit{提示：}$A_5\triangleright1$，单群。
+\item Sylow $p$-子群的个数同余什么？\\ \textit{提示：}$\equiv1\pmod p$。
+\item 可解群的合成因子是什么？\\ \textit{提示：}素数阶循环群。
+\item 26 个散在群中最小的叫什么？\\ \textit{提示：}$M_{11}$，阶 $7920$。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+11.1Sylow & 2.3拉格朗日 & Sylow 是拉格朗日的逆命题在素数幂情形的补丁。 \\
+11.2可解 & 10.2根式解 & 可解性判据的群论核心。 \\
+11.3单群 & 21.1范畴 & 单群是群范畴里的「单对象」类比。 \\
+\bottomrule
+\end{tabular}
+\end{center}

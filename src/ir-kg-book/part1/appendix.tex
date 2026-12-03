@@ -1,0 +1,204 @@
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{2.9cm}p{4.5cm}p{8.0cm}@{}}
+\caption{术语中英对照（84 条）}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+信息需求 & information need & 用户想解决但尚未说清的问题，检索只能通过查询间接逼近。\\
+查询 & query & 信息需求被写成系统可执行形式后的字符串或结构。\\
+相关性 & relevance & 查询与文档之间是否满足需求的判断，分主题与任务两层。\\
+召回率 & recall & 被检出的相关文档占全部相关文档的比例。\\
+语料 & corpus & 系统可检索的文档集合，其收录边界决定漏检的责任归属。\\
+切分 & tokenization & 把连续文本切成词项的过程，粒度影响召回与索引体积。\\
+词项 & term & 索引中的最小可检索单元，可以是词、字或子词片段。\\
+字段 & field & 文档中可分别建索引与加权的一部分，如标题、正文、时间。\\
+倒排索引 & inverted index & 以词项为键、以文档列表为值的索引，方向与正排表相反。\\
+词表 & vocabulary & 全部词项及其 posting 列表偏移的集合。\\
+差值编码 & delta encoding & 把递增文档号序列改存相邻差值以缩小整数的压缩方法。\\
+跳表 & skip list & 在长 posting 列表上按间隔放置指针、用于跳过区段的结构。\\
+布尔检索 & Boolean retrieval & 把查询写成词项与或非组合、返回严格满足集合的检索模型。\\
+短语查询 & phrase query & 要求词项按给定顺序相邻出现的查询，依赖位置索引。\\
+邻近查询 & proximity query & 要求词项在给定距离内共现的查询，用位置差过滤。\\
+位置索引 & positional index & 在 posting 中额外记录词项位置的索引，用于短语与邻近约束。\\
+词袋模型 & bag of words & 忽略词序、把文档表示成词项计数向量的表示方法。\\
+向量空间模型 & vector space model & 把文档与查询表示为加权词项向量、用相似度比较的模型。\\
+逆文档频率 & inverse document frequency & 衡量词项在语料中稀有程度的权重因子，常取对数。\\
+余弦相似度 & cosine similarity & 两个向量夹角的余弦，只比较方向不比较长度。\\
+BM25 & BM25 & 带词频饱和与长度归一的概率检索打分函数。\\
+饱和函数 & saturation function & 词频增益随次数递减的函数形式，压住高频词支配。\\
+长度归一 & length normalization & 按文档长度与平均长度比值修正得分的机制。\\
+平均文档长度 & average document length & 语料中文档长度的均值，是长度归一的基准。\\
+精度 & precision & 检出文档中相关文档所占的比例。\\
+平均精度均值 & mean average precision & 对各查询精度-召回曲线取平均后的均值。\\
+归一化折损累计增益 & NDCG & 按位置折损并允许分级相关性的排名指标。\\
+评估集 & test collection & 由查询、文档与相关性判断组成、用于比较系统的集合。\\
+查询改写 & query rewriting & 在不改变意图的前提下补全或调整查询的系列操作。\\
+查询扩展 & query expansion & 向查询加入同义、上下位或相关词以扩大召回。\\
+相关反馈 & relevance feedback & 根据用户对结果的显式判断重算查询表示的机制。\\
+意图漂移 & intent drift & 改写或扩展把查询带离原意图的现象。\\
+知识图谱 & knowledge graph & 以实体与关系构成、可被查询与推理的事实网络。\\
+三元组 & triple & 主语、谓语、宾语构成的最小事实单元。\\
+本体 & ontology & 规定图谱允许的类型、关系及其约束的概念体系。\\
+实体消歧 & entity resolution & 判断不同指称是否指向同一实体的过程。\\
+缩微胶片 & microfilm & 把文献缩小拍摄在胶片上、配合阅读器使用的存储介质。\\
+超文本 & hypertext & 以链接组织文本、允许非线性跳转的结构，Nelson 1965 年命名。\\
+边缘切口卡 & edge-notched card & 用卡片边缘打孔位编码属性、以长针穿卡筛选的机械检索介质。\\
+联机检索 & online retrieval & 终端经通信线路连到远程主机、实时执行查询的检索方式。\\
+受控词表 & controlled vocabulary & 预先规定、由标引员按规则分配给文档的主题词集合。\\
+叙词表 & thesaurus & 在用代属分参关系上组织词项、支持同义与上下位跳转的词表。\\
+停用词 & stopword & 检索时被忽略的高频功能词，用于压缩索引。\\
+词干提取 & stemming & 把词形变化归并到同一词干、以提高召回的规范化方法。\\
+池化 & pooling & 合并各参评系统前 k 条结果、交人工判定的评估构造方法。\\
+相关性判定 & relevance judgment & 人工给出的查询与文档是否相关的标签。\\
+检索实验 & retrieval experiment & 在固定测试集上比较系统或参数的受控实验。\\
+基线系统 & baseline system & 作为对照、用于证明新方法增益的参照系统。\\
+网络爬虫 & crawler & 从种子页沿链接抓取网页、存入页面库的程序。\\
+链接分析 & link analysis & 把超链接视为投票、据链接结构给页面加权的排序方法。\\
+锚文本 & anchor text & 超链接上可点击的文字，常被用作目标页的主题描述。\\
+查询日志 & query log & 记录用户查询、点击与时间的日志，含位置偏置。\\
+学习排序 & learning to rank & 把排序问题建成监督学习、用特征与标签训练排序模型的方法。\\
+点击日志 & click log & 记录查询、展示结果与点击行为的日志，含位置偏置。\\
+位置偏置 & position bias & 结果位置影响点击概率、使点击不能直接代表相关性的现象。\\
+反事实校正 & counterfactual correction & 用随机化或倾向权重估计反事实点击、去除位置偏置的方法。\\
+资源描述框架 & RDF & 把事实写成主语-谓语-宾语三元组的数据模型。\\
+统一资源标识符 & URI & 全局唯一标识资源或概念的字符串，RDF 用它命名实体。\\
+链接数据 & linked data & 用 HTTP URI 发布资源并以 RDF 互链的数据发布方式。\\
+SPARQL & SPARQL & W3C 标准化的 RDF 图模式查询语言，2008 年成为推荐标准。\\
+知识融合 & knowledge fusion & 把多来源的同一实体与事实合并、并裁决冲突的过程。\\
+模式对齐 & schema alignment & 把不同来源的实体类型与关系映射到统一模式的过程。\\
+置信度 & confidence & 给三元组或实体链接的可信程度打分，用于入库分级。\\
+人工校验 & human validation & 由人工复核低置信度候选、决定是否入库的环节。\\
+词嵌入 & word embedding & 把词项映射到低维实数向量、使共现相近词距离更近的表示。\\
+双塔模型 & dual encoder & 分别编码查询与文档、用向量相似度打分的检索架构。\\
+近似最近邻 & ANN & 以少量召回损失换取亚线性查询时间的向量近邻搜索。\\
+稠密检索 & dense retrieval & 用稠密向量相似度而非词项重叠来召回文档的检索方式。\\
+图嵌入 & graph embedding & 把节点与关系映射到低维向量、用几何关系编码结构的表示方法。\\
+知识图谱补全 & knowledge graph completion & 从已有三元组推断缺失实体或关系的任务。\\
+图神经网络 & GNN & 在图上做邻居消息传递、把局部结构编码进节点向量的模型。\\
+负采样 & negative sampling & 训练时抽取不成立三元组作为反例、以区分真假事实的方法。\\
+预训练语言模型 & PLM & 在海量文本上预训练、可迁移到下游任务的神经语言模型。\\
+上下文嵌入 & contextual embedding & 随句子上下文变化、同一词可有不同向量的词表示。\\
+后期交互 & late interaction & 保留查询与文档词级向量、在匹配阶段做最大相似度计算的方式。\\
+重排序 & reranking & 对召回候选逐条精细打分、重新排列前 k 条结果的阶段。\\
+检索增强生成 & RAG & 生成前取回外部文档、把证据放进上下文的生成架构。\\
+切块 & chunking & 把长文档切成可检索单元的过程，块大小影响召回质量。\\
+智能体检索 & agentic retrieval & 由模型自行决定何时检索、检索什么的多轮检索方式。\\
+引用归因 & attribution & 把生成内容标注到具体证据来源的做法。\\
+知识边界 & knowledge boundary & 系统有证据支持的回答范围，边界外应拒答或降级。\\
+幻觉 & hallucination & 生成内容缺乏证据支持、却以确定语气给出的现象。\\
+数据治理 & data governance & 规定语料来源、更新、删除与审计流程的管理机制。\\
+可追溯性 & traceability & 答案能回到具体文档、版本与片段的能力。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+{\renewcommand{\arraystretch}{1.05}\tabcolsep=5pt\tabfont
+\begin{longtable}{@{}p{4.6cm}p{10.4cm}@{}}
+\toprule\theadrow\textbf{对象} & \textbf{写法}\\
+\midrule\endfirsthead\toprule\theadrow\textbf{对象} & \textbf{写法}\\
+\midrule\endhead\bottomrule\endlastfoot
+词项权重（TF-IDF） & w = tf × log(N / df)，tf 可开方或取对数\\
+BM25 打分 & score = Σ idf × tf(k1+1) / [tf + k1(1-b+b×dl/avgdl)]\\
+BM25 的 idf & idf = log[(N - df + 0.5)/(df + 0.5) + 1]\\
+余弦相似度 & cos(q,d) = q·d / (|q| × |d|)\\
+精度 & P = 检出相关数 / 检出总数\\
+召回率 & R = 检出相关数 / 全部相关数\\
+F1 & F1 = 2PR / (P + R)\\
+平均精度 & AP = 各相关位置精度之和 / 相关文档总数\\
+NDCG & DCG = Σ (2 的 rel 次方 - 1) / log2(i+1)，再除以理想 DCG\\
+PageRank 迭代 & r = (1-d)/N + d × Σ r(j) / out(j)，d 常取 0.85\\
+差值编码 & 文档号序列 d1, d2, d3 存 d1, d2-d1, d3-d2\\
+posting 体积 & 条数 × 每条的字节数，压缩率按平均字节计\\
+TransE 打分 & f(h,r,t) = |h + r - t|\\
+补全 Hits@k & 正确实体进入前 k 名的测试三元组比例\\
+平均倒数排名 & MRR = 正确实体排名倒数的均值\\
+双塔打分 & s(q,d) = cos(E(q)(q), E(d)(d))\\
+ANN 召回损失 & 1 - |ANN 前 k 与精确前 k 的交集| / k\\
+RAG 上下文预算 & top-k 块的总 token 数 ≤ 模型上下文上限减回答预留\\
+切块重叠率 & overlap / chunk-size，常用 10％ 到 20％\\
+拒答率 & 拒答问题数 / 全部问题数\\
+误答率 & 有证据却答错或无证据仍作答的比例\\
+\end{longtable}}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{2.2cm}p{7.4cm}p{5.4cm}@{}}
+\toprule\theadrow\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule\endfirsthead\toprule\theadrow\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule\endhead\bottomrule\endlastfoot
+1945 & Bush 发表《As We May Think》 & 提出 memex，把链接式个人文献装置写成设想\\
+1957 & Firth 提出“看一个词与谁同现” & 为后来的分布语义埋下方法论线索\\
+1960 & Salton 在康奈尔启动 SMART 项目 & 统计检索与向量空间模型的实验基地\\
+1963 & Garfield 推广科学引文索引 & 引文结构成为可检索的对象\\
+1965 & Nelson 提出 hypertext & 把链接从装置里抽出，成为可复用结构\\
+1971 & MEDLINE 联机上线 & 医学文献检索从批处理转为联机\\
+1972 & Lockheed Dialog 商用 & 按连接时长计费的商用检索服务成型\\
+1973 & Lexis 推出法律全文检索 & 全文库与布尔式进入专业市场\\
+1983 & Salton 与 McGill 出版《Introduction to Modern Information Retrieval》 & 统计检索的系统教材定型\\
+1990 & Archie 用文件名索引 FTP 站点 & 互联网检索工具的早期形态\\
+1992 & NIST 举办首届 TREC & 统一语料、查询与判定，检索进入受控比较\\
+1994 & Robertson 与 Walker 给出 BM25 & 概率检索的实用打分函数成为基线\\
+1995 & AltaVista 推出全文网络检索 & 大规模网络索引进入公众视野\\
+1998 & Brin 与 Page 发表 PageRank 与 Google 架构 & 链接先验成为网络排序的核心信号\\
+1999 & W3C 发布 RDF 推荐标准 & 三元组数据模型标准化\\
+2002 & Joachims 提出 RankSVM & 排序被写成成对分类问题\\
+2005 & Burges 等提出 RankNet & 神经网络进入学习排序\\
+2006 & Berners-Lee 提出链接数据原则 & 用 HTTP URI 与 RDF 互链发布数据\\
+2007 & DBpedia 与 Freebase 上线 & 公开结构化知识与社区图谱并行\\
+2008 & SPARQL 1.0 成为 W3C 推荐标准 & RDF 图查询有了标准语言\\
+2010 & LambdaMART 公开 & 列表级排序与提升树结合\\
+2011 & schema.org 发起 & 搜索引擎共享结构化标注词表\\
+2012 & Google 推出知识图谱；Wikidata 上线 & 实体卡片进入搜索结果，公开知识库可协作编辑\\
+2013 & word2vec 与 TransE 发表 & 词与实体进入低维向量空间\\
+2016 & node2vec 发表；Freebase 停止写入 & 图表示学习推进，开放图谱维护成本显现\\
+2017 & FAISS 开源；GCN 发表 & 向量索引与图神经网络进入工程\\
+2018 & BERT 发表 & 上下文预训练改写检索与问答\\
+2020 & ColBERT 与 RAG 发表 & 后期交互与检索增强生成成形\\
+2022 & ReAct 提出推理与行动交错 & 智能体检索的常用骨架出现\\
+2024 & GraphRAG 预印本公开；欧盟人工智能法案生效 & 图谱增强生成与企业治理同时进入议程（预印本未评审）\\
+\end{longtable}}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 检索就是把关键词丢进搜索引擎检索系统还要处理切分、索引、召回、排序与评估；关键词只是查询的一种写法。
+  \item 召回越高系统越好固定结果预算下召回与精度互相拉扯，只追召回会把噪声推上前排。
+  \item BM25 是定理，参数可以照抄BM25 的参数与文档长度分布、查询长度绑定，换语料必须重调。
+  \item IDF 越大词越重要IDF 只说明稀有，罕见噪声词同样得到高权重。
+  \item 倒排索引压缩只省磁盘压缩后同样内存能缓存更多 posting，求交延迟直接下降。
+  \item 布尔检索已经淘汰在专利、法规、取证等要可解释与可复现的场景，布尔式仍是主力。
+  \item 短语查询等于语义匹配短语只约束字面顺序，换一种写法或同义词就失效。
+  \item 点击多就代表相关点击受位置、标题与品牌影响，是相关性的有偏代理。
+  \item MAP 高就是好系统MAP 只看二值相关，忽略分级相关与结果多样性。
+  \item 评估集越大越可信规模不解决偏置；标注口径与抽样方式更决定可信度。
+  \item 查询改写总是提升效果扩展词过多会稀释原查询，收益随基线强弱反转。
+  \item 知识图谱就是一个图数据库图数据库只是存储，图谱的核心是模式、消歧与关系语义。
+  \item 三元组越多图谱越强无约束扩张会放大冲突，查询时还要额外消解。
+  \item 语义网失败是因为表达力不够失败点在发布与维护成本，标准化成本先于收益。
+  \item 有了 URI 就能自动合并实体URI 只提供标识，合并仍需消歧与人工校验。
+  \item 工业图谱靠算法就能保精度高精度场景靠模式约束、置信度分级与人工校验，算法只是其中一环。
+  \item 向量检索可以全面替代关键词专名、型号、错误码与数字上词项匹配更稳，混合检索才是常态。
+  \item ANN 的召回损失可以忽略损失随数据分布与参数变化，必须单独评估。
+  \item 图嵌入能补出所有缺失边它只在训练分布相近的关系上外推，长尾与全新关系无能为力。
+  \item RAG 能消除幻觉检索只提供证据，生成仍可能误读、拼接或越界。
+\end{enumerate}

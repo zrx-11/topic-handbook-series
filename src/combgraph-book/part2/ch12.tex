@@ -1,0 +1,79 @@
+\chapter{极值图论：Turán 与 Erdős}
+
+极值图论问：在禁止某个子图的条件下，最多能有多少条边？Turán 定理是第一个完整答案。
+
+本章讲 Turán 定理、Erdős–Stone 与极值构造；重点是「禁图如何决定边数」。
+
+\section{Turán 定理}
+
+不含 $K_{r+1}$ 的 $n$ 顶点图，边数最多的是完全 $r$ 部图，边数 $\left(1-\frac1r\right)\frac{n^2}{2}+O(n)$。
+
+Turán 图是平衡完全多部图；它是唯一极值图（在适当条件下）。
+
+\section{Erdős–Stone}
+
+禁 $H$ 的极值边数是 $\left(1-\frac1{\chi(H)-1}\right)\frac{n^2}{2}+o(n^2)$，其中 $\chi(H)$ 是色数。
+
+Turán 是 $H=K_{r+1}$ 的特例；色数决定一阶项，二阶层结构决定更细。
+
+\section{极值构造}
+
+完全多部图、随机图、代数构造是三类常见极值构造。
+
+极值图论与 Ramsey、Szemerédi 正则性引理相连；后者是很多渐近结果的引擎。
+
+\begin{keypoint}
+\textbf{Turán 图：平衡完全 $r$ 部图}。
+\textbf{不含 $K_{r+1}$ 的最大边数由 Turán 定理给出}。
+\textbf{Erdős–Stone：色数决定一阶项}。
+\textbf{极值图常是准随机或代数构造}。
+\textbf{正则性引理是渐近工具}。
+\end{keypoint}
+
+\section{算例：$r=2$ 的 Turán 定理}
+不含三角形的图最多 $\lfloor n^2/4\rfloor$ 条边，极值图是完全二分图 $K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$。
+
+$n=4$ 时最多 4 条边，$K_{2,2}$ 达到。
+
+\section{深入：极值与随机的边界}
+极值图是「最密」的禁图图；随机图以高概率远离极值。两者从两侧夹住可能的结构。
+
+极值结果常给渐近，不给精确；精确极值图往往依赖小参数。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Turán 1941 年研究匈牙利集中营中的问题，证明 $K_{r+1}$-free 图的边数上界。
+\item Erdős–Stone 1946 年把 Turán 推广到任意禁图，用色数刻画一阶项。
+\item Szemerédi 1975 年证明正则性引理，成为极值图论与加性组合的核心工具。
+\end{enumerate}
+
+\section{格局判断}
+极值图论不是「算最大边数」的技巧，而是「禁图如何限制全局结构」。判断一个极值问题，先看禁图的色数与二阶层结构；色数给一阶，结构给精细项。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}Turán 定理对所有禁图\quad \textbf{校正：}只对完全图；一般禁图用 Erdős–Stone。
+\item \textbf{误解：}极值图唯一\quad \textbf{校正：}小参数或特殊禁图可能多解。
+\item \textbf{误解：}极值结果给精确值\quad \textbf{校正：}多数是渐近。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 不含三角形的最大边数？\\ \textit{提示：}$\lfloor n^2/4\rfloor$。
+\item Turán 图的形状？\\ \textit{提示：}平衡完全 $r$ 部图。
+\item Erdős–Stone 的一阶项由什么决定？\\ \textit{提示：}禁图的色数。
+\item 正则性引理的作用？\\ \textit{提示：}把图分解成准随机对。
+\item $n=4$ 不含三角形的最大边数？\\ \textit{提示：}4。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+12.1Turán & 6.2度 & 极值图论用度与结构。 \\
+12.2Erdős–Stone & 10.2四色 & 色数是共同参数。 \\
+12.3构造 & 13.1随机图 & 随机构造是极值对照。 \\
+\bottomrule
+\end{tabular}
+\end{center}

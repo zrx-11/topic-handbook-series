@@ -1,0 +1,60 @@
+\chapter{浮点数与条件数}
+\markboth{第 2 章\quad 浮点数与条件数}{第 2 章\quad 浮点数与条件数}
+
+计算机用有限位表示实数，这一步就决定了数值计算的天花板。理解浮点，才能判断哪些误差是必然的。
+
+\section{IEEE 754 与机器精度}
+
+\textbf{浮点数}（floating point number）是指符号位、指数位与尾数位构成的有理数。双精度有 53 位有效二进制位，机器精度 $\epsilon\approx2.2\times10^{-16}$。
+
+\textbf{次正规数}与\textbf{溢出}是边界行为，工程上必须处理，否则会出现「结果为 NaN 却查不出原因」。
+
+\section{条件数}
+
+\textbf{条件数}（condition number）$\kappa(A)=\|A\|\|A^{-1}\|$ 度量解对右端扰动的敏感度。$\kappa=10^6$ 时，双精度只能保证约 10 位有效数字。
+
+条件数是问题的属性，换算法不改变它，只能换表述或加正则化。
+
+\section{稳定性}
+
+\textbf{数值稳定性}（numerical stability）是指算法不放大已有误差。稳定算法在病态问题上仍给出「邻近问题的准确解」。
+
+稳定性与条件数相乘，才是总误差的量级。
+
+\begin{keypoint}
+\kp{条件数决定天花板}
+\textbf{双精度机器精度约 2.2e-16}，53 位有效位。
+\textbf{条件数放大输入扰动}，乘以 κ 才是输出误差。
+\textbf{条件数是问题属性}，换算法不改变。
+\textbf{稳定算法不放大误差}，但不修复病态。
+\textbf{有效位数约 16 减 log10(κ)}，这是粗略估计。
+\end{keypoint}
+
+
+\section{算例：Hilbert 矩阵}
+
+$n=10$ 的 Hilbert 矩阵条件数约 $1.6\times10^{13}$，双精度求解只剩 3 位有效数字；$n=12$ 时约 $1.7\times10^{16}$，结果不可信。这不是算法问题，是矩阵本身的属性。
+
+\section{深入：混合精度}
+
+用低精度算、高精度校，可以在保持精度的同时提速。迭代精化（iterative refinement）是经典做法，2010 年代后在 GPU 上重新流行。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「浮点误差可以忽略」。}病态问题上会吞掉全部有效位。
+
+\noindent\textbf{二、「换个算法就能解决病态」。}只能换表述或加正则。
+
+\noindent\textbf{三、「条件数等于误差」。}它只是一个放大因子。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出双精度的机器精度并说明来源。
+  \item 计算 2×2 矩阵的条件数。
+  \item 估算 κ=1e8 时的有效位数。
+  \item 区分稳定与良态。
+  \item 说明迭代精化的作用。
+\end{enumerate}
+
+\needspace{15\baselineskip}

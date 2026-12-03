@@ -1,0 +1,61 @@
+\chapter{空间、随机与近似：三条出口}
+\markboth{第 7 章\quad 空间、随机与近似}{第 7 章\quad 空间、随机与近似}
+
+时间不够，可以换资源：少用空间、允许随机、接受近似。三条出口各自长出一套理论，也各自有边界。
+
+\section{空间复杂性}
+
+\textbf{对数空间}（logarithmic space）是指工作纸带只用 $O(\log n)$ 格的类，记 L。\textbf{多项式空间}记 PSPACE，包含 NP。
+
+$L\subseteq P\subseteq NP\subseteq PSPACE$，包含关系严格性多数未知。空间可比时间省：可达性问题用对数空间即可判定。
+
+\section{随机性}
+
+\textbf{随机算法}（randomized algorithm）是指用随机位做决策的算法。\textbf{BPP}（bounded-error probabilistic polynomial time）是指错误概率有界的多项式时间随机类。
+
+去随机化是长期目标：多数人相信 $P=BPP$，但未证明。随机性在素性判定上曾被实用，2002 年 AKS 给出确定性多项式算法后，这一优势消失。
+
+\section{近似}
+
+\textbf{近似算法}（approximation algorithm）是指输出与最优值之比有保证的算法，比值称近似比。
+
+有些问题可任意逼近（PTAS），有些只能到某个常数，有些连常数都做不到——除非 $P=NP$。PCP 定理把最后一句变成了定理。
+
+\begin{keypoint}
+\kp{换资源是绕开难度的正路}
+\textbf{空间类常常比时间类更紧}，$L\subseteq P$ 是基本包含。
+\textbf{随机性未证明能增力}，$P=BPP$ 是主流猜想。
+\textbf{近似比是可证明的保证}，不是实验结果。
+\textbf{PCP 定理划出近似下界}，某些问题无法任意逼近。
+\textbf{三条出口各有边界}，不能互相替代。
+\end{keypoint}
+
+\section{算例：集合覆盖的近似比}
+
+$m$ 个元素、$n$ 个集合，贪心每次取覆盖最多未覆盖元素的集合，近似比为 $H_m\approx\ln m$。$m=10^4$ 时约 9.8，即最多用 9.8 倍最优。
+
+而一般集合覆盖在 $P\ne NP$ 下无法做到 $(1-\epsilon)\ln m$ 以内，贪心已接近最优。口径写明：无权、无重复元素。
+
+\section{深入：三种出口的组合}
+
+实际算法常常三者并用：对数空间加随机（RL）、随机加近似、近似加固定参数。固定参数可解性（FPT）把指数限制在参数上，是第四条常被忽略的出口。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「随机算法不可靠」。}错误概率可压到任意小。
+
+\noindent\textbf{二、「近似就是凑」。}近似比是可证明的界。
+
+\noindent\textbf{三、「空间省没用」。}嵌入式与流式计算中空间是硬约束。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 画出 $L\subseteq P\subseteq NP\subseteq PSPACE$ 的包含图。
+  \item 说明 BPP 的错误概率如何被压低。
+  \item 给出集合覆盖贪心的近似比估计。
+  \item 解释 PCP 定理为何给出近似下界。
+  \item 举一个 FPT 算法的例子，说明参数选择。
+\end{enumerate}
+
+\needspace{15\baselineskip}

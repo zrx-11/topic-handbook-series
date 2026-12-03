@@ -1,0 +1,139 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法清单：遇到问题先查哪一张}
+
+\begin{longtable}{@{}p{4.0cm}p{8.9cm}@{}}\toprule
+\theadrow 方法 & 适用与代价 \\ \midrule\endhead
+子群判定 & 验证非空、对 $ab^{-1}$ 封闭；比逐条验公理快。 \\
+陪集计数 & 用指数与拉格朗日定理缩小候选子群。 \\
+Sylow 计数 & 用 $n_p\equiv1\pmod p$ 与整除 $m$ 逼出正规子群。 \\
+同态基本定理 & 把同态问题化到商群，核是关键。 \\
+理想商化 & 把环问题化到商环，素/极大理想给整环/域。 \\
+局部化 & 把指定元素变成可逆，拆出局部信息。 \\
+正合列 & 把核与像串起来，长正合列算障碍。 \\
+Galois 对应 & 把中间域问题翻成子群问题，正规性对应正规子群。 \\
+特征标内积 & 用正交关系分解表示，避免构造不变子空间。 \\
+Gröbner 基 & 用标准形判理想成员与消元；注意复杂度。 \\
+\bottomrule
+\end{longtable}
+
+% @appendix F
+\chapter{参数与量级}
+
+\begin{longtable}{@{}p{4.2cm}p{4.0cm}p{4.7cm}@{}}\toprule
+\theadrow 量 & 数值/区间 & 口径 \\ \midrule\endhead
+$S_n$ 的阶 & $n!$ & 置换群 \\
+$A_n$ 的阶 & $n!/2$ & $n\ge2$ \\
+$\varphi(n)$ & $n\prod_{p\mid n}(1-1/p)$ & 欧拉函数 \\
+有限域阶 & $p^n$ & $p$ 素数，$n\ge1$ \\
+分圆域次数 & $\varphi(n)$ & $\mathbb{Q}(\zeta_n)$ \\
+$S_n$ 不可约表示数 & $p(n)$ & $n$ 的分拆数 \\
+$S_4$ 维数平方和 & $1^2+1^2+2^2+3^2+3^2=24$ & $|S_4|=24$ \\
+$A_5$ 的阶 & $60$ & 最小非阿贝尔单群 \\
+散在群个数 & $26$ & 有限单群分类 \\
+最大散在群 & Monster，阶约 $8\times10^{53}$ & $M$ \\
+Gröbner 基最坏复杂度 & 双指数 & 变量数与次数 \\
+虚二次域类数 $1$ 的判别式 & $9$ 个 & Heegner–Baker–Stark \\
+\bottomrule
+\end{longtable}
+
+% @appendix G
+\chapter{谱系：谁把问题交给了谁}
+
+\begin{longtable}{@{}p{3.4cm}p{3.4cm}p{5.1cm}@{}}\toprule
+\theadrow 先行 & 后继 & 交接内容 \\ \midrule\endhead
+伽罗瓦 & 若尔当 & 把方程可解性转成群的可解性 \\
+若尔当 & 赫尔德 & 合成列与商群结构 \\
+Sylow & 有限群论 & 素数幂子群的存在与计数 \\
+Dedekind & Noether & 理想分解与链条件公理化 \\
+Noether & Grothendieck & 交换代数成为概形的语言 \\
+Frobenius & Weyl & 特征标从有限群到紧群 \\
+Killing & Cartan & 单李代数分类的补全 \\
+Hilbert & Grothendieck & 零点定理到概形 \\
+Buchberger & Faugère & Gröbner 基到 F4/F5 \\
+Eilenberg–MacLane & Grothendieck & 范畴语言到阿贝尔范畴 \\
+\bottomrule
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案}
+
+\begin{enumerate}
+\item 偶数集合对加法成群：单位 $0$，逆为相反数，结合律继承。
+\item 阶 $1,2,3,4,6,12$ 各一个子群，对应 $12$ 的正因子。
+\item 指数 $2$ 的左陪集只有两块，等于右陪集，故正规。
+\item 取理想中最小正元素 $d$，带余除法给出理想 $=(d)$。
+\item 中国剩余定理给出 $\mathbb{Z}/6\cong\mathbb{Z}/2\oplus\mathbb{Z}/3$，也是模同构。
+\item $x^3-2$ 无有理根，三次，故不可约。
+\item 塔公式：$[\mathbb{Q}(\sqrt2,\sqrt3):\mathbb{Q}]=2\times2=4$。
+\item $\mathbb{Q}(\sqrt[3]2)$ 不含另两个复根，故非正规。
+\item $S_3$ 有三个不可约表示：平凡、符号、标准二维。
+\item $x^5-2$ 的伽罗瓦群阶为 $20$，可解，故有根式解。
+\item $|G|=15$ 时 Sylow $5$-子群与 $3$-子群都唯一，均正规，故 $G$ 循环。
+\item $\mathbb{Z}[x]$ 是 Noether 环，由 Hilbert 基定理。
+\item Tor$_1(\mathbb{Z}/4,\mathbb{Z}/6)=\mathbb{Z}/\gcd(4,6)=\mathbb{Z}/2$。
+\item $I=(x^2,xy)$ 的根号为 $(x)$，零点集不变。
+\item $\mathbb{F}_{16}=\mathbb{F}_2[x]/(x^4+x+1)$，$x$ 为本原元。
+\item $S_4$ 的不可约维数为 $1,1,2,3,3$，平方和 $24$。
+\item $\mathfrak{so}(3)\cong\mathfrak{su}(2)$ 作为实李代数。
+\item $n=3,q=2$ 时 Burnside 给出 $(2^3+2\cdot2)/3=4$ 条项链。
+\item Buchberger 算法在所有 S-多项式余式归零时终止。
+\item $\mathbb{Q}(\sqrt{-5})$ 的判别式为 $-20$，类数为 $2$。
+\item 自由群函子与遗忘函子伴随：$\mathrm{Hom}(F(S),G)\cong\mathrm{Hom}(S,U(G))$。
+\end{enumerate}
+
+% @appendix I
+\chapter{文献三层：原典、史书、前沿}
+
+\begin{enumerate}
+\item \textbf{原典。}Galois《论文与手稿》（1846）；Dedekind《数论讲义》；Noether 1921《环论中的理想理论》；Hilbert《数论报告》（1897）。
+\item \textbf{史书与综述。}van der Waerden《代数学史》；Bourbaki《数学史要素》；Wussing《群概念的起源》。
+\item \textbf{前沿与工具。}Lang《代数》；Atiyah–MacDonald《交换代数导论》；Serre《线性表示》；Cox–Little–O'Shea《理想、簇与算法》。
+\end{enumerate}
+
+% @appendix J
+\chapter{符号索引}
+
+\begin{longtable}{@{}p{2.4cm}p{7.9cm}p{2.6cm}@{}}\toprule
+\theadrow 符号 & 含义 & 首现 \\ \midrule\endhead
+$G,H$ & 群 / 子群 & 1.1 \\
+$[G:H]$ & 指数 & 2.2 \\
+$\ker\varphi$ & 同态核 & 3.3 \\
+$G/H$ & 商群 & 3.2 \\
+$R,I$ & 环 / 理想 & 4.1 \\
+$R/I$ & 商环 & 4.2 \\
+$\mathfrak{p},\mathfrak{m}$ & 素理想 / 极大理想 & 4.3 \\
+$M$ & 模 & 5.1 \\
+$R[x]$ & 多项式环 & 6.1 \\
+$[L:K]$ & 扩张次数 & 7.1 \\
+$m_\alpha$ & 极小多项式 & 7.2 \\
+$\mathrm{Gal}(L/K)$ & 伽罗瓦群 & 8.2 \\
+$L^H$ & 固定域 & 8.3 \\
+$\rho$ & 表示 & 9.1 \\
+$\chi$ & 特征标 & 9.3 \\
+$\mathbb{F}_q$ & 有限域 & 15.1 \\
+$\zeta_n$ & $n$ 次单位根 & 15.2 \\
+$\mathfrak{sl}_n$ & 特殊线性李代数 & 17.2 \\
+$S_\lambda$ & Schur 函数 & 18.2 \\
+$\mathcal{O}_K$ & 整数环 & 20.1 \\
+$\mathrm{Cl}(K)$ & 理想类群 & 20.3 \\
+$\mathbf{C}$ & 范畴 & 21.1 \\
+$F\dashv G$ & 伴随 & 21.2 \\
+$\mathrm{Ext},\mathrm{Tor}$ & 导出函子 & 13.3 \\
+\bottomrule
+\end{longtable}
+
+% @appendix K
+\chapter{三个案例：把方法用到底}
+
+\section{三次方程：从根式到群}
+Cardano 1545 年公布三次方程根式解，但公式依赖复数开方，即使三个根都是实数也可能经过复数。伽罗瓦理论解释：三次方程的群 $S_3$ 可解，根式塔存在；判别式决定三个根是否全实。计算时先用判别式判断根的类型，再选数值或根式路径。
+
+\section{五次方程：从公式到不可解}
+阿贝尔证明一般五次方程无根式解，伽罗瓦给出判据：群可解。$x^5-2$ 的群阶 $20$ 可解，故有根式解；一般五次方程的群 $S_5$ 不可解。今天求根用数值法（Durand–Kerner）或伽罗瓦群算法，不再依赖根式。
+
+\section{有限域：从理论到编码}
+$\mathbb{F}_{256}$ 用于 AES 的字节运算，$\mathbb{F}_{2^m}$ 用于 Reed–Solomon 编码。构造靠不可约多项式，运算靠本原元与 Frobenius。选错多项式会让乘法表变复杂，但域仍同构；工程上选稀疏多项式以降低门数。

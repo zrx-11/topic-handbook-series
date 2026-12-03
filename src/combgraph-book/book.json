@@ -1,0 +1,21 @@
+{
+  "slug": "combgraph-book",
+  "title": "组合与图论",
+  "subtitle": "",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "algebra-book",
+    "formal-book",
+    "logic-book",
+    "optimization-book"
+  ],
+  "metrics": {
+    "pages": 65,
+    "bookmarks": 220,
+    "cjk_chars": 16791
+  },
+  "src_hash": "bd3ac939dc73626f323aac447f1defdc26e27fcc62bedc0bbeca3d6dd99de6f8"
+}

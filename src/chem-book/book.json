@@ -1,0 +1,16 @@
+{
+  "slug": "chem-book",
+  "title": "化学",
+  "subtitle": "",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 32,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 75,
+    "bookmarks": 212,
+    "cjk_chars": 25200
+  },
+  "src_hash": "b67b6ea2c0b07d19e76200813ba374fd943910a57832bbb8eb4e52bc10840b7f"
+}

@@ -1,0 +1,69 @@
+\chapter{约束与 KKT}
+
+约束优化的最优解不在内部时，一定在边界上。KKT 条件把「边界法向」与「目标梯度」写成一组方程与不等式。
+
+本章讲拉格朗日函数、KKT 条件与约束品性。核心是「乘子在给约束定价」。
+
+\section{拉格朗日函数}
+
+$L(x,\lambda,\mu)=f(x)+\sum\lambda_i g_i(x)+\sum\mu_j h_j(x)$。等式约束用乘子，不等式约束用非负乘子。
+
+拉格朗日函数把约束吸收进目标；对 $x$ 最小化、对乘子最大化，得到对偶问题。
+
+\section{KKT 条件}
+
+平稳性：$\nabla f+\sum\lambda_i\nabla g_i+\sum\mu_j\nabla h_j=0$；原始可行；对偶可行 $\lambda_i\ge0$；互补松弛 $\lambda_i g_i=0$。
+
+凸问题且满足 Slater 条件时，KKT 充分必要；非凸时只是必要条件。
+
+\section{约束品性}
+
+Slater 条件：存在严格可行的内点。线性规划与多数凸问题满足。
+
+约束品性失效时，KKT 可能不成立；例如约束梯度线性相关且可行域退化。
+
+\begin{keypoint}
+\textbf{拉格朗日函数把约束吸收进目标}。
+\textbf{KKT = 平稳性 + 原始/对偶可行 + 互补松弛}。
+\textbf{凸 + Slater 时 KKT 充分必要}。
+\textbf{乘子是约束的影子价格}。
+\textbf{非凸时 KKT 只是必要条件}。
+\end{keypoint}
+
+\section{算例：$\min x^2$ 在 $x\ge1$ 上的 KKT}
+$L=x^2+\lambda(1-x)$。平稳性 $2x-\lambda=0$；互补松弛 $\lambda(1-x)=0$。
+
+若 $x=1$，$\lambda=2>0$；若 $x>1$，$\lambda=0$ 推出 $x=0$，不可行。故最优 $x=1,\lambda=2$。
+
+\section{深入：乘子的解释}
+乘子 $\lambda_i$ 是约束右端增加一单位时最优值的变化率。它把「资源」定价，是经济学与工程灵敏度分析的基础。
+
+乘子为零表示约束不紧；乘子为正表示约束在起作用。互补松弛就是这两句话的方程形式。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}KKT 对所有问题充分\quad \textbf{校正：}只有凸问题+约束品性才充分。
+\item \textbf{误解：}乘子必须为正\quad \textbf{校正：}等式约束乘子可正可负；不等式乘子非负。
+\item \textbf{误解：}约束越多越好\quad \textbf{校正：}多余约束可能破坏约束品性，让 KKT 失效。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 写出 $\min f$ s.t. $g\le0$ 的 KKT。\\ \textit{提示：}$\nabla f+\lambda\nabla g=0$，$\lambda\ge0$，$\lambda g=0$，$g\le0$。
+\item 乘子的经济含义？\\ \textit{提示：}约束右端的边际价值。
+\item Slater 条件是什么？\\ \textit{提示：}存在严格可行内点。
+\item 互补松弛说什么？\\ \textit{提示：}乘子与约束松弛不能同时正。
+\item 非凸时 KKT 是否充分？\\ \textit{提示：}不充分，只是必要。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+7.1拉格朗日 & 9.1费马 & 拉格朗日乘子是费马条件的约束版本。 \\
+7.2KKT & 13.1KKT 历史 & 本章给定义，部二给谱系。 \\
+7.3约束品性 & 18.2Slater & Slater 是凸松弛的常见品性条件。 \\
+\bottomrule
+\end{tabular}
+\end{center}

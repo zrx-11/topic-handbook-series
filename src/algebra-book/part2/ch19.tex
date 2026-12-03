@@ -1,0 +1,79 @@
+\chapter{计算代数：Gröbner 基与算法}
+
+多元多项式没有带余除法，理想成员判定不能靠辗转相除。Gröbner 基给出一种「标准形」，把多元问题化成一元消元。
+
+本章讲 Buchberger 算法、理想成员判定与代价。目标是知道计算代数能算什么、算不动什么。
+
+\section{单项式序与除法}
+
+Gröbner 基依赖单项式序：字典序、次数序等。固定序后，多元多项式可以做带余除法，但余式依赖除子顺序。
+
+一个理想的标准形需要一组「好」生成元，使任何多项式的余式唯一，这就是 Gröbner 基。
+
+\section{Buchberger 算法}
+
+Buchberger 算法从生成元出发，不断加入 S-多项式的余式，直到所有 S-多项式归零。终止性由单项式序的良序性保证。
+
+S-多项式消除两个首项的最小公倍，是「消元」的代数版本。算法正确但可能极慢，中间多项式膨胀。
+
+\section{理想成员判定与消元}
+
+$f$ 属于理想，当且仅当 $f$ 对 Gröbner 基的余式为零。这把理想成员问题变成除法。
+
+消元序可以消去变量，解方程组时先解一个变量，再回代。这是代数几何计算的标准流程。
+
+\begin{keypoint}
+\textbf{Gröbner 基依赖单项式序}。
+\textbf{S-多项式消除首项的最小公倍}。
+\textbf{Buchberger 算法不断加入余式直到稳定}。
+\textbf{理想成员判定 = 余式是否为零}。
+\textbf{消元序可用来解多项式方程组}。
+\end{keypoint}
+
+\section{算例：用 Gröbner 基解 $x^2+y^2=1,x-y=0$}
+取字典序 $x>y$，生成元 $x^2+y^2-1,x-y$。S-多项式化简后得到 $2y^2-1$。
+
+Gröbner 基为 $x-y,2y^2-1$。先解 $y=\pm1/\sqrt2$，再回代 $x=y$，得到两组解。
+
+\section{深入：计算代价的边界}
+Gröbner 基的复杂度是双指数最坏情形；实际算例常远好于最坏，但参数一大就爆。F4/F5 算法用线性代数加速，仍不能改变渐近界。
+
+判断能不能算，先看变量数、次数与理想的维数；低维小次数可行，高维一般不可行。不要用「有算法」推断「可计算」。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Buchberger 1965 年在博士论文中给出算法，最初用于理想成员判定；「Gröbner 基」的名字来自他导师 Gröbner。
+\item Faugère 1999 年提出 F5 算法，用签名筛选减少无用计算；F4 用矩阵消元并行化，成为现代系统的核心。
+\item 21 世纪初，Gröbner 基进入代数统计、编码与密码分析；但复杂度仍是主要瓶颈。
+\end{enumerate}
+
+\section{格局判断}
+Gröbner 基是「精确计算」的工具，不是数值近似。它的价值在可判定性：理想成员、消元、维数都能给出确定答案。代价是最坏情形不可控，工程上要配合模算术、截断与并行。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}Gröbner 基唯一\quad \textbf{校正：}依赖单项式序；换序得到不同的基。
+\item \textbf{误解：}Buchberger 算法总是很快\quad \textbf{校正：}最坏双指数，实际算例才可能快。
+\item \textbf{误解：}Gröbner 基只能解方程\quad \textbf{校正：}它还能判理想成员、算 Hilbert 函数、做消元。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item Gröbner 基依赖什么选择？\\ \textit{提示：}单项式序。
+\item $f$ 属于理想的条件是什么？\\ \textit{提示：}对 Gröbner 基的余式为零。
+\item S-多项式的作用是什么？\\ \textit{提示：}消除两个首项的最小公倍，检验新关系。
+\item Buchberger 算法何时终止？\\ \textit{提示：}所有 S-多项式余式为零时。
+\item 消元序的用途是什么？\\ \textit{提示：}消去变量，解方程组。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+19.1Buchberger & 6.2欧几里得 & 一元带余除法是 Gröbner 基的一维原型。 \\
+19.2成员判定 & 4.2商环 & 理想成员判定是商环计算的基础。 \\
+19.3消元 & 14.1坐标环 & 消元用于解簇的方程组。 \\
+\bottomrule
+\end{tabular}
+\end{center}

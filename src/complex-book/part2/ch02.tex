@@ -1,0 +1,80 @@
+\chapter{1965：复杂性类的诞生}
+\markboth{第 2 章\quad 1965：复杂性类的诞生}{第 2 章\quad 1965：复杂性类的诞生}
+
+可计算性只分「能」与「不能」。1965 年，Hartmanis 与 Stearns 把「能」再分层：同样的可计算问题，所需时间可以相差任意多。
+
+\section{时间谱系定理}
+
+\textbf{时间谱系定理}（time hierarchy theorem）是指：若 $f$ 与 $g$ 是可构造的且 $f\log f=o(g)$，则存在在时间 $g$ 内可解、但不在时间 $f$ 内可解的问题。
+
+证明用对角线：构造一个机器，模拟所有短时间机器并反其答案。
+
+\section{类的严格包含}
+
+由谱系定理得 $P\subsetneq EXP$，即多项式时间严格弱于指数时间。这是最早的非平凡严格包含。
+
+空间也有对应定理：$L\subsetneq PSPACE$。但 $P$ 与 $NP$ 之间的包含仍未知——谱系定理对角线的对象是同一资源，跨资源无能为力。
+
+\section{类的语法}
+
+一个复杂性类由一个资源界与一个模型确定：$\mathrm{TIME}(f)$、$\mathrm{SPACE}(f)$、$\mathrm{NTIME}(f)$。类之间的包含、真包含、相等，成为此后六十年的主要问题。
+
+\begin{keypoint}
+\kp{把「能算」再按资源分层}
+\textbf{谱系定理给严格包含}，同一资源不同界可分层。
+\textbf{对角线是统一证明手法}，模拟加反转。
+\textbf{跨资源包含无能为力}，P 与 NP 仍开放。
+\textbf{类由模型与界共同确定}，换一个就换一类。
+\textbf{1965 年开启整个领域}，此前只有可计算性。
+\end{keypoint}
+
+\section{算例：谱系的一个具体界}
+
+$TIME(n)\subsetneq TIME(n^3)$：存在可在 $n^3$ 内解、但不能在 $n$ 内解的问题。构造的机器长约 $n^3$ 步，模拟所有 $n$ 步机器需 $O(n^3\log n)$，取 $n^3$ 足够。
+
+\section{深入：为什么 P 与 NP 卡住}
+
+谱系定理靠「模拟并反转」，要求被模拟的机器与模拟者的资源可比。NP 是非确定类，反转一个非确定机器的答案并不给出非确定算法，对角线在此断裂。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1965 年论文。}Hartmanis 与 Stearns《On the Computational Complexity of Algorithms》发表于《Transactions of the AMS》。
+
+\noindent\textbf{二、Stearns 的动机。}他关心的是「算法需要多少存储」，谱系定理是副产品。
+
+\noindent\textbf{三、1970 年代的扩张。}Cook、Karp、Savitch 等人在数年内把类、归约、完全性拼成完整框架。
+
+\section{格局判断}
+
+本书判断：1965 年的贡献是给了「难」一把尺子——同一资源下的严格分层。尺子一旦有，跨资源的比较就成了悬案，P 与 NP 由此成为中心问题。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「谱系定理能推出 P≠NP」。}它只在同一资源内分层。
+
+\noindent\textbf{二、「类只是记号」。}类的严格包含是可证明的数学结论。
+
+\noindent\textbf{三、「对角线万能」。}非确定性与随机性都让它失效。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 陈述时间谱系定理的条件。
+  \item 说明对角线构造的思路。
+  \item 由谱系定理推出 $P\subsetneq EXP$。
+  \item 解释对角线为何不能用于 P 与 NP。
+  \item 写出 TIME、SPACE、NTIME 的定义。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+2.2类的严格包含 & 部一 4.1两个类的定义 & P 与 NP 的定义 \\
+2.3类的语法 & 部一 7.1空间复杂性 & 资源界的写法 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

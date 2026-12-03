@@ -1,0 +1,78 @@
+\chapter{1980s：RISC 与指令调度}
+\markboth{第 8 章\quad 1980s：RISC 与指令调度}{第 8 章\quad 1980s：RISC 与指令调度}
+
+RISC 把指令集简化，把复杂度推给编译器。调度从「硬件自动」变成「编译器负责」，这是分工的重新划线。
+
+\section{精简指令集}
+
+\textbf{RISC}（reduced instruction set computer）用定长指令、加载-存储结构与大量寄存器，让流水线高效。复杂指令被拆成多条简单指令。
+
+代价是编译器要负责指令选择、调度与寄存器分配，硬件不再兜底。
+
+\section{延迟槽与调度}
+
+流水线的分支延迟槽要求编译器填空；指令调度要在依赖约束下重排，填满发射间隔。
+
+\section{软流水}
+
+\textbf{软流水}（software pipelining）把循环的不同迭代交错执行，隐藏访存延迟。它是 RISC 时代最重要的循环优化之一。
+
+\begin{keypoint}
+\kp{复杂度从硬件搬到了编译器}
+\textbf{RISC 用定长与加载存储}，流水线更高效。
+\textbf{复杂指令拆成简单指令}，编译器的活变多。
+\textbf{延迟槽要求编译器填空}，硬件不再兜底。
+\textbf{调度要满足依赖约束}，填满发射间隔。
+\textbf{软流水隐藏访存延迟}，循环级并行。
+\end{keypoint}
+
+\section{算例：一次调度的收益}
+
+一个含 20 条指令的循环体，未调度时每轮停顿 4 个周期；调度后可填满，每轮降到 1 个周期，吞吐提升约 3 倍。
+
+\section{深入：VLIW 的教训}
+
+超长指令字把调度完全交给编译器，硬件极简。但编译器难以预测运行时行为，VLIW 在通用计算上失败，在数字信号处理上存活。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1980 年。}Patterson 与 Ditzel 提出 RISC 思想。
+
+\noindent\textbf{二、1985 年。}MIPS R2000 与 Berkeley RISC 进入产品。
+
+\noindent\textbf{三、1990s。}超标量与乱序执行部分收回调度权。
+
+\section{格局判断}
+
+本书判断：RISC 的真正遗产不是指令集，而是「把复杂度放在能被验证的一侧」。编译器的调度可分析、可测试，硬件的动态调度则难以形式化。代价是编译器必须知道机器细节，可移植性下降。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「RISC 就是指令少」。}关键是分工与流水线。
+
+\noindent\textbf{二、「调度是硬件的事」。}RISC 把它交给编译器。
+
+\noindent\textbf{三、「VLIW 失败说明调度无用」。}它说明静态调度的边界。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 列举 RISC 的三个特征。
+  \item 解释延迟槽的填充问题。
+  \item 说明软流水的原理。
+  \item 比较静态与动态调度。
+  \item 讨论 VLIW 失败的原因。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+8.1精简指令集 & 部一 1.2前端与后端 & 后端职责 \ \\
+8.3软流水 & 部一 7.3指令选择与调度 & 调度约束 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

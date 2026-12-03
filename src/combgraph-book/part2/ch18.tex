@@ -1,0 +1,79 @@
+\chapter{组合设计：Steiner 与有限几何}
+
+组合设计问：怎样把元素分成块，使每对元素恰好出现一次。Steiner 三元系是最经典的例子。
+
+本章讲 Steiner 系统、Kirkman 女生问题与有限几何；重点是「存在性条件」。
+
+\section{Steiner 三元系}
+
+STS$(v)$：$v$ 个点，三元块，每对点恰在一个块中。必要条件 $v\equiv1,3\pmod6$。
+
+Kirkman 1847 年证明充分性；这是设计理论的起点。
+
+\section{Kirkman 女生问题}
+
+15 个女生每天分成 5 组三人，连续 7 天每对恰见一次。这是 STS(15) 的可分解版本。
+
+解的存在性由 Kirkman 给出；它比 STS 多了「并行类」约束。
+
+\section{有限几何}
+
+射影平面是 Steiner 系统 $S(2,k,v)$ 的几何实现；$PG(2,q)$ 有 $q^2+q+1$ 个点。
+
+有限几何给设计提供代数构造；不是所有设计都来自几何。
+
+\begin{keypoint}
+\textbf{STS：每对点恰在一个三元块}。
+\textbf{必要条件 $v\equiv1,3\pmod6$}。
+\textbf{Kirkman 证明充分性}。
+\textbf{Kirkman 女生问题加并行类}。
+\textbf{有限几何给设计构造}。
+\end{keypoint}
+
+\section{算例：STS(7) 的 Fano 平面}
+7 个点，7 条线，每条线 3 点，每对点恰一条线。这是最小的非平凡 Steiner 三元系。
+
+Fano 平面是 $PG(2,2)$；它的自同构群是 $PGL(3,2)$，阶 168。
+
+\section{深入：存在性的边界}
+设计的存在性常靠组合构造与代数构造；必要条件不一定充分。
+
+Steiner 系统的一般存在性由 Wilson 1970s 解决（大 $v$ 情形），小情形仍要个案。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Kirkman 1847 年提出女生问题并给出解；Steiner 1853 年研究三元系。
+\item Fano 1892 年给出 7 点射影平面；它是有限几何的原型。
+\item Wilson 1972–1975 年证明大阶 Steiner 系统的存在性，完成存在性理论。
+\end{enumerate}
+
+\section{格局判断}
+组合设计不是「排列组合的应用题」，而是「存在性与对称性」的结构理论。判断一个设计问题，先看必要条件，再看构造；必要条件不满足，直接不可能。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}STS 对所有 $v$ 存在\quad \textbf{校正：}需要 $v\equiv1,3\pmod6$。
+\item \textbf{误解：}Kirkman 女生问题就是 STS(15)\quad \textbf{校正：}还要求可分解为并行类。
+\item \textbf{误解：}所有设计来自有限几何\quad \textbf{校正：}几何只是构造来源之一。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item STS 的必要条件？\\ \textit{提示：}$v\equiv1,3\pmod6$。
+\item STS(7) 有几个块？\\ \textit{提示：}7。
+\item Kirkman 女生问题的人数？\\ \textit{提示：}15。
+\item Fano 平面的自同构群阶？\\ \textit{提示：}168。
+\item Steiner 系统大阶存在性谁解决？\\ \textit{提示：}Wilson。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+18.1STS & 1.3计数模型 & 设计是带约束的计数。 \\
+18.2Kirkman & 2.1排列 & 分组是排列的组合。 \\
+18.3有限几何 & 14.1谱 & 有限几何有强谱性质。 \\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -1,0 +1,53 @@
+\chapter{特征值：幂法与 QR 迭代}
+\markboth{第 5 章\quad 特征值：幂法与 QR 迭代}{第 5 章\quad 特征值：幂法与 QR 迭代}
+
+特征值决定稳定性、频率与主成分。算法分两类：只要最大（或最小）几个，或要全部。
+
+\section{幂法}
+
+\textbf{幂法}（power iteration）是指反复乘矩阵并归一化，收敛到主特征向量，速率由 $|\lambda_2/\lambda_1|$ 决定。
+
+比值接近 1 时收敛极慢，需移位或子空间加速。
+
+\section{QR 迭代}
+
+\textbf{QR 迭代}（QR iteration）是指反复做 $A_k=Q_kR_k$、$A_{k+1}=R_kQ_k$，矩阵趋于上三角，对角即特征值。
+
+先化为 Hessenberg 形可把每步代价从 $O(n^3)$ 降到 $O(n^2)$，这是现代实现的基础。
+
+\begin{keypoint}
+\kp{主特征值与全部特征值}
+\textbf{幂法收敛比由 λ2/λ1 决定}，比值接近 1 则慢。
+\textbf{移位加速收敛}，取靠近目标的移位。
+\textbf{QR 迭代给全部特征值}，对角元即特征值。
+\textbf{先化 Hessenberg 降代价}，每步 O(n²) 而非 O(n³)。
+\textbf{对称矩阵有更好算法}，Lanczos 与分治。
+\end{keypoint}
+
+\section{算例：幂法收敛}
+
+取 $|\lambda_1|=10$、$|\lambda_2|=9$，比值 0.9。要把误差降到 $10^{-6}$，需迭代约 $\ln10^{-6}/\ln0.9\approx131$ 步；若比值为 0.99，则需约 1375 步。
+
+\section{深入：只求部分特征值}
+
+大规模问题上不要全部特征值。Lanczos（对称）与 Arnoldi（非对称）用 Krylov 子空间投影，代价 $O(n^2)$ 存储、$O(nnz\cdot k)$ 运算。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「幂法能给所有特征值」。}只给主特征对。
+
+\noindent\textbf{二、「QR 迭代直接用于大矩阵」。}必须先化 Hessenberg 并移位。
+
+\noindent\textbf{三、「特征值一定实」。}非对称矩阵可为复。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出幂法的迭代式与收敛比。
+  \item 估算比值 0.95 时到 1e-8 的步数。
+  \item 说明 QR 迭代为何保持相似性。
+  \item 解释 Hessenberg 化的作用。
+  \item 比较 Lanczos 与 QR 迭代的适用场景。
+\end{enumerate}
+
+\needspace{15\baselineskip}

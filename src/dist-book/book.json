@@ -1,0 +1,16 @@
+{
+  "slug": "dist-book",
+  "title": "分布式系统",
+  "subtitle": "",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 29,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 55,
+    "bookmarks": 194,
+    "cjk_chars": 15144
+  },
+  "src_hash": "c31f2ea9ce4f034f2ec4588e026a4a041b2db321aece6bc5a706a6a5a7f3c44a"
+}

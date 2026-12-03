@@ -1,0 +1,79 @@
+\chapter{随机与在线：梯度下降的现代形态}
+
+随机梯度用无偏估计替代全梯度，把每步代价从 $O(n)$ 降到 $O(1)$。它是大规模机器学习的默认算法。
+
+本章讲 SGD、动量、自适应步长与在线学习；重点是「噪声为什么有用，也有代价」。
+
+\section{随机梯度}
+
+$g_k$ 是梯度的无偏估计，$\mathbb{E}[g_k]=\nabla f$。更新 $x_{k+1}=x_k-\alpha_k g_k$。
+
+步长需递减（$\sum\alpha_k=\infty$，$\sum\alpha_k^2<\infty$）才能收敛；固定步长会在最优附近震荡。
+
+\section{动量与自适应}
+
+动量累积历史梯度，平滑噪声；Nesterov 加速在凸情形达到最优一阶速率。
+
+AdaGrad、RMSProp、Adam 按坐标缩放步长，适应稀疏与不同曲率；Adam 有偏差校正。
+
+\section{在线学习与 regret}
+
+在线学习中，每步预测后看到损失，目标是 regret $\sum(f_t(x_t)-f_t(x^*))$ 次线性。
+
+OCO 的 regret 界与 SGD 的收敛率对应；强凸情形可到 $O(\log T)$。
+
+\begin{keypoint}
+\textbf{SGD 用无偏梯度估计，每步 $O(1)$}。
+\textbf{步长递减保证收敛}。
+\textbf{动量平滑噪声，Nesterov 加速}。
+\textbf{Adam 按坐标自适应步长}。
+\textbf{在线学习用 regret 衡量}。
+\end{keypoint}
+
+\section{算例：一维二次函数的 SGD}
+$f(x)=\frac12x^2$，随机梯度 $g=x+\xi$，$\mathbb{E}\xi=0$。更新 $x_{k+1}=x_k-\alpha(x_k+\xi_k)$。
+
+固定步长时，$\mathbb{E}x_k^2$ 收敛到 $\alpha\sigma^2/(2-\alpha)$，不是零；步长递减才能到零。
+
+\section{深入：噪声的双面性}
+噪声帮助逃离鞍点与尖锐极小，可能改善泛化；但噪声也带来方差，固定步长无法精确收敛。
+
+判断 SGD 是否合适，看问题规模、梯度估计成本与是否需要精确解。小规模凸问题，全梯度+牛顿更好。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Robbins–Monro 1951 年提出随机逼近，给出步长条件与收敛性。
+\item Polyak 1964 年引入动量；Nesterov 1983 年给出加速梯度法。
+\item Kingma–Ba 2014 年提出 Adam；此前 AdaGrad（2011）、RMSProp（2012）已按坐标缩放。
+\end{enumerate}
+
+\section{格局判断}
+SGD 不是「万能优化器」：它牺牲精度换规模，适合大规模、冗余数据。判断用它是否合理，看梯度估计方差与问题条件数；方差大、需要高精度时，全梯度或二阶方法更稳。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}SGD 总收敛到全局最优\quad \textbf{校正：}非凸只到稳定点；固定步长只到邻域。
+\item \textbf{误解：}Adam 总比 SGD 好\quad \textbf{校正：}小数据/凸问题上 SGD+调参可能更好。
+\item \textbf{误解：}噪声只会拖慢\quad \textbf{校正：}噪声也能帮助逃逸与泛化。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item SGD 的无偏性指什么？\\ \textit{提示：}$\mathbb{E}[g_k]=\nabla f(x_k)$。
+\item 步长条件？\\ \textit{提示：}$\sum\alpha_k=\infty$，$\sum\alpha_k^2<\infty$。
+\item 动量的作用？\\ \textit{提示：}平滑梯度，加速一致方向。
+\item Adam 的偏差校正？\\ \textit{提示：}修正初期一阶/二阶矩估计。
+\item regret 的定义？\\ \textit{提示：}累计损失与最优固定点的差。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+16.1SGD & 6.1梯度下降 & SGD 是梯度下降的采样版。 \\
+16.2Adam & 4.2条件数 & 自适应步长应对曲率差异。 \\
+16.3在线 & 11.1极小极大 & 在线 regret 与博弈对偶相关。 \\
+\bottomrule
+\end{tabular}
+\end{center}

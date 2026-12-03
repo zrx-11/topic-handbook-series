@@ -1,0 +1,78 @@
+\chapter{2010s：Spanner 与真时间}
+\markboth{第 9 章\quad 2010s：Spanner 与真时间}{第 9 章\quad 2010s：Spanner 与真时间}
+
+2012 年 Spanner 公开：用带误差界的物理时钟（TrueTime）把跨洲强一致做成产品。
+
+\section{TrueTime}
+
+\textbf{TrueTime} 返回一个区间 $[t-\epsilon,t+\epsilon]$，$\epsilon$ 通常小于 7 毫秒。提交时等待区间过去，确保全局顺序与时间戳一致。
+
+这把「不确定的时钟」变成了「有界的不确定」，从而可用等待换取顺序。
+
+\section{代价}
+
+等待 $\epsilon$ 意味着每次提交至少延迟数毫秒；基础设施需要原子钟与 GPS。
+
+\section{意义}
+
+它证明强一致不是理论奢侈品，而是可工程化的产品，前提是愿意在硬件与延迟上付费。
+
+\begin{keypoint}
+\kp{有界不确定可以换顺序}
+\textbf{TrueTime 给区间而非点}，误差被显式标出。
+\textbf{提交等待区间过去}，用延迟换顺序。
+\textbf{代价是数毫秒与专用硬件}，原子钟与 GPS。
+\textbf{强一致可产品化}，前提是付费。
+\textbf{跨洲仍受光速约束}，物理下界不可绕。
+\end{keypoint}
+
+\section{算例：一次跨洲提交}
+
+美西到欧洲单程约 70 毫秒，$\epsilon=7$ 毫秒。一次读写事务需两轮往返加等待，端到端约 160 毫秒。较之最终一致的本地区读，慢两个量级。
+
+\section{深入：为什么不是所有系统都这么做}
+
+成本与延迟。多数业务能接受秒级不一致，换不来数毫秒的确定性。Spanner 的价值在于给出上限：需要时，强一致买得到。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、2012 年。}Spanner 论文在 OSDI 发表。
+
+\noindent\textbf{二、2017 年。}Spanner 正式商用，提供外部一致性。
+
+\noindent\textbf{三、2010s。}CockroachDB、TiDB 用混合时钟近似同类保证。
+
+\section{格局判断}
+
+本书判断：Spanner 的贡献是把「时间」重新变成可用资源——只要误差有界，就能用等待换顺序。代价是它把一致性问题转化成了基础设施投资问题，小团队难以复制。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「Spanner 证明了 CAP 失效」。}它在分区时仍要取舍。
+
+\noindent\textbf{二、「TrueTime 是精确时钟」。}它是带误差的区间。
+
+\noindent\textbf{三、「强一致不花钱」。}延迟与硬件都是成本。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说明 TrueTime 的返回值形式。
+  \item 解释提交为何要等待。
+  \item 估算跨洲事务延迟。
+  \item 列举两项基础设施成本。
+  \item 讨论混合时钟的近似。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+9.1TrueTime & 部一 2.3全序的代价 & 全序的来源 \ \\
+9.2代价 & 部一 5.2PACELC 与延迟 & 延迟取舍 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

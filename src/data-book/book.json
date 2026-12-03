@@ -1,0 +1,18 @@
+{
+  "slug": "data-book",
+  "title": "数据",
+  "subtitle": "",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 30,
+  "parts": 2,
+  "deps": [
+    "model-book"
+  ],
+  "metrics": {
+    "pages": 63,
+    "bookmarks": 209,
+    "cjk_chars": 18345
+  },
+  "src_hash": "fb9494770106b6bf93f5f53ac2008919f18da22067fa16f0327471b11764c285"
+}

@@ -1,0 +1,79 @@
+\chapter{整数与组合优化：分支定界}
+
+整数规划要求变量取整数，可行域从多面体变成离散点集。LP 松弛给界，分支定界把界收紧。
+
+本章讲分支定界、割平面与复杂度；重点是「为什么整数比连续难一档」。
+
+\section{LP 松弛与界}
+
+整数规划的 LP 松弛去掉整数约束，得到下界（最小化）。松弛解若整数，即为最优；否则分支。
+
+界的质量决定搜索树大小；强松弛（割平面）能大幅剪枝。
+
+\section{分支定界}
+
+选一个分数变量，分成 $x_i\le\lfloor x_i\rfloor$ 与 $x_i\ge\lceil x_i\rceil$ 两支，递归求解。
+
+用当前最好整数解剪掉界更差的分支；搜索顺序与分支变量选择影响效率。
+
+\section{割平面与复杂度}
+
+割平面加入有效不等式，切掉分数解但不切整数解。Gomory 割是最早的系统方法。
+
+整数规划是 NP 难的；分支定界最坏指数，实际问题靠强松弛与启发式。
+
+\begin{keypoint}
+\textbf{LP 松弛给整数规划下界}。
+\textbf{分支把分数解分成两支}。
+\textbf{当前最好整数解用于剪枝}。
+\textbf{割平面切掉分数解不切整数解}。
+\textbf{整数规划 NP 难，最坏指数}。
+\end{keypoint}
+
+\section{算例：$\max x+y$ s.t. $2x+2y\le3$, $x,y\in\mathbb{Z}_{\ge0}$}
+LP 松弛最优 $x+y=1.5$，分数。分支 $x\le0$ 或 $x\ge1$。
+
+$x\ge1$ 时 $2+2y\le3$ 给 $y\le0.5$，整数 $y=0$，目标 $1$；$x\le0$ 时 $y\le1.5$，整数 $y=1$，目标 $1$。最优 $1$。
+
+\section{深入：整数性为什么难}
+连续问题的 KKT 是局部条件；整数问题的可行域离散，没有梯度。LP 松弛的顶点可能全是分数。
+
+NP 难意味着没有已知多项式算法；实际求解依赖问题结构（网络流、背包有专用算法）。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Land–Doig 1960 年提出分支定界，用于整数线性规划。
+\item Gomory 1958 年提出割平面法；后续成为分支割（branch-and-cut）的核心。
+\item 1990s–2000s，商业求解器把分支定界、割平面、预处理与启发式结合，整数规划进入工程可用阶段。
+\end{enumerate}
+
+\section{格局判断}
+分支定界不是「暴力枚举」：界与割的质量决定它能否算。判断一个整数模型能否解，先看 LP 松弛紧不紧、变量规模与对称性；模型写得好，比换算法更有效。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}整数规划就是 LP 四舍五入\quad \textbf{校正：}四舍五入可能不可行或远离最优。
+\item \textbf{误解：}分支定界总能在合理时间解\quad \textbf{校正：}最坏指数，规模大就爆。
+\item \textbf{误解：}割平面越多越好\quad \textbf{校正：}过多割会增加每步代价，需平衡。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item LP 松弛的作用？\\ \textit{提示：}给整数规划下界。
+\item 分支的基本操作？\\ \textit{提示：}对分数变量加 $\le\lfloor\cdot\rfloor$ 或 $\ge\lceil\cdot\rceil$。
+\item 剪枝的条件？\\ \textit{提示：}分支界劣于当前最好整数解。
+\item Gomory 割的作用？\\ \textit{提示：}切掉分数解，保留整数解。
+\item 整数规划的复杂度？\\ \textit{提示：}NP 难。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+15.1LP 松弛 & 5.1线性规划 & 松弛是线性规划的直接应用。 \\
+15.2分支 & 19.1规模 & 分支树规模决定可解性。 \\
+15.3割平面 & 18.1凸松弛 & 割平面是凸松弛的加强。 \\
+\bottomrule
+\end{tabular}
+\end{center}

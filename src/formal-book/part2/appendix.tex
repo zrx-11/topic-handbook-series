@@ -1,0 +1,136 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法清单：遇到问题先查哪一张}
+
+\begin{longtable}{@{}p{4.0cm}p{8.9cm}@{}}\toprule
+\theadrow 方法 & 适用与代价 \\ \midrule\endhead
+写规范 & 先固定前置、后置与不变式，再谈证明。 \\
+结构化证明 & 按语句结构归纳，循环用不变式与变式。 \\
+wp 计算 & 从后置往回推，得到最弱前置。 \\
+分离推理 & 把堆切成不相交块，用框架规则扩展。 \\
+抽象解释 & 选抽象域、算不动点、用 widening 终止。 \\
+模型检验 & 建有限模型，写时序性质，搜索反例。 \\
+精化分层 & 抽象规范→中间模型→代码，逐层证包含。 \\
+证明工程 & 库接口、自动化重建、公理审计、CI。 \\
+认证取证 & 按标准组织证据链与工具鉴定。 \\
+判断五问 & 代价、状态、规范、团队、可信基。 \\
+\bottomrule
+\end{longtable}
+
+% @appendix F
+\chapter{参数与量级}
+
+\begin{longtable}{@{}p{4.2cm}p{4.0cm}p{4.7cm}@{}}\toprule
+\theadrow 量 & 数值/区间 & 口径 \\ \midrule\endhead
+四色构型数 & 1936 & Gonthier 形式化 \\
+seL4 代码量 & 约 1 万行 C & 验证规模 \\
+CompCert 覆盖 & C 子集 & 语义保持 \\
+EAL7 & 形式化设计验证 & CC 最高级 \\
+DO-333 & 补充文档 & 航空形式化 \\
+$\epsilon$ 典型值 & 0.01–0.05 & $\ell_\infty$ 鲁棒性 \\
+Astrée 误报 & 接近零 & 飞控代码 \\
+LCF 内核 & 数百行 ML & 可信基 \\
+mathlib 定理数 & 十万级 & 2020s 中期 \\
+奇阶定理证明页数 & 255 页 & 原始论文 \\
+FDIV 错误率 & 约 1/90 亿 & Pentium \\
+SAT 求解规模 & 百万级子句 & 工业实例 \\
+\bottomrule
+\end{longtable}
+
+% @appendix G
+\chapter{谱系：谁把问题交给了谁}
+
+\begin{longtable}{@{}p{3.4cm}p{3.4cm}p{5.1cm}@{}}\toprule
+\theadrow 先行 & 后继 & 交接内容 \\ \midrule\endhead
+Frege & Russell & 谓词逻辑到类型论 \\
+Hilbert & Gentzen & 公理系统到自然演绎 \\
+Church & Martin-Löf & 简单类型到依赖类型 \\
+Floyd & Hoare & 流程图断言到公理系统 \\
+Hoare & Reynolds & 三元组到分离逻辑 \\
+Cousot & Astrée & 抽象解释到工业分析 \\
+Clarke–Emerson & 符号模型检验 & 显式搜索到 BDD/SAT \\
+Milner & Isabelle/Coq & LCF 到现代助手 \\
+Leroy & CompCert & 编译器验证 \\
+Klein & seL4 & 内核验证 \\
+\bottomrule
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案}
+
+\begin{enumerate}
+\item 第 1 章：1) 写语句、写规则串、内核检查；2) 可证则真、真则可证；3) 必须无条件相信的部分；4) 小内核独立重建；5) 默认知识被展开。
+\item 第 2 章：1) 假设 $A$ 后 discharge；2) 2 行；3) 分情况讨论；4) 重言式都可证；5) 直觉主义逻辑。
+\item 第 3 章：1) 量词能否作用于谓词；2) 保证任意个体；3) 自反与替换；4) 有限可满足则整体可满足；5) 不能，有非标准模型。
+\item 第 4 章：1) 投影 $\lambda p.\pi_1 p$；2) 空类型；3) cut 消去；4) 控制算子；5) Prop 证明项。
+\item 第 5 章：1) 归纳构造演算；2) Isar；3) mathlib；4) 提取时；5) 小内核生成定理。
+\item 第 6 章：1) 前置与后置；2) 归纳维持并推出后置；3) 允许更确定；4) 验证无意义；5) 不能，要评审。
+\item 第 7 章：1) 状态、初始、转移、标签；2) 所有可达状态满足 $p$；3) 变量指数；4) 只证长度 $k$ 内无反例；5) 不能。
+\item 第 8 章：1) $\{Q[x/e]\}x:=e\{Q\}$；2) 不变式与变式；3) 往回推与往前推；4) 是否要求终止；5) 算术可表达可证。
+\item 第 9 章：1) 堆分两块；2) 堆为空；3) 扩展到任意环境；4) 同时拥有同一地址写权限；5) 猜分割点。
+\item 第 10 章：1) 具体到抽象、抽象到具体；2) 可靠近似；3) 加速不动点；4) 具体行为包含在抽象里；5) 飞控代码验证。
+\item 第 11 章：1) 全称；2) 类型层；3) SMT；4) 保证检查终止；5) 精化接口加依赖核心。
+\item 第 12 章：1) 接口与复用；2) 外部结果变内核证明；3) `Print Assumptions`；4) 依赖升级；5) 短但脆。
+\item 第 13 章：1) Gonthier 2005；2) 开普勒；3) 结构证明可模块化；4) Lean；5) 人。
+\item 第 14 章：1) 状态有限、代价高；2) 全输入输出一致；3) 无界状态与环境；4) 测试不等于全输入证明；5) 可达状态搜索。
+\item 第 15 章：1) 编译保持语义；2) 二进制；3) 实现包含于抽象；4) 并发、延迟、失败；5) 证明不能消灭假设。
+\item 第 16 章：1) $\epsilon$-球内标签不变；2) 多面体/线性约束；3) 分段线性析取；4) 保证对经验；5) 未评审。
+\item 第 17 章：1) DO-178C 形式化补充；2) 形式化设计验证；3) 高 SIL 可选；4) 证据与流程；5) 覆盖多供应商、保守。
+\item 第 18 章：1) 代价、状态、规范、团队、可信基；2) 小而关键；3) 错规范、玩具模型、无人维护、巨大可信基；4) 规范符合意图、环境假设；5) 用错场景更贵。
+\end{enumerate}
+
+% @appendix I
+\chapter{文献三层：原典、史书、前沿}
+
+\begin{enumerate}
+\item \textbf{原典。}Hoare 1969 公理系统；Reynolds 2002 分离逻辑；Cousot–Cousot 1977 抽象解释；Gonthier 2005 四色；Leroy 2014 CompCert。
+\item \textbf{史书与综述。}Naur–Randell 软件工程史；MacKenzie《机械证明》；Hales Flyspeck 项目文档。
+\item \textbf{前沿与工具。}Klein et al. seL4 2009；IronFleet 2015；$\alpha,\beta$-CROWN 2021；Liquid Tensor Experiment 2022。
+\end{enumerate}
+
+% @appendix J
+\chapter{符号索引}
+
+\begin{longtable}{@{}p{2.4cm}p{7.9cm}p{2.6cm}@{}}\toprule
+\theadrow 符号 & 含义 & 首现 \\ \midrule\endhead
+$\{P\}S\{Q\}$ & 霍尔三元组 & 8.1 \\
+$\mathrm{wp}(S,Q)$ & 最弱前置 & 8.2 \\
+$\mathrm{sp}(S,Q)$ & 最强后置 & 8.2 \\
+$P*Q$ & 分离合取 & 9.1 \\
+$e\mapsto v$ & 单地址断言 & 9.1 \\
+$\mathrm{emp}$ & 空堆 & 9.1 \\
+$\alpha,\gamma$ & 抽象/具体化映射 & 10.1 \\
+$\mathrm{lfp}$ & 最小不动点 & 10.2 \\
+$\Pi x:A.B$ & 依赖函数类型 & 11.1 \\
+$\Sigma x:A.B$ & 依赖对类型 & 11.1 \\
+$\mathrm{Vec}\,A\,n$ & 长度索引向量 & 11.1 \\
+$\{x:A\mid P\}$ & 精化类型 & 11.2 \\
+$\Box p$ & 总是 & 7.2 \\
+$\Diamond p$ & 最终 & 7.2 \\
+$\mathcal{U}$ & 直到 & 7.2 \\
+$\mathrm{Reach}(S_0)$ & 可达状态集 & 7.1 \\
+$\epsilon$ & 扰动半径 & 16.1 \\
+$\mathrm{beh}(\cdot)$ & 行为集 & 6.3 \\
+$\Downarrow$ & 求值关系 & 15.1 \\
+$\mathrm{DAL}$ & 航空软件等级 & 17.1 \\
+$\mathrm{EAL}$ & CC 保证等级 & 17.2 \\
+$\mathrm{SIL}$ & 安全完整性等级 & 17.3 \\
+$\mathrm{Prop}$ & 命题宇宙 & 5.1 \\
+$\mathrm{Type}$ & 类型宇宙 & 5.1 \\
+\bottomrule
+\end{longtable}
+
+% @appendix K
+\chapter{三个案例：把方法用到底}
+
+\section{FDIV：一条查表项召回一代 CPU}
+1994 年 Pentium 的浮点除法用查表近似，五个表项缺失，错误率约 1/90 亿，仍被用户复现并引发大规模召回。教训不是「测试不够多」，而是抽样覆盖不了全输入；形式等价检查把「所有输入一致」变成可证命题。
+
+\section{seL4：把内核证到二进制}
+seL4 团队从抽象规范证到 C 实现再到二进制，覆盖功能正确性、完整性与保密性。它证明微内核可以做到端到端保证，也暴露可信基仍含硬件、汇编器与链接器。
+
+\section{四色：机检与数学共同体的和解}
+Appel–Haken 的计算机证明曾被质疑「不算证明」；Gonthier 的 Coq 形式化把构型检查纳入证明项，让争议从「信程序」转为「信内核与形式化」。这不是终点，而是把信任成本说清。

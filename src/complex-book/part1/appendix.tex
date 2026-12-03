@@ -1,0 +1,213 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+判定问题 & decision problem & 答案只有是与否的问题。\\
+实例 & instance & 某一个具体输入。\\
+资源 & resource & 计算可消耗的时间、空间、随机位等。\\
+上界 & upper bound & 给出算法及其消耗。\\
+下界 & lower bound & 证明任何算法都需要这么多。\\
+图灵机 & Turing machine & 纸带、读写头与有限状态表。\\
+图灵完备 & Turing complete & 能模拟任何现存计算机。\\
+停机问题 & halting problem & 判定程序是否终止，不可判定。\\
+丘奇-图灵论题 & Church–Turing thesis & 有效计算皆可由图灵机完成。\\
+大 O 记号 & big-O notation & 增长的渐近上界。\\
+大 Θ 记号 & big-Theta notation & 上下界同阶。\\
+P & polynomial time & 多项式时间可判定。\\
+NP & nondeterministic polynomial time & 多项式时间可验证。\\
+coNP & complement of NP & 补问题属于 NP 的类。\\
+归约 & reduction & 多项式时间内保答案的映射。\\
+NP 完全 & NP-complete & 属于 NP 且 NP 中一切可归约到它。\\
+Cook–Levin 定理 & Cook–Levin theorem & SAT 是 NP 完全的。\\
+布尔可满足性 & satisfiability & 是否存在赋值使公式为真。\\
+对数空间 & logarithmic space & 工作纸带 O(log n) 格。\\
+PSPACE & polynomial space & 多项式空间可解。\\
+BPP & bounded-error probabilistic polynomial time & 有界错误的多项式随机类。\\
+随机算法 & randomized algorithm & 用随机位做决策的算法。\\
+近似比 & approximation ratio & 输出与最优值之比的上界。\\
+近似算法 & approximation algorithm & 有可证近似比的算法。\\
+时间谱系定理 & time hierarchy theorem & 同资源不同界可严格分层。\\
+单向函数 & one-way function & 易算难逆的函数。\\
+公钥密码 & public-key cryptography & 加密与解密用不同密钥。\\
+交互证明 & interactive proof & 验证者提问、证明者回答的多轮协议。\\
+零知识证明 & zero-knowledge proof & 证明命题而不泄露额外信息。\\
+PCP 定理 & PCP theorem & NP 等于对数随机位常数查询的证明类。\\
+唯一游戏猜想 & unique games conjecture & 约束近似界的中心假设。\\
+CDCL & conflict-driven clause learning & 冲突驱动子句学习的求解框架。\\
+VSIDS & variable state independent decaying sum & 变量决策的衰减打分启发式。\\
+细粒度复杂性 & fine-grained complexity & 在具体指数上给下界。\\
+SETH & strong exponential time hypothesis & k-SAT 指数无常数上界。\\
+3SUM 猜想 & 3SUM conjecture & 三数和问题无次二次算法。\\
+量子优势 & quantum supremacy & 特定任务上量子快于已知经典算法。\\
+BQP & bounded-error quantum polynomial time & 量子多项式时间可解。\\
+Shor 算法 & Shor's algorithm & 分解与离散对数的量子算法。\\
+固定参数可解 & fixed-parameter tractability & 指数只依赖参数的算法。\\
+去随机化 & derandomization & 把随机算法改成确定性。\\
+平均情形 & average case & 按输入分布度量的代价。\\
+最坏情形 & worst case & 对所有输入的最大代价。\\
+非确定图灵机 & nondeterministic Turing machine & 每步可分支的模型。\\
+验证器 & verifier & 检查候选解的算法。\\
+证书 & certificate & 使验证器接受的候选解。\\
+完全性 & completeness & 类中一切问题可归约到它。\\
+困难性 & hardness & 类中一切问题可归约自它。\\
+电路复杂性 & circuit complexity & 用门数度量的非均匀模型。\\
+自然证明 & natural proofs & Razborov–Rudich 的壁垒。\\
+相对化 & relativization & 加神谕后结论不变的性质。\\
+对角化 & diagonalization & 构造反例的经典手法。\\
+熵 & entropy & 随机性的度量。\\
+采样任务 & sampling task & 输出服从特定分布的量子演示。\\
+容错阈值 & fault-tolerance threshold & 纠错可压过噪声的界限。\\
+近似保持归约 & approximation-preserving reduction & 同时保持近似比。\\
+参数化问题 & parameterized problem & 带参数的判定问题。\\
+核化 & kernelization & 把实例压到参数规模的多项式算法。\\
+伪随机生成器 & pseudorandom generator & 短种子扩展为长串。\\
+神谕 & oracle & 可一步回答某类问题的黑箱。\\
+类 & complexity class & 由模型与资源界确定的问题集合。\\
+包含关系 & inclusion & 一个类是否含于另一类。\\
+真包含 & strict inclusion & 包含且不相等。\\
+开放问题 & open problem & 未证未否的命题。\\
+归约链 & reduction chain & 逐级构造的归约序列。\\
+近似困难 & inapproximability & 近似到某界即蕴含类崩塌。\\
+平均情形困难 & average-case hardness & 随机实例上仍难。\\
+多项式层级 & polynomial hierarchy & NP 之上逐层加量词的类。\\
+空间谱系 & space hierarchy & 空间界的严格分层。\\
+可构造性 & constructibility & 界可由机器在相应资源内算出。\\
+编码 & encoding & 把对象写成字符串。\\
+语义安全 & semantic security & 密文不泄露明文信息。\\
+复杂度假设 & complexity assumption & 作为条件使用的未证命题。\\
+\end{longtable}
+}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.4cm}p{11.4cm}@{}}
+\caption{核心公式与包含关系}\label{tab:formB}\\
+\toprule
+\theadrow
+\textbf{名称} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{名称} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+大 O 定义 & $f=O(g)$：$\exists C,n_0$，$n\ge n_0$ 时 $f(n)\le Cg(n)$\\
+大 Θ 定义 & $f=\Theta(g)$：$f=O(g)$ 且 $g=O(f)$\\
+多项式归约 & $A\le_p B$：多项式时间映射且答案保持\\
+NP 定义 & $L\in NP$：存在多项式验证器 $V$ 与多项式 $p$\\
+完全性 & $L\in NPC$：$L\in NP$ 且 $\forall A\in NP$，$A\le_p L$\\
+时间谱系 & $f\log f=o(g)\Rightarrow \mathrm{TIME}(f)\subsetneq\mathrm{TIME}(g)$\\
+包含链 & $L\subseteq P\subseteq NP\subseteq PSPACE\subseteq EXP$\\
+BPP 错误界 & 错误概率 $\le1/3$，重复 $k$ 轮降至 $2^{-\Omega(k)}$\\
+PCP 记号 & $NP=PCP[O(\log n),O(1)]$\\
+近似比 & $\max(\mathrm{ALG}/\mathrm{OPT},\mathrm{OPT}/\mathrm{ALG})\le\rho$\\
+集合覆盖贪心 & $H_m=\sum_{i=1}^m 1/i\approx\ln m$\\
+3-SAT 随机界 & 随机赋值期望满足 $7/8$\\
+数域筛 & $L_n[\tfrac13,1.923]$\\
+SETH & $\mathrm{sat}(k)\ge(2-\epsilon_k)^n$，$\epsilon_k\to0$\\
+量子包含 & $P\subseteq BQP\subseteq PSPACE$\\
+Shor 复杂度 & 分解 $O((\log n)^3)$ 量子门\\
+CDCL 学习 & 冲突子句由蕴含图割得到\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{9.2cm}p{4.55cm}@{}}
+\caption{复杂性理论大事年表（1936–2021）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1936 & Turing《On Computable Numbers》 & 可计算性被形式化\\
+1936 & Church 发表 $\lambda$ 演算定义 & 两条路径等价\\
+1943 & McCulloch 与 Pitts 的神经元模型 & 计算模型扩散\\
+1956 & Shannon 开关电路 & 电路复杂性起点\\
+1965 & Hartmanis 与 Stearns 谱系定理 & 复杂性类诞生\\
+1965 & Edmonds 提出「好算法」 & 多项式时间成为标准\\
+1971 & Cook 证明 SAT 完全 & 完全性概念成形\\
+1972 & Karp 列 21 个完全问题 & 版图扩张\\
+1972 & Levin 独立得到同类结论 & 苏联学派的贡献\\
+1975 & Baker–Gill–Solovay 相对化 & 壁垒之一\\
+1976 & Diffie 与 Hellman 公钥交换 & 难度可工程化\\
+1977 & RSA 发表 & 分解成为安全基础\\
+1979 & Garey 与 Johnson 专著 & 完全问题目录化\\
+1985 & 交互证明与零知识 & 证明形态改写\\
+1985 & Babai 的随机性论文 & 随机类系统化\\
+1990 & Shamir 证明 IP=PSPACE & 交互强于静态证明\\
+1992 & PCP 定理 & 近似困难成形\\
+1994 & Shor 量子分解算法 & 公钥密码受威胁\\
+1994 & Razborov–Rudich 自然证明 & 壁垒之二\\
+2000 & 克雷研究所列七问 & P≠NP 公共化\\
+2001 & Håstad 最优不可近似 & 紧界出现\\
+2002 & AKS 确定性素性判定 & 去随机化的里程碑\\
+2003 & MiniSat 发布 & 求解器工程化\\
+2008 & Aaronson–Wigderson 代数化 & 壁垒之三\\
+2010 & SETH 系统提出 & 细粒度下界\\
+2019 & Sycamore 量子优势演示 & 采样任务的速度差\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「复杂性就是程序跑多久」。它度量资源随输入规模的增长。
+  \item 「多项式就一定实用」。$n^{100}$ 是多项式，实际不可行。
+  \item 「大 O 给出精确复杂度」。它只是上界。
+  \item 「NP 就是不可解」。NP 问题都可解，只是可能很慢。
+  \item 「NP 的 N 指非多项式」。它指非确定。
+  \item 「P=NP 已被证明不成立」。仍是开放问题。
+  \item 「NPC 问题一样难」。归约只保多项式，实际差别巨大。
+  \item 「证明 NPC 就该放弃」。实例结构与近似常给出路。
+  \item 「归约是双向的」。单向即可，方向决定结论。
+  \item 「归约只要保『是』」。必须双向保答案。
+  \item 「不可判定问题无法研究」。其子类与近似版可研究。
+  \item 「随机算法不可靠」。错误概率可压到工程可忽略。
+  \item 「近似就是凑数」。近似比是可证明的界。
+  \item 「PCP 只是理论」。它决定近似算法的目标值。
+  \item 「谱系定理能推出 P≠NP」。它只在同一资源内分层。
+  \item 「密码学证明了 P≠NP」。它只依赖弱假设与经验。
+  \item 「密钥越长越安全」。实现缺陷常先失效。
+  \item 「SAT 求解器靠暴力」。学习、启发式与重启才是关键。
+  \item 「量子计算能解 NP 完全」。BQP 与 NP 关系未知。
+  \item 「量子优势已经证明」。它是与当时经典算法的比较。
+\end{enumerate}
+
+\needspace{15\baselineskip}

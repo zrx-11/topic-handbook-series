@@ -1,0 +1,69 @@
+\chapter{变换与降维：让结构显形}
+
+原始变量常不是最有信息的形式。变换改变尺度与形状，降维把高维压到低维，让结构可见。
+
+本章讲标准化、对数变换、主成分分析与嵌入。原则是：变换要可解释，降维要可逆或至少可定位。
+
+\section{标准化与非线性变换}
+
+Z 分数把变量变成均值 0、方差 1；最小–最大缩放到区间。两者都受异常值影响。
+
+对数变换压缩长尾；Box–Cox 找更接近正态的幂。变换后要能解释回原尺度。
+
+\section{主成分分析}
+
+PCA 找方差最大的正交方向。第一主成分是协方差矩阵最大特征值对应的特征向量。
+
+PCA 对尺度敏感，先标准化；它对线性结构有效，对非线性流形不够。
+
+\section{嵌入与流形}
+
+t-SNE、UMAP 把高维邻接关系压到二维，适合可视化，不适合距离解释。
+
+嵌入的簇可能是参数产物；换随机种子会变。
+
+\begin{keypoint}
+\textbf{标准化受异常值影响}。
+\textbf{对数变换压缩长尾}。
+\textbf{PCA 找方差最大方向}。
+\textbf{PCA 对尺度敏感，先标准化}。
+\textbf{t-SNE/UMAP 适合看，不适合量距离}。
+\end{keypoint}
+
+\section{算例：PCA 的二维投影}
+两个高度相关的变量，第一主成分沿相关方向，第二主成分几乎无方差。
+
+降到一维保留大部分方差，但失去「偏离主方向」的个体差异。
+
+\section{深入：降维的代价}
+降维丢的是方差小的方向，不一定是噪声；有时信号恰在低方差方向。
+
+可解释性也丢：主成分是线性组合，命名要靠载荷。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}PCA 能发现所有结构\quad \textbf{校正：}它只找线性方差方向。
+\item \textbf{误解：}t-SNE 的距离有意义\quad \textbf{校正：}全局距离常失真。
+\item \textbf{误解：}降维总提升模型\quad \textbf{校正：}可能丢掉关键信号。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item Z 分数做什么？\\ \textit{提示：}均值 0、方差 1。
+\item 对数变换适合什么？\\ \textit{提示：}长尾正偏分布。
+\item PCA 第一主成分？\\ \textit{提示：}最大特征值方向。
+\item PCA 为什么要标准化？\\ \textit{提示：}否则量纲大的变量主导。
+\item t-SNE 适合什么？\\ \textit{提示：}可视化邻接，不适合量距离。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+8.1变换 & 2.1尺度 & 变换改变尺度假设。 \\
+8.2PCA & 11.3矩阵 & PCA 是特征分解的应用。 \\
+8.3嵌入 & 16.1可视化 & 嵌入是可视化的一种。 \\
+\bottomrule
+\end{tabular}
+\end{center}

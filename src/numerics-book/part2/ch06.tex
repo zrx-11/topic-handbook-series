@@ -1,0 +1,74 @@
+\chapter{1980s：BLAS/LAPACK 与 IEEE 754}
+\markboth{第 6 章\quad 1980s：BLAS/LAPACK 与 IEEE 754}{第 6 章\quad 1980s：BLAS/LAPACK 与 IEEE 754}
+
+1980 年代两件事同时定型：浮点运算有了统一标准，线性代数有了分层接口。前者让结果可复现，后者让性能可移植。
+
+\section{IEEE 754}
+
+\textbf{IEEE 754} 规定浮点格式、舍入规则、异常处理（溢出、下溢、非数）。1985 年定稿后，不同机器的同一程序给出相同结果。
+
+这把「结果不一致」从算法问题变成了实现问题。
+
+\section{BLAS 与 LAPACK}
+
+\textbf{BLAS}（basic linear algebra subprograms）定义三级基本运算：向量、矩阵向量、矩阵矩阵。\textbf{LAPACK} 在其上实现分解与求解。
+
+分层使厂商只需优化 BLAS 一层，上层库自动获益。
+
+\begin{keypoint}
+\kp{标准让性能与结果都可移植}
+\textbf{IEEE 754 统一浮点语义}，同程序同结果。
+\textbf{舍入规则被明确规定}，可复现性有了依据。
+\textbf{BLAS 分三级运算}，优化集中在一层。
+\textbf{LAPACK 建在 BLAS 之上}，换实现不改接口。
+\textbf{标准与库互相成就}，可移植才可积累。
+\end{keypoint}
+
+\section{算例：BLAS 三级的速度差}
+
+矩阵乘法（三级）在现代 CPU 上可达 50 GFLOPS，矩阵向量乘（二级）约 5 GFLOPS，向量运算（一级）受内存带宽限制约 2 GFLOPS。差一个量级，故算法应尽量转成三级。
+
+\section{深入：分块与缓存}
+
+三级运算的收益来自分块：把矩阵切成能装进缓存的块，重复使用数据。块大小由缓存容量决定，这一参数在不同机器上需重新调。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1985 年。}IEEE 754-1985 发布，规定单双精度与舍入模式。
+
+\noindent\textbf{二、1979–1988 年。}BLAS 分三级逐步成型，Dongarra 等人推动。
+
+\noindent\textbf{三、1992 年。}LAPACK 1.0 发布，成为稠密线性代数标准库。
+
+\section{格局判断}
+
+本书判断：标准与库的组合，是数值计算从「手艺」变成「基础设施」的关键一步。代价是标准滞后于硬件：新格式（如 bfloat16）出现后，规范要数年才能跟上。
+
+\noindent\textbf{一、「IEEE 754 保证结果正确」。}它只保证语义一致。
+
+\noindent\textbf{二、「LAPACK 在所有机器上都快」。}快取决于 BLAS 实现。
+
+\noindent\textbf{三、「分块参数通用」。}缓存容量不同，参数需重调。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说明 IEEE 754 规定的三类内容。
+  \item 解释 BLAS 三级运算的划分。
+  \item 估算三级与二级运算的速度差。
+  \item 讨论分块与缓存的关系。
+  \item 举一个标准滞后的例子。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+6.1IEEE 754 & 部一 2.1IEEE 754 与机器精度 & 舍入与精度 \\
+6.2BLAS 与 LAPACK & 部一 3.1直接法 & 分解的实现 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

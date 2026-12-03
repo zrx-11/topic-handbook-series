@@ -1,0 +1,78 @@
+\chapter{2020s：云原生与有状态服务}
+\markboth{第 11 章\quad 2020s：云原生与有状态服务}{第 11 章\quad 2020s：云原生与有状态服务}
+
+容器与编排把「部署」标准化，却把「状态」留给了应用。无状态服务易扩，有状态服务仍是难点。
+
+\section{编排与状态}
+
+Kubernetes 用控制器循环收敛期望状态，对有状态服务提供 StatefulSet 与持久卷。它保证身份与顺序，不保证数据一致。
+
+\section{已观测的事实}
+
+已观测：托管共识服务（如 etcd 托管、云数据库多可用区）把 Raft 类协议做成产品；多可用区部署成为默认，跨区延迟常在数毫秒到数十毫秒。
+
+\section{未评审}
+
+未评审：Serverless 有状态执行的通用方案、跨云一致性的成本收益、边缘场景下的共识可行性。这些缺少稳定的独立评测。
+
+本书对这些标注「未评审」，不作结论。
+
+\begin{keypoint}
+\kp{部署标准化了，状态没有}
+\textbf{控制器循环收敛期望状态}，声明式运维的基础。
+\textbf{StatefulSet 保身份与顺序}，不保数据一致。
+\textbf{托管共识已成产品}，多可用区为默认。
+\textbf{Serverless 状态方案未评审}，不下结论。
+\textbf{跨云一致性成本未评审}，证据不足。
+\end{keypoint}
+
+\section{算例：多可用区的延迟}
+
+同城三可用区，两两单程 1–2 毫秒。Raft 一次写需多数确认，约 4 毫秒；跨region 则升至 80 毫秒以上，差一个量级。
+
+\section{深入：编排不解决一致性}
+
+编排管的是进程与网络，不是数据。把有状态服务交给编排器，仍需自己选共识、定备份与恢复点目标。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、2014 年。}Kubernetes 开源，控制器模式成为标准。
+
+\noindent\textbf{二、2016 年。}StatefulSet 进入稳定版，有状态服务可编排。
+
+\noindent\textbf{三、2020s。}托管共识与多可用区部署成为云上默认。
+
+\section{格局判断}
+
+本书判断：云原生把「无状态」做到了极致，也把「有状态」的难度集中暴露出来。真正的分界线不在容器，而在数据是否需要跨故障域保持一致。这一点没有被编排解决，只是被托管服务商品化。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「Kubernetes 能跑有状态服务」。}它保身份，不保一致。
+
+\noindent\textbf{二、「Serverless 没有状态问题」。}有状态执行仍属未评审。
+
+\noindent\textbf{三、「多可用区就等于高可用」。}取决于共识与故障域划分。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说明控制器循环的作用。
+  \item 解释 StatefulSet 保证什么。
+  \item 估算同城与跨区共识延迟。
+  \item 列举三项未评审内容。
+  \item 讨论编排与一致性的分工。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+11.1编排与状态 & 部一 7.1三根支柱 & 运维可见性 \ \\
+11.2已观测的事实 & 部一 4.3Paxos & 共识产品化 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

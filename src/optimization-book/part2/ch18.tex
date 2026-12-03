@@ -1,0 +1,79 @@
+\chapter{凸松弛与半定规划}
+
+非凸问题难解，凸松弛把约束放宽成凸集，给出界与近似解。半定规划是其中最有力的一种。
+
+本章讲 LP/SDP 松弛、Slater 条件与近似比；重点是「松弛的界有多紧」。
+
+\section{凸松弛}
+
+把非凸约束 $x\in\mathcal{X}$ 换成凸集 $\mathcal{C}\supset\mathcal{X}$，得到下界。松弛解若在 $\mathcal{X}$ 内，即为原问题最优。
+
+松弛的质量看间隙；间隙大时需要加强割或分层。
+
+\section{半定规划}
+
+SDP 优化线性目标 over 半正定矩阵锥：$\min\langle C,X\rangle$，$\langle A_i,X\rangle=b_i$，$X\succeq0$。
+
+SDP 是凸问题，内点法可解；它统一了最大割、矩阵补全等松弛。
+
+\section{近似比与随机舍入}
+
+Max-Cut 的 Goemans–Williamson SDP 松弛给 $0.878$ 近似比，随机超平面舍入。
+
+松弛界不是保证解的质量；近似比要配合舍入算法。
+
+\begin{keypoint}
+\textbf{凸松弛给非凸问题下界}。
+\textbf{松弛解可行则原问题最优}。
+\textbf{SDP 是半正定锥上的凸优化}。
+\textbf{Goemans–Williamson 给 Max-Cut 0.878 近似}。
+\textbf{松弛界与舍入共同决定近似比}。
+\end{keypoint}
+
+\section{算例：Max-Cut 的 SDP 松弛}
+Max-Cut 写成 $\max\sum_{(i,j)\in E}(1-x_ix_j)/2$，$x_i\in\{\pm1\}$。松弛 $x_i$ 为单位向量，$X=xx^\top\succeq0$。
+
+SDP 解给向量嵌入；随机超平面把向量分成两半，期望割值至少 $0.878$ 倍最优。
+
+\section{深入：松弛的代价}
+凸松弛把离散约束放宽，界通常不紧；加强松弛（加割、lift）能收紧，但增加计算。
+
+判断松弛是否有用，看间隙相对值与求解代价；间隙太大，松弛只给下界，不足以指导解。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Nesterov–Nemirovski 1994 年系统化 SDP 内点法，证明多项式时间可解。
+\item Goemans–Williamson 1995 年用 SDP 给 Max-Cut 0.878 近似，成为近似算法的里程碑。
+\item 2000s 后，SDP 进入矩阵补全、传感器定位与机器学习；大规模 SDP 仍是瓶颈。
+\end{enumerate}
+
+\section{格局判断}
+凸松弛不是「近似算法」的全部：它给界，舍入给解。判断一个松弛是否有价值，看界与舍入的联合保证；只看界不看舍入，会高估方法。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}凸松弛的解就是原问题解\quad \textbf{校正：}通常不可行，需要舍入。
+\item \textbf{误解：}SDP 总比 LP 强\quad \textbf{校正：}SDP 更贵；LP 够用时不必上 SDP。
+\item \textbf{误解：}近似比是实际误差\quad \textbf{校正：}它是最坏情形保证，实际常更好或更差。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 凸松弛的作用？\\ \textit{提示：}给非凸问题下界。
+\item SDP 的锥约束？\\ \textit{提示：}$X\succeq0$。
+\item Max-Cut 的近似比？\\ \textit{提示：}$0.878$。
+\item 随机舍入怎么做？\\ \textit{提示：}随机超平面分向量。
+\item 松弛间隙太大怎么办？\\ \textit{提示：}加强割/分层，或换方法。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+18.1凸松弛 & 2.1凸集 & 松弛把可行域放大成凸集。 \\
+18.2SDP & 14.1内点法 & SDP 用内点法求解。 \\
+18.3近似比 & 15.1LP 松弛 & LP 松弛是 SDP 的线性特例。 \\
+\bottomrule
+\end{tabular}
+\end{center}

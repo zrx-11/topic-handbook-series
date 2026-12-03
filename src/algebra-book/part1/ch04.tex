@@ -1,0 +1,69 @@
+\chapter{环与理想}
+
+环由加法群与乘法半群组成：在一个集合上同时放加法与乘法：加法成群，乘法是半群，两者由分配律连接。整数、多项式、矩阵、函数都是环。
+
+理想是环里的「可吸收子群」。它使环能像商群一样折叠，得到商环；素理想与极大理想则记录折叠后还剩什么。
+
+\section{环公理与例子}
+
+环的加法是交换群，乘法结合，分配律连接两者。是否要求乘法单位元与交换性，视流派而定；本册默认含单位元的交换环，非交换情形单独说明。
+
+$\mathbb{Z}$、$\mathbb{Z}[x]$、$\mathbb{F}_p$、$M_n(\mathbb{R})$ 都是环。矩阵环非交换，是检验「交换性不是免费」的标准例子。
+
+\section{理想与商环}
+
+加法子群 $I$ 若满足 $rI\subseteq I$（吸收），就是理想。商环 $R/I$ 的元素是陪集，乘法 $(a+I)(b+I)=ab+I$ 良定义靠吸收律。
+
+主理想 $(a)=aR$。整数环的每个理想都是主理想；$\mathbb{Z}[x]$ 的 $(2,x)$ 不是主理想。
+
+\section{素理想与极大理想}
+
+$R/\mathfrak{p}$ 是整环时，$\mathfrak{p}$ 素；$R/\mathfrak{m}$ 是域时，$\mathfrak{m}$ 极大。极大理想必素，反之不然。
+
+$\mathbb{Z}$ 中 $(p)$ 既素又极大；$\mathbb{Z}[x]$ 中 $(x)$ 素但不极大，因为商是 $\mathbb{Z}$，不是域。
+
+\begin{keypoint}
+\textbf{环由加法群与乘法半群组成，分配律连接}。
+\textbf{理想对加法封闭且被环元素吸收}。
+\textbf{商环的乘法良定义靠吸收律}。
+\textbf{素理想对应整环，极大理想对应域}。
+\textbf{极大必素，素不必极大}。
+\end{keypoint}
+
+\section{算例：$\mathbb{Z}/6\mathbb{Z}$ 的素理想与极大理想}
+$\mathbb{Z}/6\mathbb{Z}$ 的理想对应 $6$ 的因子。$(2)$ 的商是 $\mathbb{Z}/2$，域，故极大；$(3)$ 的商是 $\mathbb{Z}/3$，也极大。
+
+$(0)$ 的商是 $\mathbb{Z}/6$，有零因子，不素。$6$ 不是素数幂，素理想与极大理想在这里恰好重合。
+
+\section{深入：理想为什么不是「子环」就够}
+子环只要求对减法与乘法封闭，不要求吸收。$\mathbb{Z}$ 在 $\mathbb{Z}[x]$ 中是子环，但不是理想：$x\cdot 1=x$ 跑出去了。
+
+吸收律保证商环的乘法不依赖代表元。少了它，$(a+I)(b+I)$ 会随代表选取而变，商结构崩溃。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}理想就是子环\quad \textbf{校正：}理想还要被整个环吸收；子环不必。
+\item \textbf{误解：}商环就是商群\quad \textbf{校正：}商环在加法商群上再加乘法相容，乘法良定义需要吸收律。
+\item \textbf{误解：}极大理想就是最大的理想\quad \textbf{校正：}极大是按包含关系没有真理想在其间，不是按大小或基数。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item 证明 $\mathbb{Z}$ 的每个理想都是主理想。\\ \textit{提示：}取理想中最小正元素 $d$，用带余除法证明理想等于 $(d)$。
+\item $\mathbb{Z}[x]/(x)\cong\mathbb{Z}$，说明 $(x)$ 是否极大。\\ \textit{提示：}商是整环不是域，故 $(x)$ 素但不极大。
+\item 求 $\mathbb{Z}/12\mathbb{Z}$ 的所有素理想。\\ \textit{提示：}对应 $12$ 的素因子：$(2)$ 与 $(3)$。
+\item 证明域只有两个理想。\\ \textit{提示：}任意非零理想含单位，故为全体。
+\item 举一个非交换环的例子。\\ \textit{提示：}$2\times2$ 实矩阵环。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+4.2商环 & 7.1域扩张 & 域是商环的特殊情形：极大理想把环压成域。 \\
+4.3素理想 & 14.2Nullstellensatz & 代数几何把素理想当点，商环当函数环。 \\
+4.1环公理 & 6.1多项式环 & 多项式环是环论最重要的例子来源。 \\
+\bottomrule
+\end{tabular}
+\end{center}

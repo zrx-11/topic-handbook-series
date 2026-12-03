@@ -306,5 +306,138 @@
     "slug": "crypto-book",
     "file": "crypto-book.pdf",
     "group": "new"
+  },
+  {
+    "order": "39",
+    "name": "统计",
+    "slug": "stat-book",
+    "file": "stat-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "40",
+    "name": "方程",
+    "slug": "eqn-book",
+    "file": "eqn-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "41",
+    "name": "复杂性",
+    "slug": "complex-book",
+    "file": "complex-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "42",
+    "name": "数值分析",
+    "slug": "numerics-book",
+    "file": "numerics-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "43",
+    "name": "编译原理",
+    "slug": "compiler-book",
+    "file": "compiler-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "44",
+    "name": "分布式系统",
+    "slug": "dist-book",
+    "file": "dist-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "45",
+    "name": "数论",
+    "slug": "number-book",
+    "file": "number-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "46",
+    "name": "最优化",
+    "slug": "optimization-book",
+    "file": "optimization-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "47",
+    "name": "代数",
+    "slug": "algebra-book",
+    "file": "algebra-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "48",
+    "name": "组合与图论",
+    "slug": "combgraph-book",
+    "file": "combgraph-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "49",
+    "name": "形式化验证",
+    "slug": "formal-book",
+    "file": "formal-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "50",
+    "name": "数据",
+    "slug": "data-book",
+    "file": "data-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "51",
+    "name": "检索与图谱",
+    "slug": "ir-kg-book",
+    "file": "ir-kg-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "52",
+    "name": "语义学",
+    "slug": "semantics-book",
+    "file": "semantics-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "53",
+    "name": "博弈论",
+    "slug": "game-book",
+    "file": "game-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "54",
+    "name": "神经科学",
+    "slug": "neuro-book",
+    "file": "neuro-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "55",
+    "name": "生物学",
+    "slug": "bio-book",
+    "file": "bio-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "56",
+    "name": "化学",
+    "slug": "chem-book",
+    "file": "chem-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "57",
+    "name": "物理学",
+    "slug": "phys-book",
+    "file": "phys-book.pdf",
+    "group": "new"
   }
 ]

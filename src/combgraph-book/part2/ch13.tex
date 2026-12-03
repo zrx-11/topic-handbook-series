@@ -1,0 +1,79 @@
+\chapter{随机图：Erdős–Rényi}
+
+随机图 $G(n,p)$ 每对顶点独立以概率 $p$ 连边。它用概率语言描述「典型图」的样子。
+
+本章讲阈值现象、连通性与巨分量；重点是「相变」。
+
+\section{$G(n,p)$ 模型}
+
+$G(n,p)$ 有 $\binom n2$ 条可能边，每条独立以 $p$ 出现。期望边数 $p\binom n2$。
+
+$G(n,m)$ 是固定边数的版本；两者在多数渐近性质上等价。
+
+\section{阈值现象}
+
+$p=c/n$ 时，巨分量出现：$c<1$ 最大分量 $O(\log n)$，$c>1$ 有 $\Theta(n)$ 的巨分量。
+
+$p=(\log n)/n$ 是连通阈值；$p\gg\log n/n$ 时图连通。
+
+\section{应用与边界}
+
+随机图是平均情形分析、网络模型与概率方法的基础。
+
+真实网络有聚类、重尾度分布，$G(n,p)$ 不足以描述；要用配置模型或 preferential attachment。
+
+\begin{keypoint}
+\textbf{$G(n,p)$ 独立连边，期望 $p\binom n2$}。
+\textbf{$p=c/n$ 是巨分量相变}。
+\textbf{$p=\log n/n$ 是连通阈值}。
+\textbf{随机图是平均情形基准}。
+\textbf{真实网络常偏离 $G(n,p)$}。
+\end{keypoint}
+
+\section{算例：巨分量相变}
+$p=c/n$，平均度 $c$。从某点出发的探索过程近似分支过程，后代均值 $c$。
+
+$c<1$ 分支过程灭绝，分量 $O(\log n)$；$c>1$ 正概率存活，巨分量 $\Theta(n)$。
+
+\section{深入：随机图的边界}
+$G(n,p)$ 的边独立， clustering 趋于 $p$，真实社会的聚类远高。
+
+用随机图做零模型，要说明它忽略了什么；否则会得出错误的结构结论。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Erdős–Rényi 1959–1960 年系列论文引入 $G(n,p)$ 与 $G(n,m)$，证明阈值现象。
+\item Gilbert 1959 年独立提出 $G(n,p)$；两者常并称 Erdős–Rényi 模型。
+\item 1990s 后，随机图成为网络科学与平均情形算法的标准模型。
+\end{enumerate}
+
+\section{格局判断}
+随机图是「零模型」，不是「真实网络」。判断一个网络结论，先问它是否只在 $G(n,p)$ 下成立；真实网络的聚类与重尾会改变阈值。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}随机图没有结构\quad \textbf{校正：}它有明确的阈值与度分布。
+\item \textbf{误解：}$p=1/n$ 时图连通\quad \textbf{校正：}$p=\log n/n$ 才连通。
+\item \textbf{误解：}真实网络就是随机图\quad \textbf{校正：}聚类与重尾不同。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item $G(n,p)$ 的期望边数？\\ \textit{提示：}$p\binom n2$。
+\item 巨分量阈值？\\ \textit{提示：}$p=c/n$，$c>1$。
+\item 连通阈值？\\ \textit{提示：}$p=\log n/n$。
+\item $G(n,p)$ 的聚类系数约多少？\\ \textit{提示：}$p$。
+\item 随机图的局限？\\ \textit{提示：}忽略聚类与重尾。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+13.1模型 & 11.3概率方法 & 随机图是概率方法的对象。 \\
+13.2阈值 & 12.1Turán & 随机与极值从两侧夹结构。 \\
+13.3应用 & 17.1平均复杂度 & 随机图用于平均情形分析。 \\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -1,0 +1,79 @@
+\chapter{代数数论：理想与类群}
+
+代数数论把整数环扩到数域，元素分解可能失败，理想分解仍唯一。类群衡量失败的程度。
+
+本章从代数侧讲整数环、分歧与类群，不重复数论册的计算细节；重点是「环论如何接管算术」。
+
+\section{整数环}
+
+数域 $K$ 的整数环 $\mathcal{O}_K$ 是 $K$ 中满足首一整系数多项式的元素。它是 Dedekind 整环，维数一、整闭、Noether。
+
+$\mathcal{O}_K$ 作为 $\mathbb{Z}$-模的秩等于 $[K:\mathbb{Q}]$；判别式记录基的「体积」。
+
+\section{分解与分歧}
+
+素理想 $(p)$ 在 $\mathcal{O}_K$ 中分解为 $\prod\mathfrak{p}_i^{e_i}$。$e_i>1$ 叫分歧，$e_i=1$ 叫非分歧。
+
+分歧由判别式控制：$p$ 分歧当且仅当 $p\mid\mathrm{disc}(K)$。非分歧部分的 Frobenius 决定剩余域扩张。
+
+\section{类群}
+
+分式理想模主理想得到理想类群 $\mathrm{Cl}(K)$，有限。类数为 $1$ 当且仅当 $\mathcal{O}_K$ 是主理想整环，即唯一分解成立。
+
+类群的结构比类数更细；类域论把类群与阿贝尔扩张对应起来，这是希尔伯特第 12 问题的起点。
+
+\begin{keypoint}
+\textbf{整数环是 Dedekind 整环}。
+\textbf{$\mathcal{O}_K$ 的 $\mathbb{Z}$-秩等于扩张次数}。
+\textbf{分歧由判别式控制}。
+\textbf{类群有限，类数 $1$ 等价于唯一分解}。
+\textbf{类域论把类群与阿贝尔扩张对应}。
+\end{keypoint}
+
+\section{算例：$\mathbb{Q}(\sqrt{-5})$ 的类群}
+$\mathcal{O}_K=\mathbb{Z}[\sqrt{-5}]$，判别式 $-20$。$6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$，元素分解不唯一。
+
+理想 $(2,1+\sqrt{-5})$ 与 $(3,1+\sqrt{-5})$ 等分解；类群阶为 $2$，由非主理想生成。
+
+\section{深入：类群的可计算性}
+类群计算靠 Minkowski 界枚举小范数理想，再做关系矩阵。对判别式大的数域，枚举量增长快，需要 L 函数与指标计算。
+
+类数问题（虚二次域类数 $1$ 的完整列表）已解决，但一般数域的类群结构仍难算。算法可行不等于规模可行。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Dedekind 1871 年引入理想，把 Kummer 的「理想数」集合化；他同时定义整数环与判别式。
+\item Hilbert 1894 年《数论报告》系统化类域论问题，提出类群的算术解释；类域论在 1920 年代由高木贞治完成。
+\item Heegner 1952、Baker 1966、Stark 1967 独立解决虚二次域类数 $1$ 问题；列表共九个判别式。
+\end{enumerate}
+
+\section{格局判断}
+代数数论的核心不是「理想比数好」，而是「在失败处换对象」。元素分解失败，理想分解成功；类群记录失败的代价。判断一个问题该用元素还是理想，先看唯一分解是否成立。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}整数环就是 $\mathbb{Z}[\alpha]$\quad \textbf{校正：}$\mathbb{Z}[\alpha]$ 可能不是整闭；整数环是整闭包，可能更大。
+\item \textbf{误解：}类数 $1$ 就是唯一分解\quad \textbf{校正：}是，对 Dedekind 整环，类数 $1$ 等价于 PID，也等价于唯一分解。
+\item \textbf{误解：}分歧只发生在小素数\quad \textbf{校正：}分歧由判别式控制，判别式可以很大；大素数也可能分歧。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item $\mathbb{Q}(\sqrt{-5})$ 的判别式是多少？\\ \textit{提示：}$-20$。
+\item $p$ 在 $\mathcal{O}_K$ 中分歧的条件是什么？\\ \textit{提示：}$p\mid\mathrm{disc}(K)$。
+\item 类数 $1$ 等价于什么？\\ \textit{提示：}整数环是主理想整环，唯一分解成立。
+\item $\mathcal{O}_K$ 的 $\mathbb{Z}$-秩是多少？\\ \textit{提示：}$[K:\mathbb{Q}]$。
+\item 虚二次域类数 $1$ 的判别式有几个？\\ \textit{提示：}九个。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+20.1整数环 & 12.2Dedekind & 整数环是 Dedekind 整环的原型。 \\
+20.2分歧 & 15.3Frobenius & 非分歧 Frobenius 是有限域 Frobenius 的 lifting。 \\
+20.3类群 & 11.1Sylow & 类群是有限阿贝尔群，Sylow 理论适用。 \\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -1,0 +1,81 @@
+\chapter{1970s–80s：密码学与单向函数}
+\markboth{第 5 章\quad 1970s–80s：密码学与单向函数}{第 5 章\quad 1970s–80s：密码学与单向函数}
+
+1970 年代中后期，Diffie、Hellman、Rivest、Shamir、Adleman 把「难」变成了可用的东西：加密的安全性建立在分解与大数运算的难度上。复杂性第一次有了商业后果。
+
+\section{单向函数}
+
+\textbf{单向函数}（one-way function）是指容易计算、但求逆困难的函数。它是否存在未知，其存在性蕴含 $P\ne NP$。
+
+密码学不需要证明 $P\ne NP$，只需要「目前无人能破」这一较弱假设。
+
+\section{公钥交换与 RSA}
+
+Diffie–Hellman 1976 年给出密钥交换：双方公开交换 $g^a$、$g^b$，共享 $g^{ab}$，窃听者需解离散对数。
+
+RSA 1977 年用大整数分解：公钥 $(e,n)$、私钥 $d$，安全性依赖分解 $n=pq$ 的困难。
+
+\section{难度的工程化}
+
+密钥长度是难度参数：1024 位、2048 位、4096 位对应不同的分解代价估计。2010 年代后 2048 位成为常见下限，1024 位被逐步淘汰。
+
+这把「复杂性类」翻译成了「年」与「美元」，是理论落地的典型路径。
+
+\begin{keypoint}
+\kp{难度第一次可以卖钱}
+\textbf{单向函数把难度变成安全}，易算难逆是其定义。
+\textbf{存在性蕴含 P≠NP}，但密码学只依赖弱假设。
+\textbf{密钥长度就是难度旋钮}，位数决定分解代价。
+\textbf{离散对数与分解是两大支柱}，交换与签名各用其一。
+\textbf{工程安全靠估计而非证明}，无人能破是经验陈述。
+\end{keypoint}
+
+\section{算例：分解代价的量级}
+
+用数域筛法分解 $n$ 位十进制整数，复杂度约 $\exp(1.9n^{1/3}(\ln n)^{2/3})$。$n=100$（约 332 位二进制）时约 $10^{20}$ 次操作，$n=200$ 时约 $10^{28}$。位数每增 50，代价升约四个量级。
+
+\section{深入：为什么密码学不必等证明}
+
+$P\ne NP$ 未证，但密码学可以运转，因为它只需要「特定实例族无人能解」。这是从最坏情形到平均情形的转移，也是复杂性理论里最成功的工程化。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1976 年。}Diffie 与 Hellman《New Directions in Cryptography》提出公钥思想与密钥交换。
+
+\noindent\textbf{二、1977 年。}Rivest、Shamir、Adleman 在《Communications of the ACM》发表 RSA。
+
+\noindent\textbf{三、1978 年。}RSA 三人与 MIT 申请专利，1983 年获授权，2000 年到期。
+
+\section{格局判断}
+
+本书判断：密码学是复杂性理论唯一大规模变现的分支，但它变现的方式是绕过理论——不证明难，只证明「目前不难破」。这让安全性始终是经验判断，也解释了为何算法进步会周期性引发迁移。
+
+\noindent\textbf{一、「密码学证明了 P≠NP」。}它只依赖弱假设与经验。
+
+\noindent\textbf{二、「密钥越长越安全」。}实现缺陷与侧信道常先失效。
+
+\noindent\textbf{三、「单向函数已构造出来」。}候选函数多，证明没有。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出单向函数的定义与它蕴含的结论。
+  \item 说明 Diffie–Hellman 的共享密钥推导。
+  \item 估算 2048 位 RSA 的分解代价。
+  \item 解释密钥长度作为难度参数的含义。
+  \item 讨论「经验安全」的风险。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+5.1单向函数 & 部一 4.1两个类的定义 & NP 的定义 \\
+5.3难度的工程化 & 部一 3.2常见的增长阶梯 & 代价的量级感 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}
+

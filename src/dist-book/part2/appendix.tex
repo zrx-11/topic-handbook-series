@@ -1,0 +1,179 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\section{怎么为一个操作选一致性}
+
+先问业务能否定义冲突合并：能则最终一致可行，不能则需共识或事务。再问延迟预算，跨区强一致的最小代价是两轮往返。
+
+\section{怎么估一次写的延迟}
+
+两轮往返加排队：同城约 4 毫秒，跨洲约 160 毫秒。共识节点数与地理分布决定常数，光速决定下界。
+
+\section{怎么读一个一致性声明}
+
+查三样：模型名称（线性一致还是最终一致）、故障假设（崩溃还是拜占庭）、读路径（走共识还是读本地）。缺一项，声明不可验证。
+
+\section{怎么设计幂等}
+
+给每次请求唯一标识，服务端保留去重窗口；或让操作天然幂等（如置值而非自增）。窗口长度决定可重试的时间跨度。
+
+\section{怎么记录一次故障复盘}
+
+记录五项：故障域与影响面、时间线与检测时点、触发条件、恢复动作、改进项与验证方式。缺时间线，因果无法确认。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{4.6cm}p{3.6cm}p{7.55cm}@{}}
+\caption{常用参数与典型取值}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{项目} & \textbf{典型值} & \textbf{说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{项目} & \textbf{典型值} & \textbf{说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+同城往返延迟 & 1–2 毫秒 & 同城可用区之间\\
+跨洲往返延迟 & 140–200 毫秒 & 美西到欧洲\\
+Raft 选举超时 & 150–300 毫秒 & 随机区间\\
+Raft 心跳 & 50 毫秒 & 领导者周期\\
+TrueTime 误差 & 小于 7 毫秒 & 常见部署\\
+崩溃容忍副本 & $2f+1$ & $f$ 为容忍数\\
+拜占庭副本 & $3f+1$ & 需交叉验证\\
+Dynamo 默认读副本 & 2 & $R+W>N$ 时可调\\
+典型复制因子 & 3 & 跨三故障域\\
+Jepsen 测试时长 & 数分钟至数小时 & 注入故障\\
+尾部采样比例 & 1\%–10\% & 按异常保留\\
+去重窗口 & 数分钟至数天 & 依业务重试跨度\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{3.0cm}p{5.2cm}p{7.55cm}@{}}
+\caption{方法与谱系}\label{tab:geneG}\\
+\toprule
+\theadrow
+\textbf{谱系} & \textbf{代表} & \textbf{留下的东西}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{谱系} & \textbf{代表} & \textbf{留下的东西}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+网络与调用 & ARPANET、Birrell–Nelson & RPC 与 IDL\\
+事务 & XA、TP 监控器 & 两阶段提交与补偿\\
+时间与顺序 & Lamport & 逻辑时钟与偏序\\
+共识 & Paxos、Raft & 多数派与领导者\\
+取舍理论 & CAP、PACELC、CALM & 一致性与延迟的边界\\
+可用优先 & Dynamo、Cassandra & 一致性哈希与冲突合并\\
+无协调 & CRDT & 可交换合并\\
+真时间 & Spanner & 有界不确定换顺序\\
+验证 & TLA+、IronFleet & 规格与模型检查\\
+编排 & Kubernetes & 控制器与有状态服务\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章：客户端超时后不知请求是否生效；重试可能重复，需幂等或去重表。
+  \item 第 2 章：Lamport 时钟本地递增、收消息取最大值加一；它只保证因果蕴含数值序。
+  \item 第 3 章：状态机复制要求命令同序与确定性执行；线性一致最强，最终一致最弱。
+  \item 第 4 章：共识需一致、有效、终止；异步模型下三者不可兼得，需部分同步假设。
+  \item 第 5 章：CAP 的 P 由网络决定，分区时只能在 C 与 A 间取舍；PACELC 补延迟维度。
+  \item 第 6 章：容忍 1 个崩溃需 3 副本，容忍 1 个拜占庭需 4 副本。
+  \item 第 7 章：指标聚合告警、日志解释原因、追踪串起调用；尾部采样保慢与错。
+  \item 第 8 章：远程调用延迟比本地高五到六个量级，且失败模式不同。
+  \item 第 9 章：两阶段提交需协调者，故障时参与者阻塞并可长期持锁。
+  \item 第 10 章：Lamport 时钟保证 $a	o b\Rightarrow C(a)<C(b)$，反之不成立。
+  \item 第 11 章：五副本单程 40 毫秒，两轮约 160 毫秒；无竞争可省一轮。
+  \item 第 12 章：分区时少数侧选 C 则拒写，选 A 则接受并留下冲突。
+  \item 第 13 章：Dynamo 用一致性哈希分键、偏好列表定副本、向量时钟检测冲突。
+  \item 第 14 章：Raft 三块为领导者选举、日志复制、安全性；随机超时避免分裂投票。
+  \item 第 15 章：CRDT 合并需交换、结合、幂等；不变量类操作不适合。
+  \item 第 16 章：TrueTime 返回 $[t-\epsilon,t+\epsilon]$，提交等待区间过去以定序。
+  \item 第 17 章：TLA+ 规格加 TLC 模型检查；状态爆炸需抽象与对称性约简。
+  \item 第 18 章：StatefulSet 保身份与顺序，不保数据一致；编排不解决一致性问题。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+
+Lamport（1978, 1998）；Birrell 与 Nelson（1984）；Fischer、Lynch、Paterson（1985）；Gilbert 与 Lynch（2002）；DeCandia 等（2007）；Ongaro 与 Ousterhout（2014）。
+
+\noindent\textbf{二、教材与综述}
+
+Tanenbaum 与 van Steen《Distributed Systems》；Kleppmann《Designing Data-Intensive Applications》；Lynch《Distributed Algorithms》。
+
+\noindent\textbf{三、实践与史料}
+
+Jepsen 的测试报告；Spanner 与 Dynamo 的工程复盘；《ACM Queue》与《Communications of the ACM》中的实践文章。
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{12.3cm}@{}}
+\caption{缩写与符号}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写} & \textbf{含义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写} & \textbf{含义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RPC & 远程过程调用\\
+IDL & 接口描述语言\\
+2PC & 两阶段提交\\
+CAP & 一致性、可用性、分区容忍\\
+PACELC & 分区与否则看延迟与一致\\
+CRDT & 无冲突复制数据类型\\
+HLC & 混合逻辑时钟\\
+FLP & Fischer–Lynch–Paterson 不可能性\\
+TTL & 生存时间\\
+SLO & 服务等级目标\\
+MTTR & 平均恢复时间\\
+$\epsilon$ & TrueTime 误差半径\\
+$f$ & 可容忍故障数\\
+$n$ & 副本数\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{一、从时钟到共识：顺序的三次让步。}1978 年放弃物理时间，1985 年放弃纯异步下的终止，1998 年用部分同步换活性。复盘要点：每次让步都把不可解问题变成可工程问题。
+
+\noindent\textbf{二、从 CAP 到 PACELC：取舍的细化。}1996 年提出，2002 年证明，2012 年补上延迟。复盘要点：一个简洁口号能推动讨论，也会长期遮蔽细节。
+
+\noindent\textbf{三、从 Dynamo 到 Spanner：两种极端都能成立。}2007 年可用优先，2012 年强一致可买。复盘要点：取舍不是对错，而是成本结构；技术选型要算的是钱与延迟。
+
+\needspace{15\baselineskip}

@@ -1,0 +1,70 @@
+\chapter{1970s：LINPACK 与软件工程}
+\markboth{第 5 章\quad 1970s：LINPACK 与软件工程}{第 5 章\quad 1970s：LINPACK 与软件工程}
+
+1970 年代，数值算法开始按软件工程的方式组织：接口、测试、文档、基准。LINPACK（1979）是第一个被广泛移植的线性代数库。
+
+\section{库的分层}
+
+底层是基本运算（点积、矩阵向量乘），中层是分解（LU、QR、Cholesky），上层是求解器。分层让复用与替换成为可能。
+
+\section{基准文化}
+
+LINPACK 基准（1979）用解稠密方程组的速度衡量机器性能，成为超级计算机排名的前身。基准统一了「快」的定义。
+
+\begin{keypoint}
+\kp{库让算法可积累}
+\textbf{分层是复用的前提}，底层与上层解耦。
+\textbf{接口稳定比实现优化更重要}，否则无法替换。
+\textbf{基准统一了性能的定义}，可比较才可改进。
+\textbf{测试与文档进入算法领域}，数值软件开始工程化。
+\textbf{移植性靠标准接口}，不靠单机优化。
+\end{keypoint}
+
+\section{算例：LINPACK 基准的规模}
+
+1979 年的基准解 100 阶稠密方程组，Cray-1 上约 1 毫秒；今日同规模约 1 微秒，提升来自向量化与缓存，而非算法阶数。
+
+\section{深入：基准的副作用}
+
+基准只测一种形状（稠密方阵），厂商便针对它优化。副作用是通用性能未必同步提升，这一矛盾此后反复出现。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1979 年。}Dongarra 等人发布 LINPACK 用户指南与基准。
+
+\noindent\textbf{二、1982 年。}LINPACK 基准成为 TOP500 的前身指标。
+
+\noindent\textbf{三、1990s。}LAPACK 取代 LINPACK，接口与分层延续。
+
+\section{格局判断}
+
+本书判断：LINPACK 的意义是把数值算法从论文附录变成了可安装的软件。代价是性能评价被单一基准主导，直到今天仍在争论基准与真实负载的差距。
+
+\noindent\textbf{一、「库只是打包」。}分层与接口设计决定可用性。
+
+\noindent\textbf{二、「基准等于真实性能」。}形状单一，易被针对。
+
+\noindent\textbf{三、「算法进步靠新公式」。}工程化带来的收益常更大。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说明库的三层结构。
+  \item 解释接口稳定为何重要。
+  \item 估算 100 阶方程组在两个时代的耗时。
+  \item 讨论基准的副作用。
+  \item 举一个分层复用的例子。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+5.1库的分层 & 部一 3.1直接法 & 分解的分层 \\
+5.2基准文化 & 部一 1.1两类误差 & 性能与精度的权衡 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}

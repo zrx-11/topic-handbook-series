@@ -1,0 +1,79 @@
+\chapter{图论算法：最短路、生成树、平面性}
+
+图论算法把结构问题变成可执行步骤：最短路找最小代价路径，生成树找最小连通骨架，平面性判定能否无交叉画图。
+
+本章讲三类算法的核心思想与代价；重点是「为什么正确、为什么快」。
+
+\section{最短路}
+
+Dijkstra 用优先队列扩张最近点，适用于非负权；Bellman–Ford 松弛 $V-1$ 轮，可处理负权与负环。
+
+Floyd–Warshall 用动态规划求全源最短路，$O(V^3)$。
+
+\section{最小生成树}
+
+Kruskal 按边权排序，用并查集判圈；Prim 从一点扩张，用优先队列选最小边。
+
+两者都是 $O(E\log V)$ 量级；正确性靠割性质。
+
+\section{平面性判定}
+
+平面性可在 $O(V)$ 时间判定（Hopcroft–Tarjan）；算法基于 DFS 与禁图结构。
+
+平面图满足 $E\le3V-6$，这是快速必要条件；不满足直接非平面。
+
+\begin{keypoint}
+\textbf{Dijkstra 要求非负权}。
+\textbf{Bellman–Ford 处理负权与负环}。
+\textbf{Kruskal 用并查集判圈}。
+\textbf{Prim 用优先队列扩张}。
+\textbf{平面图 $E\le3V-6$ 是必要条件}。
+\end{keypoint}
+
+\section{算例：Dijkstra 的一次运行}
+$s\to a$ 1，$s\to b$ 4，$a\to b$ 2，$b\to t$ 1，$a\to t$ 5。
+
+扩张顺序 $s,a,b,t$，最短路 $s\to a\to b\to t=4$，短于 $s\to a\to t=6$。
+
+\section{深入：算法的边界}
+Dijkstra 遇负权会错；Bellman–Ford 能检测负环但慢。
+
+平面性判定复杂，但平面图算法常更快；利用平面性可把指数算法降到多项式。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item Dijkstra 1956 年设计最短路算法，1959 年发表；他当时在咖啡店用手算。
+\item Kruskal 1956、Prim 1957 年给出最小生成树算法；Borůvka 1926 年更早。
+\item Hopcroft–Tarjan 1974 年给出线性时间平面性判定；Kuratowski 1930 年给禁图刻画。
+\end{enumerate}
+
+\section{格局判断}
+图论算法的选择取决于图的规模、权重与稀疏性。判断用哪个，先看权重非负、图是否稀疏、是否需要全源；没有万能算法。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}Dijkstra 能处理负权\quad \textbf{校正：}不能；负权要用 Bellman–Ford。
+\item \textbf{误解：}最小生成树唯一\quad \textbf{校正：}一般有多棵。
+\item \textbf{误解：}$E\le3V-6$ 是平面性充要条件\quad \textbf{校正：}只是必要。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item Dijkstra 的适用条件？\\ \textit{提示：}非负权。
+\item Bellman–Ford 的复杂度？\\ \textit{提示：}$O(VE)$。
+\item Kruskal 如何判圈？\\ \textit{提示：}并查集。
+\item 平面图的边数上界？\\ \textit{提示：}$E\le3V-6$。
+\item 全源最短路的经典算法？\\ \textit{提示：}Floyd–Warshall。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+19.1最短路 & 16.1网络流 & 流算法用最短路/残量。 \\
+19.2MST & 7.2生成树 & MST 是生成树的优化版。 \\
+19.3平面 & 10.3平面图 & 平面性是结构约束。 \\
+\bottomrule
+\end{tabular}
+\end{center}

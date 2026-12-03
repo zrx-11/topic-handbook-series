@@ -1,0 +1,249 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（20 条，每章一条）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、整除与 gcd 的代价估计。}
+输入为 $n$ 位二进制整数。朴素除法每步 $O(n^2)$ 位运算，欧几里得算法步数 $O(n)$，
+总代价 $O(n^3)$；用快速除法（基于 FFT 乘法）可降到 $O(n^2\log n)$ 量级。
+适用条件：位模型，忽略缓存与常数；实际库函数的常数差异可达数倍。
+
+\noindent\textbf{二、模幂的代价。}
+计算 $a^e\bmod m$ 用快速幂，$O(\log e)$ 次模乘；每次模乘 $O(n^2)$（朴素）或
+$O(n\log n)$（FFT）。适用条件：$m$ 为 $n$ 位，$e$ 为 $O(n)$ 位；若指数更大，
+按实际位数替换。边界：Montgomery 乘法可去掉除法，但需要预计算。
+
+\noindent\textbf{三、因子分解的 $L$ 记号。}
+$L_n[\alpha,c]=\exp(c(\log n)^\alpha(\log\log n)^{1-\alpha})$。二次筛 $\alpha=1/2$，
+数域筛 $\alpha=1/3$，特殊数域筛 $\alpha=1/3$ 但 $c$ 更小。适用条件：$n$ 无小因子，
+半素数；有小因子时先用试除或 Pollard rho。边界：渐近估计不代表小位数的实际排序。
+
+\noindent\textbf{四、离散对数的代价。}
+一般群用 BSGS 或 Pollard rho，$O(\sqrt N)$；$\mathbb{F}_p^\times$ 用指标演算，
+$L_p[1/3,1.923]$；椭圆曲线群用 Pollard rho，$O(\sqrt N)$。
+适用条件：群阶已知且含大素因子；阶分解已知时 Pohlig–Hellman 更快。
+
+\noindent\textbf{五、解析估计的误差项。}
+$\pi(x)=x/\log x+O(x/\log^2x)$ 是初等估计；$\operatorname{Li}(x)$ 更接近；
+在 RH 下误差 $O(\sqrt x\log x)$。适用条件：$x$ 充分大；小 $x$ 要查表或数值计算。
+边界：误差项中的常数不可计算时，只能作渐近陈述。
+
+\noindent\textbf{六、类数与单位的计算。}
+虚二次域用约化二次型，$O(|D|^{1/2+o(1)})$；一般数域用 Minkowski 界与 L 函数，
+代价随判别式增长。适用条件：判别式可分解、类数不太大；大判别式需要代数数论软件
+（PARI/GP、SageMath）。边界：类数计算没有已知多项式算法。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RSA 模数 & 2048 比特 & NIST SP 800-57，112 位安全强度。\\
+RSA 模数 & 3072 比特 & NIST SP 800-57，128 位安全强度。\\
+椭圆曲线密钥 & 256 比特 & 约 128 位安全强度，按已知最好算法。\\
+椭圆曲线密钥 & 384 比特 & 约 192 位安全强度。\\
+对称密钥 & 128 比特 & 约 128 位安全强度（Grover 模型下 64 位）。\\
+RSA-129 & 129 位十进制，1994 分解 & 二次筛，约 1600 台机器。\\
+RSA-768 & 768 比特，2009 分解 & 数域筛，约 2000 核年。\\
+孪生素数间隙 & 246 & Polymath8，2014 年公开发表。\\
+张益唐常数 & 70\,000\,000 & 2013 年论文原始估计。\\
+$\zeta$ 零点验证 & 前 $10^{13}$ 个 & Platt–Trudgian 2021 公开记录。\\
+$\varphi(100)$ & 40 & $100\prod(1-1/2)(1-1/5)=40$。\\
+$\tau(360)$ & 24 & $360=2^3\cdot3^2\cdot5$，$(3+1)(2+1)(1+1)=24$。\\
+$\sigma(360)$ & 1170 & $15\cdot13\cdot6=1170$。\\
+$\zeta(2)$ & $\pi^2/6\approx1.644934$ & 傅里叶级数或 Parseval。\\
+Brun 常数 & 约 $1.90216058$ & 孪生素数倒数和。\\
+平均素数间隙 & $\log x$ & PNT 的一阶近似。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{3.0cm}p{5.2cm}p{7.1cm}@{}}
+\caption{数论进程与谱系}\label{tab:genealogyG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称 / 版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称 / 版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+约前 300 & 欧几里得算术卷 & 公理化证明，量尽代替整除。\\
+3--13 世纪 & 孙子—秦九韶路线 & 同余算法化，服务历法推步。\\
+17 世纪 & 费马—欧拉 & 素数模实验，猜想与证明分工。\\
+1801 & 高斯《算术研究》 & 同余记号、二次型分类、互反律。\\
+1837--1859 & 狄利克雷—黎曼 & 解析数论，L 函数与零点。\\
+1844--1871 & 库默尔—戴德金 & 理想数与理想，修补唯一分解。\\
+1897--1927 & 希尔伯特—高木—阿廷 & 类域论，阿贝尔扩张的群描述。\\
+1955--1995 & 谷山—志村—Wiles & 模性，椭圆曲线与模形式。\\
+1967-- & 朗兰兹纲领 & 函子性，表示论统一数论。\\
+1977-- & RSA—ECC—NFS & 计算数论与公钥密码。\\
+2000s--2020s & 后量子标准化 & 量子模型下的算法迁移。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章：$1071=2\cdot462+147$，$462=3\cdot147+21$，$147=7\cdot21+0$，$\gcd=21$。
+  \item 第 2 章：$5040=2^4\cdot3^2\cdot5\cdot7$，$\tau=5\cdot3\cdot2\cdot2=60$，$\sigma=31\cdot13\cdot6\cdot8=19344$。
+  \item 第 3 章：$3^6\equiv1\pmod7$，$200=6\cdot33+2$，$3^{200}\equiv3^2=2\pmod7$。
+  \item 第 4 章：模 $17$ 的二次剩余为 $1,2,4,8,9,13,15,16$，共 $8$ 个。
+  \item 第 5 章：$2^9\equiv-1\pmod{19}$，$2^6\equiv7$，阶为 $18$，是原根。
+  \item 第 6 章：$\sqrt3=[1;\overline{1,2}]$，收敛子 $1,2,5/3,7/4$，误差递减。
+  \item 第 7 章：$N(2)=4$，$N(3)=9$，$N(1\pm\sqrt{-5})=6$；$a^2+5b^2=2,3$ 无解，故不可约。
+  \item 第 8 章：$\zeta(4)=\pi^4/90$，可由 Parseval 等式或傅里叶系数得到。
+  \item 第 9 章：$2\cdot3\cdot5+1=31$，$31$ 为素数，给出比 $2,3,5$ 更多的一个素数。
+  \item 第 10 章：系数 $70,21,15$；$x=1\cdot70+2\cdot21+3\cdot15=157\equiv52\pmod{105}$。
+  \item 第 11 章：$3^{16}\equiv1\pmod{17}$，$100=16\cdot6+4$，$3^{100}\equiv3^4=13\pmod{17}$。
+  \item 第 12 章：$D=-23$ 的约化型为 $x^2+xy+6y^2$、$2x^2+xy+3y^2$、$2x^2-xy+3y^2$，类数 $3$。
+  \item 第 13 章：若零点在 $1/2+\delta$，显式公式误差至少 $x^{1/2+\delta}/\rho$ 量级。
+  \item 第 14 章：$B_{32}$ 分子 $7709321041217=37\cdot208360028141$，故 $37$ 非正则。
+  \item 第 15 章：$p\equiv\pm1,\pm3,\pm4\pmod{13}$ 时 $\left(\frac{13}{p}\right)=1$，完全分裂。
+  \item 第 16 章：$\mathbb{F}_7$ 上 $y^2=x^3-x$ 的点数为 $8$，$a_7=7+1-8=0$。
+  \item 第 17 章：$\mathbb{F}_5$ 上 $y^2=x^3+1$ 的点数为 $6$，$a_5=5+1-6=0$。
+  \item 第 18 章：$10^6$ 附近平均间隙约 $\log10^6\approx13.8$，$246$ 约为其 $18$ 倍。
+  \item 第 19 章：Pollard rho 取 $x_0=2$，序列 $2,5,26,40,86,3,\dots$，$\gcd$ 得到因子 $7$ 或 $13$。
+  \item 第 20 章：二次互反对应 $\mathrm{GL}(1)$ 的狄利克雷特征与一维伽罗瓦表示。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一手文献}
+\begin{itemize}
+  \item Euclid, \emph{Elements}, Books VII--IX, c. 300 BCE.
+  \item Gauss, C. F., \emph{Disquisitiones Arithmeticae}, 1801.
+  \item Riemann, B., \"Uber die Anzahl der Primzahlen unter einer gegebenen Gr\"osse, 1859.
+  \item Dedekind, R., Supplement X to Dirichlet's \emph{Vorlesungen \"uber Zahlentheorie}, 1871.
+  \item Wiles, A., Modular elliptic curves and Fermat's Last Theorem, \emph{Annals of Mathematics}, 1995.
+\end{itemize}
+
+\noindent\textbf{综述与专题}
+\begin{itemize}
+  \item Neukirch, J., \emph{Algebraic Number Theory}, Springer, 1999.
+  \item Iwaniec, H. and Kowalski, E., \emph{Analytic Number Theory}, AMS, 2004.
+  \item Lang, S., \emph{Algebraic Number Theory}, Springer, 1994.
+  \item Gelbart, S., An elementary introduction to the Langlands program, 1984.
+\end{itemize}
+
+\noindent\textbf{教材与入门}
+\begin{itemize}
+  \item Hardy, G. H. and Wright, E. M., \emph{An Introduction to the Theory of Numbers}, Oxford, 1938（多次修订）.
+  \item Ireland, K. and Rosen, M., \emph{A Classical Introduction to Modern Number Theory}, Springer, 1990.
+  \item Silverman, J. H., \emph{The Arithmetic of Elliptic Curves}, Springer, 2009.
+  \item 华罗庚，《数论导引》，科学出版社，1957。
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{4.2cm}p{7.2cm}p{3.6cm}@{}}
+\caption{缩写与符号索引}\label{tab:symbolJ}\\
+\toprule
+\theadrow
+\textbf{符号 / 缩写} & \textbf{全称与说明} & \textbf{首现章节}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{符号 / 缩写} & \textbf{全称与说明} & \textbf{首现章节}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\gcd(a,b)$ & 最大公因子 & 1.1\\
+$a\bmod m$ & 最小非负余数 & 1.2\\
+$\Z/m\Z$ & 模 $m$ 的剩余类环 & 3.1\\
+$\varphi(m)$ & 欧拉函数 & 4.1\\
+$\left(\frac{a}{p}\right)$ & 勒让德符号 & 4.2\\
+$\operatorname{ord}_m(a)$ & 元素 $a$ 模 $m$ 的阶 & 5.1\\
+$[a_0;a_1,\dots]$ & 连分数 & 6.1\\
+$p_n/q_n$ & 第 $n$ 个收敛子 & 6.2\\
+$\mathcal{O}_K$ & 数域 $K$ 的整数环 & 7.1\\
+$\mathrm{Cl}(K)$ & 类群 & 7.3\\
+$h_K$ & 类数 & 7.3\\
+$N_{K/\mathbb{Q}}$ & 域范数 & 7.4\\
+$\zeta(s)$ & 黎曼 zeta 函数 & 8.1\\
+$L(s,\chi)$ & 狄利克雷 L 函数 & 8.3\\
+$\pi(x)$ & 不超过 $x$ 的素数个数 & 8.2\\
+$\psi(x)$ & Chebyshev 函数 & 8.4\\
+$\mathrm{GL}(n)$ & 一般线性群 & 20.1\\
+$\mathrm{Frob}_{\mathfrak p}$ & Frobenius 元素 & 15.3\\
+$E(\mathbb{F}_p)$ & 椭圆曲线的有限域点群 & 17.1\\
+$\#E(\mathbb{F}_p)$ & 群阶 & 17.1\\
+ECDLP & 椭圆曲线离散对数问题 & 17.3\\
+NFS & 数域筛 & 19.1\\
+QS & 二次筛 & 19.1\\
+BSGS & 大步小步 & 5.3\\
+RH & 黎曼假设 & 8.2\\
+GRH & 广义黎曼假设 & 8.4\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：RSA-129 的分解}
+\begin{itemize}
+  \item 时间线：1977 年作为挑战数公布；1994 年由 Lenstra 等人用二次筛分解；
+        约 1600 台机器、8 个月。
+  \item 根因：二次筛的筛段与线性代数在 1990 年代达到工程可行；互联网协调使
+        分布式计算成为可能。
+  \item 可迁移教训：公开挑战把「算法复杂度」变成可比较的工程记录；参数选择要
+        按当时最快算法与算力，而不是按设计时的直觉。
+\end{itemize}
+
+\noindent\textbf{案例二：费马大定理的证明路线}
+\begin{itemize}
+  \item 时间线：1637 年批注；1955 年谷山提出模性问题；1986 年 Ribet 连接
+        费马方程；1995 年 Wiles–Taylor 证明半稳定模性。
+  \item 根因：直接处理丢番图方程缺少结构；把方程翻译成椭圆曲线的模性，
+        才能用表示论与模形式工具。
+  \item 可迁移教训：难题的突破常来自「换对象」而不是「加算力」；翻译的质量
+        决定证明的可行性。
+\end{itemize}
+
+\noindent\textbf{案例三：RSA-768 与密钥长度}
+\begin{itemize}
+  \item 时间线：2009 年 12 月宣布分解；约 2000 核年；NFS 筛段与线性代数达到当时极限。
+  \item 根因：算法进步（NFS）与硬件进步（集群）叠加；768 比特不再提供足够的安全边际。
+  \item 可迁移教训：安全参数有生命周期；「当前未破」是工程口径，不是数学定理，
+        要定期按公开记录重估。
+\end{itemize}

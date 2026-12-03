@@ -1,0 +1,16 @@
+{
+  "slug": "compiler-book",
+  "title": "编译原理",
+  "subtitle": "",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 29,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 56,
+    "bookmarks": 189,
+    "cjk_chars": 15774
+  },
+  "src_hash": "187cd943b46c34c724d020f14c289597f126b413276ce20cfcb88fcd08124616"
+}

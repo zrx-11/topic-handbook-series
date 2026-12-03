@@ -1,0 +1,16 @@
+{
+  "slug": "phys-book",
+  "title": "物理学",
+  "subtitle": "",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 32,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 82,
+    "bookmarks": 212,
+    "cjk_chars": 27542
+  },
+  "src_hash": "d74388bf81b28e258a9b29d2a6d08357e9a473bb16ecdb7e711e1f56d4de38b1"
+}

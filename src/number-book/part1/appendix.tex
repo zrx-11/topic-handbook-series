@@ -1,0 +1,230 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+整除 & divisibility & 存在整数 $q$ 使 $b=aq$，记 $a\mid b$。\\
+因子 & divisor & 能整除给定整数的数。\\
+倍数 & multiple & 被给定整数整除的数。\\
+带余除法 & division with remainder & 把 $a$ 写成 $qb+r$，$0\le r<b$，且写法唯一。\\
+商 & quotient & 带余除法中的 $q$。\\
+余数 & remainder & 带余除法中的 $r$，满足 $0\le r<b$。\\
+最大公因子 & greatest common divisor & 同时整除两数的最大的正整数。\\
+欧几里得算法 & Euclidean algorithm & 用余数递推求最大公因子的有限过程。\\
+扩展欧几里得算法 & extended Euclidean algorithm & 同时求出公因子与贝祖系数的算法。\\
+贝祖等式 & Bézout identity & $ax+by=\gcd(a,b)$ 的整数系数表示。\\
+素数 & prime & 大于 $1$ 且正因子只有 $1$ 与自身的整数。\\
+合数 & composite & 大于 $1$ 且不是素数的整数。\\
+算术基本定理 & fundamental theorem of arithmetic & 每个大于 $1$ 的整数有唯一的素数分解。\\
+欧几里得引理 & Euclid's lemma & 素数整除乘积则整除其中一个因子。\\
+标准形 & canonical form & 按素因子指数写出的唯一分解式。\\
+因子函数 & divisor function & $\tau(n)$，$n$ 的正因子个数。\\
+因子和函数 & sum-of-divisors function & $\sigma(n)$，$n$ 的全部正因子之和。\\
+完全数 & perfect number & 满足 $\sigma(n)=2n$ 的正整数。\\
+积性函数 & multiplicative function & 互素自变量上满足 $f(ab)=f(a)f(b)$ 的函数。\\
+同余 & congruence & $m\mid(a-b)$，记 $a\equiv b\pmod m$。\\
+剩余类 & residue class & 模 $m$ 同余的全部整数构成的等价类。\\
+完全剩余系 & complete residue system & 每个剩余类恰取一个代表的集合。\\
+快速幂 & fast exponentiation & 用指数二进制分解计算 $a^e\bmod m$。\\
+中国剩余定理 & Chinese remainder theorem & 两两互素模下同余方程组的唯一解。\\
+零因子 & zero divisor & 非零元素 $a,b$ 使 $ab=0$ 的元素。\\
+单位群 & unit group & 模 $m$ 的可逆剩余类在乘法下构成的群。\\
+欧拉函数 & Euler phi function & $\varphi(m)$，与 $m$ 互素的剩余类个数。\\
+欧拉定理 & Euler's theorem & $\gcd(a,m)=1$ 时 $a^{\varphi(m)}\equiv1\pmod m$。\\
+费马小定理 & Fermat's little theorem & 素数 $p\nmid a$ 时 $a^{p-1}\equiv1\pmod p$。\\
+伪素数 & pseudoprime & 满足费马同余却不是素数的合数。\\
+二次剩余 & quadratic residue & 模 $p$ 下等于某个平方的剩余类。\\
+二次非剩余 & quadratic nonresidue & 模 $p$ 下不等于任何平方的非零剩余类。\\
+勒让德符号 & Legendre symbol & 取 $1,-1,0$ 的二次剩余判别符号。\\
+欧拉判别法 & Euler's criterion & $\left(\frac{a}{p}\right)\equiv a^{(p-1)/2}\pmod p$。\\
+二次互反律 & quadratic reciprocity & 两个奇素数的勒让德符号互相翻转的规律。\\
+雅可比符号 & Jacobi symbol & 勒让德符号对合数模的乘性推广。\\
+阶 & order & 使 $a^k\equiv1\pmod m$ 的最小正整数 $k$。\\
+原根 & primitive root & 阶等于 $\varphi(m)$ 的单位。\\
+离散对数 & discrete logarithm & 由 $g^x=h$ 反解指数 $x$ 的问题。\\
+指标表 & index table & 把单位写成原根幂次的对照表。\\
+大步小步 & baby-step giant-step & 用 $O(\sqrt N)$ 时间与空间解离散对数。\\
+指标演算 & index calculus & 借助因子基与线性代数解离散对数。\\
+连分数 & continued fraction & 形如 $a_0+1/(a_1+1/(\cdots))$ 的展开。\\
+收敛子 & convergent & 连分数截断得到的有理数 $p_n/q_n$。\\
+最佳逼近 & best approximation & 给定分母界下误差最小的有理逼近。\\
+二次无理数 & quadratic irrational & 整系数二次方程的无理根。\\
+Pell 方程 & Pell equation & $x^2-Dy^2=1$ 的整数解方程。\\
+丢番图逼近 & Diophantine approximation & 用有理数逼近实数并估计误差。\\
+代数整数 & algebraic integer & 首一整系数多项式的根。\\
+数域 & number field & $\mathbb{Q}$ 的有限扩张。\\
+整数环 & ring of integers & 数域中全部代数整数构成的环。\\
+理想 & ideal & 对加法与环乘法封闭的子集。\\
+素理想 & prime ideal & 乘积属于它则某一因子属于它的真理想。\\
+戴德金整环 & Dedekind domain & 整闭、诺特、维数一的整环，理想唯一分解。\\
+类群 & class group & 分式理想模主理想构成的群。\\
+类数 & class number & 类群的阶。\\
+范数 & norm & 元素全部共轭的乘积，乘性函数。\\
+单位 & unit & 有乘法逆元的环元素；数域中范数为 $\pm1$ 的代数整数。\\
+狄利克雷级数 & Dirichlet series & 形如 $\sum a_nn^{-s}$ 的复变量级数。\\
+欧拉乘积 & Euler product & 狄利克雷级数写成素数因子的乘积。\\
+黎曼 zeta 函数 & Riemann zeta function & $\zeta(s)=\sum n^{-s}$ 的解析延拓。\\
+解析延拓 & analytic continuation & 把全纯函数延拓到更大区域。\\
+临界带 & critical strip & $0<\Re s<1$ 的竖直带。\\
+素数定理 & prime number theorem & $\pi(x)\sim x/\log x$。\\
+黎曼假设 & Riemann hypothesis & 非平凡零点实部均为 $1/2$。\\
+狄利克雷特征 & Dirichlet character & 模 $q$ 的完全积性周期函数。\\
+狄利克雷 L 函数 & Dirichlet L-function & $L(s,\chi)=\sum\chi(n)n^{-s}$。\\
+显式公式 & explicit formula & 把素数计数写成零点求和的恒等式。\\
+广义黎曼假设 & generalized Riemann hypothesis & 所有狄利克雷 L 函数零点实部为 $1/2$。\\
+模形式 & modular form & 满足模群变换律的全纯函数。\\
+尖形式 & cusp form & 在尖点取零的模形式。\\
+Hecke 算子 & Hecke operator & 作用在模形式空间上的线性算子。\\
+椭圆曲线 & elliptic curve & 光滑三次曲线 $y^2=x^3+ax+b$ 加无穷远点。\\
+群律 & group law & 用弦切线在椭圆曲线上定义的交换群运算。\\
+秩 & rank & 椭圆曲线有理点群中自由部分的秩。\\
+椭圆曲线离散对数 & ECDLP & 由 $P$ 与 $kP$ 反解 $k$ 的问题。\\
+筛法 & sieve & 通过排除小素因子的倍数计数素数或素数对。\\
+孪生素数 & twin primes & 相差 $2$ 的素数对。\\
+数域筛 & number field sieve & 目前最快的通用整数分解算法。\\
+朗兰兹纲领 & Langlands program & 伽罗瓦表示与自守形式对应的猜想网络。\\
+函子性 & functoriality & $L$ 群同态诱导自守表示转移的猜想。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+带余除法 & $a=qb+r$，$0\le r<b$，$q,r$ 唯一。\\
+贝祖等式 & $ax+by=\gcd(a,b)$，$x,y\in\Z$。\\
+模逆 & $ax\equiv1\pmod m$ 有解当且仅当 $\gcd(a,m)=1$。\\
+欧拉定理 & $\gcd(a,m)=1\Rightarrow a^{\varphi(m)}\equiv1\pmod m$。\\
+费马小定理 & $p\nmid a\Rightarrow a^{p-1}\equiv1\pmod p$。\\
+欧拉函数 & $\varphi(m)=m\prod_{p\mid m}(1-1/p)$。\\
+中国剩余定理 & $x\equiv a_i\pmod{m_i}$，$m_i$ 两两互素，解模 $\prod m_i$ 唯一。\\
+欧拉判别法 & $\left(\frac{a}{p}\right)\equiv a^{(p-1)/2}\pmod p$。\\
+二次互反律 & $\left(\frac{p}{q}\right)\left(\frac{q}{p}\right)=(-1)^{\frac{p-1}{2}\frac{q-1}{2}}$。\\
+补充定律 & $\left(\frac{-1}{p}\right)=(-1)^{(p-1)/2}$，$\left(\frac{2}{p}\right)=(-1)^{(p^2-1)/8}$。\\
+元素的阶 & $\operatorname{ord}_m(a)=\min\{k>0:a^k\equiv1\pmod m\}$。\\
+收敛子递推 & $p_n=a_np_{n-1}+p_{n-2}$，$q_n=a_nq_{n-1}+q_{n-2}$。\\
+收敛子误差 & $|\alpha-p_n/q_n|<1/(q_nq_{n+1})$。\\
+Pell 方程 & $x^2-Dy^2=1$，最小解由 $\sqrt D$ 的连分数给出。\\
+理想 & $I\subset R$，$I$ 对加法封闭，$rx\in I$（$r\in R,x\in I$）。\\
+素理想分解 & $(p)=\mathfrak p_1^{e_1}\cdots\mathfrak p_g^{e_g}$，$\sum e_if_i=[K:\mathbb{Q}]$。\\
+欧拉乘积 & $\zeta(s)=\prod_p(1-p^{-s})^{-1}$，$\Re s>1$。\\
+函数方程 & $\zeta(s)=2^s\pi^{s-1}\sin(\pi s/2)\Gamma(1-s)\zeta(1-s)$。\\
+素数定理 & $\pi(x)\sim x/\log x$，$\psi(x)\sim x$。\\
+显式公式 & $\psi(x)=x-\sum_\rho x^\rho/\rho-\log(2\pi)-\frac12\log(1-x^{-2})$。\\
+椭圆曲线 & $y^2=x^3+ax+b$，$4a^3+27b^2\ne0$。\\
+Hasse 界 & $|\#E(\mathbb{F}_p)-(p+1)|\le2\sqrt p$。\\
+$L$ 记号 & $L_n[\alpha,c]=\exp(c(\log n)^\alpha(\log\log n)^{1-\alpha})$。\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{2.2cm}p{7.0cm}p{6.1cm}@{}}
+\caption{数论人物与事件年表}\label{tab:chronoC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+约前 300 & 欧几里得《几何原本》第七至九卷 & 公理化算术，素数无限与完全数构造。\\
+约 3--5 世纪 & 《孙子算经》成书 & 「物不知数」同余问题。\\
+1247 & 秦九韶《数书九章》 & 大衍求一术，系统处理同余方程组。\\
+1637 & 费马在巴歇版《算术》页边批注 & 费马大定理的最早书面记录。\\
+1640 & 费马致弗雷尼克尔信 & 费马小定理的最早陈述。\\
+1736 & 欧拉证明费马小定理 & 从断言转为证明。\\
+1801 & 高斯《算术研究》 & 同余记号、二次互反、二次型分类。\\
+1837 & 狄利克雷证明等差数列素数定理 & L 函数进入数论。\\
+1859 & 黎曼论文《论素数个数》 & 解析延拓、零点与显式公式。\\
+1844--1847 & 库默尔引入理想数 & 修补分圆整数唯一分解失败。\\
+1871 & 戴德金定义理想 & 戴德金整环与理想唯一分解。\\
+1896 & 阿达马、德·拉·瓦莱·普桑证明 PNT & 解析数论的完整胜利。\\
+1897 & 希尔伯特《数论报告》 & 类域猜想与代数数论总结。\\
+1920 & 高木贞治证明存在定理 & 类域论成立。\\
+1922 & Mordell 定理 & 椭圆曲线有理点群有限生成。\\
+1927 & 阿廷互反律 & 类域论的典范同构。\\
+1935 & Hall 婚姻定理 & 匹配理论的起点。\\
+1949 & 埃尔德什–塞尔伯格初等证明 PNT & 初等方法进入解析数论。\\
+1955 & 谷山丰提出模性问题 & 椭圆曲线与模形式的连接。\\
+1966 & 陈景润证明 $1+2$ & 筛法路线的最高成果之一。\\
+1967 & 朗兰兹致韦伊的信 & 函子性猜想。\\
+1977 & RSA 论文提交 & 公钥密码与分解困难假设。\\
+1985 & Koblitz 与 Miller 提出 ECC & 椭圆曲线进入密码学。\\
+1994 & RSA-129 分解 & 二次筛的工程极限。\\
+1995 & Wiles–Taylor 证明半稳定模性 & 费马大定理得证。\\
+2002 & Lafforgue 证明函数域 $\mathrm{GL}(n)$ & 朗兰兹纲领的重要进展。\\
+2009 & RSA-768 分解 & 数域筛的工程记录。\\
+2010 & Ngô 证明基本引理 & 几何朗兰兹的技术基石。\\
+2013 & 张益唐证明素数间隙有界 & 孪生素数问题的质变。\\
+2024 & NIST 发布 FIPS 203/204/205 & 后量子密码标准化。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「$1$ 是素数。」若把 $1$ 算作素数，$6=2\cdot3=1\cdot2\cdot3$，唯一分解不再成立；约定 $1$ 既非素数也非合数。
+  \item 「唯一分解是定义直接给出的。」唯一性需要欧几里得引理；$\Z[\sqrt{-5}]$ 中 $6$ 有两套不可约分解。
+  \item 「同余就是两个数差不多相等。」同余只比较差能否被模整除；$100\equiv1\pmod{99}$，数值相差很远。
+  \item 「同余式两边可以随便约。」只有约去因子与模互素时才保持原模数；否则模数要除以公因子。
+  \item 「中国剩余定理对任何模都成立。」模必须两两互素；不互素时先要检查相容性。
+  \item 「模 $m$ 的单位群一定是循环群。」模 $8$ 的单位群没有阶为 $4$ 的元素，不存在原根。
+  \item 「离散对数和大数分解是同一个难题。」两者没有已知的多项式归约互相推出；椭圆曲线群没有指标演算。
+  \item 「底数越大越安全。」若群阶含小素因子，Pohlig–Hellman 会绕过群的大小；要看最大素因子。
+  \item 「连分数只是小数的另一种写法。」连分数按分母逼近，小数按十进位对齐；两种口径回答不同问题。
+  \item 「收敛子每一步都改进固定倍数。」误差单调下降，但 $a_i$ 很大时跳变剧烈，改进倍数不固定。
+  \item 「代数整数就是普通整数。」$\sqrt2$ 与 $(1+\sqrt5)/2$ 都是代数整数，却不是有理整数。
+  \item 「理想是抽象废话，直接用元素就行。」在唯一分解失败的环里，元素没有唯一分解，理想有。
+  \item 「类数为 $1$ 是普遍情形。」虚二次域只有九个类数为 $1$；实二次域是否有无穷多个仍是猜想。
+  \item 「$\zeta(s)$ 只在 $s>1$ 有定义。」级数只在 $\Re s>1$ 收敛，函数可解析延拓到整个复平面（除 $s=1$）。
+  \item 「黎曼假设已被数值验证，所以基本成立。」有限验证不构成全称证明；已验证 $10^{13}$ 个零点不等于所有零点。
+  \item 「狄利克雷只是把欧拉的证明推广了一下。」狄利克雷证明每个既约剩余类都有无穷多素数，需要特征与非零性。
+  \item 「黎曼证明了素数定理。」黎曼 1859 年给出路线；PNT 由阿达马与德·拉·瓦莱·普桑在 1896 年证明。
+  \item 「库默尔证明了费马大定理。」他只对正则素数证明；完整证明在 1995 年。
+  \item 「张益唐证明了孪生素数猜想。」他证明的是间隙有界，常数 $246$ 不是 $2$。
+  \item 「RSA-768 被分解，说明 RSA 已经破了。」768 比特挑战数不等于 2048 比特实用密钥；参数要随算力评估。
+\end{enumerate}

@@ -1,0 +1,77 @@
+\chapter{1985：随机性与交互证明}
+\markboth{第 6 章\quad 1985：随机性与交互证明}{第 6 章\quad 1985：随机性与交互证明}
+
+1985 年出现了两条看似无关的结论：随机能让算法更快，交互能让验证更强。它们后来合成一个类，改变了「证明」的形态。
+
+\section{随机算法}
+
+\textbf{随机算法}用随机位决策，错误概率可压低。Miller–Rabin 素性判定是典型：每轮误判概率至多 $1/4$，20 轮后低于 $10^{-12}$。
+
+\section{交互证明}
+
+\textbf{交互证明}（interactive proof）是指验证者提问、证明者回答，多轮交互后验证者以高概率判定命题真假。Goldwasser、Micali、Rackoff 与 Babai 在 1985 年各自给出框架。
+
+关键在验证者只需多项式时间且可随机，证明者可无限强。这允许「证明一个图不同构」这类 coNP 命题。
+
+\section{IP 的力量}
+
+1990 年 Shamir 证明 $IP=PSPACE$：交互证明能验证的一切，正是多项式空间可解的一切。这远超 NP，说明交互比静态证明强得多。
+
+\begin{keypoint}
+\kp{交互让证明变强}
+\textbf{随机可压低错误概率}，重复独立轮次即可。
+\textbf{交互证明允许验证者提问}，验证者多项式时间、可随机。
+\textbf{IP 等于 PSPACE}，1990 年 Shamir 的结果。
+\textbf{交互能证 coNP 命题}，静态证明做不到。
+\textbf{证明的形态被改写}，从一行证书到多轮对话。
+\end{keypoint}
+
+\section{算例：二十轮的错误概率}
+
+Miller–Rabin 单轮误判上界 $1/4$，20 轮独立重复后 $(1/4)^{20}\approx9\times10^{-13}$。取 40 轮则低于 $10^{-24}$，远低于硬件出错概率。
+
+\section{深入：零知识}
+
+交互还能做到「证明而不泄露」：证明者让验证者相信命题为真，却不透露任何额外信息。零知识证明 1985 年提出，2010 年代后成为区块链隐私方案的基础。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1985 年三篇。}Babai 的《Trading Group Theory for Randomness》、GMR 的《The Knowledge Complexity of Interactive Proof Systems》同年。
+
+\noindent\textbf{二、1990 年。}Shamir《IP = PSPACE》在 FOCS 发表。
+
+\noindent\textbf{三、零知识。}Goldwasser、Micali、Rackoff 的论文同时定义知识复杂度与零知识。
+
+\section{格局判断}
+
+本书判断：交互证明把「证明」从静态对象改成了过程，这是 1980 年代最被低估的转向。它的后果在三十年后才显现：区块链与可验证计算用的都是这套语言。
+
+\noindent\textbf{一、「随机算法不够可靠」。}错误概率可压到工程可忽略。
+
+\noindent\textbf{二、「证明必须是一份证书」。}交互证明是多轮对话。
+
+\noindent\textbf{三、「零知识只是理论」。}密码学实现已大量使用。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出交互证明的三要素。
+  \item 估算 20 轮 Miller–Rabin 的误判上界。
+  \item 说明 IP=PSPACE 的含义。
+  \item 解释零知识证明的直觉。
+  \item 讨论静态证书与交互证明的差别。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+本部节号与标题 & 另一部节号与标题 & 需要什么 \\
+\midrule
+6.2交互证明 & 部一 4.1两个类的定义 & NP 的证书模型 \\
+6.3IP 的力量 & 部一 7.1空间复杂性 & PSPACE 的定义 \\
+\bottomrule
+\end{tabular}
+
+\needspace{15\baselineskip}
+

@@ -1,0 +1,79 @@
+\chapter{编译器与操作系统：大系统的验证}
+
+编译器错了，所有经过它的程序都不可信；内核错了，所有上层安全都失效。两者是形式化验证最硬的工程目标。
+
+本章讲 CompCert、seL4 与 IronFleet：它们分别代表编译器、内核与分布式系统的验证。
+
+\section{CompCert：编译器验证}
+
+CompCert 证明 C 到汇编的每个编译步骤保持语义。它不证 C 程序正确，只证编译不引入新行为。
+
+难点在语义：C 的未定义行为、汇编的内存模型、并发。CompCert 选择明确子集，把不明行为排除。
+
+\section{seL4：内核验证}
+
+seL4 是首个完整形式化验证的通用微内核：功能正确性、完整性、保密性。
+
+证明用分离逻辑与精化，从抽象规范到 C 实现到二进制。可信基包括硬件、汇编与工具链。
+
+\section{IronFleet 与分布式}
+
+IronFleet 用 TLA 风格的精化验证分布式系统：抽象协议 → 实现 → 代码。
+
+分布式验证的难点是并发与失败模型；证明要覆盖任意消息延迟与节点崩溃。
+
+\begin{keypoint}
+\textbf{CompCert 证编译保持语义，不证源程序}。
+\textbf{seL4 证内核功能正确与安全属性}。
+\textbf{精化是分层证明的主线}。
+\textbf{可信基含硬件、汇编与工具链}。
+\textbf{分布式验证要覆盖失败与延迟}。
+\end{keypoint}
+
+\section{算例：CompCert 的语义保持}
+若源程序在某输入下输出 $v$，编译后程序也输出 $v$（在定义行为内）。
+
+它不保证源程序符合你的意图；那是规范层的事。
+
+\section{深入：验证到二进制为止吗}
+seL4 的证明到二进制，但二进制由工具链生成；工具链本身未全验证。可信基因此包含汇编器与链接器。
+
+要缩到更小，得连工具链一起验证；成本陡增。工程上选择「说清可信基」而不是「消灭可信基」。
+
+\section{史料注：三处细节}
+\begin{enumerate}
+\item CompCert 2006 年起由 Leroy 团队开发，2014 年完成完整验证。
+\item seL4 2009 年完成验证，是首个通用微内核的完整证明。
+\item IronFleet 2015 年发表，展示分布式系统的端到端验证。
+\end{enumerate}
+
+\section{格局判断}
+大系统验证的成败不在定理多难，而在「边界说清」：哪些代码、哪些假设、哪些工具在可信基里。判断一份验证报告，先找它的假设表。
+
+\section{三个常见误解}
+\begin{enumerate}
+\item \textbf{误解：}CompCert 保证程序正确\quad \textbf{校正：}只保证编译不引入新行为。
+\item \textbf{误解：}seL4 没有可信基\quad \textbf{校正：}硬件、汇编、工具链仍在。
+\item \textbf{误解：}分布式验证可以忽略失败\quad \textbf{校正：}失败模型是证明的一部分。
+\end{enumerate}
+
+\section{五道小练习}
+\begin{enumerate}
+\item CompCert 证什么？\\ \textit{提示：}编译步骤保持语义。
+\item seL4 验证到什么层？\\ \textit{提示：}二进制。
+\item 精化的方向？\\ \textit{提示：}实现行为包含于抽象规范。
+\item 分布式验证的难点？\\ \textit{提示：}并发、延迟、失败。
+\item 为什么要说清可信基？\\ \textit{提示：}证明不能消灭假设。
+\end{enumerate}
+
+\section{在主手册里的落点}
+\begin{center}\tabfont
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow 本册位置 & 主手册位置 & 关系 \\ \midrule
+15.1CompCert & 5.1Coq & CompCert 是 Coq 工程。 \\
+15.2seL4 & 9.2框架 & 内核证明用分离逻辑。 \\
+15.3分布式 & 7.2时序 & 分布式性质用时序逻辑写。 \\
+\bottomrule
+\end{tabular}
+\end{center}
