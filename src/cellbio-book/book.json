@@ -6,11 +6,14 @@
   "group": "new",
   "chapters": 31,
   "parts": 2,
-  "deps": [],
+  "deps": [
+    "genetics-book",
+    "microbio-book"
+  ],
   "metrics": {
     "pages": 101,
     "bookmarks": 209,
     "cjk_chars": 63872
   },
-  "src_hash": "34d4f61cd990a6c7d47b8757bee5fd4282e31641842d40b0b14a6018532c3693"
+  "src_hash": "43136d94ba7a01dd102125f7ff9d3a939b151cf8a4b2f7d47b6a2c0ee70c7d3d"
 }

@@ -2,20 +2,16 @@
  "name": "分析化学",
  "M1": {
   "n_terms": 118,
-  "bare": 7,
-  "rate": 0.059322033898305086,
+  "bare": 6,
+  "rate": 0.05084745762711865,
   "detail": [
    {
-    "term": "1789",
-    "ctx": "aselineskip 1789：Lavoisier 与定量化学的奠基 第 1 章 1789：定量化学的奠基第 1 章 1789：定量化学的奠基 18 世纪末，化学从定性的性质描述"
+    "term": "1859",
+    "ctx": "3 章（部二） 1859：Bunsen–Kirchhoff 光谱分析 第 3 章 1859 光谱分析第 3 章 1859 光谱分析 1859 年，Bunsen 与 Kirchhof"
    },
    {
     "term": "1859",
-    "ctx": "lineskip 1859：Bunsen–Kirchhoff 光谱分析 第 3 章 1859 光谱分析第 3 章 1859 光谱分析 1859 年，Bunsen 与 Kirchho"
-   },
-   {
-    "term": "1859",
-    "ctx": "lineskip 1859：Bunsen–Kirchhoff 光谱分析 第 3 章 1859 光谱分析第 3 章 1859 光谱分析 1859 年，Bunsen 与 Kirchho"
+    "ctx": "3 章（部二） 1859：Bunsen–Kirchhoff 光谱分析 第 3 章 1859 光谱分析第 3 章 1859 光谱分析 1859 年，Bunsen 与 Kirchhof"
    },
    {
     "term": "1935",

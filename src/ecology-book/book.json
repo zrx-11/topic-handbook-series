@@ -8,9 +8,9 @@
   "parts": 2,
   "deps": [],
   "metrics": {
-    "pages": 100,
+    "pages": 101,
     "bookmarks": 209,
-    "cjk_chars": 64618
+    "cjk_chars": 64688
   },
-  "src_hash": "1d9c5e17c1812e4e0b92ebf5602086877768e5c83c2cffbb63cc22c102a2cfde"
+  "src_hash": "3f5469cd96094142ac41f8c928144ef8cac8d242e05ff966947188c9bdb1c08b"
 }

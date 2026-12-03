@@ -2,58 +2,9 @@
  "name": "流行病学",
  "M1": {
   "n_terms": 110,
-  "bare": 12,
-  "rate": 0.10909090909090909,
-  "detail": [
-   {
-    "term": "分层合并比值比",
-    "ctx": "本身围绕混杂展开，分层是分析阶段补齐设计阶段未对齐部分的手段。方法需求由实际病例—对照资料提出，不是纯数学推演。 MH 估计量的构造 Mantel 与 Haenszel 提出的分层"
-   },
-   {
-    "term": "生命统计",
-    "ctx": "、什么少见」，没有进一步追问暴露与发病的因果链条；因果比较要等到分析性研究与实验设计成型。但三间分布的基本直觉已经出现：按时间看瘟疫起落，按死因看构成，按性别看出生差别。 从计数到"
-   },
-   {
-    "term": "政治算术",
-    "ctx": "与实验设计成型。但三间分布的基本直觉已经出现：按时间看瘟疫起落，按死因看构成，按性别看出生差别。 从计数到生命统计 Graunt 的工作经 William Petty 发展为「政治"
-   },
-   {
-    "term": "基线",
-    "ctx": "报告。 筛查效果还受依从性影响。实际参与筛查者往往健康意识更强、基础风险不同，自选择参与造成志愿者偏倚；比较参与与未参与人群，结局差别可能来自参与倾向而非筛查本身。设计上尽量随机分"
-   },
-   {
-    "term": "整群随机",
-    "ctx": "仍需盲法、补访与规范分析。纳入排除标准越严，内部效度越高，外推范围越窄；追求广泛代表性又可能混入病情复杂、依从不稳的受试者，张力始终存在。 公共卫生干预常以地区或群体为单位分配，个"
-   },
-   {
-    "term": "1836",
-    "ctx": "描述报表与因果结论之间的分界。 死亡登记与职业分组 生命统计（vital statistics）是指对出生、死亡、死因、婚姻等人口事件的系统登记与汇总。英国 1836 年通过出生死"
-   },
-   {
-    "term": "1854",
-    "ctx": "e15 1854：Snow 与伦敦霍乱 第 10 章 1854 Snow 霍乱水泵第 18 章 1854 Snow 霍乱水泵 1854 年伦敦宽街一带暴发霍乱，内科医生 John "
-   },
-   {
-    "term": "1855",
-    "ctx": "年 8—9 月伦敦 Soho 区宽街（今 Broadwick Street）一带集中出现霍乱死亡，Snow 走访记录住址、发病日期与供水来源，并绘制病例地图。 二、1855 年专著"
-   },
-   {
-    "term": "1927",
-    "ctx": "ip 1927：Kermack-McKendrick SIR 模型 第 12 章 1927 SIR 模型第 12 章 1927 SIR 模型 1927 年，Kermack 与 Mc"
-   },
-   {
-    "term": "1950",
-    "ctx": "selineskip 1950：Doll 与 Hill 的吸烟证据 第 13 章 1950 吸烟与肺癌证据第 13 章 1950 吸烟与肺癌证据 20 世纪上半叶肺癌死亡在英国持续"
-   },
-   {
-    "term": "2010 年代",
-    "ctx": "行病学》第 11 章（部二） 2010 年代：病原基因组测序进入现场 第 19 章 测序进入现场调查第 19 章 测序进入现场调查 2010 年代，测序成本持续下降，全基因组测序从"
-   },
-   {
-    "term": "2014",
-    "ctx": "新增的遗传维度。它提高了传播关系的分辨力，但流行病学结论仍需回到人群资料、偏倚审查与多证据合流，新工具不豁免这些工序。 史料注：三处细节 一、2014 年埃博拉基因组研究。Gire"
-   }
-  ]
+  "bare": 0,
+  "rate": 0.0,
+  "detail": []
  },
  "M2": {
   "chapters": 19,
@@ -155,7 +106,7 @@
     "missing": []
    }
   ],
-  "dangling": 85,
+  "dangling": 84,
   "dangling_detail": [
    {
     "ch": "人群与疾病分布：流行病学的对象",
@@ -265,8 +216,8 @@
  },
  "M5": {
   "sample": 20,
-  "unsourced": 1,
-  "rate": 0.05,
+  "unsourced": 0,
+  "rate": 0.0,
   "detail": [
    {
     "ch": "1662：Graunt 与死亡表",
@@ -296,77 +247,77 @@
    {
     "ch": "1854：Snow 与伦敦霍乱",
     "kind": "verified",
-    "sentence": "霍乱弧菌由 1880 年代 Koch 等确认，Snow 时代无微生物鉴定。"
+    "sentence": "这条路线此后被扩成整套观察性流行病学，但核心动作——画分布、提暴露、比两组、查例外——在 1854 年已经成形。"
    },
    {
     "ch": "十九世纪生命统计：Farr 与公共卫生登记",
     "kind": "verified",
-    "sentence": "英国 1836 年通过出生与死亡登记相关法律，全国性登记制度随后建立，为连续年度生命统计提供行政框架。"
+    "sentence": "全国登记制度给率提供了分母与连续序列 生命统计系统登记出生、死亡、死因等人口事件，英国 1836 年立法后形成年度系列。"
    },
    {
     "ch": "1927：Kermack-McKendrick SIR 模型",
     "kind": "verified",
-    "sentence": "Kermack, W. O., McKendrick, A. G. 1927 年在《Proceedings of the Royal Society A》发表传染病流行的数学理论论文，建立早期仓室传播模型。"
+    "sentence": "史料注：三处细节 一、1927 年论文。"
    },
    {
     "ch": "1950：Doll 与 Hill 的吸烟证据",
     "kind": "verified",
-    "sentence": "1950 年在《British Medical Journal》发表初步报告，题为《Smoking and carcinoma of the lung: preliminary report》。"
+    "sentence": "病例对照先行 1948 年起，Doll 与 Hill 在伦敦多家医院收集肺癌病例与同期非肿瘤就诊者，回溯吸烟史。"
    },
    {
     "ch": "1950：Doll 与 Hill 的吸烟证据",
     "kind": "verified",
-    "sentence": "1954 年队列初步死亡报告出炉，重复了病例对照的方向；"
+    "sentence": "医生队列随访 1951 年 10 月，研究向英国注册医生发信，登记吸烟习惯与基本特征，建立前瞻队列；"
    },
    {
     "ch": "1950：Doll 与 Hill 的吸烟证据",
     "kind": "verified",
-    "sentence": "1950 年代没有现代多因素模型与标准化软件，混杂控制手段有限；"
+    "sentence": "1951 年英国医生前瞻队列建立，按吸烟暴露分组长期随访发病死亡。"
    },
    {
     "ch": "1950：Doll 与 Hill 的吸烟证据",
     "kind": "verified",
-    "sentence": "二、1951 年医生队列。"
+    "sentence": "Doll, R., Hill, A. B.《Smoking and carcinoma of the lung: preliminary report》，《British Medical Journal》1950 年第 2 卷，页 739–"
    },
    {
     "ch": "1950：Doll 与 Hill 的吸烟证据",
-    "kind": "unsourced",
-    "sentence": "该医生队列持续随访数十年，Doll、Peto 等后续在《BMJ》发表 40 年、50 年观察报告；"
+    "kind": "verified",
+    "sentence": "1954 年发表初步死亡报告。"
    },
    {
-    "ch": "1959：Mantel-Haenszel 分层方法成型",
+    "ch": "1950：Doll 与 Hill 的吸烟证据",
     "kind": "cited",
-    "sentence": "1959 年 Mantel 与 Haenszel 发表回顾性研究数据分析的统计方法，给出按层加权合并的比值比与检验思路。"
+    "sentence": "在本册里的落点 @p4.43cmp4.43cmp6.55cm@ 本部节 & 部一节 & 需要什么\\\\ 5.1 病例对照先行 & 部一 5.1 病例与对照的回溯设计 & 先掌握回溯设计的结构与限制，再读 1950 年研究\\\\ 5.2 医生队列"
    },
    {
     "ch": "1959：Mantel-Haenszel 分层方法成型",
     "kind": "verified",
-    "sentence": "Mantel, N., Haenszel, W.《Statistical aspects of the analysis of data from retrospective studies of disease》，《Journal of "
+    "sentence": "史料注：三处细节 一、1959 年论文。"
    },
    {
     "ch": "1965：Hill 因果准则",
     "kind": "verified",
-    "sentence": "条目表述带有 1960 年代医学统计的语境，部分概念（如特异性）在后世权重下降，因为多数暴露并不对应唯一结局。"
+    "sentence": "1965 年 Bradford Hill 在一次皇家医学会的报告中，把判断环境暴露与疾病因果关系时应考察的条件整理成一组条目：关联强度、一致性、时序、剂量梯度等。"
    },
    {
     "ch": "1965：Hill 因果准则",
-    "kind": "judgment",
-    "sentence": "格局判断 本书判断：1965 年准则出现的背景，是战后职业与慢性病研究积累了大量观察性关联，公共卫生决策需要一套共同语言来分辨可信关联。"
+    "kind": "verified",
+    "sentence": "Hill, A. B.《The environment and disease: association or causation?》，《Proceedings of the Royal Society of Medicine》1965 年"
    },
    {
-    "ch": "筛查计划的评估：领先时间与病程长短",
+    "ch": "对照选择与偏倚的历史教训",
     "kind": "verified",
-    "sentence": "领先时间偏倚指诊断时点前移被误读为存活延长，是 1970 年代以来肿瘤筛查评估中明确讨论的经典偏倚类型之一。"
+    "sentence": "Berkson, J. 1946 年在关于医院资料分析的方法学论文中指出，不同疾病入院倾向不同会扭曲医院样本中的关联；"
+   },
+   {
+    "ch": "随机对照试验与人群干预评估",
+    "kind": "verified",
+    "sentence": "1960 年代起试验报告规范对随机序列、分配隐藏与流失处理有明确条目。"
    },
    {
     "ch": "2010 年代：病原基因组测序进入现场",
     "kind": "verified",
-    "sentence": "2010 年代：病原基因组测序进入现场 第 19 章 测序进入现场调查第 19 章 测序进入现场调查 2010 年代，测序成本持续下降，全基因组测序从实验室回顾分析逐步进入暴发现场：病例病原被测序，序列变异用来重建传播关系，与接触史、地点时"
-   },
-   {
-    "ch": "2010 年代：病原基因组测序进入现场",
-    "kind": "verified",
-    "sentence": "2020 年代及以后出现的快速溯源预测、模型外推结论，若尚未经过同行评审，本章记为「未评审」，不作为定论引用。"
+    "sentence": "这一工具链在 2010 年代成熟，使测序不必等到研究结束，而能在暴发进行中提供线索。"
    }
   ]
  }

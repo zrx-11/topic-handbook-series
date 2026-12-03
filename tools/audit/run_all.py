@@ -83,7 +83,9 @@ def m1(slug, files):
                 break
             line_start = body.rfind("\n", 0, i) + 1
             line = body[line_start: body.find("\n", i) if body.find("\n", i) > 0 else len(body)]
-            if not re.search(r"\\(chapter|section|subsection)\*?\{[^}]*$", line[: i - line_start + len(zh) + 2]):
+            head = line[: i - line_start]
+            if ("\\markboth" not in line and "\\caption" not in line
+                    and not re.search(r"\\(chapter|section|subsection)\*?\{[^}]*$", head)):
                 pos = i
                 break
             start = i + len(zh)

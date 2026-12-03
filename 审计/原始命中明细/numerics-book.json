@@ -2,12 +2,12 @@
  "name": "数值分析",
  "M1": {
   "n_terms": 75,
-  "bare": 10,
-  "rate": 0.13333333333333333,
+  "bare": 9,
+  "rate": 0.12,
   "detail": [
    {
     "term": "旋转因子",
-    "ctx": "ooley–Tukey 与 FFT 1965 年一篇九页论文把傅里叶变换的代价从 O(n^2) 降到 O(n n)。信号处理、图像与数值求解同时被改写。 分治与旋转因子 利用旋转因"
+    "ctx": "ey 与 FFT 1965 年一篇九页论文把傅里叶变换的代价从 O(n^2) 降到 O(n n)。信号处理、图像与数值求解同时被改写。 分治与旋转因子 利用旋转因子的周期性，把长度"
    },
    {
     "term": "半精度",
@@ -26,16 +26,12 @@
     "ctx": "er1946：存储程序与矩阵计算 第 1 章 1946：存储程序与矩阵计算第 1 章 1946：存储程序与矩阵计算 1946 年 ENIAC 公开，1945 年的 EDVAC 报告"
    },
    {
-    "term": "1957",
-    "ctx": "le 15 1957：Fortran 与科学计算的语言 第 2 章 1957：Fortran 与科学计算的语言第 2 章 1957：Fortran 与科学计算的语言 1957 年 "
+    "term": "1965",
+    "ctx": "ley–Tukey 与 FFT 第 4 章 1965：Cooley–Tukey 与 FFT第 4 章 1965：Cooley–Tukey 与 FFT 1965 年一篇九页论文把傅里"
    },
    {
     "term": "1965",
-    "ctx": " 15 1965：Cooley–Tukey 与 FFT 第 4 章 1965：Cooley–Tukey 与 FFT第 4 章 1965：Cooley–Tukey 与 FFT 196"
-   },
-   {
-    "term": "1965",
-    "ctx": " 15 1965：Cooley–Tukey 与 FFT 第 4 章 1965：Cooley–Tukey 与 FFT第 4 章 1965：Cooley–Tukey 与 FFT 196"
+    "ctx": "ley–Tukey 与 FFT 第 4 章 1965：Cooley–Tukey 与 FFT第 4 章 1965：Cooley–Tukey 与 FFT 1965 年一篇九页论文把傅里"
    },
    {
     "term": "1985",

@@ -6,7 +6,9 @@
   "group": "new",
   "chapters": 30,
   "parts": 2,
-  "deps": [],
+  "deps": [
+    "cellbio-book"
+  ],
   "metrics": {
     "pages": 95,
     "bookmarks": 198,

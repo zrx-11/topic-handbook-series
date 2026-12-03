@@ -2,17 +2,9 @@
  "name": "算子",
  "M1": {
   "n_terms": 119,
-  "bare": 18,
-  "rate": 0.15126050420168066,
+  "bare": 16,
+  "rate": 0.13445378151260504,
   "detail": [
-   {
-    "term": "谱系",
-    "ctx": " 15 交换算子代数与 Gelfand 谱系 第 7 章 交换算子代数与 Gelfand 谱系第 7 章 交换算子代数与 Gelfand 谱系 把一族互相可换的算子放在一起，得到一"
-   },
-   {
-    "term": "von Neumann 代数",
-    "ctx": "neskip 非交换：von Neumann 代数与 C*-代数 第 8 章 非交换：von Neumann 代数与 C*-代数第 8 章 非交换：von Neumann 代数与 "
-   },
    {
     "term": "C*-代数",
     "ctx": "rmierte Ringe》，建立交换赋范环的极大理想与特征标理论，Gelfand 谱由此得名；期刊卷期待核。 二、Gelfand–Naimark 1943 年的 C*-代数工作。"
