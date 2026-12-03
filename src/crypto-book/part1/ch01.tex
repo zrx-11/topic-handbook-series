@@ -88,8 +88,8 @@ $D_K(C)=M$。四者合起来称为一个\textbf{密码体制}（cryptosystem）�
 「外人不知道规则」之上，规则一旦泄露，整套体制同时失效。这一原则并不否认算法
 保密在工程部署中的作用，它划的是底线：设计时假定攻击者知道算法，只对密钥保密。
 
-\section{要点速记}
-
+\begin{keypoint}
+\textbf{要点速记}\par\smallskip
 \begin{itemize}
   \item 密码体制由明文、密文、密钥与加解密算法四件构成，合法密钥下解密可还原明文。
   \item 机密性、完整性、可用性是三个不同目标，不能用一个「安全」笼统覆盖。
@@ -98,6 +98,7 @@ $D_K(C)=M$。四者合起来称为一个\textbf{密码体制}（cryptosystem）�
   \item Kerckhoffs 原则要求把安全寄托在密钥上，而不是寄托在算法不被外人知道上。
   \item 本书后续评判任何算法，先写明目标与模型，再谈强度。
 \end{itemize}
+\end{keypoint}
 
 \section{算例：同一句明文在三种模型下的差异}
 

@@ -62,6 +62,20 @@ Weiner（1973）给出后缀树，Ukkonen（1995）给出在线线性构建。
 
 
 \needspace{15\baselineskip}
+\section{算例：四点正方形上的 1.5 倍}
+
+取单位正方形四顶点 $A(0,0)$、$B(1,0)$、$C(1,1)$、$D(0,1)$，距离用欧氏距离。
+最优环游是周长 $4$。
+
+\begin{enumerate}
+  \item 最小生成树取三条边 $AB$、$BC$、$CD$，权重 $3$；$AB+BC+CD=3<4$，符合 $W(\mathrm{MST})\le \mathrm{OPT}$。
+  \item 奇度顶点是 $A$ 与 $D$，最小权完美匹配只有一条边 $AD$，权重 $1$。
+  \item 合并后欧拉回路权重 $3+1=4$，即本例中 Christofides 恰好取到最优，$4\le 1.5\times 4=6$。
+\end{enumerate}
+
+这个例子说明界是紧的松：$1.5$ 倍是最坏保证，不是典型表现；四点对称时匹配边正好补上缺口。
+把 $D$ 向外挪到 $(0,2)$ 后，$\mathrm{OPT}$ 与匹配代价同步变大，比值仍落在 $[1,1.5]$ 内。
+
 \section{深入：1.5 这个界为什么守了五十年}
 
 Christofides 的证明只用两个下界：

@@ -108,8 +108,8 @@ MAC 与数字签名分工：MAC 用共享对称密钥，验证与否认能力受
 哈希若出现碰撞弱点，HMAC 的安全结论也要随之重新评估，不能把结构隔离当成
 免疫。
 
-\section{要点速记}
-
+\begin{keypoint}
+\textbf{要点速记}\par\smallskip
 \begin{itemize}
   \item 密码哈希把任意长消息压成固定摘要，需满足抗原像、抗第二原像、抗碰撞
         三类抗性。
@@ -120,6 +120,7 @@ MAC 与数字签名分工：MAC 用共享对称密钥，验证与否认能力受
   \item 碰撞击穿的是抗碰撞假设；签名签署摘要，碰撞使同一签名覆盖两份不同文件。
   \item MAC 以共享密钥产生认证标签，HMAC 是基于哈希的一类标准 MAC 结构。
 \end{itemize}
+\end{keypoint}
 
 \section{算例：64 比特摘要的碰撞概率}
 
