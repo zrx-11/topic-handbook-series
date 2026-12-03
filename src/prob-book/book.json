@@ -7,7 +7,11 @@
   "chapters": 31,
   "parts": 2,
   "deps": [
-    "index-book"
+    "halluc-book",
+    "index-book",
+    "info-book",
+    "measure-book",
+    "model-book"
   ],
   "metrics": {
     "pages": 67,

@@ -6,7 +6,9 @@
   "group": "new",
   "chapters": 32,
   "parts": 2,
-  "deps": [],
+  "deps": [
+    "number-book"
+  ],
   "metrics": {
     "pages": 121,
     "bookmarks": 236,

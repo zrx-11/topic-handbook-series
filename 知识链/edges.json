@@ -1,5 +1,5 @@
 {
-  "books": 63,
+  "books": 72,
   "edges": [
     {
       "type": "pre",
@@ -1179,13 +1179,6 @@
     },
     {
       "type": "inter",
-      "from": "number-book",
-      "to": "algebra-book",
-      "reason": "朗兰兹把伽罗瓦表示与自守表示配对，表示论是它的语言；数论给算术动机，代数给表示工具。",
-      "evidence": "第20章  朗兰兹纲领与未解问题 ↔ 第16章  表示论：特征标与不可约"
-    },
-    {
-      "type": "inter",
       "from": "algebra-book",
       "to": "combgraph-book",
       "reason": "对称函数与不变量给计数提供代数结构，组合给代数恒等式提供双射解释。",
@@ -1235,13 +1228,6 @@
     },
     {
       "type": "inter",
-      "from": "data-book",
-      "to": "model-book",
-      "reason": "数据中心转向把预算从架构移到数据，模型册记录模型即产品的工程转向；两侧是同一转向的两面。",
-      "evidence": "第18章  机器学习的数据中心转向 ↔ 第10章  2012--2016：深度学习与「模型即产品」"
-    },
-    {
-      "type": "inter",
       "from": "numerics-book",
       "to": "numerics-book",
       "reason": "两册共用「术语表」这一概念",
@@ -1382,6 +1368,20 @@
     },
     {
       "type": "inter",
+      "from": "infinity-book",
+      "to": "infinity-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "infinity-book",
+      "to": "infinity-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
       "from": "complex-book",
       "to": "dist-book",
       "reason": "两册共用「术语表」这一概念",
@@ -1391,6 +1391,20 @@
       "type": "inter",
       "from": "dist-book",
       "to": "complex-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "coding-book",
+      "to": "concurrency-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "concurrency-book",
+      "to": "coding-book",
       "reason": "两册共用「术语表」这一概念",
       "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
     },
@@ -1424,6 +1438,230 @@
     },
     {
       "type": "inter",
+      "from": "functional-book",
+      "to": "operator-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "operator-book",
+      "to": "functional-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "concurrency-book",
+      "to": "vision-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "vision-book",
+      "to": "concurrency-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "chem-book",
+      "to": "concurrency-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "concurrency-book",
+      "to": "chem-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "infinity-book",
+      "to": "infinity-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "infinity-book",
+      "to": "infinity-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "infinity-book",
+      "to": "infinity-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "infinity-book",
+      "to": "infinity-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "infinity-book",
+      "to": "vision-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "vision-book",
+      "to": "infinity-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "functional-book",
+      "to": "functional-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "functional-book",
+      "to": "functional-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "concurrency-book",
+      "to": "storage-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "storage-book",
+      "to": "concurrency-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "complex-book",
+      "to": "functional-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "functional-book",
+      "to": "complex-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "compiler-book",
+      "to": "concurrency-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "concurrency-book",
+      "to": "compiler-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "dist-book",
+      "to": "storage-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "storage-book",
+      "to": "dist-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "dist-book",
+      "to": "vision-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "vision-book",
+      "to": "dist-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "chem-book",
+      "to": "infinity-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "infinity-book",
+      "to": "chem-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "infinity-book",
+      "to": "storage-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "storage-book",
+      "to": "infinity-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "coding-book",
+      "to": "vision-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "vision-book",
+      "to": "coding-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "storage-book",
+      "to": "vision-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "vision-book",
+      "to": "storage-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
       "from": "stat-book",
       "to": "stat-book",
       "reason": "两册共用「术语表」这一概念",
@@ -1517,6 +1755,48 @@
       "type": "inter",
       "from": "eqn-book",
       "to": "eqn-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "complex-book",
+      "to": "computability-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "computability-book",
+      "to": "complex-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "complex-book",
+      "to": "operator-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "operator-book",
+      "to": "complex-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "numerics-book",
+      "to": "numerics-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "numerics-book",
+      "to": "numerics-book",
       "reason": "两册共用「术语表」这一概念",
       "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
     },
@@ -1536,6 +1816,20 @@
     },
     {
       "type": "inter",
+      "from": "number-book",
+      "to": "set-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "set-book",
+      "to": "number-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
       "from": "semantics-book",
       "to": "semantics-book",
       "reason": "两册共用「术语表」这一概念",
@@ -1578,385 +1872,14 @@
     },
     {
       "type": "inter",
-      "from": "stat-book",
-      "to": "stat-book",
+      "from": "chem-book",
+      "to": "functional-book",
       "reason": "两册共用「术语表」这一概念",
       "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
     },
     {
       "type": "inter",
-      "from": "stat-book",
-      "to": "stat-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "stat-book",
-      "to": "stat-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "stat-book",
-      "to": "stat-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "stat-book",
-      "to": "stat-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "stat-book",
-      "to": "stat-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "stat-book",
-      "to": "stat-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "stat-book",
-      "to": "stat-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "eqn-book",
-      "to": "eqn-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "eqn-book",
-      "to": "eqn-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "eqn-book",
-      "to": "number-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "number-book",
-      "to": "eqn-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "eqn-book",
-      "to": "ir-kg-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "ir-kg-book",
-      "to": "eqn-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "eqn-book",
-      "to": "semantics-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "semantics-book",
-      "to": "eqn-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "complex-book",
-      "to": "number-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "number-book",
-      "to": "complex-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "complex-book",
-      "to": "ir-kg-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "ir-kg-book",
-      "to": "complex-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "complex-book",
-      "to": "semantics-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "semantics-book",
-      "to": "complex-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "numerics-book",
-      "to": "numerics-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "numerics-book",
-      "to": "numerics-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "numerics-book",
-      "to": "numerics-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "numerics-book",
-      "to": "numerics-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "numerics-book",
-      "to": "semantics-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "semantics-book",
-      "to": "numerics-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "compiler-book",
-      "to": "number-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "number-book",
-      "to": "compiler-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "compiler-book",
-      "to": "ir-kg-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "ir-kg-book",
-      "to": "compiler-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "dist-book",
-      "to": "number-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "number-book",
-      "to": "dist-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "dist-book",
-      "to": "ir-kg-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "ir-kg-book",
-      "to": "dist-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "dist-book",
-      "to": "semantics-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "semantics-book",
-      "to": "dist-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "number-book",
-      "to": "number-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "number-book",
-      "to": "number-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "ir-kg-book",
-      "to": "semantics-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "semantics-book",
-      "to": "ir-kg-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "game-book",
-      "to": "neuro-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "neuro-book",
-      "to": "game-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "game-book",
-      "to": "game-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "game-book",
-      "to": "game-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "game-book",
-      "to": "game-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "game-book",
-      "to": "game-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "game-book",
-      "to": "phys-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "phys-book",
-      "to": "game-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "neuro-book",
-      "to": "neuro-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "neuro-book",
-      "to": "neuro-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "neuro-book",
-      "to": "phys-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "phys-book",
-      "to": "neuro-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "bio-book",
+      "from": "functional-book",
       "to": "chem-book",
       "reason": "两册共用「术语表」这一概念",
       "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
@@ -1964,152 +1887,733 @@
     {
       "type": "inter",
       "from": "chem-book",
-      "to": "bio-book",
+      "to": "coding-book",
       "reason": "两册共用「术语表」这一概念",
       "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
     },
     {
       "type": "inter",
-      "from": "bio-book",
-      "to": "phys-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "phys-book",
-      "to": "bio-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "chem-book",
-      "to": "phys-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "phys-book",
+      "from": "coding-book",
       "to": "chem-book",
       "reason": "两册共用「术语表」这一概念",
       "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
     },
     {
       "type": "inter",
-      "from": "optimization-book",
-      "to": "optimization-book",
+      "from": "chem-book",
+      "to": "storage-book",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
     },
     {
       "type": "inter",
-      "from": "optimization-book",
-      "to": "optimization-book",
+      "from": "storage-book",
+      "to": "chem-book",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
     },
     {
       "type": "inter",
-      "from": "optimization-book",
-      "to": "optimization-book",
+      "from": "chem-book",
+      "to": "vision-book",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
     },
     {
       "type": "inter",
-      "from": "optimization-book",
-      "to": "optimization-book",
+      "from": "vision-book",
+      "to": "chem-book",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
     },
     {
       "type": "inter",
-      "from": "algebra-book",
-      "to": "game-book",
+      "from": "computability-book",
+      "to": "operator-book",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
     },
     {
       "type": "inter",
-      "from": "game-book",
-      "to": "algebra-book",
+      "from": "operator-book",
+      "to": "computability-book",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
     },
     {
       "type": "inter",
-      "from": "algebra-book",
+      "from": "functional-book",
+      "to": "functional-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "functional-book",
+      "to": "functional-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "functional-book",
+      "to": "storage-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "storage-book",
+      "to": "functional-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "functional-book",
+      "to": "vision-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "vision-book",
+      "to": "functional-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "coding-book",
+      "to": "storage-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "storage-book",
+      "to": "coding-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "stat-book",
+      "to": "stat-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "stat-book",
+      "to": "stat-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "stat-book",
+      "to": "stat-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "stat-book",
+      "to": "stat-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "stat-book",
+      "to": "stat-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "stat-book",
+      "to": "stat-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "stat-book",
+      "to": "stat-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "stat-book",
+      "to": "stat-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "eqn-book",
+      "to": "eqn-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "eqn-book",
+      "to": "eqn-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "eqn-book",
+      "to": "number-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "number-book",
+      "to": "eqn-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "eqn-book",
+      "to": "ir-kg-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "ir-kg-book",
+      "to": "eqn-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "eqn-book",
+      "to": "semantics-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "semantics-book",
+      "to": "eqn-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "numerics-book",
+      "to": "numerics-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "numerics-book",
+      "to": "numerics-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "numerics-book",
+      "to": "numerics-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "numerics-book",
+      "to": "numerics-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "compiler-book",
+      "to": "number-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "number-book",
+      "to": "compiler-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "dist-book",
+      "to": "number-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "number-book",
+      "to": "dist-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "number-book",
+      "to": "number-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "number-book",
+      "to": "number-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "ir-kg-book",
+      "to": "semantics-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "semantics-book",
+      "to": "ir-kg-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "ir-kg-book",
+      "to": "ir-kg-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "ir-kg-book",
+      "to": "ir-kg-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "ir-kg-book",
       "to": "neuro-book",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
     },
     {
       "type": "inter",
       "from": "neuro-book",
-      "to": "algebra-book",
+      "to": "ir-kg-book",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
     },
     {
       "type": "inter",
-      "from": "algebra-book",
-      "to": "bio-book",
+      "from": "ir-kg-book",
+      "to": "ir-kg-book",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "ir-kg-book",
+      "to": "ir-kg-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "semantics-book",
+      "to": "semantics-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "semantics-book",
+      "to": "semantics-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "semantics-book",
+      "to": "semantics-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "semantics-book",
+      "to": "semantics-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "semantics-book",
+      "to": "semantics-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "semantics-book",
+      "to": "semantics-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "game-book",
+      "to": "neuro-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "neuro-book",
+      "to": "game-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "game-book",
+      "to": "game-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "game-book",
+      "to": "game-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "game-book",
+      "to": "game-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "game-book",
+      "to": "game-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "game-book",
+      "to": "phys-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "phys-book",
+      "to": "game-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "game-book",
+      "to": "infinity-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "infinity-book",
+      "to": "game-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "game-book",
+      "to": "set-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "set-book",
+      "to": "game-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "neuro-book",
+      "to": "phys-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "phys-book",
+      "to": "neuro-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "neuro-book",
+      "to": "neuro-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "neuro-book",
+      "to": "neuro-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "neuro-book",
+      "to": "set-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "set-book",
+      "to": "neuro-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
     },
     {
       "type": "inter",
       "from": "bio-book",
+      "to": "phys-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "phys-book",
+      "to": "bio-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "bio-book",
+      "to": "set-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "set-book",
+      "to": "bio-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "bio-book",
+      "to": "computability-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "computability-book",
+      "to": "bio-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "bio-book",
+      "to": "operator-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "operator-book",
+      "to": "bio-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "phys-book",
+      "to": "set-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "set-book",
+      "to": "phys-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "phys-book",
+      "to": "phys-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "phys-book",
+      "to": "phys-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "phys-book",
+      "to": "phys-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "phys-book",
+      "to": "phys-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "phys-book",
+      "to": "phys-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "phys-book",
+      "to": "phys-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "set-book",
+      "to": "set-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "set-book",
+      "to": "set-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "set-book",
+      "to": "set-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "set-book",
+      "to": "set-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "set-book",
+      "to": "set-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "set-book",
+      "to": "set-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "computability-book",
+      "to": "storage-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "storage-book",
+      "to": "computability-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "computability-book",
+      "to": "vision-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "vision-book",
+      "to": "computability-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "optimization-book",
+      "to": "optimization-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "optimization-book",
+      "to": "optimization-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "algebra-book",
+      "to": "operator-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
+    },
+    {
+      "type": "inter",
+      "from": "operator-book",
       "to": "algebra-book",
       "reason": "两册共用「术语表」这一概念",
       "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
     },
     {
       "type": "inter",
-      "from": "combgraph-book",
-      "to": "game-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "game-book",
-      "to": "combgraph-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "combgraph-book",
-      "to": "neuro-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "neuro-book",
-      "to": "combgraph-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "combgraph-book",
-      "to": "combgraph-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "combgraph-book",
-      "to": "combgraph-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
       "from": "formal-book",
       "to": "formal-book",
       "reason": "两册共用「术语表」这一概念",
@@ -2119,76 +2623,6 @@
       "type": "inter",
       "from": "formal-book",
       "to": "formal-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "formal-book",
-      "to": "formal-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "formal-book",
-      "to": "formal-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "formal-book",
-      "to": "phys-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "phys-book",
-      "to": "formal-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "data-book",
-      "to": "data-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "data-book",
-      "to": "data-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "data-book",
-      "to": "data-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "data-book",
-      "to": "data-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "data-book",
-      "to": "phys-book",
-      "reason": "两册共用「术语表」这一概念",
-      "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
-    },
-    {
-      "type": "inter",
-      "from": "phys-book",
-      "to": "data-book",
       "reason": "两册共用「术语表」这一概念",
       "evidence": "附录 A  术语表：本册用到的词 ↔ 附录 A  术语表"
     },
@@ -3567,30 +4001,58 @@
     {
       "type": "inter",
       "from": "crypto-book",
-      "to": "crypto-book",
+      "to": "data-book",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "术语表 ↔ 附录 A  术语表"
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
     },
     {
       "type": "inter",
-      "from": "crypto-book",
+      "from": "data-book",
       "to": "crypto-book",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "术语表 ↔ 附录 A  术语表"
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
     },
     {
       "type": "inter",
-      "from": "crypto-book",
-      "to": "phys-book",
+      "from": "pre-ai",
+      "to": "pre-ai",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "术语表 ↔ 附录 A  术语表"
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
     },
     {
       "type": "inter",
-      "from": "phys-book",
-      "to": "crypto-book",
+      "from": "pre-ai",
+      "to": "pre-ai",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "术语表 ↔ 附录 A  术语表"
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
+    },
+    {
+      "type": "inter",
+      "from": "pre-ai",
+      "to": "pre-ai",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
+    },
+    {
+      "type": "inter",
+      "from": "pre-ai",
+      "to": "pre-ai",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
+    },
+    {
+      "type": "inter",
+      "from": "pre-ai",
+      "to": "pre-ai",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
+    },
+    {
+      "type": "inter",
+      "from": "pre-ai",
+      "to": "pre-ai",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
     },
     {
       "type": "inter",
@@ -3619,6 +4081,34 @@
       "to": "pre-combined",
       "reason": "两册共用「术语表」这一概念",
       "evidence": "术语表 ↔ 术语表"
+    },
+    {
+      "type": "inter",
+      "from": "crypto-book",
+      "to": "crypto-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
+    },
+    {
+      "type": "inter",
+      "from": "crypto-book",
+      "to": "crypto-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
+    },
+    {
+      "type": "inter",
+      "from": "crypto-book",
+      "to": "crypto-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
+    },
+    {
+      "type": "inter",
+      "from": "crypto-book",
+      "to": "crypto-book",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
     },
     {
       "type": "inter",
@@ -3636,31 +4126,73 @@
     },
     {
       "type": "inter",
-      "from": "pre-ai",
-      "to": "pre-ai",
+      "from": "pre-cnn",
+      "to": "pre-cnn",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "术语表 ↔ 术语表"
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
     },
     {
       "type": "inter",
-      "from": "pre-ai",
-      "to": "pre-ai",
+      "from": "pre-cnn",
+      "to": "pre-cnn",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "术语表 ↔ 术语表"
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
     },
     {
       "type": "inter",
-      "from": "pre-ai",
-      "to": "pre-ai",
+      "from": "pre-cnn",
+      "to": "pre-cnn",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "术语表 ↔ 附录 A  术语表"
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
     },
     {
       "type": "inter",
-      "from": "pre-ai",
-      "to": "pre-ai",
+      "from": "pre-cnn",
+      "to": "pre-cnn",
       "reason": "两册共用「术语表」这一概念",
-      "evidence": "术语表 ↔ 附录 A  术语表"
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
+    },
+    {
+      "type": "inter",
+      "from": "pre-combined",
+      "to": "pre-combined",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
+    },
+    {
+      "type": "inter",
+      "from": "pre-combined",
+      "to": "pre-combined",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
+    },
+    {
+      "type": "inter",
+      "from": "pre-combined",
+      "to": "pre-combined",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
+    },
+    {
+      "type": "inter",
+      "from": "pre-combined",
+      "to": "pre-combined",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
+    },
+    {
+      "type": "inter",
+      "from": "pre-combined",
+      "to": "pre-combined",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
+    },
+    {
+      "type": "inter",
+      "from": "pre-combined",
+      "to": "pre-combined",
+      "reason": "两册共用「术语表」这一概念",
+      "evidence": "术语表 ↔ 附录 A  术语表：本册用到的词"
     },
     {
       "type": "bridge",
@@ -3979,6 +4511,34 @@
     },
     {
       "type": "bridge",
+      "from": "chem-book",
+      "to": "concurrency-book",
+      "reason": "化学（科学与方法）与 并发与并行（计算与机器）跨类目",
+      "evidence": "跨类目桥接"
+    },
+    {
+      "type": "bridge",
+      "from": "infinity-book",
+      "to": "vision-book",
+      "reason": "无穷（数学与形式）与 计算机视觉（计算与机器）跨类目",
+      "evidence": "跨类目桥接"
+    },
+    {
+      "type": "bridge",
+      "from": "chem-book",
+      "to": "infinity-book",
+      "reason": "化学（科学与方法）与 无穷（数学与形式）跨类目",
+      "evidence": "跨类目桥接"
+    },
+    {
+      "type": "bridge",
+      "from": "infinity-book",
+      "to": "storage-book",
+      "reason": "无穷（数学与形式）与 存储（计算与机器）跨类目",
+      "evidence": "跨类目桥接"
+    },
+    {
+      "type": "bridge",
       "from": "eqn-book",
       "to": "numerics-book",
       "reason": "方程（数学与形式）与 数值分析（计算与机器）跨类目",
@@ -3986,9 +4546,65 @@
     },
     {
       "type": "bridge",
+      "from": "complex-book",
+      "to": "computability-book",
+      "reason": "复杂性（数学与形式）与 可计算性（计算与机器）跨类目",
+      "evidence": "跨类目桥接"
+    },
+    {
+      "type": "bridge",
       "from": "compiler-book",
       "to": "neuro-book",
       "reason": "编译原理（计算与机器）与 神经科学（科学与方法）跨类目",
+      "evidence": "跨类目桥接"
+    },
+    {
+      "type": "bridge",
+      "from": "chem-book",
+      "to": "functional-book",
+      "reason": "化学（科学与方法）与 泛函（数学与形式）跨类目",
+      "evidence": "跨类目桥接"
+    },
+    {
+      "type": "bridge",
+      "from": "chem-book",
+      "to": "coding-book",
+      "reason": "化学（科学与方法）与 编码理论（计算与机器）跨类目",
+      "evidence": "跨类目桥接"
+    },
+    {
+      "type": "bridge",
+      "from": "chem-book",
+      "to": "storage-book",
+      "reason": "化学（科学与方法）与 存储（计算与机器）跨类目",
+      "evidence": "跨类目桥接"
+    },
+    {
+      "type": "bridge",
+      "from": "chem-book",
+      "to": "vision-book",
+      "reason": "化学（科学与方法）与 计算机视觉（计算与机器）跨类目",
+      "evidence": "跨类目桥接"
+    },
+    {
+      "type": "bridge",
+      "from": "computability-book",
+      "to": "operator-book",
+      "reason": "可计算性（计算与机器）与 算子（数学与形式）跨类目",
+      "evidence": "跨类目桥接"
+    },
+    {
+      "type": "bridge",
+      "from": "functional-book",
+      "to": "storage-book",
+      "reason": "泛函（数学与形式）与 存储（计算与机器）跨类目",
+      "evidence": "跨类目桥接"
+    },
+    {
+      "type": "bridge",
+      "from": "functional-book",
+      "to": "vision-book",
+      "reason": "泛函（数学与形式）与 计算机视觉（计算与机器）跨类目",
       "evidence": "跨类目桥接"
     },
     {
@@ -4007,27 +4623,6 @@
     },
     {
       "type": "bridge",
-      "from": "complex-book",
-      "to": "ir-kg-book",
-      "reason": "复杂性（数学与形式）与 检索与图谱（计算与机器）跨类目",
-      "evidence": "跨类目桥接"
-    },
-    {
-      "type": "bridge",
-      "from": "complex-book",
-      "to": "semantics-book",
-      "reason": "复杂性（数学与形式）与 语义学（语言与符号）跨类目",
-      "evidence": "跨类目桥接"
-    },
-    {
-      "type": "bridge",
-      "from": "numerics-book",
-      "to": "semantics-book",
-      "reason": "数值分析（计算与机器）与 语义学（语言与符号）跨类目",
-      "evidence": "跨类目桥接"
-    },
-    {
-      "type": "bridge",
       "from": "compiler-book",
       "to": "number-book",
       "reason": "编译原理（计算与机器）与 数论（数学与形式）跨类目",
@@ -4042,16 +4637,16 @@
     },
     {
       "type": "bridge",
-      "from": "dist-book",
+      "from": "ir-kg-book",
       "to": "semantics-book",
-      "reason": "分布式系统（计算与机器）与 语义学（语言与符号）跨类目",
+      "reason": "检索与图谱（计算与机器）与 语义学（语言与符号）跨类目",
       "evidence": "跨类目桥接"
     },
     {
       "type": "bridge",
       "from": "ir-kg-book",
-      "to": "semantics-book",
-      "reason": "检索与图谱（计算与机器）与 语义学（语言与符号）跨类目",
+      "to": "neuro-book",
+      "reason": "检索与图谱（计算与机器）与 神经科学（科学与方法）跨类目",
       "evidence": "跨类目桥接"
     },
     {
@@ -4070,37 +4665,37 @@
     },
     {
       "type": "bridge",
-      "from": "algebra-book",
-      "to": "neuro-book",
-      "reason": "代数（数学与形式）与 神经科学（科学与方法）跨类目",
+      "from": "neuro-book",
+      "to": "set-book",
+      "reason": "神经科学（科学与方法）与 集合（数学与形式）跨类目",
       "evidence": "跨类目桥接"
     },
     {
       "type": "bridge",
-      "from": "algebra-book",
-      "to": "bio-book",
-      "reason": "代数（数学与形式）与 生物学（科学与方法）跨类目",
+      "from": "bio-book",
+      "to": "set-book",
+      "reason": "生物学（科学与方法）与 集合（数学与形式）跨类目",
       "evidence": "跨类目桥接"
     },
     {
       "type": "bridge",
-      "from": "combgraph-book",
-      "to": "neuro-book",
-      "reason": "组合与图论（数学与形式）与 神经科学（科学与方法）跨类目",
+      "from": "bio-book",
+      "to": "computability-book",
+      "reason": "生物学（科学与方法）与 可计算性（计算与机器）跨类目",
       "evidence": "跨类目桥接"
     },
     {
       "type": "bridge",
-      "from": "formal-book",
-      "to": "phys-book",
-      "reason": "形式化验证（计算与机器）与 物理学（科学与方法）跨类目",
+      "from": "bio-book",
+      "to": "operator-book",
+      "reason": "生物学（科学与方法）与 算子（数学与形式）跨类目",
       "evidence": "跨类目桥接"
     },
     {
       "type": "bridge",
-      "from": "data-book",
-      "to": "phys-book",
-      "reason": "数据（计算与机器）与 物理学（科学与方法）跨类目",
+      "from": "phys-book",
+      "to": "set-book",
+      "reason": "物理学（科学与方法）与 集合（数学与形式）跨类目",
       "evidence": "跨类目桥接"
     },
     {
@@ -4351,8 +4946,8 @@
     {
       "type": "bridge",
       "from": "crypto-book",
-      "to": "phys-book",
-      "reason": "密码学（智能与技术社会）与 物理学（科学与方法）跨类目",
+      "to": "data-book",
+      "reason": "密码学（智能与技术社会）与 数据（计算与机器）跨类目",
       "evidence": "跨类目桥接"
     },
     {
@@ -4764,8 +5359,8 @@
   ],
   "stats": {
     "deps": 118,
-    "inter_pairs": 232,
-    "bridge": 100,
+    "inter_pairs": 205,
+    "bridge": 109,
     "bad_deps": 0,
     "symmetry": 1.0,
     "cycles": 0,

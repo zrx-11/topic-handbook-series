@@ -8,6 +8,7 @@
   "parts": 2,
   "deps": [
     "info-book",
+    "matrix-book",
     "nonlinear-book"
   ],
   "metrics": {

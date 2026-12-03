@@ -7,7 +7,9 @@
   "chapters": 31,
   "parts": 2,
   "deps": [
-    "agent-book"
+    "agent-book",
+    "lang-book",
+    "method-book"
   ],
   "metrics": {
     "pages": 83,

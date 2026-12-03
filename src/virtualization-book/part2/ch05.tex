@@ -56,7 +56,7 @@ Xen 上运行的 Linux、BSD 等内核都经过半虚拟化改装，主动让出
 
 \noindent\textbf{一、Xen 论文与作者。}Barham、Dragovic、Fraser、Hand、Harris、Ho、Neugebauer、Pratt、Warfield，《Xen and the Art of Virtualization》，OSDI/SOSP 2003 会议录；Xen 1.0 同期发布，可运行经过改装的 Linux 与 BSD 内核。
 
-\noindent\textbf{二、半虚拟化术语源流。}paravirtualization 一词在 1990 年代末虚拟化讨论中已出现，Xen 把它做成完整系统结构；术语与早期文献的对应细节以原始论文表述为准。
+\noindent\textbf{二、半虚拟化术语源流。}paravirtualization 一词在 1990 年代末虚拟化讨论中已出现，Xen 把它做成完整系统结构；术语与早期文献的对应细节以原始论文表述为准，本册不把后世用法回填到早期文献。
 
 \noindent\textbf{三、Domain 0 的职责。}Xen 体系中 Domain 0 为特权客户机，持有设备后端驱动与管理接口；普通客户机称 Domain U。事件通道与授权表是域间通知与共享内存归属的两项基础机制。
 

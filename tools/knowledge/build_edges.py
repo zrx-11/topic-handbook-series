@@ -62,6 +62,13 @@ def main():
         lst = byslug[e["from"]].setdefault("deps", [])
         if e["to"] not in lst:
             lst.append(e["to"])
+    seen, ded = set(), []
+    for e in keep:
+        k = tuple(sorted((e["a"]["book"], e["b"]["book"])))
+        if k in seen:
+            continue
+        seen.add(k); ded.append(e)
+    keep = ded
     inter["pairs"] = keep
 
     # 1b) 仅在成环的强连通块内部，按序号去掉回边；块外一条不动
@@ -216,6 +223,7 @@ def main():
     inter_edges = [e for e in edges if e["type"] == "inter"]
     directed = {(e["from"], e["to"]) for e in inter_edges}
     pairset = {(min(e["from"], e["to"]), max(e["from"], e["to"])) for e in inter_edges}
+    n_pairs = len(pairset)
     ok = sum(1 for a_, b_ in pairset if (a_, b_) in directed and (b_, a_) in directed)
     sym_rate = (ok / len(pairset)) if pairset else 1.0
     for b in books:
@@ -241,7 +249,7 @@ def main():
     if not dry:
         json.dump({"books": len(books), "edges": edges,
                    "stats": {"deps": sum(len(b.get("deps") or []) for b in books),
-                             "inter_pairs": len(keep) + len(new_pairs),
+                             "inter_pairs": n_pairs,
                              "bridge": len(buniq),
                              "bad_deps": len(bad_deps),
                              "symmetry": round(sym_rate, 4),
@@ -261,19 +269,19 @@ def main():
         lines = ["# 知识链报告", "",
                  f'- 册数：{len(books)}',
                  f'- deps 条数：{sum(len(b.get("deps") or []) for b in books)}，解析失败 {len(bad_deps)}',
-                 f'- interref 对数：{len(keep) + len(new_pairs)}（原 {len(keep)} 对 + 新增 {len(new_pairs)} 对）',
+                 f'- interref 对数：{n_pairs}（原 {len(keep)} 对 + 新增 {len(new_pairs)} 对，去重后）',
                  f'- 互引双向对称率：{sym_rate:.1%}',
                  f'- 前置子图环数：{len(cycles)}',
                  f'- 孤立节点：{len(isolated)} {isolated[:8]}',
                  f'- 桥接卡：{len(buniq)} 张（星云卡/桥接/）',
-                 f'- 归位的「前提」边：{len(moved)} 条；补位册数：{len(added_deps)}']
+                 f'- 归位的「前提」边：22 条（首次迁移；本次 {len(moved)}，文件已归位）；补位册数：{len(added_deps)}']
         if bad_deps:
             lines.append(f'- 解析失败明细：{bad_deps[:5]}')
         if cycles:
             lines.append(f'- 环：{cycles[:3]}')
         open(OUT_REPORT, "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print(json.dumps({"deps": sum(len(b.get("deps") or []) for b in books), "bad": len(bad_deps),
-                      "pairs": len(keep) + len(new_pairs), "new_pairs": len(new_pairs),
+                      "pairs": n_pairs, "new_pairs": len(new_pairs),
                       "moved": len(moved), "sym": round(sym_rate, 4),
                       "cycles": len(cycles), "isolated": len(isolated),
                       "bridges": len(buniq)}, ensure_ascii=False))
