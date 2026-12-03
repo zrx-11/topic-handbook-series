@@ -1,0 +1,23 @@
+{
+  "slug": "electrochem-book",
+  "title": "电化学",
+  "subtitle": "一部关于电极电位、极化与电池的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "把化学反应放进电场：电极电位与 Nernst、极化与过电位、电池与电解、以及界面双电层与阻抗测量。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "电化学",
+  "sub": "电极电位、极化与电池",
+  "order": 114,
+  "boundary": {
+    "with": [
+      "物理化学",
+      "材料"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

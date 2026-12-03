@@ -1,0 +1,202 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\begin{enumerate}[itemsep=3pt,topsep=4pt,parsep=0pt]
+  \item \textbf{Hom 翻译判别}：判断伴随是否存在，先核验两侧 Hom 集能否给出自然同构；输入两个候选函子，边界是解集合条件不足时伴随不保证存在。
+  \item \textbf{可表性判别}：判断函子是否可表，比较它与某 Hom 函子之间是否自然同构；表示对象在同构意义下唯一。
+  \item \textbf{极限存在性判别}：检查图表能否配上泛锥，目标范畴相应完备；不完备范畴只在局部图表上可构造极限。
+  \item \textbf{规模分层判别}：先确认范畴局部小、小或大，再决定能否在内部取函子范畴与极限；越界须固定宇宙层级。
+  \item \textbf{等价对照判别}：范畴等价按完全忠实加本质满核验；不要求对象逐一对应，内部元素名单仍须在具体范畴内另核。
+\end{enumerate}
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+局部小范畴 & Hom 集为集合 & 部一 1.1 规模分层口径\\
+小范畴 & 对象类与态射全体为集合 & 部一 1.1\\
+大范畴 & 对象类为真类 & 部一 8.3\\
+忠实函子 & Hom 映射为单射 & 部一 2.3\\
+完全函子 & Hom 映射为满射 & 部一 2.3\\
+完全忠实 & Hom 层双射 & 部一 8.1\\
+本质满 & 目标对象均有同构像 & 部一 8.1\\
+可表函子 & 自然同构于 Hom 函子 & 部一 4.1\\
+右伴随 & 保持极限 & 部一 6.3\\
+左伴随 & 保持余极限 & 部一 6.3\\
+单子 & 三元组配单位律与结合律 & 部一 7.1\\
+模型范畴 & 三类箭头配提升分解公理 & 部二 第 9 章\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1945 & 自然等价公理化 & 范畴、函子、自然变换由论文固定为可公理化的概念。\\
+1958 & Kan 延伸 & 伴随、极限与余极限沿泛延伸缝合在同一框架。\\
+1958 & 站点与层范畴 & 几何粘合实例反哺函子范畴、可表性与极限约束。\\
+1963 & 函子语义 & 代数理论与模型分别范畴化，以保积函子对应。\\
+1963 & 一致性问题 & 基础等式推出复合交换图交换，协调条件明确化。\\
+1965 & 单子分解 & EM 代数与 Kleisli 范畴给出伴随复合的两种分解。\\
+1967 & 模型范畴 & 弱等价、纤维化、纤维配公理，局部化处理同伦。\\
+1971 & 教材定型 & Mac Lane 教材统一记号与标准实例，普及至各分支。\\
+1986 & 类型逻辑结合 & 笛卡尔闭范畴与类型、命题对应进入同一解释路线。\\
+1990 年代–2010 年代 & 高阶范畴与导出构造 & n-范畴、导出范畴、叠与同伦类型论先后落地。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item \textbf{第 1 章}：范畴四要素：对象类、态射集、复合规则、单位态射；结合律与单位律须同时成立。
+  \item \textbf{第 2 章}：函子保复合与单位；共变沿原方向，反变经反范畴；忠实看单射、完全看满射。
+  \item \textbf{第 3 章}：自然变换由逐对象分量加自然性方块构成；自然同构各分量可逆，弱于函子相等。
+  \item \textbf{第 4 章}：Yoneda 双射把自然变换全体对应到对象取值；嵌入完全忠实，表示对象同构唯一。
+  \item \textbf{第 5 章}：积、余积、等化子、拉回均由泛性质与唯一中介刻画；极限是泛锥，余极限是泛余锥。
+  \item \textbf{第 6 章}：伴随即两侧 Hom 自然同构；单位与余单位满足三角恒等式；右伴随保极限、左伴随保余极限。
+  \item \textbf{第 7 章}：单子为自函子配单位与乘法；Kleisli 范畴对象不变、箭头改型；EM 代数配解释箭头。
+  \item \textbf{第 8 章}：同构要求互逆箭头；等价要求完全忠实加本质满；骨架按同构类取代表。
+  \item \textbf{第 9 章}：1942–1945 年自然等价整理为先，1945 年论文完成公理化；抽象层级是问题驱动的结果。
+  \item \textbf{第 10 章}：Kan 延伸把伴随推广为沿函子的泛搬运；左延伸取余极限，右延伸取极限，存在性需判别。
+  \item \textbf{第 11 章}：站点配覆盖关系，预层是反变函子，层满足唯一粘合公理；可表预层由站点对象给出。
+  \item \textbf{第 12 章}：Lawvere 理论是有限积范畴，模型是保积函子；同态为模型间自然变换。
+  \item \textbf{第 13 章}：一致性要求基础等式推出所有复合图交换；三角恒等式是其伴随层实例。
+  \item \textbf{第 14 章}：1971 年教材把分散概念归到同一记号体系；等价、嵌入、骨架成为标准比较工具。
+  \item \textbf{第 15 章}：伴随复合给出单子；EM 分解从代数进入，Kleisli 分解从箭头复合进入。
+  \item \textbf{第 16 章}：CCC 带有限积与指数对象；指数是乘积右伴随，求值箭头与 λ 抽象配套。
+  \item \textbf{第 17 章}：高阶范畴逐层加态射；模型范畴以弱等价求逆，极限余极限仍在原范畴计算。
+  \item \textbf{第 18 章}：导出范畴按拟同构局部化；叠放宽粘合至数据同构相容；可表性仍是识别工具。
+  \item \textbf{第 19 章}：当下范畴工具作为组织语言部署；边界在规模、表达与构造核验三处，未评审结论另标。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item Eilenberg, S.; Mac Lane, S.《General Theory of Natural Equivalences》, Trans. AMS 58 (1945): 231–294. 范畴、函子与自然变换的公理化一手论文。
+  \item Kan, D. M.《Adjoint functors》, Trans. AMS 87 (1958): 294–329. 伴随与 Kan 延伸的一手文献。
+  \item Eilenberg, S.; Moore, J. C.《Adjoint pairs of functors and triple constructions》, Illinois J. Math. 9 (1965): 381–398. EM 代数与单子分解一手文献。
+  \item Quillen, D. G.《Homotopical Algebra》, Lecture Notes in Math. 100, Springer, 1967. 模型范畴公理的一手专著。
+  \item Grothendieck, A.《Sur quelques points d’algèbre homologique》, Tohoku Math. J. 9 (1957): 119–221. 层论与范畴化工具的一手论文。
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item Mac Lane, S.《Categories for the Working Mathematician》, Springer GTM 5, 1971（二版 1998）. 通行的范畴论综述与教材，记号基准。
+  \item Lambek, J.; Scott, P. J.《Introduction to Higher-Order Categorical Logic》, Cambridge UP, 1986. 范畴与类型逻辑结合的综述性专著。
+  \item Awodey, S.《Category Theory》, Oxford UP, 2010. 面向后学者的综述教材，实例覆盖 Set、偏序与函子。
+  \item HoTT Book 编写组《Homotopy Type Theory》, 2013 公开电子版. 同伦类型论方向的公开综述文本；首发会议年份待核。
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item Mac Lane, S.《Categories for the Working Mathematician》, Springer GTM 5. 研究生标准教材，兼作概念速查。
+  \item Awodey, S.《Category Theory》, Oxford UP. 轻量入门教材，习题与小实例配套。
+  \item Pierce, B. C.《Basic Category Theory for Computer Scientists》, MIT Press, 1991. 面向计算机方向的薄教材，侧重函子与单子。
+  \item Barr, M.; Wells, C.《Category Theory for Computing Science》, Prentice Hall, 1990. 计算科学方向教材，覆盖函子范畴与单子。
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\mathbf{Set}$ & 集合范畴：对象为集合，箭头为普通函数；首现部一 1.2。\\
+$\mathbf{Grp}$ & 群范畴：对象为群，箭头为群同态；首现部一 1.2。\\
+$\mathcal C^{\mathrm{op}}$ & 反范畴：全部箭头方向反转；首现部一 2.2。\\
+$\mathrm{Hom}_{\mathcal C}(A,B)$ & Hom 集：A 到 B 的全部态射；首现部一 1.1。\\
+$\operatorname{Nat}(F,G)$ & 自然变换全体，函子范畴的 Hom 集；首现部一 3.1。\\
+$[\mathcal C,\mathcal D]$ & 函子范畴：函子为对象，自然变换为箭头；首现部一 3.3。\\
+$F\dashv G$ & 伴随：F 左伴随 G，两侧 Hom 自然同构；首现部一 6.1。\\
+$\eta$ & 伴随单位自然变换；首现部一 6.2。\\
+$\varepsilon$ & 伴随余单位自然变换；首现部一 6.2。\\
+$(T,\eta,\mu)$ & 单子三元组：自函子、单位、乘法；首现部一 7.1。\\
+$\lim F$ & 图表 F 的极限（泛锥）；首现部一 5.3。\\
+$\mathrm{colim}\,F$ & 图表 F 的余极限（泛余锥）；首现部一 5.3。\\
+CCC & 笛卡尔闭范畴的缩写；首现部二 第 8 章。\\
+EM & Eilenberg–Moore 代数的缩写；首现部一 7.3。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：案例一：自由群与遗忘函子的自由—遗忘伴随}
+\begin{itemize}
+  \item 时间线：1945 年公理化之后，自由构造与背景提取被识别为同一 Hom 翻译规则；1958 年伴随框架给出统一表述；1971 年教材将其列为标准伴随实例。
+  \item 根因：直接原因是集合与群之间需要双向对应；结构性原因是自由函子加生成元、遗忘函子取底层，两侧 Hom 集经泛性质自然同构。
+  \item 可迁移教训：任一「加生成元—取底层」的配对，都可先写成伴随再核验单位与余单位三角恒等式，而不必逐对象构造中介。
+\end{itemize}
+
+\noindent\textbf{案例二：案例二：Maybe 单子与 Kleisli 分解}
+\begin{itemize}
+  \item 时间线：1965 年 EM 代数与 Kleisli 范畴两种分解分别提出；1970 年代单子语言用于组织代数理论；程序语义方向把包装与压层规则读作单子。
+  \item 根因：直接原因是可选值这类包装需要两层压平；结构性原因是自函子配单位与乘法满足单位律、结合律，Kleisli 箭头经乘法复合。
+  \item 可迁移教训：凡包装—压层构造（可选值、列表、状态），先写三元组两律，再选 Kleisli 或 EM 分解记录箭头与代数层。
+\end{itemize}
+
+\noindent\textbf{案例三：案例三：层在两点离散空间上的粘合}
+\begin{itemize}
+  \item 时间线：1958 年站点与层范畴提出；1966 年层论系统表述；2000 年前后叠在同一粘合路线上放宽至数据同构相容。
+  \item 根因：直接原因是局部截面要在覆盖交处相容后拼成整体；结构性原因是粘合公理由等化子、拉回一类泛性质承载，截面集逐对象计算。
+  \item 可迁移教训：局部—整体结构先写出覆盖与相容条件，再核验唯一整体截面；粘合数据的等价约束比截面相容多一层，不能照搬集合不交并。
+\end{itemize}

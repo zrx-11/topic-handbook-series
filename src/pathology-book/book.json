@@ -1,0 +1,23 @@
+{
+  "slug": "pathology-book",
+  "title": "病理学",
+  "subtitle": "一部关于损伤、炎症与肿瘤的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "把疾病写成可观察的改变：损伤与适应、炎症与修复、肿瘤与分级、以及从形态到分子分型的迁移。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "病理学",
+  "sub": "损伤、炎症与肿瘤",
+  "order": 120,
+  "boundary": {
+    "with": [
+      "解剖学",
+      "分子生物学"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

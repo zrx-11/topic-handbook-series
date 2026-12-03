@@ -1,0 +1,23 @@
+{
+  "slug": "rhetoric-book",
+  "title": "修辞学",
+  "subtitle": "一部关于说服、辞格与受众的手册",
+  "category": "社会与人文",
+  "group": "new",
+  "chapters": 19,
+  "parts": 2,
+  "positioning": "让话语产生效果：说服的三要素、辞格与结构、受众与语境、以及宣传与论证的界限。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "修辞学",
+  "sub": "说服、辞格与受众",
+  "order": 136,
+  "boundary": {
+    "with": [
+      "语言学",
+      "传播学"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

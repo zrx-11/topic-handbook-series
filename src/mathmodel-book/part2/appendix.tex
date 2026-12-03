@@ -1,0 +1,211 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、两变量线性规划图解}
+适用条件：目标与约束为线性，变量不超过两个。输入：目标系数、约束不等式与非负条件。估算口径：列出可行域角点，逐点代入目标比较；边界：无界与不可行需单独判读，不含整数批次与固定成本。
+
+\noindent\textbf{二、蒙特卡洛积分估计}
+适用条件：待求量可写成随机变量期望，抽样分布可生成。输入：样本量 $N$、函数 $f$ 与分布。估算口径：$\hat I=\frac1N\sum f(U_i)$，标准误 $\widehat{\sigma}_f/\sqrt N$；边界：稀有事件需重要抽样，重复抽样不消设定误差。
+
+\noindent\textbf{三、最小二乘回归拟合}
+适用条件：样本覆盖建模区间，误差近似独立同方差。输入：设计矩阵 $X$ 与响应 $y$。估算口径：$\hat\beta=(X^{\top}X)^{-1}X^{\top}y$，以残差图与调整 $R^2$ 诊断；边界：外推超出样本范围，关联不等于因果。
+
+\noindent\textbf{四、AHP 一致性检验}
+适用条件：准则可两两比较、打分可显式记录。输入：判断矩阵。估算口径：几何平均归一化得权重，$\mathrm{CR}=\mathrm{CI}/\mathrm{RI}<0.1$；边界：通过检验只排除矛盾，不保证打分贴合现实。
+
+\noindent\textbf{五、离散事件仿真}
+适用条件：系统行为由离散事件规则支配，随机源分布已知。输入：事件规则、分布参数与仿真时长。估算口径：多批次重复，以样本均值与标准误汇总输出；边界：规则与分布错误不被重复消除。
+
+\noindent\textbf{六、参数灵敏度扰动}
+适用条件：模型结构确定，需判断结论稳健范围。输入：基准模型与参数变动区间。估算口径：单因素轮换与分组扰动，记录名次或目标翻转位置；边界：局部结论不外推大范围，结构遗漏不在检查范围内。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+线性规划标准形 & 目标系数 $c$，约束 $A,b$ & 部一第 3 章，$x\ge0$。\\
+影子价格 & 对偶变量 $y_i$ & 部一第 3 章，最优解附近边际增量。\\
+SIR 模型 & $\beta$ 传播率，$\gamma$ 恢复率 & 部一第 5 章，$R_0=\beta/\gamma$。\\
+蒙特卡洛估计 & 样本量 $N$，标准误 $\mathrm{SE}$ & 部一第 6 章，$\mathrm{SE}=\widehat{\sigma}_f/\sqrt N$。\\
+回归拟合 & 调整 $R^2$、残差 $e_i$ & 部一第 7 章，多元比较用调整 $R^2$。\\
+AHP 一致性 & $\mathrm{RI}(n=3)=0.58$，$\mathrm{CR}<0.1$ & 部一第 8 章，同阶随机指标。\\
+熵权法 & $k=1/\ln m$，$m$ 为对象数 & 部一第 8 章，$e_j=-k\sum p_{ij}\ln p_{ij}$。\\
+经济订货批量 & $Q^*=\sqrt{2KD/h}$ & 部二第 3 章，$K$ 准备费、$h$ 持有费。\\
+逻辑斯蒂模型 & 增长率 $r$，容纳量 $K$ & 部一第 5 章，$N\to K$。\\
+泊松回归 & 对数连接 $\ln\mathbb{E}[y]=X\beta$ & 部二第 7 章，GLM 计数数据情形。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1939 & 规划模型抽象 & 生产安排写成线性不等式与极值目标，求解工具尚缺。\\
+1947 & 单纯形法 & 沿角点迭代，线性规划可处理实际规模问题。\\
+1949 & 蒙特卡洛方法 & 抽样—平均—估误差成为通用计算流程。\\
+1950 年代 & 运筹学建制化 & 学会、教材与应用领域形成方法共同体。\\
+1961 & 系统动力学 & 反馈回路与存量流量进入组织社会建模。\\
+1972 & 广义线性模型 & 分类计数数据纳入统一似然估计框架。\\
+1977 & 层次分析法 & 主观权重写成判断矩阵并做一致性检验。\\
+1990 年代 & 计算建模成熟 & DES 与 ABM 依托计算能力普及，仿真可重复运行。\\
+1995 & 支持向量机 & 高维间隔分类成为统计学习代表工具。\\
+2000 年代 & 数据驱动建模 & 高维样本上拟合与样本外检验成为重心。\\
+2010 年代 & 复现规范 & 数据、代码与步骤留痕进入公开实践讨论。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：建模四步为界定对象、识别要素、写出关系、对照现实；状态估计、趋势预测、方案优选各对应不同模型形态。
+  \item 第 2 章选题：校验 $s=\frac12 at^2$ 量纲，左侧 $[L]$，右侧 $[L\,T^{-2}][T^2]=[L]$，齐次；$a=0.2$、$K=500$、$N=250$ 时增长速率为 $25$。
+  \item 第 3 章选题：算例角点目标值 $0,12,27,36,30$，最优 $(2,6)$，$z=36$；对偶 $y_1=0$、$y_2=1$、$y_3=1$。
+  \item 第 4 章选题：Dijkstra 松弛 $d(v)\leftarrow\min(d(v),d(u)+w(u,v))$；五节点最短路 $1\to2\to3\to4\to5$，总长 8。
+  \item 第 5 章选题：$R_0=\beta/\gamma=0.35\times7=2.45>1$；干预后 $\beta=0.20$，$R_0=1.40$，仍大于 1。
+  \item 第 6 章选题：$\hat\pi=4\bar X$，方差约 $2.70/N$；$N=1000$ 标准误约 $0.052$，$N=4000$ 约 $0.026$。
+  \item 第 7 章选题：$\hat\beta_1=1.96$，$\hat\beta_0=0.14$，$R^2\approx0.998$；样本只覆盖 $x=1$ 到 5，外推需注明无数据支撑。
+  \item 第 8 章选题：$\lambda_{\max}\approx3.005$，$\mathrm{CI}\approx0.0025$，$\mathrm{CR}\approx0.0043<0.1$，一致性可接受。
+  \item 第 9 章选题：早期规划模型结构为 $\max\sum c_jx_j$、$\sum a_{ij}x_j\le b_i$，与 LP 标准形同构；乘数思想先于对偶定理。
+  \item 第 10 章选题：单纯形从 $(0,0)$ 经 $(0,6)$ 到 $(2,6)$，检验数定进基方向，最小比值原则定出基。
+  \item 第 11 章选题：$Q^*=\sqrt{2\times30\times1200/2}\approx189.7$ 件，全年订货约 6.3 次；缺货与批量折扣未计入模型口径。
+  \item 第 12 章选题：估计 $\int_0^1 e^x\,\mathrm{d}x$ 取 $U\sim U(0,1)$，$\hat I=\frac1N\sum e^{U_i}$，标准差约 $0.492$。
+  \item 第 13 章选题：库存调节方程 $\mathrm{d}S/\mathrm{d}t=P-D$，$P=D+a(S^*-S)$；加入延迟后库存围绕目标振荡。
+  \item 第 14 章选题：构造 $a_{12}=3$、$a_{23}=2$、$a_{13}=1$ 的矛盾矩阵，$\lambda_{\max}$ 偏离 3，CR 超限需修正打分。
+  \item 第 15 章选题：逻辑回归 $\mathrm{logit}\,P=\beta_0+\beta_1x$，系数解释为发生比倍数 $e^{\beta_1}$，不作概率增量直读。
+  \item 第 16 章选题：DES 三类事件为到达、完成、转移；20 次重复等待时间标准差 1.2 分钟，标准误 $1.2/\sqrt{20}\approx0.27$ 分钟。
+  \item 第 17 章选题：训练误差低而留出误差高提示过拟合；正则化以少量样本内拟合换取样本后方差下降。
+  \item 第 18 章选题：评价题先分准则方向（成本型/效益型），再赋权排序并做权重扰动灵敏度检查，结论写成条件性排序。
+  \item 第 19 章选题：验证查算法与代码实现一致，确认查输出与现实相符；结构遗漏误差不在残差检查范围内。
+  \item 第 20 章选题：公开流程留痕包括数据来源、随机种子、模型参数与样本外误差；复现规范主要对应验证环节。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item Kantorovich, L. V. (1939). Mathematical Methods of Organizing and Planning Production. 列宁格勒大学研究报告。
+  \item Dantzig, G. B. (1963). Linear Programming and Extensions. Princeton University Press.
+  \item Metropolis, N., \& Ulam, S. (1949). The Monte Carlo Method. Journal of the American Statistical Association, 44(247).
+  \item Forrester, J. W. (1961). Industrial Dynamics. MIT Press.
+  \item Saaty, T. L. (1980). The Analytic Hierarchy Process. McGraw-Hill.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item McCullagh, P., \& Nelder, J. A. (1989). Generalized Linear Models (2nd ed.). Chapman \& Hall.
+  \item Law, A. M., \& Kelton, W. D. Simulation Modeling and Analysis. McGraw-Hill.
+  \item Sargent, R. G. 关于仿真模型验证与确认的综述文献（具体年份卷期待核）。
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item 姜启源、谢金星、叶俊：《数学模型》，高等教育出版社。
+  \item Hillier, F. S., \& Lieberman, G. J. Introduction to Operations Research. McGraw-Hill.
+  \item Rubinstein, R. Y., \& Kroese, D. P. Simulation and the Monte Carlo Method. Wiley.
+  \item Kutner, M. H., Nachtsheim, C. J., Neter, J., \& Li, W. Applied Linear Statistical Models. McGraw-Hill.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与说明}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+LP & linear programming，线性规划，部一第 3 章。\\
+ODE & ordinary differential equation，常微分方程模型，部一第 5 章。\\
+SIR & 易感–感染–恢复仓室模型，部一第 5 章。\\
+$R_0$ & 基本再生数，$\beta/\gamma$，部一第 5 章。\\
+AHP & analytic hierarchy process，层次分析法，部一第 8 章。\\
+TOPSIS & 逼近理想解排序法，部一第 8 章。\\
+GLM & generalized linear model，广义线性模型，部二第 7 章。\\
+GAM & generalized additive model，广义可加模型，部二第 7 章。\\
+DES & discrete event simulation，离散事件仿真，部二第 8 章。\\
+ABM & agent-based modeling，基于主体的建模，部二第 8 章。\\
+SVM & support vector machine，支持向量机，部二第 9 章。\\
+V\&V & verification and validation，验证与确认，部二第 11 章。\\
+CI / CR / RI & 一致性指标 / 一致性比率 / 同阶随机指标，部一第 8 章。\\
+EOQ & economic order quantity，经济订货批量，部二第 3 章。\\
+SE & standard error，标准误，部一第 6 章。\\
+MCM / CUMCM & 美国 / 全国大学生数学建模竞赛，部二第 10 章。\\
+ORSA / TIMS & 美国运筹学学会 / 管理科学研究院，部二第 3 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：食堂排队从总量粗估到事件仿真}
+\begin{itemize}
+  \item 时间线：先以到达率与服务率总量对比判断窗口不足；随后需要平均等待分钟数，引入排队解析模型；随机波动与排队细节再由离散事件仿真给出分布。
+  \item 根因：粗模型只回答方向问题，口径内假设不中途离开、忽略天气与课程安排；要定量等待时间必须补随机过程结构。
+  \item 可迁移教训：模型类型随问题口径升级，先给可算粗模型再按需要细化；每一步写清假设与适用范围。
+\end{itemize}
+
+\noindent\textbf{案例二：世界模型长期预测的公共争议}
+\begin{itemize}
+  \item 时间线：1961 年工业动态学形成反馈建模；1972 年世界模型给出增长上限结论；公共讨论中结论被简化为资源耗尽预言，方法层面批评集中在参数依据与结构遗漏。
+  \item 根因：长期外推放大结构与参数不确定，技术适应与制度响应未写入回路；情景模拟被当作确定预测。
+  \item 可迁移教训：反馈模型适合中期情景比较，长期趋势结论须标注依据与未考察因素；稳健性不等于长期预言。
+\end{itemize}
+
+\noindent\textbf{案例三：高维拟合过拟合与样本外检验}
+\begin{itemize}
+  \item 时间线：样本量与特征数增大后，普通最小二乘训练误差很低；留出集误差明显偏高，识别为过拟合；引入正则化与交叉验证后样本外表现改善。
+  \item 根因：复杂模型记下样本波动，特征重要性被误读为因果贡献；离线评价可能受特征泄漏影响而偏乐观。
+  \item 可迁移教训：训练误差不代表泛化能力，样本外检验与偏差方差分解是高维建模的必需环节；关联排序不等于作用机制。
+\end{itemize}

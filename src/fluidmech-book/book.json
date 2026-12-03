@@ -1,0 +1,16 @@
+{
+  "slug": "fluidmech-book",
+  "title": "流体力学",
+  "subtitle": "一部关于守恒律、边界层与湍流的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 103,
+    "bookmarks": 209,
+    "cjk_chars": 55329
+  },
+  "src_hash": "422071fede508ba713539533ec2635a276959ffe69ba3cd2c30640306f2b8e4c"
+}

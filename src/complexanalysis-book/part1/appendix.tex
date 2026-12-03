@@ -1,0 +1,230 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+复数 & complex number & 形如 $z=x+iy$、满足 $i^2=-1$ 的数。\\
+实部 & real part & 复数 $z$ 中的实数分量 $x=\Re z$。\\
+虚部 & imaginary part & 复数 $z$ 中的实数分量 $y=\Im z$。\\
+共轭复数 & complex conjugate & 虚部变号得到的 $\bar z=x-iy$。\\
+模 & modulus & 复数到原点的距离 $|z|=\sqrt{x^2+y^2}$。\\
+辐角 & argument & 从正实轴到向量 $Oz$ 的有向夹角。\\
+主辐角 & principal argument & 约定取在 $(-\pi,\pi]$ 内的辐角代表。\\
+复平面 & complex plane & 实轴虚轴构成、与复数一一对应的平面。\\
+指数形式 & polar-exponential form & $z=re^{i\theta}$ 用模与辐角表示复数。\\
+欧拉公式 & Euler's formula & $e^{i\theta}=\cos\theta+i\sin\theta$。\\
+复变函数 & complex-valued function & 把平面点映到复数的映射 $f:G\to\C$。\\
+定义域 & domain of definition & 使表达式有意义的自变量集合。\\
+值域 & range & 函数值全体构成的集合。\\
+复极限 & complex limit & 圆盘邻域内任意路径逼近所得的同一复数极限。\\
+连续 & continuity & 极限值等于函数值的性质。\\
+有界函数 & bounded function & 值域含于某个圆盘之内的函数。\\
+一致连续 & uniform continuity & 步长 $\delta$ 与位置无关的连续。\\
+区域 & domain & 既是开集又是连通集的平面集合。\\
+开集 & open set & 每点都含在某个全属于集合的圆盘内。\\
+连通 & connected & 任意两点可用集合内折线相连。\\
+复导数 & complex derivative & 任意路径差商的极限 $f'(z_0)$。\\
+可微 & differentiable & 复导数存在的性质。\\
+解析函数 & analytic function & 在区域内每点可微的函数，亦称全纯函数。\\
+整函数 & entire function & 在全平面解析的函数。\\
+Cauchy–Riemann 方程 & Cauchy–Riemann equations & $u_x=v_y$，$u_y=-v_x$。\\
+拉普拉斯算子 & Laplacian & $\Delta u=u_{xx}+u_{yy}$。\\
+调和函数 & harmonic function & 满足 $\Delta u=0$ 的实二元函数。\\
+共轭调和函数 & conjugate harmonic function & 与 $u$ 由 CR 配对的调和函数 $v$。\\
+指数函数 & exponential function & $e^z=e^x(\cos y+i\sin y)$。\\
+三角函数 & trigonometric functions & 由指数定义的 $\sin z$、$\cos z$。\\
+复对数 & complex logarithm & 满足 $e^w=z$ 的多值函数 $w=\log z$。\\
+主值对数 & principal logarithm & 取主辐角的单值分支 $\Log z$。\\
+支割线 & branch cut & 人为切开以保证分支连续的曲线。\\
+支点 & branch point & 绕之一周函数值不能复原的内在点。\\
+幂函数 & complex power & 经 $z^\alpha=e^{\alpha\log z}$ 定义的函数。\\
+复曲线积分 & complex contour integral & 沿平面曲线参数化的复积分。\\
+单连通区域 & simply connected domain & 闭曲线均可缩成一点、无孔洞的区域。\\
+变形定理 & deformation theorem & 不穿过奇点的连续形变不改变围道积分。\\
+原函数 & antiderivative & 满足 $F'(z)=f(z)$ 的函数 $F$。\\
+路径无关 & path independence & 同端点任意曲线积分值相同。\\
+Cauchy 积分公式 & Cauchy integral formula & 内部值由围道积分表示的公式。\\
+高阶导数公式 & higher derivative formula & $f^{(n)}$ 由围道积分给出的公式。\\
+均值性质 & mean value property & 圆心值等于圆周函数值平均。\\
+最大模原理 & maximum modulus principle & 非常数解析函数模最大值只在边界。\\
+零点孤立性 & isolated zeros & 不恒零解析函数的零点孤立分布。\\
+唯一性定理 & uniqueness theorem & 有聚点子集上相等则全区域恒等。\\
+幂级数 & power series & $\sum a_n(z-z_0)^n$ 形式的级数。\\
+收敛半径 & radius of convergence & 圆盘内绝对收敛、圆外发散的临界半径。\\
+Taylor 展开 & Taylor expansion & 解析函数按中心导数写的幂级数。\\
+Laurent 级数 & Laurent series & 环域内双向幂级数，含负幂部分。\\
+留数 & residue & Laurent 负一次幂系数 $a_{-1}$。\\
+可去奇点 & removable singularity & 无负幂项、补定义后解析的奇点。\\
+极点 & pole & 负幂项有限多个的孤立奇点。\\
+本性奇点 & essential singularity & 负幂项无穷多个的孤立奇点。\\
+留数定理 & residue theorem & 围道积分等于 $2\pi i$ 乘内部留数和。\\
+Jordan 引理 & Jordan's lemma & 保证大半圆弧积分趋于零的条件。\\
+狄利克雷积分 & Dirichlet integral & $\int_0^\infty\sin x/x\,dx=\pi/2$。\\
+Möbius 变换 & Möbius transformation & 分式线性变换 $w=(az+b)/(cz+d)$。\\
+交比 & cross ratio & Möbius 变换下不变的四点比值。\\
+共形映射 & conformal mapping & 导数非零处保持夹角方向的解析映射。\\
+函数元素 & functional element & 收敛圆盘连同其内幂级数。\\
+解析延拓 & analytic continuation & 相邻圆盘元素相容拼接的过程。\\
+单值性定理 & monodromy theorem & 单连通域内延拓与路径无关。\\
+自然边界 & natural boundary & 边界上每点都不可延拓出去。\\
+亚纯函数 & meromorphic function & 除孤立极点外解析的函数。\\
+主部 & principal part & 极点 Laurent 展开的有限负幂部分。\\
+Mittag-Leffler 定理 & Mittag-Leffler theorem & 指定极点主部构造亚纯函数的定理。\\
+收敛因子 & convergence factor & 修正主部远处衰减的多项式项。\\
+Picard 定理 & Picard theorem & 整函数与本性奇点邻域例外值限制。\\
+例外值 & exceptional value & 函数不取或几乎不取的复数。\\
+单叶函数 & univalent function & 区域内解析且一一对应的函数。\\
+面积定理 & area theorem & 外部单叶函数系数平方和受面积非负约束。\\
+Bieberbach 猜想 & Bieberbach conjecture & 单叶系数满足 $|a_n|\le n$ 的猜想。\\
+Loewner 链 & Loewner chain & 单叶族沿参数形变的微分方程链。\\
+黎曼面 & Riemann surface & 承接多值函数分支的多层解析曲面。\\
+正规族 & normal family & 函数列内闭一致有子列收敛的函数族。\\
+多项式 & polynomial & 整数次幂与四则运算构成的整函数。\\
+有理函数 & rational function & 两整函数之商的亚纯函数。\\
+几何级数 & geometric series & $\sum z^n=1/(1-z)$，半径 $1$。\\
+指数级数 & exponential series & $\sum z^n/n!=e^z$，半径无穷大。\\
+一致收敛 & uniform convergence & 收敛步长与点无关的级数收敛。\\
+内闭一致收敛 & locally uniform convergence & 任一闭圆盘上一致收敛。\\
+部分分式 & partial fractions & 有理函数按极点拆分的分式和。\\
+值分布 & value distribution & 研究函数取值与例外值的理论。\\
+Schwarz–Christoffel 映射 & Schwarz–Christoffel map & 圆盘到多边形区域的共形映射公式。\\
+整函数因子分解 & Weierstrass factorization & 指定零点集合构造整函数的定理。\\
+极点阶数 & order of pole & 极点 Laurent 最高负幂次数。\\
+弧长 & arc length & 曲线切向量模长的积分 $L=\int|z'(t)|dt$。\\
+半平面 & half-plane & 实部或虚部满足线性不等式的区域。\\
+单位圆盘 & unit disk & $|z|<1$ 的标准圆盘区域。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+复数 & $z=x+iy$，$i^2=-1$。\\
+模 & $|z|=\sqrt{x^2+y^2}=\sqrt{z\bar z}$。\\
+共轭 & $\bar z=x-iy$。\\
+欧拉公式 & $e^{i\theta}=\cos\theta+i\sin\theta$。\\
+乘积指数形式 & $z_1z_2=r_1r_2e^{i(\theta_1+\theta_2)}$。\\
+Cauchy–Riemann 方程 & $u_x=v_y,\quad u_y=-v_x$。\\
+复导数 & $f'(z_0)=\lim\limits_{h\to0}\dfrac{f(z_0+h)-f(z_0)}{h}$。\\
+复指数 & $e^z=e^x(\cos y+i\sin y)$。\\
+复对数 & $\log z=\ln|z|+i\arg z$。\\
+复曲线积分 & $\displaystyle\int_C f\,dz=\int_a^b f(z(t))z'(t)\,dt$。\\
+ML 不等式 & $\displaystyle\left|\int_C f\,dz\right|\le \max_{z\in C}|f|\cdot L$。\\
+Cauchy 积分公式 & $\displaystyle f(z_0)=\frac1{2\pi i}\oint_C\frac{f(z)}{z-z_0}\,dz$。\\
+高阶导数公式 & $\displaystyle f^{(n)}(z_0)=\frac{n!}{2\pi i}\oint_C\frac{f(z)}{(z-z_0)^{n+1}}\,dz$。\\
+均值公式 & $\displaystyle f(z_0)=\frac1{2\pi}\int_0^{2\pi}f(z_0+Re^{it})\,dt$。\\
+收敛半径 & $\displaystyle R=\frac{1}{\limsup_{n\to\infty}|a_n|^{1/n}}$。\\
+Taylor 系数 & $\displaystyle a_n=\frac{f^{(n)}(z_0)}{n!}$。\\
+Laurent 展开 & $\displaystyle f(z)=\sum_{n=-\infty}^{\infty}a_n(z-z_0)^n$。\\
+留数 & $\operatorname{Res}_{z=z_0}f=a_{-1}$。\\
+留数定理 & $\displaystyle\oint_C f\,dz=2\pi i\sum_{z_k\in C}\operatorname{Res}_{z=z_k}f$。\\
+一阶极点留数 & $\operatorname{Res}_{z_0}f=\lim\limits_{z\to z_0}(z-z_0)f(z)$。\\
+Möbius 变换 & $w=\dfrac{az+b}{cz+d},\quad ad-bc\ne0$。\\
+狄利克雷积分 & $\displaystyle\int_0^\infty\frac{\sin x}{x}\,dx=\frac{\pi}{2}$。\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1797 & Wessel 提交复数几何表示论文 & 向量表示复数的早期独立工作。\\
+1799 & Gauss 博士论文证代数基本定理 & 多项式根在复数范围内整体处理。\\
+1806 & Argand 出版复数作图小册子 & 平面表示虚数，后世称阿冈图。\\
+1814 & Cauchy 提交定积分论文 & 复边界换路进入系统讨论。\\
+1821 & Cauchy《分析教程》出版 & 极限连续定义严格化，铺垫积分定理。\\
+1825 & Cauchy 复极限间积分回忆录 & 积分定理早期形式发表。\\
+1831 & Gauss 书信与报导使用复平面 & 复数几何表示获广泛接受。\\
+1851 & Riemann 博士论文提交 Göttingen & CR 方程、共轭调和与映射观念成形。\\
+1864 & Weierstrass 任柏林教授并讲解析函数论 & 幂级数延拓路线成形。\\
+1869 & Schwarz–Christoffel 映射公式出现 & 圆盘到多边形区域的显式共形映射。\\
+1872 & Weierstrass 宣读处处不可微连续函数 & 连续与可微概念分层。\\
+1876 & 不可微反例刊于 Math. Annalen 第 7 卷 & 反例公开并被广泛承认。\\
+1879 & Picard 证明小定理 & 整函数至多遗漏一个有限值。\\
+1882 & Mittag-Leffler 定理与 Acta 创刊 & 极点主部整体构造成形。\\
+1884 & 极点部分分式定理整理发表 & 与整函数因子定理对偶。\\
+1897 & Picard 大定理发表 & 本性奇点邻域取值近乎全覆盖。\\
+1907 & Koebe 单叶函数研究 & 畸变定理与像域接球估计。\\
+1916 & Bieberbach 提出系数猜想 & $|a_n|\le n$ 成为单叶函数中心课题。\\
+1923 & Loewner 引入参数形变链 & 系数动态估计方法出现。\\
+1925–1930 & Nevanlinna 值分布理论发展 & 例外值细化为计数与亏量。\\
+1979 & de Branges 宣布证明 Bieberbach 猜想 & 长悬系数问题进入复核阶段。\\
+1984 & de Branges 证明定稿 & $|a_n|\le n$ 全部获证，等号为 Koebe 旋转。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「复数之间可以整体比大小」：复数乘法结构使全序不相容，能比较的只是模长、实部或虚部。
+  \item 「辐角是唯一确定的角」：非零复数辐角相差 $2k\pi$，主值只是 $(-\pi,\pi]$ 内的代表。
+  \item 「模小就是这个复数小」：模是到原点距离，模相等不代表复数相等。
+  \item 「复极限就是累次取 $x$ 再取 $y$」：复极限要求圆盘内所有路径一致，累次极限不足为据。
+  \item 「连续函数一定把区域映成区域」：连续像连通但未必开集，$|z|$ 即为例证。
+  \item 「偏导数存在就说明复函数可微」：复可微还要 CR 耦合与方向一致，$\bar z$ 偏导存在却处处不可微。
+  \item 「CR 满足就一定解析」：偏导不连续时充分性不成立，解析还要求邻域内处处可微。
+  \item 「解析函数实部随便配个虚部就行」：虚部由 CR 与实部耦合，是共轭调和函数。
+  \item 「复正弦取值不超过 $1$」：实轴上有界，虚轴上 $\sin(iy)=i\sinh y$ 双曲增长。
+  \item 「$\log z$ 是单值函数」：辐角多值使对数无穷多值，主值只是约定分支。
+  \item 「支割线是函数本身带的裂缝」：支点内在，支割线是人为选来保证连续的边界，可换位置。
+  \item 「解析函数沿任何闭曲线积分都是零」：还要求区域单连通、围道内无孔洞。
+  \item 「有奇点的函数闭积分一定非零」：$1/(z-a)^2$ 有奇点而闭积分为零，非零看留数与原函数单值性。
+  \item 「积分公式需要先假设二阶可导」：解析由一阶可微推出任意阶可微，高阶导数是积分公式推论。
+  \item 「幂级数半径越大函数越光滑」：半径由最近奇点距离决定，不直接衡量光滑程度。
+  \item 「Laurent 展开就是带负号的 Taylor 级数」：前者环域双向收敛刻画奇性，后者圆盘非负幂收敛。
+  \item 「极点阶数等于负幂项个数」：阶数是最高负幂次数，不是负幂项个数。
+  \item 「补个半圆就能把实积分算出来」：必须验证大半圆积分趋于零，Jordan 引理有适用条件。
+  \item 「解析映射处处保角」：保角限于 $f'(z_0)\ne0$，导数零点处角度放大。
+  \item 「局部幂级数可以一直延拓到全平面」：延拓受阻于奇点与自然边界，整函数只是特例。
+\end{enumerate}

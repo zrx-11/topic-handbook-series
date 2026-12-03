@@ -1,0 +1,101 @@
+% @part1 @ch04  《范畴论》第 4 章
+\chapter{Yoneda 引理与可表函子}
+\markboth{第 4 章\quad Yoneda 引理与可表函子}{第 4 章\quad Yoneda 引理与可表函子}
+
+第 2 章给出 Hom 函子，第 3 章把函子间的自然变换收成 Hom 集。这一章把两者接上：一个取值于集合的函子，在多大程度上被它与 Hom 函子之间的自然变换决定。Yoneda 引理给出一个精确双射：从 Hom(A,-) 到 \(F\) 的自然变换全体，与 \(F(A)\) 的元素一一对应。这条引理是范畴论识别对象、构造伴随与解释可表性的主要工具；代价是结论以箭头表示给出，不直接暴露对象内部构造。
+
+\section{可表函子}
+
+\textbf{可表函子}（representable functor）是指一个共变函子 \(F:\mathcal{C}\to\mathbf{Set}\)，它与某个 Hom 函子 \(\operatorname{Hom}_{\mathcal{C}}(A,-)\) 自然同构；\(A\) 称为 \(F\) 的\textbf{表示对象}（representing object）。反变版本对称：\(F:\mathcal{C}^{\mathrm{op}}\to\mathbf{Set}\) 可表，指 \(F\cong\operatorname{Hom}_{\mathcal{C}}(-,A)\)。同构本身称为\textbf{表示}（representation）。
+
+可表性把「函子记录了什么」换成「哪个对象的箭头集」。例如 \(\mathbf{Set}\) 上的笛卡尔积记录函子 \(X\mapsto A\times X\)，在给定 \(A\) 后可表；群范畴中把群映为其元素集的遗忘函子，由自由群在单生成元上的表示给出。判断一个函子是否可表，先找候选对象 \(A\)，再核验 \(F(X)\) 与 \(\operatorname{Hom}(A,X)\) 之间存在自然同构。
+
+表示对象一般不唯一：两个表示对象在范畴内同构。这一结论由 Yoneda 嵌入推出：若 \(A,B\) 表示同一个函子，则 \(\operatorname{Hom}(A,-)\cong\operatorname{Hom}(B,-)\)，嵌入的完全忠实性把函子同构抬回对象层同构。可表函子的价值在于：它把一族集合与一族箭头集对齐，后续的泛性质论证可以只在 Hom 层完成。
+
+\section{Yoneda 引理}
+
+\textbf{Yoneda 引理}（Yoneda lemma）陈述如下。设 \(\mathcal{C}\) 局部小，\(F:\mathcal{C}\to\mathbf{Set}\) 是函子，\(A\in\mathcal{C}\)，则有自然双射
+\[
+\operatorname{Nat}\bigl(\operatorname{Hom}(A,-),F\bigr)\cong F(A).
+\]
+反向地，对反变函子 \(G:\mathcal{C}^{\mathrm{op}}\to\mathbf{Set}\)，有
+\[
+\operatorname{Nat}\bigl(\operatorname{Hom}(-,A),G\bigr)\cong G(A).
+\]
+双射两侧都是集合；左边是自然变换全体，右边是 \(F\) 在 \(A\) 处的取值。
+
+双射的方向可显式写出。给定自然变换 \(\alpha:\operatorname{Hom}(A,-)\Rightarrow F\)，取 \(A\) 处的分量 \(\alpha_A:\operatorname{Hom}(A,A)\to F(A)\)，再作用到单位态射 \(\mathrm{id}_A\)，得到元素 \(\alpha_A(\mathrm{id}_A)\in F(A)\)。反过来，给定 \(x\in F(A)\)，在对象 \(X\) 处定义分量：把 \(f:A\to X\) 送向 \(F(f)(x)\in F(X)\)。自然性由 \(F\) 的保复合规则保证；两个方向复合后回到对方，双射成立。
+
+引理中的双射关于 \(A\) 与 \(F\) 都是自然的：把 \(A\) 换成另一个对象、或把 \(F\) 换成另一函子，两侧双射协调交换。这种自然性使 Yoneda 引理不是孤立等式，而是可在函子范畴内搬运的结构事实。证明只用到自然变换分量、函子保复合与单位律，不依赖对象的元素构造。
+
+\section{Yoneda 嵌入与对象识别}
+
+把对象 \(A\) 映到 Hom 函子 \(\operatorname{Hom}(A,-)\)，给出函子
+\[
+Y:\mathcal{C}\to[\mathcal{C},\mathbf{Set}],\qquad A\mapsto\operatorname{Hom}(A,-).
+\]
+函子 \(Y\) 称为\textbf{Yoneda 嵌入}（Yoneda embedding）。由 Yoneda 引理，
+\[
+\operatorname{Hom}_{[\mathcal{C},\mathbf{Set}]}(YA,YB)
+=\operatorname{Nat}(\operatorname{Hom}(B,-),\operatorname{Hom}(A,-))
+\cong\operatorname{Hom}_{\mathcal{C}}(A,B).
+\]
+即 \(Y\) 在 Hom 层上既是单射又是满射，是完全忠实函子。
+
+嵌入的后果是：范畴中的对象由它指向各处的箭头整体确定。若两个对象 \(A,B\) 使 Hom 函子自然同构，则 \(A\cong B\)。对象的性质可以翻译成 Hom 表示的性质，而不必进入对象内部。第 1 章留下的「对象在范畴内靠什么说话」的问题，在此得到回答：靠全部箭头构成的可表表示。
+
+Yoneda 引理也是伴随构造与极限论证的底座。后文相应章节的泛性质常表述为「某个 Hom 集同构于 Hom(X,-)」；后文相应章节的伴随等式两侧，一边是 Hom 集、一边是函子取值，Yoneda 负责把自然变换层的信息收回对象层。理解这条引理之后，范畴论中大量「可表」「由箭头确定」的说法都落到同一组等式上。
+
+\begin{keypoint}
+\kp{Yoneda 引理把自然变换全体收回函子在一点处的取值}
+\textbf{可表即自然同构于 Hom 函子}：共变版本 \(F\cong\operatorname{Hom}(A,-)\)，\(A\) 是表示对象。
+\textbf{核心双射}：\(\operatorname{Nat}(\operatorname{Hom}(A,-),F)\cong F(A)\)，反变版本对称成立。
+\textbf{双射有显式方向}：自然变换取分量作用于 \(\mathrm{id}_A\)；反方向由 \(F(f)(x)\) 定义分量。
+\textbf{Yoneda 嵌入完全忠实}：\(A\mapsto\operatorname{Hom}(A,-)\) 在 Hom 层单射且满射。
+\textbf{对象由箭头整体确定}：Hom 表示自然同构的两个对象在范畴内同构。
+\textbf{表示对象不唯一}：同一可表函子的两个表示对象互为同构。
+\end{keypoint}
+
+\section{算例：单元素集上的自然变换计数}
+
+在 \(\mathbf{Set}\) 中取 \(A=\mathbf{1}\)，即单元素集合 \(\{*\}\)。对任意集合 \(X\)，函数 \(\mathbf{1}\to X\) 与 \(X\) 的元素一一对应，故 \(\operatorname{Hom}(\mathbf{1},X)\cong X\)。取函子 \(F=\mathcal{P}\)，即幂集函子 \(F(X)=\mathcal{P}(X)\)。Yoneda 双射给出
+\[
+\operatorname{Nat}(\operatorname{Hom}(\mathbf{1},-),\mathcal{P})\cong\mathcal{P}(\mathbf{1}).
+\]
+\(\mathcal{P}(\mathbf{1})=\{\varnothing,\{*\}\}\)，共 2 个元素，故这族自然变换共有 2 个。
+
+口径写明：集合不限有限，函数为普通函数；\(\mathbf{1}\) 只有一个元素，幂集有 \(2^1=2\) 个子集。两个自然变换按双射分别对应 \(x=\varnothing\) 与 \(x=\{*\}\)：在 \(X\) 处分量把函数 \(f:\mathbf{1}\to X\)（即元素 \(x_0=f(*)\)）送向 \(\varnothing\)，或送向 \(\{x_0\}\)。核验自然性：对 \(g:X\to Y\)，左边取直接像 \(g(\varnothing)=\varnothing\)，右边分量作用后再取像一致；第二个变换把 \(\{x_0\}\) 映为 \(\{g(x_0)\}\)，两条路径重合。
+
+再放大一档：若 \(A\) 为二元集合 \(\{0,1\}\)，则 \(\operatorname{Hom}(A,X)\cong X\times X\)；对幂集函子，自然变换个数等于 \(\mathcal{P}(A)\) 的元素数 \(2^2=4\)。这组计数说明双射把「自然变换有多少」换算成「\(F(A)\) 有多少元素」，不必逐一构造分量族。
+
+\section{深入：引理的适用边界与读法}
+
+Yoneda 引理在局部小范畴上陈述，Hom 集必须是集合；非局部小范畴中 Hom 对象超出集合规模，双射两侧未必同为集合，引理形式要相应放宽。函子 \(F\) 取值于 \(\mathbf{Set}\)，是双射成为集合等式的前提；取值到一般范畴时，对应物是函子的表示问题，结论形式不同。
+
+引理不暴露对象内部元素。它给出的是箭头之间的对应：知道全部 \(f:A\to X\) 如何被搬运，就知道 \(x\in F(A)\) 被搬运到哪里；反过来亦然。不能用 Yoneda 引理直接数对象有多少内部元素，那是具体范畴内部的问题，要回到底层集合结构。
+
+读法上要区分三层陈述：双射本身是引理；可表性是 Hom 函子的自然同构；对象识别是嵌入完全忠实的推论。三层常被混在一句「由 Yoneda 可知」里，使用时应指出结论落在哪一层：是自然变换计数、函子可表，还是对象同构判定。
+
+Yoneda 引理的证明结构值得单独记下。正向双射把自然变换压到 \(A\) 处分量作用于单位箭头，反向双射由 \(x\in F(A)\) 逐对象造分量。两个方向互为逆映射：先取单位处分量再重建分量，得到原自然变换；先由元素造分量再取单位处，得到原元素。整条链不涉及对象内部元素，只使用复合与单位律，这也是引理能跨范畴迁移的原因。
+
+在伴随与极限论证中，Yoneda 提供了把函子层结论收回对象层的通道。要核验两个函子的自然同构，可比较各自在对象上的取值；要判断表示对象是否唯一，可经嵌入回到 Hom 层。后文相应章节伴随等式两侧分别是 Hom 集与函子取值，Yoneda 负责在两边之间搬运自然变换信息；后文相应章节积、拉回的泛性质也常写成可表 Hom 集的形式。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「Yoneda 引理说两个对象同构当且仅当 Hom 表示相同」。}引理先给 \(\operatorname{Nat}(\operatorname{Hom}(A,-),F)\cong F(A)\) 的双射；对象同构判定是 Yoneda 嵌入完全忠实之后的推论，中间隔了一层函子同构。
+
+\noindent\textbf{二、「可表函子就是 Hom(A,-) 本身」。}可表指与 Hom 函子自然同构；表示对象 \(A\) 只是见证，函子一般不等于 Hom 函子，分量也不必是恒等映射。
+
+\noindent\textbf{三、「Yoneda 引理只在集合范畴上成立」。}引理在局部小范畴上陈述，函子取值于 \(\mathbf{Set}\)；证明只靠自然变换分量、保复合与单位律，不要求 \(\mathcal{C}\) 本身是集合构成的范畴。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出 Yoneda 引理的共变与反变双射公式，并标明两侧分别是自然变换集合与哪个取值集。提示：反变版本用 \(\operatorname{Hom}(-,A)\)。
+  \item 由给定 \(x\in F(A)\) 写出自然变换在 \(X\) 处的分量公式，并说明自然性由哪条函子规则保证。提示：分量把 \(f:A\to X\) 送向 \(F(f)(x)\)。
+  \item 验证 \(Y:\mathcal{C}\to[\mathcal{C},\mathbf{Set}]\) 是函子：对 \(f:A\to B\)，\(Y(f)\) 作为自然变换的分量如何定义。提示：用预复合或后复合。
+  \item 若 \(A,B\) 表示同一函子，说明 \(A\cong B\) 的推导链条：先有函子同构，再用嵌入完全忠实抬回对象层。提示：完全忠实保证 Hom 层满射兼单射。
+  \item 在 \(\mathbf{Set}\) 中取 \(A\) 为二元集合、\(F=\mathcal{P}\)，用双射计算自然变换个数，并写出对应 \(F(A)\) 的元素。提示：\(\mathcal{P}(A)\) 有 \(2^2=4\) 个子集。
+\end{enumerate}
+
+\needspace{15\baselineskip}

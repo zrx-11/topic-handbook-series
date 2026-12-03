@@ -1,0 +1,214 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、因子展开判低速极限。}
+输入为速度比 $v/c$；适用条件 $v\ll c$。把 $\gamma=(1-v^2/c^2)^{-1/2}$ 按 $v^2/c^2$ 展开到二阶，$\gamma\approx1+\tfrac12 v^2/c^2$，时间膨胀与动能退回牛顿形式。边界：$v$ 接近 $c$ 时级数发散，不可外推。
+
+\noindent\textbf{二、间隔符号判别因果。}
+输入为 $\Delta t$ 与空间位移；适用条件惯性系平直时空。计算 $ds^2=c^2\Delta t^2-\Delta x^2-\Delta y^2-\Delta z^2$，正为类时、负为类空、零为类光。边界：弯曲时空须用度规积分，不能直接套平直间隔。
+
+\noindent\textbf{三、弱场红移估算。}
+输入为重力加速度 $g$ 与高度差 $h$；适用条件势差很小、$r_s/r\ll1$。相对频移取 $gh/c^2$。边界：致密天体表面用 $\sqrt{1-r_s/r}$ 严格式，不用线性近似。
+
+\noindent\textbf{四、临界半径与弱场判据。}
+输入质量 $M$；由 $r_s=2GM/c^2$ 算临界半径，以 $r_s/r$ 判断弱场强弱。地球、太阳外部 $r_s/r\ll1$；$r\lesssim r_s$ 进入强场，需完整度规与数值方法。
+
+\noindent\textbf{五、辐射应变量级估计。}
+输入四极矩二阶导数 $\ddot Q$ 与距离 $r$；适用远距离弱场慢源。$h\sim(2G/c^4)\ddot Q/r$，先估源质量尺度与轨道尺度定 $Q$，再看 $G/c^4$ 与 $1/r$ 的压制。边界：强场并合波形须数值相对论，四极公式只给量级。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+真空光速 & $c=2.998\times10^8\ \mathrm{m/s}$ & 国际常数，全书统一取值。\\
+引力常数 & $G=6.674\times10^{-11}\ \mathrm{N\,m^2/kg^2}$ & 牛顿引力常数，场方程系数共用。\\
+地球质量 & $5.972\times10^{24}\ \mathrm{kg}$ & 算 $r_s(\oplus)\approx8.9\ \mathrm{mm}$ 用。\\
+太阳质量 & $1.989\times10^{30}\ \mathrm{kg}$ & 算 $r_s(\odot)\approx2.95\ \mathrm{km}$ 用。\\
+地球公转速度 & 约 $30\ \mathrm{km/s}$ & Michelson–Morley 漂移估算背景。\\
+电子静能 & $m_ec^2\approx0.511\ \mathrm{MeV}$ & 第 4 章高速电子算例。\\
+掠日偏折 & $1.75''$ & Schwarzschild 解全值，牛顿类比 $0.875''$。\\
+水星进动残差 & 约 $43''/$世纪 & 牛顿摄动后残留，由场方程解释。\\
+Pound–Rebka 塔高 & $22.5\ \mathrm{m}$ & 1959 年哈佛实验，红移约 $2.45\times10^{-15}$。\\
+GW150914 质量 & $36+29\to62\,M_\odot$ & LIGO 2015 事件公布近似值。\\
+GW150914 距离 & 约 $410\ \mathrm{Mpc}$ & 约 13 亿光年量级，合作组公布值。\\
+引力波探测量级 & $h\sim10^{-21}$ & 地面干涉仪峰值应变量级。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{相对论概念与理论演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1687 & 牛顿引力与绝对时空 & 超距引力加公共时间，长期作为力学框架。\\
+1865 & 麦克斯韦电磁理论 & 给出真空光速，引出光是否相对以太传播的问题。\\
+1887 & 静止以太模型检验 & Michelson–Morley 零结果，旧图景出现反例。\\
+1904 & Lorentz 电子论 & 变换式成形，但保留以太优越系与局域坐标解释。\\
+1905 & 狭义相对论 & 两条公设加同时性操作定义，放弃以太与公共时间。\\
+1908 & Minkowski 四维表述 & 时空合并，间隔成为不变量，备好几何语言。\\
+1907–1911 & 等效原理阶段 & 引力与局域加速挂钩，预言红移与早期偏折。\\
+1913 & Entwurf 纲领 & 度规张量引入，但协变性受限，属过渡方案。\\
+1915 & 广义相对论场方程 & 曲率与应力—能量张量对应，广义协变定稿。\\
+1916 & Schwarzschild 真空解 & 第一个精确解，支撑偏折与进动检验。\\
+1959–1974 & 检验链后段 & 地面红移、双脉冲星间接证据补齐引力波环节。\\
+2015 & 地面直接探测 & LIGO 记录并合波形，经典相对论进入观测天文学阶段。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：伽利略变换含 $t'=t$ 的公共时间默认；光速不变要求放弃该默认，速度不能线性相加。
+  \item 第 2 章选题：$v=0.6c$ 时 $\gamma=1.25$，固有时 $10\ \mathrm{h}$ 对应地面 $\Delta t=\gamma\Delta\tau=12.5\ \mathrm{h}$。
+  \item 第 3 章选题：$c\Delta t=1.50\ \mathrm{km}$，$\Delta x=1.0\ \mathrm{km}$，$ds^2>0$ 为类时，固有时约 $4.0\ \mu\mathrm{s}$。
+  \item 第 4 章选题：质子 $E=1038\ \mathrm{MeV}$，$\gamma\approx1.107$，$v/c=\sqrt{1-1/\gamma^2}\approx0.42$。
+  \item 第 5 章选题：$22.5\ \mathrm{m}$ 塔 $gh/c^2\approx2.45\times10^{-15}$，低处钟慢、向上光红移。
+  \item 第 6 章选题：四维对称度规独立分量 $4\times5/2=10$；曲率由相邻测地线分离刻画。
+  \item 第 7 章选题：月球 $r_s\approx1.09\times10^{-6}\ \mathrm{m}$（毫米量级），弱场判据 $r_s/r\ll1$。
+  \item 第 8 章选题：真空 $T_{\mu\nu}=0$ 得 $R_{\mu\nu}=0$；辐射要求四极矩随时间变化，球对称脉动不辐射。
+  \item 第 9 章选题：1887 年预期 $\Delta N\approx(2L/\lambda)(v^2/c^2)\approx0.40$ 条纹，实测近零。
+  \item 第 10 章选题：同步条件 $t_B-t_A=t'_A-t_B$；同时性相对由 $vx/c^2$ 项定量。
+  \item 第 11 章选题：两系分量不同而间隔相同，间隔是四维矢量差自内积，跨系不变。
+  \item 第 12 章选题：$v=0.6c$、$L=900\ \mathrm{km}$ 时火车系时间差 $\Delta t'\approx-2.25\ \mathrm{ms}$。
+  \item 第 13 章选题：惯性质量出现在 $F=ma$，引力质量出现在引力定律，落地同时要求两者成比例。
+  \item 第 14 章选题：1911 年偏折 $0.83''$ 只计时间效应，完整 $1.75''$ 含空间弯曲贡献。
+  \item 第 15 章选题：度规对称后 10 个独立分量；Entwurf 未达完全协变，设了额外坐标限制。
+  \item 第 16 章选题：场方程 00 分量弱场退化为泊松方程 $\nabla^2\Phi=4\pi G\rho$。
+  \item 第 17 章选题：偏折公式 $4GM/(c^2R_\odot)=2r_s/R_\odot\approx1.75''$，牛顿类比减半。
+  \item 第 18 章选题：补偿速度 $v\approx gh/c\approx7.4\times10^{-7}\ \mathrm{m/s}$，对应 $2.45\times10^{-15}$ 频移。
+  \item 第 19 章选题：粘珠摩擦生热说明波做功携能；局域引力能量用伪张量，整体由渐近守恒量定义。
+  \item 第 20 章选题：$h=10^{-21}$、$L=4\ \mathrm{km}$ 时 $\Delta L\approx4\times10^{-18}\ \mathrm{m}$，约质子直径千分之四。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item A. Einstein, Zur Elektrodynamik bewegter Körper, Annalen der Physik 17 (1905), 891–921.
+  \item A. Einstein, Über den Einfluss der Schwerkraft auf die Ausbreitung des Lichtes, Annalen der Physik 35 (1911), 898–908.
+  \item K. Schwarzschild, Über das Gravitationsfeld eines Masses nach der Einsteinschen Theorie, Sitzungsberichte der Preußischen Akademie der Wissenschaften (1916), 189–196.
+  \item R. V. Pound, G. A. Rebka Jr., Apparent Weight of Photons, Physical Review Letters 4 (1960), 337–341.
+  \item B. P. Abbott et al. (LIGO Scientific Collaboration), Observation of Gravitational Waves from a Binary Black Hole Merger, Physical Review Letters 116 (2016), 061102.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item C. M. Will, Theory and Experiment in Gravitational Physics, 2nd ed., Cambridge University Press, 1993.
+  \item C. W. Misner, K. S. Thorne, J. A. Wheeler, Gravitation, Freeman, 1973.
+  \item R. M. Wald, 广义相对论相关综述与章节评述，见其教材及文集，1984 年起版本。
+  \item 双脉冲星与引力波观测综述：Weisberg、Taylor 等后续计时论文及 LIGO 合作组综述报告，年份以原始发表为准。
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item R. M. Wald, General Relativity, University of Chicago Press, 1984.
+  \item J. B. Hartle, Gravity: An Introduction to Einstein's General Relativity, Addison-Wesley, 2003.
+  \item B. F. Schutz, A First Course in General Relativity, 2nd ed., Cambridge University Press, 2009.
+  \item W. Rindler, Introduction to Special Relativity, 2nd ed., Oxford University Press, 1991.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$c$ & 真空光速，见部一第 1 章。\\
+$\gamma$ & Lorentz 因子，见部一第 2 章。\\
+$\tau$ & 固有时，见部一第 2 章。\\
+$ds^2$ & 四维间隔，见部一第 3 章。\\
+$p^\mu$ & 四维动量，见部一第 4 章。\\
+$T_{\mu\nu}$ & 应力—能量张量，见部一第 8 章。\\
+$R_{\mu\nu}$ & Ricci 张量，见部一第 8 章。\\
+$R$ & 标量曲率，见部一第 8 章。\\
+$g_{\mu\nu}$ & 度规张量，见部一第 6 章。\\
+$r_s$ & Schwarzschild 半径，见部一第 7 章。\\
+$h$ & 引力波应变，见部一第 8 章。\\
+$Q$ & 质量四极矩，见部一第 8 章。\\
+$M_\odot$ & 太阳质量单位，见部一第 7 章。\\
+LIGO & 激光干涉引力波天文台，见部二第 11 章。\\
+PSR & 脉冲星编号前缀，见部二第 10 章。\\
+GW & 引力波事件编号前缀，见部二第 11 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：Michelson–Morley 零结果的解释路线}
+\begin{itemize}
+  \item 时间线：1881 年首版干涉仪精度有限；1887 年改进版测不到预期条纹；1890 年代收缩假说与拖曳说先后修补；1905 年两条公设从原理上消化零结果。
+  \item 根因：直接原因是静止以太模型预言与测量不符；结构性原因是旧框架保留优越背景系，只能靠特设系数修补，而公理化重建取消了优越系。
+  \item 可迁移教训：实验反例出现后，先区分「模型参数需调整」与「框架前提需更换」，后者不能靠增加修补项解决。
+\end{itemize}
+
+\noindent\textbf{案例二：1911 年偏折值到 1915 年全值的修订}
+\begin{itemize}
+  \item 时间线：1911 年等效原理给出约 $0.83''$；1912–1915 年引入弯曲几何；1915 年 Schwarzschild 解给出 $1.75''$；1919 年日食观测支持全值。
+  \item 根因：早期只计入时间部分效应，缺空间弯曲贡献；结构性原因是当时尚未建立完整度规与曲率框架，局部等效原理不能代替全局几何。
+  \item 可迁移教训：近似公式的数值外推受框架完备性限制；理论升级后，早期预言的倍率差应回到几何假设上找原因。
+\end{itemize}
+
+\noindent\textbf{案例三：引力波从理论争议到直接探测}
+\begin{itemize}
+  \item 时间线：1957 年粘珠论证说明携能；1960 年代初辐射解澄清能量表述；1974 年双脉冲星轨道衰减提供间接证据；2015 年 LIGO 记录 GW150914 波形。
+  \item 根因：早期争议源于局域引力能量无不变张量表述；结构性原因是探测器工程难度随 $10^{-21}$ 应变量级逐级累积，理论澄清与技术积累分阶段完成。
+  \item 可迁移教训：概念实在性、间接证据与直接观测是三个强度层级；证据链闭合需要理论、天体样本与探测器三者各自成熟。
+\end{itemize}

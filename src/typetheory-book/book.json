@@ -1,0 +1,16 @@
+{
+  "slug": "typetheory-book",
+  "title": "类型论",
+  "subtitle": "一部关于依值类型与命题即类型的手册",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 98,
+    "bookmarks": 203,
+    "cjk_chars": 52954
+  },
+  "src_hash": "35cb88ff74e41af3d4e25148ec6d685b93cb116b5e6864b25ffe0495f6ffbf09"
+}

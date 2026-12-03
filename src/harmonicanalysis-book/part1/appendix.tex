@@ -1,0 +1,244 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+周期函数 & periodic function & 存在正数 $T$ 使 $f(x+T)=f(x)$ 的函数，最小 $T$ 为周期。\\
+三角级数 & trigonometric series & 由常数项与各阶正余弦构成的展开式。\\
+Fourier 系数 & Fourier coefficient & 函数在三角基上的正交投影权重，$\hat f(n)=\frac1{2\pi}\int f e^{-inx}dx$。\\
+Fourier 级数 & Fourier series & 由 Fourier 系数拼出的三角展开，记作 $f\sim\sum\hat f(n)e^{inx}$。\\
+正交性 & orthogonality & 异频乘积在一个周期内抵消、同频乘积归一化为 $1$ 的性质。\\
+方波 & square wave & 分段取 $\pm1$ 的周期奇函数，系数按 $1/n$ 衰减。\\
+奇函数 & odd function & 满足 $f(-x)=-f(x)$ 的函数，Fourier 展开只含正弦项。\\
+偶函数 & even function & 满足 $f(-x)=f(x)$ 的函数，Fourier 展开只含余弦项。\\
+复指数 & complex exponential & $e^{inx}=\cos nx+i\sin nx$，把正余弦合为单个基函数。\\
+频率分量 & frequency component & 某一频率上的投影权重，对应系数 $\hat f(n)$。\\
+系数共轭对称 & conjugate symmetry & 实值函数满足 $\hat f(-n)=\overline{\hat f(n)}$。\\
+部分和 & partial sum & 只保留 $|n|\le N$ 频率项的截断展开 $S_Nf$。\\
+Dirichlet 核 & Dirichlet kernel & 部分和对应的振荡积分核，$D_N(t)=\sin((N+1/2)t)/\sin(t/2)$。\\
+点态收敛 & pointwise convergence & 固定每点 $x$，部分和随 $N$ 趋于确定值。\\
+一致收敛 & uniform convergence & 误差上确界 $\sup_x|S_Nf-f|$ 趋于零的收敛方式。\\
+平方平均收敛 & mean-square convergence & 按归一化 $L^2$ 范数衡量的整体收敛，$\|S_Nf-f\|_2\to0$。\\
+Parseval 等式 & Parseval identity & 能量等于系数模方和：$\|f\|_2^2=\sum|\hat f(n)|^2$。\\
+分段光滑 & piecewise smooth & 区间分有限段，每段上函数与导数连续。\\
+Gibbs 现象 & Gibbs phenomenon & 部分和在断点旁保留约 $8.95\%$ 跃变高度的固定过冲。\\
+完备性 & completeness & 三角基在 $L^2$ 中张成稠密空间，系数全同则函数几乎处处相等。\\
+卷积 & convolution & 滑动翻转相乘再积分：$(f*g)(x)=\int f(x-t)g(t)dt$。\\
+卷积核 & convolution kernel & 参与卷积的权函数 $g$，决定平均形状与宽度。\\
+交换律 & commutativity & 卷积满足 $f*g=g*f$。\\
+结合律 & associativity & 卷积满足 $(f*g)*h=f*(g*h)$，以函数类合法为条件。\\
+平移不变 & translation invariant & 输入平移多少，输出平移多少的算子性质。\\
+常数分量 & constant component & 频率为零的分量，等于函数在周期上的平均。\\
+互相关 & cross-correlation & 不显翻转的相似性度量，与卷积在频率上差一个共轭。\\
+Fourier 变换 & Fourier transform & 非周期函数的连续频谱：$\hat f(\xi)=\int f(x)e^{-2\pi ix\xi}dx$。\\
+频谱 & spectrum & 变换 $\hat f(\xi)$ 在各频率上的权重分布。\\
+反演公式 & inversion formula & 由频谱恢复原函数：$f(x)=\int\hat f(\xi)e^{2\pi ix\xi}d\xi$。\\
+Plancherel 等式 & Plancherel identity & 变换保持平方范数：$\|f\|_2=\|\hat f\|_2$。\\
+矩形窗 & rectangular window & 支集为区间、内部取 $1$ 的指示函数。\\
+sinc 函数 & sinc function & 矩形窗的变换，$\sin(\pi\xi)/(\pi\xi)$，零点在整数频率。\\
+Gauss 函数 & Gaussian & $e^{-\pi x^2}$，Fourier 变换后形状不变。\\
+紧支集 & compact support & 函数只在有限区间内非零。\\
+频带有限 & band-limited & 频谱只在有限频段内非零。\\
+平移 & translation & $\tau_h f(x)=f(x-h)$，变换只乘相位因子。\\
+调制 & modulation & 乘以纯频率 $e^{2\pi i\eta x}$，频谱搬移到 $\eta$ 处。\\
+伸缩 & dilation & $f(ax)$，频谱按 $1/|a|$ 展缩并换元。\\
+导数规则 & derivative rule & $\widehat{f'}(\xi)=2\pi i\xi\hat f(\xi)$，导数放大高频。\\
+乘坐标 & multiplication by coordinate & $\widehat{xf}(\xi)=-(2\pi i)^{-1}\partial_\xi\hat f(\xi)$。\\
+不确定性原理 & uncertainty principle & 空间散布与频率散布乘积有下界的积分不等式。\\
+空间局部化 & spatial localization & 函数质量集中在原点附近的程度，由 $\|xf\|_2$ 衡量。\\
+频率局部化 & frequency localization & 频谱集中在低频的程度，由 $\|\xi\hat f\|_2$ 衡量。\\
+卷积定理 & convolution theorem & $\widehat{f*g}=\hat f\hat g$，空间卷积对应频率乘积。\\
+乘积定理 & product theorem & $\widehat{fg}=\hat f*\hat g$，空间乘积对应频率卷积。\\
+乘子 & multiplier & 平移不变算子在频率域乘的函数 $m(\xi)$。\\
+频率响应 & frequency response & 乘子 $m(\xi)$ 作为各频率放大倍数的整体形态。\\
+低通滤波 & low-pass filter & 保留 $|\xi|\le W$、削去高频的乘子。\\
+高通 & high-pass filter & 保留 $|\xi|>W$ 频段的乘子。\\
+带通 & band-pass filter & 只保留一个频率区间的乘子。\\
+带阻 & band-stop filter & 削去一个频率区间的乘子。\\
+过渡带 & transition band & 乘子从 $1$ 缓变到 $0$ 的频段，宽度与旁瓣互为消长。\\
+振铃 & ringing & 理想截断核旁瓣在阶跃两侧造成的振荡。\\
+$L^p$ 范数 & $L^p$ norm & $\|f\|_p=(\int|f|^p)^{1/p}$，$p=\infty$ 取本质上确界。\\
+$L^1$ & $L^1$ space & 绝对可积函数空间，范数衡量总量。\\
+$L^2$ & $L^2$ space & 平方可积函数空间，范数衡量能量并配内积。\\
+$L^\infty$ & $L^\infty$ space & 本质有界函数空间，范数衡量最大幅度。\\
+Hölder 不等式 & Hölder inequality & $\int|fg|\le\|f\|_p\|g\|_q$，$1/p+1/q=1$。\\
+共轭指数 & conjugate exponent & 与 $p$ 配对的 $q$，满足 $1/p+1/q=1$。\\
+算子范数 & operator norm & 使 $\|Tf\|_p\le C\|f\|_p$ 成立的最小常数 $C$。\\
+强型 & strong type & 算子在相应 $L^p$ 上有范数上界的有界类型。\\
+弱型 & weak type & 只控制大值集合测度、不给范数上界的有界类型。\\
+Young 不等式 & Young's inequality & $\|f*g\|_p\le\|f\|_1\|g\|_p$，可积核不放大 $L^p$。\\
+本质上确界 & essential supremum & 几乎处处成立的最小上界，记 $\|f\|_\infty$。\\
+分布函数 & distribution function & 输出超过阈值的集合测度，弱型估计的对象。\\
+中心化极大函数 & centered maximal function & 对以 $x$ 为中心的球取平均上确界。\\
+非中心化极大函数 & uncentered maximal function & 对所有包含 $x$ 的区间取平均上确界。\\
+覆盖引理 & covering lemma & 相交球族归并为不交子族、固定倍数放大覆盖的几何引理。\\
+水平集 & level set & $\{Mf>\lambda\}$ 这类输出超过阈值的点集。\\
+Fejér 平均 & Fejér mean & 前 $N$ 个部分和的算术平均 $\sigma_Nf$。\\
+Fejér 核 & Fejér kernel & 平方结构的非负正核，$K_N\ge0$ 且归一化为 $1$。\\
+Cesàro 求和 & Cesàro summation & 对部分和再作算术平均的求和方式。\\
+共轭函数 & conjugate function & 周期情形下每对频率错开 $\pi/2$ 相位的配套函数。\\
+Hilbert 变换 & Hilbert transform & 核 $1/(\pi x)$ 的一维奇异积分，乘子 $-i\operatorname{sgn}\xi$。\\
+主值 & principal value & 绕开原点取对称截断极限的积分定义。\\
+权重 & weight & 加权积分中的非负函数 $w(x)$，$\|f\|_{p,w}=(\int|f|^p w)^{1/p}$。\\
+$A_p$ 条件 & $A_p$ condition & 区间权重平均与对偶权重平均乘积一致有界的局部条件。\\
+对偶权重 & dual weight & $w^{-1/(p-1)}$，与 $w$ 配对进入 $A_p$ 条件。\\
+奇异积分算子 & singular integral operator & 核在原点不可积、取主值的 $Tf=\operatorname{p.v.}\int K(x-y)f(y)dy$。\\
+Calderón–Zygmund 分解 & Calderón–Zygmund decomposition & 按阈值拆函数为好部与零平均坏部小块的结构分解。\\
+好部 & good part & 分解中被阈值控制、可用 $L^2$ 或 $L^\infty$ 估计的部分。\\
+坏部 & bad part & 支集在不交立方体上、逐块零平均的余项。\\
+零平均 & zero mean & 坏部小块满足 $\int_Q b_Q=0$，用于抵消核近处主项。\\
+Marcinkiewicz 插值 & Marcinkiewicz interpolation & 从两端弱型估计推出中间强型的插值定理。\\
+Riesz–Thorin 定理 & Riesz–Thorin theorem & 从两端强型估计凸性推出中间 $(p,q)$ 强型。\\
+解析族插值 & analytic family interpolation & 对解析算子族用两条边界线有界性控制中间成员。\\
+Haar 小波 & Haar wavelet & 最早的分段常数正交小波，支集 $[0,1]$ 上正负两块。\\
+多分辨分析 & multiresolution analysis & 嵌套逼近空间族，由尺度函数与细节空间逐层分解。\\
+尺度函数 & scaling function & 生成逼近空间 $V_j$ 的基函数。\\
+细节空间 & detail space & 相邻分辨率之差 $W_j$，由小波生成。\\
+小波 & wavelet & 可伸缩平移的局部正交基函数 $\psi_{j,k}=2^{j/2}\psi(2^jx-k)$。\\
+稀疏性 & sparsity & 信号在某组基下只有少数非零分量的结构。\\
+压缩感知 & compressed sensing & 利用稀疏性用少于维度的测量恢复信号的理论。\\
+受限等距 & restricted isometry & 测量矩阵在稀疏子集上近似保距的性质。\\
+阈值收缩 & thresholding shrinkage & 置小系数、留大系数的小波域去噪估计方法。\\
+可压缩 & compressible & 系数快速衰减、多数很小但非严格稀疏的信号性质。\\
+正求和核 & positive approximate identity & 非负、归一化且宽度趋零的逼近恒等式核。\\
+近似恒等式 & approximate identity & 随参数趋于恒等卷积的非负核族。\\
+内积守恒 & inner product preservation & Plancherel 等距下 $\langle f,g\rangle=\langle\hat f,\hat g\rangle$。\\
+能量 & energy & 平方范数 $\|f\|_2^2$，变换两侧守恒。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+周期 Fourier 系数 & $\hat f(n)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x)e^{-inx}dx$。\\
+Fourier 级数 & $f(x)\sim\sum_{n\in\Z}\hat f(n)e^{inx}$。\\
+正交关系 & $\frac1{2\pi}\int_{-\pi}^{\pi}e^{inx}e^{-imx}dx=\delta_{nm}$。\\
+直线 Fourier 变换 & $\hat f(\xi)=\int_{\R}f(x)e^{-2\pi ix\xi}dx$。\\
+反演公式 & $f(x)=\int_{\R}\hat f(\xi)e^{2\pi ix\xi}d\xi$。\\
+Plancherel 等式 & $\|f\|_2^2=\int|f|^2dx=\int|\hat f|^2d\xi$。\\
+周期卷积 & $(f*g)(x)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x-t)g(t)dt$。\\
+直线卷积 & $(f*g)(x)=\int_{\R}f(x-t)g(t)dt$。\\
+卷积定理 & $\widehat{f*g}(\xi)=\hat f(\xi)\hat g(\xi)$。\\
+乘积定理 & $\widehat{fg}(\xi)=(\hat f*\hat g)(\xi)$。\\
+平移规则 & $\widehat{\tau_h f}(\xi)=e^{-2\pi ih\xi}\hat f(\xi)$。\\
+调制规则 & $\widehat{e^{2\pi i\eta x}f}(\xi)=\hat f(\xi-\eta)$。\\
+伸缩规则 & $\widehat{f(a\cdot)}(\xi)=|a|^{-1}\hat f(\xi/a)$。\\
+导数规则 & $\widehat{f'}(\xi)=2\pi i\xi\hat f(\xi)$。\\
+乘坐标规则 & $\widehat{xf}(\xi)=-(2\pi i)^{-1}\partial_\xi\hat f(\xi)$。\\
+Hölder 不等式 & $\int|fg|\le\|f\|_p\|g\|_q$，$1/p+1/q=1$。\\
+Young 不等式 & $\|f*g\|_p\le\|f\|_1\|g\|_p$。\\
+不确定性不等式 & $\|f\|_2^2\le4\pi\|xf\|_2\|\xi\hat f\|_2$。\\
+Hilbert 变换 & $Hf(x)=\frac1\pi\operatorname{p.v.}\int\frac{f(y)}{x-y}dy$，乘子 $-i\operatorname{sgn}\xi$。\\
+小波系数 & $d_{j,k}=\langle f,\psi_{j,k}\rangle$，$\psi_{j,k}=2^{j/2}\psi(2^jx-k)$。\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表（18 世纪中叶至 21 世纪初）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1747 & d'Alembert 建立弦振动方程 & 振动分解问题进入分析视野，函数定义分歧随后出现。\\
+1755 & Euler 推广函数概念，允许作图曲线 & 为非解析曲线的展开留出观念空间。\\
+1807 & Fourier 向科学院提交热传导论文 & 主张任意周期分布可作三角展开，系数平均公式具雏形。\\
+1811 & Fourier 修订稿获热传导竞赛大奖 & 方法被部分认可，收敛一般性仍受保留。\\
+1822 & 《热的解析理论》出版 & 三角展开体系首次完整公开，离散频率为起点。\\
+1829 & Dirichlet 发表三角级数收敛条件 & 第一组点态收敛充分条件，核积分成为标准模板。\\
+1854 & Riemann 完成就职论文（1867 刊行） & 重审可积性与三角级数表示唯一性问题。\\
+1876 & du Bois-Reymond 构造连续发散例（待核） & 表明连续性不保证逐点收敛，条件之外存在反例。\\
+1909–1910 & Hilbert 研究 $1/(x-y)$ 型积分方程核（待核） & Hilbert 变换核的早期出处。\\
+1910 & Haar 构造分段常数正交函数系 & 局部支集正交小波基的最早形态。\\
+1915 前后 & Hardy 引入极大平均思想（待核） & 极大函数的思想前身，用于控制平均最大值。\\
+1926–1927 & Riesz、Thorin 建立凸性插值定理 & 两端强型估计可推出中间 $L^p$ 有界。\\
+1927 & M. Riesz 证明 Hilbert 变换 $L^p$ 有界 & 共轭函数与奇异积分在 $1<p<\infty$ 上受控。\\
+1927 & Heisenberg 提出位置动量不确定关系 & 数学化后成为时频局部化下界的物理原型。\\
+1930 & Hardy–Littlewood 发表极大定理 & 弱型 $(1,1)$ 与 $p>1$ 强型估计系统化。\\
+1934 & Hardy、Littlewood、Pólya 出版《Inequalities》 & 汇集平均、重排与加权估计的前身结果。\\
+1939 & Marcinkiewicz 提出弱型端点插值定理 & 弱型两端可升级为中间强型，身后刊布。\\
+1946 & Gabor 发表滑动窗口局部频谱分析 & 时频局部化的工程思路，单窗折中受不确定性约束。\\
+1952 & Calderón–Zygmund 发表奇异积分论文 & 核条件、分解与 $L^p$ 有界性框架建立。\\
+1957 前后 & Stein 发展解析算子族插值（待核） & 两条边界线有界可控制中间解析成员。\\
+1972 & Muckenhoupt 给出 $A_p$ 充要条件 & 极大与奇异积分的加权有界由局部配比刻画。\\
+1980 & Morlet 在信号处理中使用伸缩平移基 & 小波实践先于一般框架出现。\\
+1984 & Grossmann–Morlet 连续小波框架；Meyer 正交小波 & 光滑正交小波突破 Haar 不连续限制。\\
+1986 & Mallat–Meyer 提出多分辨分析框架（待核） & 正交小波构造归结为尺度空间嵌套条件。\\
+1994 前后 & Donoho–Johnstone 小波阈值收缩（待核） & 系数稀疏性用于去噪与估计折中。\\
+2004–2006 & 压缩感知理论形成 & 稀疏信号可用少于维度的测量经 $\ell^1$ 恢复。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「Fourier 级数一定逐点等于原函数」：系数按积分定义，逐点回到函数要单独证明，断点收敛到左右平均。
+  \item 「不光滑函数算不出 Fourier 系数」：定义只要求可积，光滑度只影响系数衰减与收敛速度。
+  \item 「每个频率分量都是真实振动」：分量是正交投影的坐标，不必对应物理振荡装置。
+  \item 「项数越多断点过冲越小到消失」：Gibbs 过冲约 $8.95\%$ 由核结构决定，不随 $N$ 下降。
+  \item 「平方平均收敛保证逐点逼近」：$L^2$ 收敛只控整体能量，个别点偏差可保留。
+  \item 「连续函数级数一定一致收敛」：连续不蕴含系数绝对可和，一致收敛需额外衰减条件。
+  \item 「卷积就是逐点相乘」：逐点乘积在频率域，空间域卷积要平移翻转再积分。
+  \item 「核越宽结果越贴近原函数」：核宽平均范围大、细节损失多，贴近原函数需窄核。
+  \item 「卷积可随意交换嵌套顺序」：交换结合以函数类合法为前提，核不可积时须重核条件。
+  \item 「Fourier 变换一定能积回原函数」：反演逐点成立有可积与光滑条件，$L^2$ 靠等距延拓。
+  \item 「紧支集函数频谱应集中在有限频段」：紧支集对应频谱铺满全轴拖尾，二者不可兼得。
+  \item 「Plancherel 守恒说明变换不改变任何东西」：守恒的只是范数与内积，形状与局部位置都会改变。
+  \item 「函数压得越窄频谱也越窄」：伸缩规则给出反比交换，宽窄乘积受不确定性下界约束。
+  \item 「求导不改变低频只放大高频」：因子 $2\pi\xi$ 在零频为零，但高频拖尾被线性放大。
+  \item 「$L^2$ 有界算子在 $L^1$ 上也有界」：空间间无包含保证，理想低通核不可积即是反例。
+  \item 「弱型 $(1,1)$ 就是 $L^1$ 上差不多有界」：弱型只控尾部测度，不给输出范数上界。
+  \item 「极大函数是线性卷积算子」：上确界非线性，无对应卷积核与乘子，属包络估计工具。
+  \item 「$f\in L^1$ 则 $Mf$ 也 $L^1$」：阶跃例尾部 $1/x$ 对数发散，强型 $(1,1)$ 不成立。
+  \item 「权重可积就能让算子加权有界」：$A_p$ 还要求对偶权重平均配合，过度集中或稀疏都失败。
+  \item 「插值能把弱型 $L^1$ 升级成强型 $L^1$」：插值只覆盖两端之间，端点类型保持不变。
+\end{enumerate}

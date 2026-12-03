@@ -1,0 +1,105 @@
+% @part1 @ch4  《量子力学》第 4 章
+\chapter{Schrödinger 方程与定态}
+\markboth{第 4 章\quad Schrödinger 方程与定态}{第 4 章\quad Schrödinger 方程与定态}
+
+态矢量不是静止的对象，它随时间改变。经典力学由 Hamilton 量决定轨迹，量子力学则由\term{哈密顿算子}决定态矢量的演化：这就是 Schrödinger 方程。这一章先写含时方程，再分离变量得到定态方程，最后核对概率是否守恒。代价是方程给出的是概率幅的演化，不是粒子轨迹；演化本身是确定性的，随机性出现在测量环节。
+
+\section{\term{含时 Schrödinger 方程}}
+
+\textbf{哈密顿算子}（Hamiltonian）$\hat H$ 是代表总能量的可观测量，在坐标表象里对一个质量为 $m$ 的粒子写为
+\[
+\hat H=-\frac{\hbar^2}{2m}\nabla^2+V(\boldsymbol r,t),
+\]
+其中第一项是动能算子，第二项是势能算子。\textbf{含时 Schrödinger 方程}（time-dependent Schrödinger equation）是态矢量演化的基本方程：
+\[
+i\hbar\frac{\partial\psi}{\partial t}=\hat H\psi.
+\]
+方程是一阶时间微分方程：给定初始时刻的波函数，后续时刻的态由方程唯一确定；演化算子是幺正的，归一化在过程中保持。
+
+方程的结构要与经典波动方程对照着看。经典波动方程对时间是二阶的，允许驻波与行波；Schrödinger 方程对时间一阶、对空间二阶，并且含虚数单位 $i$。这使时间相位与能量直接挂钩：能量越高，相位随时间转得越快。方程不描述「粒子在轨道上跑」，描述的是概率幅场的变化。
+
+势能 $V(\boldsymbol r,t)$ 可以显含时间；当外场随时间变化时，定态分解不再是长期有效的写法。本册第 5、7 章的模型先取与时间无关的势能，把定态结构讲透。
+
+\section{定态解与\term{能量本征值}}
+
+当势能不显含时间 $V=V(\boldsymbol r)$ 时，设解可分离为空间部分与时间部分：$\psi(\boldsymbol r,t)=\phi(\boldsymbol r)f(t)$。代入含时方程，空间部分满足\textbf{\term{定态 Schrödinger 方程}}（time-independent Schrödinger equation）
+\[
+-\frac{\hbar^2}{2m}\nabla^2\phi(\boldsymbol r)+V(\boldsymbol r)\phi(\boldsymbol r)=E\,\phi(\boldsymbol r),
+\]
+时间部分满足 $i\hbar\,\mathrm df/\mathrm dt=Ef(t)$，解出 $f(t)=e^{-iEt/\hbar}$。于是\term{定态波函数}为
+\[
+\psi_E(\boldsymbol r,t)=\phi_E(\boldsymbol r)e^{-iEt/\hbar}.
+\]
+实数 $E$ 是\textbf{能量本征值}（energy eigenvalue），$\phi_E$ 是对应的能量本征态；全体本征值组成系统的\textbf{能级}（energy level）谱。
+
+定态的关键性质是概率分布不随时间改变：$|\psi_E(\boldsymbol r,t)|^2=|\phi_E(\boldsymbol r)|^2$，时间相位在模平方中消去。期望值 $\langle\hat H\rangle=E$，且能量取确定值。一般态是定态的叠加
+\[
+\psi(\boldsymbol r,t)=\sum_E c_E\phi_E(\boldsymbol r)e^{-iEt/\hbar},
+\]
+不同能级分量以各自相位演化；概率分布随时间振荡，振荡频率由能级差 $E_m-E_n$ 决定。
+
+\section{归一化、\term{概率守恒}与概率流}
+
+概率密度 $\rho(\boldsymbol r,t)=|\psi(\boldsymbol r,t)|^2$。由 Schrödinger 方程及其共轭可推出连续性方程
+\[
+\frac{\partial\rho}{\partial t}+\nabla\cdot\boldsymbol j=0,
+\]
+其中\textbf{\term{概率流密度}}（probability current density）在坐标表象写为
+\[
+\boldsymbol j=\frac{\hbar}{2mi}\left(\psi^*\nabla\psi-\psi\nabla\psi^*\right).
+\]
+连续性方程说明概率既不凭空产生也不凭空消失：空间某区域内概率的增减，等于流过边界的概率流。全空间积分 $\int\rho\,\mathrm d^3r$ 不随时间变化，这就是\textbf{概率守恒}（probability conservation）。
+
+归一化条件 $\int|\psi|^2\,\mathrm d^3r=1$ 在演化中保持，前提是波函数在无穷远处衰减足够快、边界流为零。若势能或边界条件使波函数不能归一（例如无界自由平面波），则改用 $\delta$ 归一或箱归一，物理可观测态仍取平方可积函数。概率流为零的态对应驻波；有定向流的态（行波、散射态）由波函数的相位梯度给出流向。
+
+概率守恒还规定了波函数整体的相位行为：方程是线性齐次的，若 $\psi$ 是解，$c\psi$ 也是解；归一化把复数 $c$ 的模固定，剩下的全局相位不进入任何概率。含时演化保持内积不变，两个初态的重叠度在演化前后相同，这是幺正性的直接表现。定态叠加态的概率分布随时间振荡，振荡周期由能级差决定；能级差很大时相位差转动很快，差值很小时演化平缓。这些结构在后面一维势场模型中可以逐项看到。
+
+\begin{keypoint}
+\kp{Schrödinger 方程决定概率幅的\term{幺正演化}，定态概率分布不随时间变}
+\textbf{哈密顿算子代表总能量}：坐标表象中 $\hat H=-\hbar^2\nabla^2/(2m)+V$。
+\textbf{含时方程是一阶时间方程}：$i\hbar\,\partial_t\psi=\hat H\psi$，初态决定后续唯一态。
+\textbf{定态由分离变量得到}：$\psi_E=\phi_E e^{-iEt/\hbar}$，空间部分解定态方程。
+\textbf{能级是能量本征值谱}：定态上能量取确定值，一般态是定态的叠加。
+\textbf{概率守恒由连续性方程保证}：$\partial_t\rho+\nabla\cdot j=0$，全空间总概率不变。
+\textbf{概率流来自相位梯度}：$j$ 由波函数与其梯度的交叉项给出，驻波流为零。
+\end{keypoint}
+
+\section{算例：一个电子能级的相位演化}
+
+口径写明：取与时间无关的势阱中一个能量本征态，本征值 $E=1.00\,\mathrm{eV}$，电子处于该纯态；不计外场扰动。常数取 $\hbar=1.055\times10^{-34}\,\mathrm{J\,s}$，$1\,\mathrm{eV}=1.602\times10^{-19}\,\mathrm{J}$，$h=2\pi\hbar=6.626\times10^{-34}\,\mathrm{J\,s}$。
+
+定态时间相位为 $e^{-iEt/\hbar}$。相位转过一周（$2\pi$）所需时间
+\[
+T=\frac{h}{E}
+=\frac{6.626\times10^{-34}}{1.602\times10^{-19}}
+\approx 4.14\times10^{-15}\,\mathrm{s},
+\]
+即约 4.14 飞秒。对应角频率 $\omega=E/\hbar\approx 1.52\times10^{15}\,\mathrm{s^{-1}}$。由于概率分布 $|\phi(x)|^2$ 不含相位，这段时间内位置测量的统计完全不变；相位的作用要在两个能级叠加时才显露：能级差 $E_m-E_n=1.00\,\mathrm{eV}$ 给出的叠加振荡频率同样为 $\omega_{mn}=(E_m-E_n)/\hbar$，周期仍是约 4.14 飞秒。
+
+\section{深入：方程的适用范围与非定态情形}
+
+Schrödinger 方程是非相对论量子力学的演化方程：它不含粒子产生与湮灭，速度远小于光速时成立；涉及高速运动或自旋—轨道耦合的部分，需要相对论波动方程补充，将在部二第 10 章追溯其由来。方程成立还要求势能是普通数乘算子；含自旋或动量相关的耦合时，$\hat H$ 的矩阵结构要相应展开。
+
+定态分解只在 $V$ 不显含时间时干净。外场随时间变化（如光照、脉冲电场）时，哈密顿量含时，本征态随时间改变，能级之间发生跃迁，不能再把每个分量当作永久定态。后面微扰一章会遇到含时与不含时两类修正，二者边界要先分清。另外，方程对波函数是线性的：线性是叠加原理在演化层面的延续；若理论中出现非线性项，概率守恒与幺正性都要重新核对。
+
+方程给定初态后只有一条演化路径，这是决定论意义上的确定；测量结果的随机性出现在投影环节，不反过来影响方程本身。时间在方程中是参数而不是算子，这一点与位置、动量的算子地位不同；能量—时间关系描述态演化快慢或能级寿命，不能直接套用量子力学的标准差乘积框架。本册后续模型都先写哈密顿量，再由方程定演化，顺序不变。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「Schrödinger 方程描述粒子沿轨道运动」。}方程作用在概率幅上，解出的是波函数的演化，不是位置随时间的轨迹。位置只在测量时按 $|\psi|^2$ 取值，方程本身不给出「下一时刻粒子在哪」。
+
+\noindent\textbf{二、「定态就是什么都不发生的静止态」。}定态的概率分布静止，但波函数带着 $e^{-iEt/\hbar}$ 的时间相位持续演化，期望值与相位结构都在变化。静止的是测量统计，不是波函数本身。
+
+\noindent\textbf{三、「概率可以在某处增多，只要别处减少」。}概率的增减由概率流通过边界携带，连续性方程逐点成立；没有流越过边界，区域内概率不会无故改变。全局归一化在幺正演化中严格保持。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出坐标表象中质量为 $m$ 粒子的哈密顿算子，并指出动能算子与势能算子分别对应哪一项。提示：动能 $p^2/(2m)$ 换成 $-\hbar^2\nabla^2/(2m)$。
+  \item 从 $i\hbar\,\mathrm df/\mathrm dt=Ef(t)$ 解出时间因子，并说明 $E$ 为何必须是实数。提示：归一化要求 $|f|=1$，能量本征值由厄米性保证。
+  \item 写出一般态的定态叠加展开，说明位置概率分布何时随时间振荡。提示：不同 $E$ 分量的相位差随时间改变。
+  \item 由 $\rho=|\psi|^2$ 写出连续性方程，并指出概率流密度 $j$ 的表达式。提示：用方程与共轭方程相减。
+  \item 计算 $E=2.50\,\mathrm{eV}$ 本征态的相位周期 $T=h/E$，并与 1.00 eV 情形比较。提示：周期与能量成反比。
+\end{enumerate}
+
+\needspace{15\baselineskip}

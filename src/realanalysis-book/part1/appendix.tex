@@ -1,0 +1,224 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+区间长度 & interval length & 闭区间 $[a,b]$ 对应的数值 $b-a$，端点归属不改变数值。\\
+可加性 & additivity & 内部不相交集合之并的量等于各部分量之和。\\
+外测度 & outer measure & 全体可数区间覆盖总长的下确界，对任意子集有定义。\\
+单调性 & monotonicity & 若 $A\subseteq B$，则 $m^{*}(A)\le m^{*}(B)$。\\
+次可数可加性 & countable subadditivity & 可数并的外测度不超过各部分外测度之和。\\
+零测集 & null set & 外测度为零的集合，其子集与可数并仍为零测集。\\
+Cantor 集 & Cantor set & 反复删除中间三分之一所得的零测而不可数闭集。\\
+σ-代数 & σ-algebra & 含全集、对补集与可数并封闭的集合族。\\
+可测空间 & measurable space & 配好 σ-代数的集合对 $(\Omega,\Sigma)$。\\
+可测集 & measurable set & σ-代数中的成员，满足切片可加判据。\\
+Borel σ-代数 & Borel σ-algebra & 由全体开集生成的最小 σ-代数，成员称 Borel 集。\\
+Carathéodory 判据 & Carathéodory criterion & 试验集被 $E$ 与 $E^{c}$ 切开后外测度严格可加的条件。\\
+Lebesgue 测度 & Lebesgue measure & 外测度限制在可测集族上所得的可数可加测度。\\
+可数可加性 & countable additivity & 两两不相交可测集列之并的测度等于测度之和。\\
+可测函数 & measurable function & 每个实数阈值对应的水平集都可测的函数。\\
+特征函数 & characteristic function & 集合上取 $1$、补集上取 $0$ 的函数，记作 $\chi_E$。\\
+简单函数 & simple function & 有限个特征函数的线性组合，只取有限多个值。\\
+几乎处处 & almost everywhere & 不成立点集为零测集的口径，记作 a.e.。\\
+等价类 & equivalence class & 全体与某函数 a.e. 相等的函数构成的类。\\
+简单函数积分 & simple function integral & 各档高度乘对应水平集测度再求和。\\
+Lebesgue 积分 & Lebesgue integral & 由简单函数上确界逐级推广所得的积分。\\
+正部 & positive part & $f^{+}=\max(f,0)$，函数非负的部分。\\
+负部 & negative part & $f^{-}=\max(-f,0)$，函数非正部分的绝对值。\\
+Lebesgue 可积 & integrable & 绝对值函数的积分有限，正部负部积分都有限。\\
+单调收敛定理 & monotone convergence theorem & 递增非负列的积分与极限可以交换次序。\\
+Fatou 引理 & Fatou's lemma & 下极限的积分不超过各阶段积分的下极限。\\
+控制收敛定理 & dominated convergence theorem & 存在可积控制函数时积分收敛到极限函数积分。\\
+控制函数 & dominating function & 逐点控制函数列绝对值的可积上界函数。\\
+一致可积 & uniform integrability & 函数族在集合尾部的积分可被统一压小的性质。\\
+$L^p$ 空间 & $L^p$ space & 满足 $\int|f|^{p}<\infty$ 的可测函数等价类族。\\
+$L^p$ 范数 & $L^p$ norm & 定义为 $\|f\|_p=(\int|f|^{p}\,dm)^{1/p}$。\\
+本质上确界 & essential supremum & 使 $|f|\le M$ a.e. 的最小常数 $M$，记作 $\|f\|_{\infty}$。\\
+Hölder 不等式 & Hölder inequality & 共轭指数下乘积积分不超过两侧范数之积。\\
+Minkowski 不等式 & Minkowski inequality & $L^p$ 范数满足的三角不等式。\\
+完备 & completeness & 空间中每个 Cauchy 序列都在空间内有极限。\\
+Riesz--Fischer 定理 & Riesz--Fischer theorem & $L^p$ 范数下 $L^p$ 空间完备的定理。\\
+Banach 空间 & Banach space & 完备的赋范线性空间。\\
+内积空间 & inner product space & 装备了双线性正定内积的线性空间。\\
+Hilbert 空间 & Hilbert space & 完备的内积空间，$L^2$ 是其典型例子。\\
+有界变差 & bounded variation & 全变差对全体分割有统一上界的函数类别。\\
+变差 & variation & 分割端点函数值差绝对值之和。\\
+绝对连续 & absolute continuity & 总长任意小的不相交区间族，其函数差总和可被 $\varepsilon$ 压住。\\
+微积分基本定理 & fundamental theorem of calculus & 绝对连续函数导数的积分等于函数两端之差。\\
+乘积 σ-代数 & product σ-algebra & 由全体可测矩形生成的乘积集合 σ-代数。\\
+乘积测度 & product measure & 矩形上取值为两测度之积的可数可加测度。\\
+矩形 & rectangle & 形如 $A\times B$ 的乘积集合，边长分别来自两个空间。\\
+Tonelli 定理 & Tonelli's theorem & 非负函数的乘积积分与两层累次积分相等。\\
+Fubini 定理 & Fubini's theorem & 可积函数的两层累次积分有限且与乘积积分相等。\\
+累次积分 & iterated integral & 先对一个变量积分、再对另一变量积分的口径。\\
+Jordan 容度 & Jordan content & 用有限覆盖定义的内外容度，内外相等称 Jordan 可测。\\
+符号测度 & signed measure & 可取正负号、满足可数可加的集合函数。\\
+Hahn 分解 & Hahn decomposition & 把空间拆成正部集与负部集的分解。\\
+Jordan 分解 & Jordan decomposition & 符号测度写成两个正测度之差 $\mu=\mu^{+}-\mu^{-}$。\\
+绝对连续关系 & absolute continuity of measures & $\nu(E)=0$ 蕴含 $\mu(E)=0$，记作 $\mu\ll\nu$。\\
+Radon--Nikodym 定理 & Radon--Nikodym theorem & 绝对连续 σ-有限测度由一个密度函数关于基准测度积分表示。\\
+密度 & density & 使 $\mu(E)=\int_E f\,d\nu$ 的非负可测函数 $f$。\\
+RN 导数 & Radon--Nikodym derivative & 密度函数 $d\mu/d\nu$，在 a.e. 意义下唯一。\\
+条件期望 & conditional expectation & 子 σ-代数上的 RN 导数，记 $\mathbb{E}[X\mid\mathcal{G}]$。\\
+赋范空间 & normed space & 装备范数与距离的线性空间。\\
+对偶空间 & dual space & 全体连续线性泛函构成的赋范空间，记作 $X^{*}$。\\
+Hahn--Banach 定理 & Hahn--Banach extension theorem & 子空间上的被支配线性泛函可保范延拓到全空间。\\
+概率测度 & probability measure & 总质量 $\mu(\Omega)=1$ 的测度。\\
+独立性 & independence & 两事件交集概率等于各自概率之积。\\
+测度空间 & measure space & 样本空间、σ-代数与测度组成的三元组 $(\Omega,\Sigma,\mu)$。\\
+Vitali 覆盖 & Vitali covering & 对每点都含任意短区间的区间族。\\
+Vitali 覆盖引理 & Vitali covering lemma & 从覆盖族选出两两不交子族盖住集合主体的引理。\\
+正线性泛函 & positive linear functional & 保持线性、函数非负时取值非负的泛函。\\
+Riesz 表示定理 & Riesz representation theorem & 连续函数空间正线性泛函由正则 Borel 测度代表。\\
+Dirac 测度 & Dirac measure & 把质量 $1$ 集中在单点的测度 $\delta_x$。\\
+有限周界集 & set of finite perimeter & 特征函数分布导数为有限向量测度的集合。\\
+可求长集合 & rectifiable set & 可被可数 Lipschitz 像覆盖且 a.e. 有切平面的集合。\\
+不可测集 & non-measurable set & 不满足 Carathéodory 判据、不能纳入可测集族的子集。\\
+截面公式 & section formula & 集合乘积测度等于截面测度沿一个变量的积分。\\
+不可数 & uncountable & 不能与自然数集建立一一对应的基数规模。\\
+代数 & algebra & 只对有限并与补封闭、未要求可数并封闭的集合族。\\
+平移不变性 & translation invariance & 集合平移后测度保持不变的性质。\\
+上确界 & supremum & 一个集合全体上界中的最小者。\\
+下极限 & limit inferior & 下确界列的极限，序列与逐点函数均可使用。\\
+上极限 & limit superior & 上确界列的极限。\\
+三角级数 & trigonometric series & 由正弦、余弦项构成的函数级数。\\
+病态函数 & pathological function & 连续性或可积性不良、用于检验理论边界的函数。\\
+逼近定理 & approximation theorem & 非负可测函数可由一列递增简单函数逐点逼近。\\
+水平集 & level set & 满足 $f(x)>a$ 等阈值条件的点集。\\
+零测子集 & null subset & 零测集合的任一子集，仍为零测集。\\
+正则性 & regularity & 测度可用紧集从内逼近、开集从外逼近的性质。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+区间长度 & $|I|=b-a$，$I=[a,b]$。\\
+外测度 & $m^{*}(E)=\inf\{\sum_{k}|I_k|:\ E\subseteq\bigcup_k I_k\}$。\\
+单调性关系 & $A\subseteq B\Rightarrow m^{*}(A)\le m^{*}(B)$。\\
+简单函数积分 & $\int_E s\,dm=\sum_{k=1}^{n}c_k\,m(E\cap E_k)$。\\
+非负函数积分 & $\int_E f\,dm=\sup\{\int_E s\,dm:0\le s\le f,\ s\text{ 简单}\}$。\\
+可积判据 & $f$ 可积当且仅当 $\int_E|f|\,dm<\infty$。\\
+正负部分解 & $f=f^{+}-f^{-}$，$f^{+}=\max(f,0)$，$f^{-}=\max(-f,0)$。\\
+单调收敛定理 & $0\le f_n\uparrow f\Rightarrow\lim_n\int f_n\,dm=\int f\,dm$。\\
+Fatou 引理 & $\int\liminf_n f_n\,dm\le\liminf_n\int f_n\,dm$。\\
+控制收敛定理 & $|f_n|\le g$、$g$ 可积、$f_n\to f$ a.e. $\Rightarrow\int|f_n-f|\,dm\to0$。\\
+$L^p$ 范数 & $\|f\|_p=(\int_E|f|^{p}\,dm)^{1/p}$，$1\le p<\infty$。\\
+Hölder 不等式 & $1/p+1/q=1$ 时 $\int|fg|\,dm\le\|f\|_p\|g\|_q$。\\
+Minkowski 不等式 & $\|f+g\|_p\le\|f\|_p+\|g\|_p$。\\
+共轭指数 & $q=p/(p-1)$，满足 $1/p+1/q=1$。\\
+乘积测度 & $(\mu_1\times\mu_2)(A\times B)=\mu_1(A)\mu_2(B)$。\\
+Radon--Nikodym 公式 & $\mu(E)=\int_E f\,d\nu$，$f=d\mu/d\nu$。\\
+Fubini 换序 & $\int_X\int_Y f\,d\mu_2\,d\mu_1=\int_Y\int_X f\,d\mu_1\,d\mu_2$。\\
+绝对连续函数 & $\forall\varepsilon>0,\ \exists\delta>0$：区间族总长 $<\delta$ 时差值和 $<\varepsilon$。\\
+全变差 & $V_a^b(f)=\sup\sum_{i=1}^{n}|f(x_i)-f(x_{i-1})|$。\\
+条件期望 & $\mathbb{E}[X\mid\mathcal{G}]=d\mu_X/d\nu$，$\mu_X(E)=\int_E X\,d\nu$。\\
+Dirac 积分 & $\int_X f\,d\delta_x=f(x)$。\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{实分析大事年表}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1854 & Riemann 给出积分定义并讨论可积性条件 & 19 世纪积分理论的基线文献。\\
+1872 & Cantor 在三角级数研究中给出三分集构造 & 零测不可数集合进入分析视野。\\
+1883 & Cantor 一般点集构造与超穷数讨论 & 三分集作为集合论标准例子确立。\\
+1893 & Jordan 在《分析教程》中系统使用有限覆盖容度 & 容度与积分、有界变差建立联系。\\
+1898 & Borel 出版《函数论讲义》，提出可加性原则 & 测度要求可数可加与集合族封闭。\\
+1902 & Lebesgue 博士论文《积分、长度、面积》 & 新测度与积分方案成形。\\
+1904 & Lebesgue 出版《积分讲义》 & 方案整理为教材并讨论原函数问题。\\
+1907 & Fatou 发表三角级数与 Taylor 级数论文 & 积分下极限不等式即 Fatou 引理。\\
+1907 & Riesz 与 Fischer 分别证明 $L^2$ 范数完备 & Riesz--Fischer 定理与函数空间完备化。\\
+1909 & Riesz 给出区间连续函数空间泛函的积分表示 & Riesz 表示定理经典形态。\\
+1912 & Carathéodory 提出切片可加判据 & 外测度与测度的逻辑层次分离。\\
+1913 & Radon 推广测度概念到一般集合族 & 测度走向高维与抽象的过渡环节。\\
+1921 & Hahn 提出符号测度正负部分解 & Hahn 分解与 Jordan 分解工具成形。\\
+1922 & Banach 系统建立赋范线性空间理论 & 完备赋范空间后称 Banach 空间。\\
+1927 & Hahn 给出线性泛函延拓定理 & Hahn--Banach 定理的早期形态。\\
+1929 & Banach 独立得到范数版本并推广延拓定理 & 对偶理论获得延拓基础。\\
+1930 & Nikodym 给出 Radon--Nikodym 定理一般陈述 & 绝对连续测度的密度表示明确化。\\
+1933 & Kolmogorov 出版《概率论基础》 & 概率建立在测度空间公理化之上。\\
+1950 年代 & De Giorgi 研究有限周界集 & 集合边界面积的推广口径。\\
+1960 年代 & Almgren 从事极小曲面与可求长集合研究 & 几何测度论分析方向代表工作。\\
+1969 & Federer 出版《Geometric Measure Theory》 & 几何测度论工具的系统教材节点。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「外测度为零的集合只有有限个点」：零测集可以不可数，Cantor 集即是标准反例。
+  \item 「外测度满足可数可加性」：外测度只有次可数可加，严格可加在可测集族上才成立。
+  \item 「稠密集合一定外测度大于零」：稠密是拓扑概念，$\mathbb{Q}\cap[0,1]$ 稠密而外测度为零。
+  \item 「所有实数子集都是 Lebesgue 可测集」：Vitali 型构造在选择公理下给出不可测集。
+  \item 「σ-代数只要对有限并封闭」：有限封闭的是代数，积分与极限要求可数层封闭。
+  \item 「Borel 集与 Lebesgue 可测集是同一族」：后者包含前者并纳入全部零测子集，两族严格不同。
+  \item 「可测函数就是连续函数」：可测性弱于连续性，Dirichlet 函数处处不连续却可测。
+  \item 「几乎处处相等就是逐点相等」：a.e. 相等允许零测集上不同，积分意义下同属等价类。
+  \item 「可测函数列的极限不一定可测」：可测性在上下确界、上下极限与逐点极限下封闭。
+  \item 「函数无界就一定不可积」：$1/\sqrt{x}$ 无界而在 $(0,1)$ 可积，$1/x$ 才发散。
+  \item 「可积函数在每个点都有限」：可积只保证函数有限 a.e.，零测集上可取无穷大。
+  \item 「逐点收敛就有积分收敛」：尖峰序列逐点趋零而积分恒为 $1$，缺控制条件不能换序。
+  \item 「Fatou 引理给出积分上界」：它给下界方向，上界估计需要单调条件或控制函数。
+  \item 「单调收敛定理要求函数列有界」：MCT 只要求非负递增，极限积分可以为 $+\infty$。
+  \item 「$L^p$ 元素是逐点定义的函数」：空间元素是 a.e. 等价类，范数为零对应零函数类。
+  \item 「无限测度空间上 $L^q$ 包含 $L^p$」：嵌套只在有限测度由 Hölder 推出，无限测度互不包含。
+  \item 「连续函数就能写成导数的积分」：需要绝对连续，Cantor 函数连续单调却不满足 AC。
+  \item 「a.e. 可导就能由导数积分还原」：可导与可还原分属两层，后者要求绝对连续。
+  \item 「累次积分可以随便交换顺序」：非负用 Tonelli，可积用 Fubini；不绝对可积时两层积分可不等。
+  \item 「Jordan 容度就是今天的 Lebesgue 测度」：前者有限覆盖有限可加，后者可数覆盖可数可加，有理数集上结论相反。
+\end{enumerate}

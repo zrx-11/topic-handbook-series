@@ -1,0 +1,245 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+数学模型 & mathematical model & 用符号、方程或算法对现实对象结构与行为的简化表示。\\
+假设 & assumption & 建模时明确写下并当作真命题使用、可被检验的前提条件。\\
+机理模型 & mechanistic model & 从已知结构规律出发推导关系、参数有结构含义的模型。\\
+经验模型 & empirical model & 从数据出发拟合关系、不追问内部结构的模型。\\
+仿真模型 & simulation model & 通过状态逐步推进或重复抽样试验观察输出的模型。\\
+决策变量 & decision variable & 由模型确定其取值、受决策者控制的量。\\
+状态变量 & state variable & 描述系统在某一时刻所处情形、随时间演化的量。\\
+参数 & parameter & 一次建模中当作给定背景的量，可在灵敏度分析中转为考察对象。\\
+常量 & constant & 不随对象与场景变化的数，如圆周率。\\
+连续变量 & continuous variable & 可取某区间内任意实数的变量。\\
+离散变量 & discrete variable & 只取有限个或可数个值的变量。\\
+二元变量 & binary variable & 只取 0 或 1、表示做或不做的变量。\\
+量纲 & dimension & 一个量由基本物理量组成的类别，如长度、时间、质量。\\
+单位 & unit & 量纲下的具体刻度，如米、秒、千克。\\
+量纲齐次 & dimensional homogeneity & 相加项与等号两边量纲一致的要求。\\
+无量纲化 & nondimensionalization & 用特征尺度除变量，把方程化为纯数形式的过程。\\
+线性规划 & linear programming & 目标与约束全部为线性关系的优化模型。\\
+目标函数 & objective function & 被最大化或最小化的线性或非线性指标表达式。\\
+约束 & constraint & 对变量取值范围或资源消耗的限制条件。\\
+可行域 & feasible region & 满足全部约束与非负条件的决策向量集合。\\
+最优解 & optimal solution & 可行域内使目标达到极值的点。\\
+角点 & vertex & 可行域边界约束直线的交点，线性规划最优值可在其上达到。\\
+无界 & unbounded & 可行域无界且目标可无限改善、不存在有限最优值的情形。\\
+不可行 & infeasible & 约束互相矛盾、可行域为空的情形。\\
+对偶问题 & dual problem & 与原规划对应、以对偶变量为决策量的极值问题。\\
+影子价格 & shadow price & 最优解附近资源右端增加一单位引起的目标最优值增量。\\
+对偶变量 & dual variable & 对偶问题的决策分量，对应原问题一条约束。\\
+弱对偶 & weak duality & 任意原可行解目标值不超过任意对偶可行解目标值的性质。\\
+强对偶 & strong duality & 原问题与对偶问题最优目标值相等的定理。\\
+互补松弛 & complementary slackness & 不紧约束对应对偶变量为零的对应关系。\\
+整数规划 & integer programming & 部分或全部变量要求取整数值的优化模型。\\
+纯整数规划 & pure integer programming & 全部决策变量都取整数值的整数规划。\\
+混合整数规划 & mixed integer programming & 部分变量取整、其余连续的整数规划。\\
+指派问题 & assignment problem & 每人一项、每项一人的 0-1 分配优化问题。\\
+网络 & network & 由节点集与带权边集组成的图结构。\\
+最短路 & shortest path & 起点到终点总权最小的路径。\\
+最小生成树 & minimum spanning tree & 连接全部节点且总权最小的无环边集。\\
+最大流 & maximum flow & 容量限制下源点到汇点能通过的最大流量。\\
+运输问题 & transportation problem & 产地供应与销地需求之间的调运优化模型。\\
+松弛 & relaxation & 迭代中用更优值更新距离或解的操作；亦指去掉整数约束。\\
+常微分方程模型 & ODE model & 用状态对时间的导数描述变化率的模型。\\
+指数增长模型 & exponential growth model & $\mathrm{d}N/\mathrm{d}t=rN$ 的无上限增长模型。\\
+逻辑斯蒂模型 & logistic model & $\mathrm{d}N/\mathrm{d}t=rN(1-N/K)$ 的趋限增长模型。\\
+环境容纳量 & carrying capacity & 逻辑斯蒂模型中种群趋向的上限 $K$。\\
+捕食者–被捕食者模型 & Lotka–Volterra model & 两个种群以乘积项耦合的周期波动模型。\\
+SIR 模型 & SIR model & 分易感、感染、恢复三类的传染病仓室模型。\\
+基本再生数 & basic reproduction number & 全易感人群中一个感染者平均传染的人数 $R_0$。\\
+随机变量 & random variable & 取值由随机试验结果决定的量。\\
+概率分布 & probability distribution & 描述随机变量取各值规律的函数或列。\\
+抽样 & sampling & 按分布产生随机数样本的过程。\\
+逆变换法 & inverse transform method & 用分布函数反函数由均匀数生成样本的方法。\\
+离散事件仿真 & discrete event simulation & 把系统推进到状态改变时刻的仿真方式。\\
+蒙特卡洛方法 & Monte Carlo method & 用随机样本均值估计期望或概率的方法。\\
+标准误 & standard error & 估计量标准差的样本估计值，按 $1/\sqrt N$ 下降。\\
+方差削减 & variance reduction & 不增加样本量而降低估计波动的抽样设计。\\
+对偶变量法 & antithetic variates & 用成对反向抽样抵消部分波动的方差削减手段。\\
+控制变量法 & control variates & 借用已知期望的相关量修正估计的削减手段。\\
+重要抽样 & importance sampling & 在贡献大的区域加密抽样再按权重校正的方法。\\
+分层抽样 & stratified sampling & 把总体分层分别抽样再合并的方法。\\
+收敛 & convergence & 估计量或数值解随样本量或步长趋于稳定的过程。\\
+回归模型 & regression model & 把响应变量表示为自变量函数加误差的模型。\\
+最小二乘 & least squares & 使残差平方和最小的系数估计准则。\\
+设计矩阵 & design matrix & 每行一个观测、首列对应截距的自变量矩阵 $X$。\\
+决定系数 & coefficient of determination & 模型解释响应总变异比例的 $R^2$。\\
+调整 $R^2$ & adjusted $R^2$ & 经过自由度调整、便于多元模型比较的拟合优度。\\
+残差 & residual & 观测值与拟合值之差 $e_i=y_i-\hat y_i$。\\
+多重共线性 & multicollinearity & 自变量之间高度相关导致系数不稳的情形。\\
+强影响点 & influential point & 偏离主体、去掉后系数明显改变的观测。\\
+样本内拟合 & in-sample fit & 用同一批数据估计并评价模型的方式。\\
+样本外预测 & out-of-sample prediction & 用未参与拟合的数据检验模型的方式。\\
+交叉验证 & cross-validation & 轮流留出部分观测评价模型泛化表现的方法。\\
+层次分析法 & analytic hierarchy process & 以两两比较矩阵确定准则权重的多准则方法。\\
+一致性指标 & consistency index & 由最大特征值计算的判断矩阵矛盾程度 CI。\\
+一致性比率 & consistency ratio & CI 与同阶随机指标 RI 之比 CR。\\
+熵权法 & entropy weight method & 按指标样本内离散程度客观确定权重的方法。\\
+信息熵 & information entropy & 度量指标比重分散程度的 $e_j$。\\
+TOPSIS & TOPSIS & 按与正负理想解距离计算贴近度的排序方法。\\
+贴近度 & closeness coefficient & TOPSIS 中方案相对理想解的接近程度 $C_i$。\\
+灵敏度分析 & sensitivity analysis & 考察输出对参数与假设变化响应的分析。\\
+运筹学 & operations research & 研究资源优化配置与系统决策的方法学科。\\
+单纯形法 & simplex method & 沿可行域角点迭代求解线性规划的算法。\\
+活动分析 & activity analysis & 以活动组合为对象的资源配置经济分析传统。\\
+反馈回路 & feedback loop & 状态经行动改变后又回到状态的闭合作用路径。\\
+存量 & level / stock & 系统中积累的状态量，由流量积分得到。\\
+流量 & rate / flow & 单位时间的流入或流出速率。\\
+增强回路 & reinforcing loop & 放大初始变化的正反馈回路。\\
+调节回路 & balancing loop & 趋向平衡位置的负反馈回路。\\
+广义线性模型 & generalized linear model & 以连接函数联系线性预测子与响应分布的模型族。\\
+连接函数 & link function & 连接线性预测子与响应期望的函数 $g$。\\
+最大似然估计 & maximum likelihood estimation & 使样本似然达到最大的参数估计方法。\\
+基于主体的建模 & agent-based modeling & 由局部规则主体交互涌现宏观行为的建模方式。\\
+元胞自动机 & cellular automaton & 格点状态按局部规则同步更新的离散模型。\\
+过拟合 & overfitting & 模型记下样本内波动、样本外失效的现象。\\
+正则化 & regularization & 在系数上施加约束以抑制膨胀的估计手段。\\
+支持向量机 & support vector machine & 在高维空间找最大间隔分类面的方法。\\
+验证 & verification & 检查模型是否按设定正确实现的 V\&V 环节。\\
+确认 & validation & 检查模型输出与现实是否相符的 V\&V 环节。\\
+不确定性 & uncertainty & 输入参数、样本与结构中未被确定的成分。\\
+稳健性 & robustness & 参数扰动下结论方向保持不变的性质。\\
+可复现性 & reproducibility & 他人按同一数据、代码与步骤重算结果的可能性。\\
+多准则决策 & multiple criteria decision making & 在多个不可通约准则下评价排序的决策问题。\\
+非劣解集 & Pareto frontier & 多目标问题中不被其他方案全面占优的方案集合。\\
+经济订货批量 & economic order quantity & 使订货与持有费用之和最小的补货批量 $Q^*$。\\
+事件队列 & event queue & 离散仿真中按时间顺序待处理事件的列表。\\
+指数分布 & exponential distribution & 描述独立事件间隔的连续分布。\\
+伯努利分布 & Bernoulli distribution & 0/1 单次试验的离散分布。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+线性规划标准形 & $\max c^{\top}x,\ Ax\le b,\ x\ge0$。\\
+对偶问题 & $\min b^{\top}y,\ A^{\top}y\ge c,\ y\ge0$。\\
+最小二乘解 & $\hat\beta=(X^{\top}X)^{-1}X^{\top}y$。\\
+一元回归斜率 & $\hat\beta_1=S_{xy}/S_{xx}$，截距 $\hat\beta_0=\bar y-\hat\beta_1\bar x$。\\
+决定系数 & $R^2=1-\sum(y_i-\hat y_i)^2/\sum(y_i-\bar y)^2$。\\
+回归拟合值 & $\hat y=\hat\beta_0+\hat\beta_1x$。\\
+SIR 传播方程 & $\mathrm{d}S/\mathrm{d}t=-\beta SI/N$。\\
+基本再生数 & $R_0=\beta/\gamma$。\\
+Lotka–Volterra 方程 & $\mathrm{d}x/\mathrm{d}t=ax-bxy$，$\mathrm{d}y/\mathrm{d}t=dxy-cy$。\\
+逻辑斯蒂方程 & $\mathrm{d}N/\mathrm{d}t=rN(1-N/K)$。\\
+蒙特卡洛估计量 & $\hat I=\frac1N\sum_{i=1}^{N}f(U_i)$。\\
+估计量标准误 & $\mathrm{SE}(\hat I)=\widehat{\sigma}_f/\sqrt N$。\\
+$\pi$ 估计方差 & $\Var(\hat\pi)=16p(1-p)/N$，$p=\pi/4$。\\
+Dijkstra 松弛 & $d(v)\leftarrow\min(d(v),\,d(u)+w(u,v))$。\\
+AHP 几何平均权重 & $w_i=(\prod_j a_{ij})^{1/n}/\sum_k(\prod_j a_{kj})^{1/n}$。\\
+一致性指标与比率 & $\mathrm{CI}=(\lambda_{\max}-n)/(n-1)$，$\mathrm{CR}=\mathrm{CI}/\mathrm{RI}$。\\
+信息熵 & $e_j=-k\sum_i p_{ij}\ln p_{ij}$，$k=1/\ln m$。\\
+TOPSIS 贴近度 & $C_i=D_i^-/(D_i^++D_i^-)$。\\
+经济订货批量 & $Q^*=\sqrt{2KD/h}$。\\
+量纲齐次 & 等号两边及可加项量纲相同，超越函数自变量无量纲。\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1939 & Kantorovich 发表《生产组织与计划的数学方法》 & 线性约束极值模型的早期抽象。\\
+1947 & Dantzig 提出单纯形法 & 线性规划获得可执行的迭代求解算法。\\
+1948 & 英国运筹学会成立 & 运筹学专业化共同体的早期建制。\\
+1949 & Metropolis 与 Ulam 发表《The Monte Carlo Method》 & 随机抽样估计的一般框架成型。\\
+1951 & Koopmans 主编活动分析文集出版 & 生产组合与资源配置讨论汇入同一视野。\\
+1952 & 美国运筹学学会 ORSA 成立 & 运筹学交流渠道建制化。\\
+1953 & 管理科学研究院 TIMS 成立 & 管理科学方向的专业共同体形成。\\
+1957 & Churchman、Ackoff、Arnoff 出版运筹学教材 & 按问题类型组织方法的教材框架。\\
+1961 & Forrester 出版《Industrial Dynamics》 & 系统动力学反馈建模的奠基著作。\\
+1969 & Forrester 出版《Urban Dynamics》 & 系统动力学用于城市结构分析。\\
+1972 & Meadows 等发表《The Limits to Growth》 & 世界模型公共争议的代表性事件。\\
+1972 & Nelder 与 Wedderburn 提出广义线性模型框架 & 分类与计数数据纳入统一似然估计。\\
+1973 & Forrester 出版《World Dynamics》 & 世界反馈模型的方法表述。\\
+1977 & Saaty 发表层次优先级标度方法论文 & AHP 判断矩阵与一致性检验的起点。\\
+1980 & Saaty 出版《The Analytic Hierarchy Process》 & AHP 方法体系整理成书。\\
+1983 & McCullagh 与 Nelder 出版 GLM 第一版 & 广义线性模型的系统整理。\\
+1985 & COMAP 创办美国大学生数学建模竞赛 MCM & 建模能力训练的赛事建制开端。\\
+1989 & McCullagh 与 Nelder 出版 GLM 第二版 & GLM 诊断与应用的成熟版本。\\
+1990 & Hastie 与 Tibshirani 出版 GAM 专著 & 光滑函数项进入回归框架。\\
+1992 & 全国大学生数学建模竞赛 CUMCM 创办 & 国内建模竞赛与训练体系起步。\\
+1994 & 圣塔菲研究所 Swarm 仿真平台推出 & 多主体建模工具趋于通用。\\
+1995 & Cortes 与 Vapnik 提出支持向量机 & 高维间隔分类方法的代表工作。\\
+1996 & 美国国防部发布建模仿真 V\&V 指南 & 验证确认步骤规范化。\\
+2006 & Hinton 等发表深度信念网络相关工作 & 深层模型研究的早期节点。\\
+2010 年代 & 复现性讨论在多学科公开出现 & 数据、代码与步骤留痕成为实践要求。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 模型越复杂就越准确：复杂度只在改善关键误差时值得，缺数据支撑的细节会放大波动。
+  \item 建模就是背熟公式再套问题：工具由问题类型决定，同一问题可有多种模型路径。
+  \item 假设写下就等于事实成立：假设须经机理或数据核验，敏感程度还要做灵敏度检查。
+  \item 单位统一了量纲就不会错：单位是刻度、量纲是类别，量纲齐次检查才判结构错误。
+  \item $\pi$ 定理能直接算出系数：定理只给幂次结构，常数仍需求解或实验标定。
+  \item 参数在任何模型里都固定不变：参数与变量的划分随问题口径改变。
+  \item 最优解一定在可行域内部：线性最优值在角点达到，内点最优意味整条等值线最优。
+  \item 影子价格就是产品市场售价：它是模型内资源边际稀缺价值，不含交易成本。
+  \item 可行域为空说明算法没算出来：不可行是约束矛盾，应回到约束清单核查。
+  \item 线性规划解取整就是整数最优解：舍入可能不可行，整数最优须在离散点集中搜索。
+  \item Dijkstra 能处理任意边权：负权下距离回流更新，需换允许负权的算法。
+  \item 运输方案纸面最低运费即可落地：漏算装卸、库存与时效会使现场结论不成立。
+  \item $R_0$ 是不变固有常数：流行中起作用的是随易感比例下降的有效再生数。
+  \item 连续模型可直接用于人数很少的场合：小样本事件随机，确定性曲线只是平均趋势。
+  \item 模拟次数越多模型越可靠：样本增加只降随机误差，设定错误不会被平均掉。
+  \item 标准误小等于估计值可靠：标准误不含模型偏差，口径偏窄也可能误差很小。
+  \item $R^2$ 高就说明因果可靠：$R^2$ 只度量样本内拟合，不含因果方向与外推有效性。
+  \item 回归直线可以向数据两端之外延伸使用：外推没有观测支撑，远端区间变宽。
+  \item CR 小于 0.1 就说明权重合理：一致性只查自相矛盾，不保证打分贴合实际。
+  \item 代码公开就说明模型可靠：复现规范保证可重跑，结构与样本口径仍可能错误。
+\end{enumerate}

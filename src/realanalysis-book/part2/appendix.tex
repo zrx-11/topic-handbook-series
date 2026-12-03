@@ -1,0 +1,209 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\textbf{一、覆盖下确界估零测。}适用条件：判断集合外测度是否为零。输入：可数枚举或分层结构。做法：第 $k$ 个点或第 $k$ 层分配总长 $\varepsilon/2^{k+1}$ 的区间覆盖，令 $\varepsilon\to0$。边界：只能证零测，不能给出正测集合的精确测度；覆盖须为可数族。
+
+\textbf{二、简单函数台阶逼近。}适用条件：定义或估计非负可测函数积分。输入：可测函数 $f\ge0$。做法：按值域分层构造递增简单函数列 $s_n\uparrow f$，积分沿台阶取极限。边界：要求 $f$ 可测；一般函数先拆正负部分别逼近。
+
+\textbf{三、三条收敛定理选型。}适用条件：交换极限与积分。输入：函数列的单调、非负、可积控制信息。选型：递增非负列用单调收敛；弱条件下界估计用 Fatou；有可积控制函数用控制收敛。边界：尖峰序列无控制函数，三条定理都不能给出积分收敛等式。
+
+\textbf{四、$L^p$ 范数与对偶估计。}适用条件：估计乘积积分或泛函范数。输入：$f\in L^p$、$g\in L^q$，$1/p+1/q=1$。做法：Hölder 控制乘积积分，Minkowski 控制和的范数。边界：$p=1$ 共轭 $q=\infty$；无限测度上幂次嵌套不成立。
+
+\textbf{五、绝对连续核验。}适用条件：判断函数能否由导数积分还原。输入：函数 $f$ 与区间族。做法：核验任意总长小于 $\delta$ 的不相交区间族，函数差总和小于 $\varepsilon$。边界：连续或有界变差都不充分；Cantor 函数是不满足 AC 的标准反例。
+
+\textbf{六、累次积分换序核验。}适用条件：高维积分交换变量顺序。输入：乘积空间上可测函数。做法：先用 Tonelli 检查 $|f|$ 的累次积分是否有限，有限再套 Fubini。边界：$|f|$ 积分发散时两层累次积分可能不等，不能换序。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+外测度 & 覆盖族可数、长度求和取下确界 & 第 1 章定义，Jordan 容度为有限覆盖对照。\\
+可测集族 & Carathéodory 切片判据 & 第 2 章，筛出严格可加的集合族。\\
+可测函数 & 水平集属于 σ-代数 & 第 3 章，连续函数必 Borel 可测。\\
+简单函数 & 有限档取值、水平集可测 & 第 3 章逼近定理的台阶单元。\\
+$L^p$ 空间 & $1\le p<\infty$，$p=\infty$ 另列 & 第 6 章，范数 $(\int|f|^p)^{1/p}$。\\
+共轭指数 & $1/p+1/q=1$，$q=p/(p-1)$ & Hölder 不等式的配对口径。\\
+有界变差 & 全变差 $V_a^b(f)$ 有上界 & 第 7 章，Jordan 分解为单调差。\\
+绝对连续 & $\varepsilon$-$\delta$ 区间族条件 & 第 7 章，基本定理的适用类别。\\
+乘积测度 & 矩形值 $\mu_1(A)\mu_2(B)$ & 第 8 章，截面公式配套。\\
+测度绝对连续 & $\nu(E)=0\Rightarrow\mu(E)=0$ & 第 7 章部二，与函数 AC 同名不同层。\\
+概率测度 & 归一 $\mu(\Omega)=1$ & 第 9 章部二，独立对应乘积测度。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{概念 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1854 & Riemann 积分口径 & 区间分割取代表高度，奠定 19 世纪积分基线。\\
+1872 & Cantor 三分集 & 零测不可数集合暴露朴素长度概念的缺口。\\
+1893 & Jordan 有限覆盖容度 & 有限可加口径，处理规则区域但包不住稠密零散点。\\
+1898 & Borel 可加性原则 & 测度要求可数可加与集合族封闭。\\
+1902 & Lebesgue 积分方案 & 纵坐标分组，借 Borel 测度构造新积分。\\
+1907 & Fatou 引理与 $L^2$ 完备 & 弱条件积分不等式与函数空间完备化同期出现。\\
+1912 & Carathéodory 判据 & 外测度与测度分离，判据可搬到任意外测度。\\
+1913–1930 & Radon--Nikodym 通道 & 绝对连续测度由密度函数积分表示。\\
+1920s & Banach 空间与对偶延拓 & 范数公理化，积分空间成为泛函分析模型。\\
+1933 & 概率公理化 & 概率作为归一测度，随机变量与期望对应可测函数与积分。\\
+1960s 起 & 几何测度论入口 & 测度、覆盖与 BV 工具通向集合边界几何。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+% 注意：本附录必须恰 20 条（20 章各选一题），newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：证明可数集外测度为零。要点：枚举 $r_k$，第 $k$ 点用长 $\varepsilon/2^{k+1}$ 区间覆盖，总长 $\varepsilon/2$，令 $\varepsilon\to0$。
+  \item 第 2 章选题：零测集满足 Carathéodory 判据。要点：$A\cap E$ 外测度为零，切片两边之和等于 $m^{*}(A)$。
+  \item 第 3 章选题：说明 $\{f\ge a\}$ 可测推出 $\{f>a\}$ 可测。要点：写成可数交 $\bigcap_n\{f\ge a+1/n\}$，σ-代数对可数交封闭。
+  \item 第 4 章选题：$1/\sqrt{x}$ 与 $1/x$ 在 $(0,1)$ 上谁可积。要点：幂函数 $\int_0^1 x^{-\alpha}dm$ 在 $\alpha<1$ 有限，前者可积值为 $2$，后者发散。
+  \item 第 5 章选题：验证尖峰序列 Fatou 严格成立。要点：逐点极限为零，左边积分 $0$，每步积分 $1$，$0\le1$。
+  \item 第 6 章选题：$f(x)=x$、$g=1$ 在 $[0,1]$ 上核对 Hölder。要点：$\int x\,dm=1/2$，上界 $\|f\|_2\|g\|_2\approx0.577$。
+  \item 第 7 章选题：Cantor 函数违反基本定理的数值。要点：$C'=0$ a.e.，$\int C'=0$，$C(1)-C(0)=1$。
+  \item 第 8 章选题：$f(x,y)=xy$ 在 $[0,1]^2$ 累次积分。要点：$\int_0^1 x\,dx=1/2$，两层乘积为 $1/4$。
+  \item 部二第 1 章选题：三分集去掉部分总长。要点：等比级数首项 $1/3$、公比 $2/3$，求和为 $1$。
+  \item 部二第 2 章选题：有理数集 Jordan 外容度为 $1$ 的原因。要点：有限区间覆盖稠密集必须盖满线段，总长不小于 $1$。
+  \item 部二第 3 章选题：Dirichlet 函数两种积分对照。要点：Riemann 上下和 $1$ 与 $0$ 不可积；Lebesgue 积分为零。
+  \item 部二第 4 章选题：复述 Fatou 证明三步。要点：取下确界列、套 MCT、单调性比较各阶段积分。
+  \item 部二第 5 章选题：$f_n(x)=x^n$ 的 $L^2$ 范数。要点：$\|f_n\|_2=(2n+1)^{-1/2}\to0$，范数 Cauchy 且极限为零。
+  \item 部二第 6 章选题：判据为何可搬到任意外测度。要点：只调用外测度与补集，不引用区间长度。
+  \item 部二第 7 章选题：$f=2x$ 对应的密度测度数值。要点：$\mu([0,1])=1$，$\mu([0,1/2])=1/4$，$\mu([1/2,1])=3/4$。
+  \item 部二第 8 章选题：$g=1$ 积分泛函的范数。要点：Hölder 上界 $1$，取 $f=1$ 达到，$\|L\|=1$。
+  \item 部二第 9 章选题：掷骰事件独立性判断。要点：$A=\{2,4,6\}$、$B=\{2,3,5\}$，$1/6\ne1/4$，不独立。
+  \item 部二第 10 章选题：BV 函数为何 a.e. 可导。要点：Jordan 分解为两个单调函数之差，单调函数 a.e. 可导。
+  \item 部二第 11 章选题：点赋值泛函的代表测度。要点：代表为 Dirac 测度 $\delta_0$，$\int f\,d\delta_0=f(0)$。
+  \item 部二第 12 章选题：三分集 Hausdorff 维数。要点：尺度 $3^{-n}$ 下个数 $2^n$，$d=\log2/\log3\approx0.631$。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item H. Lebesgue, Intégrale, longueur, aire, Annales de la Faculté des Sciences de Toulouse, Série 3, vol. 1, 1902.
+  \item P. Fatou, Séries trigonométriques et séries de Taylor, Acta Mathematica, vol. 30, 1907.
+  \item C. Carathéodory, Über das Lebesgue'sche Maß, Göttinger Nachrichten, 1912（刊物卷期待核）.
+  \item J. Radon, Theorie und Anwendungen der absolut additiven Mengenfunktionen, Sitzungsberichte der Akademie der Wissenschaften Wien, 1913.
+  \item O. Nikodym, Sur une généralisation des intégrales de M. J. Radon, Fundamenta Mathematicae, vol. 15, 1930.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item S. Saks, Theory of the Integral, Monografie Matematyczne, 1937（积分理论综合专著）.
+  \item F. Riesz, L'évolution de la notion de l'intégrale, 1920 年代综述性讲演（具体篇目待核）.
+  \item N. Wiener, 泛函空间公理化相关通信与评述, 1920 年代（原始文献待核）.
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item H. L. Royden, Real Analysis, Macmillan（实变函数标准教材，测度与积分主线）.
+  \item W. Rudin, Real and Complex Analysis, McGraw-Hill（测度、$L^p$ 与对偶的紧凑表述）.
+  \item G. B. Folland, Real Analysis: Modern Techniques and Their Applications, Wiley（现代技巧与 $L^p$ 空间）.
+  \item 周民强，《实变函数论》，北京大学出版社（中文教材，配有典型例题与反例）.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$m^{*}$ & 外测度，第 1 章首现，可数覆盖总长下确界。\\
+$m$ & Lebesgue 测度，第 2 章首现，限制在可测集族上的外测度。\\
+$\Sigma$ & σ-代数，第 2 章首现，对补与可数并封闭的集合族。\\
+$\mu,\nu$ & 一般测度记号，第 6 章部二首现于抽象测度空间。\\
+a.e. & almost everywhere，几乎处处，第 3 章首现。\\
+$\chi_E$ & 集合 $E$ 的特征函数，第 3 章首现。\\
+$f^{+},f^{-}$ & 正部与负部，第 4 章首现。\\
+$L^p$ & $p$ 次幂可积函数空间，第 6 章首现。\\
+$\|\cdot\|_p$ & $L^p$ 范数，第 6 章首现。\\
+MCT & 单调收敛定理，第 5 章首现。\\
+DCT & 控制收敛定理，第 5 章首现。\\
+RN & Radon--Nikodym，第 7 章部二首现，指密度表示定理与导数。\\
+HB & Hahn--Banach 延拓定理，第 8 章部二首现。\\
+$\mathbb{P}$ & 概率测度，第 9 章部二首现。\\
+$\mathbb{E}$ & 期望，即关于概率测度的积分，第 9 章部二首现。\\
+$\delta_x$ & Dirac 测度，第 11 章部二首现。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：Dirichlet 函数的积分口径}
+\begin{itemize}
+  \item 时间线：Riemann 口径下函数处处不连续，上和恒为 $1$、下和恒为 $0$，判为不可积；Lebesgue 口径按水平集分档，有理点集测度为零，积分直接为零。
+  \item 根因：直接原因是函数在定义域内剧烈摆动；结构性原因是 Riemann 沿横轴分组被代表值抹平，Lebesgue 沿纵轴分组只要求水平集可测。
+  \item 可迁移教训：分组基准决定理论能处理的函数范围；更换度量口径时，先看对象被分到哪一组，再判断积分是否存在。
+\end{itemize}
+
+\noindent\textbf{案例二：尖峰序列的换序失败}
+\begin{itemize}
+  \item 时间线：$f_n=n\chi_{(0,1/n)}$ 逐点趋于零，每步积分恒为 $1$；MCT 因不递增不适用，DCT 因无可积控制函数不适用，Fatou 只给出 $0\le1$ 的不等式。
+  \item 根因：直接原因是尖峰越来越高越来越窄；结构性原因是缺少统一可积上界，极限与积分无法交换，序列违反一致可积。
+  \item 可迁移教训：交换极限与积分前先核对前提；没有单调或控制条件时，逐点收敛不足以保证积分收敛。
+\end{itemize}
+
+\noindent\textbf{案例三：Cantor 函数的非绝对连续}
+\begin{itemize}
+  \item 时间线：Cantor 函数连续、单调、有界变差，导数在删去区间上为零，故 $C'=0$ a.e.；但 $C(0)=0$、$C(1)=1$，导数积分得零而两端之差为一。
+  \item 根因：直接原因是函数增量堆积在零测 Cantor 集附近；结构性原因是它不满足绝对连续条件，有界变差与连续都不足以保证积分还原。
+  \item 可迁移教训：同一性质要分层核验——可导、可积、可还原各有前提；不能用较强类别（AC）的结论套到较弱类别（BV、连续）上。
+\end{itemize}

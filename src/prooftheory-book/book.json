@@ -1,0 +1,16 @@
+{
+  "slug": "prooftheory-book",
+  "title": "证明论",
+  "subtitle": "一部关于形式系统、切消与不完备性的手册",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 30,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 93,
+    "bookmarks": 198,
+    "cjk_chars": 55485
+  },
+  "src_hash": "94e624bea5d30e4e2a38477e9fb5045f28231d8290c4142383600557d723ab02"
+}

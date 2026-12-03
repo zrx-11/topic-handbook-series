@@ -1,0 +1,199 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\begin{enumerate}[itemsep=3pt,topsep=4pt,parsep=0pt]
+  \item \textbf{类型判断的核对方法。}对给定 $\Gamma,t,A$，自底向上逐条比对类型判定规则：变元查上下文，抽象剥去参数类型入上下文再判体项，应用拆分函数箭头。适用条件：项已定型、上下文与注解齐全；输入为上下文、项、候选类型；边界：注解不足时反推可能多个或无解，不在本方法保证范围内。
+  \item \textbf{归约到正规形式的步骤估算。}对可正规化项，按最左最外层 redex 逐步做 $\beta$ 归约；每步写出 redex、代入与结果项。输入为待归约项；边界：发散项不停止，不得预先承诺步数；遇 $\alpha$ 冲突先换新鲜名再代入。
+  \item \textbf{Curry–Howard 翻译核对。}把命题联结词逐层对照类型构造：蕴涵到函数类型，合取到积类型，析取到和类型，否定到指向空类型的函数。适用条件：直觉主义命题段；输入为命题逻辑式；边界：排中律与经典存在结论不对应可直接构造的证明项。
+  \item \textbf{归纳项的消去展开核对。}按构造子分支比对递归子参数：零分支给零步结果，后继分支带前驱值与递归结果。输入为归纳项与目标类型；边界：递归必须沿构造结构折回，自由递归超出结构化递归范围。
+  \item \textbf{一致性边界的估计。}以空类型不可住作为一致性判据：若能构造 $\bot$ 的闭项，则系统矛盾。输入为系统规则与项集合；边界：能否判定空类型不可住本身在强系统中不可判定，估计只覆盖局部可核对片段。
+\end{enumerate}
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.6cm}p{6.1cm}@{}}
+\caption{各类型构造对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数级别} & \textbf{口径出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数级别} & \textbf{口径出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+基类型 & 原子类型，无类型参数 & 简单类型判定规则的基类型前提。\\
+函数类型 $A\to B$ & 两个类型作参数，输入输出分离 & 抽象规则与应用规则。\\
+$\Pi$ 类型 $\Pi(x:A).B(x)$ & 一个定义域类型与一个依赖族 & 依值函数类型规则模板。\\
+$\Sigma$ 类型 $\Sigma(x:A).B(x)$ & 一个定义域类型与一个依赖族 & 依赖对引入与拆出规则。\\
+归纳族 & 构造子结论随索引参数变化 & 归纳定义与消去规则模板。\\
+宇宙 & 收纳类型作为项，分层避免自指 & 类型层级与直谓设定说明。\\
+递归形式 & 沿构造结构折回，零步与后继步两分支 & 自然数递归子与结构化递归边界。\\
+一致性强度 & 以空类型可住性衡量，不依赖求值结论 & 一致性与不可住判断口径。\\
+检查模式 & 注解充分时类型检查可判定 & 类型检查与类型推导的方向区分。\\
+多态位置 & 类型变量可被不同基类型实例化 & 多态与依值位置对照。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{4.3cm}p{8.8cm}@{}}
+\caption{类型论发展时段对照}\label{tab:lineG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1901 & 朴素集合概括 & 自指加否定导出 Russell 悖论，动因是消除自指回路。\\
+1908 & 分支类型论 & 类型内再分阶，动因是把直谓定义与被定义总体隔开。\\
+1932–1934 & 无类型 $\lambda$ 演算 & 函数与代换记号形式化，动因是刻画可计算函数。\\
+1935 & Kleene–Rosser 不一致 & 自指在项层重现矛盾，动因暴露无类型系统的自指风险。\\
+1940 & 简单类型化 $\lambda$ 演算 & 给项加类型闸门，动因是在保持函数表达的同时排除发散自指。\\
+1958 & 组合子与蕴涵对应 & 组合子形态与蕴涵蕴涵式同构被整理，动因是梳理证明与项的对应。\\
+1969 & AUTOMATH 与 Howard 手稿 & 证明形式化机器核对与公式即类型并行，动因是让证明可被逐项核对。\\
+1972–1975 & Martin-Löf 直觉类型论 & 由非直谓早期版本退到直谓宇宙分层，动因是排除 Girard 指出的矛盾。\\
+1985–1993 & 构造演算与 Coq 归纳层 & 依值与多态统一，归纳类型进入工具内核，动因是扩大可形式化数学范围。\\
+2005 & 四色定理形式化 & 大型定理全部推理交由工具核对，动因是检验体系工程承载力。\\
+2009–2013 & 同伦类型论与单值公理 & 类型获得同伦几何解释，动因是让相等证明携带结构信息。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章：类型是对一类项使用方式的分类，判断是在上下文中断定的句子，二者由断定符连成 $\Gamma\vdash t:A$。
+  \item 第 2 章：自由变元由上下文与抽象决定；代换遇同名约束先换新鲜名；$\beta$ 归约把抽象作用化为体项代入。
+  \item 第 3 章：变元规则查上下文，抽象规则包出箭头，应用规则沿箭头合成；类型推导自底向上长成判断树。
+  \item 第 4 章：蕴涵对应函数类型，合取对应积类型，析取对应和类型；否定译为指向空类型的函数。
+  \item 第 5 章：$\Pi$ 的输出类型随输入变化，$\Sigma$ 的第二分量归属随第一分量变化；全称归 $\Pi$、存在归 $\Sigma$。
+  \item 第 6 章：归纳类型由构造子封闭生成，递归子按构造分支拆项；自然数消去规则含零步与后继步。
+  \item 第 7 章：系统 T 在简单类型上加入自然数与递归子；强正规化保证所有归约链有限。
+  \item 第 8 章：类型检查给定注解可判定；类型推导在多态依值下可不可判定；一致性等价于空类型不可住。
+  \item 第 9 章：Russell 悖论来自自指加否定回路；分层把自指对象隔到不同层级，断开回路。
+  \item 第 10 章：分支类型论在类型内再分阶；Ramsey 的悖论区分为去掉阶层简化提供了依据。
+  \item 第 11 章：无类型 $\lambda$ 演算以抽象与应用为唯一构造；$\Omega$ 是其内部发散自指项。
+  \item 第 12 章：简单类型论给每个项配类型；可类型化项排除了自作用发散，保持类型不变。
+  \item 第 13 章：Curry–Howard 把证明结构与项结构逐构造成对翻译；箭头对应蕴涵，积对应合取。
+  \item 第 14 章：AUTOMATH 以 de Bruijn 指标与分层记号存放证明；Howard 观察把对应推广到完整证明—程序。
+  \item 第 15 章：直觉类型论用直谓宇宙分层组织依值家族；早期非直谓版本因矛盾退出后形成直谓方案。
+  \item 第 16 章：构造演算把依值类型与多态统一在同一演算内；归纳类型再由工具层补入消去约束。
+  \item 第 17 章：证明助手把定义、引理与定理沉淀为数学库；四色定理形式化是工程承载力的观测例证。
+  \item 第 18 章：HoTT 给类型配同伦解释，$\Pi$ 对应纤维空间、$\Sigma$ 对应纤维丛，路径即相等证明。
+  \item 第 19 章：类型论与证明论共享证明结构与强度关切；与范畴论共享构造与态射的抽象对应。
+  \item 第 20 章：当代系统在工具内核与数学库上积累；未评审方向以观测事实记录，不提前下结论。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献}
+\markboth{附录 I\quad 参考文献}{附录 I\quad 参考文献}
+
+\section{一手原始文献}
+\begin{enumerate}[itemsep=2pt,topsep=3pt,parsep=0pt]
+  \item Church, A. (1940). A Formulation of the Simple Theory of Types. \emph{Journal of Symbolic Logic}, 5(2), 56–68.
+  \item Martin-Löf, P. (1975). An Intuitionistic Theory of Types: Predicative Part. In \emph{Logic Colloquium '73}, North-Holland, 73–118.
+  \item Coquand, T., Huet, G. (1988). The Calculus of Constructions. \emph{Information and Computation}, 76(2/3), 95–120.
+  \item Gonthier, G. (2008). Formal Proof of the Four-Color Theorem. \emph{Notices of the AMS}, 55(11), 1382–1393.
+  \item The Univalent Foundations Program (2013). \emph{Homotopy Type Theory: Univalent Foundations of Mathematics}. Institute for Advanced Study, Princeton.
+\end{enumerate}
+
+\section{综述与参考书章}
+\begin{enumerate}[itemsep=2pt,topsep=3pt,parsep=0pt]
+  \item Sørensen, M. H., Urzyczyn, P. (2006). \emph{Lectures on the Curry–Howard Isomorphism}. Elsevier.
+  \item Hindley, J. R., Seldin, J. P. (2008). \emph{Lambda-Calculus and Combinators: An Introduction}. Cambridge University Press.
+  \item Wadler, P. (2015). Propositions as Types. \emph{Communications of the ACM}, 58(12), 75–84.
+\end{enumerate}
+
+\section{教材与入门读物}
+\begin{enumerate}[itemsep=2pt,topsep=3pt,parsep=0pt]
+  \item Pierce, B. C. (2002). \emph{Types and Programming Languages}. MIT Press.
+  \item Nordström, B., Petersson, K., Smith, J. M. (1990). \emph{Programming in Martin-Löf's Type Theory}. Oxford University Press.
+  \item Thompson, S. (1991). \emph{Type Theory and Functional Programming}. Addison-Wesley.
+\end{enumerate}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.0cm}p{12.3cm}@{}}
+\caption{缩写与符号}\label{tab:symJ}\\
+\toprule
+\theadrow
+\textbf{符号／缩写} & \textbf{含义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{符号／缩写} & \textbf{含义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\lambda$ & 函数抽象记号，拴住参数变元。\\
+$\to$ & 函数类型箭头，连接输入类型与输出类型。\\
+$\beta$ & 抽象作用实参的归约一步，即 $(\lambda x.t)u\to t[x:=u]$。\\
+$\alpha$ & 约束变元换名等价，$\lambda x.t$ 与 $\lambda y.t[x:=y]$ 等价。\\
+$\Pi$ & 依赖函数类型，输出类型随输入变化。\\
+$\Sigma$ & 依赖对类型，第二分量归属随第一分量变化。\\
+$\Gamma$ & 类型上下文，记录各变元的类型假设。\\
+$\vdash$ & 断定符，连接上下文与被断定判断。\\
+$\bot$ & 空类型，无构造子、无可住闭项。\\
+$1$ & 单位类型，唯一项为 $*$。\\
+$\mathbb{N}$ & 自然数归纳类型，构造子为零与后继。\\
+$\times$ & 积类型构造，对应合取。\\
+$+$ & 和类型构造，对应析取。\\
+$\Omega$ & 发散项 $(\lambda x.x\,x)(\lambda x.x\,x)$。\\
+SN & 强正规化缩写，所有归约链有限。\\
+WN & 弱正规化缩写，存在停止归约链。\\
+CH & Curry–Howard 对应缩写。\\
+CoC & 构造演算缩写。\\
+HoTT & 同伦类型论缩写。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\section{案例一：Russell 悖论与类型分层}
+\textbf{时间线。}1901 年由 Russell 构造出自指集合矛盾，1902 年致信 Frege 告知；1903 年著作附录出现分层雏形，1908 年分支类型论发表。
+\textbf{根因。}朴素概括允许一个总体把自身作为成员讨论，否定性自指形成回路，两步推理即导出矛盾。
+\textbf{可迁移教训。}允许自指的总体必须配套分层闸门；把可引用对象按层级隔开，使自指表达式无法落在同一层级内闭合。
+
+\section{案例二：无类型演算的不一致与类型闸门}
+\textbf{时间线。}Church 在 1932–1934 年发表无类型 $\lambda$ 演算；1935 年 Kleene–Rosser 证明其不一致；1940 年 Church 发表简单类型论。
+\textbf{根因。}无类型规则不限制自作用，项层可复制 Russell 式自指回路，发散与矛盾同源。
+\textbf{可迁移教训。}给函数入口加类型约束，先核对输入输出形状再放行；排除自作用发散不必放弃函数式记法本身。
+
+\section{案例三：早期直觉类型论的非直谓矛盾与退避}
+\textbf{时间线。}1972 年 Martin-Löf 提出早期类型论，Girard 指出其非直谓设定导出矛盾；1975 年直谓版本发表，宇宙分层取代自指概括。
+\textbf{根因。}类型可在定义中提及包含自身的总体，非直谓位置把自指带回类型层。
+\textbf{可迁移教训。}涉及总体自指的定义要标明直谓立场；分层宇宙是保留依值表达又切断自指回路的常见工程选择。

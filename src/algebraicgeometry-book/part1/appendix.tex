@@ -1,0 +1,247 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+多项式环 & polynomial ring & 有限个变量上多项式在加法乘法下构成的交换环。\\
+仿射空间 & affine space & 域上全体 $n$ 元坐标点构成的集合 $k^n$。\\
+公共零点集 & zero set & 一族多项式同时取零的点的集合。\\
+代数集 & algebraic set & 由某个多项式理想定义的零点集。\\
+仿射簇 & affine variety & 不可约的仿射代数集，消失理想为素理想。\\
+消失理想 & vanishing ideal & 在给定集合上恒取零的全体多项式构成的理想。\\
+理想 & ideal & 对环乘法封闭的加法子群，元素乘环元仍落其中。\\
+主理想 & principal ideal & 由单个元素生成的理想 $(f)$。\\
+商环 & quotient ring & 环模掉理想后的等价类环 $R/I$。\\
+坐标环 & coordinate ring & 簇上多项式函数构成的环 $k[x]/I(X)$。\\
+环同态 & ring homomorphism & 保持加法乘法与单位元的环之间映射。\\
+整环 & integral domain & 没有非零零除子的交换环。\\
+零除子 & zero divisor & 与另一非零元素乘积为零的非零元素。\\
+根式 & radical & 幂次落入给定理想的元素全体 $\sqrt I$。\\
+根理想 & radical ideal & 与自身根式相等的理想 $I=\sqrt I$。\\
+代数闭域 & algebraically closed field & 每个非常数多项式在域内都有根的域。\\
+素理想 & prime ideal & 满足 $ab\in p\Rightarrow a\in p$ 或 $b\in p$ 的理想。\\
+极大理想 & maximal ideal & 不含于其他真理想的真理想，商环为域。\\
+不可约集 & irreducible set & 不能写成两个真闭子集之并的非空集合。\\
+不可约分支 & irreducible component & 簇的极大不可约闭子集。\\
+准素理想 & primary ideal & 商环零除子皆幂零的理想，根式为素理想。\\
+主分解 & primary decomposition & 理想写成有限个准素理想之交的分解。\\
+维数 & dimension & 簇上严格递增素理想链的最大长度。\\
+诺特环 & Noetherian ring & 理想升链从某项起稳定的环。\\
+射影空间 & projective space & $k^{n+1}\setminus0$ 模标量等价的方向集合。\\
+齐次坐标 & homogeneous coordinates & 射影点的等价类 $(x_0:\cdots:x_n)$。\\
+无穷远超平面 & hyperplane at infinity & 射影空间中 $x_0=0$ 的补集闭超平面。\\
+射影闭合 & projective closure & 仿射对象补到射影空间的闭包。\\
+齐次多项式 & homogeneous polynomial & 各单项式次数相同的多项式。\\
+射影簇 & projective variety & 不可约的射影代数集。\\
+齐次理想 & homogeneous ideal & 由齐次多项式生成的理想。\\
+齐次坐标环 & homogeneous coordinate ring & 射影簇模消失齐次理想的分层环。\\
+平面曲线 & plane curve & $\mathbb{P}^2$ 中一个齐次多项式定义的一维簇。\\
+次数 & degree & 多项式齐次单项式的公共次数。\\
+交点重数 & intersection multiplicity & 局部环商环的 $k$-维数，记录交点挤压次数。\\
+Bézout 定理 & Bézout's theorem & 无公共分支两曲线交点重数和等于次数乘积。\\
+椭圆曲线 & elliptic curve & 带指定原点的光滑一维射影曲线。\\
+判别式 & discriminant & 判别曲线是否光滑的系数组合 $\Delta=-16(4a^3+27b^2)$。\\
+群律 & group law & 椭圆曲线上由弦切法定义的交换加法结构。\\
+弦切法 & chord-and-tangent & 连线取第三交点再反射定义两点相加。\\
+局部化 & localization & 允许指定分母后的环 $S^{-1}R$。\\
+乘法子集 & multiplicative set & 含 $1$ 且对乘法封闭的环子集。\\
+局部环 & local ring & 只有一个极大理想的环。\\
+素谱 & prime spectrum & 环的全体素理想构成的集合 $\operatorname{Spec}R$。\\
+预层 & presheaf & 给每个开集配集合并配限制映射的构造。\\
+层 & sheaf & 满足局部截面唯一拼接公理的预层。\\
+茎 & stalk & 层在一点邻域截面的局部化极限 $\mathcal{F}_P$。\\
+结构层 & structure sheaf & 把开集配为正则函数环的层 $\mathcal{O}_X$。\\
+概形 & scheme & 局部同构于仿射概形的局部环赋标空间。\\
+上同调群 & cohomology group & 记录局部截面拼成整体截面之阻碍的群。\\
+凝聚层 & coherent sheaf & 局部有限生成且局部关系有限的层。\\
+一般点 & generic point & 非极大素理想对应的点，闭包为整条分支。\\
+闭点 & closed point & 对应极大理想的点，类同坐标数值点。\\
+仿射概形 & affine scheme & 素谱配结构层构成的概形。\\
+态射 & morphism & 概形之间由环同态反向诱导的映射。\\
+除子 & divisor & 带零点极点阶数的形式和。\\
+亚纯函数 & meromorphic function & 局部除孤立极点外解析的函数。\\
+代数函数域 & algebraic function field & 基域有理函数域的有限扩张。\\
+消元 & elimination & 从方程组逐级去掉变量得到低维条件。\\
+结式 & resultant & 判别两多项式有无公共根的系数行列式。\\
+有理映射 & rational map & 在稠密开集上由有理函数坐标给出的映射。\\
+双有理等价 & birational equivalence & 函数域同构的两个簇互为双有理等价。\\
+射影直线 & projective line & $\mathbb{P}^1$，仿射直线加一个无穷远点。\\
+无穷远点 & point at infinity & 射影闭合中方向对应的补集点。\\
+商域 & fraction field & 整环模全部非零元局部化得到的域。\\
+正则函数 & regular function & 概形开集上无极点的函数。\\
+除子类群 & divisor class group & 忽略主除子差别后的除子等价类群。\\
+黎曼面 & Riemann surface & 粘合多叶拷贝得到的复解析一维曲面。\\
+亏格 & genus & 黎曼面拓扑洞数，与函数域性质互相决定。\\
+函数域 & function field & 记录簇上全部亚纯函数的域。\\
+升链条件 & ascending chain condition & 理想序列从某项起不再增长的有限性公理。\\
+孤立素理想 & isolated prime & 不被其他分支素理想包含的分解素理想。\\
+嵌入分支 & embedded component & 被其他分支包含、几何不可见的理想成分。\\
+稠密性 & density & 非空开子集闭包等于全簇的性质。\\
+正则映射 & regular morphism & 全簇由多项式坐标给出的映射。\\
+有限生成代数 & finitely generated algebra & 由有限多个元素生成的 $k$-代数。\\
+模空间 & moduli space & 以一类对象同构类为点的几何空间。\\
+上同调 & cohomology & 局部—整体阻碍的系统理论与群。\\
+线丛 & line bundle & 一维纤维构成的层，其截面是齐次函数空间。\\
+截面 & section & 层在某个开集上的局部可用元素。\\
+Calabi–Yau 簇 & Calabi–Yau variety & 典范丛平凡、第一陈类为零的紧 Kähler 簇。\\
+镜像对称 & mirror symmetry & 成对 Calabi–Yau 簇复与辛不变量互换的对应。\\
+五次三维形 & quintic threefold & $\mathbb{P}^4$ 中五次齐次方程定义的三维簇。\\
+几何点 & geometric point & 剩余域嵌入代数闭包后的闭点。\\
+素因子 & prime factor & 分解中不可再分的素理想成分。\\
+退化曲线 & degenerate curve & 判别式为零、出现尖点或结点的曲线。\\
+奇异点 & singular point & 局部环不正则、切线重合或自交的点。\\
+切线 & tangent line & 曲线在一点处与曲线一阶贴合的直线。\\
+重根 & repeated root & 多项式分解中出现次数大于一的根。\\
+二次曲线 & conic & 次数为二的平面射影曲线。\\
+三次曲线 & cubic curve & 次数为三的平面射影曲线。\\
+圆锥曲线 & conic section & 二次齐次方程在射影平面上的曲线。\\
+有理函数 & rational function & 两个多项式相除得到的域元素。\\
+赋值 & valuation & 函数在一点零点或极点的阶数记录。\\
+Zariski 拓扑 & Zariski topology & 以代数集为闭集的簇上拓扑。\\
+仿射平面 & affine plane & 二维仿射空间 $k^2$。\\
+代数曲线 & algebraic curve & 一维代数簇或概形。\\
+纤维 & fiber & 映射在底空间一点上的原像子集。\\
+开子集 & open subset & Zariski 闭集的补集。\\
+闭子集 & closed subset & 由理想定义的代数集。\\
+局部化环 & localized ring & 在素理想处分母取补集得到的局部环。\\
+幂零元 & nilpotent element & 某正整数次幂为零的环元素。\\
+非简约环 & non-reduced ring & 含非零幂零元的商环。\\
+有限域 & finite field & 元素个数有限的域。\\
+基变换 & base change & 把多项式搬到扩域上再讨论零点集。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+零点集 & $V(I)=\{x\in k^n:\ f(x)=0\ \forall f\in I\}$\\
+消失理想 & $I(X)=\{f\in k[x]:\ f|_X=0\}$\\
+商环 & $k[X]=k[x_1,\dots,x_n]/I(X)$\\
+根式 & $\sqrt I=\{r:\ \exists m\ge1,\ r^m\in I\}$\\
+强零点定理 & $I(V(I))=\sqrt I$\\
+弱零点定理 & $V(I)=\varnothing\iff I=(1)$\\
+素谱闭集 & $V(I)=\{p\in\operatorname{Spec}R:\ p\supset I\}$\\
+局部化 & $S^{-1}R=\{r/s:\ r\in R,\ s\in S\}$\\
+局部环 & $R_p=(R\setminus p)^{-1}R$\\
+射影空间 & $\mathbb{P}^n=(k^{n+1}\setminus\{0\})/{\sim}$\\
+齐次化 & $f(x_1,\dots,x_n)\mapsto F(X_0,\dots,X_n)$ 补足次数\\
+交点重数 & $I_P(F,G)=\dim_k\mathcal{O}_{\mathbb{P}^2,P}/(F,G)$\\
+Bézout 等式 & $\sum_{P\in C_1\cap C_2} I_P(C_1,C_2)=mn$\\
+椭圆曲线方程 & $E:\ y^2=x^3+ax+b$\\
+判别式 & $\Delta=-16(4a^3+27b^2)$\\
+倍点斜率 & $\lambda=(3x_1^2+a)/(2y_1)$\\
+两点加法斜率 & $\lambda=(y_2-y_1)/(x_2-x_1)$\\
+和点坐标 & $x_3=\lambda^2-x_1-x_2,\ y_3=\lambda(x_1-x_3)-y_1$\\
+层茎 & $\mathcal{F}_P=\varinjlim_{P\in U}\mathcal{F}(U)$\\
+Čech 一阶上同调 & $\check H^1(\mathfrak{U},\mathcal{F})=$ 上闭链 / 上边界\\
+直线丛截面维数 & $\dim H^0(\mathbb{P}^1,\mathcal{O}(d))=d+1\ (d\ge0)$\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1591 & Viète 发表分析术著作 & 建立字母表示未知量的符号代数基础。\\
+1637 & Descartes 出版《几何学》 & 曲线与代数方程系统绑定，解析几何成型。\\
+1636 & Fermat 写成轨迹引论手稿 & 平行发展坐标关系与极值切线方法。\\
+1779 & Bézout 研究方程结式 & 交点计数与结式理论的早期雏形。\\
+1840 & Sylvester 给出结式行列式 & 公共根判别写成明确行列式。\\
+1851 & Riemann 博士论文论述复变函数 & 黎曼面观念的早期框架。\\
+1857 & Riemann 发表阿贝尔函数论文 & 系统处理曲面上亚纯函数与周期。\\
+1871 & Dedekind 建立数域理想理论 & 素因子分解推广到非唯一分解整数环。\\
+1882 & Dedekind 与 Weber 合作发表函数论 & 用函数域与理想重述黎曼曲面。\\
+1890 & Hilbert 证明基定理 & 多项式环理想有限生成，诺特性闭合。\\
+1893 & Hilbert 发表零点定理论文 & 理想与代数集对应被严格钉死。\\
+1905 & Lasker 证明多项式环主分解 & 理想分解为准素理想之交。\\
+1921 & Noether 发表环中理想论文 & 以升链条件重构交换环理论。\\
+1931 & van der Waerden 出版现代代数 & 环、理想、域记法进入数学共同体。\\
+1946 & Weil 出版代数几何基础 & 在任意域上公理化定义簇与对应。\\
+1949 & Weil 提出有限域点个数猜想 & 点计数与上同调联系成为长期课题。\\
+1955 & Serre 发表凝聚代数层 FAC & 层与上同调进入代数几何。\\
+1956 & Serre 发表 GAGA 论文 & 对照代数层与解析层。\\
+1957 & Calabi 提出典范丛猜想 & Calabi–Yau 几何获得猜想基础。\\
+1960 & EGA 开始分卷出版 & 素谱抬为几何对象，概形语言总装。\\
+1965 & Mumford 出版 GIT 著作 & 群作用商空间与模空间构造框架。\\
+1973 & Deligne 证明 Weil 猜想 & 有限域计数由 étale 上同调严格联系。\\
+1978 & Yau 证明 Calabi 猜想 & 紧 Kähler 情形 Calabi–Yau 几何落地。\\
+1990 & Candelas 等完成镜像计数计算 & 镜像对称数学方向早期标志。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 零点集必须显式解出曲线：多数高维簇写不出参数方程，研究靠理想与环结构。
+  \item 同一多项式在任何数域上解集相同：底域改变零点集，比较前必须说明系数域。
+  \item 方程条数越多约束越强：被已有理想包含的多项式不改变零点集，约束由理想决定。
+  \item 坐标环就是多项式环：坐标环是模消失理想后的商环，独立变量被关系消去。
+  \item 环同构的两簇画在同一嵌入里：环同构允许不同嵌入，位置与外观可不同。
+  \item 理想越大零点集越大：包含方向相反，理想越大约束越强、点集越小。
+  \item $I(V(I))=I$：一般等式是 $I(V(I))=\sqrt I$，只有根理想才回到自身。
+  \item 实无根即代数无解：要在代数闭包中计数，实数无根不代表理想为全环。
+  \item 连通的代数集不可约：两条相交直线连通但可拆成两闭直线之并。
+  \item 主分解每项都对应可见分支：嵌入素理想被包含，几何上不露独立点。
+  \item 维数等于分支条数或交点数：维数是单块内自由度，三条直线之并仍为一维。
+  \item 非齐次方程可定义射影曲线：必须先齐次化，否则缩放代表元改变零点。
+  \item 射影坐标环记录簇上全部函数：它按次数分层，整体正则函数只有常数。
+  \item 无穷远点只是装饰：平行与渐近方向在无穷远相交，漏算交点账不闭合。
+  \item 次数就是弯度或项数：次数是齐次多项式总次数，与弯曲程度无关。
+  \item 任何两曲线交点数都等于次数乘积：有公共分支时定理不适用，先分解分支。
+  \item 椭圆曲线就是椭圆方程：它是光滑三次曲线，名称来自椭圆积分历史沿用。
+  \item 判别式为零仍可按椭圆曲线算群：$\Delta=0$ 曲线奇异，弦切群律失效。
+  \item 素谱每个点都有坐标数值：一般素理想对应整条分支位置，不是数值点。
+  \item 局部化就是求商域：$R_p$ 只允许指定分母，比商域小，保留局部信息。
+\end{enumerate}

@@ -1,0 +1,206 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、CR 可微判别。}输入：复函数 $f=u+iv$ 与区域。做法：先查 $u_x=v_y$、$u_y=-v_x$，再查偏导连续，必要时回到差商定义。边界：偏导不连续时 CR 只是必要条件；退化：孤立点满足 CR 不构成解析。代价：不能用实偏导存在替代复可微。
+
+\noindent\textbf{二、围道积分留数求和。}输入：正向闭曲线 $C$ 与被积函数 $f$。做法：数清 $C$ 内部孤立奇点，逐点读 Laurent 负一次幂系数，求和乘 $2\pi i$。边界：奇点在围道上时积分发散，需绕行小圆弧；内部只能有有限个孤立奇点。代价：留数为零的极点仍需计入检查。
+
+\noindent\textbf{三、收敛半径估计。}输入：幂级数系数 $\{a_n\}$。做法：用 $R=1/\limsup|a_n|^{1/n}$，系数比极限存在时可用比值法。边界：圆周上收敛性逐点判定；$R=0$ 只在中心收敛。代价：半径只反映到最近奇点距离，不衡量光滑程度。
+
+\noindent\textbf{四、实积分围道补全。}输入：无穷区间实积分。做法：解析延拓到复平面，补半平面围道，用留数定理算围道，验证大半圆积分趋于零。边界：Jordan 引理要求衰减抵消弧长增长；极点在实轴上要挖小半圆。代价：弧段估计不满足时，围道等式不能退回实轴积分。
+
+\noindent\textbf{五、单叶系数几何估计。}输入：规范化单叶函数 $f(z)=z+\sum a_nz^n$。做法：由面积定理、畸变定理与 Loewner 链约束系数模长。边界：导数非零必要不充分，单叶性需整体验证；代价：几何估计到单个系数的桥接需要专门不等式。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+收敛半径 & $R=1/\limsup|a_n|^{1/n}$ & 中心到最近奇点距离，部一第 7 章。\\
+留数 & $a_{-1}$ & Laurent 负一次幂系数，部一第 7、8 章。\\
+极点阶数 & $m$（最高负幂次数） & $a_{-m}\ne0$，$n>m$ 时 $a_{-n}=0$。\\
+一阶极点留数 & $\lim_{z\to z_0}(z-z_0)f(z)$ & 分母可导时亦为 $P(z_0)/Q'(z_0)$。\\
+单叶规范化 & $f(0)=0$，$f'(0)=1$ & 去掉平移旋转缩放自由度，部二第 9 章。\\
+Koebe 系数 & $a_n=n$ & 极值函数 $z/(1-z)^2$，部二第 10 章。\\
+Bieberbach 上界 & $|a_n|\le n$ & 1916 提出，1984 定稿获证。\\
+Koebe $1/4$ 定理 & 接球半径 $1/4$ & 单叶像域必含的圆盘半径下界。\\
+指数周期 & $2\pi i$ & $e^{z+2\pi i}=e^z$，部一第 4 章。\\
+ML 不等式界 & $\max_C|f|\cdot L$ & 积分模长上界，$L$ 为弧长。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1797–1799 & 复数几何表示 & Wessel、Argand、Gauss 先后把复数画成平面点，乘法成为缩放旋转。\\
+1814–1825 & Cauchy 积分路线 & 复边界换路进入系统讨论，闭曲线零积分定理成形。\\
+1851 & Riemann 函数论 & CR 方程、共轭调和、共形映射与黎曼面观念提出。\\
+1864–1876 & Weierstrass 级数路线 & 幂级数函数元素与延拓体系成形；不可微反例分层连续与可微。\\
+1879–1897 & Picard 值分布 & 整函数与本性奇点邻域例外值限制，大小定理先后发表。\\
+1882–1884 & Mittag-Leffler 构造 & 指定极点主部拼装亚纯函数，与整函数因子定理对偶。\\
+1907 & Koebe 单叶函数 & 单叶一一映射研究，畸变定理与接球估计给出几何约束。\\
+1916–1923 & Bieberbach 与 Loewner & 系数猜想提出；Loewner 链以参数微分控制系数演化。\\
+1925–1930 & Nevanlinna 值分布 & 例外值细化为计数函数与亏量的精细理论。\\
+1979–1984 & de Branges 证明 & 经复核简化后定稿，$|a_n|\le n$ 全部获证。\\
+2020 年代 & 数值复分析公开工具 & 共形映射与留数计算软件包已部署；新算法精度结论未评审者标注。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+% 注意：本附录必须恰 20 条（20 章各选一题），verify 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：$z=5-12i$ 的模 $\sqrt{25+144}=13$，共轭 $5+12i$，辐角主值 $\arctan(-12/5)$。
+  \item 第 2 章选题：$\lim_{z\to1}(z^2-1)/(z-1)=2$，约去 $z-1$ 时限定 $z\ne1$。
+  \item 第 3 章选题：$u=x^2-y^2$，由 $v_y=u_x=2x$ 积分得 $v=2xy$，$f(z)=z^2$。
+  \item 第 4 章选题：$e^{2+i\pi}=-e^2$，模 $e^2$，辐角 $\pi$；$\Log(2i)=\ln2+i\pi/2$。
+  \item 第 5 章选题：$e^z$ 整函数、圆盘单连通，$\oint_{|z|=1}e^zdz=0$，定理两条件为解析与单连通。
+  \item 第 6 章选题：$\oint_{|z|=1}\cos z/z^2dz$ 对应 $n=1$，$f'(0)=0$，积分 $0$。
+  \item 第 7 章选题：$\cos z/z^2=1/z^2-1/2+z^2/24-\cdots$，可去奇点，留数 $a_{-1}=0$。
+  \item 第 8 章选题：$1/(z^2+1)$ 在 $i$ 处留数 $1/(2i)$，在 $-i$ 处留数 $-1/(2i)$，和为零。
+  \item 第 9 章选题：1799 前后复积分由实定积分换路浮现，路径无关与绕路留痕是待解释现象。
+  \item 第 10 章选题：圆环域非单连通，Cauchy 定理不能直接套用；内边界取顺时针使公共段抵消。
+  \item 第 11 章选题：乘以 $i$ 模不变、辐角增 $\pi/2$；乘法同时含缩放与旋转两步。
+  \item 第 12 章选题：$\sqrt z$ 两个分支两叶，绕原点一周取到另一分支，两周还原；黎曼面分层承接。
+  \item 第 13 章选题：级数路线以函数元素延拓拼接整体函数，与积分路线围道形变对象相同、工具不同。
+  \item 第 14 章选题：Weierstrass 反例由 $b^n$ 上界级数一致收敛保证连续，$ab$ 条件管不可微论证。
+  \item 第 15 章选题：$1/[z(z+1)]=-1/z+1/(z+1)$，极点 $0$ 与 $-1$ 主部分别为两项。
+  \item 第 16 章选题：$e^z$ 例外值为 $0$，$w\ne0$ 时解 $z=\Log w+2\pi ik$。
+  \item 第 17 章选题：Koebe 函数展开 $z+2z^2+3z^3+\cdots$，$a_n=n$，贴住 $|a_n|\le n$ 上界。
+  \item 第 18 章选题：面积定理由像域补集面积非负推出，$|a_2|\le2$ 直接可得，等号由 Koebe 函数达到。
+  \item 第 19 章选题：Bieberbach 节点为 1916 提出、1979 宣布、1984 定稿；证明经 Loewner 链与单调泛函闭合。
+  \item 第 20 章选题：$\sqrt z$ 绕原点一周值由 $1$ 变 $-1$，单连通区域内可选单值分支，单值性定理保证路径无关。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item A.-L. Cauchy, Mémoire sur les intégrales définies entre des limites imaginaires, 1825.
+  \item B. Riemann, Grundlagen für eine allgemeine Theorie der Functionen einer veränderlichen complexen Grösse, Göttingen 博士论文, 1851.
+  \item K. Weierstrass, Mathematische Werke（文集），1894 年起分卷出版，含柏林讲义整理稿。
+  \item L. Bieberbach, Über die Koeffizienten derjenigen Potenzreihen, welche eine schlichte Abbildung des Einheitskreises vermitteln, 1916.
+  \item L. de Branges, A proof of the Bieberbach conjecture, 定稿 1984 年（正式卷期页码待核）。
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item P. Duren, Univalent Functions, Springer, 1983.
+  \item C. Pommerenke, Univalent Functions, Vandenhoeck \& Ruprecht, 1975.
+  \item R. Remmert, Classical Topics in Complex Function Theory, Springer, 1998.
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item L. V. Ahlfors, Complex Analysis, 3rd ed., McGraw-Hill, 1979.
+  \item J. B. Conway, Functions of One Complex Variable, Springer, 1978.
+  \item E. M. Stein, R. Shakarchi, Complex Analysis, Princeton University Press, 2003.
+  \item H. A. Priestley, Introduction to Complex Analysis, 2nd ed., Oxford University Press, 1990.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\C$ & 复数全体，首现部一第 1 章。\\
+$\Re z$ / $\Im z$ & 实部 / 虚部，首现部一第 1 章。\\
+$i$ & 虚单位，$i^2=-1$，首现部一第 1 章。\\
+$\bar z$ & 共轭复数，首现部一第 1 章。\\
+$|z|$ & 模长，首现部一第 1 章。\\
+$\arg z$ / $\Arg z$ & 辐角 / 主辐角，首现部一第 1 章。\\
+$e^z$ & 复指数函数，首现部一第 4 章。\\
+$\Log z$ & 主值对数，首现部一第 4 章。\\
+CR & Cauchy–Riemann 方程，首现部一第 3 章。\\
+$\Delta$ & 拉普拉斯算子，首现部一第 3 章。\\
+$\oint_C$ & 沿闭曲线正向积分，首现部一第 5 章。\\
+$\operatorname{Res}$ & 留数，首现部一第 7 章。\\
+$R$ & 收敛半径，首现部一第 7 章。\\
+$a_n$ & Taylor / Laurent 系数，首现部一第 7 章。\\
+$f'(z)$ & 复导数，首现部一第 3 章。\\
+Loewner 链 & 单叶族参数形变微分方程链，首现部二第 10 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：Cauchy 定理从直观验算到严格条件}
+\begin{itemize}
+  \item 时间线：1814 年 Cauchy 处理复边界定积分；1825 年回忆录给出闭回路积分定理早期形式；1851 年 Riemann 从 CR 方程重述；1900 年前后 Goursat 去掉导数连续假设，定理定名 Cauchy–Goursat。
+  \item 根因：早期证明默认函数光滑、区域无洞，两个隐含前提未写明；单连通条件与解析条件缺一不可。$1/z$ 绕原点积分 $2\pi i$ 暴露了孔洞情形不能套用零积分结论。
+  \item 可迁移教训：定理接受度常取决于隐含前提是否被显式列出；引用早期文献结论时，要区分原始前提与最简前提，不能用后世条件回套当年证明。
+\end{itemize}
+
+\noindent\textbf{案例二：Bieberbach 猜想从提出到 1984 定稿}
+\begin{itemize}
+  \item 时间线：1916 年 Bieberbach 提出 $|a_n|\le n$；$|a_2|\le2$ 由面积定理直接得到；1923 年 Loewner 引入参数形变链证 $|a_3|\le3$；Milin 发展系数泛函单调量；1979 年 de Branges 宣布证明，经复核简化后 1984 年定稿。
+  \item 根因：单叶性是整体约束，难以逐坐标写成不等式；缺口在缺少跨阶统一框架，而非几何直觉不足。证明汇合 Loewner 参数化、Milin 泛函与特殊函数工作三条前期线索。
+  \item 可迁移教训：长悬猜想的突破通常是多代工具储备的汇合；宣布、复核、定稿应分阶段记录，初稿表述不等于最终证明，引用结论以定稿为准。
+\end{itemize}
+
+\noindent\textbf{案例三：$1/z$ 与 $1/z^2$ 的留数对照}
+\begin{itemize}
+  \item 时间线：单位圆上 $\oint dz/z=2\pi i$，$\oint dz/z^2=0$；两者在原点都是奇点，闭积分结果不同。Laurent 展开显示 $1/z$ 含 $a_{-1}=1$，$1/z^2$ 负一次幂系数为零。
+  \item 根因：闭积分非零不取决于「有无奇点」，而取决于留数（负一次幂系数）与原函数是否单值。$1/z^2$ 有单值原函数 $-1/z$，$1/z$ 的原函数是多值对数。
+  \item 可迁移教训：判别积分结果不能只看奇点位置；必须读 Laurent 系数或检查原函数单值性。把「存在奇点」当成「积分非零」的充分条件，是围道计算中常见误判。
+\end{itemize}

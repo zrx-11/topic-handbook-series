@@ -1,0 +1,248 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+参考系 & frame of reference & 记录物体位置与时刻的坐标与时钟系统。\\
+惯性系 & inertial frame & 牛顿第一定律成立、不受外力者保持匀速直线运动的参考系。\\
+伽利略变换 & Galilean transformation & 旧时空观下两惯性系的坐标换算，含公共时间 $t'=t$。\\
+伽利略相对性原理 & Galilean principle of relativity & 力学定律在所有惯性系中形式相同。\\
+以太 & luminiferous aether & 旧设想中传播光的充满全空间的介质。\\
+麦克斯韦方程组 & Maxwell equations & 统一电磁现象并给出真空光速的场方程组。\\
+狭义相对性原理 & principle of special relativity & 一切物理定律在所有惯性系中形式相同。\\
+光速不变原理 & constancy of light speed & 任一惯性系中真空光速恒为 $c$，与光源运动无关。\\
+Lorentz 因子 & Lorentz factor & $\gamma=1/\sqrt{1-v^2/c^2}$，刻画相对论修正强度。\\
+Lorentz 变换 & Lorentz transformation & 满足光速不变的两惯性系时空坐标换算。\\
+固有时 & proper time & 随钟静止的参考系中同地两事件的时间间隔。\\
+时间膨胀 & time dilation & 运动钟在静止系测得的间隔被 $\gamma$ 拉长。\\
+固有长度 & proper length & 物体静止系中测得的沿方向长度。\\
+长度收缩 & length contraction & 运动方向长度在静止系测得为 $L_0/\gamma$。\\
+同时性的相对性 & relativity of simultaneity & 异地同时判断依赖参考系，不存在公共现在。\\
+速度合成 & velocity addition & 相对论速度换算，分母为 $1-uv/c^2$。\\
+事件 & event & 由 $(ct,x,y,z)$ 标记的时空中一点。\\
+世界线 & world line & 质点在时空中经历的一连串事件连成的曲线。\\
+Minkowski 时空 & Minkowski spacetime & 时间与三维空间合并、配反号间隔的四维流形。\\
+Minkowski 图 & Minkowski diagram & 以 $ct$ 与一个空间轴画出世界线与光锥的图。\\
+四维间隔 & spacetime interval & $ds^2=c^2dt^2-dx^2-dy^2-dz^2$，跨系不变。\\
+类时间隔 & timelike interval & $ds^2>0$，存在使两事件同地的参考系。\\
+类空间隔 & spacelike interval & $ds^2<0$，存在使两事件同时的参考系。\\
+类光间隔 & lightlike interval & $ds^2=0$，两事件可由一束光连接。\\
+光锥 & light cone & 以事件为顶点、光线围成的因果分界锥面。\\
+因果性 & causality & 事件间只能通过不超过光速的信号建立因果联系。\\
+四维矢量 & four-vector & 按 Lorentz 规则整体变换的四个分量组成的量。\\
+内积 & inner product & 四维矢量反号求和的不变组合 $A^0B^0-\vec A\cdot\vec B$。\\
+不变量 & invariant & Lorentz 变换后数值不随参考系改变的量。\\
+四维动量 & four-momentum & $p^\mu=(E/c,\vec p)$，能量与动量合并的四维矢量。\\
+静质量 & rest mass & 静止系测得的不变质量，不随速度改变。\\
+质能关系 & mass–energy equivalence & 静质量对应静能 $E=mc^2$。\\
+能量—动量关系 & energy–momentum relation & $E^2=p^2c^2+m^2c^4$，四维动量自内积。\\
+动能 & kinetic energy & 总能量减静能，$K=(\gamma-1)mc^2$。\\
+惯性质量 & inertial mass & 出现在 $F=ma$ 中抵抗加速度的质量。\\
+引力质量 & gravitational mass & 出现在引力定律中感受与产生引力的质量。\\
+等效原理 & equivalence principle & 小区域内引力效应与均匀加速系惯性效应不可区分。\\
+电梯思想实验 & elevator thought experiment & 用封闭舱内失重或压地板判断引力与加速等效的论证。\\
+局部惯性系 & local inertial frame & 跟随自由下落、小范围内消除均匀引力的参考系。\\
+引力红移 & gravitational redshift & 光向高处传播时频率降低，低处钟走得更慢。\\
+潮汐力 & tidal force & 相邻测地线分离造成的横向靠拢、纵向拉开效应。\\
+流形 & manifold & 局部像平直空间、整体可弯曲的几何对象。\\
+度规张量 & metric tensor & 记录邻近事件间隔的对称张量 $g_{\mu\nu}$。\\
+线元 & line element & 度规在坐标微分上写出的二次型 $ds^2=g_{\mu\nu}dx^\mu dx^\nu$。\\
+测地线 & geodesic & 平直直线在弯曲时空的推广，自由下落世界线。\\
+时空曲率 & spacetime curvature & 时间与空间整体弯曲程度，由曲率张量刻画。\\
+曲率张量 & curvature tensor & 描述相邻测地线如何分离的几何张量。\\
+Schwarzschild 解 & Schwarzschild solution & 球对称静态质量外部真空的 Einstein 方程精确解。\\
+真空解 & vacuum solution & 源以外 $T_{\mu\nu}=0$ 区域的场方程解。\\
+Schwarzschild 半径 & Schwarzschild radius & $r_s=2GM/c^2$，视界对应的临界半径。\\
+视界 & event horizon & $r=r_s$ 处因果分界，内部信号不能传到外部。\\
+光线偏折 & light deflection & 星光掠过大质量天体时沿弯曲时空测地线偏折。\\
+近日点进动 & perihelion precession & 椭圆轨道近日点沿轨道方向的缓慢移动。\\
+应力—能量张量 & stress–energy tensor & 收纳能量密度、动量流与应力压强的源项张量。\\
+爱因斯坦张量 & Einstein tensor & $G_{\mu\nu}=R_{\mu\nu}-\tfrac12 Rg_{\mu\nu}$，场方程左侧。\\
+Ricci 张量 & Ricci tensor & 曲率张量缩并得到的二阶曲率张量。\\
+标量曲率 & scalar curvature & 由 Ricci 张量进一步缩并得到的曲率标量 $R$。\\
+引力波 & gravitational wave & 度规扰动以波动形式向外传播并携带能量动量。\\
+应变 & strain & 距离的相对变化 $\Delta L/L$，引力波无量纲强度。\\
+干涉仪 & interferometer & 分光两路再会合、用条纹记录光程差的装置。\\
+以太拖曳说 & aether drag hypothesis & 假定近地以太被地球带动以解释零结果的旧假说。\\
+粘珠论证 & sticky bead argument & 用珠杆摩擦生热说明引力波能做功携能的论证。\\
+伪张量 & pseudotensor & 依赖坐标表述的引力能量量，非不变张量。\\
+辐射反应 & radiation reaction & 源因辐射损失能量而受到的反作用。\\
+四极矩 & quadrupole moment & 描述质量分布非球对称程度的二阶矩，引力辐射最低阶源。\\
+量子引力 & quantum gravity & 研究普朗克尺度时空量子结构与引力量子化的领域。\\
+宇宙学 & cosmology & 把场方程用于整个宇宙、研究膨胀与组分的学科。\\
+号差 & signature & 内积中时间项与空间项的正负符号约定。\\
+坐标 & coordinate & 标记时空点位置的编号，本身不自带距离。\\
+协变 & covariance & 方程在任意坐标变换下形式保持不变的性质。\\
+真空 & vacuum & 源以外无物质分布的区域，$T_{\mu\nu}=0$。\\
+光子 & photon & 零静质量、以光速运动的电磁场量子。\\
+多普勒效应 & Doppler effect & 光源与观测者相对运动造成的频率移动。\\
+光行差 & aberration of starlight & 地球运动使恒星视位置方向发生的季节偏移。\\
+泊松方程 & Poisson equation & 牛顿引力势满足的 $\nabla^2\Phi=4\pi G\rho$。\\
+张量 & tensor & 按坐标变换规则整体变换的多分量几何量。\\
+标量势 & scalar potential & 牛顿引力中描述引力的单分量势函数 $\Phi$。\\
+对称 & symmetry & 度规张量 $g_{\mu\nu}=g_{\nu\mu}$ 的分量互换不变性。\\
+应力 & stress & 应力—能量张量空间分量中的内力作用。\\
+压强 & pressure & 流体各向同性的法向应力，进入 $T_{\mu\nu}$ 源项。\\
+动量 & momentum & 三维动量 $\vec p$，四维动量的空间分量。\\
+能量密度 & energy density & 单位体积能量，对应 $T_{00}$ 分量。\\
+角动量 & angular momentum & 描述转动状态的守恒量，引力辐射同步带走。\\
+并合 & merger & 双致密天体旋近后合为一体的过程。\\
+铃宕 & ringdown & 并合后新天体弛豫振荡、辐射衰减的阶段。\\
+旋近 & inspiral & 双星因辐射损失能量而相互靠近、频率升高的阶段。\\
+数值相对论 & numerical relativity & 用计算机求解强场非线性 Einstein 方程的方法。\\
+暗能量 & dark energy & 驱动宇宙加速膨胀的未知组分，属宇宙学议题。\\
+暗物质 & dark matter & 不发光、由引力效应推断存在的宇宙组分。\\
+普朗克长度 & Planck length & 量子引力尺度，约 $10^{-35}\ \mathrm{m}$ 量级。\\
+协变导数 & covariant derivative & 弯曲时空中保持协变的方向导数。\\
+联络 & connection & 规定邻近方向如何平行移动的几何结构。\\
+平直时空 & flat spacetime & 曲率为零、可取全局惯性坐标的 Minkowski 时空。\\
+弯曲时空 & curved spacetime & 度规随位置变化、曲率非零的时空。\\
+弱场 & weak field & $r_s/r\ll1$、度规接近平直的引力环境。\\
+强场 & strong field & 曲率大、弱场近似失效的致密天体附近环境。\\
+蓝移 & blueshift & 光向低处传播时频率升高的对应现象。\\
+光压 & radiation pressure & 电磁场动量流产生的压强，也是引力源项。\\
+中子星 & neutron star & 超新星核心坍缩形成的致密中子天体。\\
+黑洞 & black hole & 质量被压缩到视界以内、信号不能外泄的天体。\\
+双中子星 & double neutron star & 两颗中子星组成的致密双星系统。\\
+引力透镜 & gravitational lensing & 大质量天体弯曲时空使背景光偏折成像的效应。\\
+原子钟 & atomic clock & 利用原子能级跃迁计时的高精度时钟。\\
+穆斯堡尔效应 & Mössbauer effect & 晶格中无反冲伽马共振吸收，线宽极窄。\\
+脉冲星 & pulsar & 高速自转、周期发射射电脉冲的中子星。\\
+多信使 & multi-messenger & 引力波与电磁波等多种观测手段联合的研究方式。\\
+场方程 & field equation & 曲率张量与应力—能量张量对应的 Einstein 方程。\\
+守恒律 & conservation law & 孤立系统总能量、动量、角动量不生不灭的规律。\\
+弱场近似 & weak-field approximation & 度规偏离平直很小、可线性化的处理框架。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+真空光速 & $c\approx 2.998\times10^8\ \mathrm{m/s}$。\\
+Lorentz 因子 & $\gamma=1/\sqrt{1-v^2/c^2}$；$v=0.8c$ 时 $\gamma=5/3$。\\
+Lorentz 变换 & $x'=\gamma(x-vt)$，$t'=\gamma(t-vx/c^2)$。\\
+时间膨胀 & $\Delta t=\gamma\Delta\tau$。\\
+长度收缩 & $L=L_0/\gamma$。\\
+速度合成 & $u'=(u-v)/(1-uv/c^2)$。\\
+四维间隔 & $ds^2=c^2dt^2-dx^2-dy^2-dz^2$。\\
+四维位置矢量 & $x^\mu=(ct,x,y,z)$。\\
+四维动量 & $p^\mu=(E/c,\vec p)$。\\
+动量与能量 & $\vec p=\gamma m\vec v$，$E=\gamma mc^2$。\\
+能量—动量关系 & $E^2=p^2c^2+m^2c^4$；零质量 $E=pc$。\\
+质能关系 & $E=mc^2$，动能 $K=(\gamma-1)mc^2$。\\
+引力红移（弱场） & $\Delta\nu/\nu\approx gh/c^2$。\\
+Schwarzschild 半径 & $r_s=2GM/c^2$。\\
+Schwarzschild 度规 & $ds^2=(1-r_s/r)c^2dt^2-dr^2/(1-r_s/r)-r^2d\Omega^2$。\\
+掠日光线偏折 & $\delta\phi=4GM/(c^2R_\odot)\approx1.75''$。\\
+场方程 & $R_{\mu\nu}-\tfrac12 Rg_{\mu\nu}=8\pi G T_{\mu\nu}/c^4$。\\
+真空场方程 & $T_{\mu\nu}=0\Rightarrow R_{\mu\nu}=0$。\\
+引力波应变 & $h\sim(2G/c^4)\ddot Q/r$。\\
+四极辐射功率 & $P\sim G\langle\dddot Q^2\rangle/(5c^5)$。\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{相对论大事年表}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1687 & Newton 发表《自然哲学的数学原理》 & 建立万有引力与绝对时空观，长期作为引力框架。\\
+1865 & Maxwell 建立电磁场方程组 & 给出真空光速，引出光与以太关系问题。\\
+1887 & Michelson 与 Morley 完成干涉仪实验 & 未测到预期以太风，成为狭义相对论背景。\\
+1904 & Lorentz 给出变换式 & 形式接近 Lorentz 变换，但保留以太优越系。\\
+1905 & Einstein 发表《论动体的电动力学》 & 建立狭义相对论，提出两条公设与同时性定义。\\
+1905 & Einstein 提出质能关系短文 & 给出 $E=mc^2$ 的早期形式。\\
+1907 & Einstein 综述论文提出等效原理 & 首次把加速系与引力局域等效。\\
+1908 & Minkowski 作《空间与时间》演讲 & 把时间空间合并为四维流形与不变间隔。\\
+1911 & Einstein 发表引力对光传播的影响 & 预言引力红移与早期光线偏折。\\
+1913 & Einstein 与 Grossmann 发表 Entwurf 纲领 & 引入度规与张量，但协变性受限。\\
+1915 & Einstein 定稿场方程 & 广义协变方程连接曲率与应力—能量张量。\\
+1916 & Schwarzschild 给出球对称真空解 & 场方程第一个精确解，支撑经典检验。\\
+1919 & 日食远征队测得掠日偏折 & 观测支持 $1.75''$ 全值，相对论获天文验证。\\
+1925 & Hubble 公布星系距离与红移关系 & 宇宙膨胀观测开端，属宇宙学议题。\\
+1955 & Einstein 去世 & 晚年统一场论尝试未获成功。\\
+1958 & Mössbauer 发现无反冲伽马共振 & 为地面引力红移实验提供窄线工具。\\
+1959 & Pound 与 Rebka 完成塔内红移测量 & 首次精密地面验证引力红移。\\
+1960 & Bondi 发表引力辐射模型 & 支持孤立系统向外携能，澄清引力波争议。\\
+1964 & 引力波能量与辐射解讨论集中 & 坐标波与物理波的区分逐步明确。\\
+1974 & Hulse 与 Taylor 发现双脉冲星 & 轨道衰减成为引力波首个间接证据。\\
+1993 & Hulse 与 Taylor 获诺贝尔物理学奖 & 表彰双脉冲星对引力物理的贡献。\\
+2015 & LIGO 记录 GW150914 & 首次直接探测到双黑洞并合引力波波形。\\
+2017 & GW170817 伴随电磁对应体 & 开启引力波多信使观测，诺奖授予 Weiss、Barish、Thorne。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「光速不变是说光在任何介质里都走 $c$」：原理限定真空光速，介质中相速度低于 $c$。
+  \item 「相对性原理允许任意参考系定律随便写」：平权只在惯性系之间，加速系不与惯性系混同。
+  \item 「Michelson–Morley 直接证明以太不存在」：它测不到以太风，否定以太是相对论框架建立后的结论。
+  \item 「运动的钟真的走慢、内部出了毛病」：膨胀是跨系测量效应，钟在自身静止系节律不变。
+  \item 「长度收缩是物体被压力压扁」：收缩来自同时测量方式与时空结构，不是机械压缩。
+  \item 「两钟互相看对方慢，说明相对论自相矛盾」：双向慢是各系测量结果，同地比较需折返打破对称。
+  \item 「四维时空就是三维空间加一条时间轴的欧氏空间」：内积反号，存在光锥与类时类空之分。
+  \item 「类空事件也能有因果联系，只是走捷径」：类空区域在光锥外，不超光速信号无法连接。
+  \item 「不变量就是不随时间变化的量」：不变量指跨 Lorentz 系不变，不指物理量自身恒定。
+  \item 「$E=mc^2$ 说明质量凭空变成能量」：守恒的是含静能的总能量，静质量差折算为动能辐射。
+  \item 「物体越接近光速质量变得越大」：静质量不变，速度效应由 $\gamma$ 进入动量与能量。
+  \item 「光子没有质量所以没有动量」：零静质量粒子满足 $E=pc$，动量由能量携带。
+  \item 「等效原理说明引力就是加速度、可以整体消掉」：等效是局域均匀场，潮汐梯度无法消除。
+  \item 「失重的宇航员说明太空里没有引力」：轨道失重是自由下落，引力维持轨道。
+  \item 「引力红移就是光源运动造成的多普勒效应」：红移来自引力势位置，相对静止时也发生。
+  \item 「弯曲时空就是橡皮膜被重物压凹」：膜比喻依赖外部重力，广义相对论弯曲的是时空整体。
+  \item 「测地线就是空间里最短的线」：类时测地线使固有时取极值，类空曲线才谈最短距离。
+  \item 「太阳是黑洞，因为它有 Schwarzschild 半径」：$r_s$ 是临界尺度，质量须压缩到 $r<r_s$ 才成视界。
+  \item 「场方程右侧只有质量，能量压强不算源」：源项是完整应力—能量张量，压强动量流都贡献引力。
+  \item 「引力波像声波在介质里推着物体走」：波是度规扰动，物体在原位附近经历正交方向微小形变。
+\end{enumerate}

@@ -1,0 +1,23 @@
+{
+  "slug": "astrophysics-book",
+  "title": "天体物理",
+  "subtitle": "一部关于辐射、恒星结构与宇宙距离的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "用物理读天体的光：辐射与谱线、恒星结构与演化、致密天体与吸积、星系与宇宙学距离阶梯。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "天体物理",
+  "sub": "辐射、恒星结构与宇宙距离",
+  "order": 112,
+  "boundary": {
+    "with": [
+      "相对论",
+      "热力学与统计物理"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

@@ -1,0 +1,75 @@
+% @part1 @ch02  《范畴论》第 2 章
+\chapter{函子：结构之间的映射}
+\markboth{第 2 章\quad 函子：结构之间的映射}{第 2 章\quad 函子：结构之间的映射}
+
+第 1 章把结构本身拆成对象与箭头。要比较两个范畴，需要一种把对象与箭头同时搬过去的映射，这就是函子。函子比范畴之间的普通对应严格：它不仅规定对象映到哪里，还规定每条箭头映到哪里，并必须保持复合与单位。这一章分清共变与反变两类函子，讨论 Hom 函子的方向，以及忠实、完全两条粗细标准；代价是函子丢掉了同构之间的细节选择，收益是结构保持条件可以写成两条等式。
+
+\section{函子定义与结构保持}
+
+\textbf{函子}（functor）\(F:\mathcal{C}\to\mathcal{D}\) 由两部分组成：对象映射 \(F:\operatorname{Ob}(\mathcal{C})\to\operatorname{Ob}(\mathcal{D})\)，以及对每对对象 \(A,B\) 的态射映射 \(F_{A,B}:\operatorname{Hom}_{\mathcal{C}}(A,B)\to\operatorname{Hom}_{\mathcal{D}}(FA,FB)\)。它必须满足两条保持规则：保复合，即对可复合的 \(f,g\) 有 \(F(g\circ f)=F(g)\circ F(f)\)；保单位，即 \(F(\mathrm{id}_A)=\mathrm{id}_{FA}\)。两条规则缺一不可，只保对象不保箭头的对应不是函子。
+
+函子把范畴内部的箭头结构整体搬运。若 \(f:A\to B\) 在 \(\mathcal{C}\) 中是同构，逆为 \(g:B\to A\)，则 \(F(g)\circ F(f)=F(\mathrm{id}_A)=\mathrm{id}_{FA}\)，另一头同理，故 \(F(f)\) 也是同构。同构是函子必然保持的性质；单态射、满态射一类性质则不被一般函子自动保持，后文相应章节会区分哪些结构由函子忠实携带。
+
+函子可以复合。对 \(F:\mathcal{C}\to\mathcal{D}\)、\(G:\mathcal{D}\to\mathcal{E}\)，复合 \(G\circ F\) 在对象与态射两层分别复合；保复合与保单位沿复合传递。恒等函子 \(\mathrm{id}_{\mathcal{C}}\) 把每个对象与每条箭头留在原处。至此范畴与函子合起来本身构成一个范畴：对象是范畴，箭头是函子，这一观察把「范畴论研究范畴」的说法落到了定义上。
+
+\section{共变函子、反变函子与 Hom 函子}
+
+\textbf{共变函子}（covariant functor）是方向与通常约定一致的函子，复合顺序保持不变。\textbf{反变函子}（contravariant functor）\(F:\mathcal{C}\to\mathcal{D}\) 等价于一个共变函子 \(\mathcal{C}^{\mathrm{op}}\to\mathcal{D}\)；它把 \(f:A\to B\) 映为 \(F(f):FB\to FA\)，复合等式为 \(F(g\circ f)=F(f)\circ F(g)\)。反变不是书写错误，而是方向在搬运时整体翻转。
+
+最重要的例子是 \textbf{Hom 函子}（Hom functor）。固定范畴 \(\mathcal{C}\) 中一个对象 \(A\)，定义共变函子 \(\operatorname{Hom}(A,-):\mathcal{C}\to\mathbf{Set}\)：对象 \(B\) 映为态射集 \(\operatorname{Hom}(A,B)\)；对 \(f:B\to B'\)，映射把 \(h:A\to B\) 送向 \(f\circ h:A\to B'\)。反向地，\(\operatorname{Hom}(-,A):\mathcal{C}^{\mathrm{op}}\to\mathbf{Set}\)：对象 \(B\) 映为 \(\operatorname{Hom}(B,A)\)；对 \(f:B\to B'\)，预复合把 \(k:B'\to A\) 送向 \(k\circ f:B\to A\)。
+
+幂集函子给出另一个标准例子。\(\mathcal{P}:\mathbf{Set}\to\mathbf{Set}\) 把集合 \(X\) 映为其子集全体；对函数 \(f:X\to Y\)，直接像映射把 \(S\subseteq X\) 送向 \(f(S)\subseteq Y\)，是共变函子；反向地，原像映射把 \(T\subseteq Y\) 送向 \(f^{-1}(T)\subseteq X\)，是反变函子。同一构造的两个方向，分别对应共变与反变两种搬运方式。
+
+\section{忠实、完全与嵌入}
+
+按态射映射的粗细，函子分几类。\textbf{忠实函子}（faithful functor）要求每个 \(F_{A,B}\) 是单射：同一个 Hom 集内不同的箭头，映过去仍然不同。\textbf{完全函子}（full functor）要求每个 \(F_{A,B}\) 是满射：\(\operatorname{Hom}_{\mathcal{D}}(FA,FB)\) 中的每条箭头都来自 \(\mathcal{C}\) 中的某条箭头。同时忠实且完全的函子称为\textbf{嵌入函子}（fully faithful functor）。
+
+这两条标准作用在态射层，不直接等价于对象层的覆盖。一个函子可以忠实但不完全：\(\mathbf{Grp}\to\mathbf{Set}\) 的遗忘函子就是忠实的，群同态作为函数互不相同，但两个群的底层集合之间并非每个函数都是同态，故不完全。反过来，完全函子未必覆盖全部对象；对象是否被本质覆盖，属于范畴等价问题，后文相应章节单独处理。
+
+\textbf{遗忘函子}（forgetful functor）\(U:\mathbf{Grp}\to\mathbf{Set}\) 把群映为它的底层集合，把群同态映为底层函数。它忠实：两个群同态作为函数不同，则不是同一个同态；它不完全：集合之间的任意函数未必保持乘法。与遗忘函子配对的是\textbf{自由函子}（free functor）\(F:\mathbf{Set}\to\mathbf{Grp}\)：集合 \(X\) 映为以 \(X\) 为生成元的自由群，函数映为生成元诱导的同态。两者的配对关系是后文相应章节伴随函子的标准例子。
+
+\begin{keypoint}
+\kp{函子是对象与箭头同时搬运、且保复合保单位的映射}
+\textbf{两条保持规则}：保复合 \(F(g\circ f)=F(g)\circ F(f)\)，保单位 \(F(\mathrm{id}_A)=\mathrm{id}_{FA}\)。
+\textbf{反变即反范畴上的共变}：箭头方向整体翻转，复合等式相应改为 \(F(g\circ f)=F(f)\circ F(g)\)。
+\textbf{Hom 函子分两侧}：\(\operatorname{Hom}(A,-)\) 共变，\(\operatorname{Hom}(-,A)\) 反变，取值都在 \(\mathbf{Set}\)。
+\textbf{忠实看单射、完全看满射}：二者作用在 Hom 映射上，与对象层是否覆盖是不同问题。
+\textbf{遗忘与自由成对出现}：遗忘函子取底层结构，自由函子加生成元与关系，后文相应章节以伴随统一表述。
+\textbf{函子必然保持同构}：可逆箭头映过去仍可逆；单态射、满态射一般不被自动保持。
+\end{keypoint}
+
+\section{算例：两个有限偏序范畴之间的函子}
+
+取偏序范畴 \(P\)，对象为 \(0,1\)，次序 \(0\le1\)；取偏序范畴 \(Q\)，对象为 \(a,b\)，次序 \(a\le b\)。定义函子 \(F:P\to Q\)：\(F(0)=a\)、\(F(1)=b\)；唯一非平凡箭头 \(0\to1\) 映为 \(a\to b\)。核验保复合：\(0\to1\) 与各自单位可复合出的箭头只有 \(0\to1\)，映过去仍是 \(a\to b\)；保单位：两个单位态射分别映为 \(\mathrm{id}_a\)、\(\mathrm{id}_b\)。
+
+口径写明：\(P,Q\) 各为两个对象、三条态射（两个单位加一条次序箭头）；\(F\) 在 Hom 层上，\(\operatorname{Hom}_P(0,1)\) 到 \(\operatorname{Hom}_Q(a,b)\) 是一对一，故 \(F\) 忠实；两个 Hom 集都只有一条箭头，映射也是满射，故 \(F\) 完全，即嵌入函子。
+
+再看一个不完全的对应。取函子 \(G:P\to Q\)：\(G(0)=a\)、\(G(1)=a\)，非平凡箭头 \(0\to1\) 映为 \(\mathrm{id}_a\)。保复合成立：复合后仍是 \(0\to1\)，映为 \(\mathrm{id}_a\circ\mathrm{id}_a=\mathrm{id}_a\)；保单位也成立。但 \(G\) 把可比较的两点压成同一点，结构信息量下降。这个例子说明：函子允许对象合并，结构保持规则约束的是箭头搬运，不要求对象一一对应。
+
+\section{深入：函子的退化、边界与代价}
+
+函子可以压掉结构。把任一范畴映到单对象幺半群范畴，对象全部送向唯一对象，箭头全部送向单位态射，这仍是一个函子：保复合与保单位都平凡成立。这类常值函子说明函子定义本身不排除退化；是否有信息量，要看忠实性与对象覆盖程度。
+
+反变函子的复合方向容易算错。两个反变函子 \(F:\mathcal{C}\to\mathcal{D}\)、\(G:\mathcal{D}\to\mathcal{E}\) 复合后是共变函子：两次方向翻转抵消。写成 \(\mathcal{C}^{\mathrm{op}}\to\mathcal{D}\) 与 \(\mathcal{D}^{\mathrm{op}}\to\mathcal{E}\) 之后，方向检查就回到普通共变复合，不必单独记忆反变复合律。
+
+函子的代价是粒度粗。同一个函子不记录箭头被搬运时的选择细节，也不保证子结构被识别；判断范畴之间的等价，单看函子是否存在不够，还要看本质满与完全忠实，后文相应章节展开。此外，Hom 函子取值于 \(\mathbf{Set}\) 要求范畴局部小；非局部小的范畴上，Hom 对象不一定是集合，函子取值范畴要相应放宽。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「函子就是范畴之间的一个函数」。}函数只对应对象层；函子还必须给每条箭头的去向，并满足保复合、保单位两条等式。只规定对象映射、不规定态射映射，谈不上函子。
+
+\noindent\textbf{二、「完全函子就是把对象映满的函子」。}完全指 Hom 映射满射，是态射层性质；对象是否被覆盖称为本质满，是后文相应章节范畴等价中的另一条条件。两条性质可以分别成立、分别缺失。
+
+\noindent\textbf{三、「反变函子是复合方向写反了的共变函子」。}反变是合法结构，等价于反范畴上的共变函子，等式 \(F(g\circ f)=F(f)\circ F(g)\) 自洽。\(\operatorname{Hom}(-,A)\) 与幂集原像都是标准反变函子，方向翻转有明确数学内容。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出从 \(\mathbf{Grp}\) 到 \(\mathbf{Set}\) 的遗忘函子在对象层与态射层的作用，并说明它为什么忠实。提示：群同态作为函数互不相同。
+  \item 定义幂集函子的直接像与原像两个版本，分别指出哪个共变、哪个反变，并写出复合等式。提示：直接像随 \(f\) 同向，原像反向。
+  \item 给定 \(F:\mathcal{C}\to\mathcal{D}\) 把对象 \(A,B\) 映到同一对象，判断 \(F\) 是否可能忠实，并说明约束在哪一层。提示：忠实只看 Hom 映射是否单射。
+  \item 验证两个反变函子复合后是共变函子，写出复合时箭头方向两次翻转的过程。提示：先写成反范畴上的共变函子再复合。
+  \item 说明同构态射为何被任意函子保持：从逆箭头的复合等式出发推导 \(F(f)\) 的逆。提示：用 \(g\circ f=\mathrm{id}_A\) 与 \(F\) 的保复合规则。
+\end{enumerate}
+
+\needspace{15\baselineskip}

@@ -1,0 +1,16 @@
+{
+  "slug": "complexanalysis-book",
+  "title": "复分析",
+  "subtitle": "一部关于解析函数、留数与共形映射的手册",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 103,
+    "bookmarks": 209,
+    "cjk_chars": 55363
+  },
+  "src_hash": "0dfb146006ba43c666e9d764c9f0a8f074b449528f604676fd3812c3fc0b3831"
+}

@@ -1,0 +1,252 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+连续映射 & continuous map & 开集的原像仍为开集的映射，是同伦形变允许的最弱连续性。\\
+同胚 & homeomorphism & 双向连续的一一对应及其逆，保持全部局部与整体结构。\\
+同伦 & homotopy & 两个连续映射之间的连续形变 $H:X\times[0,1]\to Y$，两端分别为原映射。\\
+道路 & path & 以 $[0,1]$ 为参数域的连续映射 $\gamma:[0,1]\to X$，有起点与终点。\\
+道路同伦 & path homotopy & 形变过程中两端点始终钉住不动的同伦，给出道路的等价类。\\
+形变收缩 & deformation retract & 空间连续收进一个子空间，且收缩与包含的复合同伦于恒等映射。\\
+同伦型 & homotopy type & 两空间之间存在一对互相同伦于恒等的映射所确定的等价类别。\\
+可缩空间 & contractible space & 同伦等价于单点的空间，等价地说恒等映射同伦于常值映射。\\
+基点 & basepoint & 空间中被特别标出的点 $x_0$，带基点的映射与同伦要求钉住该点。\\
+环路 & loop & 起点与终点重合于基点的道路，是基本群的元素候选。\\
+环路乘法 & loop multiplication & 两条环路先后首尾相接得到一条新环路，给出群的二元运算。\\
+逆元 & inverse element & 群中沿原环路反向走一遍的环路同伦类，与原元素相乘为单位元。\\
+基本群 & fundamental group & 以基点为起点的环路同伦类在乘法与逆元下构成的群 $\pi_1(X,x_0)$。\\
+指数映射 & exponential map & 实数轴到圆周的覆盖映射 $\exp(t)=e^{2\pi it}$，用于读出圆周缠绕数。\\
+提升 & lifting & 由覆叠空间上的原像点出发，把底空间的道路或同伦抬到覆叠空间。\\
+缠绕数 & winding number & 圆周映射绕圆周转过的代数圈数，即 $\pi_1(S^1)\cong\mathbb{Z}$ 的整数标签。\\
+单连通 & simply connected & 基本群平凡的道路连通空间，任何环路都可在空间内部缩成一点。\\
+覆叠映射 & covering map & 局部上一层一层复制底空间的映射，每个点有邻域被均匀抬成若干片。\\
+局部平凡化邻域 & local trivializing neighborhood & 覆叠上映射形如平凡乘积 $U\times F$ 的邻域，提升分段在此切片上进行。\\
+覆叠空间 & covering space & 带覆叠映射到原空间的空间，纤维为离散点集，任一路道可唯一提升。\\
+底空间 & base space & 覆叠映射所指向的原空间，与全空间、纤维三层结构中的底层。\\
+道路提升 & path lifting & 给定覆叠起点，底空间道路在覆叠空间上存在且唯一的提升道路。\\
+提升引理 & lifting lemma & 道路提升存在唯一性的陈述，是覆叠空间计算基本群的基本工具。\\
+同伦提升引理 & homotopy lifting lemma & 不只是道路，底空间上的同伦形变也可在覆叠空间上被整体抬升。\\
+覆叠变换 & deck transformation & 覆叠空间上保持投影、把纤维映到纤维的自同胚。\\
+覆叠变换群 & deck transformation group & 全体覆叠变换在复合下构成的群，对应基本群的子群结构。\\
+通用覆叠 & universal cover & 单连通的覆叠空间，是所有覆叠中覆盖层数最大的标准对象。\\
+自由积 & free product & 两个群不加入跨群关系地并排生成的群，圆束基本群即两个自由群之积。\\
+混合自由积 & amalgamated free product & 沿公共子群把两个群粘合起来的自由积，对应 van Kampen 的合并结果。\\
+群表示 & group presentation & 用生成元与关系清单写出的群，基本群常以生成元—关系形式登记。\\
+生成元 & generator & 群中可表出全部元素的一组基本元素，环路回路是其几何来源。\\
+圆束 & wedge of circles & 若干圆周在一点处捏合得到的空间，基本群为相应个数生成元的自由群。\\
+环面 & torus & $T^2=S^1\times S^1$，两条独立回路生成一维同调，整体定向面生成二维同调。\\
+实射影平面 & real projective plane & 圆盘边界对径点粘合所得不可定向闭曲面，含二阶一维挠元。\\
+单纯形 & simplex & 顶点个数确定的标准单形，是剖分空间、登记链组合的基本组合块。\\
+定向 & orientation & 单纯形顶点次序所确定的正负方向，边缘算子按面定向带符号计数。\\
+单纯复形 & simplicial complex & 一组单纯形满足任意面仍在组内的组合对象，同调计算先在此剖分上进行。\\
+链群 & chain group & 各维单纯形整系数组合构成的自由阿贝尔群 $C_n$。\\
+边缘算子 & boundary operator & 把 $n$ 维链映到 $(n-1)$ 维面链并按定向带符号的同态 $\partial_n$。\\
+链复形 & chain complex & 一串链群配边缘算子且满足 $\partial_{n-1}\partial_n=0$ 的组合对象。\\
+闭链 & cycle & 边缘为零的链，即边缘算子的核中元素，是同调类的候选。\\
+边缘链 & boundary chain & 高维链的边缘所成链，即边缘算子的像，在同调中被模掉。\\
+同调群 & homology group & 闭链模边缘链所得商群 $H_n=Z_n/B_n$，记录各维的洞。\\
+同调类 & homology class & 相差一个边缘链的闭链所属于的等价类，是同调群的元素。\\
+挠元 & torsion element & 同调群中有限阶的元素，射影平面 $H_1\cong\mathbb{Z}/2\mathbb{Z}$ 即二阶挠元。\\
+Betti 数 & Betti number & 各维同调群自由部分的秩，$b_n=\operatorname{rank}H_n$。\\
+三角剖分 & triangulation & 把空间切成单纯形并登记相接关系的组合剖分，同调与计数在此进行。\\
+Euler 特征 & Euler characteristic & 各维单纯形个数交错相加的数量不变量，二维即 $V-E+F$。\\
+可加性 & additivity & 大空间的特征量按分解块叠加、交集处重复部分被扣除的核算规则。\\
+上链群 & cochain group & 链群上的整系数线性泛函构成的群 $C^n=\operatorname{Hom}(C_n,\mathbb{Z})$。\\
+上边缘算子 & coboundary operator & 由边缘算子对偶诱导的上链同态 $\delta$，方向比边缘高一维。\\
+上同调群 & cohomology group & 上闭链模上边缘所得商群，连续映射在其上诱导反方向同态。\\
+泛系数定理 & universal coefficient theorem & 连接同调与上同调的对照定理：自由部分互为对偶，挠元经 $\operatorname{Ext}$ 转写。\\
+杯积 & cup product & 把两个上类相乘得到高一维上类的乘法 $\smile$，满足分级交换。\\
+上同调环 & cohomology ring & 各维上同调群配上杯积乘法拼成的环，环面环由两个一维生成元决定。\\
+函子 & functor & 对象对应对象、态射对应态射并保持复合与单位的对应规则。\\
+协变函子 & covariant functor & 态射方向保持不变的函子，同调群在连续映射下沿原方向诱导。\\
+反变函子 & contravariant functor & 态射方向反转的函子，上同调群在映射下由靶空间拉回源空间。\\
+相对同调 & relative homology & 对子空间对 $(X,A)$ 定义的同调群，串在长正合序列中。\\
+长正合序列 & long exact sequence & 子空间、全空间与相对同调依次相连的一整条正合同态序列。\\
+正合 & exact & 序列中每一处的像等于下一处的核，是正合序列的代数条件。\\
+Brouwer 不动点定理 & Brouwer fixed-point theorem & 实心圆盘到自身的连续映射必有不动点，由反证引出回缩再以同调矛盾否定。\\
+Lefschetz 数 & Lefschetz number & 同调映射迹的交错和 $L(f)=\sum(-1)^i\operatorname{tr}f_*$，非零时映射有不动点。\\
+同伦群 & homotopy group & 以 $n$ 维球面映射为元素的同伦类群 $\pi_n(X,x_0)$，基本群是其一阶情形。\\
+映射度 & mapping degree & 最高维同调上诱导同态所乘的整数，记录覆盖靶闭链的代数次数。\\
+Hopf 纤维化 & Hopf fibration & Hopf 映射 $h:S^3\to S^2$，纤维为大圆，给出 $\pi_3(S^2)\cong\mathbb{Z}$ 的生成元。\\
+Hurewicz 定理 & Hurewicz theorem & 在低维全连通前提下，首个非零同伦群同构于首个非零同调群的对应定理。\\
+同伦不变性 & homotopy invariance & 同伦等价的空间给出同构的同调与上同调，不变量属于空间同伦型。\\
+边缘公理 & boundary axiom & Eilenberg–Steenrod 公理中对子空间边缘同态的约束条款。\\
+正合性 & exactness & 公理体系要求的长正合序列性质，保证相邻对象之间可换算。\\
+归一化 & normalization & 单点空间 $H_0(*)\cong\mathbb{Z}$、其余维为零的公理条款。\\
+纤维丛 & fibration & 全空间、底空间、纤维加投影构成、局部平凡化的三层结构。\\
+谱序列 & spectral sequence & 逐页取核像、分层展开纤维丛或分解结构同调的表格化计算装置。\\
+稳定同伦 & stable homotopy & 维数反复升高后趋于稳定、不再变化的同伦结构与对应范畴。\\
+向量丛 & vector bundle & 局部平凡的线性纤维族，纤维为向量空间，由分类空间上的映射分类。\\
+Grothendieck 群 & Grothendieck group & 把向量丛稳定等价类配上直和与形式逆元组织成的群。\\
+广义上同调 & generalized cohomology & 放松普通最高维边缘限制、保留同伦与正合等条款的上同调式理论。\\
+Whitehead 映射 & Whitehead product & 记录高阶同伦群元素之间交叉缠绕的乘法运算，属于同伦论工具。\\
+持续同调 & persistent homology & 随距离阈值逐步加细复形、追踪各维同调类出生与消亡的同调方法。\\
+条形码 & barcode & 把持久区间逐条画出的表示方式，区间长度对应数据结构的稳定程度。\\
+道路连通 & path-connected & 任意两点之间都有一条道路相连的性质，$H_0$ 按连通分支计数。\\
+子空间 & subspace & 含在原空间内、带诱导拓扑的部分空间，形变收缩的目标即子空间。\\
+拓扑空间 & topological space & 以开集规则定义的一般空间对象，连续映射在开集原像条件下给出。\\
+商群 & quotient group & 群模去正规子群所得群，同调群即闭链模边缘链的商群构造。\\
+系数群 & coefficient group & 计算同调时链组合所取的系数阿贝尔群，整系数与有理系数给出不同挠部分。\\
+交换图 & commutative diagram & 各组群与同态构成的图，任一路径复合结果一致，是自然性的图示。\\
+张量积 & tensor product & 把挠元抹掉的代数运算，$\mathbb{Z}/2\mathbb{Z}\otimes\mathbb{Q}=0$。\\
+悬挂 & suspension & 把 $\pi_k(S^n)$ 映到 $\pi_{k+1}(S^{n+1})$ 的稳定同伦工具构造。\\
+点云 & point cloud & 由数据点构成的离散集合，按距离阈值张成单纯复形后进入持续同调。\\
+距离阈值 & distance threshold & 判定两点是否配对成边的距离上限，随阈值变化逐步加细复形。\\
+亏格 & genus & 可定向闭曲面的环柄个数，$\chi=2-2g$，是曲面分类参数。\\
+可定向 & orientable & 存在整体定向二维闭壳的曲面，整系数 $H_2\cong\mathbb{Z}$。\\
+不可定向 & non-orientable & 不存在整体定向闭壳的曲面，射影平面是其最简样本，$H_2=0$。\\
+同伦等价 & homotopy equivalence & 两空间间双向映射复合各同伦于恒等，是比同胚更粗的等价关系。\\
+截面 & section & 高维空间中独立的 $p$ 维片，早期 Betti 描述以独立截面个数计数。\\
+对偶 & duality & 同调与上同调之间经泛系数定理逐项对照的配对方向。\\
+投影 & projection & 纤维丛中从全空间到底空间的映射，覆叠是其纤维为离散点的特例。\\
+稳定范畴 & stable category & 稳定化之后讨论周期与稳定同伦的范畴，Bott 周期在此层面陈述。\\
+拉回 & pullback & 沿连续映射把靶空间上的对象搬回源空间的反变操作，上同调反变由此体现。\\
+上闭链 & cocycle & 上边缘为零的上链，是上同调类的候选元素。\\
+上同调类 & cohomology class & 相差一个上边缘的上链所属于的等价类，杯积在上类之间进行。\\
+分级交换 & graded commutativity & 杯积满足 $\alpha\smile\beta=(-1)^{pq}\beta\smile\alpha$ 的符号交换规则。\\
+阿贝尔化 & abelianization & 群取换位子群的商所得交换群，一阶同调是基本群的阿贝尔化。\\
+胞腔分解 & cell decomposition & 把流形切成有限多个片并登记维数与相接关系的早期分解技术。\\
+奇异同调 & singular homology & 以任意单纯形映射为链、不依赖预先剖分的同调构造，是公理框架下的标准实现。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+映射同伦 & $f,g:X\to Y$ 之间存在 $H:X\times[0,1]\to Y$，$H(x,0)=f(x)$、$H(x,1)=g(x)$，记 $f\simeq g$。\\
+道路同伦 & 同伦 $H$ 满足 $H(0,t)=x_0$、$H(1,t)=x_1$，形变中两端点钉住。\\
+形变收缩 & $r:X\to A$，$r|_A=\mathrm{id}_A$，且 $i\circ r\simeq\mathrm{id}_X$。\\
+基本群 & $\pi_1(X,x_0)$：基点环路的道路同伦类在环路乘法下构成的群。\\
+圆周基本群 & $\pi_1(S^1)\cong\mathbb{Z}$，生成元为绕圆周一周的回路，整数即缠绕数。\\
+高维球面基本群 & $\pi_1(S^n)=0$（$n\ge 2$），高维球面单连通。\\
+指数映射 & $\exp:\mathbb{R}\to S^1$，$\exp(t)=e^{2\pi it}$，是实数轴到圆周的通用覆叠。\\
+覆叠提升 & 给定覆叠起点 $\tilde x$，底空间道路 $\gamma$ 存在唯一提升 $\tilde\gamma$。\\
+van Kampen 合并 & $\pi_1(X)\cong\pi_1(A)*_{\pi_1(A\cap B)}\pi_1(B)$，两块沿公共子群混合自由积。\\
+链群 & $C_n(X)$：$n$ 维单纯形的整系数组合全体。\\
+边缘算子 & $\partial_n:C_n\to C_{n-1}$，满足 $\partial_{n-1}\partial_n=0$。\\
+闭链与边缘链 & $Z_n=\ker\partial_n$，$B_n=\operatorname{im}\partial_{n+1}$，$B_n\subseteq Z_n$。\\
+同调群 & $H_n(X;\mathbb{Z})=Z_n/B_n$。\\
+球面同调 & $H_n(S^k;\mathbb{Z})=\mathbb{Z}$（$n=0$ 或 $n=k$），其余 $n$ 为 $0$。\\
+射影平面同调 & $H_0\cong\mathbb{Z}$，$H_1\cong\mathbb{Z}/2\mathbb{Z}$，$H_2=0$。\\
+环面同调 & $H_0\cong\mathbb{Z}$，$H_1\cong\mathbb{Z}^2$，$H_2\cong\mathbb{Z}$。\\
+Betti 数 & $b_n=\operatorname{rank}H_n(X)$，即同调群自由部分的秩。\\
+Euler 特征 & $\chi(X)=\sum_i(-1)^i b_i$；二维三角剖分上 $\chi=V-E+F$。\\
+杯积 & $\smile:H^p\times H^q\to H^{p+q}$，分级交换 $\alpha\smile\beta=(-1)^{pq}\beta\smile\alpha$。\\
+Lefschetz 数 & $L(f)=\sum_i(-1)^i\operatorname{tr}\bigl(f_*:H_i(X)\to H_i(X)\bigr)$。\\
+Hopf 映射 & Hopf 映射 $h:S^3\to S^2$ 给出生成元，$\pi_3(S^2)\cong\mathbb{Z}$。\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1750 & Euler 给出多面体计数公式 $V-E+F=2$ & 交错计数成为最早的整体形状不变量。\\
+1871 & Betti 用独立截面个数描述多面体 & 截面个数是 Betti 数的几何雏形。\\
+1895 & Poincaré 发表《Analysis Situs》 & 位置分析作为独立议题，引入剖分、截面与环绕关系。\\
+1899–1904 & Poincaré 发表多篇同调与对偶补编 & 对偶论证与流形分解在这一阶段被反复打磨。\\
+1908 & Tietze 整理拓扑不变量与群表示对应 & 表示变换规则在这一阶段被系统讨论。\\
+1910 & Dehn 研究曲面基本群与环路图形 & 几何环路刻画群元素，进入拓扑与组合群论交界。\\
+1912 & Brouwer 发展映射度并用于不动点定理 & 度数概念先于 Hopf 工作成型，度数用于区域不变性。\\
+1915 & Alexander 推进同调与环绕数不变性论证 & 同调读数与剖分选择无关逐步成为可证结论。\\
+1925 & Hopf 系统处理映射度与映射同伦分类 & 度数工具被推广到一般定向流形。\\
+1931 & Hopf 给出纤维化映射 $S^3\to S^2$ & 证明映射非平凡，给出 $\pi_3(S^2)$ 非平凡的标准例子。\\
+1932 & Čech 在国际数学家会议讨论高阶同伦群 & $\pi_n$ 概念在 1930 年代初成形。\\
+1935 & Čech 给出以开覆盖神经为基础的上同调 & 上同调作为独立对象在这一时期成形。\\
+1935–1936 & Hurewicz 发表同伦群与同调群对应定理 & 首个非零维的同伦—同调对应被严格陈述。\\
+1937 & Freudenthal 给出悬挂映射同构范围定理 & 悬挂成为稳定同伦论的早期工具。\\
+1945 & Eilenberg–Steenrod 同调公理成形；Eilenberg–Mac Lane 给出范畴语言 & 同调被抽成一组可比较的公理，函子视角进入拓扑。\\
+1946 & Leray 处理纤维丛与层的同调关系 & 逐页取核像的谱序列雏形在这一时期出现。\\
+1949 & Whitehead 系统研究同伦等价与 Whitehead 乘积 & 同伦型判断与同伦乘法工具被系统化。\\
+1951 & Serre 用奇异同调系统处理纤维丛 & 谱序列从代数装置变成可操作的计算工具。\\
+1952 & Eilenberg–Steenrod《Foundations of Algebraic Topology》出版 & 公理体系定型为标准教材文本。\\
+1957 & Bott 证明周期性定理；Grothendieck 引入向量丛 Grothendieck 群 & 稳定同伦周期与 K-理论群构造在同一年份前后出现。\\
+1961 & Atiyah–Hirzebruch 系统构造 K-理论 & $K^0,K^1$ 组织成广义上同调式理论。\\
+1962 & Toda 出版球面同伦群高阶条目专著 & 乘积与括号关系被逐格推算整理。\\
+1980 年代 & Donaldson 用自对偶杨–米尔斯解构造四维不变量 & 规范理论进入四维流形拓扑。\\
+1982 & Freedman 处理四维拓扑流形；Thurston 推进三维几何化纲领 & 拓扑不变量成为几何分类指标，高低维猜想链条分层推进。\\
+2003 & Perelman 公布三维 Poincaré 猜想证明 & 低维拓扑长期悬案链条上的公开结论节点。\\
+2002 & Edelsbrunner 等给出持续同调区间追踪框架 & 经典链复形被搬到数据集形状分析。\\
+2005 & Zomorodian–Carlsson 给出持续同调计算表述 & 持久区间的计算与稳定化处理被系统化。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item \textbf{同伦就是保持面积与角度的几何拉伸。}同伦只要求形变连续，不保持面积、角度或可微性；判断两个映射是否同伦只看是否存在连续的 $H$。
+  \item \textbf{同伦等价的空间就是同胚的空间。}同胚是双向连续一一对应，同伦等价只要求双向映射互相同伦；二者局部结构可以完全不同。
+  \item \textbf{凸集可缩，所以可缩空间一定是凸集。}可缩性只要求恒等映射同伦于常值映射，不要求任意两点间线段留在空间内。
+  \item \textbf{基本群就是所有环路组成的集合。}基本群是环路的道路同伦类在乘法与逆元下构成的群，不是未取等价类的环路全体。
+  \item \textbf{基本群平凡就说明空间是一个点。}$S^2$ 基本群平凡但不可缩，它的二维壳是基本群看不到的对象，要靠同调记录。
+  \item \textbf{覆叠空间就是底空间的一份复制。}覆叠在局部上复制，纤维通常含多个点；通用覆叠比底空间层数更大，并非简单复印。
+  \item \textbf{道路提升自动存在，不需要指定初值。}道路提升的唯一性依赖覆叠起点；不指定纤维上的初始点，提升不存在唯一说法。
+  \item \textbf{覆叠变换群平凡说明覆叠空间单连通。}变换群记录的是对称子群结构，单连通性要由覆叠空间自身的基本群判定。
+  \item \textbf{两块空间合并，基本群就是两个群的直积。}合并按公共子群作混合自由积，圆束才是无跨群关系的自由积，直积会多出交换关系。
+  \item \textbf{交集内的环路在合并后自动消失。}交集环路作为两个群的公共元素被粘合，关系是否消失要按混合自由积的像核对。
+  \item \textbf{同调群就是闭链群。}同调群是闭链模边缘链的商群，边缘链在商中被置零；闭链群只是中间记账对象。
+  \item \textbf{边缘链不一定是闭链。}由 $\partial^2=0$，边缘链先经过一次边缘运算，再取边缘必为零，故边缘链一定是闭链。
+  \item \textbf{同调类对应一条具体闭链。}同调类是相差边缘链的闭链等价类，同一类中可写多条相差边缘的闭链。
+  \item \textbf{同调群都是自由阿贝尔群。}整系数同调可以含有限阶挠元，射影平面 $H_1\cong\mathbb{Z}/2\mathbb{Z}$ 即例子；只有有理系数同调一定自由。
+  \item \textbf{$H_1$ 与基本群总是同构。}二者仅在基本群交换时一致；$H_1$ 是基本群的阿贝尔化，非交换关系被抹掉。
+  \item \textbf{闭曲面的 $H_2$ 都是 $\mathbb{Z}$。}可定向闭曲面 $H_2\cong\mathbb{Z}$，不可定向曲面如 $\mathbb{RP}^2$ 的 $H_2=0$。
+  \item \textbf{Euler 特征等于洞的个数。}$\chi=\sum(-1)^i b_i$ 是各维 Betti 数的交错和，不直接等于洞的个数；环面 $\chi=0$ 仍有两个一维洞。
+  \item \textbf{挠元会改变 Euler 特征。}Betti 数只取自由部分的秩，有限阶挠元不计入 $b_1$，故挠元不进入 $\chi$ 的交错和。
+  \item \textbf{上同调就是同调把群反过来写。}上同调是上闭链模上边缘的对偶对象，反变性与杯积乘法是同调一侧没有的结构。
+  \item \textbf{杯积在所有空间上都满足普通交换律。}杯积只满足分级交换 $\alpha\smile\beta=(-1)^{pq}\beta\smile\alpha$，奇维上类相乘带负号。
+\end{enumerate}
+
+\needspace{15\baselineskip}

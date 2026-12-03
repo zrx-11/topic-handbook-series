@@ -1,0 +1,16 @@
+{
+  "slug": "quantummech-book",
+  "title": "量子力学",
+  "subtitle": "一部关于态、算符与测量的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 32,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 102,
+    "bookmarks": 217,
+    "cjk_chars": 46853
+  },
+  "src_hash": "8e61713be375178d33e1371df95d62421986ed53660f1341afbfd7d2cadee2ca"
+}

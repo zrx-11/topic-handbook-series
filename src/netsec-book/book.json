@@ -1,0 +1,23 @@
+{
+  "slug": "netsec-book",
+  "title": "网络安全",
+  "subtitle": "一部关于威胁模型、密码与协议的手册",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "在对手存在的前提下通信：威胁模型与密码学原语、认证与密钥交换、协议漏洞与防御、以及攻防的不对称。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "网络安全",
+  "sub": "威胁模型、密码与协议",
+  "order": 128,
+  "boundary": {
+    "with": [
+      "网络协议",
+      "密码学"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

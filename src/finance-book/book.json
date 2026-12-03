@@ -1,0 +1,23 @@
+{
+  "slug": "finance-book",
+  "title": "金融学",
+  "subtitle": "一部关于现值、定价与风险的手册",
+  "category": "社会与人文",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "把跨期的钱与风险定价：现值与折现、资产定价与风险溢价、市场有效性与行为偏差、以及杠杆与危机的机制。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "金融学",
+  "sub": "现值、定价与风险",
+  "order": 139,
+  "boundary": {
+    "with": [
+      "经济学",
+      "统计"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

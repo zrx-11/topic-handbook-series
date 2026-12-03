@@ -1,0 +1,34 @@
+{
+  "slug": "mathmodel-book",
+  "title": "数学建模",
+  "subtitle": "一部关于优化、动力系统与统计建模的手册",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "把现实问题翻译成可算的模型：假设与量纲、优化与规划、微分方程与离散仿真、回归与评价、以及模型检验与结论边界。",
+  "deps": [],
+  "metrics": {
+    "cjk_total": 50860,
+    "cjk_avg_per_chapter": 2543,
+    "terms": 106,
+    "pdf_pages": 100,
+    "bookmarks": 209,
+    "verify_pass": true,
+    "verify_errors": 0,
+    "compile_undefined": 0,
+    "compile_overfull": 0,
+    "compile_fatal": 0
+  },
+  "src_hash": "",
+  "name": "数学建模",
+  "sub": "优化、动力系统与统计建模",
+  "order": 140,
+  "boundary": {
+    "with": [
+      "数值分析",
+      "统计"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "commtheory-book",
+  "title": "通信原理",
+  "subtitle": "一部关于调制、容量与编码的手册",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 21,
+  "parts": 2,
+  "positioning": "把信息可靠地送过去：信号与频谱、调制与解调、信道容量与编码、以及多址与均衡的工程取舍。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "通信原理",
+  "sub": "调制、容量与编码",
+  "order": 122,
+  "boundary": {
+    "with": [
+      "信号",
+      "信息论"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

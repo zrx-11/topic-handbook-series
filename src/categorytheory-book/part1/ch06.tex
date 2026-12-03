@@ -1,0 +1,88 @@
+% @part1 @ch06  《范畴论》第 6 章
+\chapter{伴随函子：两侧 Hom 的自然等价}
+\markboth{第 6 章\quad 伴随函子：两侧 Hom 的自然等价}{第 6 章\quad 伴随函子：两侧 Hom 的自然等价}
+
+遗忘函子取掉结构、自由函子加上生成元，两者方向相反却反复配对出现。这种配对不是偶然：它对应范畴间一类最普遍的关系——伴随。伴随把「从自由构造映到目标」与「从底层对象映到目标的结构保持箭头」对齐为同一集合。这一章给出伴随的 Hom 等价定义，引入单位与余单位及三角恒等式，并讨论自由—遗忘伴随与偏序伴随；代价是伴随不要求函子互逆，收益是极限、余极限的保持方向可以由伴随位置直接读出。
+
+\section{伴随的定义与两侧 Hom 等价}
+
+设 \(F:\mathcal{C}\to\mathcal{D}\)、\(G:\mathcal{D}\to\mathcal{C}\)。称 \(F\) 是 \(G\) 的\textbf{左伴随}（left adjoint），\(G\) 是 \(F\) 的\textbf{右伴随}（right adjoint），记作 \(F\dashv G\)，若有自然同构
+\[
+\operatorname{Hom}_{\mathcal{D}}(FA,B)\cong\operatorname{Hom}_{\mathcal{C}}(A,GB).
+\]
+同构对 \(A\in\mathcal{C}\)、\(B\in\mathcal{D}\) 自然，即两侧函子在 \(\mathcal{C}^{\mathrm{op}}\times\mathcal{D}\) 上自然同构。伴随关系是 Hom 集层面的双向翻译：一条从 \(FA\) 到 \(B\) 的箭头，等价于一条从 \(A\) 到 \(GB\) 的箭头。
+
+伴随两侧不对称。给定伴随 \(F\dashv G\)，左伴随 \(F\) 在翻译中负责「先加自由结构」，右伴随 \(G\) 负责「先取结构背景」。同一对函子不能互换左右：若写成 \(G\dashv F\)，对应的 Hom 等价是另一份关系，一般不成立。自由群函子与遗忘函子是标准配对：\(F:\mathbf{Set}\to\mathbf{Grp}\) 左伴随，\(U:\mathbf{Grp}\to\mathbf{Set}\) 右伴随。
+
+伴随与同构不同。伴随两侧函子复合 \(GF\)、\(FG\) 都不必等于恒等函子；它们由单位与余单位连接，下面两节给出精确等式。范畴中大量「构造伴随」的工作，是为给定函子找另一侧使 Hom 集自然等价，而不是找逆函子。
+
+\section{单位、余单位与三角恒等式}
+
+由伴随同构可以提取两个自然变换。\textbf{单位}（unit）\(\eta:\mathrm{Id}_{\mathcal{C}}\Rightarrow GF\) 在对象 \(A\) 处是伴随同构作用于 \(\mathrm{id}_{FA}:FA\to FA\) 所得的箭头 \(\eta_A:A\to GFA\)。\textbf{余单位}（counit）\(\varepsilon:FG\Rightarrow\mathrm{Id}_{\mathcal{D}}\) 在对象 \(B\) 处是同构作用于 \(\mathrm{id}_{GB}:GB\to GB\) 所得的 \(\varepsilon_B:FGB\to B\)。
+
+两者满足\textbf{三角恒等式}（triangle identities）：
+\[
+G\varepsilon_A\circ\eta_{GA}=\mathrm{id}_{GA},\qquad
+\varepsilon_{FA}\circ F\eta_A=\mathrm{id}_{FA}.
+\]
+第一式在右伴随 \(G\) 一侧成立，第二式在左伴随 \(F\) 一侧成立。单位与余单位加上两条三角恒等式，等价于原来的 Hom 自然同构：给定 \(\eta,\varepsilon\) 与三角恒等式，可反推两侧 Hom 的双射。伴随的这一等价表述，使构造伴随可以从一对自然变换入手核验。
+
+单位记录「把对象送进自由构造的背景」，余单位记录「把自由背景压回原对象」。在自由—遗忘伴随中，\(\eta_X:X\to UF X\) 是生成元嵌入自由群，\(\varepsilon_G:FUG\to G\) 是自由群按群乘法展开后回到原群。三角恒等式说：先嵌入再展开、先展开再嵌入，各自回到单位过程，不产生多余关系。
+
+\section{自由—遗忘伴随与偏序伴随}
+
+\textbf{自由—遗忘伴随}是伴随最常见的代数形式。遗忘函子 \(U:\mathbf{Grp}\to\mathbf{Set}\) 取底层集合，自由函子 \(F:\mathbf{Set}\to\mathbf{Grp}\) 给出生成元上的自由群。伴随同构为
+\[
+\operatorname{Hom}_{\mathbf{Grp}}(FX,G)\cong\operatorname{Hom}_{\mathbf{Set}}(X,UG).
+\]
+左边是生成元诱导的群同态，右边是生成元集合到群底层集合的函数：群同态由生成元的像唯一决定，函数把像指定到群元素，两侧一一对应。同一模式在环、向量空间、幺半群范畴上重复出现，差别只在「自由结构」的关系规则。
+
+偏序范畴之间也有伴随。设 \(P,Q\) 为偏序集范畴，单调映射 \(f:P\to Q\)、\(g:Q\to P\) 构成伴随 \(f\dashv g\)，等价于 Galois 联络：\(f(p)\le q\iff p\le g(q)\)。这里 Hom 集至多一条箭头，伴随条件退化为两条单调不等式互相推出。范畴伴随把代数中的自由结构与序结构中的 Galois 联络收进同一形式。
+
+伴随位置直接决定极限保持方向。\textbf{右伴随保持极限}：若 \(G\) 是右伴随，则 \(G\) 把 \(\mathcal{D}\) 中的极限搬到 \(\mathcal{C}\)；\textbf{左伴随保持余极限}：\(F\) 把 \(\mathcal{C}\) 中的余极限搬到 \(\mathcal{D}\)。这条方向由 Hom 同构与极限的泛性质推出，是判断一个函子能否保持积、拉回、不交并的快捷依据。
+
+\begin{keypoint}
+\kp{伴随是两侧 Hom 集的自然同构，左右位置不可互换}
+\textbf{伴随定义}：\(F\dashv G\) 即 \(\operatorname{Hom}_{\mathcal{D}}(FA,B)\cong\operatorname{Hom}_{\mathcal{C}}(A,GB)\)。
+\textbf{单位与余单位}：\(\eta:\mathrm{Id}\Rightarrow GF\)，\(\varepsilon:FG\Rightarrow\mathrm{Id}\)，由伴随同构作用于恒等箭头得到。
+\textbf{三角恒等式}：\(G\varepsilon\circ\eta_G=\mathrm{id}_G\)，\(\varepsilon_F\circ F\eta=\mathrm{id}_F\)。
+\textbf{自由—遗忘伴随}：生成元诱导同态对应生成元集合到群的函数。
+\textbf{偏序伴随即 Galois 联络}：\(f(p)\le q\iff p\le g(q)\)，Hom 至多一条箭头。
+\textbf{保持方向}：右伴随保持极限，左伴随保持余极限。
+\end{keypoint}
+
+\section{算例：单生成元自由群与幂集伴随}
+
+先看自由—遗忘伴随的具体实例。取单元素集 \(X=\{x\}\)，自由群 \(FX\) 是以 \(x\) 为生成元的单生成元自由群，元素为 \(x^n\)（\(n\in\mathbb{Z}\)），同构于加法群 \(\mathbb{Z}\)；其底层集合 \(UFX=\{x^n:n\in\mathbb{Z}\}\)，可数无限个元素。单位 \(\eta_X:X\to UFX\) 把 \(x\) 送向生成元 \(x^1\)。
+
+取任意群 \(G\)。伴随同构左端 \(\operatorname{Hom}_{\mathbf{Grp}}(FX,G)\) 的每个同态由 \(x\) 的像唯一决定；右端 \(\operatorname{Hom}_{\mathbf{Set}}(X,UG)\) 的每个函数指定一个群元素。两侧一一对应：同态 \(h\) 对应函数 \(x\mapsto h(x)\)，函数 \(x\mapsto g_0\) 对应同态 \(x^n\mapsto g_0^n\)。口径写明：群运算按自由群乘法，同态保持单位与逆；不假设 \(G\) 有限。
+
+再看幂集伴随。设 \(f:X\to Y\) 是函数，直接像函子 \(f_!:\mathcal{P}(X)\to\mathcal{P}(Y)\)，原像函子 \(f^*:\mathcal{P}(Y)\to\mathcal{P}(X)\)。伴随关系 \(f_!\dashv f^*\)：子集 \(S\subseteq X\) 的像 \(f_!(S)\) 包含于 \(T\subseteq Y\)，当且仅当 \(S\) 包含于 \(f^{-1}(T)\)。取 \(X=\{x\}\)、\(Y=\{y_1,y_2\}\)，\(f(x)=y_1\)：子集 \(\{x\}\) 的直接像为 \(\{y_1\}\)；对 \(T=\{y_1,y_2\}\)，原像为 \(\{x\}\)，两侧包含关系同时成立。
+
+\section{深入：伴随的唯一性、存在性与边界}
+
+伴随在同构意义下唯一。若 \(F\dashv G_1\) 与 \(F\dashv G_2\)，则 \(G_1\cong G_2\)；同理左伴随被右伴随唯一确定。这一结论由 Yoneda 嵌入与 Hom 同构推出：两侧 Hom 表示相同的函子自然同构。唯一性意味着找伴随不是挑一对记号，而是找同构意义下确定的另一侧。
+
+伴随不保证存在。给定函子 \(G\)，是否存在左伴随，受其是否保持极限等条件约束；伴随函子定理在具体范畴中给出存在性判别，但一般范畴内不能假定另一侧自动出现。找伴随时先核验 Hom 翻译是否自然，再用单位、余单位与三角恒等式检查。
+
+伴随与逆函子的差别要分清。逆函子要求 \(GF=\mathrm{Id}\)、\(FG=\mathrm{Id}\)；伴随只给 Hom 同构，复合函子靠 \(\eta,\varepsilon\) 连接。把伴随当逆函子，会误以为两侧结构完全对称；实际上自由构造与遗忘背景在信息含量上并不对等。伴随保持极限的方向也不能记反：右伴随接极限，左伴随接余极限。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「伴随函子就是一对互逆函子」。}伴随是 Hom 集自然同构，复合 \(GF\)、\(FG\) 一般不等于恒等；两侧由单位、余单位连接。逆函子是更强的同构条件，伴随只是其弱化版本。
+
+\noindent\textbf{二、「左伴随保持极限」。}方向相反：右伴随保持极限，左伴随保持余极限。记反之后，自由函子保持不交并、遗忘函子保持积一类结论会被对错位置。
+
+\noindent\textbf{三、「伴随关系只在代数范畴出现」。}偏序间的 Galois 联络、幂集的直接像与原像都是伴随。伴随是 Hom 层自然等价，适用于序结构、集合构造与代数结构，不限于带运算的范畴。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出伴随 \(F\dashv G\) 的 Hom 自然同构公式，并标明左右伴随分别在哪一侧。提示：左端为 \(\operatorname{Hom}_{\mathcal{D}}(FA,B)\)。
+  \item 由伴随同构作用于恒等箭头，写出单位 \(\eta_A:A\to GFA\) 与余单位 \(\varepsilon_B:FGB\to B\) 的来源。提示：同构在恒等箭头处取值。
+  \item 写出两条三角恒等式，并指出哪一条在 \(G\) 一侧、哪一条在 \(F\) 一侧。提示：第一式含 \(\eta_{GA}\)，第二式含 \(F\eta_A\)。
+  \item 验证自由群伴随：单生成元自由群 \(FX\cong\mathbb{Z}\)，群同态由生成元像唯一决定，对应集合函数。提示：同态把 \(x^n\) 送向 \(g_0^n\)。
+  \item 说明为什么右伴随保持极限、左伴随保持余极限：从 Hom 同构与极限泛性质的翻译方向出发。提示：极限由 Hom 层唯一中介刻画，右伴随先取背景。
+\end{enumerate}
+
+\needspace{15\baselineskip}

@@ -1,0 +1,104 @@
+% @part1 @ch6  《量子力学》第 6 章
+\chapter{角动量与自旋}
+\markboth{第 6 章\quad 角动量与自旋}{第 6 章\quad 角动量与自旋}
+
+角动量在量子力学里由一组不对易的分量算子描述，其本征值谱由对易代数单独决定。这一章先写\term{轨道角动量}的对易结构与磁量子数，再引入内禀自旋，最后把自旋 $1/2$ 写成 Pauli 矩阵形式。代价是必须接受：角动量分量不能同时取确定值，自旋没有经典轨道对应物，它是粒子内禀的离散自由度。
+
+\section{轨道角动量的对易结构}
+
+\textbf{轨道角动量}（orbital angular momentum）算子在坐标表象定义为 $\hat{\boldsymbol L}=\hat{\boldsymbol r}\times\hat{\boldsymbol p}$，三个分量为
+\[
+\hat L_x=\hat y\hat p_z-\hat z\hat p_y,\quad
+\hat L_y=\hat z\hat p_x-\hat x\hat p_z,\quad
+\hat L_z=\hat x\hat p_y-\hat y\hat p_x.
+\]
+分量之间的对易关系为
+\[
+[\hat L_x,\hat L_y]=i\hbar\hat L_z,\quad
+[\hat L_y,\hat L_z]=i\hbar\hat L_x,\quad
+[\hat L_z,\hat L_x]=i\hbar\hat L_y,
+\]
+循环轮换。角动量平方 $\hat L^2=\hat L_x^2+\hat L_y^2+\hat L_z^2$ 与每个分量都对易：$[\hat L^2,\hat L_i]=0$。
+
+由这组代数可解出本征值谱：$\hat L^2$ 的本征值为 $\hbar^2 l(l+1)$，$l=0,1,2,\dots$；$\hat L_z$ 的本征值为 $m_l\hbar$，磁量子数 $m_l=-l,-l+1,\dots,l$，共 $2l+1$ 个取值。这套谱不依赖具体势场，只来自对易关系；只要一组算子满足同一套循环对易式，就称为角动量代数。$l$ 为整数是轨道角动量受单值波函数约束的结果。
+
+$L^2$ 与 $L_z$ 是相容可观测量，可取共同本征态；三个分量彼此不对易，不可能同时尖锐。选定 $L_z$ 作为测量方向后，$L_x$、$L_y$ 在共同本征态上的期望值为零，展宽由角动量代数给出。
+
+角动量谱的推导只用到对易结构，不涉及坐标系选择；换一组测量方向，分量算子按同样的循环关系轮换。$L^2$ 给定总角动量大小，$m_l$ 给定它在选定轴上的投影，二者构成一套相容编号。同一 $l$ 下所有 $m_l$ 态能量相同，这一简并来自空间各向同性：转动系统不改变哈密顿量，只轮换本征态；外场破坏各向同性时，简并才被分开。
+
+\section{自旋与自旋 1/2}
+
+\textbf{自旋}（spin）是粒子内禀的角动量自由度，没有对应的经典绕轴转动；它由内禀的自旋算子 $\hat{\boldsymbol S}$ 描述，满足与轨道角动量同型的循环对易关系 $[\hat S_i,\hat S_j]=i\hbar\varepsilon_{ijk}\hat S_k$。自旋量子数 $s$ 由粒子种类决定，是常数：电子、质子、中子的 $s=1/2$，光子 $s=1$，$\pi$ 介子 $s=0$。
+
+对 $s=1/2$ 系统，取 $z$ 分量的本征态 $|\uparrow\rangle$、$|\downarrow\rangle$，自旋 $z$ 分量算子作用为
+\[
+\hat S_z|\uparrow\rangle=+\frac{\hbar}{2}|\uparrow\rangle,\qquad
+\hat S_z|\downarrow\rangle=-\frac{\hbar}{2}|\downarrow\rangle.
+\]
+两个本征值互为相反数，相隔 $\hbar$。自旋平方 $\hat S^2$ 的本征值为 $s(s+1)\hbar^2=\tfrac34\hbar^2$，对所有自旋 $1/2$ 态相同。
+
+自旋态空间是二维的：任意自旋态写成 $|\psi\rangle=c_\uparrow|\uparrow\rangle+c_\downarrow|\downarrow\rangle$。自旋不依赖空间坐标，因此波函数除了空间部分还要乘一个二分量旋量。\textbf{Stern–Gerlach} 实验让银原子束通过不均匀磁场，束流按 $S_z$ 分裂为两束，直接证实了自旋分量的离散谱。
+
+\section{Pauli 矩阵与自旋叠加}
+
+自旋 $1/2$ 的分量算子可用\textbf{Pauli 矩阵}（Pauli matrices）表示：$\hat S_i=\tfrac{\hbar}{2}\sigma_i$，其中
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+矩阵在 $|\uparrow\rangle,|\downarrow\rangle$ 基底中写出；$\sigma_z$ 对角，本征值 $\pm1$。Pauli 矩阵满足 $\sigma_i\sigma_j=\delta_{ij}+i\varepsilon_{ijk}\sigma_k$，这条乘积规则把对易关系与反交换关系合在一式里。
+
+自旋叠加与方向测量由此可以逐项计算。$x$ 方向本征态 $(|\uparrow\rangle\pm|\downarrow\rangle)/\sqrt2$ 是 $\sigma_x$ 的本征态；在 $z$ 基底里写出来，两个分量幅相等。测量方向旋转时，态之间按二维幺正变换联系；同一自旋态在不同方向测量，概率分布由 Bloch 球上的方向夹角决定。二维自旋子空间是最小的非平庸量子系统，后面二能级一章的讨论以它为原型。
+
+自旋叠加的测量可以用方向夹角概括：设初态沿 $z$ 轴极化，沿与 $z$ 成 $\theta$ 角的方向测量，两个结果概率为 $\cos^2(\theta/2)$ 与 $\sin^2(\theta/2)$。这一公式来自二维幺正变换，与光子偏振在检偏器后的马吕斯定律同构。Pauli 矩阵的乘积规则把对易与反交换合写：两矩阵反对易部分给出对称乘积，对易部分给出叉乘项。角动量代数不限于轨道与自旋：两个角动量耦合而成的总角动量，其分量满足同一套循环对易式，谱结构由总角动量量子数与其投影编号。
+
+\begin{keypoint}
+\kp{角动量谱由对易代数决定，自旋是内禀离散自由度}
+\textbf{分量循环不对易}：$[L_x,L_y]=i\hbar L_z$ 等，分量不能同时取确定值。
+\textbf{$L^2$ 与分量相容}：$[L^2,L_i]=0$，可取共同本征态，谱为 $l(l+1)\hbar^2$ 与 $m_l\hbar$。
+\textbf{自旋无经典对应}：自旋是内禀角动量，算子满足同型对易式，$s$ 由粒子种类固定。
+\textbf{自旋 1/2 只有两个 $S_z$ 本征值}：$\pm\hbar/2$，对应 $|\uparrow\rangle$、$|\downarrow\rangle$。
+\textbf{Pauli 矩阵是二维表示}：$S_i=\hbar\sigma_i/2$，乘积规则合写对易与反交换。
+\textbf{叠加可按方向测量}：不同方向本征态由二维幺正变换联系，概率由夹角决定。
+\end{keypoint}
+
+\section{算例：自旋 1/2 的方向测量}
+
+口径写明：电子处于 $x$ 方向本征态
+\[
+|\psi\rangle=\frac{1}{\sqrt2}|\uparrow\rangle+\frac{1}{\sqrt2}|\downarrow\rangle,
+\]
+测量先沿 $z$ 轴、再沿 $x$ 轴，每次制备同一纯态；归一化满足 $|1/\sqrt2|^2+|1/\sqrt2|^2=1$。
+
+沿 $z$ 轴测 $S_z$，两个结果 $\pm\hbar/2$ 的概率各为 $1/2=0.50$。沿 $x$ 轴测量，该态是 $\sigma_x$ 的 $+1$ 本征态，必得 $S_x=+\hbar/2$，概率 $1.00$。$\hbar/2\approx5.27\times10^{-35}\,\mathrm{J\,s}$；以玻尔磁子 $\mu_B=9.274\times10^{-24}\,\mathrm{J/T}$ 为参照，磁场中分裂能量差为 $2\mu_B B$，$B=1.0\,\mathrm{T}$ 时约 $1.85\times10^{-23}\,\mathrm{J}$，对应 $1.16\times10^{-4}\,\mathrm{eV}$。
+
+若初态改为 $(|\uparrow\rangle-|\downarrow\rangle)/\sqrt2$，它是 $S_x$ 的 $-1$ 本征态；$z$ 方向分布仍是各 $1/2$，$x$ 方向结果翻到 $-\hbar/2$。负号的作用只在换方向测量时显现，与第 1 章相位讨论一致。
+
+\section{深入：角动量代数的边界与简并}
+
+轨道角动量的 $l$ 取整数，根源是波函数在空间转动下必须单值；自旋不受这一限制，允许半整数。代数推导给出的谱适用于任何满足循环对易式的算子，但具体态函数的形状还要由势场决定。\term{中心势}场中 $L^2$、$L_z$ 与 $H$ 彼此相容，量子数 $l,m_l$ 成为定态编号的一部分，后面氢原子一章沿用这套编号。
+
+简并在角动量谱中很常见：给定 $l$，$m_l$ 有 $2l+1$ 个态，能量相同；不同 $l$ 在某些势场（如氢原子库仑势）下还会出现额外简并。处理简并需要在简并子空间内另选算子，后面微扰一章会给出相应做法。此外，自旋与轨道角动量可以耦合成总角动量 $\boldsymbol J=\boldsymbol L+\boldsymbol S$，其对易式同样满足角动量代数；本册只用到各分量的基本关系，不展开耦合的完整谱。
+
+把轨道角动量与自旋放在一起对照，共同点是循环对易式与谱结构，差别是取值范围：轨道 $l$ 受波函数单值约束取整数，自旋 $s$ 可半整数。测量方向选定后，分量本征态张成二维或多维子空间；不同方向之间的变换是幺正的，本征值与概率分布不随表象改变。角动量的这些结论只依赖代数，不依赖粒子所处的势场，因此在原子、分子与场的描述中反复出现。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「自旋是粒子绕自身轴自转」。}没有经典自转对应物。若把电子看成带电小球自转，表面速度会超过光速；自旋是内禀自由度，其量子数 $s$ 固定，只能用自旋算子描述。
+
+\noindent\textbf{二、「$L_x,L_y,L_z$ 可以同时测准」。}三个分量循环不对易，没有共同本征态。只能选一个分量与 $L^2$ 同时取确定值；其余分量有固有展宽，不能靠改进仪器消除。
+
+\noindent\textbf{三、「Pauli 矩阵只描述电子，与其他二能级系统无关」。}Pauli 矩阵是二维 Hilbert 空间的基算子，任何二能级系统——光子偏振、二能级原子的两个态——都可以用同一套矩阵表示，电子自旋只是它最早的物理实现。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出轨道角动量三分量的定义与循环对易式，并验证 $[L^2,L_z]=0$。提示：展开 $L^2=L_x^2+L_y^2+L_z^2$，用对易式逐项消去。
+  \item 给定 $l=2$，列出 $m_l$ 的全部取值并说明共多少个态。提示：$m_l=-2,-1,0,1,2$。
+  \item 写出 $S_z$ 对 $|\uparrow\rangle$、$|\downarrow\rangle$ 的本征方程，并说明本征值相隔多少。提示：本征值为 $\pm\hbar/2$。
+  \item 用 Pauli 矩阵写出 $S_x=\hbar\sigma_x/2$，并求 $\sigma_x$ 的两个本征值。提示：对角化矩阵，特征方程 $\lambda^2-1=0$。
+  \item 态 $(|\uparrow\rangle+i|\downarrow\rangle)/\sqrt2$ 沿 $z$ 轴测量的概率各是多少？沿 $y$ 轴测量需要先写哪组本征态？提示：概率只看模平方；$y$ 本征态含 $\pm i$ 系数。
+\end{enumerate}
+
+\needspace{15\baselineskip}

@@ -733,5 +733,82 @@
     "slug": "cellbio-book",
     "file": "cellbio-book.pdf",
     "group": "new"
+  },
+  {
+    "order": "100",
+    "name": "复分析",
+    "slug": "complexanalysis-book",
+    "file": "complexanalysis-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "101",
+    "name": "实分析",
+    "slug": "realanalysis-book",
+    "file": "realanalysis-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "102",
+    "name": "代数几何",
+    "slug": "algebraicgeometry-book",
+    "file": "algebraicgeometry-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "103",
+    "name": "范畴论",
+    "slug": "categorytheory-book",
+    "file": "categorytheory-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "104",
+    "name": "类型论",
+    "slug": "typetheory-book",
+    "file": "typetheory-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "105",
+    "name": "证明论",
+    "slug": "prooftheory-book",
+    "file": "prooftheory-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "106",
+    "name": "代数拓扑",
+    "slug": "algtop-book",
+    "file": "algtop-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "107",
+    "name": "调和分析",
+    "slug": "harmonicanalysis-book",
+    "file": "harmonicanalysis-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "108",
+    "name": "量子力学",
+    "slug": "quantummech-book",
+    "file": "quantummech-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "109",
+    "name": "相对论",
+    "slug": "relativity-book",
+    "file": "relativity-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "110",
+    "name": "流体力学",
+    "slug": "fluidmech-book",
+    "file": "fluidmech-book.pdf",
+    "group": "new"
   }
 ]

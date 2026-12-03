@@ -1,0 +1,16 @@
+{
+  "slug": "harmonicanalysis-book",
+  "title": "调和分析",
+  "subtitle": "一部关于Fourier 变换、卷积与算子的手册",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 103,
+    "bookmarks": 209,
+    "cjk_chars": 50941
+  },
+  "src_hash": "79cdc8a7c3a285470ceb3035cc6aa88e5de06475a2bfa37bfa274a1f29f381b2"
+}

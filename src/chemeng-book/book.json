@@ -1,0 +1,23 @@
+{
+  "slug": "chemeng-book",
+  "title": "化学工程",
+  "subtitle": "一部关于衡算、传递与反应器的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "把实验室反应放大成工厂：物料与能量衡算、传递现象、反应器设计、分离与过程控制的耦合。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "化学工程",
+  "sub": "衡算、传递与反应器",
+  "order": 115,
+  "boundary": {
+    "with": [
+      "物理化学",
+      "热力学与统计物理"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

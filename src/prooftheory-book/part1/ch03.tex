@@ -1,0 +1,75 @@
+% @part1 @ch3  《证明论》第 3 章
+\chapter{相继式演算与 \texorpdfstring{$\mathrm{LK}$}{LK}}
+\markboth{第 3 章\quad 相继式演算与 LK}{第 3 章\quad 相继式演算与 LK}
+
+自然演绎把假设挂在树叶上，规则围绕联结词成对展开；相继式演算换了一种写法：证明的每一层都写成左右两个公式序列，规则在序列两侧加减公式。这套由 Gentzen 提出的古典逻辑相继式演算记为 $\mathrm{LK}$，它的好处是证明树两侧对称，且有一条单独的规则——切——承担把中间引理接进证明的任务。这一章把相继式的读法、结构规则、逻辑规则与切规则逐条立起来。代价是序列的顺序与重复次数要由结构规则管理，表面上比自然演绎多出一批琐碎步骤。
+
+\section{相继式及其读法}
+
+\textbf{相继式}（sequent）是指形如 $\Gamma\Rightarrow\Delta$ 的表达式，其中 $\Gamma$ 称为\textbf{前件}（antecedent），$\Delta$ 称为\textbf{后件}（succedent），两侧都是有限公式序列。读法为：前件中公式的合取成立时，后件中至少一个公式成立；$\Gamma\Rightarrow\Delta$ 成立等价于语义上 $\Gamma\models\bigvee\Delta$。
+
+与自然演绎的 $\vdash$ 记号对照：$\varphi\vdash\psi$ 在相继式里写成 $\varphi\Rightarrow\psi$；前件空表示没有前提，后件空表示推出矛盾。序列允许重复与交换，这一点由结构规则处理，语法上不把序列当作集合。相继式两侧的公式地位对称：一条逻辑规则常常在左側引入某个联结词，与之对偶的规则在右側引入同一联结词。
+
+\textbf{后件多公式}是 $\mathrm{LK}$ 与直觉主义相继式演算 $\mathrm{LJ}$ 的主要区别：$\mathrm{LJ}$ 后件至多一个公式，$\mathrm{LK}$ 后件可以是公式序列。这一区别直接对应经典与直觉主义的分界，将在第 4 章切消后通过子公式性质再作对照。
+
+\section{\texorpdfstring{$\mathrm{LK}$}{LK} 的结构规则与逻辑规则}
+
+\textbf{结构规则}（structural rules）处理序列本身的顺序、重复与增减。弱化规则：前件弱化由 $\Gamma\Rightarrow\Delta$ 得 $\varphi,\Gamma\Rightarrow\Delta$；后件弱化由 $\Gamma\Rightarrow\Delta$ 得 $\Gamma\Rightarrow\Delta,\varphi$。收缩规则：前件收缩把 $\varphi,\varphi,\Gamma\Rightarrow\Delta$ 化为 $\varphi,\Gamma\Rightarrow\Delta$；后件收缩对称。交换规则调换相邻两个公式的位置。结构规则不生成新联结词，只调整序列形状。
+
+\textbf{逻辑规则}（logical rules）在某一侧引入联结词。以蕴涵为例：$\to$-右规则由 $\varphi,\Gamma\Rightarrow\Delta,\psi$ 得 $\Gamma\Rightarrow\Delta,\varphi\to\psi$；$\to$-左规则由 $\Gamma\Rightarrow\Delta,\varphi$ 与 $\psi,\Gamma\Rightarrow\Delta$ 得 $\varphi\to\psi,\Gamma\Rightarrow\Delta$。否定规则对偶：$\neg$-右由 $\varphi,\Gamma\Rightarrow\Delta$ 得 $\Gamma\Rightarrow\Delta,\neg\varphi$；$\neg$-左由 $\Gamma\Rightarrow\Delta,\varphi$ 得 $\neg\varphi,\Gamma\Rightarrow\Delta$。合取、析取规则各分左右两支，记号与自然演绎的引入消去一一对应，但位置从树根移到了序列侧。
+
+每条规则记录三个信息：前提相继式（可一条或两条）、结论相继式、被引入的主公式。检查相继式证明树时，自叶向根核对：叶相继式是同一公式在两侧都出现的公理模式 $\varphi\Rightarrow\varphi$，内部结点符合规则模式，根相继式是待证结论。
+
+\section{切规则：中间引理的位置}
+
+\textbf{切规则}（cut rule）是 $\mathrm{LK}$ 中唯一把一个公式同时放在两支前提里的规则：由 $\Gamma\Rightarrow\Delta,\varphi$ 与 $\varphi,\Sigma\Rightarrow\Theta$，得到 $\Gamma,\Sigma\Rightarrow\Delta,\Theta$。公式 $\varphi$ 称为\textbf{切公式}（cut formula）。切规则相当于先证出一个中间引理 $\varphi$，再用它继续推导；$\varphi$ 在两支中分别作为后件与前件出现，在结论里消失。
+
+没有切规则，$\mathrm{LK}$ 的证明树只能沿子公式方向生长；切规则允许证明借用一个不直接出现在结论里的中间公式。日常证明中的「先证一个引理，再代回主定理」，在相继式演算里就对应一次或多次切。切消定理要回答的问题是：哪些切可以从证明树中去掉，而不损失根相继式的可证性。
+
+切规则与结构规则在性质上不同：结构规则不改变公式内容，切规则引入并消除一个整体公式。区分两者是切消分析的前提，把切误当成普通结构调整，会低估消去它所需的步骤。
+
+\begin{keypoint}
+\kp{相继式把前提与结论写成两侧序列，切规则承接中间引理}
+\textbf{相继式 $\Gamma\Rightarrow\Delta$ 读作前件合取推后件析取}：两侧都是有限公式序列。
+\textbf{结构规则管顺序、重复与增减}：弱化、收缩、交换不生成联结词。
+\textbf{逻辑规则在序列两侧对偶引入联结词}：每条规则记主公式与前提结论。
+\textbf{公理模式为 $\varphi\Rightarrow\varphi$}：证明树叶结点由此开始。
+\textbf{切规则借中间引理 $\varphi$}：$\varphi$ 在两支前提出现，在结论消失。
+\textbf{$\mathrm{LK}$ 后件可多公式}：与后件至多一项的 $\mathrm{LJ}$ 形成经典与直觉主义分界。
+\end{keypoint}
+
+\section{算例：把一条推导翻译成相继式树}
+
+待证相继式为 $p\Rightarrow q\to p$。第一步写公理叶：$p\Rightarrow p$。后件弱化：由 $p\Rightarrow p$ 得 $p\Rightarrow p,q$。$\to$-右规则：把 $q$ 移到前件方向，由 $q,p\Rightarrow p$ 得 $p\Rightarrow q\to p$；交换规则先把前件排成 $q,p$。整棵树 4 层，使用交换 1 次、弱化 1 次、$\to$-右 1 次，未使用切。
+
+再看一次借用引理的写法：设先证出 $r$，再由 $r\to p$ 与 $r$ 得到 $p$。相继式中，左支前提 $\Rightarrow r$，右支前提 $r,r\to p\Rightarrow p$，切去 $r$ 后得 $\Rightarrow p$ 方向的结论。登记口径：切公式为 $r$，切规则使用 1 次；结论相继式不含 $r$。这个算例显示切公式不必出现在根公式中，正是切消要处理的对象。
+
+逐条核对规则时，叶相继式两侧公式相同，结构规则只移动重复，逻辑规则引入的联结词记录在主公式位置。翻译过程不改变公式的真假含义，只改变证明的书写形状。
+
+\section{深入：双侧相继式与单侧相继式}
+
+本册采用双侧相继式，前件后件分列。另有\textbf{单侧相继式}（one-sided sequent）写法：所有公式移到一侧，否定公式表示被否定的支，规则相应合并。单侧写法规则数量更少，适合把证明论分析做得更紧凑，但可读性下降，处理否定与蕴涵时要先做符号转换。
+
+$\mathrm{LK}$ 与 $\mathrm{LJ}$ 的规则主体接近，差别集中在后件容量与少数规则分支。$\mathrm{LJ}$ 后件至多一个公式，削弱了经典的间接证明步骤；把 $\mathrm{LK}$ 的切消证明限定在 $\mathrm{LJ}$ 规则上，同样可以得到无切直觉主义证明。两套演算共用结构规则框架，这使切消技术不必为经典与直觉主义各造一套。
+
+边界也要写明：相继式演算刻画的是一阶逻辑的可证性，不自动包含算术公理；要分析 Peano 算术的证明，还需把算术公理与归纳规则接进系统。规则写法的对称不代表系统强度对称，理论强度要靠序数等工具另行标定，将在第 6 章与第 10 章展开。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「相继式的前件是集合，重复无意义」。}前件是公式序列，重复次数由收缩规则管理，证明树中同一公式出现两次与出现一次在规则使用上有区别。按集合处理会抹掉收缩步骤，误判证明长度。
+
+\noindent\textbf{二、「切规则是可有可无的排版技巧」。}切规则承担中间引理接入，日常证明中的引理代回都落在切上；它是唯一引入非结论公式的规则。切消定理的工作正是证明这条规则在可证性层面可以去掉，而不是承认它本来无用。
+
+\noindent\textbf{三、「$\mathrm{LK}$ 与直觉主义演算规则完全相同」。}规则主体接近，但后件容量不同：$\mathrm{LK}$ 后件可多公式，$\mathrm{LJ}$ 后件至多一项。这一差别决定哪些经典推理可在演算中走通，不能只比对规则名称。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出前件弱化与后件弱化规则的前提、结论形式，并各给一个具体相继式实例。提示：弱化只在一侧加入新公式。
+  \item 用 $\to$-右规则与公理叶构造 $p,q\Rightarrow p$ 的相继式树，标出每步规则名。提示：先写 $p\Rightarrow p$，再用弱化加入 $q$。
+  \item 说明切规则两支前提中切公式 $\varphi$ 分别出现在哪一侧，为什么结论中不再出现。提示：左支在后件，右支在前件。
+  \item 比较 $\mathrm{LK}$ 与 $\mathrm{LJ}$ 的后件容量，指出哪条经典推理因此在 $\mathrm{LJ}$ 中走不通。提示：多公式后件支撑间接证明与析取对偶。
+  \item 把自然演绎中一次肯定前件推理改写成相继式规则，写出前提相继式与结论相继式。提示：蕴涵公式在前件，两支前提对接。
+\end{enumerate}
+
+\needspace{15\baselineskip}

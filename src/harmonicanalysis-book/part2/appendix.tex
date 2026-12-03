@@ -1,0 +1,202 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\begin{enumerate}[itemsep=3pt,topsep=4pt,parsep=0pt]
+  \item \textbf{正交投影求系数。} 适用对象为周期上可积（至少 $L^1$）且尽量落入 $L^2$ 的函数；输入是函数与一个周期区间，输出是各阶 Fourier 系数；边界是系数算出后逐点回到函数须另证收敛条件。
+  \item \textbf{正核逼近恒等式。} 适用对象为 $L^p$ 函数与非负、归一化、宽度趋零的核族；输入是核参数 $N$ 或窗宽 $\delta$，输出是卷积平均；边界是 $L^1$ 端点的强平均一般不成立，$p>1$ 才有一致的范数控制。
+  \item \textbf{强型与弱型估计对照。} 输入是算子、目标空间与端点指标；先判分布函数是否受控（弱型），再看能否抬升为范数上界（强型）；边界是弱型端点不能被插值升级为同指标强型。
+  \item \textbf{Calderón–Zygmund 分解。} 输入是可积函数与阈值 $\lambda$；按立方体逐块均分出好部与坏部，坏部逐块零平均；边界是好部用 $L^2$ 或 $L^\infty$ 估计，坏部靠核光滑条件控制主值余项。
+  \item \textbf{小波阈值收缩去噪。} 输入是在小波基下可压缩、含噪声的信号；分解系数后置小留大再重构；边界是方法依赖系数稀疏或快速衰减的假设，重尾噪声需另设规则。
+  \item \textbf{插值与权重核验。} 输入是两端已知的有界类型与候选权重；强型路线用凸性或解析族，弱型路线用 Marcinkiewicz；权重侧须先验 $A_p$ 条件，再代回算子估计核验。
+\end{enumerate}
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+系数衰减阶 & 方波 $b_n\sim 1/n$；光滑函数衰减更快 & 衰减阶由断点与导数连续性决定，部一第 1、2 章。\\
+Dirichlet 核宽 & 主瓣宽 $2\pi/(N+1/2)$ & 项数 $N$ 越大主瓣越窄，旁瓣结构不变，部一第 2 章。\\
+Fejér 核宽 & 主瓣宽 $2\pi/(N+1)$，$K_N(0)=N+1$ & 非负正核，无旁瓣负区，部一第 2 章与部二第 4 章。\\
+滤波器截止 $W$ & 矩形窗 $W=0.5,1,1.5,2,3$ & 能量保留 $0.7753,0.9047,0.9330,0.9519,0.9684$，部一第 6 章。\\
+空间散布 & $\|xf\|_2$，Gauss 例 $\approx0.2372$ & 以原点为矩心的二阶散布，部一第 5 章与部二第 10 章。\\
+频率散布 & $\|\xi\hat f\|_2$ & 频谱对原点的二阶矩，与空间散布配对进不等式，部二第 10 章。\\
+Hilbert 有界区间 & $1<p<\infty$ & $p=1$ 与 $p=\infty$ 端点不成立，部二第 9 章。\\
+$A_p$ 权重区间 & $|x|^\alpha$ 满足 $-1<\alpha<1$（$p=2$） & 局部平均与对偶平均同时有限，部二第 6 章。\\
+压缩感知测量数 & $m\approx s\log_2 n$ & $n=16,s=3$ 时 $m\approx12$；$n=64$ 时 $m\approx18$，部二第 12 章。\\
+小波分辨率 & $j$ 为尺度，$2^j$ 为细分倍率 & 相邻尺度之差为细节空间 $W_j$，部二第 11 章。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1807 & Fourier 热传导论文稿 & 主张任意周期分布展开为离散频率，系数平均公式具雏形，部二第 1 章。\\
+1822 & 《热的解析理论》专著 & 级数与系数体系完整公开，理论从专题笔记变为可引用框架，部二第 2 章。\\
+1829 & Dirichlet 收敛条件 & 第一组点态收敛充分条件，以核积分为论证模板，部二第 3 章。\\
+1904 & Fejér 算术平均求和 & 用非负正核替代振荡 Dirichlet 核，连续函数一致逼近，部二第 4 章。\\
+1910 & Haar 正交函数系 & 局部支集分段常数基出现，可分离粗块与小块偏差，部二第 11 章。\\
+1927 & M. Riesz 共轭变换有界 & Hilbert 变换在 $1<p<\infty$ 受控，奇异积分有了 $L^p$ 立足点，部二第 9 章。\\
+1952 & Calderón–Zygmund 框架 & 核条件、函数分解与 $L^p$ 估计成套，奇异积分成为一般理论，部二第 7 章。\\
+1972 & Muckenhoupt $A_p$ 条件 & 加权有界由权重局部配比刻画，极大函数与奇异积分并入同一判据，部二第 6 章。\\
+1984 & 连续小波与正交小波 & 光滑小波突破 Haar 不连续限制，伸缩平移基形成完整框架，部二第 11 章。\\
+2004–2006 & 压缩感知入口 & 稀疏信号用少于维度的测量经凸优化恢复，连接系数衰减与测量设计，部二第 12 章。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+% 注意：本附录必须恰 20 条（20 章各选一题），newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章：偶展开只含余弦项，奇展开只含正弦项；$b_n$ 为奇函数分量，积分区间对称时自动为零。
+  \item 第 2 章：Dirichlet 核 $D_N(0)=2N+1$，主瓣随 $N$ 收窄；断点处部分和收敛到左右极限平均。
+  \item 第 3 章：卷积满足交换律与结合律；可积核卷积不改变被卷函数所属 $L^p$ 的范数量级。
+  \item 第 4 章：矩形窗变换为 $\operatorname{sinc}\xi=\sin(\pi\xi)/(\pi\xi)$，零点落在整数频率上。
+  \item 第 5 章：调制把频谱整体平移到 $\eta$；伸缩把频谱展缩 $1/|a|$，局部化宽度成反比交换。
+  \item 第 6 章：低通乘子在 $|\xi|\le W$ 取 $1$，能量保留随 $W$ 增大而上升，旁瓣导致阶跃两侧振铃。
+  \item 第 7 章：Hölder 配对指数满足 $1/p+1/q=1$；Young 不等式给出 $\|f*g\|_p\le\|f\|_1\|g\|_p$。
+  \item 第 8 章：中心化与非中心化极大函数仅差常数倍控制；阶跃指示函数外侧 $Mf\sim1/|x|$，不属 $L^1$。
+  \item 第 9 章（部二第 1 章）：Fourier 系数的正交平均在 1807 论文稿中已是核心算法，专著再补体系表述。
+  \item 第 10 章（部二第 2 章）：1822 专著把级数、系数与积分解法收进同一热传导框架，离散频率成为常规工具。
+  \item 第 11 章（部二第 3 章）：Dirichlet 条件要求分段单调且端点性质配合；连续不充分，发散反例由条件之外构造。
+  \item 第 12 章（部二第 4 章）：Fejér 平均是前 $N$ 个部分和的算术平均；正核归一化为 $1$，连续函数一致逼近。
+  \item 第 13 章（部二第 5 章）：Hardy–Littlewood 极大函数弱型 $(1,1)$、强型 $p>1$；覆盖引理把相交球族归并放大。
+  \item 第 14 章（部二第 6 章）：$A_p$ 条件要求区间上 $w$ 平均与 $w^{-1/(p-1)}$ 平均乘积一致有界；$|x|^\alpha$ 需 $-1<\alpha<1$。
+  \item 第 15 章（部二第 7 章）：CZ 分解按阈值把函数拆为好部与坏部，坏部支集在不交立方体上且逐块零平均。
+  \item 第 16 章（部二第 8 章）：Riesz–Thorin 走两端强型凸性；Marcinkiewicz 允许两端弱型；解析族由边界线控制中间成员。
+  \item 第 17 章（部二第 9 章）：Hilbert 变换核为 $1/(\pi x)$，乘子 $-i\operatorname{sgn}\xi$；$H^2=-I$，有界区间 $1<p<\infty$。
+  \item 第 18 章（部二第 10 章）：不确定性不等式 $\|f\|_2^2\le4\pi\|xf\|_2\|\xi\hat f\|_2$；Gauss 函数使等号附近最紧。
+  \item 第 19 章（部二第 11 章）：MRA 由嵌套 $V_j$ 与细节空间 $W_j$ 构成；Haar 系数例 $f(x)=x$ 于 $[0,1]$ 得 $d_0=-1/4$。
+  \item 第 20 章（部二第 12 章）：压缩感知测量数 $m\approx s\log_2 n$；稀疏系数经 $\ell^1$ 最小化恢复，可压缩信号按衰减阶放宽。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item J. Fourier, \textit{Théorie analytique de la chaleur}, Firmin Didot, Paris, 1822.
+  \item P. G. Dirichlet, « Sur la convergence des séries trigonométriques qui servent à représenter une fonction arbitraire entre des limites données », J. Reine Angew. Math. (Crelle) 4, 1829, 157–172.
+  \item L. Fejér, « Sur les fonctions bornées et intégrables », C. R. Acad. Sci. Paris 139, 1904, 503–505.
+  \item G. H. Hardy, J. E. Littlewood, « A maximal theorem with function-theoretic applications », Acta Math. 54, 1930, 81–116.
+  \item A. P. Calderón, A. Zygmund, « On the existence of certain singular integrals », Amer. J. Math. 74, 1952, 289–309.
+  \item B. Muckenhoupt, « Weighted norm inequalities for the Hardy maximal function », Trans. Amer. Math. Soc. 165, 1972, 207–226.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item R. Coifman, G. Weiss, \textit{Analyse harmonique non-commutative sur certains espaces homogènes}, Lecture Notes in Math. 242, Springer, 1971.
+  \item Y. Meyer, \textit{Wavelets: Algorithms and Applications}, SIAM, 1993（译自 1990 年法文原著）.
+  \item D. L. Donoho, « Compressed sensing », IEEE Trans. Inform. Theory 52, 2006, 1289–1306.
+  \item E. M. Stein, 调和分析若干问题讲义综述，卷期待核。
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item E. M. Stein, R. Shakarchi, \textit{Fourier Analysis: An Introduction}, Princeton Univ. Press, 2003.
+  \item E. M. Stein, \textit{Singular Integrals and Differentiability Properties of Functions}, Princeton Univ. Press, 1970.
+  \item R. E. Edwards, \textit{Fourier Series: A Modern Introduction}, Springer, 2nd ed., 1979–1982.
+  \item Y. Meyer, \textit{Wavelets and Operators}, Cambridge Univ. Press, 1992.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+FS & Fourier Series，三角展开；首现部一第 1 章。\\
+FT & Fourier Transform，直线频谱变换；首现部一第 4 章。\\
+$D_N$ & Dirichlet 核；首现部一第 2 章。\\
+$K_N$ & Fejér 核；首现部一第 2 章。\\
+$Mf$ & Hardy–Littlewood 极大函数；首现部一第 8 章。\\
+$Hf$ & Hilbert 变换结果；首现部二第 9 章。\\
+CZ & Calderón–Zygmund 分解；首现部二第 7 章。\\
+$A_p$ & Muckenhoupt 权重条件；首现部二第 6 章。\\
+MRA & Multiresolution Analysis，多分辨分析；首现部二第 11 章。\\
+RIP & Restricted Isometry Property，受限等距；首现部二第 12 章。\\
+Si & Sine integral，正弦积分，Gibbs 过冲计算中使用；首现部一第 2 章。\\
+$\hat f(\xi)$ & Fourier 变换记号；首现部一第 4 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：方波级数的 Gibbs 过冲}
+\begin{itemize}
+  \item 时间线：先算奇次正弦系数 $b_n=4/(\pi n)$，前几项为 $4/\pi\approx1.2732$、$4/(3\pi)\approx0.4244$、$4/(5\pi)\approx0.2547$；再截到第 $N$ 项观察断点两侧，峰值倍率稳定在约 $1.0895$。
+  \item 根因：部分和核主瓣旁瓣振荡不随 $N$ 消失，过冲由 $\frac2\pi\operatorname{Si}(\pi)\approx1.1790$ 一类积分定值，属于核结构而非项数不足。
+  \item 可迁移教训：换平滑求和（如 Fejér 平均）可压住旁瓣，但以分辨率降低为代价；选择求和方式等于在逼近精度与振荡之间取折中。
+\end{itemize}
+
+\noindent\textbf{案例二：阶跃指示函数的 Hilbert 变换}
+\begin{itemize}
+  \item 时间线：取 $f=\mathbf1_{[0,1]}$，主值积分给出 $Hf(x)=\frac1\pi\log|x/(x-1)|$；在 $x=2$ 处算得 $Hf(2)\approx0.2206$，两端 $x\to0^+$ 与 $x\to1^-$ 对数发散。
+  \item 根因：核 $1/(\pi x)$ 在端点附近不可积，主值只控制对称截断；$L^1$ 与 $L^\infty$ 端点无界，有界性限于 $1<p<\infty$。
+  \item 可迁移教训：奇异算子的发散点要随函数间断点定位；估计输出时先确认 $p$ 落在有界区间内，再谈范数常数。
+\end{itemize}
+
+\noindent\textbf{案例三：Haar 到正交小波的局部基过渡}
+\begin{itemize}
+  \item 时间线：1910 年 Haar 基以分段常数正负两块给出正交展开；1984 年前后 Meyer 构造光滑正交小波，1986 年 Mallat–Meyer 用嵌套逼近空间统一构造（年份待核）。
+  \item 根因：Haar 基支集局部但函数不连续，高频表达粗糙；多分辨分析用尺度函数与细节空间分层，使正交小波同时具备局部支集与光滑性。
+  \item 可迁移教训：基的好坏要看支集、光滑性与正交性三者能否同时兼顾；分层结构把“粗逼近”与“细节修正”分开，比单尺度展开更易控误差。
+\end{itemize}

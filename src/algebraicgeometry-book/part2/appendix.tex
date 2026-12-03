@@ -1,0 +1,206 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、零点集清点法。}输入：一族多项式或一个理想；步骤：先固定底域，写出 $V(I)$，再按理想运算核对并、交、空集；适用条件：域上多项式环；边界：有限域点集有限，一般情形不保证显式参数化；代价：高维清点不能逐点求根。
+
+\noindent\textbf{二、根式整理法。}输入：理想 $I$；步骤：求 $\sqrt I$，与 $I(V(I))$ 对照；适用条件：代数闭域上零点定理直接成立；边界：根式抹去重数与切线信息，需要保留重数时使用非根理想；代价：一般环上只有根式等于素理想之交的远亲表述。
+
+\noindent\textbf{三、主分解法。}输入：诺特环中的理想；步骤：写成准素理想之交，标出孤立素理想与嵌入素理想；适用条件：环满足升链条件；边界：嵌入分支几何不可见，不可按分解项数计分支；代价：显式分解在高维环上计算困难。
+
+\noindent\textbf{四、局部化取邻域。}输入：素理想 $p$；步骤：取 $S=R\setminus p$，构造 $R_p$；适用条件：交换环；边界：局部化排除其他位置分母与极点，不保留全局分支信息；代价：局部行为要在全局环之外单独判断。
+
+\noindent\textbf{五、Čech 上同调核算。}输入：仿射覆盖与层 $\mathcal{F}$；步骤：写交上闭链，检查是否为局部截面之差，商出一阶上同调；适用条件：覆盖足够精细；边界：粗覆盖上 Čech 群可能偏小，需精化极限；代价：一般空间上同调还要配合正合列与谱序列。
+
+\noindent\textbf{六、判别式光滑性判据。}输入：短 Weierstrass 方程系数 $a,b$；步骤：算 $\Delta=-16(4a^3+27b^2)$，$\Delta\neq0$ 判光滑，$\Delta=0$ 判退化；适用条件：特征不为 $2,3$ 的域；边界：特征 $2,3$ 需一般 Weierstrass 方程，公式改写；代价：判光滑不替代奇点局部环分析。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+仿射簇维数 & 点 $0$、曲线 $1$、曲面 $2$ & 素理想严格链最大长度，见部一第 4 章。\\
+$\mathbb{P}^n(\mathbb{F}_q)$ 点数 & $(q^{n+1}-1)/(q-1)$ & 齐次坐标等价类计数，见部一第 5 章。\\
+Bézout 交点总数 & $mn$ & 两曲线次数乘积，计重数含无穷远，见部一第 6 章。\\
+椭圆曲线判别式 & $\Delta=-16(4a^3+27b^2)$ & 非零为光滑，零为退化，见部一第 7 章。\\
+$\mathcal{O}(d)$ 截面维数 & $d+1\ (d\ge0)$ & $\mathbb{P}^1$ 上齐次多项式单项式个数。\\
+结式判别 & 公共根 $\iff\operatorname{Res}(f,g)=0$ & 两一元多项式公共根的系数条件。\\
+局部环极大理想 & $pR_p$ & 素理想在局部化中的扩张，唯一极大理想。\\
+凝聚层对应 & 仿射开集上有限生成模 & 局部有限生成且关系有限，见部二第 9 章。\\
+不可约分支类型 & 孤立素理想 / 嵌入素理想 & 前者可见，后者被包含，见部一第 4 章。\\
+模空间参数 & 同构类坐标与 $j$ 不变量 & 椭圆曲线模空间 $M_{1,1}$，见部二第 11 章。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1591–1637 & 符号代数与解析几何 & Viète 字母记法铺垫，Descartes 绑定曲线与方程。\\
+1851–1882 & 黎曼面与函数域 & Riemann 展开多叶曲面，Dedekind–Weber 译成理想语言。\\
+1870–1905 & 消元与理想分解 & Kronecker 消元传统，Lasker 给出多项式环主分解。\\
+1890–1921 & 基定理与诺特环 & Hilbert 有限生成，Noether 以升链条件重构交换代数。\\
+1930–1946 & 拓扑化与公理化 & Zariski 固定闭集拓扑，Weil 把簇搬到任意域。\\
+1955–1956 & 凝聚层与 GAGA & Serre 引入层与上同调，对照代数层与解析层。\\
+1960–1965 & 概形语言与 GIT & Grothendieck 总装 EGA，Mumford 提供模空间商框架。\\
+1970–1978 & 上同调与猜想证明 & étale 上同调建成，Deligne 证明 Weil 猜想，Yau 证 Calabi 猜想。\\
+1989–1990 & 镜像对称入口 & 五次三维形镜像计数，几何与物理交叉方向成型。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：$V(x+y,\ x-y)$ 由 $x=-y$ 与 $x=y$ 联立得 $x=y=0$，单点 $(0,0)$。
+  \item 第 2 章选题：$k[x,y]/(x)\cong k[y]$，关系 $x=0$ 后只剩变量 $y$。
+  \item 第 3 章选题：$\sqrt{(x^2,y^3)}=(x,y)$，零点集为原点；$f^m$ 落入理想则 $f$ 含 $x$ 或 $y$ 因子。
+  \item 第 4 章选题：$V(x(y-x))$ 分支为直线 $x=0$ 与 $y=x$，对应素理想 $(x)$、$(y-x)$，坐标环含零除子。
+  \item 第 5 章选题：$x^2+y^2=1$ 齐次化为 $X_1^2+X_2^2-X_0^2=0$，无穷远 $X_0=0$ 给出 $X_1^2+X_2^2=0$。
+  \item 第 6 章选题：圆 $x^2+y^2=1$ 与直线 $x=0$ 交于 $(0,1),(0,-1)$，两点切线不同，重数各 $1$。
+  \item 第 7 章选题：$E:y^2=x^3-x$ 中 $a=-1,b=0$，$\Delta=-16\cdot4(-1)^3=64\neq0$，曲线光滑。
+  \item 第 8 章选题：$k[x]$ 中 $(x)$ 是闭点对应极大理想，$(0)$ 是一般点对应非极大素理想。
+  \item 第 9 章选题：$\Gamma(\mathbb{P}^1,\mathcal{O}(3))$ 维数 $4$，基为 $x_0^3,x_0^2x_1,x_0x_1^2,x_1^3$。
+  \item 第 10 章选题：$f=x^2-4$ 与 $g=x+2$ 有公共根 $-2$，结式为零；代入公共根一致。
+  \item 第 11 章选题：$w^2=z$ 的黎曼面两叶粘合，分支点为 $z=0$ 与 $z=\infty$，绕零一周两值互换。
+  \item 第 12 章选题：$f=x^2-4,\ g=x+2$ 公共根 $-2$，结式为零；无解对照 $x^2+1$ 与 $x-2$ 结式非零。
+  \item 第 13 章选题：函数域 $K=\mathbb{C}(x,y)$ 相对 $\mathbb{C}(x)$ 二次扩张，方程对 $y$ 次数为 $2$。
+  \item 第 14 章选题：$k[x]$ 诺特性由基定理逐次多项式扩张保证，理想自动有限生成。
+  \item 第 15 章选题：诺特环等价条件含理想有限生成、非空理想集合有极大元；主分解有限依赖升链条件。
+  \item 第 16 章选题：$\mathbb{A}^1_\mathbb{C}$ 闭集为有限点集与全集，补集为有限点之外的开集。
+  \item 第 17 章选题：$x^2+y^2=1$ 在 $\mathbb{F}_2$ 上枚举四对坐标，平方即自身，解数按等式清点。
+  \item 第 18 章选题：凝聚层在仿射开集上对应有限生成模，有限性由诺特环保障。
+  \item 第 19 章选题：环同态 $R\to S$ 把 $S$ 的素理想收缩回 $R$，诱导 $\operatorname{Spec}S\to\operatorname{Spec}R$。
+  \item 第 20 章选题：椭圆曲线 $E_1:y^2=x^3+1$ 与 $E_2:y^2=x^3-x$ 的 $j$ 不变量不同，模空间上为不同点。
+  \item 第 21 章选题：五次三维形次数 $5$、维数 $3$，直线数 $2875$，属相交理论高维计数原型。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item Hilbert, D., Über die vollen Invariantensysteme, Mathematische Annalen 42, 1893（零点定理原始表述）。
+  \item Dedekind, R. 与 Weber, H., Theorie der algebraischen Functionen einer Veränderlichen, Crelle 92, 1882。
+  \item Serre, J.-P., Faisceaux algébriques cohérents, Annals of Mathematics 61, 1955。
+  \item Grothendieck, A. 等, Éléments de géométrie algébrique (EGA), IHÉS Publications Mathématiques, 1960 年起分卷。
+  \item Deligne, P., La conjecture de Weil I, Publications Mathématiques de l'IHÉS 43, 1973。
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item Zariski, O., Introduction to Algebraic Geometry, 1949（簇、有理映射与不可约性整理）。
+  \item Mumford, D., Geometric Invariant Theory, 1965（群作用商空间与模空间框架）。
+  \item Hartshorne, R., Algebraic Geometry, Springer, 1977（概形与上同调综合教材）。
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item Atiyah, M. F. 与 Macdonald, I. G., Introduction to Commutative Algebra, Addison-Wesley, 1969（交换代数基础）。
+  \item Reid, M., Undergraduate Algebraic Geometry, Cambridge University Press, 1988（本科入口曲线与簇）。
+  \item Fulton, W., Algebraic Curves, Benjamin, 1969（代数曲线与除子入门）。
+  \item Shafarevich, I. R., Basic Algebraic Geometry, Springer（代数几何综合导论）。
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$k$ & 基域，首现部一第 1 章。\\
+$k^n$ & $n$ 维仿射空间，首现部一第 1 章。\\
+$\mathbb{P}^n$ & $n$ 维射影空间，首现部一第 5 章。\\
+$\operatorname{Spec}R$ & 环 $R$ 的素谱，首现部一第 8 章。\\
+$\mathcal{O}_X$ & 空间 $X$ 的结构层，首现部一第 9 章。\\
+$H^i(X,\mathcal{F})$ & 层 $\mathcal{F}$ 的第 $i$ 阶上同调群，首现部一第 9 章。\\
+$\Delta$ & 椭圆曲线判别式，首现部一第 7 章。\\
+$S^{-1}R$ & 环 $R$ 关于乘法子集 $S$ 的局部化，首现部一第 8 章。\\
+$\sqrt I$ & 理想 $I$ 的根式，首现部一第 3 章。\\
+FAC & Faisceaux algébriques cohérents，Serre 1955 论文，首现部二第 9 章。\\
+GAGA & Géométrie algébrique et géométrie analytique，Serre 1956 论文。\\
+EGA & Éléments de géométrie algébrique，Grothendieck 概形体系列。\\
+GIT & Geometric Invariant Theory，Mumford 1965 著作。\\
+Čech & 覆盖交上闭链与边界的上同调核算方式，首现部一第 9 章。\\
+K3 & 二维 Calabi–Yau 曲面类别，首现部二第 12 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：从曲线方程到零点集的对应}
+\begin{itemize}
+  \item 时间线：1637 年 Descartes 把曲线写成方程，19 世纪消元传统处理公共根，1893 年 Hilbert 零点定理补齐理想与点集对应。
+  \item 根因：早期工作只有方程与直观图形，缺少理想、根理想的严格概念；环与点集双向映射的缺口直到零点定理才闭合。
+  \item 可迁移教训：几何对象与代数对象的对应必须写成双向映射并验证等式；只给一个方向的构造，不能声称两者等价。
+\end{itemize}
+
+\noindent\textbf{案例二：非根理想的重数信息被几何抹去}
+\begin{itemize}
+  \item 时间线：多项式环中 $(x^2,y^2)$ 与 $(x,y)$ 给出同一原点；强零点定理给出 $I(V(I))=\sqrt I$；交点重数理论另保留幂次信息。
+  \item 根因：零点集只记录约束是否成立，不记录约束叠了几次；把重数误当点的差别，会低估切线与相切的代数位置。
+  \item 可迁移教训：区分「集合差别」与「结构差别」；研究交点、奇点时要回到局部环与非根理想，不能只看消失理想。
+\end{itemize}
+
+\noindent\textbf{案例三：凝聚层框架安放到概形结构层}
+\begin{itemize}
+  \item 时间线：1940 年代层与谱序列在拓扑分析中成熟，1955 年 Serre 在经典簇上建立凝聚层理论，1960 年代 EGA 将其安放到概形结构层上。
+  \item 根因：簇的局部函数与整体截面长期分散在各定理中，缺少统一的局部—整体组织框架；层公理与有限性条件提供了这一框架。
+  \item 可迁移教训：新工具进入老领域时，先确认前置概念是否成熟；层论能落地，依赖 Noether 环与 Zariski 拓扑已经就位，抽象不能跳过基础环节。
+\end{itemize}

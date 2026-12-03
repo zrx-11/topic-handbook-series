@@ -1,0 +1,259 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+范畴 & category & 由对象类、态射集、复合规则与单位态射构成的结构。\\
+对象 & object & 范畴中被讨论的成员，自身不必带内部元素结构。\\
+态射 & morphism & 对象之间的箭头，配复合与单位规则。\\
+箭头 & arrow & 态射的直观叫法，范畴关系由箭头表达。\\
+复合 & composition & 两条首尾相接的箭头按次序合并得到的新箭头。\\
+单位态射 & identity morphism & 每个对象上保持不动的自箭头，满足单位律。\\
+集合范畴 & category of sets & 对象为集合、箭头为普通函数的范畴，记作 Set。\\
+群范畴 & category of groups & 对象为群、箭头为群同态的范畴，记作 Grp。\\
+反范畴 & opposite category & 把原范畴全部箭头方向反转所得的范畴。\\
+幺半群 & monoid & 带单位元与结合乘法的集合，可读作单对象范畴。\\
+同构态射 & isomorphism & 存在互逆箭头的态射，两个对象经它不可区分。\\
+局部小 & locally small & 任意两个对象之间的 Hom 集都是集合。\\
+小范畴 & small category & 对象类与全体态射合起来只是一个集合。\\
+大范畴 & large category & 对象类成为真类的范畴，需固定宇宙层级处理。\\
+偏序集 & poset & 对象为元素、箭头为次序关系的范畴，复合由传递性给出。\\
+空范畴 & empty category & 不含任何对象与态射的范畴。\\
+离散范畴 & discrete category & 只有单位箭头、无非平凡箭头的范畴。\\
+函子 & functor & 范畴之间保持对象与箭头复合、单位规则的映射。\\
+共变函子 & covariant functor & 沿原方向搬运箭头、保持复合次序的函子。\\
+反变函子 & contravariant functor & 反转箭头方向与复合次序的函子，等价于反范畴上的共变函子。\\
+Hom 函子 & Hom functor & 记录对象之间态射全体的函子，分两侧。\\
+忠实函子 & faithful functor & 各 Hom 映射为单射的函子。\\
+完全函子 & full functor & 各 Hom 映射为满射的函子。\\
+嵌入函子 & embedding functor & 同时忠实且完全的函子，在 Hom 层双射。\\
+遗忘函子 & forgetful functor & 把带结构对象映到底层集合、同态映到底层函数的函子。\\
+自由函子 & free functor & 从集合生成带自由结构对象的函子，与遗忘函子配对。\\
+自然变换 & natural transformation & 两个函子之间逐对象给出、且满足自然性的一族分量箭头。\\
+自然性方块 & naturality square & 分量随对象间箭头相容所满足的交换等式。\\
+自然同构 & natural isomorphism & 各分量均可逆的自然变换，逆变换仍是自然变换。\\
+函子同构 & isomorphism of functors & 函子之间的自然同构，两侧函子在箭头层可逆。\\
+垂直复合 & vertical composition & 同一对函子位置上两条自然变换沿分量复合。\\
+水平复合 & horizontal composition & 两个函子经中间函子复合时，自然变换沿函子层复合。\\
+函子范畴 & functor category & 函子为对象、自然变换为箭头的范畴。\\
+可表函子 & representable functor & 自然同构于某个 Hom 函子的取值于集合的函子。\\
+表示对象 & representing object & 使函子与其 Hom 函子自然同构的代表对象。\\
+Yoneda 引理 & Yoneda lemma & 自然变换全体与代表对象取值之间的双射。\\
+Yoneda 嵌入 & Yoneda embedding & 把对象映到其 Hom 函子的完全忠实嵌入。\\
+积 & product & 由两个对象与投影箭头构成、满足积泛性质的对象。\\
+余积 & coproduct & 由两个对象与单射箭头构成、满足余积泛性质的对偶对象。\\
+等化子 & equalizer & 记录两条平行箭头相等之处的泛对象。\\
+拉回 & pullback & 满足两边箭头落在同一处的泛矩形对象。\\
+并推 & pushout & 拉回在反范畴中的对偶构造。\\
+极限 & limit & 图表上泛锥对应的对象，保持到各顶点的箭头相容。\\
+余极限 & colimit & 图表上泛余锥对应的对象，极限的对偶。\\
+泛性质 & universal property & 由唯一中介箭头刻画的对象判定条件。\\
+锥 & cone & 从一个对象到图表各顶点的相容箭头族，极限为其泛中介。\\
+左伴随 & left adjoint & 在 Hom 等价中位于函数侧的函子。\\
+右伴随 & right adjoint & 在 Hom 等价中位于取值侧的函子。\\
+单位 & unit & 伴随给出的自然变换 Id 到 GF。\\
+余单位 & counit & 伴随给出的自然变换 FG 到 Id。\\
+三角恒等式 & triangle identity & 单位与余单位经函子搬运后复合为恒等的两条等式。\\
+单子 & monad & 自函子 T 配单位与乘法的三元组结构。\\
+三元组 & triple & 单子的早期叫法，指整体三元组。\\
+单位律 & unit law & 单子单位与乘法复合后回到恒等的等式。\\
+结合律 & associativity law & 乘法自函子复合后满足的协调等式。\\
+Kleisli 范畴 & Kleisli category & 对象同原范畴、箭头为到包装层箭头的单子分解范畴。\\
+EM 代数 & Eilenberg–Moore algebra & 单子代数，配解释箭头满足两条律。\\
+同构 & isomorphism & 存在互逆箭头的对象对照关系。\\
+范畴同构 & isomorphism of categories & 函子严格互逆的范畴对照，比等价更强。\\
+骨架 & skeleton & 每个同构类取一个代表对象得到的等价小范畴。\\
+对象同构 & isomorphism of objects & 对象层经互逆箭头给出的不可区分关系。\\
+完全忠实 & fully faithful & 函子在 Hom 层双射，同时忠实且完全。\\
+本质满 & essentially surjective & 每个目标对象在源范畴中都有同构像。\\
+伴随 & adjunction & 两侧 Hom 集自然同构的函子配对关系。\\
+伴随函子 & adjoint functor & 参与某一伴随配对的函子，分左、右两侧。\\
+左延伸 & left Kan extension & 沿函子取余极限式合并的泛延伸。\\
+右延伸 & right Kan extension & 沿函子取极限式约束的泛延伸。\\
+站点 & site & 配一族覆盖关系的范畴，用于定义层。\\
+预层 & presheaf & 站点范畴到取值范畴的反变函子。\\
+层 & sheaf & 满足局部截面唯一粘合公理的预层。\\
+粘合公理 & gluing axiom & 相容局部截面在覆盖下存在唯一整体截面的条件。\\
+覆盖关系 & covering relation & 规定哪些箭头族视为拼满一个对象的站点规则。\\
+可表预层 & representable presheaf & 由站点对象给出的可表函子。\\
+截面 & section & 层在站点对象上的取值元素。\\
+逆像 & inverse image & 沿几何映射回拉的伴随一侧构造。\\
+直接像 & direct image & 沿几何映射前推的伴随一侧构造。\\
+Lawvere 理论 & Lawvere theory & 把代数理论编码为有限积范畴的范畴化表述。\\
+模型 & model & 理论范畴到取值范畴的保积函子。\\
+理论 & theory & 描述可定义运算与方程的范畴化结构。\\
+保积函子 & product-preserving functor & 保持有限积结构的模型函子。\\
+同态 & homomorphism & 两个模型或代数之间保持运算的箭头。\\
+商模型 & quotient model & 由等化子约束选出的满足附加方程的模型。\\
+自由模型 & free model & 理论范畴上伴随构造给出的泛型模型。\\
+函子语义 & functorial semantics & 把语法理论与语义模型分别作为范畴、以函子对应的解释路线。\\
+一致性 & coherence & 基础等式推出所有复合交换图交换的条件。\\
+一致同构 & coherent isomorphism & 只在选定同构意义下结合、不需严格相等的结构对照。\\
+交换图 & commutative diagram & 不同路径复合后重合的箭头图。\\
+双范畴 & bicategory & 放宽严格结合、复合在同构意义下协调的二维结构。\\
+模型范畴 & model category & 配弱等价、纤维化、纤维三类箭头并满足提升分解公理的范畴。\\
+弱等价 & weak equivalence & 局部化后视为可逆的精细等价关系。\\
+纤维化 & fibration & 模型范畴中控制扩张与提升的一类箭头。\\
+单纯集 & simplicial set & 由各维单纯形与面、退化映射确定的组合空间。\\
+单纯映射 & simplicial map & 单纯集之间保持面与退化映射的箭头。\\
+Kan 复形 & Kan complex & 满足角填充条件的单纯集，是模型结构中的纤维对象。\\
+导出范畴 & derived category & 链复形范畴按拟同构局部化所得范畴。\\
+拟同构 & quasi-isomorphism & 各同调层均为同构的链复形映射。\\
+叠 & stack & 粘合数据本身在覆盖交处同构相容的放宽粘合结构。\\
+局部化 & localization & 把指定一类箭头形式求逆所得范畴。\\
+同伦等价 & homotopy equivalence & 几何实现层面的弱等价对照。\\
+拓扑空间 & topological space & 同伦与模型范畴研究中的基础对象。\\
+子对象 & subobject & 用单态射刻画的对象包含关系。\\
+单态射 & monomorphism & 左消去律成立的箭头，对应嵌入。\\
+满态射 & epimorphism & 右消去律成立的箭头，对应覆盖。\\
+单位对象 & unit object & 带投影与求值配套的积构造基准对象。\\
+投影 & projection & 积对象到各分量的箭头。\\
+求值映射 & evaluation map & 把函数对象与参数作用得到结果的箭头。\\
+函数空间 & function space & 对象层记录两对象间箭头全体的指数对象。\\
+指数对象 & exponential object & 乘积函子右伴随给出的函数空间对象。\\
+笛卡尔闭范畴 & cartesian closed category & 带有限积且每对对象有指数对象的范畴。\\
+自函子 & endofunctor & 从范畴到自身的函子，单子的承载者。\\
+自由群 & free group & 以集合为生成元、不含附加关系的群。\\
+上同调 & cohomology & 代数拓扑中按同伦不变量分级的构造，范畴论起源问题之一。\\
+同伦群 & homotopy group & 记录映射类相容关系的群，范畴论起源问题之一。\\
+解集合 & solution set & Freyd 伴随判别中用于存在性核验的条件。\\
+完备性 & completeness & 范畴内相应极限普遍存在的性质。\\
+层范畴 & category of sheaves & 站点上全体层与其同态构成的范畴。\\
+几何实现 & geometric realization & 把单纯集送到拓扑空间的标准函子。\\
+替换函子 & substitution functor & 逻辑中对应变量代入的函子，量词为其左右伴随。\\
+量词 & quantifier & 作为替换函子左右伴随的逻辑构造。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+范畴四要素 & 对象类、态射集、复合规则、单位态射，缺一不可。\\
+结合律 & 三条箭头相继复合，括号次序不影响结果。\\
+单位律 & 复合前后与单位态射相接，箭头保持不变。\\
+Hom 集 & 两个对象之间全部箭头构成的集合。\\
+共变函子 & 沿原方向搬运，保持复合次序与单位。\\
+反变函子 & 反转箭头方向，等价于反范畴上的共变函子。\\
+自然变换 & 分量箭头配自然性方块，随对象间箭头相容。\\
+自然性等式 & 两侧搬运沿方块两条路径给出同一箭头。\\
+自然同构 & 各分量可逆，逆变换仍是自然变换。\\
+自然变换集 & 记作 Nat(F,G)，函子范畴的 Hom 集。\\
+Yoneda 双射 & Nat(Hom(A,-),F) 与 F(A) 一一对应。\\
+积泛性质 & 投影配唯一中介，任意一对箭头收回积对象。\\
+余积泛性质 & 单射配唯一余中介，任意一对箭头送出余积对象。\\
+等化子 & 记录平行箭头相等之处，中介箭头唯一。\\
+拉回 & 两边箭头落在同一处的泛矩形，中介唯一。\\
+极限锥 & lim F 为泛锥，到图表各顶点的箭头相容。\\
+余极限余锥 & colim F 为泛余锥，是极限的对偶。\\
+伴随 Hom 等价 & F 左伴随 G：两侧 Hom 集自然同构。\\
+三角恒等式 & 单位与余单位经函子搬运后复合为恒等。\\
+单子三元组 & (T,η,μ)，单位自然变换与乘法自然变换。\\
+Kleisli 复合 & Kleisli 箭头经乘法压层后复合。\\
+范畴等价 & 完全忠实且本质满，两侧函子复合自然同构于恒等。\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1942 & 自然等价的草稿场合 & Eilenberg 与 Mac Lane 在群上同调与同伦群对照中整理一致对应；具体成文场合待核。\\
+1945 & 范畴、函子、自然变换公理化 & 《General Theory of Natural Equivalences》，Trans. AMS 58:231–294。\\
+1956–1958 & 伴随函子与 Kan 延伸成文 & Kan《Adjoint functors》，Trans. AMS 87:294–329；1956 年收稿。\\
+1958 & 站点与层范畴提出 & Grothendieck 路线把层作为站点上的反变函子与粘合条件。\\
+1960 年代 & Lawvere 函子语义成形 & 代数理论编码为有限积范畴，模型为保积函子。\\
+1963 & Lawvere 博士论文 & 哥伦比亚大学博士论文，给出代数理论的范畴描述。\\
+1963 & 函子语义公开讨论 & Lawvere 论文载 PNAS 50(5):869，1963 年提交。\\
+1963 & Mac Lane 一致性问题 & 结合同构、交换同构拼成的图须交换，基础等式推出复合等式。\\
+1965 & Eilenberg–Moore 代数 & Illinois J. Math. 9:381–398，EM 代数与伴随分解。\\
+1965 & Kleisli 范畴 & Proc. AMS 论文给出 Kleisli 分解；卷页待核。\\
+1966 & 层与拓扑系统表述 & Grothendieck，Tohoku Math. J. 9:119–221。\\
+1967 & 模型范畴公理 & Quillen《Homotopical Algebra》，LNM 100。\\
+1971 & 范畴论教材定型 & Mac Lane《Categories for the Working Mathematician》，Springer GTM 5。\\
+1970 年代 & 单子与三元组组织代数理论 & 自由模型、商模型在伴随与单子框架下范畴化。\\
+1970 年代 & 封闭范畴与指数对象整理 & 函数空间作为乘积右伴随的位置逐步明确。\\
+1980 & 类型与命题对应文本流传 & Howard 笔记于 1980 年入 Curry 纪念文集；早期文稿年份待核。\\
+1986 & 范畴与类型逻辑结合 & Lambek–Scott《Introduction to Higher-Order Categorical Logic》，Cambridge UP。\\
+1990 年代 & 高阶范畴与弱等价 & 双范畴、n-范畴与模型范畴推广；部分作者分工待核。\\
+2000–2010 & 导出范畴与叠 & 同调不变量在导出范畴陈述，叠承担模空间粘合。\\
+2000–2010 & 类型论与同伦对接公开讨论 & HoTT 方向进入公开讨论；首发会议年份待核。\\
+2020 年代 & 证明库与公开讲义收录范畴条目 & 部署为可观测事实，条目数量随版本更新；未评审结论另标。\\
+待核 & 早期论文卷页与分工 & Kleisli 卷页、部分 1990 年代文献分工等列入验收报告待核清单。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item \textbf{范畴论只是集合论的包装。} 范畴由对象与箭头规则承载，态射不必是函数；集合范畴只是众多实例之一。
+  \item \textbf{范畴的态射一定是函数。} 态射是满足复合与单位规则的箭头，偏序范畴、单对象范畴中的箭头都不是函数。
+  \item \textbf{对象比箭头更根本。} Yoneda 嵌入说明对象由它指向各处的箭头整体确定，箭头规则先于内部构造。
+  \item \textbf{函子保持所有范畴性质。} 函子必然保持同构，但单态射、满态射一类性质不被一般函子自动保持。
+  \item \textbf{完全函子把对象映满。} 完全指 Hom 映射满射，是态射层性质；对象是否被覆盖属于本质满条件。
+  \item \textbf{反变函子无需反范畴处理。} 反变函子等价于反范畴上的共变函子，方向反转必须显式记录。
+  \item \textbf{自然变换的分量可以各自任选。} 分量必须随对象间箭头满足自然性方块，相容是可核验等式而非自由选择。
+  \item \textbf{自然同构等于函子相等。} 自然同构只要求各分量可逆，函子相等是更强的逐点恒等。
+  \item \textbf{Yoneda 引理给出对象内部构造名单。} 双射把自然变换层信息收回对象层取值，不直接暴露内部元素。
+  \item \textbf{可表函子的表示对象可以任意不同。} 表示对象在同构意义下唯一，由 Yoneda 嵌入保证。
+  \item \textbf{积就是元素的笛卡尔积，与泛性质无关。} 积由投影箭头与唯一中介刻画，元素有序对只是集合范畴中的落地形式。
+  \item \textbf{余积就是集合的并集。} 余积由单射与泛余中介刻画，集合范畴中的不交并只是其特例。
+  \item \textbf{极限在任意范畴中都存在。} 极限存在依赖目标范畴的完备性与图表条件，须逐范畴核验。
+  \item \textbf{伴随函子总是成对自动出现。} 伴随存在需经 Hom 翻译与解集合一类条件判别，不保证两侧自动配齐。
+  \item \textbf{左伴随保持极限。} 保持方向相反：右伴随保持极限，左伴随保持余极限。
+  \item \textbf{单子就是幺半群。} 幺半群是单对象范畴或集合上的乘法；单子是自函子与自然变换构成的三元组，层级不同。
+  \item \textbf{Kleisli 范畴的对象与原范畴不同。} Kleisli 范畴对象与原范畴相同，改变的是箭头类型。
+  \item \textbf{范畴等价就是范畴同构。} 等价只要求完全忠实与本质满，复合自然同构于恒等；同构要求函子严格互逆。
+  \item \textbf{骨架是给对象重新编号。} 骨架在每个同构类取代表对象，不改变同构类，编号只是代表元选取。
+  \item \textbf{大范畴内部可以自由取全体函子构成函子范畴。} 规模分层受宇宙约束，源范畴过大时函子全体可能超出集合规模。
+\end{enumerate}

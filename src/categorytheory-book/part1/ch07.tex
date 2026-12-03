@@ -1,0 +1,91 @@
+% @part1 @ch07  《范畴论》第 7 章
+\chapter{单子、Kleisli 范畴与代数}
+\markboth{第 7 章\quad 单子、Kleisli 范畴与代数}{第 7 章\quad 单子、Kleisli 范畴与代数}
+
+伴随把两个范畴配对，复合 \(GF\) 留在原范畴上成为一个自函子。这个自函子配上两条自然变换，就得到范畴论中结构最丰富的对象之一：单子。单子用单位与乘法两条等式刻画「先包一层、再压一层」的规则，并给出两种分解视角：Kleisli 范畴与 Eilenberg–Moore 代数。这一章写出三元组与等式，展开 Kleisli 箭头的复合，再对照 EM 代数；代价是概念链条长，收益是带副作用的计算构造与代数理论在同一形式下落地。
+
+\section{单子的三元组结构}
+
+范畴 \(\mathcal{C}\) 上的\textbf{单子}（monad）是一个三元组 \((T,\eta,\mu)\)：\(T:\mathcal{C}\to\mathcal{C}\) 是自函子，\(\eta:\mathrm{Id}_{\mathcal{C}}\Rightarrow T\) 是单位自然变换，\(\mu:T^2\Rightarrow T\) 是乘法自然变换。两条单位律为
+\[
+\mu\circ T\eta=\mathrm{id}_T=\mu\circ\eta_T,
+\]
+即在每个对象 \(X\) 处，先包一层再压回与直接保留相等；结合律为
+\[
+\mu\circ T\mu=\mu\circ\mu_T,
+\]
+即三层 \(T^3X\) 沿两种压层顺序得到同一结果。
+
+三条规则对应幺半群的单位与结合律，但层次不同：\(T\) 是自函子，\(\eta,\mu\) 是自然变换，等式在函子与自然变换层成立。单子不是单个对象上的乘法，而是范畴上整体的结构变换。标准记号把 \(T\) 作用后的对象写成 \(TX\)，乘法 \(\mu_X:T(TX)\to TX\)。
+
+伴随天然给出单子。若 \(F\dashv G\) 是伴随，复合 \(T=GF:\mathcal{C}\to\mathcal{C}\) 配单位 \(\eta\) 与由余单位 \(\varepsilon\) 经 \(G\) 搬运得到的乘法 \(\mu=G\varepsilon F\)，构成单子。反过来，一个单子可经伴随分解成一对伴随函子，Kleisli 构造与 Eilenberg–Moore 构造是两种标准分解，第 2、3 节分别展开。
+
+\section{Kleisli 范畴}
+
+给定单子 \((T,\eta,\mu)\)，\textbf{Kleisli 范畴}（Kleisli category）\(\mathcal{C}_T\) 的对象与 \(\mathcal{C}\) 相同；从 \(A\) 到 \(B\) 的 Kleisli 箭头定义为原范畴中的箭头 \(A\to TB\)。Kleisli 单位箭头是 \(\eta_A:A\to TA\)。两条 Kleisli 箭头 \(f:A\to TB\)、\(g:B\to TC\) 的 Kleisli 复合为
+\[
+g\star f=\mu_C\circ T(g)\circ f:A\to TC.
+\]
+先把 \(f\) 的结果包进 \(TB\)，用 \(g\) 作用到 \(TC\)，再用乘法压回。
+
+结合律由单子的结合律与函子保复合推出；单位律由单子单位律推出。Kleisli 范畴把「返回包装值」的函数单独组织起来：普通函数返回值本身，Kleisli 函数返回包装值，复合时统一解包再重包。带可选值、状态与不确定结果的计算，常按 Kleisli 箭头阅读。
+
+Kleisli 构造给出伴随分解：自由 \(T\)-代数函子与遗忘函子构成伴随，其复合正是原单子。这一分解方向上，Kleisli 范畴保留单子的箭头复合规则，对象层不加额外代数约束。
+
+\section{Eilenberg–Moore 代数}
+
+单子 \((T,\eta,\mu)\) 的一个 \textbf{Eilenberg–Moore 代数}（Eilenberg–Moore algebra）是对象 \(X\) 配箭头 \(a:TX\to X\)，满足两条等式。单位条件：\(a\circ\eta_X=\mathrm{id}_X\)，即单位嵌入后再解释回到原值；结合条件：\(a\circ\mu_X=a\circ T(a)\)，即先压层再解释，与先逐层解释再压层结果相同。
+
+代数同态 \(h:(X,a)\to(Y,b)\) 是原范畴箭头 \(h:X\to Y\)，使 \(b\circ T(h)=h\circ a\)。全体 \(T\)-代数与代数同态构成 Eilenberg–Moore 范畴 \(\mathcal{C}^T\)。遗忘函子把代数退回底层对象，自由代数函子把 \(X\) 映为 \((TX,\mu_X)\)，两者构成伴随，复合仍为单子 \(T\)。
+
+两种分解互补：Kleisli 范畴从箭头复合规则进入，EM 范畴从对象上的解释结构进入。同一个单子在两边给出不同的伴随分解；EM 范畴带有最完整的代数对象信息，Kleisli 范畴则最贴近带包装返回的计算形式。
+
+\begin{keypoint}
+\kp{单子是自函子加单位与乘法，配两条单位律与一条结合律}
+\textbf{三元组}：自函子 \(T\)、单位 \(\eta:\mathrm{Id}\Rightarrow T\)、乘法 \(\mu:T^2\Rightarrow T\)。
+\textbf{单位律}：\(\mu\circ T\eta=\mathrm{id}_T=\mu\circ\eta_T\)；结合律：\(\mu\circ T\mu=\mu\circ\mu_T\)。
+\textbf{伴随生成单子}：\(F\dashv G\) 的复合 \(T=GF\) 配 \(\eta\) 与 \(\mu=G\varepsilon F\)。
+\textbf{Kleisli 箭头即 \(A\to TB\)}；复合为 \(g\star f=\mu_C T(g) f\)，单位为 \(\eta_A\)。
+\textbf{EM 代数带解释箭头}：\(a:TX\to X\)，满足单位条件与结合条件。
+\textbf{两种分解互补}：Kleisli 走复合规则，EM 走对象解释，复合伴随都回到原单子。
+\end{keypoint}
+
+\section{算例：Maybe 单子的包装与压层}
+
+取 \(\mathbf{Set}\) 上的 Maybe 单子：自函子 \(T\) 把集合 \(X\) 映为 \(TX=X\sqcup\{\mathsf{nil}\}\)，即可选值集合；单位 \(\eta_X:X\to TX\) 把 \(x\) 映为 \(\mathsf{Just}(x)\)；乘法 \(\mu_X:T(TX)\to TX\) 规则为 \(\mu_X(\mathsf{Just}(\mathsf{Just}(x)))=\mathsf{Just}(x)\)，\(\mu_X(\mathsf{Just}(\mathsf{nil}))=\mathsf{nil}\)，外层 \(\mathsf{nil}\) 情形对应两层皆空。
+
+口径写明：\(X\) 为任意集合，\(\mathsf{nil}\) 是唯一空值标记；若 \(X\) 含 \(n\) 个元素，则 \(TX\) 含 \(n+1\) 个元素。取 \(X=\{0,1\}\)，则 \(TX=\{0,1,\mathsf{nil}\}\)，共 3 个元素；\(T(TX)\) 含 \(4\) 个元素：\(\mathsf{Just}(0)\)、\(\mathsf{Just}(1)\)、\(\mathsf{Just}(\mathsf{nil})\)、\(\mathsf{nil}\)。
+
+核验单位律：\(\mu_X\circ T\eta_X\) 作用在 \(x\) 上，先包成 \(\mathsf{Just}(\mathsf{Just}(x))\) 再压回 \(\mathsf{Just}(x)\)；\(\mu_X\circ\eta_{TX}\) 直接在 \(TX\) 上取单位，结果同为 \(\mathsf{Just}(x)\)。Kleisli 箭头 \(f:X\to TY\) 是返回可选值的函数；两条可选值函数复合时，\(g\star f\) 先取 \(f\) 的可选结果，非空才施加 \(g\)，空则直通空值。EM 代数 \((X,a)\) 中 \(a:TX\to X\) 要求 \(\eta\) 嵌入后解释回原值，空值须由代数规则指定一个默认解释。
+
+\section{深入：类比、边界与单子的位置}
+
+单子与幺半群的类比只到形式层。幺半群是单对象范畴或一个集合上的乘法；单子是自函子与自然变换构成的三元组，等式在函子层成立。把类比当成定义，会忽略 \(T\) 作用与自然变换的位置；对照第 1 章的单对象范畴，两者是不同层级的结构。
+
+单子不自带求值规则。它规定包装与压层的代数等式，具体「空值如何传播」「状态如何读写」要在 Kleisli 或 EM 范畴中由箭头与同态落地。范畴论中的单子概念先于程序设计语言中的单子用法；后者是前者在类型与函数范畴上的实例化，不能反过来用编程直觉代替范畴定义。
+
+伴随分解的两种形式并非等价。Kleisli 范畴与 EM 范畴给出不同的伴随对，信息组织方式不同；判断某结构更接近哪一种，看关注点在箭头复合还是对象解释。单子在分析代数理论、函子语义与计算模型时反复出现，但其存在性同样受范畴规模与伴随条件约束，不是任意自函子都能配上合法的 \(\eta,\mu\)。
+
+列表单子是另一标准实例。自函子 \(T(X)=X^*\) 即 \(X\) 元素的有限序列全体；单位 \(\eta(x)\) 是长度为 1 的序列；乘法 \(\mu\) 把序列的序列展平成一条序列。单位律要求长度 1 的序列再展平回到原值；结合律要求嵌套两层序列无论按内层还是外层先展平，得到的展平序列相同。Kleisli 箭头 \(X\to Y^*\) 是返回多个结果的函数，复合时把结果序列依次连接；EM 代数则是带「序列折叠」运算的对象，满足单位元与结合公理。
+
+从伴随生成单子的链条可以反向核对：给定 \(F\dashv G\)，单位 \(\eta\) 来自伴随同构在恒等箭头处的取值，乘法 \(\mu=G\varepsilon F\) 先经左伴随搬运、再用右伴随接回。三条单子等式正是伴随三角恒等式在复合函子层的投影。这条链条说明单子不是凭空定义的三元组，而是伴随结构留在一侧范畴上的代数痕迹；后文谱系部分会回到单子与代数理论的历史位置。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「单子就是范畴版本的幺半群」。}形式上有单位、乘法与结合律类比，但单子是自函子加自然变换，层次高于单对象上的乘法；类比可助记，不能替代三元组与等式定义。
+
+\noindent\textbf{二、「Kleisli 箭头就是原范畴箭头」。}Kleisli 箭头 \(A\to B\) 是原范畴中的 \(A\to TB\)；复合借用乘法 \(\mu\)，与原范畴的箭头复合规则不同。
+
+\noindent\textbf{三、「单子把计算效果藏在对象里，自带求值规则」。}单子记录包装与压层的代数等式；效果传播要经 Kleisli 复合或 EM 代数解释落地，单子本身不规定具体求值方式。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出单子三元组 \((T,\eta,\mu)\) 的两条单位律与结合律公式，并标明每条等式在哪一层成立。提示：单位律含 \(T\eta\) 与 \(\eta_T\)，结合律含 \(T\mu\) 与 \(\mu_T\)。
+  \item 给定伴随 \(F\dashv G\)，写出复合单子 \(T=GF\) 的 \(\eta\) 与 \(\mu\)，说明 \(\mu\) 由余单位经哪侧函子搬运。提示：\(\mu=G\varepsilon F\)。
+  \item 写出 Kleisli 复合公式 \(g\star f\)，并说明三步操作：包层、施加 \(g\)、乘法压层。提示：\(g\star f=\mu_C T(g) f\)。
+  \item 写出 EM 代数 \((X,a)\) 的单位条件与结合条件，并解释两条条件各自排除什么。提示：单位条件 \(a\eta_X=\mathrm{id}_X\)，结合条件 \(a\mu_X=aT(a)\)。
+  \item 对 Maybe 单子验证：\(X\) 含 \(n\) 个元素时 \(TX\) 含 \(n+1\) 个元素，并写出 \(\mu_X\) 在两种外层情形的规则。提示：外层为 \(\mathsf{nil}\) 时两层皆空。
+\end{enumerate}
+
+\needspace{15\baselineskip}

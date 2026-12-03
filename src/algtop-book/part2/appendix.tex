@@ -1,0 +1,213 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\begin{enumerate}[itemsep=3pt,topsep=4pt,parsep=0pt]
+  \item \textbf{同伦形变收缩判别}：输入空间 $X$ 与子空间 $A$，核验存在 $r:X\to A$ 使 $r|_A=\mathrm{id}_A$ 且 $i\circ r\simeq\mathrm{id}_X$；边界是 $X$ 不道路连通或收缩目标不是子空间时结论不成立，代价是丢失面积、曲率等局部度量信息。
+  \item \textbf{基本群合并算法}：把空间分解为道路连通的 $A,B$，交集 $A\cap B$ 道路连通，分别取 $\pi_1(A),\pi_1(B)$ 与交集像，作混合自由积；边界是分解块与交集不满足连通条件时 van Kampen 陈述失效，代价是不可交换结构要保留在群表示中。
+  \item \textbf{同调链复形秩算法}：写出各维链群与边缘矩阵，分别算核秩与像秩，$H_n=Z_n/B_n$；输入为有限单纯剖分与系数群，边界是非紧空间或未剖分空间不能直接套用，代价是先依赖剖分再由不变性定理保证结果与剖分无关。
+  \item \textbf{Euler 特征计数口径}：二维复形按 $V-E+F$ 计数，一般维按 $\chi=\sum(-1)^i b_i$；输入为各维单纯形个数或 Betti 数，边界是挠元不计入 $b_i$，可加性在交集处须扣除重复计数，退化的非闭曲面要单独核对。
+  \item \textbf{上同调环乘法判别}：先取各维上同调类，再按杯积规则写乘法表，分级交换带符号 $(-1)^{pq}$；输入为整系数链复形，边界是挠元与低维 $\operatorname{Ext}$ 项需经泛系数定理转写，代价是杯积的严格链水平定义超出本册低维样本范围。
+  \item \textbf{持续同调区间判读}：按距离阈值加细复形，追踪各维同调类的出生与消亡，读出持久区间；输入为点云、距离度量与阈值范围，边界是结论随复形构造与预处理流程变化，统计显著性部分尚未经同行评审，不记固定数字。
+\end{enumerate}
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+单点空间 $*$ & $H_0\cong\mathbb{Z}$，其余维为零；$\chi=1$ & 归一化公理；部一 6.1、部二 6.1。\\
+圆周 $S^1$ & $\pi_1\cong\mathbb{Z}$；$H_0\cong\mathbb{Z}$、$H_1\cong\mathbb{Z}$；$\chi=0$ & 缠绕数生成元；部一 2.2、6.1。\\
+球面 $S^2$ & $\pi_1=0$；$H_0\cong\mathbb{Z}$、$H_2\cong\mathbb{Z}$；$\chi=2$ & 二维壳生成最高维同调；部一 6.1、7.1。\\
+环面 $T^2$ & $\pi_1\cong\mathbb{Z}^2$；$H_1\cong\mathbb{Z}^2$、$H_2\cong\mathbb{Z}$；$\chi=0$ & 经度 $a$、纬度 $b$ 两条回路；部一 4.3、6.3。\\
+实射影平面 $\mathbb{RP}^2$ & $\pi_1\cong\mathbb{Z}/2\mathbb{Z}$；$H_1\cong\mathbb{Z}/2\mathbb{Z}$、$H_2=0$；$\chi=1$ & 二阶挠元，不可定向；部一 4.3、6.2。\\
+实心圆盘 $D^2$ & 可缩；$H_0\cong\mathbb{Z}$；$\chi=1$ & Brouwer 不动点定理样本；部一 1.2、9.2。\\
+圆束 $S^1\vee S^1$ & $\pi_1\cong\mathbb{Z}*\mathbb{Z}$；$H_1\cong\mathbb{Z}^2$；$\chi=0$ & 无跨群关系的自由积；部一 4.3。\\
+球面 $S^3$ & $\pi_1=0$；$H_0\cong\mathbb{Z}$、$H_3\cong\mathbb{Z}$；$\chi=0$ & Hopf 映射的源空间；部一 6.1、9.3。\\
+双环面 $g=2$ & $H_1\cong\mathbb{Z}^4$、$H_2\cong\mathbb{Z}$；$\chi=-2$ & 可定向曲面 $\chi=2-2g$；部一 7.3、部二 11.1。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1895 & 位置分析与胞腔分解 & Poincaré 以切片、截面与环绕关系记录整体形状，群与商对象尚未出现。\\
+1900 年代 & 同调定义与群表示整理 & 链雏形与生成元—关系清单积累，挠元与剖分不变性仍是模糊地带。\\
+1925 & 映射度路线 & 比较两个空间之间的映射，度数建立在最高维同调上，同伦下不变。\\
+1931 & 高阶同伦群成形 & Hopf 纤维化暴露同调框架的天花板，$\pi_n$ 从基本群脱胎为独立对象。\\
+1935 & 上同调独立成形 & 以开覆盖与链对偶两条路线给出上同调，乘积结构稍后加入。\\
+1945 & 公理化与函子语言 & 同调性质抽成公理，范畴与自然等价提供元语言，不同构造可在公理层比较。\\
+1946–1951 & 谱序列与纤维丛计算 & Leray 给出逐页核像雏形，Serre 把谱序列用于具体丛，三层结构分层展开。\\
+1957 & Bott 周期与稳定化 & 经典群稳定同伦按固定间隔重复，周期写成环路空间的同伦等价。\\
+1960 年代 & K-理论与广义上同调 & 向量丛稳定等价类组织成群，保留同伦与正合条款，放松最高维边缘限制。\\
+2000 年代 & 持续同调与数据形状 & 经典链复形搬到点云，随阈值追踪同调类出生与消亡，条形码记录区间长度。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item \textbf{第 1 章}：常值映射与恒等映射同伦，取 $H(x,t)=(1-t)x+t x_0$，验证两端符合要求；恒等映射同伦于常值映射即与单点同伦等价。
+  \item \textbf{第 2 章}：$\pi_1(S^1)\cong\mathbb{Z}$，生成元为绕圆周一周的回路；同伦类的整数标签即缠绕数，逆元为反向环路。
+  \item \textbf{第 3 章}：实数轴经指数映射覆盖圆周，道路提升把环路抬到实数轴上的一段区间；同伦提升引理保证同伦形变也可唯一抬升。
+  \item \textbf{第 4 章}：圆束基本群为 $\mathbb{Z}*\mathbb{Z}$；环面加入交换关系 $aba^{-1}b^{-1}=1$ 得 $\mathbb{Z}^2$；射影平面加入 $a^2=1$ 得 $\mathbb{Z}/2\mathbb{Z}$。
+  \item \textbf{第 5 章}：链群按单纯形整系数组合登记，边缘算子删顶点带符号，$\partial^2=0$；闭链取核、同调群取商，计算归结为边缘矩阵的核像秩。
+  \item \textbf{第 6 章}：$S^3$ 的 $H_0\cong\mathbb{Z}$、$H_3\cong\mathbb{Z}$，其余为零；射影平面 $\partial_2=[2]$ 在整数上无核，故 $Z_2=0$、$H_2=0$。
+  \item \textbf{第 7 章}：球面 $\chi=2$，环面 $\chi=0$，射影平面 $\chi=1$；$\chi=\sum(-1)^i b_i$，挠元不计入 Betti 数，可加性在交集处扣除重复。
+  \item \textbf{第 8 章}：上链是链群的线性泛函，上同调取上闭链模上边缘；杯积把两个上类相乘提高维数，分级交换带符号，环面环由 $x,y$ 与乘积 $xy=\omega$ 决定。
+  \item \textbf{第 9 章}：同调协变、上同调反变；Brouwer 定理由反证引出回缩再以同调矛盾否定；Lefschetz 数为同调映射迹的交错和，非零时存在不动点。
+  \item \textbf{第 10 章（部二 1）}：1895 年胞腔分解三步为选有限分解、登记相接关系、数独立截面与环路；现代版本补边缘算子矩阵与核像秩商群。
+  \item \textbf{第 11 章（部二 2）}：早期链雏形只能照抄截面个数，挠元信息丢失；群表示登记生成元与关系，粘合操作对应在表示中加入新关系。
+  \item \textbf{第 12 章（部二 3）}：映射度是最高维同调上的整数；圆周度数即缠绕数，度数在同伦下不变；Hopf 映射 $h:S^3\to S^2$ 非平凡，给出 $\pi_3(S^2)\cong\mathbb{Z}$ 生成元。
+  \item \textbf{第 13 章（部二 4）}：$\pi_n(X)$ 以 $n$ 维球面映射的同伦类为元素，$n\ge 2$ 时交换；Hurewicz 定理只接通首个非零维，越过该维同伦与同调不再直接对应。
+  \item \textbf{第 14 章（部二 5）}：上链在闭链上取值，泛系数定理连接同调与上同调；上同调反变，杯积提高维数并分级交换，乘法表是更细的分类材料。
+  \item \textbf{第 15 章（部二 6）}：公理固定同伦不变性、边缘公理、可加性、正合性与归一化；满足同一组公理的理论在合理空间上自然同构，公理不直接生成读数。
+  \item \textbf{第 16 章（部二 7）}：长正合序列是标准工序；纤维丛三层结构超出单条链条，谱序列逐页微分取核像；Serre 用它读出具体丛的同调，谱序列不产生新不变量。
+  \item \textbf{第 17 章（部二 8）}：复周期为 $2$、实周期为 $8$；定理限于稳定范畴，非稳定低维群仍有例外条目，周期在 K-理论中代数重现。
+  \item \textbf{第 18 章（部二 9）}：向量丛是局部平凡线性纤维族，Grothendieck 群形式添逆元；K-理论保留同伦不变性、反变性、可加性与长正合序列，放松最高维边缘条款。
+  \item \textbf{第 19 章（部二 10）}：$\pi_k(S^n)$ 在 $k<n$ 时为零；Whitehead 乘积记录交叉缠绕；同伦群计算无通用算法，稳定部分有周期表，非稳定条目分散在各维数。
+  \item \textbf{第 20 章（部二 11）}：可定向曲面 $\chi=2-2g$，不可定向 $\chi=2-k$；$\chi$ 是分类第一道筛子，基本群与可定向性补充进一步区分；Lefschetz 数非零是充分条件而非必要。
+  \item \textbf{第 21 章（部二 12）}：点云按距离阈值构造复形，追踪同调类出生与消亡；长寿命区间对应稳定整体结构，短区间多为噪声；结论依赖复形构造选择，统计显著性部分标未评审。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item Poincaré, H.《Analysis Situs》, Journal de l'École Polytechnique 2 (1895). 位置分析、胞腔分解与截面计数的代表性论文。
+  \item Hopf, H.《Über die Abbildungen der dreidimensionalen Sphäre auf die Kugelfläche》, Math. Ann. 104 (1931): 637–665. Hopf 纤维化与 $\pi_3(S^2)$ 非平凡的一手文献。
+  \item Hurewicz, W.《Beiträge zur Topologie der Deformationen》, Proc. Akad. Amsterdam 38 (1935–1936). 同伦群与同调群对应定理的系列论文。
+  \item Eilenberg, S.; Steenrod, N.《Foundations of Algebraic Topology》, Princeton University Press, 1952. 同调公理化的定型专著。
+  \item Bott, R.《The stable homotopy of classical groups》, Annals of Mathematics 70 (1957): 313–337. 经典群稳定同伦周期性定理的一手论文。
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item Milnor, J. W.《Topology from the Differentiable Viewpoint》, University Press of Virginia, 1965. 映射度、向量场与流形拓扑的轻量综述。
+  \item May, J. P.《A Concise Course in Algebraic Topology》, University of Chicago Press, 1999. 同伦、覆叠、同调与上同调的综述性教材。
+  \item Davis, J. F.; Kirk, P.《Lecture Notes in Algebraic Topology》, American Mathematical Society, 2004. 覆盖同伦型、纤维丛与谱序列入门的综述讲义。
+  \item Weibel, C. A.《An Introduction to Homological Algebra》, Cambridge University Press, 1994. 链复形、正合序列与同调代数背景综述。
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item Hatcher, A.《Algebraic Topology》, Cambridge University Press, 2002. 通行标准教材，覆盖基本群、覆叠、同调、上同调与谱序列入门。
+  \item Munkres, J. R.《Elements of Algebraic Topology》, Addison-Wesley, 1984. 同调群与上同调的系统教材，算例与习题配套。
+  \item Greenberg, M. J.; Harper, J. R.《Algebraic Topology: A First Course》, Benjamin/Cummings, 1981. 面向入门者的第一门教材，同伦与同调对照清晰。
+  \item Rotman, J. J.《An Introduction to Algebraic Topology》, Springer GTM 119, 1988. 群论与同调计算结合的教材，含基本群与覆叠空间章节。
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\pi_1(X,x_0)$ & 基本群：基点环路的道路同伦类群；首现部一 2.1。\\
+$\pi_n(X,x_0)$ & 高阶同伦群：$n$ 维球面映射的同伦类群；首现部一 9.3。\\
+$H_n(X;\mathbb{Z})$ & 整系数 $n$ 维同调群 $Z_n/B_n$；首现部一 5.3。\\
+$H^n(X;\mathbb{Z})$ & $n$ 维上同调群：上闭链模上边缘；首现部一 8.1。\\
+$Z_n$ & $n$ 维闭链群：$\ker\partial_n$；首现部一 5.2。\\
+$B_n$ & $n$ 维边缘链群：$\operatorname{im}\partial_{n+1}$；首现部一 5.2。\\
+$C_n$ & $n$ 维链群：单纯形整系数组合；首现部一 5.1。\\
+$\partial_n$ & 边缘算子：$C_n\to C_{n-1}$，满足 $\partial^2=0$；首现部一 5.2。\\
+$\delta$ & 上边缘算子：上链群之间的对偶同态；首现部一 8.1。\\
+$\chi(X)$ & Euler 特征：$\sum(-1)^i b_i$；首现部一 7.1。\\
+$b_n$ & Betti 数：$H_n$ 自由部分的秩；首现部一 6.3。\\
+$f_*$ & 同调诱导同态：同变方向；首现部一 9.1。\\
+$f^*$ & 上同调拉回同态：反变方向；首现部一 8.1。\\
+$f\simeq g$ & 两映射同伦；$X\simeq Y$ 表两空间同伦等价；首现部一 1.1。\\
+$\cong$ & 群或空间同构（或同胚）；首现部一 2.2。\\
+$\mathbb{RP}^2$ & 实射影平面；首现部一 4.3。\\
+$T^2$ & 二维环面 $S^1\times S^1$；首现部一 4.3。\\
+$S^n$ & $n$ 维球面；首现部一 2.3。\\
+$D^2$ & 二维实心圆盘；首现部一 1.2。\\
+$K^0,K^1$ & K-理论的偶次与奇次分次群；首现部二 9.2。\\
+$\Sigma X$ & 空间 $X$ 的悬挂；首现部二 8.1。\\
+$\alpha\smile\beta$ & 杯积：上类相乘给出 $p+q$ 维上类；首现部一 8.3。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：Hopf 映射打破「同调简单则映射平凡」}
+\begin{itemize}
+  \item 时间线：1912 年 Brouwer 把映射度推广到一般流形；1925 年 Hopf 系统处理映射度与同伦分类；1931 年 Hopf 给出 $S^3\to S^2$ 的纤维化映射，计算任意两条纤维的环绕关系，证明其不同伦于常值映射。
+  \item 根因：直接原因是 $S^2$ 单连通、$H_2\cong\mathbb{Z}$ 但源空间 $S^3$ 到它的映射存在非平凡缠绕；结构性原因是同调只记录空间内部的闭链，不记录从球面到空间的映射缠绕，同调简单不能推出映射平凡。
+  \item 可迁移教训：判别两类对象是否等价时，先分清不变量记录的是「空间内部的洞」还是「空间之间的映射缠绕」；前者用完仍要到后者层面复核，不能由一组不变量平凡就断定另一组也平凡。
+\end{itemize}
+
+\noindent\textbf{案例二：射影平面挠元暴露整系数的必要性}
+\begin{itemize}
+  \item 时间线：早期截面计数只记录独立截面个数，不区分自由部分与有限阶相依；整系数链复形成型后，射影平面复形被写成 $C_2=\mathbb{Z}\xrightarrow{[2]}C_1=\mathbb{Z}\xrightarrow{[0]}C_0=\mathbb{Z}$；由此读出 $H_1\cong\mathbb{Z}/2\mathbb{Z}$、$H_2=0$；改用有理数系数后 $\mathbb{Z}/2\mathbb{Z}\otimes\mathbb{Q}=0$，挠元消失。
+  \item 根因：直接原因是对径粘合使面的边缘等于两倍一维闭链，整数矩阵上出现非平凡倍数；结构性原因是自由阿贝尔群无法承载有限阶元素，只有整系数边缘矩阵的核像商群能把二阶挠元显形。
+  \item 可迁移教训：比较两种系数口径的结果可以把自由部分与挠部分分开记账；当结论声称某维「没有洞」时，要先核对系数群，避免把被张量运算抹掉的挠元误判为零。
+\end{itemize}
+
+\noindent\textbf{案例三：持续同调把经典链复形搬到点云数据}
+\begin{itemize}
+  \item 时间线：1895 年胞腔分解登记片与相接关系；2002 年前后 Edelsbrunner 等给出区间追踪框架；2005 年前后 Zomorodian–Carlsson 给出计算表述与稳定化处理；持久区间以条形码、持久图形式在教材与综述中整理定型。
+  \item 根因：直接原因是点云没有预先剖分，需要按距离阈值逐步配对点对、张成单纯形；结构性原因是链群、边缘算子与 $H_n=Z_n/B_n$ 的商群构造与具体空间材质无关，可以整体搬到数据复形上，只把阈值与复形规则当作可调口径。
+  \item 可迁移教训：一套成熟的代数构造搬到新场景时，先抽出与材质无关的部分（核、像、商群、秩），再把场景特定部分（距离度量、单纯形规则、阈值范围）显式写成口径；结论必须连同口径一起说明，随构造选择变化的部分不写成固定数字。
+\end{itemize}
+
+\needspace{15\baselineskip}

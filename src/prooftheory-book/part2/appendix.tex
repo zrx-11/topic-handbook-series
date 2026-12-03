@@ -1,0 +1,203 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\begin{enumerate}[itemsep=3pt,topsep=4pt,parsep=0pt]
+  \item \textbf{证明树核对口径。}输入：一棵候选证明树。口径：叶结点须在公理表或前提集合中，内部结点须符合规则模式，根为待证公式。边界：核对只做句法检查，不判断公式语义真假；代价：树规模按结点数与规则次数分别登记。
+  \item \textbf{切消下降度量估算。}输入：含切的相继式证明。口径：度量取「公式复杂度、切高度」字典序，主切拆子公式使复杂度下降，侧切向上置换使高度下降。边界：量词层附加特征变元条件；代价：无切证明长度可有非初等膨胀，估算不保证缩短。
+  \item \textbf{算术编码编号估算。}输入：符号、项、公式或证明序列。口径：符号先编号，配对用 $2^a3^b$，序列用前 $n$ 个素数幂积，分解唯一可还原。边界：编号数字随对象规模迅速增大，论证只关心编号是自然数；代价：方案需固定层级约定，避免同一编号跨层歧义。
+  \item \textbf{序数下降终止论证。}输入：归约路径与指派序数。口径：每步归约使 $\varepsilon_0$ 以下记号严格下降，良序性排除无限递减。边界：记号比较必须可机械判定；代价：超限归纳强度超出 $\mathrm{PA}$ 自身可形式化范围。
+  \item \textbf{可判定性与可枚举性判别。}输入：一个公式或定理集合。口径：可判定要求算法对成员与非成员都有限步回答；递归可枚举只要求逐步列出成员。边界：可枚举不蕴含可判定；代价：一般一阶谓词逻辑不可判定，受限片段另作分析。
+\end{enumerate}
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+命题逻辑 & 可判定 & 真值表随指派数有限增长，部一第 2 章。\\
+一阶谓词逻辑 & 完全但不可判定 & 1930 完全性，1936 判定问题不可解，部二第 4、8 章。\\
+Peano 算术 & 证明论序数 $\varepsilon_0$ & Gentzen 1936 序数一致性证明，部二第 7 章。\\
+系统 $\mathrm{T}$ & 有类型递归函数系统 & Gödel 1958 Dialectica 解释，部二第 9 章。\\
+简单类型 $\lambda$ 演算 & 强正规化 & 类型层级下降保证归约终止，部一第 5 章。\\
+无类型 $\lambda$ 演算 & 含非终止项 & 自我应用形成循环，不满足强正规化，部一第 5 章。\\
+线性逻辑 & 子结构逻辑 & 限制弱化与收缩，1987 Girard，部二第 11 章。\\
+直觉主义演算 $\mathrm{LJ}$ & 后件至多一项 & Gentzen 相继式受限版本，部一第 3 章。\\
+古典演算 $\mathrm{LK}$ & 后件可多公式 & Gentzen 古典相继式系统，部一第 3 章。\\
+递归可枚举集 & 可列不可判 & 枚举成员与拒绝非成员是两类任务，部二第 8 章。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1879 & Frege 概念文字 & 形式判断语言与量词概括起步。\\
+1888 & Dedekind 数的刻画 & 集合链角度给出自然数结构平行表述。\\
+1889 & Peano 公理清单 & 自然数固定为起点、后继与归纳模式。\\
+1900 & Hilbert 第二问题 & 算术一致性被写成可形式化证明任务。\\
+1928 & Hilbert–Ackermann 教材 & 完备性问题与判定问题明确提出。\\
+1931 & Gödel 不完备性 & 编码加自指划出证明关系边界。\\
+1934 & Gentzen 切消研究 & $\mathrm{NK}$、$\mathrm{LK}$ 与无切证明成形。\\
+1936 & 序数证明与可计算模型 & $\varepsilon_0$ 归纳一致性论证；Turing 机与停机问题。\\
+1937 & 模型等价性 & 机器可计算与 $\lambda$-可定义相互支持。\\
+1958 & 系统 $\mathrm{T}$ & 证明对应有类型递归项，Dialectica 解释成形。\\
+1960s & 序分析推广 & 直谓与高阶片段按序数标尺标定强度。\\
+1987 & 线性逻辑 & 结构规则按资源约束重新分型。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：指出 $\Gamma\vdash\varphi$ 与 $\Gamma\models\varphi$ 的分层——前者核对证明树，后者遍历模型；可靠性与完全性分别是两个方向的定理。
+  \item 第 2 章选题：$(p\wedge q)\to p$ 的推导为假设 $p\wedge q$，合取消去得 $p$，蕴涵引入撤除假设；规则名依次为 $\wedge$-消去、$\to$-引入。
+  \item 第 3 章选题：切公式在左支前提位于后件、右支前提位于前件，结论中消失；切规则是唯一引入外部整体公式的规则。
+  \item 第 4 章选题：主切把复合切公式拆成子公式切，新切复杂度严格下降；侧切先向上穿过旁公式规则，使切高度下降。
+  \item 第 5 章选题：$(\lambda x.x)((\lambda y.y)z)$ 先外层归约得 $(\lambda y.y)z$，再内层归约得 $z$，两步到达范式，次序合流。
+  \item 第 6 章选题：$\alpha_0=\omega$、$\alpha_1=\omega^\omega$、$\alpha_2=\omega^{\omega^\omega}$，$\varepsilon_0$ 为其上确界，满足 $\omega^{\varepsilon_0}=\varepsilon_0$。
+  \item 第 7 章选题：$0=0$ 的编号为 $\langle 3,\langle 1,1\rangle\rangle=2^3\cdot 3^6=5832$，分解素因子可还原两个常数 $0$。
+  \item 第 8 章选题：第一定理前提为递归可公理化、足够算术、一致；对角线引理给出 $G\leftrightarrow\neg\Box G$ 的自指等价式。
+  \item 第 9 章选题：「所有人都会死」写为 $\forall x\,(P(x)\to Q(x))$，量词辖域覆盖整个蕴涵式；Frege 式结构与现代写法骨架一致。
+  \item 第 10 章选题：Peano 公理含 $0$ 非后继、后继单射与归纳模式；加法乘法按后继递归定义，不列为本原公理。
+  \item 第 11 章选题：纲领区分对象理论与元数学，有限主义约束施加在元数学一侧；第二定理禁止系统内部自证一致性。
+  \item 第 12 章选题：有效指所有模型为真，可满足指存在模型为真；完全性对齐有效与可证，判定问题追问可证性能否被算法识别。
+  \item 第 13 章选题：自指句 $G$ 满足 $G\leftrightarrow\neg\Box G$；若证 $G$ 则可证性谓词给出 $\neg G$，违反一致性，故 $G$ 不可证。
+  \item 第 14 章选题：$\mathrm{NK}$ 贴近推理假设树，$\mathrm{LK}$ 两侧序列对称；切消后无切证明满足子公式性质。
+  \item 第 15 章选题：序数指派随归约严格下降，$\varepsilon_0$ 以下良序排除无限递减；归纳强度超出 $\mathrm{PA}$ 可形式化范围，与第二定理相容。
+  \item 第 16 章选题：停机问题不可解；若谓词逻辑判定算法存在，停机问题即可判定，故判定问题经归约不可解。
+  \item 第 17 章选题：系统 $\mathrm{T}$ 含基础类型、函数类型与递归算子；递归归约沿参数结构展开，可类型化项强正规化。
+  \item 第 18 章选题：证明论序数是标定归约与一致性的最小良序标尺；序分析分形式化、规范化、记号系统、超限归纳四步。
+  \item 第 19 章选题：线性逻辑限制弱化与收缩，假设按资源计数；线性蕴涵 $A\multimap B$ 消费 $A$ 得到 $B$，复制丢弃由指数联结词显式标记。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item G. Frege, Begriffsschrift: eine der arithmetischen nachgebildete Formelsprache des reinen Denkens, 1879.
+  \item G. Peano, Arithmetices principia: nova methodo exposita, 1889.
+  \item D. Hilbert, W. Ackermann, Grundzüge der theoretischen Logik, 1928.
+  \item K. Gödel, Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I, Monatshefte für Mathematik und Physik, vol. 38, 1931.
+  \item G. Gentzen, Untersuchungen über das logische Schließen, Mathematische Zeitschrift, vol. 39–40, 1934–1935.
+  \item G. Gentzen, Die Widerspruchsfreiheit der reinen Zahlentheorie, Mathematische Annalen, vol. 112, 1936.
+\end{itemize}
+
+\noindent\textbf{二、综述与专著}
+\begin{itemize}
+  \item A. S. Troelstra, H. Schwichtenberg, Basic Proof Theory, Cambridge University Press, 2nd ed., 2000.
+  \item G. Takeuti, Proof Theory, North-Holland, 2nd ed., 1987.
+  \item J.-Y. Girard, Proof Theory and Logical Complexity, Bibliopolis, 1987.
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item H. B. Enderton, A Mathematical Introduction to Logic, 2nd ed., Harcourt, 2001.
+  \item D. van Dalen, Logic and Structure, 5th ed., Springer, 2013.
+  \item 陆钟万，《面向计算机科学的数理逻辑》，科学出版社，2002.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\mathrm{PA}$ & Peano 算术，部二第 2 章。\\
+$\mathrm{LK}$ & 古典相继式演算，部一第 3 章。\\
+$\mathrm{LJ}$ & 直觉主义相继式演算，部一第 3 章。\\
+$\mathrm{NK}$ & 自然演绎演算，部二第 6 章。\\
+$\mathrm{GL}$ & 可证性逻辑 Gödel–Löb 系统，部一第 8 章。\\
+$\omega$ & 自然数集的序型，部一第 6 章。\\
+$\varepsilon_0$ & $\omega$-幂叠塔上确界，$\mathrm{PA}$ 的证明论序数，部一第 6 章。\\
+$\vdash$ & 可证性关系，部一第 1 章。\\
+$\models$ & 语义后承，部一第 1 章。\\
+$\Rightarrow$ & 相继式箭头，部一第 3 章。\\
+$\Box$ & 可证性模态算子，部一第 8 章。\\
+redex & 可作 $\beta$-归约的子表达式，部一第 5 章。\\
+$\mathrm{T}$ & Gödel 有类型递归函数系统，部二第 9 章。\\
+Cut & 切规则，部一第 3 章。\\
+ND & 自然演绎，部一第 2 章。\\
+$\mathrm{Con}(T)$ & 系统 $T$ 的一致性句子，部一第 7 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：1931 年不完备性的自指构造落地}
+\begin{itemize}
+  \item 时间线：1920 年代末形式语言与算术底座成熟；1931 年 Gödel 完成语法算术化，借对角线引理构造自指句 $G$，分两步推出 $G$ 与 $\neg G$ 均不可证，并得到第二一致性限制。
+  \item 根因：直接矛盾观察不足以成为元定理，关键前提是证明谓词在算术内可表达；编码把元数学句子搬进系统，自指才有严格形式形态。
+  \item 可迁移教训：要让形式系统谈论自身，先把语法对象编码为系统内对象；自指构造的可靠性依赖编码可解码与谓词可表达，而不是依赖特殊数学对象。
+\end{itemize}
+
+\noindent\textbf{案例二：1936 年 Gentzen 序数证明越过有限主义边界}
+\begin{itemize}
+  \item 时间线：第二定理排除系统内部自证一致性后，纯符号核对不足以处理算术归纳；Gentzen 1936 年以 $\varepsilon_0$ 以下良序作超限归纳，把证明归约复杂度指派为序数记号，论证归约必然终止。
+  \item 根因：算术归纳的嵌套强度越过自然数段，需要 $\omega$ 幂叠塔层级的标尺；证明手段必须比对象理论更强，才能在外部确立一致性。
+  \item 可迁移教训：当内部手段被边界定理限制，可行空间是外部、较强但仍可辨认的构造论证；标尺大小与理论强度对应，序分析由此成为强度度量工具。
+\end{itemize}
+
+\noindent\textbf{案例三：1936 年判定问题归约到停机问题}
+\begin{itemize}
+  \item 时间线：1928 年判定问题提出时「机械过程」尚无严格定义；1936 年 Turing 给出机器模型并证明停机问题不可解，Church 平行给出 $\lambda$-可定义刻画；判定问题经翻译归约到停机问题，得到不可解结论。
+  \item 根因：不可解证明需要先固定可计算性模型，否则「算法」概念无法承担不可能性论证；归约链条把计算问题翻译为公式有效性，翻译本身可机械完成。
+  \item 可迁移教训：否定性可计算结论依赖严格模型与归约链条；区分不可判定（算法边界）与不完备（证明关系边界），两类结论不能互相替代。
+\end{itemize}

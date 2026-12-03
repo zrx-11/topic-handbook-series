@@ -1,0 +1,23 @@
+{
+  "slug": "physiology-book",
+  "title": "生理学",
+  "subtitle": "一部关于稳态、兴奋与整合调节的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 21,
+  "parts": 2,
+  "positioning": "把身体当成一个受调的系统：膜与兴奋、循环与呼吸、代谢与体温、以及神经与内分泌的反馈整合。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "生理学",
+  "sub": "稳态、兴奋与整合调节",
+  "order": 118,
+  "boundary": {
+    "with": [
+      "细胞生物学",
+      "解剖学"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

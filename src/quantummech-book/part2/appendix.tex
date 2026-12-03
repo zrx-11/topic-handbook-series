@@ -1,0 +1,211 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、定态边值求解}
+适用条件：势能不显含时间，要求离散束缚态能级与波函数。输入：$V(x)$、边界条件与归一化口径。边界：连续散射态改用 $\delta$ 归一；势场含时须走含时微扰。代价：可解模型有限，复杂势场依赖数值对角化。
+
+\noindent\textbf{二、非简并微扰展开}
+适用条件：$\hat V$ 为小修正，未扰动能级无简并，修正量远小于能级间距。输入：已知 $|n\rangle$、$E_n^{(0)}$ 与矩阵元。边界：简并附近必须先在子空间对角化；修正量接近间距时一级近似失效。代价：二级及以上项计算量随态数增长。
+
+\noindent\textbf{三、变分估计}
+适用条件：求基态能量上界，能写出含参数试探波函数。输入：哈密顿量与试探族 $\phi(\lambda)$。边界：激发态试探须与低态正交；波函数形状没有与能量同等严格的下界保证。代价：试探族不含真实基态时上界偏松。
+
+\noindent\textbf{四、隧穿量级估算}
+适用条件：厚垒、低透射，$E<V_0$。输入：垒宽 $a$、质量 $m$、能量差 $V_0-E$。边界：薄垒或 $E$ 接近 $V_0$ 时须保留完整匹配透射式；指数近似忽略垒内多次反射。代价：只给量级，不给相位与精细线宽。
+
+\noindent\textbf{五、概率幅叠加计算}
+适用条件：两个或多个通道相干叠加，需条纹或方向概率。输入：各通道概率幅与其相位。边界：经典混合只加概率、不加幅；退相干后交叉项消失。代价：相位信息缺失时只能给概率分布。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Planck 常数 & $h=6.626\times10^{-34}\,\mathrm{J\,s}$ & 标准常数表；$\hbar=h/(2\pi)=1.055\times10^{-34}\,\mathrm{J\,s}$。\\
+电子质量 & $m_e=9.11\times10^{-31}\,\mathrm{kg}$ & 标准常数表。\\
+电子电荷绝对值 & $e=1.602\times10^{-19}\,\mathrm C$ & 标准常数表。\\
+玻尔磁子 & $\mu_B=9.274\times10^{-24}\,\mathrm{J/T}$ & $e\hbar/(2m_e)$。\\
+玻尔半径 & $a_0\approx0.529\,\mathrm{\AA}$ & 氢原子基态最概然半径。\\
+氢电离能 & $13.6\,\mathrm{eV}$ & $E_1=-13.6\,\mathrm{eV}$，里德伯能量。\\
+精细结构常数 & $\alpha\approx1/137$ & 无量纲耦合常数，精细修正量级参考。\\
+电子静能 & $m_ec^2\approx0.511\,\mathrm{MeV}$ & 相对论能量关系对照。\\
+Wien 位移常数 & $b=2.898\times10^{-3}\,\mathrm{m\,K}$ & 黑体谱峰波长与温度乘积。\\
+Lamb 位移频率 & 约 $1057\,\mathrm{MHz}$ & 1947 年经典测量量级，现代值经更精实验修订。\\
+可见光波长段 & 约 $400$–$700\,\mathrm{nm}$ & 光谱学常用波段划分。\\
+里德伯能量对应波长 & $hc=1240\,\mathrm{eV\,nm}$ & 波长—能量换算常用组合常数。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1859–1900 & 经典黑体辐射统计 & 模式计数加均分定理，长波贴合、短波发散。\\
+1900–1913 & 旧量子论前期 & 能量元假设与光量子提出，离散性进入交换与辐射。\\
+1913–1924 & Bohr–Sommerfeld 轨道模型 & 经典轨道加量子条件，解释单电子谱线位置。\\
+1925 & 矩阵力学 & 跃迁表格与矩阵乘法，不对易代数成为核心结构。\\
+1926 & 波动力学与概率诠释 & 波动方程解出分立谱，Born 规则连接 $|\psi|^2$ 与测量。\\
+1927 & 不确定性与互补表述 & 不对易翻译为统计下界，波粒两面互补并立。\\
+1928–1932 & 相对论单粒子方程 & Dirac 方程给出自旋与反粒子预言，正电子被观测。\\
+1930–1947 & 多体近似与场论准备 & 微扰、变分方法成熟，自能问题累积待解。\\
+1947–1949 & 重整化 QED & Lamb 位移推动协变场论，发散吸收到物理质量电荷。\\
+1950 年代至今 & 精确检验与现代实验 & 贝尔检验、物质波干涉、囚禁离子与超导线路演示。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：归一化验算——$|c_1|^2+|c_2|^2=1$ 即合格；$2/3$ 与 $\sqrt5/3$ 的模平方和为 $4/9+5/9=1$。
+  \item 第 2 章选题：厄米矩阵元关系——$A_{mn}=A_{nm}^*$，令 $m=n$ 得 $A_{nn}=A_{nn}^*$，故对角元为实数。
+  \item 第 3 章选题：坐标动量对易——在坐标表象先对 $x\psi$ 求导，$\hat p(x\psi)-x\hat p\psi=i\hbar\psi$，去掉任意波函数得 $[\hat x,\hat p]=i\hbar$。
+  \item 第 4 章选题：相位周期——$T=h/E$，$E=1.00\,\mathrm{eV}$ 时 $T\approx4.14\times10^{-15}\,\mathrm s$，周期与能量成反比。
+  \item 第 5 章选题：阱宽缩放——$E_1\propto1/L^2$，阱宽减半基态能量变为四倍；$L=0.5\,\mathrm{nm}$ 电子基态约 $1.50\,\mathrm{eV}$。
+  \item 第 6 章选题：Pauli 本征值——$\sigma_x$ 特征方程 $\lambda^2-1=0$，本征值 $\pm1$，对应 $S_x=\pm\hbar/2$。
+  \item 第 7 章选题：跃迁判断——$3p\to1s$ 满足 $\Delta l=-1$ 允许；$3d\to2p$ 满足 $\Delta l=-1$ 允许；$3s\to1s$ 为 $\Delta l=0$ 电偶极禁戒。
+  \item 第 8 章选题：变分不等式——按真实本征态展开，期望值是各能级概率加权平均，平均不低于最低能级 $E_0$。
+  \item 第 9 章选题：Slater 行列式反对称——交换两列行列式变号，故费米子多体态自动反对称；同态两行相同行列式为零。
+  \item 第 10 章选题：黑体峰位——$\lambda_{\max}=b/T$，$T=1000\,\mathrm K$ 时约 $2.90\,\mu\mathrm m$，位于红外。
+  \item 第 11 章选题：能量元频率——$\nu=E/h$，$2.00\,\mathrm{eV}$ 对应约 $4.84\times10^{14}\,\mathrm{Hz}$，波长约 $619\,\mathrm{nm}$。
+  \item 第 12 章选题：光电截止——$\lambda_0=hc/W$，$W=4.00\,\mathrm{eV}$ 时约 $310\,\mathrm{nm}$。
+  \item 第 13 章选题：Bohr 跃迁——$n_i=3\to n_f=1$，$\Delta E=12.09\,\mathrm{eV}$，波长约 $102.6\,\mathrm{nm}$。
+  \item 第 14 章选题：de Broglie 波长——$\lambda=h/\sqrt{2mE}$，$500\,\mathrm{eV}$ 电子约 $0.055\,\mathrm{nm}$。
+  \item 第 15 章选题：矩阵合成——$(xy)_{nm}=\sum_k x_{nk}y_{kn}$，即矩阵乘法；次序不同合成结果一般不同。
+  \item 第 16 章选题：平面波验证——代入自由粒子方程，时间导给出 $E$，空间导给出 $p^2/(2m)$，要求 $E=p^2/(2m)$。
+  \item 第 17 章选题：双缝干涉——$|\psi_1+\psi_2|^2$ 含 $2\operatorname{Re}(\psi_1^*\psi_2)$，交叉项即条纹来源。
+  \item 第 18 章选题：一般不确定性不等式——$\Delta A\Delta B\ge\frac12|\langle[A,B]\rangle|$，代入 $[\hat x,\hat p]=i\hbar$ 得 $\hbar/2$。
+  \item 第 19 章选题：Dirac 磁矩量级——$B=1.0\,\mathrm T$ 时两自旋态差 $2\mu_BB\approx1.85\times10^{-23}\,\mathrm J$。
+  \item 第 20 章选题：Lamb 位移换算——$1057\,\mathrm{MHz}$ 对应约 $4.37\times10^{-6}\,\mathrm{eV}$，比 $10.2\,\mathrm{eV}$ 小约七个量级。
+  \item 第 21 章选题：谱系回顾——1900 Planck、1905 Einstein、1913 Bohr、1925 矩阵力学、1926 波动力学、1927 不确定性、1928 Dirac、1947 Lamb 位移。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item M. Planck, 《论正常光谱的能量分布定律》, Annalen der Physik, 1901.
+  \item A. Einstein, 《关于光的产生和转化的一个启发性观点》, Annalen der Physik, 1905.
+  \item N. Bohr, 《论原子和分子的构造》, Philosophical Magazine, 1913.
+  \item E. Schrödinger, 《作为本征值问题的量子化》, Annalen der Physik, 1926.
+  \item P. A. M. Dirac, 《电子的量子理论》, Proceedings of the Royal Society A, 1928.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item M. Born, 《原子力学讲义》, 对矩阵力学与概率诠释的早期系统化表述。
+  \item 量子力学史综述：从黑体辐射到 QED 的概念演进，参见通行物理学史章节。
+  \item Bell 不等式与实验检验综述：定域隐变量与量子力学的统计判别，1980 年代以来文献。
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item L. D. Landau, E. M. Lifshitz, 《量子力学（非相对论理论）》, 理论物理教程第三卷。
+  \item P. A. M. Dirac, 《量子力学原理》, 算子代数与表象表述的经典教材。
+  \item R. P. Feynman, R. B. Leighton, M. Sands, 《费曼物理学讲义》量子力学分册。
+  \item J. J. Sakurai, 《Modern Quantum Mechanics》, 态、算子与自旋的标准研究生教材。
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\hbar$ & 约化普朗克常数，$\hbar=h/(2\pi)$，部一第 3 章首现。\\
+$\hat H$ & 哈密顿算子，代表总能量，部一第 4 章首现。\\
+$\hat x,\hat p$ & 坐标算子与动量算子，部一第 3 章首现。\\
+$|\psi\rangle$ & 态矢量右矢，部一第 1 章首现。\\
+$\langle\phi|\psi\rangle$ & 态矢量内积，部一第 1 章首现。\\
+$[\hat A,\hat B]$ & 对易子，部一第 3 章首现。\\
+$\Delta A$ & 可观测量不确定度（标准差），部一第 3 章首现。\\
+$V_0,a$ & 势垒高度与宽度，部一第 5 章首现。\\
+$\kappa$ & 势垒衰减常数，部一第 5 章首现。\\
+$l,m_l$ & 角量子数与磁量子数，部一第 6、7 章首现。\\
+$\sigma_x,\sigma_y,\sigma_z$ & Pauli 矩阵，部一第 6 章首现。\\
+$E_n$ & 能级本征值，部一第 4 章首现。\\
+$\boldsymbol d_{fi}$ & 跃迁偶极矩阵元，部一第 7 章首现。\\
+QED & 量子电动力学，部二第 11 章首现。\\
+Bose / Fermi & 玻色子 / 费米子，部一第 9 章首现。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：黑体辐射的经典发散}
+\begin{itemize}
+  \item 时间线：1859 年 Kirchhoff 确立黑体普适问题；1893 年 Wien 给出位移与短波公式；1900 年 Rayleigh–Jeans 长波公式暴露短波发散；同年 Planck 提出内插公式与能量元假设。
+  \item 根因：经典统计把每个模式平均能量取为 $k_BT$，高频模式数目随 $\nu^2$ 增长，累计积分发散；问题在统计分配规则，不在电磁模式描述。
+  \item 可迁移教训：当理论外推与实验曲线在某频段系统性背离，先检查自由度上的统计规则，而不是先改动动力学方程；经验拟合公式先于机制解释出现是常见路径。
+\end{itemize}
+
+\noindent\textbf{案例二：Bohr 模型的成功与边界}
+\begin{itemize}
+  \item 时间线：1885–1888 年 Balmer、Rydberg 给出光谱经验公式；1913 年 Bohr 提出定态轨道与频率条件；1914 年 Franck–Hertz 实验支持定态；1925–1926 年矩阵力学与波动力学替换轨道图像。
+  \item 根因：模型保留经典轨道外壳，外加角动量量子化条件，能算单电子能级位置，但给不出强度、偏振与多电子谱线；定态跃迁过程无运动方程描述。
+  \item 可迁移教训：混合模型在过渡期有用，但必须标出哪些结论来自新规则、哪些沿用旧框架；当理论只能拟合位置而无法预言可观测量，说明框架需要换代而非修补。
+\end{itemize}
+
+\noindent\textbf{案例三：Lamb 位移与重整化}
+\begin{itemize}
+  \item 时间线：Dirac 方程解释主要精细结构；1947 年 Lamb–Retherford 微波测到 $2S_{1/2}$ 与 $2P_{1/2}$ 小分裂；同年 Bethe 做质量重整化量级估算；1948–1949 年 QED 协变框架建立。
+  \item 根因：单粒子方程未纳入真空电磁涨落与电子自能；发散部分须归入可观测质量与电荷定义，留下有限辐射修正。
+  \item 可迁移教训：小而可重复的残余偏差可能指向整套缺失机制；近似框架的边界偏差不等于代数错误，处理发散需要重新定义可观测量而非回避无穷大。
+\end{itemize}

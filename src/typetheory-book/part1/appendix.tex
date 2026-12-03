@@ -1,0 +1,234 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+类型 & type & 对一类项共有使用方式的分类。\\
+项 & term & 按类型论语法构造的表达式。\\
+判断 & judgement & 在一组假设下被断定的句子。\\
+上下文 & context & 形如 $x_1:A_1,\dots$ 的类型假设序列。\\
+断定符 & turnstile & 连接上下文与被断定内容的记号 $\vdash$。\\
+基类型 & base type & 不再分解的原子类型。\\
+函数类型 & function type & 由箭头复合的类型 $A\to B$。\\
+类型家族 & family of types & 随某个项变化的一串类型。\\
+变元 & variable & 项语法中可被抽象拴住的符号。\\
+约束变元 & bound variable & 被 $\lambda$ 拴住的变元。\\
+自由变元 & free variable & 未被任何 $\lambda$ 拴住的变元。\\
+闭项 & closed term & 不含自由变元的项。\\
+开项 & open term & 含未绑定变元、需上下文判定的项。\\
+抽象 & abstraction & 形如 $\lambda x.\,t$ 的函数构造。\\
+应用 & application & 形如 $t\,u$ 的函数作用。\\
+柯里化 & currying & 以抽象返回抽象表达多参数函数。\\
+代换 & substitution & 把变元自由出现换成另一项的操作 $t[x:=u]$。\\
+变量捕获 & variable capture & 代入后自由变元被新抽象错误拴住。\\
+$\alpha$ 等价 & alpha equivalence & 仅约束变元名字不同的项视为相同。\\
+$\beta$ 归约 & beta reduction & redex 化为代入结果的一步变换。\\
+可归约表达式 & redex & 可做 $\beta$ 归约的抽象作用实参。\\
+归约链 & reduction sequence & 一串按 $\to$ 连接的逐步变换。\\
+正规形式 & normal form & 不再含 redex 的项。\\
+发散项 & diverging term & 任何策略下都无限归约的项。\\
+变量规则 & variable rule & 查上下文假设得出变元类型的规则。\\
+抽象规则 & abstraction rule & 由体项类型包出箭头类型的规则。\\
+应用规则 & application rule & 沿箭头从函数与实参得出结果类型。\\
+类型判定规则 & typing rule & 从子判断长出类型判断的规则。\\
+类型推导 & type inference & 由项反推其所属类型的过程。\\
+可类型化 & typable & 存在类型判断成立的项。\\
+类型保持 & type preservation & $\beta$ 归约前后项的类型不变。\\
+命题即类型 & propositions as types & 命题读作其证明所归属的类型。\\
+Curry–Howard 对应 & Curry–Howard correspondence & 命题、证明与类型、程序的双向翻译。\\
+蕴涵 & implication & 命题联结词「若 $A$ 则 $B$」，对应函数类型。\\
+合取 & conjunction & 命题联结词「$A$ 且 $B$」，对应积类型。\\
+析取 & disjunction & 命题联结词「$A$ 或 $B$」，对应和类型。\\
+积类型 & product type & 项为有序对的类型 $A\times B$。\\
+和类型 & sum type & 项为左右注入的类型 $A+B$。\\
+单位类型 & unit type & 仅含一个平凡项 $*$ 的类型 $1$。\\
+空类型 & empty type & 不含任何项的类型 $\bot$。\\
+否定 & negation & 命题「非 $A$」，译为 $A\to\bot$。\\
+$\Pi$ 类型 & Pi type & 输出类型随输入变化的依赖函数类型。\\
+$\Sigma$ 类型 & Sigma type & 第二分量类型随第一分量变化的依赖对类型。\\
+依赖对 & dependent pair & $\Sigma$ 类型中的有序对项。\\
+全称量词 & universal quantifier & 「对所有 $x$，$P(x)$」，对应 $\Pi$ 类型。\\
+存在量词 & existential quantifier & 「存在 $x$ 使 $P(x)$」，对应 $\Sigma$ 类型。\\
+归纳类型 & inductive type & 由构造子封闭生成的类型。\\
+构造子 & constructor & 引入归纳类型项的唯一入口。\\
+递归子 & recursor & 按归纳结构拆分项的统一算子。\\
+消去规则 & elimination rule & 规定如何从归纳项拆出信息的规则。\\
+归纳族 & inductive family & 构造子结论随参数变化的归纳类型。\\
+系统 T & Gödel's system T & 简单类型加自然数与递归子的项语言。\\
+强正规化 & strong normalization & 所有归约链都有限的性质。\\
+弱正规化 & weak normalization & 存在某条停止归约链的性质。\\
+规范化 & normalization & 项可化到正规形式的性质。\\
+原始递归函数 & primitive recursive function & 由零、后继与原始递归模式定义的函数。\\
+类型检查 & type checking & 给定上下文、项与类型核对判断是否成立。\\
+一致性 & consistency & 理论不能推出矛盾，等价于空类型不可住。\\
+可住 & inhabited & 存在某个项属于该类型。\\
+判定过程 & decision procedure & 对任意合法输入有限步给出回答的算法。\\
+不可判定 & undecidable & 不存在保证停机的判定过程。\\
+Russell 悖论 & Russell's paradox & 自指加否定构成的两步集合矛盾。\\
+分支类型论 & ramified type theory & 类型内再分阶的 Russell 分层方案。\\
+直谓定义 & predicative definition & 不涉及被定义对象总体的定义。\\
+非直谓定义 & impredicative definition & 定义中提及被定义对象总体。\\
+汇合性 & confluence & 不同归约链最终汇合到同一正规形式。\\
+简单类型论 & simple theory of types & 只分类型、不分阶的定型类型系统。\\
+组合子 & combinator & 无参抽象形成的常函数。\\
+宇宙 & universe & 收纳类型作为项的高层级。\\
+构造演算 & Calculus of Constructions & 统一依值与多态的项演算。\\
+证明助手 & proof assistant & 人写证明、机器核对归属的工具系统。\\
+de Bruijn 指标 & de Bruijn index & 以编号引用变元的换名记号。\\
+同伦类型论 & Homotopy Type Theory & 给类型配同伦几何解释的研究方向。\\
+单值公理 & univalence axiom & 主张等价类型相等的 HoTT 假设。\\
+证明论 & proof theory & 研究证明结构与系统强度的逻辑分支。\\
+范畴论 & category theory & 研究对象与态射抽象结构的数学分支。\\
+多态 & polymorphism & 同一函数作用于不同基类型项的能力。\\
+结构化递归 & structural recursion & 沿归纳构造折回的受限递归形式。\\
+定义相等 & definitional equality & 由归约可判定的项相等。\\
+命题相等 & propositional equality & 需证明项支持的命题层相等。\\
+纤维丛 & fibration & $\Sigma$ 类型在同伦读法下的对应物。\\
+纤维空间 & fiber space & $\Pi$ 类型在同伦读法下的对应物。\\
+路径 & path & 同伦读法中连接两个项的相等证明。\\
+形式化 & formalization & 把数学定义与证明写成可核对项的工作。\\
+战术 & tactic & 证明助手中自动补简单步骤的脚本单元。\\
+数学库 & math library & 成套积累的定义、引理与定理集合。\\
+类型层级 & type hierarchy & 类型按层级排列管理自指的结构。\\
+直谓立场 & predicative stance & 不允许定义涉及自身总体的立场选择。\\
+非直谓设定 & impredicative setting & 允许类型定义涉及自身总体的设定。\\
+类型重建 & type reconstruction & 注解不足时由项反推类型的问题。\\
+收敛 & convergence & 归约到达唯一正规形式的状态。\\
+逻辑悖论 & logical paradox & 由自指回路导出的形式矛盾。\\
+语义悖论 & semantic paradox & 涉及真值或指称的悖论类别。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+类型判断 & $\Gamma\vdash t:A$\\
+上下文 & $\Gamma=x_1:A_1,\dots,x_n:A_n$\\
+$\lambda$ 抽象 & $\lambda x.\,t$\\
+函数应用 & $t\,u$，左结合为 $(t\,u)\,v$\\
+$\beta$ 归约 & $(\lambda x.\,t)\,u\longrightarrow t[x:=u]$\\
+代换 & $t[x:=u]$\\
+函数类型 & $A\to B$\\
+积类型 & $A\times B$，项 $(a,b)$\\
+和类型 & $A+B$，注入 $\mathrm{inl}(a)$、$\mathrm{inr}(b)$\\
+$\Pi$ 类型 & $\Pi(x:A).\,B(x)$\\
+$\Sigma$ 类型 & $\Sigma(x:A).\,B(x)$\\
+自然数构造子 & $\mathrm{zero}:\mathbb{N}$，$\mathrm{succ}:\mathbb{N}\to\mathbb{N}$\\
+自然数递归子 & $\mathsf{natrec}:P(0)\to(\Pi n.P(n)\to P(\mathrm{succ}\,n))\to\Pi n.P(n)$\\
+递归零步 & $\mathsf{natrec}\,P\,p_z\,p_s\,0\longrightarrow p_z$\\
+递归后继步 & $\mathsf{natrec}\,P\,p_z\,p_s(\mathrm{succ}\,n)\longrightarrow p_s\,n(\mathsf{natrec}\,P\,p_z\,p_s\,n)$\\
+蕴涵翻译 & $A\supset B\ \longleftrightarrow\ A\to B$\\
+合取翻译 & $A\wedge B\ \longleftrightarrow\ A\times B$\\
+析取翻译 & $A\vee B\ \longleftrightarrow\ A+B$\\
+否定翻译 & $\neg A\ \longleftrightarrow\ A\to\bot$\\
+空类型 & $\bot$，无构造子、无可住闭项\\
+单位类型 & $1$，唯一项 $*$\\
+发散项 & $\Omega=(\lambda x.\,x\,x)(\lambda x.\,x\,x)$\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1901 & Russell 构造出自指集合矛盾 & 无类型朴素概括的裂缝暴露。\\
+1902 & Russell 致信告知 Frege 悖论 & Frege 体系基础受到冲击。\\
+1903 & Russell 出版《Principles of Mathematics》 & 附录已讨论类型分层雏形。\\
+1908 & Russell 发表分支类型论论文 & 类型加阶双层分层系统化。\\
+1910–1913 & Russell 与 Whitehead 出版《Principia Mathematica》 & 分支论基础上重构数学。\\
+1926 & Ramsey 区分逻辑悖论与语义悖论 & 为简化掉阶层提供依据。\\
+1932 & Church 发表 $\lambda$ 演算早期论文 & 函数记号与归约开始形式化。\\
+1933 & Church 续文补充算符表示 & 演算语法与编码逐步成型。\\
+1935 & Kleene–Rosser 证明无类型演算不一致 & 自指在项层重现矛盾。\\
+1936 & Church–Rosser 汇合定理 & 可正规化项正规形式唯一。\\
+1936 & Gentzen 建立序列演算与切消定理 & 证明论规范化传统形成。\\
+1940 & Church 发表简单类型论 & 简单类型化 $\lambda$ 演算定型。\\
+1958 & Curry 与 Feys 出版《Combinatory Logic》 & 组合子与蕴涵同形整理发表。\\
+1969 & de Bruijn 启动 AUTOMATH 项目 & 证明形式化机器核对落地原型。\\
+1969 & Howard 流传公式即类型手稿 & 对应推广到完整证明—程序翻译。\\
+1972 & Martin-Löf 早期版本被 Girard 指出矛盾 & 非直谓设定一致性受损。\\
+1975 & Martin-Löf 发表直谓直觉类型论 & 宇宙分层与规则模板成型。\\
+1985 & Coquand 与 Huet 提出构造演算 & 依值与多态统一于同一演算。\\
+1989–1993 & Coq 纳入归纳类型与递归定义 & 归纳消去进入工具内核。\\
+2005 & Gonthier 完成四色定理 Coq 形式化 & 大型定理全部推理可类型核对。\\
+2009 & Voevodsky 提出单值公理 & HoTT 方向获得核心假设。\\
+2012 & 普林斯顿高等研究院 HoTT 专项年 & 同伦类型论研究聚集。\\
+2013 & HoTT 开源专著发布 & 同伦解释与单值框架汇总成文。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「类型就是集合，$t:A$ 就是 $t$ 属于集合 $A$」。集合按外延成员确定，类型按使用规则定义，两侧观念不同。
+  \item 「类型标明一个项的值是什么」。类型标明使用方式，取值靠求值，类型判断先于求值。
+  \item 「开项也能在空上下文里判断类型」。未绑定变元必须先入上下文，否则判断不成立。
+  \item 「$\lambda x.\,x$ 与 $\lambda y.\,y$ 是两个不同函数」。二者 $\alpha$ 等价，换名不改变项。
+  \item 「代换可以原样替换，不用管拴住」。忽略变量捕获会改变项含义，冲突时先换新鲜名。
+  \item 「所有 $\lambda$ 项都会归约到停止结果」。$\Omega$ 无限归约，正规形式只对可正规化项存在。
+  \item 「函数类型就是全体函数组成的集合」。箭头是使用约束，不外延枚举函数取值。
+  \item 「不可类型化的项就是错误或无意义的」。只表示推不出判断树，项在无类型语法中可以良形。
+  \item 「应用规则要求函数与实参字符串字面相同」。核对箭头左端与实参类型一致，相等可由归约推出。
+  \item 「合取证明就是两个类型随便拼在一起」。积项必须含两侧分量，单侧不足无法构造。
+  \item 「排中律也能在类型层写出证明项」。直觉主义类型论中排中律无直接构造，只能作假设加入。
+  \item 「$\Pi$ 类型就是多参数函数类型」。关键在输出类型随输入变化，参数个数不是依赖核心。
+  \item 「$\Sigma$ 类型就是两个东西打包的积」。右侧归属随左侧选择改变，是积的退化推广。
+  \item 「存在量词证明只要找到见证项」。依赖对含见证与证明分量，缺一不可。
+  \item 「归纳类型就是把所有元素列出来」。归纳由构造规则生成项，不外延枚举元素。
+  \item 「递归子只是循环写法的语法糖」。它是类型层消去约束，规定分支覆盖与归约方向。
+  \item 「系统 T 能定义所有可计算函数」。T 可定义函数多于原始递归，少于全体可计算全函数。
+  \item 「弱正规化与强正规化是一回事」。弱正规存在停止链，强正规要求所有链都停止。
+  \item 「类型检查可判定，所以类型推导也可判定」。检查与推导方向不同，多态依值下推导可不可判定。
+  \item 「不可判定就是问题没有答案」。指不存在保证停机的判定过程，实例本身仍有确定结果。
+\end{enumerate}

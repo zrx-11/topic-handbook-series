@@ -1,0 +1,232 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表／D 二十条常见误解
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+流体 & fluid & 静止时不能承受切应力、受切向力持续变形的物质。\\
+连续介质假设 & continuum hypothesis & 把流体视为充满空间、宏观量逐点确定的模型前提。\\
+流体质点 & fluid particle & 尺度远小于流动几何、远大于分子自由程的最小平均单元。\\
+密度 & density & 单位体积所含质量，记作 $\rho$。\\
+压强 & pressure & 单位面积上的法向压缩力，记作 $p$。\\
+动力黏度 & dynamic viscosity & 流体抵抗剪切变形的物性系数，记作 $\mu$。\\
+运动黏度 & kinematic viscosity & 动力黏度与密度之比，$\nu=\mu/\rho$。\\
+Newton 流体 & Newtonian fluid & 切应力与速度梯度线性成正比的流体。\\
+Knudsen 数 & Knudsen number & 分子平均自由程与特征长度之比，判连续介质适用边界。\\
+Lagrangian 描述 & Lagrangian description & 跟随流体质点编号、记录其位置历史的描述方式。\\
+Eulerian 描述 & Eulerian description & 在固定空间点上记录速度压强场的描述方式。\\
+迹线 & path line & 单个流体质点在一段时间内走过的轨迹。\\
+流线 & streamline & 某时刻切线方向与当地速度平行的曲线。\\
+脉线 & streak line & 同一喷口不同时刻释放示踪质点连成的线。\\
+定常流动 & steady flow & 流场量不随时间变化，$\partial/\partial t=0$。\\
+均匀流 & uniform flow & 速度在空间各点相同的流动。\\
+物质导数 & material derivative & 跟随质点的变化率，$\mathrm D/\mathrm Dt=\partial/\partial t+\vec u\cdot\nabla$。\\
+质点加速度 & particle acceleration & 速度场的物质导数，$\vec a=\mathrm D\vec u/\mathrm Dt$。\\
+Reynolds 输运定理 & Reynolds transport theorem & 随体团变化率分解为控制体积蓄率加边界净通量。\\
+连续性方程 & continuity equation & 质量守恒的场方程，$\partial_t\rho+\nabla\cdot(\rho\vec u)=0$。\\
+不可压缩流体 & incompressible fluid & 跟随质点密度不变，$\mathrm D\rho/\mathrm Dt=0$ 的流体。\\
+体积流量 & volume flow rate & 单位时间通过截面的流体体积，记作 $Q$。\\
+质量流量 & mass flow rate & 单位时间通过截面的流体质量，记作 $\dot m$。\\
+体积力 & body force & 作用于整个质量、按质量或体积计的力，如重力。\\
+面力 & surface force & 通过接触面传递的力，分解为法向与切向分量。\\
+应力 & stress & 单位面积面力的统称，含法向与切向分量。\\
+Euler 方程 & Euler equation & 无黏流体的动量方程，$\rho\,\mathrm D\vec u/\mathrm Dt=-\nabla p+\rho\vec g$。\\
+理想流体 & ideal fluid & 不计黏性、壁面可滑移的无黏流体模型。\\
+无滑移条件 & no-slip condition & 壁面处流体速度等于壁面速度的黏性边界条件。\\
+Navier–Stokes 方程 & Navier–Stokes equations & 不可压 Newton 流体的动量方程，含黏性扩散项。\\
+湍流闭合问题 & closure problem & 平均方程中 Reynolds 应力不由平均变量显式给出的缺口。\\
+Bernoulli 方程 & Bernoulli equation & 沿流线机械能守恒式，$\tfrac12\rho v^2+p+\rho gz=\mathrm{const}$。\\
+静压 & static pressure & 流场当地测得的法向压强 $p$。\\
+动压 & dynamic pressure & 单位体积动能，$q=\tfrac12\rho v^2$。\\
+总压 & stagnation pressure & 静压与动压之和，$p_0=p+\tfrac12\rho v^2$。\\
+皮托管 & Pitot tube & 靠总压与静压差反推来流速度的测速探头。\\
+水头损失 & head loss & 单位重量流体的机械能耗散，以液柱高度计。\\
+Reynolds 数 & Reynolds number & 惯性力与黏性力之比，$Re=\rho UL/\mu$。\\
+Froude 数 & Froude number & 惯性力与重力之比，$Fr=U/\sqrt{gL}$。\\
+Mach 数 & Mach number & 流速与当地声速之比，$Ma=U/c$。\\
+Weber 数 & Weber number & 惯性力与表面张力之比，$We=\rho U^2L/\sigma$。\\
+几何相似 & geometric similarity & 模型与原型对应长度成比例、角度相等。\\
+运动相似 & kinematic similarity & 对应点速度方向相同、大小成同一比例。\\
+动力相似 & dynamic similarity & 对应点各类力的比值相同，关键无量纲数相等。\\
+Poiseuille 定律 & Poiseuille law & 圆管层流流量式，$Q=\pi R^4\Delta p/(8\mu L)$。\\
+抛物线剖面 & parabolic profile & 圆管层流中速度沿径向呈抛物线分布。\\
+沿程阻力因数 & friction factor & Darcy–Weisbach 公式中表征管壁阻力的无量纲因数 $\lambda$。\\
+Darcy–Weisbach 公式 & Darcy–Weisbach equation & 沿程水头损失式，$h_f=\lambda(L/D)v^2/(2g)$。\\
+Stokes 阻力公式 & Stokes' law & 低 $Re$ 圆球绕流阻力，$F=6\pi\mu Rv$。\\
+终端沉降速度 & terminal settling velocity & 颗粒重力浮力与阻力平衡时的匀速下沉速度。\\
+边界层 & boundary layer & 贴壁速度由零过渡到主流速度的黏性薄层。\\
+摩擦阻力 & skin friction drag & 由壁面切应力产生的绕流阻力部分。\\
+压差阻力 & pressure drag & 由前后压强不对称、尾迹引起的绕流阻力部分。\\
+升力 & lift & 绕流物体在垂直来流方向受到的合力。\\
+升力系数 & lift coefficient & 升力无量纲系数 $C_L$，$L=\tfrac12\rho v^2SC_L$。\\
+阻力系数 & drag coefficient & 阻力无量纲系数 $C_D$，$F_D=\tfrac12\rho v^2SC_D$。\\
+明渠流 & open-channel flow & 具有自由表面的液体流动。\\
+缓流 & subcritical flow & $Fr<1$，扰动可向上游传播的明渠流态。\\
+急流 & supercritical flow & $Fr>1$，扰动只能向下游传播的明渠流态。\\
+边界层分离 & boundary-layer separation & 逆压梯度使壁面流体回流脱体、形成尾迹的现象。\\
+Reynolds 分解 & Reynolds decomposition & 瞬时速度写成平均量与脉动量之和的分解方式。\\
+Reynolds 应力 & Reynolds stress & 脉动量乘积的平均，代表脉动动量输运反作用。\\
+零方程模型 & zero-equation model & 用代数关系给出湍流应力的封闭模型。\\
+一方程模型 & one-equation model & 输运湍动能、长度尺度由几何给定的封闭模型。\\
+二方程模型 & two-equation model & 再输运耗散率尺度量的封闭模型，$k$–$\varepsilon$ 为代表。\\
+湍动能 & turbulent kinetic energy & 单位质量脉动动能，记作 $k$。\\
+含能涡 & energy-containing eddy & 尺度与流动几何相当、从主流吸取动能的涡旋。\\
+能量级串 & energy cascade & 动能由大涡逐级传递给小涡的过程。\\
+能谱 & energy spectrum & 脉动动能按波数（尺度）分布的函数 $E(k)$。\\
+惯性子区 & inertial subrange & 含能尺度与耗散尺度之间、黏性尚未作用的谱段。\\
+Kolmogorov 尺度 & Kolmogorov scale & 黏性显著作用的最小涡尺度，$\eta=(\nu^3/\varepsilon)^{1/4}$。\\
+直接数值模拟 & DNS & 不设湍流模型、全场求解瞬时 N–S 方程的模拟路线。\\
+大涡模拟 & LES & 解析大涡、亚格子尺度用模型模化的模拟路线。\\
+亚格子模型 & subgrid model & 估计未解析小尺度对大涡动量能量交换的模型。\\
+非 Newton 流体 & non-Newtonian fluid & 应力与应变率不满足线性关系的流体。\\
+可压缩流动 & compressible flow & 密度随压强温度显著变化、需耦合状态方程的流动。\\
+激波 & shock wave & 可压缩流中参数突跃的间断面。\\
+势流 & potential flow & 无旋无黏、可用速度势描述的理想流动。\\
+尾迹 & wake & 物体绕流下游留下的低速扰动区域。\\
+涡旋 & vortex & 流体绕旋转中心聚集形成的有旋结构。\\
+两相流 & two-phase flow & 含气泡、液滴或颗粒等两相介质的流动。\\
+平均自由程 & mean free path & 分子连续两次碰撞间走过的平均距离。\\
+应变率 & strain rate & 流体变形速率，黏性应力与之线性相关。\\
+压力梯度 & pressure gradient & 压强沿空间方向的变化率，形成压强梯度力。\\
+惯性力 & inertial force & 单位体积上质量乘加速度对应的力项。\\
+黏性力 & viscous force & 由内摩擦与速度梯度产生的阻力项。\\
+自由表面 & free surface & 液体与气体接触、压强等于大气压的界面。\\
+射流 & jet & 由孔口或喷嘴射入外围流体的高速流束。\\
+润滑 & lubrication & 窄间隙中黏性流体承载与减摩的流动问题。\\
+渗流 & seepage flow & 流体在多孔介质孔隙中的低速流动。\\
+\bottomrule
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+物质导数 & $\mathrm D/\mathrm Dt=\partial/\partial t+\vec u\cdot\nabla$\\
+连续性方程（可压） & $\partial_t\rho+\nabla\cdot(\rho\vec u)=0$\\
+连续性方程（不可压） & $\nabla\cdot\vec u=0$\\
+一维定常质量守恒 & $\rho_1A_1v_1=\rho_2A_2v_2$\\
+不可压一维连续方程 & $A_1v_1=A_2v_2=Q$\\
+Euler 方程 & $\rho\,\mathrm D\vec u/\mathrm Dt=-\nabla p+\rho\vec g$\\
+Navier–Stokes 方程 & $\rho\,\mathrm D\vec u/\mathrm Dt=-\nabla p+\mu\nabla^2\vec u+\rho\vec g$\\
+Newton 内摩擦律 & $\tau=\mu\,\mathrm du/\mathrm dy$\\
+Bernoulli 方程 & $\tfrac12\rho v^2+p+\rho gz=\mathrm{const}$\\
+总压与动压 & $p_0=p+\tfrac12\rho v^2$，$q=\tfrac12\rho v^2$\\
+Reynolds 数 & $Re=\rho UL/\mu=UL/\nu$\\
+Froude 数 & $Fr=U/\sqrt{gL}$\\
+Mach 数 & $Ma=U/c$\\
+Weber 数 & $We=\rho U^2L/\sigma$\\
+Poiseuille 流量 & $Q=\pi R^4\Delta p/(8\mu L)$\\
+圆管层流剖面 & $u(r)=\Delta p(R^2-r^2)/(4\mu L)$\\
+层流阻力因数 & $\lambda=64/Re$\\
+Darcy–Weisbach 损失 & $h_f=\lambda(L/D)v^2/(2g)$\\
+Stokes 阻力 & $F=6\pi\mu Rv$\\
+终端沉降速度 & $v_t=2R^2g(\rho_s-\rho)/(9\mu)$\\
+平板边界层厚度 & $\delta\approx5x/\sqrt{Re_x}$\\
+升力与阻力 & $L=\tfrac12\rho v^2SC_L$，$F_D=\tfrac12\rho v^2SC_D$\\
+Kolmogorov 尺度 & $\eta=(\nu^3/\varepsilon)^{1/4}$\\
+\bottomrule
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1643 & Torricelli 给出孔口出流速度 $v=\sqrt{2gh}$ & 早期流体能量关系的实测起点。\\
+1738 & D. Bernoulli 出版《Hydrodynamica》 & 沿流线速度、压强、高度转化关系成形。\\
+1755 & L. Euler 发表流体运动一般原理论文 & 无黏动量方程与场描述框架建立。\\
+1822 & C.-L. Navier 提出带黏性阻力的运动方程 & 黏性项首次进入流体动量平衡。\\
+1839 & G. Hagen 发表玻璃管水流实验 & 观测管径对流量的四次方影响。\\
+1840–1846 & J.-L.-M. Poiseuille 发表细管流量实验研究 & 管流 $R^4$ 经验定律成形。\\
+1845 & G. G. Stokes 发表黏性流体运动理论论文 & 由应力分析独立得到黏性方程。\\
+1851 & Stokes 发表单摆阻尼与圆球绕流论文 & Stokes 阻力公式与低 $Re$ 解析解给出。\\
+1883 & O. Reynolds 发表染色线转捩实验论文 & 层流—湍流分界归纳为 $Re$ 判据。\\
+1895 & Reynolds 发表湍流动力学理论论文 & 速度平均—脉动分解与 Reynolds 应力提出。\\
+1904 & L. Prandtl 在海德堡报告边界层概念 & 高 $Re$ 外流拆为黏性薄层与无黏主流。\\
+1921 & G. I. Taylor 发表湍流扩散统计研究 & 两点相关与扩散理论逐步建立。\\
+1925 & Prandtl 提出混合长度假设 & 零方程湍流模型的起点。\\
+1935 & Taylor 发表湍流统计理论系列论文 & 能谱与均匀湍流描述系统化。\\
+1938 & von Kármán 与 Howarth 给出相关函数方程 & 均匀湍流统计演化方程成形。\\
+1941 & Kolmogorov 发表局部结构理论论文 & 惯性子区 $-5/3$ 谱律与耗散尺度给出。\\
+1963 & J. Smagorinsky 提出亚格子涡黏模型 & LES 方法的早期奠基。\\
+1970 & J. Deardorff 开展边界层大涡模拟 & LES 从气象方法走向湍流数值工具。\\
+1972 & Launder 与 Spalding 建立 $k$–$\varepsilon$ 模型 & 二方程工程湍流模型广泛应用。\\
+1990 年代 & LES 工程算例在叶轮机械、汽车风工程增多 & 高保真模拟进入设计校核流程。\\
+\bottomrule
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「流体就是容易流动的液体」：气体也是流体，判据是静止时能否承受切应力，与有无自由表面无关。
+  \item 「黏度就是密度的另一种说法」：$\mu$ 由分子作用与动量交换决定，$\rho$ 是单位体积质量，二者独立，$\nu=\mu/\rho$ 才合成运动黏度。
+  \item 「连续介质假设意味着流体内部没有空隙」：它是把分子间隙与涨落平均掉的记账方式，分子与自由程仍然存在。
+  \item 「定常流动中质点没有加速度」：定常只指测点读数不随时间变，对流加速度 $u\,\partial u/\partial x$ 仍可存在。
+  \item 「烟迹就是流线」：烟迹是脉线，只在定常流动中才与流线、迹线重合。
+  \item 「Eulerian 描述不需要跟踪质点」：加速度与输运仍落到质点上，物质导数是两种描述的换算桥梁。
+  \item 「不可压缩就是密度在流场中处处相等」：不可压指跟随质点密度不变，分层流体各点密度可以不同。
+  \item 「连续性方程只适用于液体」：气液都适用，低速气体可套不可压形式，高速气体须保留密度项。
+  \item 「无黏流体就是低速流体」：无黏是黏性应力取舍，与速度高低无关，判断依据是惯性—黏性对比。
+  \item 「N–S 方程解出的速度自动满足无滑移条件」：无滑移是单独施加的边界条件，不是方程推论。
+  \item 「湍流问题可以靠把 N–S 方程写得更细解决」：平均后的 Reynolds 应力缺口需模型补充，纯展开方程不能闭合。
+  \item 「Bernoulli 方程说流速快处压强一定低」：转化关系只在同流线、条件满足时成立，跨流线或有损失时不适用。
+  \item 「Bernoulli 方程适用于一切管流」：长管与黏稠油流必须另加损失项，无黏形式不能作定量设计依据。
+  \item 「模型缩小后速度按长度比例缩放即可相似」：动力相似要求无量纲数相等，速度要由 $Re$ 或 $Fr$ 反推。
+  \item 「Re 越大流动越平稳」：$Re$ 是惯性与黏性之比，$Re$ 大表示惯性占优，更易失稳与转捩。
+  \item 「一个 Reynolds 数可以判断所有流动」：明渠看 $Fr$，压缩看 $Ma$，毛细看 $We$，不能用 $Re$ 概括全部主导力。
+  \item 「Poiseuille 公式可用于一切圆管流动」：它只适用层流充分发展段，湍流管流需用 Darcy–Weisbach 与 Moody 图。
+  \item 「管径对流量是平方依赖」：Poiseuille 流量 $Q\propto R^4$，半径减半流量减为十六分之一。
+  \item 「Stokes 阻力公式对任意颗粒沉降都成立」：前提是 $Re\ll1$，过渡区与高 $Re$ 需分段阻力关系。
+  \item 「边界层是一层不流动的贴壁流体」：层内速度由壁面零值向主流递增，黏性影响集中于此，流体仍在运动。
+\end{enumerate}

@@ -1,0 +1,23 @@
+{
+  "slug": "education-book",
+  "title": "教育学",
+  "subtitle": "一部关于学习、课程与评价的手册",
+  "category": "社会与人文",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "研究人如何被教与学：学习理论与动机、课程与评价、课堂与制度、以及教育公平与测量的限度。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "教育学",
+  "sub": "学习、课程与评价",
+  "order": 138,
+  "boundary": {
+    "with": [
+      "心理学",
+      "统计"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

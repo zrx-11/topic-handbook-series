@@ -1,0 +1,23 @@
+{
+  "slug": "condensedmatter-book",
+  "title": "凝聚态物理",
+  "subtitle": "一部关于能带、相变与超导的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 21,
+  "parts": 2,
+  "positioning": "把 $10^{23}$ 个粒子当成一个整体：晶格与声子、能带与费米面、超导与磁性、以及相变与拓扑的现代分类。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "凝聚态物理",
+  "sub": "能带、相变与超导",
+  "order": 111,
+  "boundary": {
+    "with": [
+      "量子力学",
+      "热力学与统计物理"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

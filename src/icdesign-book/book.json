@@ -1,0 +1,23 @@
+{
+  "slug": "icdesign-book",
+  "title": "集成电路设计",
+  "subtitle": "一部关于CMOS 逻辑、时序与功耗的手册",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "把亿级晶体管组织成可工作的芯片：器件模型与工艺角、CMOS 逻辑与延迟、时序与功耗、以及验证与可测性。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "集成电路设计",
+  "sub": "CMOS 逻辑、时序与功耗",
+  "order": 123,
+  "boundary": {
+    "with": [
+      "半导体器件",
+      "体系结构"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

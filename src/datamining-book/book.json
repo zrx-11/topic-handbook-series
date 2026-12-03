@@ -1,0 +1,23 @@
+{
+  "slug": "datamining-book",
+  "title": "数据挖掘",
+  "subtitle": "一部关于聚类、降维与模式发现的手册",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "从大表里找出可用的模式：相似度与距离、聚类与降维、频繁模式与异常、以及评估与过拟合的控制。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "数据挖掘",
+  "sub": "聚类、降维与模式发现",
+  "order": 129,
+  "boundary": {
+    "with": [
+      "机器学习理论",
+      "数据库系统"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

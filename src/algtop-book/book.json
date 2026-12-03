@@ -1,0 +1,16 @@
+{
+  "slug": "algtop-book",
+  "title": "代数拓扑",
+  "subtitle": "一部关于同伦、同调与上同调的手册",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 32,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 108,
+    "bookmarks": 217,
+    "cjk_chars": 58439
+  },
+  "src_hash": "69700317cbd068d93998b6a1d952fd92d1420d9d2a5088621f180d8b8ab8515c"
+}

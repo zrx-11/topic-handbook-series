@@ -1,0 +1,7 @@
+{
+  "title": "调和分析",
+  "subtitle": "一部关于Fourier 变换、卷积与算子的手册",
+  "group": "new",
+  "category": "数学与形式",
+  "note": "标题页正文现内联于 main.tex（legacy）；封面元数据以本文件为准。"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "categorytheory-book",
+  "title": "范畴论",
+  "subtitle": "一部关于函子、伴随与极限的手册",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 30,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 95,
+    "bookmarks": 198,
+    "cjk_chars": 55150
+  },
+  "src_hash": "a1dad8480517c0837b8b6436d1c3be99e88465fdb12dac17b2874bd5773bf1c0"
+}

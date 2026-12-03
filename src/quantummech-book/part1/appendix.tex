@@ -1,0 +1,263 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+量子态 & quantum state & 系统全部可观测信息的数学载体，纯态由态矢量表示。\\
+态矢量 & state vector & Hilbert 空间中归一的复向量，标记一个量子态。\\
+内积 & inner product & 两态矢量间的复数积 $\langle\phi|\psi\rangle$，满足共轭对称。\\
+正交 & orthogonal & 两态内积为零，彼此在对方方向上无分量。\\
+基底 & basis & 一组正交归一、可张成整个态空间的态矢量。\\
+概率幅 & probability amplitude & 态在基底上展开的复系数，测量概率为其模平方。\\
+归一化 & normalization & 总概率为一的条件，$\sum_n|c_n|^2=1$ 或 $\int|\psi|^2\mathrm dx=1$。\\
+叠加原理 & superposition principle & 两个合法态的任意复线性组合仍是合法态。\\
+测量 & measurement & 用装置读取可观测量结果的过程，结果取本征值。\\
+本征态 & eigenstate & 对应某一确定测量结果的态，测量必得对应本征值。\\
+本征值 & eigenvalue & 可观测量在本征态上取到的确定实数结果。\\
+纯态 & pure state & 由单一态矢量描述的量子态，区别于概率混合的混态。\\
+全局相位 & global phase & 乘在整个态上的相位 $e^{i\theta}$，不改变任何概率。\\
+相对相位 & relative phase & 叠加分量之间的相位差，参与干涉项。\\
+可观测量 & observable & 原则上可由仪器读出实数结果的物理量，由厄米算子表示。\\
+算子 & operator & 作用于态矢量给出新态矢量的线性映射。\\
+厄米算符 & Hermitian operator & 满足 $\hat A=\hat A^\dagger$ 的算子，本征值全实。\\
+矩阵元 & matrix element & 算子在基底上的分量 $A_{mn}=\langle m|\hat A|n\rangle$。\\
+本征方程 & eigenvalue equation & $\hat A|a\rangle=a|a\rangle$，解出本征值与本征态。\\
+期望值 & expectation value & 同一纯态重复测量所得结果的概率平均。\\
+表象 & representation & 选定基底后写出态向量与算子矩阵的方式。\\
+波函数 & wavefunction & 坐标表象中的复函数 $\psi(x)=\langle x|\psi\rangle$。\\
+Hilbert 空间 & Hilbert space & 完备的复内积空间，容纳平方可积波函数。\\
+连续谱 & continuous spectrum & 本征值连续分布的谱，如位置、动量取值。\\
+离散谱 & discrete spectrum & 本征值分立排列的谱，如束缚态能级。\\
+广义本征态 & generalized eigenstate & 按 $\delta$ 函数归一、不在普通 Hilbert 空间内的本征态。\\
+平方可积 & square-integrable & 波函数模平方在全空间积分有限，是物理可归一态。\\
+幺正变换 & unitary transformation & 保内积与概率的基底变换，算子与向量同步变换。\\
+厄米共轭 & Hermitian conjugate & 矩阵转置取复共轭，记为 $\dagger$。\\
+对易子 & commutator & $[\hat A,\hat B]=\hat A\hat B-\hat B\hat A$，刻画算子次序差。\\
+对易 & commute & 两算子乘积次序无关，$[\hat A,\hat B]=0$。\\
+交换关系 & commutation relation & 基本算子之间对易子的定量等式，如 $[\hat x,\hat p]=i\hbar$。\\
+相容可观测量 & compatible observables & 可同时取确定值的可观测量，代数上彼此对易。\\
+不确定度 & uncertainty & 可观测量在态上分布的标准差。\\
+不确定性原理 & uncertainty principle & 共轭可观测量分布宽度乘积满足的下界关系。\\
+共轭可观测量 & conjugate observables & 对易子为非零虚数的一对可观测量，如坐标与动量。\\
+标准差 & standard deviation & 二阶矩减一阶矩平方的平方根，衡量分布宽窄。\\
+最小不确定态 & minimum uncertainty state & 使不确定性不等式取等号的态，如高斯波包。\\
+哈密顿算子 & Hamiltonian & 代表总能量的可观测量，坐标表象为动能加势能。\\
+含时 Schrödinger 方程 & time-dependent Schrödinger equation & $i\hbar\,\partial_t\psi=\hat H\psi$，决定态的幺正演化。\\
+定态 Schrödinger 方程 & time-independent Schrödinger equation & 分离变量后的空间本征值方程 $-\hbar^2\nabla^2\phi/(2m)+V\phi=E\phi$。\\
+能量本征值 & energy eigenvalue & 定态方程解出的允许能量值，即能级。\\
+能级 & energy level & 哈密顿量本征值在谱上的分立取值。\\
+定态波函数 & stationary wavefunction & 空间本征态乘时间相位 $e^{-iEt/\hbar}$，概率分布不随时间变。\\
+概率流密度 & probability current density & 描述概率空间流动的矢量，由波函数相位梯度给出。\\
+概率守恒 & probability conservation & 全空间总概率不随时间改变，由连续性方程保证。\\
+幺正演化 & unitary evolution & 保归一化与内积的态演化，由含时方程给出。\\
+无限深方势阱 & infinite square well & 阱内势能为零、阱外无穷大的一维束缚模型。\\
+零点能 & zero-point energy & 束缚基态不为零的能量，由边界条件与不确定度共同决定。\\
+方势垒 & rectangular barrier & 宽度 $a$、高度 $V_0$ 的一维势垒模型。\\
+隧道效应 & tunneling & 概率幅穿过经典禁戒区、垒后留下非零透射波的现象。\\
+衰减常数 & decay constant & 势垒内波函数指数衰减的速率 $\kappa=\sqrt{2m(V_0-E)}/\hbar$。\\
+透射系数 & transmission coefficient & 粒子越过势垒后出现在垒另一侧的概率比。\\
+谐振子 & harmonic oscillator & 抛物线势 $V=\tfrac12m\omega^2x^2$ 的束缚模型，能级等间距。\\
+轨道角动量 & orbital angular momentum & 由位置与动量叉乘定义的角动量算子 $\boldsymbol L=\boldsymbol r\times\boldsymbol p$。\\
+磁量子数 & magnetic quantum number & 角动量在选定方向上的分量取值 $m_l$。\\
+自旋 & spin & 粒子内禀角动量自由度，无经典绕转对应物。\\
+自旋 1/2 & spin half & 自旋量子数 $s=1/2$ 的粒子，$S_z$ 本征值为 $\pm\hbar/2$。\\
+Pauli 矩阵 & Pauli matrices & 自旋 $1/2$ 算子的二维矩阵表示 $\sigma_x,\sigma_y,\sigma_z$。\\
+Stern–Gerlach 实验 & Stern–Gerlach experiment & 不均匀磁场使原子束按自旋分量分裂的测量实验。\\
+角动量代数 & angular momentum algebra & 由循环对易式定义的算子谱结构，适用各类角动量。\\
+共同本征态 & simultaneous eigenstate & 多个对易可观测量同时取确定值的本征态。\\
+中心势 & central potential & 只依赖径向距离、与方向无关的势能 $V(r)$。\\
+氢原子 & hydrogen atom & 电子在库仑势中的单体束缚系统。\\
+主量子数 & principal quantum number & 编号氢原子能级的量子数 $n$，定能量主值。\\
+角量子数 & orbital quantum number & 编号轨道角动量大小的量子数 $l$。\\
+球谐函数 & spherical harmonic & 中心势波函数的角向部分 $Y_{lm}(\theta,\phi)$。\\
+径向函数 & radial function & 中心势波函数的径向部分 $R_{nl}(r)$。\\
+电偶极跃迁 & electric dipole transition & 由偶极矩阵元主导的原子能级间光子发射吸收。\\
+跃迁偶极矩阵元 & transition dipole matrix element & $-e\langle f|\boldsymbol r|i\rangle$，控制跃迁概率。\\
+选择定则 & selection rules & 矩阵元角向积分非零所要求的量子数改变规则。\\
+光谱线 & spectral line & 能级间跃迁发射或吸收的特定频率辐射。\\
+玻尔半径 & Bohr radius & 氢原子基态最概然半径 $a_0\approx0.529\,\mathrm{\AA}$。\\
+简并 & degeneracy & 多个正交态具有同一能量本征值的情形。\\
+微扰势 & perturbation & 叠加在已知哈密顿量上的小相互作用项 $\hat V$。\\
+能量修正 & energy correction & 微扰展开后对零级能量的各级修正量。\\
+二级修正 & second-order correction & 由非对角矩阵元平方和除以能级差给出的能量项。\\
+简并微扰 & degenerate perturbation theory & 简并子空间内先对角化微扰矩阵的处理方法。\\
+久期方程 & secular equation & 简并子空间内 $\det(V_{\alpha\beta}-E^{(1)}\delta)=0$ 的本征值方程。\\
+变分原理 & variational principle & 任意归一试探态的能量期望不低于真实基态能量。\\
+试探波函数 & trial wavefunction & 含可调参数、用于变分求极值的候选波函数。\\
+变分上界 & variational upper bound & 变分能量期望对基态能量给出的上界估计。\\
+非简并微扰 & non-degenerate perturbation & 未扰动能级无简并时按对角元逐级展开的方法。\\
+全同粒子 & identical particles & 内禀属性完全相同的同类粒子，如两个电子。\\
+全同性原理 & indistinguishability principle & 交换全同粒子不改变可观测状态的约束。\\
+交换算子 & exchange operator & 交换两粒子坐标与自旋变量的算子 $\hat P_{12}$。\\
+对称波函数 & symmetric wavefunction & 交换两粒子后不变号的多体态。\\
+反对称波函数 & antisymmetric wavefunction & 交换两粒子后变号的多体态。\\
+玻色子 & boson & 整数自旋、多体态对称的粒子。\\
+费米子 & fermion & 半整数自旋、多体态反对称的粒子。\\
+泡利不相容原理 & Pauli exclusion principle & 两个费米子不能占据同一单粒子态。\\
+Slater 行列式 & Slater determinant & 由单粒子态构成、自动反对称的费米子多体态。\\
+二能级系统 & two-level system & 态空间张成于两个正交态的最简量子系统。\\
+耦合 & coupling & 二能级哈密顿量的非对角矩阵元，刻画两态混合强度。\\
+黑体 & black body & 吸收入射全部辐射、发射谱只依赖温度的理想物体。\\
+空腔辐射 & cavity radiation & 封闭加热空腔内部达到平衡的电磁辐射场。\\
+维恩位移定律 & Wien displacement law & 黑体谱峰波长与温度成反比 $\lambda_{\max}T=b$。\\
+紫外困境 & ultraviolet catastrophe & 经典统计外推导致高频辐射能量积分发散的矛盾。\\
+能量元 & energy element & Planck 假设的振子交换基本能量步长 $h\nu$。\\
+光量子 & light quantum & Einstein 提出的携带能量 $h\nu$ 的辐射单元。\\
+光电效应 & photoelectric effect & 光照射金属表面逸出电子的现象。\\
+截止频率 & threshold frequency & 能打出光电子的最低入射光频率 $\nu_0=W/h$。\\
+功函数 & work function & 电子脱离金属表面所需的最小能量。\\
+物质波 & matter wave & 伴随实物粒子的波，能量频率、动量波矢一一对应。\\
+de Broglie 波长 & de Broglie wavelength & 粒子动量对应的波长 $\lambda=h/p$。\\
+可观测性原则 & observability principle & 理论基本量对应可观测结果、弃用不可见构造的取舍。\\
+厄米矩阵 & Hermitian matrix & 对角元实数、非对角元共轭成对的矩阵，表示可观测量。\\
+散射振幅 & scattering amplitude & 方程解出的末态出射波幅，模平方给散射概率。\\
+概率密度 & probability density & $|\psi|^2$，单位体积内测得粒子的概率。\\
+互补原理 & complementarity & Bohr 表述：波动与粒子图像互斥又缺一不可。\\
+Dirac 方程 & Dirac equation & 一阶、协变的相对论电子波动方程。\\
+空穴理论 & hole theory & 用负能海缺失态解释正电子的早期图像。\\
+正电子 & positron & 电子的反粒子，质量相同、电荷相反。\\
+Lamb 位移 & Lamb shift & 氢原子 $2S_{1/2}$ 与 $2P_{1/2}$ 之间的小能级差。\\
+量子电动力学 & QED & 电子、正电子与电磁场相互作用的量子场论。\\
+重整化 & renormalization & 把发散吸收到电荷质量定义、留下有限可观测修正的框架。\\
+反常磁矩 & anomalous magnetic moment & 电子磁矩相对 Dirac 预言 $g=2$ 的小偏离。\\
+退相干 & decoherence & 系统与环境耦合导致量子相干性流失的过程。\\
+贝尔不等式 & Bell inequality & 区分定域隐变量与量子力学预言的统计判据。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+态的叠加展开 & $|\psi\rangle=\sum_n c_n|n\rangle$，$c_n=\langle n|\psi\rangle$。\\
+测量概率 & $P(n)=|c_n|^2=|\langle n|\psi\rangle|^2$。\\
+归一化条件 & $\sum_n|c_n|^2=1$；连续谱 $\int|\psi|^2\mathrm d^3r=1$。\\
+厄米条件 & $\hat A=\hat A^\dagger$，$A_{mn}=A_{nm}^*$。\\
+期望值 & $\langle\hat A\rangle=\sum_n a_n|c_n|^2=\langle\psi|\hat A|\psi\rangle$。\\
+对易子 & $[\hat A,\hat B]=\hat A\hat B-\hat B\hat A$。\\
+基本交换关系 & $[\hat x,\hat p]=i\hbar$；$[\hat x_i,\hat p_j]=i\hbar\delta_{ij}$。\\
+一般不确定性关系 & $\Delta A\,\Delta B\ge \tfrac12|\langle[\hat A,\hat B]\rangle|$。\\
+坐标动量下界 & $\Delta x\,\Delta p\ge\hbar/2$。\\
+含时方程 & $i\hbar\,\partial\psi/\partial t=\hat H\psi$。\\
+哈密顿量（坐标表象） & $\hat H=-\hbar^2\nabla^2/(2m)+V(\boldsymbol r,t)$。\\
+定态方程 & $-\hbar^2\nabla^2\phi/(2m)+V\phi=E\phi$。\\
+定态时间因子 & $\psi_E(\boldsymbol r,t)=\phi_E(\boldsymbol r)e^{-iEt/\hbar}$。\\
+势阱能级 & $E_n=n^2\pi^2\hbar^2/(2mL^2)$。\\
+势垒衰减常数 & $\kappa=\sqrt{2m(V_0-E)}/\hbar$；$T\approx e^{-2\kappa a}$。\\
+谐振子能级 & $E_n=\hbar\omega(n+\tfrac12)$。\\
+自旋 $1/2$ 本征值 & $\hat S_z|\uparrow\rangle=+\tfrac{\hbar}{2}|\uparrow\rangle$，$\hat S_z|\downarrow\rangle=-\tfrac{\hbar}{2}|\downarrow\rangle$。\\
+氢原子能级 & $E_n=-13.6\,\mathrm{eV}/n^2$。\\
+跃迁偶极矩阵元 & $\boldsymbol d_{fi}=-e\langle f|\boldsymbol r|i\rangle$。\\
+一级微扰修正 & $\Delta E_n^{(1)}=\langle n|\hat V|n\rangle$。\\
+二级微扰修正 & $\Delta E_n^{(2)}=\sum_{m\neq n}|\langle m|\hat V|n\rangle|^2/(E_n^{(0)}-E_m^{(0)})$。\\
+变分不等式 & $\langle\phi|\hat H|\phi\rangle\ge E_0$。\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表（1859–1965）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1859 & Kirchhoff 提出黑体辐射普适函数 & 把热辐射确立为与材质无关的问题。\\
+1885 & Balmer 归纳氢可见谱线数列 & 线状光谱经验规律的早期样本。\\
+1888 & Rydberg 给出波数一般公式 & 谱线频率由能级差数列规则联系。\\
+1893 & Wien 提出位移定律与半经验谱公式 & 短波谱形有了热力学类比依据。\\
+1900 & Rayleigh 给出长波模式计数公式 & 经典统计在长波段贴合实验。\\
+1900 & Planck 提出能量元 $h\nu$ 与辐射公式 & 量子化概念进入能量交换环节。\\
+1901 & Planck 论文测定 $h$ 与 $k_B$ & 新常数获得定量数值依据。\\
+1905 & Einstein 提出光量子与光电方程 & 离散性扩展到传播中的辐射。\\
+1913 & Bohr 提出定态轨道与频率条件 & 旧量子论解释氢原子谱线位置。\\
+1914 & Franck–Hertz 实验测到激发能量台阶 & 从碰撞角度支持定态存在。\\
+1916 & Millikan 精确验证光电线性关系 & 爱因斯坦方程斜率给出 $h$。\\
+1924 & de Broglie 提出物质波假说 & 波粒两面推广到实物粒子。\\
+1925 & Heisenberg 发表矩阵力学重诠释论文 & 以跃迁表格替换经典轨道。\\
+1925 & Born–Jordan 给出矩阵代数与对易关系 & 量子力学有了严格算子代数形式。\\
+1926 & Schrödinger 发表波动力学四篇通讯 & 物质波满足的波动方程建立。\\
+1926 & Born 提出波函数概率诠释 & $|\psi|^2$ 与测量统计相连。\\
+1926 & 波动力学与矩阵力学被证明等价 & 两套形式汇合为同一量子力学。\\
+1927 & Heisenberg 给出不确定性关系 & 不对易的统计下界明确化。\\
+1927 & Davisson–Germer 与 Thomson 电子衍射实验 & 物质波获得独立实验验证。\\
+1927 & 第五届 Solvay 会议讨论新理论 & 数学趋同而诠释分歧公开。\\
+1928 & Dirac 提出相对论波动方程 & 协变结构自洽给出自旋与磁矩。\\
+1932 & Anderson 观测到正电子 & 反粒子预言获得实验证实。\\
+1947 & Lamb–Retherford 测到 Lamb 位移 & 暴露真空电磁涨落效应。\\
+1947 & Bethe 完成质量重整化量级估算 & 发散归入质量定义留下有限修正。\\
+1948–1949 & Tomonaga、Schwinger、Feynman 建立 QED 表述 & 协变可计算的电磁量子场论成形。\\
+1965 & 三人因 QED 基础工作获诺贝尔物理学奖 & 量子电动力学获官方肯定。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「叠加就是两个状态各占一半」：叠加是概率幅共存于同一向量，相对相位参与干涉，不是经典概率混合。
+  \item 「测量前粒子已在某一本征态，只是未知」：非本征态测量前无确定本征值，坚持已有定值需另立隐变量理论。
+  \item 「概率幅就是概率的另一种写法」：幅是可叠加的复数，概率是模平方；先叠加再取模平方含交叉干涉项。
+  \item 「任意线性算子都能代表可观测量」：可观测量必须厄米，否则本征值可为复数、本征态不必正交。
+  \item 「期望值就是最可能测到的值」：期望值是分布平均，最概然值是概率最大的本征值，二者不必相等。
+  \item 「波函数是粒子在空间散开的物质分布」：$|\psi|^2$ 是位置概率密度，不是质量或电荷团。
+  \item 「不确定性是仪器精度不足」：下界是态分布间的代数约束，与装置分辨率无关。
+  \item 「先测位置再测动量可以绕过不确定性」：分步测量不改变同一初态上分布宽度的乘积下界。
+  \item 「对易子是矩阵相乘的误差项」：对易子是独立算子，出现在不确定性、角动量与运动方程中。
+  \item 「Schrödinger 方程描述粒子轨迹」：方程演化概率幅，位置只在测量时按 $|\psi|^2$ 取值。
+  \item 「定态是静止不变的态」：定态概率分布静止，波函数仍带时间相位持续演化。
+  \item 「粒子关在势阱里基态能量应为零」：边界条件与不确定度要求基态有零点能，不能抽走。
+  \item 「隧道效应是粒子借能量翻过势垒」：穿透来自禁戒区非零波幅，全过程能量守恒。
+  \item 「谐振子高能级按 $n^2$ 增长」：谐振子谱等间距，$n^2$ 增长是无限深势阱的特征。
+  \item 「自旋是粒子绕自身轴自转」：自旋是内禀自由度，无经典自转对应物，表面速度论证不成立。
+  \item 「$L_x,L_y,L_z$ 可同时测准」：分量循环不对易，只能选一个与 $L^2$ 同时取确定值。
+  \item 「Bohr 模型就是早期量子力学」：它是经典轨道加外加量子条件的混合体，无态矢量与运动方程。
+  \item 「物质波是粒子散开形成的物质分布」：物质波是概率幅相位波，模平方给位置概率，不铺展实体。
+  \item 「矩阵力学把波函数写成矩阵」：矩阵力学先于波动力学从跃迁表格构造矩阵，波函数是另一路线对象。
+  \item 「Lamb 位移说明 Dirac 方程代数错误」：位移来自未纳入的真空涨落，是单粒子近似的残余偏差。
+\end{enumerate}

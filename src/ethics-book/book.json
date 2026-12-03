@@ -1,0 +1,23 @@
+{
+  "slug": "ethics-book",
+  "title": "伦理学",
+  "subtitle": "一部关于规范理论、元伦理与应用的手册",
+  "category": "社会与人文",
+  "group": "new",
+  "chapters": 19,
+  "parts": 2,
+  "positioning": "为「应当」找理由：后果论与义务论与德性论、元伦理的争论、应用伦理的案例推理与道德运气。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "伦理学",
+  "sub": "规范理论、元伦理与应用",
+  "order": 135,
+  "boundary": {
+    "with": [
+      "法学",
+      "心理学"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

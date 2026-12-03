@@ -1,0 +1,252 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+对象语言 & object language & 被研究的那套符号系统，字母表、规则都写在其内部。\\
+元语言 & metalanguage & 谈论对象语言时使用的语言，本册为汉语加数学记号。\\
+字母表 & alphabet & 形式系统允许出现的符号集合。\\
+形成规则 & formation rules & 规定哪些符号串是合式公式的句法规则。\\
+合式公式 & well-formed formula & 按形成规则构造出来的合法符号串。\\
+公理 & axiom & 系统直接接受、不需推导的公式。\\
+推理规则 & rule of inference & 从前提公式得到结论公式的模式。\\
+形式证明 & formal proof & 以公式为结点、按规则生长的有限证明树。\\
+可证性关系 & provability relation & 记 $\Gamma\vdash\varphi$，表示前提 $\Gamma$ 下存在 $\varphi$ 的证明树。\\
+语义解释 & interpretation & 给符号指派论域、关系与运算的方案。\\
+模型 & model & 使给定公式集合全部为真的解释。\\
+可靠性 & soundness & 可证则语义真，即 $\Gamma\vdash\varphi$ 蕴含 $\Gamma\models\varphi$。\\
+完全性 & completeness & 语义真则可证，即 $\Gamma\models\varphi$ 蕴含 $\Gamma\vdash\varphi$。\\
+一致性 & consistency & 系统推不出一对互相矛盾的公式。\\
+独立性 & independence & 给定公式既不可证也不可被其否定推出。\\
+可判定性 & decidability & 存在机械过程在有限步内回答任意公式是否可证。\\
+命题 & proposition & 有真假可言的句子。\\
+联结词 & connective & 从旧命题构造新命题的符号。\\
+真值表 & truth table & 给出各指派下复合命题真假的对照表。\\
+自然演绎 & natural deduction & 以联结词引入、消去规则为主体的推理系统。\\
+引入规则 & introduction rule & 结论主联结词为某联结词的规则。\\
+消去规则 & elimination rule & 前提主联结词被拆去的规则。\\
+未撤除假设 & open assumption & 仍然悬空、结论依赖其真假的前提。\\
+已撤除假设 & discharged assumption & 被蕴涵引入等规则收回、不再计入前提的假设。\\
+直觉主义命题逻辑 & intuitionistic propositional logic & 只承认有构造内容证明的命题逻辑版本。\\
+经典命题逻辑 & classical propositional logic & 接受排中律与间接证明的命题逻辑版本。\\
+排中律 & excluded middle & 形如 $\varphi\vee\neg\varphi$ 的经典逻辑定律。\\
+相继式 & sequent & 形如 $\Gamma\Rightarrow\Delta$、两侧为公式序列的表达式。\\
+前件 & antecedent & 相继式箭头左侧的公式序列。\\
+后件 & succedent & 相继式箭头右侧的公式序列。\\
+结构规则 & structural rules & 管理序列顺序、重复与增减的规则。\\
+逻辑规则 & logical rules & 在序列两侧引入联结词的规则。\\
+切规则 & cut rule & 借中间引理、两支前提共享切公式的规则。\\
+切公式 & cut formula & 切规则中被两支前提共享、在结论消失的公式。\\
+单侧相继式 & one-sided sequent & 公式全部移到一侧、否定公式表示被否定支的写法。\\
+直觉主义相继式演算 & intuitionistic sequent calculus & 后件至多一个公式的相继式演算 $\mathrm{LJ}$。\\
+公式复杂度 & degree of formula & 公式中联结词与量词的出现次数。\\
+切的高度 & cut height & 切规则在证明树中所处的规则层数。\\
+主切 & principal cut & 切公式在两支末尾作为主公式引入或分解的切。\\
+侧切 & side cut & 切公式只是上方规则旁公式的切。\\
+子公式性质 & subformula property & 无切证明中每个公式都是根公式的子公式。\\
+混合规则 & mix rule & 一次混合消去所有共同公式的批量切规则版本。\\
+Curry–Howard 对应 & Curry–Howard correspondence & 命题与类型、证明与项之间的平行对应。\\
+$\lambda$-项 & lambda term & 由变元、抽象与应用生成的函数式表达式。\\
+redex & reducible expression & 形如 $(\lambda x.t)\,u$、可作 $\beta$-归约的子表达式。\\
+$\beta$-归约 & beta reduction & 把抽象作用于实参作捕获安全替换的归约步骤。\\
+范式 & normal form & 不含任何可归约子表达式的项。\\
+弱正规化 & weak normalization & 存在至少一条归约序列到达范式。\\
+强正规化 & strong normalization & 任意归约序列都在有限步内终止。\\
+合流性 & confluence & 不同归约次序最终得到等价范式的性质。\\
+证明规范化 & proof normalization & 消除引入再接消去冗余、化简证明树的过程。\\
+系统 $\mathrm{T}$ & system T & Gödel 提出的有类型递归函数系统。\\
+良序 & well-order & 每个非空子集都有最小元的线性序。\\
+序数 & ordinal & 良序的序型，彼此同构的良序归为一类。\\
+序数加法 & ordinal addition & 按超限递归接续排列两序数的运算。\\
+乘法 & ordinal multiplication & 重复排列序数的运算。\\
+序数幂 & ordinal exponentiation & 迭代乘法定义的序数运算。\\
+超限归纳原理 & transfinite induction & 由前段性质成立推出当前序数成立的归纳法。\\
+超限递归 & transfinite recursion & 按后继、极限两种情形递归定义对象。\\
+记号系统 & ordinal notation system & 有限符号表达式加可判定良序比较的系统。\\
+算术化 & arithmetization & 把有限语法对象一一映射为自然数的编码过程。\\
+配对编码 & pairing code & 用素数幂把两个编号配成一个编号的方案。\\
+序列编码 & sequence code & 用前 $n$ 个素数幂积编码有限序列的方案。\\
+可表达性 & representability & 算术系统内存在公式表示给定自然数关系。\\
+证明谓词 & proof predicate & 表示「$x$ 是编号 $y$ 公式证明」的算术公式。\\
+第一不完备性定理 & first incompleteness theorem & 足够强的一致算术系统存在内部不可证的真句。\\
+对角线引理 & diagonal lemma & 对给定谓词构造自指句的元定理。\\
+第二不完备性定理 & second incompleteness theorem & 一致系统不能在内部证明自身一致性。\\
+Löb 条件 & Löb conditions & 可证性谓词满足的必要性、分配律与正反思辨三条性质。\\
+必要性 & necessitation & 若定理可证，则其可证性本身可被核对。\\
+分配律 & distribution axiom & $\Box(\varphi\to\psi)\to(\Box\varphi\to\Box\psi)$。\\
+正反思辨 & positive introspection & $\Box\varphi\to\Box\Box\varphi$，可证性本身可被内部表述。\\
+可证性逻辑 & provability logic GL & 刻画可证性算子的 Gödel–Löb 模态逻辑。\\
+Löb 公理 & Löb axiom & $\Box(\Box p\to p)\to\Box p$，$\mathrm{GL}$ 的核心公理。\\
+Löb 定理 & Löb theorem & 若系统证出「可证即真」，则已能证明该命题本身。\\
+判断内容 & judgeable content & Frege 意义上可被断定真假的内容。\\
+函数 & function & 句子中作用于变元得到判断的概念成分。\\
+变元 & argument & 函数作用所取的对象位置。\\
+量词概括 & quantifier generality & 对变元全体取值作出断定的量词结构。\\
+Peano 公理 & Peano axioms & 以 $0$、后继与归纳模式刻画自然数的公理清单。\\
+归纳公理模式 & induction schema & 对每个公式给出一条归纳实例的公理形式。\\
+标准模型 & standard model & 自然数 $0,1,2,\dots$ 按通常后继构成的模型。\\
+一阶归纳模式 & first-order induction schema & 只覆盖语言内可写出公式的归纳。\\
+二阶归纳 & second-order induction & 对任意集合成立的归纳陈述。\\
+有限主义 & finitism & 只涉及有限具体符号与有限构造的元数学立场。\\
+对象理论 & object theory & 被元数学考察的形式化数学理论。\\
+元数学 & metamathematics & 以形式系统及其证明为对象的研究层次。\\
+有效 & valid & 公式在所有模型中都为真。\\
+可满足 & satisfiable & 公式在某个模型中为真。\\
+完全性问题 & completeness question & 规则能否推出所有有效公式的追问。\\
+判定问题 & Entscheidungsproblem & 是否存在算法判定任意公式有效性的问题。\\
+紧致性 & compactness & 公式集合有模型当且仅当其每个有限子集有模型。\\
+自指句 & self-referential sentence & 断定自身编号满足某谓词的句子。\\
+$\omega$-一致性 & omega-consistency & 不存在公式使系统证明每个数字实例又证其存在否定。\\
+自然演绎演算 & natural deduction calculus & Gentzen 提出的 $\mathrm{NK}$ 演绎系统。\\
+古典相继式演算 & classical sequent calculus & Gentzen 提出的 $\mathrm{LK}$ 相继式系统。\\
+证明论序数 & proof-theoretic ordinal & 标定理论归约与一致性的最小良序标尺。\\
+Turing 机 & Turing machine & 纸带、读写头与状态表构成的可计算性模型。\\
+可计算函数 & computable function & 能由某台 Turing 机有限步算出的函数。\\
+停机问题 & halting problem & 判断给定机器在给定输入上是否停机的不可解问题。\\
+Church–Turing 论题 & Church–Turing thesis & 直观可计算函数与形式模型可计算函数重合的论题。\\
+递归可枚举 & recursively enumerable & 可由算法逐步列出的集合。\\
+Dialectica 解释 & Dialectica interpretation & 把算术命题翻译为类型化函数存在断言的解释。\\
+递归算子 & recursion operator & 系统 $\mathrm{T}$ 中按参数结构递归定义函数的项构造。\\
+原始递归函数 & primitive recursive function & 由零、后继与递归式定义的函数类。\\
+直谓理论 & predicative theory & 按类型层级逐步构造定义的理论。\\
+非直谓系统 & impredicative system & 允许自指称集合定义的系统。\\
+线性逻辑 & linear logic & 限制弱化与收缩、按资源计数的子结构逻辑。\\
+线性蕴涵 & linear implication & 消费资源 $A$ 得到 $B$ 的线性逻辑蕴涵。\\
+证明网 & proof net & 跳过相继式顺序、直接连接规则结点的证明表示。\\
+相位语义 & phase semantics & 为线性逻辑提供的资源集合模型解释。\\
+子结构逻辑 & substructural logic & 对结构规则作不同取舍的逻辑家族。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+可证性关系 & $\Gamma\vdash\varphi$：前提 $\Gamma$ 下可证 $\varphi$。\\
+语义后承 & $\Gamma\models\varphi$：使 $\Gamma$ 为真的模型中 $\varphi$ 皆真。\\
+相继式 & $\Gamma\Rightarrow\Delta$：前件合取推后件析取。\\
+合取引入 & 由 $\varphi,\psi$ 得 $\varphi\wedge\psi$。\\
+合取消去 & 由 $\varphi\wedge\psi$ 得 $\varphi$ 或 $\psi$。\\
+蕴涵引入 & 由 $\varphi$ 推 $\psi$，撤除 $\varphi$ 得 $\varphi\to\psi$。\\
+蕴涵消去 & 由 $\varphi,\varphi\to\psi$ 得 $\psi$。\\
+切规则 & 由 $\Gamma\Rightarrow\Delta,\varphi$ 与 $\varphi,\Sigma\Rightarrow\Theta$ 得 $\Gamma,\Sigma\Rightarrow\Delta,\Theta$。\\
+$\beta$-归约 & $(\lambda x.t)\,u\longrightarrow t[u/x]$。\\
+配对编码 & $\langle a,b\rangle=2^a3^b$。\\
+序列编码 & $\langle a_1,\dots,a_n\rangle=2^{a_1}3^{a_2}\cdots p_n^{a_n}$。\\
+$\varepsilon_0$ 定义 & $\varepsilon_0=\sup\{\omega,\omega^\omega,\omega^{\omega^\omega},\dots\}$。\\
+$\varepsilon_0$ 固定点 & $\omega^{\varepsilon_0}=\varepsilon_0$。\\
+超限归纳 & 若 $\forall\beta<\alpha\,P(\beta)\Rightarrow P(\alpha)$，则 $\forall\alpha\,P(\alpha)$。\\
+自指等价式 & $G\leftrightarrow\neg\Box G$。\\
+Löb 分配律 & $\Box(\varphi\to\psi)\to(\Box\varphi\to\Box\psi)$。\\
+正反思辨 & $\Box\varphi\to\Box\Box\varphi$。\\
+Löb 公理 & $\Box(\Box p\to p)\to\Box p$。\\
+一致性句子 & $\mathrm{Con}(T)$：不存在证明一对矛盾公式的编号。\\
+线性蕴涵 & $A\multimap B$：消费资源 $A$ 得到 $B$。\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表（1879–1987）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1879 & Frege 出版《概念文字》 & 成体系的形式判断语言，量词概括与函数式拆分起步。\\
+1888 & Dedekind 发表《数是什么、数应当是什么》 & 从集合链角度刻画自然数结构。\\
+1889 & Peano 发表《算术原理：新方法表述》 & 自然数系统整理为公理清单与归纳模式。\\
+1900 & Hilbert 巴黎演讲提出 23 个问题 & 第二问题要求证明算术公理一致性。\\
+1928 & Hilbert 与 Ackermann 出版《理论逻辑基础》 & 明确谓词演算完备性与判定问题。\\
+1929 & Gödel 完成完全性博士论文 & 一阶谓词演算完全性证明的前身。\\
+1930 & Gödel 发表一阶完全性结果 & 语法可证与语义有效在后承上对齐。\\
+1931 & Gödel 发表不完备性论文 & 给出不可证真句与第二一致性限制。\\
+1934 & Gentzen 发表切消研究第一部分 & $\mathrm{NK}$ 与 $\mathrm{LK}$ 配套提出。\\
+1935 & Gentzen 发表切消研究第二部分 & 相继式切消定理与子公式性质成形。\\
+1936 & Gentzen 发表纯数论一致性证明 & 以 $\varepsilon_0$ 超限归纳作外部一致性论证。\\
+1936 & Turing 发表可计算数论文 & Turing 机模型与停机问题不可解论证。\\
+1936 & Church 发表 $\lambda$-可定义性工作 & 平行刻画可计算函数，判定问题不可解。\\
+1937 & Turing 证明机器可计算与 $\lambda$-可定义等价 & 两套可计算模型相互支持。\\
+1938 & Gentzen 发表一致性证明第二版本 & 调整引理次序与归约安排。\\
+1958 & Gödel 发表 Dialectica 解释论文 & 系统 $\mathrm{T}$ 与有类型递归项成形。\\
+1960s & Schütte 推进直谓理论序数分析 & 序分析方法推广到更宽理论谱系。\\
+1960s & Takeuti 推进高阶逻辑片段序数分析 & 非直谓系统的序分析路径展开。\\
+1987 & Girard 提出线性逻辑 & 资源敏感重构相继式规则家族。\\
+1930 & 哥尼斯堡会议通报第一不完备结果 & 公开场合开始讨论一致性限制。\\
+1936 & Rosser 强化第一定理分离条件 & 不可证句分离只需普通一致性。\\
+1934–1939 & Hilbert 与 Bernays 出版《数学基础》 & 系统展开元数学与一致性问题。\\
+1950s & 证明规范化与项演算研究延续 & 与相继式切消平行发展。\\
+1960s & 序数记号系统向 $\varepsilon_0$ 以上扩展 & 更强理论需要更复杂良序表示。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 可证就是真：可证属语法层，真属语义层，两者方向不同，靠可靠性与完全性定理连接。
+  \item 形式证明必须写满全部细节：形式系统是证明的标尺，日常证明仍可用自然语言书写。
+  \item 公理就是公认正确的句子：公理只是被选为起点的公式，语义可靠性另由模型判断。
+  \item 相继式前件是集合：前件是公式序列，重复次数由收缩规则管理。
+  \item 切规则是可有可无的排版技巧：切承担中间引理接入，是唯一引入外部整体公式的规则。
+  \item $\mathrm{LK}$ 与直觉主义演算规则完全相同：后件容量不同，$\mathrm{LJ}$ 后件至多一项。
+  \item 切消后证明一定变短：引理展开通常增加规模，定理保证存在性而非长度优势。
+  \item 切消定理说明引理在数学里没用：引理在证明组织与长度控制上仍不可替代。
+  \item 无切证明可以出现根公式的任意变式：子公式性质要求是根公式的子公式。
+  \item 能归约到范式就叫强正规化：强正规化要求任意归约次序都终止，弱正规化只要求存在一条路。
+  \item Curry–Howard 对应把证明变成程序，所以逻辑就是编程：结构平行不等于领域目标相同。
+  \item 强正规化对所有 $\lambda$-项成立：无类型演算含自我应用循环，终止保证只在有类型系统内。
+  \item 序数就是很大的自然数：序数是良序序型，$\omega$ 以上不参与普通后继封闭。
+  \item $\varepsilon_0$ 是叠塔最后一层：它是序列上确界，满足 $\omega^{\varepsilon_0}=\varepsilon_0$。
+  \item 超限归纳对任意序集都成立：归纳依赖良序，整数按大小不是良序。
+  \item 编码把公式变成了数：编号是对应号牌，公式仍是符号串，两层对象不互相等同。
+  \item 任何关于公式的陈述都能在算术内表达：只有递归可判定的语法关系可表达，语义真理超出范围。
+  \item 不完备性证明存在人类永远无法认识的真理：定理限定单一系统内的证明关系，不划定认识总体边界。
+  \item 第二定理说明算术其实不一致：定理前提是一致，结论只是不能内部自证一致性。
+  \item 判定问题不可解说明逻辑推理没有算法用处：不可解针对整个一阶谓词逻辑，受限片段仍可判定。
+\end{enumerate}

@@ -1,0 +1,23 @@
+{
+  "slug": "sociology-book",
+  "title": "社会学",
+  "subtitle": "一部关于结构、阶层与社会网络的手册",
+  "category": "社会与人文",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "把「社会」当成可研究的对象：结构与行动、阶层与流动、组织与网络、以及定量与质性方法的分工。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "社会学",
+  "sub": "结构、阶层与社会网络",
+  "order": 132,
+  "boundary": {
+    "with": [
+      "统计",
+      "经济学"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

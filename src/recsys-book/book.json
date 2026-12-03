@@ -1,0 +1,23 @@
+{
+  "slug": "recsys-book",
+  "title": "推荐系统",
+  "subtitle": "一部关于协同过滤、排序与评估的手册",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "在信息过载里替人挑选：协同过滤与矩阵分解、内容与序列模型、冷启动与多样性、以及评估与反馈回路。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "推荐系统",
+  "sub": "协同过滤、排序与评估",
+  "order": 130,
+  "boundary": {
+    "with": [
+      "机器学习理论",
+      "数据挖掘"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "algebraicgeometry-book",
+  "title": "代数几何",
+  "subtitle": "一部关于簇、概形与层的手册",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 32,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 101,
+    "bookmarks": 217,
+    "cjk_chars": 57263
+  },
+  "src_hash": "a7e925fe652b1e82eccf1b43f9a40ddd8e31e2c5e2e26f588e99edfe709a2e9a"
+}
