@@ -1,0 +1,82 @@
+\chapter{19 世纪：分析的算术化}
+\markboth{第 3 章\quad 19 世纪：分析的算术化}{第 3 章\quad 19 世纪：分析的算术化}
+
+19 世纪数学的主线是“把直觉换成定义”。微积分靠运动直觉，分析要把它换成
+$\epsilon$-$\delta$ 与实数构造。这一章讲三个人：Cauchy、Weierstrass、Dedekind。
+
+\section{Cauchy：把极限写成定义}
+
+1821 年《Cours d'analyse》给出：
+
+\begin{equation}
+\lim_{x\to a}f(x)=L\iff\forall\epsilon>0\ \exists\delta>0:\ |x-a|<\delta\Rightarrow|f(x)-L|<\epsilon .
+\end{equation}
+
+Cauchy 仍用“无穷小”这个词，但含义已经变了：不再是“固定的极小量”，
+而是“可以任意小”。\textbf{一词之差，从本体论变成量词}。
+
+\section{Weierstrass：$\epsilon$-$\delta$ 的完成}
+
+Weierstrass 在 1870 年代的讲座里把 $\epsilon$-$\delta$ 写成纯不等式，去掉“无限接近”的残留。
+同一时期他给出一个反例：
+
+\begin{equation}
+f(x)=\sum_{n\ge0}a^n\cos(b^n\pi x),\quad 0<a<1,\ ab>1+\tfrac{3\pi}{2},
+\end{equation}
+
+连续但处处不可导。\textbf{这个函数打碎了“连续必几乎处处可导”的直觉}——
+直觉错了，定义对了。
+
+\section{Dedekind 与 Cantor：实数是什么}
+
+Dedekind 1872 用“分割”构造实数：有理数集的一个下闭、非空、无最大元的子集。
+Cantor 用 Cauchy 序列的等价类。两者等价，都给出完备有序域。
+
+\begin{equation}
+\sqrt2=\{q\in\Q:\ q<0\ \text{或}\ q^2<2\}.
+\end{equation}
+
+\textbf{这一步把“实数”从几何对象（数轴上的点）变成集合论对象}——
+从此分析可以只用集合与逻辑，不用画图。
+
+\section{Bolzano--Weierstrass 与病态函数}
+
+Bolzano 1817 已证“有界序列有收敛子列”，但被遗忘；Weierstrass 1860s 重新给出。
+同一时期出现一批“病态函数”：连续无处可导、可积但不连续、级数收敛但不连续。
+
+这些例子迫使数学家承认：\textbf{“函数”不能只靠图像想象}。
+19 世纪末的实变函数论（Borel、Lebesgue）就是为处理这些对象建立的。
+
+\section{算例：用 $\epsilon$-$\delta$ 证 $\lim_{x\to2}(3x+1)=7$}
+
+给定 $\epsilon>0$，取 $\delta=\epsilon/3$。则 $|x-2|<\delta$ 时
+
+\begin{equation}
+|(3x+1)-7|=3|x-2|<3\delta=\epsilon .\ \square
+\end{equation}
+
+\textbf{线性函数最简单}：$\delta$ 与 $\epsilon$ 成正比，比例就是斜率。
+非线性函数要靠“局部有界”来估，第 3 章已给过 $x^2$ 的例子。
+
+\section{深入：算术化是数学的自我清理}
+
+算术化的实质是：\textbf{把“空间直觉”换成“数的性质”}。
+好处是证明可检查、可推广到抽象空间；代价是失去直观，必须靠定义工作。
+
+这次清理的连锁反应：
+\begin{itemize}
+  \item 实数 → 集合论 → 集合论的悖论（第 5 章）；
+  \item 极限 → 可计算性 → 停机问题（第 6 章）；
+  \item 严格化 → 形式化 → 机器证明（第 9、11 章）。
+\end{itemize}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Cauchy 的措辞}。1821 年他仍用“无穷小量”，但定义为“绝对值可任意小”，
+\textbf{词没换，含义换了}。这一步是从“本体”到“量词”的过渡形态。
+
+\noindent\textbf{二、Weierstrass 的传播}。他没有发表分析基础的系统论文，
+$\epsilon$-$\delta$ 靠 1860--1880 年代柏林讲座与学生笔记传播。\textbf{现代分析的“标准写法”最初是口授的}。
+
+\noindent\textbf{三、Dedekind 的小册子}。1872 年《连续性与无理数》只有二十来页，
+核心是“分割”与“完备”。\textbf{它把实数从几何对象转成集合对象}，是算术化的收官之作。
+

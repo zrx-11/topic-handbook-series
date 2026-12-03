@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式与定义}\label{tab:cardA}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+架构四要素 & 组件 + 连接 + 约束 + 决策 \\
+内聚层次 & 偶然 → 逻辑 → 时间 → 过程 → 通信 → 功能 \\
+耦合层次 & 非直接 → 数据 → 控制 → 公共 → 内容 \\
+信息隐藏 & 易变决策藏在模块内部，对外只留稳定接口 \\
+分层依赖 & $L_i$ 只调用 $L_{i-1}$，下层不引用上层概念 \\
+抽象泄漏 & 底层约束透过抽象层以异常或卡顿表现 \\
+幂等性 & $\mathrm{apply}(x)=\mathrm{apply}(\mathrm{apply}(x))$ \\
+兼容方向 & 向后兼容接旧调用方；向前兼容理解新响应 \\
+延迟口径 & 均值、p95、p99，标明读写与负载 \\
+吞吐口径 & 单位时间完成请求数，标明场景 \\
+可用性 & 正常服务时间占比，冗余与故障域为主要手段 \\
+信任边界 & 跨边界输入不可信，身份/权限/内容均校验 \\
+ADR 要素 & 上下文 + 备选 + 结论 + 后果 \\
+决策状态 & 提议 → 已接受 → 已被取代 / 已废弃 \\
+技术债利息 & 每次改动额外耗时 × 年改动次数 \\
+绞杀者模式 & 逐功能切流，每步可回滚，老系统逐步萎缩 \\
+防腐层 & 边界处做概念翻译，旧模型不渗入新代码 \\
+康威定律 & 系统结构复制组织沟通结构 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 架构四要素是哪四个？各举一例。
+        \textbf{要点}：组件、连接、约束、决策；模块/调用/规则/记录。
+  \item 架构层与设计层的划分标准是什么？
+        \textbf{要点}：改动是否跨组件、跨团队。
+  \item 内聚由弱到强分哪几级？目标是哪一级？
+        \textbf{要点}：偶然、逻辑、时间、过程、通信、功能内聚。
+  \item 数据耦合与控制耦合的区别？
+        \textbf{要点}：前者只传数据，后者用参数控制对方流程。
+  \item 信息隐藏隐藏的到底是什么？
+        \textbf{要点}：易变的设计决策，不是代码本身。
+  \item 分层规则与跨层调用的风险是什么？
+        \textbf{要点}：上层只认相邻下层；跨层使依赖方向不可追溯。
+  \item 什么是抽象泄漏？举一例。
+        \textbf{要点}：底层约束透过抽象表现，如 ORM 的 N+1 查询。
+  \item 契约包含哪些签名之外的内容？
+        \textbf{要点}：错误语义、幂等、超时、版本策略。
+  \item 质量属性为什么需要排序？
+        \textbf{要点}：属性互相牵制，资源有限，按业务损失取舍。
+  \item 康威定律说的是什么？
+        \textbf{要点}：系统结构映射组织沟通结构。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 单体链路 4 环节进程内调用合计 2 ms；拆 4 服务后每次跨调用加 2 ms，链路总延迟多少？
+        \textbf{要点}：$2+3\times2=8$ ms（三次跨服务跳转）。
+  \item 模块间依赖边拆分前 12 条、拆分后 7 条，下降百分之几？
+        \textbf{要点}：$(12-7)/12\approx41.7\%$。
+  \item 两次层间转发各 0.8 ms，正常路径合计多少？跨层直读省多少？
+        \textbf{要点}：1.6 ms；省 0.8 ms。
+  \item 写接口未幂等，超时重试一次，首笔 2.8 s 成功、响应丢失，重复扣款几笔？
+        \textbf{要点}：两笔，需幂等键去重。
+  \item 一个常改模块每次多花 0.5 人日，年改 40 次，年利息多少人日？
+        \textbf{要点}：$0.5\times40=20$ 人日。
+  \item 冗余副本 3 份，资源占用相对单份约几倍？
+        \textbf{要点}：约 3 倍，另加一致性协调成本。
+  \item 延迟均值 50 ms、p99 300 ms，长尾是均值的几倍？
+        \textbf{要点}：$300/50=6$ 倍。
+  \item 6 模块按流程混写有 12 条依赖边，重划后 7 条，平均每模块关联边变化？
+        \textbf{要点}：边数下降，单模块联动范围缩小。
+  \item 评审清单 6 条，跨团队边界项不满足，结论应是哪一类？
+        \textbf{要点}：带条件通过，补齐后再评。
+  \item 决策分层：单团队、跨团队、全局各对应哪一层决策？
+        \textbf{要点}：团队闭环 / 协商记录 / 架构评审收口。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 推导“模块化收益是改动时的理解成本，代价是边界上的接口成本”，给出比较口径。
+        \textbf{要点}：对比跨模块改动理解成本与接口约定维护成本。
+  \item 证明跨层调用为何破坏分层可替换性。
+        \textbf{要点}：上层引用下层内部结构，下层替换牵连上层。
+  \item 推导重试必须与幂等配套：超时不代表失败，动作可能已生效。
+        \textbf{要点}：首请求成功但响应丢失，重复写需去重。
+  \item 推导技术债利息随改动频率放大的关系。
+        \textbf{要点}：利息 = 额外耗时 × 次数，频率越高复利越大。
+  \item 推导组织边界为何必须与系统边界同步调整。
+        \textbf{要点}：边界两侧按旧职责沟通，新接口空转。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+组件 & component & 承担一块明确职责的单元 \\
+连接器 & connector & 组件之间的交互方式 \\
+约束 & constraint & 不允许打破的结构规则 \\
+架构决策 & architectural decision & 在多个可行结构中选定并记录理由 \\
+内聚 & cohesion & 模块内部各部分服务同一职责的程度 \\
+耦合 & coupling & 模块之间相互依赖的强度 \\
+信息隐藏 & information hiding & 把易变决策藏在模块内部 \\
+封装 & encapsulation & 语法层隐藏内部实现的手段 \\
+模块边界 & module boundary & 职责与依赖的分界 \\
+分层 & layering & 模块沿纵轴单向依赖排列 \\
+抽象 & abstraction & 忽略无关细节、保留所需信息 \\
+抽象泄漏 & leaky abstraction & 底层约束透过抽象表现出来 \\
+接口 & interface & 对外承诺的能力形状与约定 \\
+契约 & contract & 输入输出、错误与兼容的协商承诺 \\
+向后兼容 & backward compatibility & 新接口接住旧调用方请求 \\
+幂等 & idempotence & 执行一次与多次结果相同 \\
+质量属性 & quality attribute & 系统“做得怎么样”的指标 \\
+可用性 & availability & 约定条件下持续服务的时间占比 \\
+技术债 & technical debt & 短期妥协留下、日后要还的结构问题 \\
+康威定律 & Conway's law & 系统结构映射组织沟通结构 \\
+\end{longtable}}

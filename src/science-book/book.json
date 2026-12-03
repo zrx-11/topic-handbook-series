@@ -1,0 +1,23 @@
+{
+  "slug": "science-book",
+  "title": "科学",
+  "subtitle": "从把自然写成方程，到把方法本身做成制度",
+  "category": "科学与方法",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "hist-book",
+    "measure-book",
+    "meta-book",
+    "method-book",
+    "model-book",
+    "oss-book"
+  ],
+  "metrics": {
+    "pages": 72,
+    "bookmarks": 189,
+    "cjk_chars": 32573
+  },
+  "src_hash": "8b5ce619f9007fd8e06131f38e4aa6d1802092e79cba69ec249f37279e478105"
+}

@@ -1,0 +1,58 @@
+[log] error=0 overfull=0 underfull=3
+[pdf] pages=91 bookmarks=203
+[toc] 章级条目 32 个
+      p  9  第一章  史料与证据
+      p 12  第二章  史料批判
+      p 15  第三章  时间与纪年
+      p 18  第四章  因果与解释
+      p 21  第五章  叙事与修辞
+      p 24  第六章  历史主义与普遍史
+      p 27  第七章  计量与比较
+      p 30  第八章  记忆与口述
+      p 33  第九章  历史的伦理
+      p 36  附录 A  第二部章节反查表
+      p 38  附录 B  史学概念与口径速查卡
+      p 39  附录 C  二十五道自测
+      p 41  附录 D  术语表
+      p 43  第一章  前 5 世纪：希罗多德与修昔底德
+      p 46  第二章  前 1 世纪：司马迁《史记》与纪传体
+      p 49  第三章  中世纪：编年史与神意史观
+      p 52  第四章  文艺复兴：博古学与文献校勘
+      p 55  第五章  18 世纪：启蒙史学
+      p 58  第六章  1830：兰克与「如实直书」
+      p 61  第七章  19 世纪末：社会史与马克思、韦伯
+      p 64  第八章  1929：年鉴学派与布罗代尔「长时段」
+      p 67  第九章  1960s：新社会史与计量史
+      p 70  第十章  1976：微观史与文化史
+      p 73  第十一章  1980s：叙事转向与后现代挑战
+      p 76  第十二章  1990s–2026：全球史、数字人文与 AI 辅助检索
+      p 79  附录 E  史学方法与事件年表
+      p 81  附录 F  延伸阅读
+      p 82  附录 G  从零实现：六个小练习
+      p 84  附录 H  第二部术语表
+      p 85  附录 I  五道史学方法练习
+      p 86  附录 J  推导补遗：十五处
+      p 89  附录 K  推导补遗 II：十二处
+[sections] toc 中节号 96 个
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch10.tex sections=8 
+[OK  ] ch11.tex sections=8 
+[OK  ] ch12.tex sections=8 
+==> PASS

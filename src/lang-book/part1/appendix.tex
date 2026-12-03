@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式与定义}\label{tab:cardL}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+类型断言 & $\Gamma \vdash e : T$，环境 $\Gamma$ 下表达式 $e$ 类型为 $T$ \\
+代换 & $(\lambda x.e)\,a \longrightarrow e[x\mapsto a]$ \\
+按值传递 & 实参先求值为值，再传入副本 \\
+按名传递 & 实参用到时代换，可重复求值 \\
+按需求值 & 按名加记忆化，结果只算一次 \\
+可达性 & 从根集合出发可达的对象为存活，其余可回收 \\
+临界区 & 同一时刻只允许一个执行体进入的代码段 \\
+竞态条件 & 并发访问同一状态、至少一方写入、无同步约束 \\
+Amdahl 式上界 & $S(n)\le 1/((1-p)+p/n)$，$p$ 为串行比例 \\
+词法作用域 & 名字按文本嵌套结构解析，与调用方无关 \\
+环境 & $\rho:$ 名字 $\mapsto$ 绑定 \\
+闭包 & 函数代码 + 捕获的环境 \\
+悬空引用 & 指向生命周期已结束存储的引用 \\
+别名 & 两个表达式指向同一存储 \\
+IR & 前端与后端之间、与目标机器无关的中间表示 \\
+JIT & 运行中观察热点并编译为本地代码 \\
+结果类型 & 成功值与错误值同属一个类型，调用方必须分支 \\
+零成本抽象 & 生成代码与手写低层版本无额外运行时开销 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 语法与语义各回答什么问题？为什么“语法正确”不等于“程序正确”？
+        \textbf{要点}：语法答能否被接受；语义答对应什么计算；语法正确仍可能类型错误或结果错误。
+  \item 静态检查与动态检查的分工是什么？各拦哪类错误？
+        \textbf{要点}：静态在运行前；动态在执行到该操作时；未声明名字、类型不匹配属静态。
+  \item 强类型与弱类型、静态与动态为什么是两组正交维度？
+        \textbf{要点}：一组看是否允许隐式越界，一组看检查时机；各有组合可能。
+  \item 词法作用域与动态作用域的查找依据有何不同？
+        \textbf{要点}：前者按文本嵌套；后者按调用栈最近绑定。
+  \item 闭包捕获的是什么？为什么捕获对象不能留在栈帧？
+        \textbf{要点}：函数加环境；返回后栈帧已撤销，需可存活到闭包结束的存储。
+  \item 按值、按引用、按共享在函数内改形参时各有什么效果？
+        \textbf{要点}：副本不变；引用改原存储；共享改同一对象。
+  \item 栈与堆在生命周期、分配速度、碎片上的差别？
+        \textbf{要点}：栈绑定调用期、分配快；堆任意期、有碎片与回收责任。
+  \item 手动释放、引用计数、GC、所有权四条路线各排除哪类错误？
+        \textbf{要点}：漏放/重复放；循环引用；停顿与可预测性；编译期违例。
+  \item 线程共享内存与消息传递各自省下什么、引入什么？
+        \textbf{要点}：共享省复制、引入竞态；消息省互斥、引入次序与复制。
+  \item 前端、中端、后端、运行时各承担什么职责？
+        \textbf{要点}：结构与类型；与机器无关的变换；指令生成；执行期支持。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 表达式 $a+b\times c$ 在朴素文法下，$n=4$ token 的最坏拆分约多少种？
+        \textbf{要点}：约 $2^{n-2}=8$；优先级表把尝试压回线性。
+  \item 动态操作每次辨认分派 $50$ ns、静态 $2$ ns，$10^6$ 次各约多少时间？
+        \textbf{要点}：动态约 $500$ ms，静态约 $2$ ms（量级估算）。
+  \item 闭包按引用捕获 $n=10^4$ 个元素、$8$ 字节/元素，单份占多少？
+        \textbf{要点}：$80$ KB；$1000$ 份约 $80$ MB。
+  \item 函数 $f(x)=x+x$，实参 $g$ 每次 $1$ ms，按名传递比按值多花多少？
+        \textbf{要点}：按名约 $2$ ms，按值约 $1$ ms，多 $1$ ms。
+  \item 年轻代 $20$ MB、扫描速率 $1$ GB/s，一次小回收约多少毫秒？
+        \textbf{要点}：约 $20$ ms；整堆 $200$ MB 约 $200$ ms 量级。
+  \item $f=10^5$/s、$t_s=1\ \mu$s，$n=16$ 时临界区占用比例约多少？
+        \textbf{要点}：$p=n f t_s=1.6$，排队超过总时间，吞吐见顶。
+  \item $p=0.9$、$n=8$，Amdahl 加速比上界多少？
+        \textbf{要点}：$S=1/(0.1+0.9/8)\approx 4.2$。
+  \item $n$ 个配置维度、每维 $b$ 个选项，组合数是多少？$a=3,b=4$ 时？
+        \textbf{要点}：$b^a$；$4^3=64$。
+  \item 三层结构框架 $90$ 行、每处 $15$ 行；直写每处 $120$ 行，几次使用回本？
+        \textbf{要点}：$90+15k=120k$，$k=0.82$，两处即回本。
+  \item 异常抛出一次栈展开按 $1\ \mu$s/帧、栈深 $20$ 帧估，约多少量级？
+        \textbf{要点}：数十微秒量级；实际随实现与清理动作变化。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 推导按名传递下形参出现 $m$ 次时实参的求值次数，并说明按需如何消去重复。
+        \textbf{要点}：按名 $m$ 次；按需首次后代换为缓存，后续取缓存。
+  \item 推导临界区占用比例 $p=n f t_s$，并说明它何时超过 $1$、意味着什么。
+        \textbf{要点}：$p>1$ 表示排队时间超过总时间，吞吐不再随核数增长。
+  \item 推导 Amdahl 加速比 $S(n)=1/((1-p)+p/n)$，求 $n\to\infty$ 极限。
+        \textbf{要点}：极限 $1/(1-p)$，串行段决定上界。
+  \item 从别名角度推导：两处写之间编译器为什么不能擅自把读提到写之前。
+        \textbf{要点}：两写可能指向同一存储，重排可能改变观测值。
+  \item 推导“复用收益随使用次数线性增长、框架成本一次性”的回本条件。
+        \textbf{要点}：$C_0+k c_\text{abs}=k c_\text{raw}$，解出临界次数。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termL}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+词法单元 & token & 被词法规则切出的最小符号 \\
+抽象语法树 & AST & 按语义裁剪后的程序结构树 \\
+指称语义 & denotational semantics & 表达式映射到数学对象 \\
+操作语义 & operational semantics & 逐步推导执行配置 \\
+类型推断 & type inference & 由规则反推表达式类型 \\
+静态类型 & static typing & 运行前完成类型检查 \\
+动态类型 & dynamic typing & 执行到操作时检查类型 \\
+子类型 & subtype & 可替换到父类型位置的类型 \\
+和类型 & sum type & 多个分支取其一的类型构造 \\
+环境 & environment & 名字到绑定的映射 \\
+词法作用域 & lexical scope & 按文本嵌套解析名字 \\
+闭包 & closure & 函数代码加捕获环境 \\
+上值 & upvalue & 被闭包捕获的外层变量 \\
+代换 & substitution & 实参替换形参的化简动作 \\
+惰性求值 & lazy evaluation & 用到才求值并记忆化 \\
+栈帧 & stack frame & 一次调用的寄存器与局部存储 \\
+垃圾回收 & garbage collection & 自动回收不可达对象 \\
+所有权 & ownership & 编译期保证的唯一所有者规则 \\
+别名 & aliasing & 两个名字指向同一存储 \\
+中间表示 & IR & 与目标无关的程序表示 \\
+\end{longtable}}

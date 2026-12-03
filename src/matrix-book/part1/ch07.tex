@@ -1,0 +1,96 @@
+\chapter{分解与求解}
+\markboth{第 7 章\quad 分解与求解}{第 7 章\quad 分解与求解}
+
+解方程不是“对着 $A$ 硬算”，而是先把 $A$ 拆成结构简单的几块，再逐块回代。
+这一章讲 LU、QR、Cholesky 三类常用分解，以及直接法与迭代法的分界。
+代价：分解本身有成本与稳定性问题，分解顺序选得不好会把良态问题算坏。
+
+\section{LU 分解与高斯消去}
+
+$A=LU$，$L$ 单位下三角，$U$ 上三角；实际计算通常带行交换，$PA=LU$。
+解方程分两步：前代解 $Ly=Pb$，回代解 $Ux=y$。
+
+\begin{equation}
+Ax=b \quad\Longrightarrow\quad Ly=Pb,\quad Ux=y.
+\end{equation}
+
+LU 是高斯消去的矩阵记录；不选主元在对角元很小时可能失效，部分主元是默认保护。
+
+\section{QR 分解}
+
+$A=QR$，$Q$ 正交，$R$ 上三角。正交变换不放大长度，QR 的数值性质比正态方程好，
+常用于最小二乘与特征值计算。Householder 反射或 Givens 旋转逐列造出 $R$。
+\textbf{QR 比 LU 贵，但在列亏、病态与最小二乘场合更稳。}
+
+\section{Cholesky 与对称正定}
+
+对称正定矩阵可分解为 $A=LL^T$，$L$ 下三角。存储只需对称一半，
+乘加次数约为 LU 的一半。\textbf{Cholesky 只在对称正定条件下成立}；
+中途出现负平方根，说明假设不满足，要退回 LDL$^T$ 或一般 LU。
+
+\section{直接法与迭代法的分界}
+
+直接法有限步内给出分解解，工作量由阶数与填充决定；迭代法从初值出发逐步逼近，
+每步一次矩阵--向量乘。分界大致是：中小规模、需要多右端、稠密结构用直接法；
+超大稀疏、每步内核便宜、可接受残差阈值时用迭代法。
+
+\section{算例：三变量方程组的 LU 求解}
+
+取两元方程组
+\begin{equation}
+\begin{cases}
+2x+y=4,\\
+4x+3y=7.
+\end{cases}
+\end{equation}
+
+消去得 $L=\begin{pmatrix}1&0\\2&1\end{pmatrix}$，
+$U=\begin{pmatrix}2&1\\0&1\end{pmatrix}$。前代：$y_1=4$，$y_2=7-2\cdot4=-1$；
+回代：$x_2=-1$，$2x_1-1=4$，$x_1=2.5$。代入原式：$2\times2.5-1=4$，
+$4\times2.5-3=7$，验算通过。
+
+\section{深入：分解顺序影响什么}
+
+三件事与顺序、主元直接相关：
+
+\begin{enumerate}
+  \item \textbf{数值稳定性}：主元过小会放大舍入，部分主元选最大列元作交换。
+  \item \textbf{填充量}：稀疏情形变量重排减少分解后的非零元。
+  \item \textbf{复用成本}：分解一次、多右端反复回代，是直接法的主要收益。
+\end{enumerate}
+
+\textbf{分解不是把 $A$ 换个写法而已}；主元策略与排序本身就是数值决策，
+第二部第 8 章的现代算法正是在这一层上改进。
+
+\begin{keypoint}
+\kp{一句话}分解把难算的矩阵变成三角块；LU 通用，QR 求稳，Cholesky 专用于对称正定。
+\textbf{选分解先看矩阵对称与否、是否正定、规模多大。}
+\end{keypoint}
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“分解完矩阵就变简单了”。}分解只是换了表示，原矩阵的条件数没有变；
+Cholesky 中途失败、LU 出现小主元，都是原矩阵结构在起作用。
+
+\noindent\textbf{二、“QR 总比 LU 好”。}QR 计算量约为 LU 的两倍以上，稠密方阵解方程
+LU 加部分主元通常足够；QR 的优势在正交性带来的稳定场景。
+
+\noindent\textbf{三、“迭代法就是分解算不动才用的下策”。}超大规模稀疏问题上，
+迭代法的内存与工作量都远低于直接分解；在其适用区间内是主动选择，不是退路。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item $PA=LU$ 中 $P$ 起什么作用？
+        提示：行交换，选主元。
+  \item Cholesky 分解要求矩阵满足哪两条？
+        提示：对称、正定。
+  \item 分解一次后解多个右端，省在哪一步？
+        提示：分解不重复，只反复前代回代。
+  \item Householder 变换属于哪类分解的工具？
+        提示：QR。
+  \item 直接法与迭代法在内存上的主要差别是什么？
+        提示：直接法存分解因子，迭代法只存矩阵与残差。
+\end{enumerate}
+
+\needspace{15\baselineskip}

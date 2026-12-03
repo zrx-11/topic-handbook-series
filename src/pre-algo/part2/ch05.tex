@@ -1,0 +1,93 @@
+\chapter{1970--1989：近似、随机与在线}
+\markboth{第 5 章\quad 1970--1989：近似、随机与在线}{第 5 章\quad 1970--1989：近似、随机与在线}
+
+NP 完全性确立之后，算法研究的重心分了三支：算不准就近似，确定性不够就随机，
+未来未知就在线。三支都在 1970--80 年代定型。
+
+\section{Christofides：TSP 的 1.5 倍}
+
+1976 年，Christofides 给出度量 TSP 的近似算法：
+
+\begin{enumerate}
+  \item 求最小生成树 $T$；
+  \item 把 $T$ 的奇度顶点做最小权完美匹配 $M$；
+  \item $T\cup M$ 是欧拉图，走一遍再短路得到哈密顿回路。
+\end{enumerate}
+
+\begin{equation}
+A\le\frac32 OPT .
+\end{equation}
+
+证明用两步下界：$OPT\ge$ MST 权，$OPT\ge$ 匹配权。1.5 这个比值保持了近 50 年，
+直到 2020 年代才有改进（$1.5-\epsilon$ 对部分情形）。\textbf{一个常数能守这么久，说明下界很紧。}
+
+\section{随机素性：从 Rabin 到 AKS}
+
+Rabin（1976）与 Solovay--Strassen（1977）给出多项式时间的随机素性测试：
+单轮误判 $\le1/4$，$k$ 轮 $\le4^{-k}$。它的意义不是“测素数”，是
+\textbf{把一个数论问题变成概率问题}，从而绕开确定算法的困难。
+
+2002 年 AKS 给出第一个确定的多项式算法：
+
+\begin{equation}
+O(\log^{6}n),
+\end{equation}
+
+（后续改进到 $\log^{3}$ 量级）。理论上的意义大于实用：实际仍用 Miller--Rabin，
+因为常数小、够快。这是“理论闭合、工程不换”的典型。
+
+\section{在线算法与竞争比}
+
+在线算法不知道未来，只能与“事后最优”比：
+
+\begin{equation}
+\text{竞争比}=\max_{\text{序列}}\frac{\text{在线代价}}{OPT(\text{序列})}.
+\end{equation}
+
+Sleator--Tarjan（1985）证明 move-to-front 的竞争比是 2；
+list update 与 paging 的竞争比有常数界。竞争比把“未知未来”量化成可证的比值，
+这是在线算法与启发式的分界。
+
+\section{后缀结构}
+
+Weiner（1973）给出后缀树，Ukkonen（1995）给出在线线性构建。
+它把“所有子串”压进 $O(n)$ 个节点，模式匹配、最长重复子串、基因组比对都靠它。
+\textbf{空间换结构}的极致：$O(n)$ 空间换 $O(n)$ 构建、$O(m)$ 查询。
+
+\begin{keypoint}
+\kp{三支的共同点}近似、随机、在线，都不是“退而求其次”，
+而是在\textbf{信息不完备}（算力、随机性、未来）下给出可证明的承诺。
+没有承诺的启发式，不属于这三支。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{深入：1.5 这个界为什么守了五十年}
+
+Christofides 的证明只用两个下界：
+
+\begin{align}
+OPT&\ge \mathrm{MST},\\
+OPT&\ge \text{奇点集的最小完美匹配}.
+\end{align}
+
+要把 1.5 改进到 $1.5-\epsilon$，必须构造一个例子，使两个下界同时“松”——
+即 MST 与匹配都远小于真正最优。这样的例子极难构造，因为度量 TSP 的最优回路
+同时受这两个结构约束。
+
+2020 年代的改进只覆盖部分情形（如 $1.5-\epsilon$ 对特定度量），
+一般情形的 1.5 仍是已知最好的常数近似。\textbf{一个常数能守这么久，说明下界很紧}——
+这也是“近似比”与“下界”必须成对讨论的原因。
+
+
+\needspace{15\baselineskip}
+\section{深入：gap 放大}
+
+近似硬度可以“放大”：把一个问题重复 $k$ 次（并行组合），
+最优值线性放大，而近似算法的优势被稀释。若单次间隙 $1+\epsilon$，
+$k$ 次后仍是 $1+\epsilon$（相对），但绝对误差放大 $k$ 倍——所以要更硬的结论就重复构造。
+
+反向的“gap 压缩”用于设计 PTAS：把问题规模按 $\epsilon$ 截断，
+小规模精确解、大规模用近似。\textbf{“近似比”与“问题规模”是一对可调的旋钮}，
+这是 PTAS 定义里 $\epsilon$ 出现在指数上的原因。
+

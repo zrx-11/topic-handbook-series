@@ -1,0 +1,128 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用定义与机制对照}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法 / 要点}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法 / 要点}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+边界三问 & 什么能过、什么被挡、过界付多少税 \\
+内与外 & 记 $\mathrm{In}$、$\mathrm{Out}$；内部默认接纳，外部默认待验 \\
+身份 & 边界在对象身上的归属标记：证件、编号、命名空间、签名 \\
+膜 & 薄而可通透的分界，核心指标是选择透过 \\
+壳 & 厚而刚性的包围，核心指标是强度与防护范围 \\
+容器 & 围定限定体积，约束位置与密封性 \\
+接口契约 & 输入、输出、前置后置条件、性能时限 \\
+内聚 & 子系统内部围绕同一职责的紧密程度，越高越好 \\
+耦合 & 子系统间互知内部细节的程度，越低越好 \\
+信息隐藏 & 内部实现藏于边界内，对外只露接口 \\
+信噪比 & 信号为预期内容，噪声为干扰损坏；筛子阈值定松紧 \\
+带宽 & 单位时间通过量，标单位与场景口径 \\
+防火墙规则 & 来源、目的地、类型、动作；按序匹配，定默认动作 \\
+网关 & 协议、尺度转换与统一入口的边界关口 \\
+权限 & 主体—对象—动作三元组，按边界授予 \\
+信任域 & 共享同一默认假设的一组对象 \\
+过界成本 & 拷贝、转换、序列化、审批等待四项之和 \\
+白名单 & 只放列表内，列表外默认阻断 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 用一句话说明边界作为“切开”的含义，并列出边界三问。
+  \item 内与外两侧的默认假设各是什么？
+  \item 膜与壳的核心指标差别在哪里？
+  \item 接口契约包含哪四类条目？
+  \item 高内聚低耦合各指什么？
+  \item 防火墙规则的要素与默认动作分别是什么？
+  \item 权限三元组由哪三项组成？
+  \item 学科边界与范式边界各划什么？
+  \item 过界成本分哪四项？
+  \item 白名单与黑名单的默认动作差别是什么？
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 周长 320 米的场地修围墙，留 1 处车辆门与 1 处人行门，写出被墙体连续覆盖的长度口径。
+  \item 每条连接规则匹配约 0.5 ms，每秒 2000 条连接，规则匹配每秒占多少毫秒量级。
+  \item 数据集 12 个字段，序列化保留其中 12 个；若内部另有 5 个字段被丢弃，丢弃比例多少。
+  \item 审批平均等待 6 分钟，返工率 20\%，返工后平均再等 5 分钟，粗估单次过界平均等待。
+  \item 白名单登记 3 个服务账号，新增 2 个未登记账号访问，按默认动作应如何处理。
+  \item 副本 4 KB，扩散到 5 处，总占用多少 KB；原件更新后副本是否自动同步。
+  \item 200 条审计记录中 12 条为阻断，阻断占比多少。
+  \item 规则表 40 条，过期未清理 6 条，有效规则占比多少。
+  \item 带宽 100 MB/s，单条消息 2 MB，理论每秒通过多少条（不计排队）。
+  \item 两个子系统间接口字段 8 个，其中 2 个为出错口径，正常字段占比多少。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 推导“边界越严，审批与转换项越高；边界越松，拷贝与扩散项越高”的权衡方向。
+  \item 推导信息隐藏为何要求接口契约先写清输入、输出与条件。
+  \item 推导白名单遗漏造成误挡、黑名单遗漏造成漏挡的方向差异。
+  \item 推导侧信道为何在明文规则之外仍能泄漏信息。
+  \item 推导失效重建为何必须回到规则集合，而不只清理事故结果。
+\end{enumerate}}
+
+\medskip
+\noindent\textbf{答案要点。}概念题对照第 1--8 章定义；
+计算题参考：11 题墙体长度按周长减两处门宽；12 题约 1000 ms/s 量级；
+13 题丢弃 5/17；14 题约 7.0 分钟；15 题默认阻断；16 题 20 KB，不自动同步；
+17 题 6.0\%；18 题 85\%；19 题 50 条；20 题 75\%。推导题按各章算例与深入节展开。
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termD}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+边界 & boundary & 一次切开后划定内外的规则集合 \\
+内部 / 外部 & inside / outside & 边界两侧，分别默认接纳与待验 \\
+身份 & identity & 对象在边界上的归属标记 \\
+膜 & membrane & 选择透过型薄分界 \\
+壳 & shell & 承力防护型刚性包围 \\
+容器 & container & 围定限定体积的边界 \\
+渗透 & permeation & 对象按机制穿过边界的过程 \\
+子系统 & subsystem & 承担部分职责的边界单元 \\
+接口契约 & interface contract & 两侧约定的输入、输出与条件 \\
+内聚 & cohesion & 内部各部分围绕同一职责的紧密程度 \\
+耦合 & coupling & 子系统间互知内部细节的程度 \\
+信息隐藏 & information hiding & 内部实现藏于边界内只露接口 \\
+信噪比 & signal-to-noise ratio & 有效内容与干扰损坏的相对比例 \\
+带宽 & bandwidth & 单位时间可通过的信息量 \\
+防火墙 & firewall & 按规则放行或阻断往来的边界设备 \\
+网关 & gateway & 协议与尺度转换的边界关口 \\
+权限 & permission & 主体对对象可执行的动作 \\
+信任域 & trust domain & 共享同一默认假设的对象集合 \\
+白名单 & allowlist & 只放列表内、列表外默认阻断 \\
+侧信道 & side channel & 经间接观测推断内部状态的泄漏路径 \\
+\end{longtable}}

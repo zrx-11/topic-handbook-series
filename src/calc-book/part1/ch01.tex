@@ -1,0 +1,107 @@
+\chapter{极限的直观与量词顺序}
+\markboth{第 1 章\quad 极限的直观与量词顺序}{第 1 章\quad 极限的直观与量词顺序}
+
+微积分要回答的第一个问题是：“无限逼近”到底是什么意思。这一章把直觉里的
+“越来越近”改写成一句可以判真假的命题，说清数列极限与函数极限两种写法，
+以及量词顺序为什么是全部内容。代价先讲在前面：定义本身不告诉你极限存不存在，
+也不给出求极限的算法；它只是把“逼近”这件事记账成一套可以检验的条件。
+
+\section{从直观逼近到可判真假}
+
+直观上，$\sqrt{2}$ 的近似值 $1.4,1.41,1.414,\dots$ 越来越靠近某个数；
+运动物体在某一瞬间的速度，是把时间间隔越取越小后平均速度的归宿。这类说法
+在物理上够用，在数学上却无法判真假：“越来越近”没有说清要近到什么程度、
+由谁来保证。极限定义要做的，是把这层承诺换成对任意精度都能兑现的条件。
+
+\section{数列极限：\texorpdfstring{$\varepsilon$-$N$}{ε-N} 定义}
+
+数列 $\{x_n\}$ 收敛于 $L$，记作 $\lim_{n\to\infty}x_n=L$，指
+
+\begin{equation}
+\forall\varepsilon>0,\ \exists N\in\mathbb N,\ \forall n>N,\quad |x_n-L|<\varepsilon .
+\end{equation}
+
+读法：对任意给定的精度 $\varepsilon$，都能找到一个下标 $N$，使此后所有项都落进
+$L$ 的 $\varepsilon$ 邻域。定义只约束 $n>N$ 的尾部，前面有限项取什么值不影响
+极限；收敛的数列必有唯一极限。
+
+\section{函数极限：\texorpdfstring{$\varepsilon$-$\delta$}{ε-δ} 定义}
+
+函数 $f$ 在 $a$ 处的极限为 $L$，记作 $\lim_{x\to a}f(x)=L$，指
+
+\begin{equation}
+\forall\varepsilon>0,\ \exists\delta>0,\ \forall x,\quad
+0<|x-a|<\delta\Rightarrow |f(x)-L|<\varepsilon .
+\end{equation}
+
+去心邻域 $0<|x-a|$ 是关键：$f$ 在 $a$ 处有没有定义、取什么值，都不影响极限。
+数列定义用“下标足够大”，函数定义用“距离足够近”，两者的量词骨架完全相同。
+
+\section{量词顺序与两个反例}
+
+$\forall\varepsilon\,\exists\delta$ 与 $\exists\delta\,\forall\varepsilon$
+不是同一个命题：前者是普通极限，后者要求同一个 $\delta$ 对所有精度都有效，
+那是一致连续的口径。量词交换会直接改变命题强弱。
+
+\begin{enumerate}
+  \item $x_n=(-1)^n$ 在 $1$ 与 $-1$ 之间摆动，相邻项不“越来越近”任何数，
+        但它有两个聚点，并不收敛；
+  \item $f(x)=x\sin(1/x)$ 在 $0$ 附近无限次穿过 $0$，却仍有
+        $\lim_{x\to0}f(x)=0$，收敛与是否单调无关。
+\end{enumerate}
+
+\begin{keypoint}
+\kp{一句话}极限是一句量词命题：对任意精度，都存在对应的邻域（或下标）；
+过程是否单调、是否“走得近”，都不在定义里。
+\end{keypoint}
+
+\needspace{15\baselineskip}
+\section{算例：用 \texorpdfstring{$\varepsilon$-$\delta$}{ε-δ} 验证线性函数极限}
+
+验证 $\lim_{x\to2}(3x+1)=7$。任取 $\varepsilon>0$，差为
+
+\begin{equation}
+|(3x+1)-7|=3|x-2|.
+\end{equation}
+
+要让它小于 $\varepsilon$，只需 $|x-2|<\varepsilon/3$，故取
+$\delta=\varepsilon/3$。当 $\varepsilon=0.1$ 时 $\delta\approx0.0333$；
+当 $\varepsilon=10^{-3}$ 时 $\delta\approx3.33\times10^{-4}$，精度提高一档，
+邻域相应缩小一档，与定义逐条对上。
+
+\needspace{15\baselineskip}
+\section{深入：极限的存在性与唯一性}
+
+定义回答“若极限存在，它满足什么”，不保证极限一定存在。存在性要靠专门的定理：
+单调有界数列必有极限、区间套定理、Cauchy 收敛准则。唯一性则依赖取值空间的
+分离性：在可分离的实数系里，一个数列不能同时收敛到两个不同的数。不满足分离性
+的拓扑空间中，序列可以收敛到多个点，那时定义要换成网与滤子的版本。
+
+\needspace{15\baselineskip}
+\section{三个常见误解}
+
+\noindent\textbf{一、“极限就是函数值越来越接近 $L$”。}这句话只比较相邻两项，
+不含“任意精度都能达到”的承诺，描述不了非单调收敛，也排除不了中途反复远离。
+
+\noindent\textbf{二、“极限存在说明函数在该点有定义”。}定义用去心邻域，$f(a)$
+可以不存在或取别的值；连续才把极限值与函数值绑在一起（第 2 章）。
+
+\noindent\textbf{三、“先选定一个很小的 $\delta$，再去满足所有 $\varepsilon$”。}
+量词顺序反了：必须先给 $\varepsilon$ 再找 $\delta$；倒过来是一致口径，条件更强。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出数列极限的 $\varepsilon$-$N$ 定义，并指出定义约束的是哪一段项。
+        提示：约束 $n>N$ 的尾部，前面有限项不影响。
+  \item 写出函数极限的 $\varepsilon$-$\delta$ 定义，说明为什么写成 $0<|x-a|$。
+        提示：去心邻域排除 $x=a$ 本身。
+  \item 验证 $\lim_{x\to1}(2x+3)=5$，给出 $\delta$ 与 $\varepsilon$ 的关系。
+        提示：$|(2x+3)-5|=2|x-1|$，取 $\delta=\varepsilon/2$。
+  \item 判断 $x_n=(-1)^n$ 是否收敛，说明它的聚点。
+        提示：奇偶子列分别趋于 $1$ 与 $-1$。
+  \item “同一个 $\delta$ 对所有 $\varepsilon$ 都有效”对应哪一类更强的命题？
+        提示：对照量词顺序，回忆一致连续的口径。
+\end{enumerate}
+
+\needspace{15\baselineskip}

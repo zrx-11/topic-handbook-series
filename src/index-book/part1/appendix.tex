@@ -1,0 +1,151 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{索引概念与口径速查卡}
+\markboth{附录 A\quad 索引概念与口径速查卡}{附录 A\quad 索引概念与口径速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用索引概念、定义与复杂度口径}\label{tab:cardO}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法与口径}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法与口径}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+键 / 位置 & $k$：可比较的属性值；$P(k)$：对应记录号、块号或文档标识集合 \\
+点查 & 给定确切键判断存在并取回；口径为单次定位延迟 \\
+范围查 & 取回键落在 $[a,b]$ 内的全部条目；要求相邻键存储相邻 \\
+相似查 & 按距离取最近 $k$ 条；口径为给定召回率下的耗时 \\
+直接寻址 & 键即下标，数组 $A[k]$；仅在键空间紧凑可枚举时成立 \\
+哈希表 & $h(k)\in\{0,\dots,m-1\}$；点查平均 $O(1)$，最坏 $O(n)$ \\
+负载因子 & $\alpha=n/m$；越接近 1 冲突越频繁，过小则空间浪费 \\
+链地址 / 开放寻址 & 槽挂链表 / 槽内探测；删除与空间紧凑性各有取舍 \\
+扩容搬迁 & 超阈值新建大表重算哈希，搬迁 $O(n)$，单条摊常数 \\
+B+ 树 & 多路平衡树；$n\approx f^{h}$，叶子按键序成链；点查 $O(\log_f n)$ \\
+扇出 / 页 & 单节点可存键指引数；节点对齐磁盘页大小 \\
+倒排索引 & 词项 $t\to P(t)$；词典常驻，posting 有序可压缩 \\
+差值编码 & 存相邻文档号之差，配合可变长编码压缩 \\
+布隆过滤器 & $m$ 位 $k$ 哈希；不漏判，只可能假阳性；FPR $\approx(1-e^{-kn/m})^k$ \\
+计数布隆 & 槽位存小计数器，支持删除；空间上升且有溢出上限 \\
+LSM 树 & 内存表 + 不可变 SSTable + 后台分层合并；写放大换读/空间放大 \\
+写/读/空间放大 & 重写字节比 / 查询访问层数 / 多版本与未清理冗余 \\
+R-tree & 包围盒多路分叉；兄弟盒可重叠，查询剪去不相交分支 \\
+IVF / HNSW / PQ & 聚类探簇 / 近邻图逐层下探 / 子段码本压缩 \\
+Recall@$k$ & 返回前 $k$ 条覆盖标准答案前 $k$ 条的比例；须固定基准集与 $k$ \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 索引映射 $I:k\mapsto P(k)$ 的两端各是什么？
+        \textbf{要点}：键集合（词典）到位置集合（posting list）。
+  \item 点查、范围查、相似查各自的验收口径是什么？
+        \textbf{要点}：单次延迟 / 连续扫描吞吐 / 给定召回下耗时。
+  \item 索引与原始数据是什么关系？为什么说索引是冗余？
+        \textbf{要点}：附加映射层，另存键与位置，本体只存一份。
+  \item 哈希表 $O(1)$ 成立的前提有哪些？
+        \textbf{要点}：哈希均匀、冲突可控、扩容可搬迁；最坏退化 $O(n)$。
+  \item B+ 树为什么用多路分叉而不是二叉分叉？
+        \textbf{要点}：大扇出按大底对数降树高，减少页访问次数。
+  \item 倒排词典与 posting list 为什么分离存放？
+        \textbf{要点}：词典小而频访常驻，posting 大而按需读取。
+  \item 布隆过滤器的两种错误方向，哪一种不会发生？
+        \textbf{要点}：漏判不会发生；只可能假阳性。
+  \item LSM 用哪两项代价换写放大下降？
+        \textbf{要点}：读放大（跨层查找）与空间放大（多版本冗余）。
+  \item R-tree 查询怎样剪枝？兄弟盒重叠有什么影响？
+        \textbf{要点}：盒不相交整支跳过；重叠多则多分支都要进。
+  \item 向量索引为什么允许漏召回？用什么指标验收？
+        \textbf{要点}：近似最近邻换成本；Recall@$k$ 配延迟与内存。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item $n=10^6$、$m=1024$，负载因子约多少？
+        \textbf{要点}：$\alpha=10^6/1024\approx977$，严重超载。
+  \item 同上规模若 $\alpha$ 控制在 0.7，槽位数应取多少？
+        \textbf{要点}：$m\approx10^6/0.7\approx1.43\times10^6$。
+  \item 扇出 $f=250$，$n=10^7$，树高至少几层？
+        \textbf{要点}：$\log_{250}(10^7)\approx2.8$，三层。
+  \item 页大小 4 KB、每条指引 16 字节，单页扇出约多少？
+        \textbf{要点}：$4096/16=256$。
+  \item 布隆 $n=10^6$、$m/n=9.6$、$k=6$，FPR 量级约多少？
+        \textbf{要点}：代入 $(1-e^{-kn/m})^k$，约 1\%。
+  \item 插入 $n$ 后扩容到 $m'$，搬迁条目数是多少？
+        \textbf{要点}：$O(n)$，逐条重算哈希迁入新表。
+  \item IVF $n=10^6$、$n\_list=1024$、$n\_probe=8$，候选约多少条？
+        \textbf{要点}：$10^6\times8/1024\approx7813$。
+  \item 128 维浮点向量原始字节多少（float32）？
+        \textbf{要点}：$128\times4=512$ 字节/条。
+  \item 解压前 posting 每条 4 字节、压缩后 2 字节，压缩率约多少？
+        \textbf{要点}：体积减半，压缩率约 50\%。
+  \item 召回 0.95、标准答案前 20 条，期望命中约多少条？
+        \textbf{要点}：$20\times0.95=19$ 条。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 说明哈希为何不支持范围查询：顺序关系被什么抹掉？
+        \textbf{要点}：哈希刻意打散相近键，区间条目不相邻。
+  \item 由 $n\approx f^{h}$ 推树高 $h\approx\log_f n$，说明扇出
+        翻倍对树高的影响。
+        \textbf{要点}：对数底变大，相同 $n$ 层数减少。
+  \item 解释差值编码为何能压缩：相邻编号差的分布有何特征？
+        \textbf{要点}：差值普遍偏小，可变长编码省字节。
+  \item 论证普通布隆过滤器不能安全删除：位的共享性质是什么？
+        \textbf{要点}：一位被多键置 1，清位误伤其他键。
+  \item 说明 LSM 三放大为何不能同时压到最低：合并重写与
+        多层读取各对应什么？
+        \textbf{要点}：合并压空间/读放大则后台写量上升；结构权衡不可消。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termO}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+键 & key & 用来检索条目的可比较属性值 \\
+位置 & posting & 键对应的记录号、块号或文档标识 \\
+词典 & dictionary / lexicon & 收录全部键及其列表指针的集合 \\
+posting 列表 & posting list & 某键对应的有序位置集合 \\
+点查 & point lookup & 按确切键值定位单条记录 \\
+范围查 & range query & 取回键落在指定区间内的条目 \\
+相似查 & similarity query & 按距离取最接近的若干条目 \\
+直接寻址 & direct addressing & 键即数组下标的无哈希映射 \\
+哈希函数 & hash function & 把键折成槽位号的函数 \\
+冲突 & collision & 不同键落入同一槽位 \\
+负载因子 & load factor & 条目数与槽位数之比 $\alpha=n/m$ \\
+链地址 & chaining & 槽位挂链表处理冲突的方式 \\
+开放寻址 & open addressing & 槽内按探测序列找空位的方式 \\
+扩容 & rehashing & 超阈值重建大表并重搬条目 \\
+扇出 & fan-out & 树单节点可分出的叉数或键指引数 \\
+分裂 & split & 叶子装满后对半拆键并上浮中间键 \\
+倒排索引 & inverted index & 词项到文档集合的映射索引 \\
+差值编码 & gap encoding & 存相邻编号之差的压缩方式 \\
+布隆过滤器 & Bloom filter & 多位哈希的成员判定结构 \\
+乘积量化 & product quantization & 子段码本编码的向量压缩方法 \\
+\end{longtable}}

@@ -1,0 +1,73 @@
+\chapter{1950s：Golub 与数值线性代数}
+\markboth{第 8 章\quad Golub 与数值线性代数}{第 8 章\quad Golub 与数值线性代数}
+
+电子计算机出现之后，矩阵从纸面对象变成要在机器上算的对象。这一章看 1950--1970
+年代数值线性代数如何成型：稳定性成为判据，正交化与迭代算法取代闭式公式，
+SVD 有了可计算的数值路线。代价：算法按误差结构设计，理论上等价的方法数值表现差别很大。
+
+\section{战后计算与数值稳定性}
+
+战后计算机能处理高阶矩阵，舍入误差不再是纸面上的附注。Wilkinson 等人建立
+向后误差分析：把舍入结果解释为邻近问题的精确解。\textbf{算法好坏先看稳定性，
+再看速度}；条件数（第 5 章）与稳定性被明确区分开。
+
+\section{Householder、Lanczos 与 QR 算法}
+
+Householder 1951 年提出反射变换，用于逐列正交化；Lanczos 1950 年给出
+对称矩阵三对角化的迭代过程；Francis 1961--1962 年提出 QR 迭代，
+把矩阵逐步上三角化以求特征值。一批正交化与迭代工具在这一时期定型。
+
+\begin{equation}
+A=QR,\qquad A_1=RQ,
+\end{equation}
+
+反复执行 $A_k=Q_kR_k$、$A_{k+1}=R_kQ_k$，矩阵趋向 Schur 形。
+
+\section{Golub 的贡献：SVD 计算与交叉}
+
+Golub 1955 年获博士学位，后长期在 Stanford 工作。他与 Kahan 1965 年给出
+双对角化路线计算 SVD，与 Reinsch 1970 年整理成手册算法；
+Golub 同时推动最小二乘、矩阵分解与统计计算的交叉。
+\textbf{SVD 从 1873 年的分解公式变成机器可执行的算法，是这一阶段的关键一步。}
+
+\section{算例：Householder 反射一步}
+
+取 $a=(2,1)^T$，$\|a\|_2=\sqrt5\approx2.236$。构造反射把 $a$ 映到
+$(\sqrt5,0)^T$，反射向量 $v=a-(\sqrt5,0)\approx(-0.236,1)^T$，
+反射阵 $H=I-2vv^T/(v^Tv)$。$Ha=(\sqrt5,0)^T$，第二列相应变换后，
+矩阵第一列只剩首个非零元。\textbf{一次反射消去一列下方元素，且不放大长度。}
+
+\section{深入：算法选择由误差结构决定}
+
+同一数学问题有多种算法，选择依据是误差路径：
+
+\begin{enumerate}
+  \item \textbf{正交路线优先}：Householder、QR 用正交变换，舍入不被长度放大。
+  \item \textbf{避免形成 $A^TA$}：会平方条件数，SVD 与最小二乘改走双对角化/QR。
+  \item \textbf{迭代匹配结构}：大稀疏对称矩阵用 Lanczos，稠密一般矩阵用 QR 迭代。
+\end{enumerate}
+
+\textbf{理论等价不等于数值等价}；算法史在这一层面展开，而不是公式层面。
+
+\begin{keypoint}
+\kp{一句话}数值线性代数把矩阵方法改造成“在机器上稳定可算”的算法；
+稳定性、正交化与误差结构是选型标准。\textbf{公式正确只是起点。}
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Lanczos 1950。}Lanczos 论文把对称矩阵投影到 Krylov 子空间
+得到三对角阵；同一思路后发展为共轭梯度与现代稀疏迭代法。
+
+\noindent\textbf{二、QR 算法的独立提出。}Francis 1961--1962 年发表 QR 迭代，
+Kublanovskaya 同期独立得到相近结果；算法名称取自 QR 分解。
+
+\noindent\textbf{三、Golub--Reinsch SVD。}1970 年《Numerical Linear Algebra》
+手册章节整理双对角化 + 隐式位移 SVD 算法，成为此后标准实现的基础。
+
+\section{格局判断}
+
+1950--1970 年代的需求是在早期计算机上解高阶方程组与特征值问题，算法必须自己
+控制舍入。\textbf{选择正交变换与迭代路线，是因为机器精度有限、问题阶数上升}；
+解析闭式公式在这一规模下不再可行。
+
+\needspace{15\baselineskip}

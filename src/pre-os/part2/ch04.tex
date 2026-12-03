@@ -1,0 +1,88 @@
+\chapter{1975--1985：个人机与 DOS}
+\markboth{第 4 章\quad 1975--1985：个人机与 DOS}{第 4 章\quad 1975--1985：个人机与 DOS}
+
+大型机的 OS 在“管很多人”，个人机的 OS 在“管一台机器给一个人”。
+这一章的三个名字：CP/M、MS-DOS、Mac。
+
+\section{CP/M 1974}
+
+Kildall 的 CP/M：BIOS + BDOS + CCP 三层，几 KB 大小，跑在 8080 上。
+
+\begin{equation}
+\text{BIOS（硬件）}\ \to\ \text{BDOS（文件/系统调用）}\ \to\ \text{CCP（命令解释）}.
+\end{equation}
+
+\textbf{“把硬件相关部分隔离成 BIOS”}——这个分层让同一 OS 能跑在不同机器上，
+是后来“可移植性”的早期实践。
+
+\section{MS-DOS 1981}
+
+IBM PC 选 MS-DOS（QDOS 改写），1981 年 8 月上市。单任务、实模式、640 KB 常规内存。
+
+\begin{equation}
+\text{实模式}\ \Rightarrow\ \text{20 位地址}\ \Rightarrow\ \text{1 MB 寻址，640 KB 可用}.
+\end{equation}
+
+\textbf{640 KB 的墙}不是设计失误，是 8086 地址空间的物理限制 + 显存/ROM 占用。
+“扩展内存”要靠 EMS/XMS 各种补丁。
+
+\section{Mac 1984 与 GUI}
+
+Xerox Alto（1973）先做出位图屏幕 + 鼠标 + 窗口；Apple 把它产品化。
+Mac（1984）用 GUI 取代命令行。
+
+\begin{equation}
+\text{GUI 的成本}:\ \text{位图帧缓存}\ +\ \text{窗口重绘}\ +\ \text{事件循环}.
+\end{equation}
+
+1984 年 Mac 只有 128 KB 内存，GUI 要靠精细的裁剪与重绘算法。
+\textbf{“图形界面”是拿内存与 CPU 换易用性}。
+
+\section{个人机的“OS 之争”}
+
+三条路：
+\begin{itemize}
+  \item \textbf{DOS}：简单、兼容、开放给 clones；
+  \item \textbf{Mac OS}：封闭、软硬一体、体验好；
+  \item \textbf{Unix}：多用户、贵、工作站用。
+\end{itemize}
+
+1990 年代的赢家是“DOS + Windows”的兼容路线，不是“最好的技术”。
+
+\section{算例：640 KB 的账}
+
+1 MB 地址空间 = 640 KB 常规 + 384 KB 上位内存（显存 A0000--BFFFF、ROM C0000--FFFFF）。
+程序可用 640 KB，扣掉 DOS 自身约 50--60 KB，剩约 580 KB。
+\textbf{“为什么老游戏要配 EMS”}——因为 580 KB 装不下。
+
+\section{深入：GUI 为什么等了十年才普及}
+
+三个条件：
+\begin{enumerate}
+  \item \textbf{内存}：位图帧缓存（640$\times$480$\times$1 位 = 37.5 KB，彩色要 300 KB+）；
+  \item \textbf{CPU}：窗口重绘要几十万次像素操作；
+  \item \textbf{外设}：鼠标成本从几百美元降到几十美元。
+\end{enumerate}
+
+\textbf{Alto 1973 就做出来了，Mac 1984 才卖动}——\textbf{“技术可行”与“成本可行”差十年}。
+
+\begin{keypoint}
+\kp{个人机的三句话}分层（BIOS 隔离硬件）、兼容（clone 生态）、易用（GUI）。
+三句都不是“更强”，是“更便宜、更多人用”。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、CP/M 的三层。}BIOS（基本 I/O）、BDOS（磁盘与系统调用）、CCP（控制台命令处理）。
+BIOS 隔离硬件，是“同一 OS 跑不同机器”的最早实践之一。
+
+\noindent\textbf{二、640 KB 的由来。}8086 的 20 位地址给 1 MB，其中 640 KB 给 RAM、
+384 KB 留给显存与 ROM。\textbf{不是“设计者短视”，是“地址空间就这么大”}。
+
+\noindent\textbf{三、Alto 的落败。}1973 年 Xerox PARC 做出 Alto，有鼠标、窗口、以太网，
+但 Xerox 没把它商业化。\textbf{“技术领先十年，商业落后十年”}是这一段的常态。
+
+\section{格局判断}
+个人机把 OS 从“多用户管理”变成“单用户服务”。\textbf{兼容性比先进性值钱}：
+DOS 不如 Unix 优雅，但 clone 生态让它赢。GUI 等了十年，不是技术不行，是内存与 CPU 太贵。
+\textbf{“技术可行”与“成本可行”之间，隔着一条产业曲线}。
+

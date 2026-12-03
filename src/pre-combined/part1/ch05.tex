@@ -1,0 +1,232 @@
+\chapter{优化：梯度下降为什么能工作，什么时候不工作}
+\markboth{第 5 章\quad 优化}{第 5 章\quad 优化}
+
+主手册第 9 章讨论“可优化性”，前提是读者知道优化本身在做什么。
+这一章补齐这个前提：更新式从哪来、学习率为什么敏感、warmup 为什么必需。
+
+\section{损失、目标、经验风险}
+
+\begin{equation}
+\mathcal{L}(\theta)=\frac1N\sum_{i=1}^{N}\ell\big(f_\theta(x_i),y_i\big)
+\end{equation}
+
+$\ell$ 是单个样本的损失（分类用交叉熵，回归用平方误差）。
+$\mathcal{L}$ 是训练集上的\textbf{平均}，叫经验风险。
+
+要区分三件事：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三个不同的量}
+\label{tab:three-loss}
+\begin{tabular}{@{}p{3.4cm}p{5.4cm}p{6.4cm}@{}}
+\toprule
+\theadrow
+\textbf{量} & \textbf{定义} & \textbf{能不能直接优化}\\
+\midrule
+训练损失 & 训练集上的平均 $\ell$ & 能，这是在优化的东西\\
+泛化误差 & 未见数据上的期望 $\ell$ & 不能，只能估计\\
+测试损失 & 留出集上的平均 $\ell$ & 能测，不能优化\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+训练损失下降不等于泛化变好，这是本领域最基本的坑。
+
+\section{梯度下降}
+
+\subsection{更新式}
+
+\begin{equation}
+\theta_{t+1}=\theta_t-\eta\,\nabla_\theta\mathcal{L}(\theta_t)
+\end{equation}
+
+$\eta$ 是学习率，控制步长。为什么是减号：梯度指向上升最快的方向（第 3 章），
+我们要下降，所以反过来。
+
+\subsection{一步能降多少}
+
+用一阶泰勒：$\mathcal{L}(\theta-\eta g)\approx\mathcal{L}(\theta)-\eta\|g\|^2$。
+所以\textbf{只要 $\eta$ 足够小，每一步都保证下降}。
+“足够小”是关键词，下一节量化它。
+
+\section{学习率：为什么太大就炸}
+
+\subsection{最简模型：一维二次}
+
+设损失是 $\mathcal{L}(x)=\frac{\lambda}{2}x^2$。则梯度是 $\lambda x$，更新式变成
+
+\begin{equation}
+x_{t+1}=x_t-\eta\lambda x_t=(1-\eta\lambda)\,x_t
+\end{equation}
+
+迭代 $t$ 步：
+
+\begin{equation}
+x_t=(1-\eta\lambda)^t\,x_0
+\end{equation}
+
+\textbf{收敛条件}是 $|1-\eta\lambda|<1$，即
+
+\begin{equation}
+0<\eta<\frac{2}{\lambda}
+\end{equation}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{学习率与收敛行为（一维二次，曲率 $\lambda$）}
+\label{tab:lr}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+$\eta\lambda$ & $|1-\eta\lambda|$ & 行为 & \textbf{现象}\\
+\midrule
+$0.1$ & 0.9 & 每步降 10\% & 慢但稳\\
+$1.0$ & 0 & 一步到位 & 理想（牛顿步）\\
+$1.9$ & 0.9 & 震荡收敛 & 危险区\\
+$2.0$ & 1 & 不收敛 & 边缘\\
+$>2.0$ & $>1$ & 指数发散 & loss 变 NaN\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{多尺度才是真实困难}
+
+真实损失的 Hessian 有很多特征值，从 $10^{-6}$ 到 $10^{2}$ 不等。
+学习率必须满足 $\eta<2/\lambda_{\max}$（否则最陡的方向发散），
+但收敛速度由 $\lambda_{\min}$ 决定（最平的方向走得最慢）。
+
+需要步数大约是
+
+\begin{equation}
+T\approx\frac{1}{\eta\lambda_{\min}}\ \gtrsim\ \frac{\lambda_{\max}}{2\lambda_{\min}}=\frac{\kappa}{2}
+\end{equation}
+
+其中 $\kappa=\lambda_{\max}/\lambda_{\min}$ 是\textbf{条件数}。
+条件数大 = 有的方向极陡、有的极平 = 难训。
+
+\begin{keypoint}
+\kp{这条解释了三件事}为什么学习率敏感（撞上 $2/\lambda_{\max}$ 就炸）；
+为什么 Adam 有用（它把每个方向按自己的尺度归一化，等效于降低条件数）；
+为什么归一化有用（LayerNorm 让激活的尺度稳定，间接压低条件数）。
+\end{keypoint}
+
+\section{随机梯度：噪声不完全是坏事}
+
+\subsection{小批量估计}
+
+\begin{equation}
+\tilde g=\frac1B\sum_{i\in\mathcal{B}}\nabla_\theta\ell_i,\qquad
+\mathbb{E}[\tilde g]=\nabla_\theta\mathcal{L}
+\end{equation}
+
+$\tilde g$ 是\textbf{无偏估计}：期望等于真梯度，但方差不为零（约 $1/B$）。
+
+\subsection{噪声的两个作用}
+
+\begin{enumerate}
+  \item \textbf{坏事}：最终收敛有抖动，训练损失会上下波动，不会精确到极小点。
+        解法是学习率衰减——到后期把步长压小，抖动自然变小。
+  \item \textbf{好事}：噪声能把优化从\textbf{鞍点}上踢出去（第 3 章）。
+        纯梯度下降在鞍点处会完全停住，随机梯度不会。
+\end{enumerate}
+
+\textbf{所以“batch 越大越好”是错的}：大 batch 梯度更准，但噪声小、容易陷在尖锐的极小值里，
+泛化反而可能变差。实践中 batch 从 256 到 4M 都有，取决于阶段。
+
+\section{动量与 Adam}
+
+\subsection{动量}
+
+\begin{align}
+v_{t+1} &= \beta v_t+g_t\\
+\theta_{t+1} &= \theta_t-\eta\,v_{t+1}
+\end{align}
+
+直觉：$v$ 是“最近几步梯度的指数加权平均”，所以方向一致时它会累积、方向相反时它会抵消。
+\textbf{效果像给优化器加了惯性，能冲过小平坦区}。
+
+稳态时 $v\approx g/(1-\beta)$，所以有效学习率是 $\eta/(1-\beta)$。
+$\beta=0.9$ 时是 $10\eta$——这就是为什么加动量后通常要调小学习率。
+
+\subsection{Adam}
+
+\begin{align}
+m_t &= \beta_1m_{t-1}+(1-\beta_1)g_t &&\text{一阶矩（均值）}\\
+v_t &= \beta_2v_{t-1}+(1-\beta_2)g_t^2 &&\text{二阶矩（未中心化的方差）}\\
+\hat m_t &= \frac{m_t}{1-\beta_1^t},\qquad \hat v_t=\frac{v_t}{1-\beta_2^t} &&\text{偏差修正}\\
+\theta_{t+1} &= \theta_t-\eta\,\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}
+\end{align}
+
+关键在最后一步的\textbf{逐元素除法}：每个参数用自己的尺度归一化，
+梯度大的参数步子小、梯度小的参数步子大。这就是“降低条件数”的具体实现。
+
+\subsection{偏差修正为什么必需}
+
+$m_0=0$，所以 $m_1=(1-\beta_1)g_1$，只有真实值的 $(1-\beta_1)$ 倍。
+$t$ 小的时候这个偏差很严重（$\beta_1=0.9$ 时只有 10\%）。
+除以 $1-\beta_1^t$ 正好补回来。
+
+\section{学习率调度}
+
+\subsection{warmup：为什么要先热身}
+
+前 $W$ 步把学习率从 0 线性拉到目标值。原因有两个：
+
+\begin{enumerate}
+  \item \textbf{Adam 的二阶矩还没估准}。$v_t$ 前几步很小，
+        $\sqrt{\hat v_t}$ 就小，步长 $=\eta/\sqrt{\hat v_t}$ 就大。
+        前几步的“有效步长”可能是目标值的几十倍——直接发散。
+        warmup 让 $\eta$ 与 $\sqrt{\hat v_t}$ 同时从小变大，抵消这个效应。
+  \item \textbf{损失面在随机初始化处不规则}。第 9 章讲过，初始化时残差流的尺度还没稳定，
+        大步长会把权重推到很远的区域，回不来。
+\end{enumerate}
+
+\begin{keypoint}
+\kp{一句话}warmup 不是“小心驶得万年船”，它有具体的技术原因：
+\textbf{Adam 的二阶矩估计在开头是错的}，而学习率与错误估计相乘会放大成灾难。
+\end{keypoint}
+
+\subsection{衰减}
+
+训练后期把学习率降下来（cosine、线性衰减、阶梯衰减），原因是：
+
+\begin{itemize}
+  \item 随机梯度的噪声幅度正比于 $\eta$，降 $\eta$ 就是降噪；
+  \item 后期已经接近极小点，大步长会在碗底来回跳。
+\end{itemize}
+
+主手册第 3 章提到 GPT-1 用“2000 步预热 + 余弦退火到 0”，就是这套标准配方。
+
+\section{过拟合与正则化}
+
+\subsection{现象}
+
+训练损失一直降，测试损失先降后升。\textbf{这不是优化失败，是优化太成功了}——
+模型把训练集的噪声也记住了。
+
+\subsection{四种常见对策}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{正则化手段}
+\label{tab:reg}
+\begin{tabular}{@{}p{3.2cm}p{5.6cm}p{6.4cm}@{}}
+\toprule
+\theadrow
+\textbf{手段} & \textbf{做法} & \textbf{机制}\\
+\midrule
+权重衰减 & 损失加 $\lambda\|\theta\|^2$ & 抑制大权重，偏好平滑解\\
+Dropout & 训练时随机置零一部分激活 & 阻止共适应，等效于集成\\
+早停 & 验证损失上升就停 & 限制有效容量\\
+数据增强 & 对输入做保持标签的变换 & 变相增加数据量\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{warnbox}
+\kp{一个常见误解}“过参数化一定过拟合”是错的。
+现代大模型参数量远超样本量，测试损失仍然下降（第 9 章 9.5.1）。
+上面四种手段在今天的语言模型训练里用得很克制：weight decay 有，dropout 在大模型里基本不用。
+\end{warnbox}
+

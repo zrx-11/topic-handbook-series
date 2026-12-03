@@ -1,0 +1,20 @@
+{
+  "slug": "logic-book",
+  "title": "逻辑",
+  "subtitle": "从三段论到形式化数学，系统怎样被刻画与推翻",
+  "category": "语言与符号",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "computer-book",
+    "ontology-book",
+    "quantum-book"
+  ],
+  "metrics": {
+    "pages": 74,
+    "bookmarks": 189,
+    "cjk_chars": 30518
+  },
+  "src_hash": "ed53b78847521bb1336396a1691afb3cb154cb0f1b978d7273c2a5d82ee9c35e"
+}

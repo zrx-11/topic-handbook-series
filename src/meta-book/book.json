@@ -1,0 +1,22 @@
+{
+  "slug": "meta-book",
+  "title": "形而上学",
+  "subtitle": "从追问「作为存在的存在」，到重画问题疆域",
+  "category": "哲学与存在",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "being-book",
+    "hist-book",
+    "ism-book",
+    "ontology-book",
+    "science-book"
+  ],
+  "metrics": {
+    "pages": 76,
+    "bookmarks": 183,
+    "cjk_chars": 31899
+  },
+  "src_hash": "fb0bcc1abed57b6d4de3ac341cda6eeccaceef5cc409187e84eb6b194abdba83"
+}

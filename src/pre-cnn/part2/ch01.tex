@@ -1,0 +1,116 @@
+\chapter{前史：从猫的视觉皮层到 Neocognitron}
+\markboth{第 1 章\quad 前史：从猫的视觉皮层到 Neocognitron}{第 1 章\quad 前史：从猫的视觉皮层到 Neocognitron}
+
+卷积网络的图纸不是 2012 年画的。它的两个部件——局部感受野与层级池化——
+分别来自 1959 年的神经生理学实验和 1980 年的一个日本模型。这一章讲这两步，
+以及它们为什么还不是“深度学习”。
+
+\section{1959：简单细胞与复杂细胞}
+
+Hubel 与 Wiesel 把电极插进猫的视觉皮层，发现两类细胞：
+
+\begin{itemize}
+  \item \textbf{简单细胞}：对特定方向的边缘敏感，感受野小，位置稍有偏移响应就下降；
+  \item \textbf{复杂细胞}：同样对方向敏感，但在感受野内\textbf{平移}时响应基本不变。
+\end{itemize}
+
+两条结论直接成了卷积网络的公理：\textbf{局部性}（一个神经元只看一小块）与
+\textbf{平移不变性}（复杂细胞对位置不敏感）。用今天的语言复述：
+
+\begin{equation}
+\text{简单细胞}\ \approx\ \text{卷积}+\text{非线性},\qquad
+\text{复杂细胞}\ \approx\ \text{池化}.
+\end{equation}
+
+这不是类比，是字面意义的对应：卷积核就是一个“方向模板”，池化就是“在邻域内取最大”。
+
+\section{1980：Neocognitron 的 S 层与 C 层}
+
+Fukushima 把上述结构做成可计算的模型。它交替堆叠两种层：
+
+\begin{enumerate}
+  \item \textbf{S 层}（simple）：每个单元对上一层的局部patch做模板匹配，模板由无监督聚类得到；
+  \item \textbf{C 层}（complex）：对 S 层邻域取平均或最大值，获得平移容忍。
+\end{enumerate}
+
+数学上，S 层就是
+
+\begin{equation}
+s_{ij}^{(l)}=\varphi\Big(\sum_{uv}w_{uv}^{(l)}\,c_{i+u,j+v}^{(l-1)}-\theta^{(l)}\Big),
+\end{equation}
+
+C 层是
+
+\begin{equation}
+c_{ij}^{(l)}=\max_{(u,v)\in\mathcal N_{ij}} s_{uv}^{(l)} .
+\end{equation}
+
+这和今天的卷积网络只差两件事：\textbf{模板是学的还是手工聚类的}、\textbf{是否端到端反向传播}。
+
+\begin{keypoint}
+\kp{它为什么不算深度学习}Neocognitron 的每一层模板都是局部无监督得到的，
+误差不跨层回传；容量随层数增长但无法针对任务调整。
+它的“学习”是逐层表征，不是端到端优化——这正是 1986 年反向传播之后才补上的那一块。
+\end{keypoint}
+
+\section{它留下了什么}
+
+三样东西被完整继承：
+
+\begin{enumerate}
+  \item \textbf{S/C 交替的拓扑}：LeNet 的 C1--S2--C3--S4 就是它的直系后代；
+  \item \textbf{局部感受野 + 权重共享}：参数量与图像尺寸解耦；
+  \item \textbf{层级抽象}：低层边缘、中层部件、高层物体，这条叙事一直讲到 ResNet。
+\end{enumerate}
+
+它没留下的也很清楚：\textbf{可学习的模板}、\textbf{端到端的梯度}、\textbf{大规模的深度}。
+这三件事要等到 1989 年。
+
+
+\needspace{15\baselineskip}
+\section{算例：一个 S 细胞看多大}
+
+Neocognitron 的 S 层做模板匹配：一个 $3\times3$ 模板在 $5\times5$ 输入上滑动，
+输出 $3\times3$。若模板是
+
+\begin{equation}
+w=\begin{bmatrix}1&1&0\\1&0&0\\0&0&0\end{bmatrix},
+\end{equation}
+
+输入是一个左上角的“L”形，则响应在拐角处最大、平移一格后变小。
+这正是“局部模板 + 平移容忍”的雏形，也是 1989 年 LeCun 把它换成“可学习的卷积核”的起点。
+
+\textbf{权重数}：一个 $3\times3$ 模板 9 个参数，$K$ 个模板 $9K$；
+同一模板在整张图上共享——共享这件事，Neocognitron 已经有了。
+
+\section{深入：它和今天的 CNN 差在哪}
+
+四处差别，每一处都重要：
+
+\begin{enumerate}
+  \item \textbf{没有端到端训练}：S 层模板多为手工或 unsupervised，C 层没有梯度；
+  \item \textbf{C 层不是池化}：它是“局部平均 + 侧抑制”，比 max 池化复杂，但目的是模糊位置；
+  \item \textbf{没有 softmax}：输出层是“最大响应单元”，不是概率分布；
+  \item \textbf{没有残差/归一化}：深度上不去，只能靠逐层无监督堆。
+\end{enumerate}
+
+因此它是“卷积网络的祖先”，不是“卷积网络的第一版”。区别在于：\textbf{它的权重不是学出来的}。
+
+
+\needspace{15\baselineskip}
+\section{再深入：同时代的另外两条路}
+
+1959--1980 之间，不止 Fukushima 一个人在搭“分层视觉”。三条路线，结局不同：
+
+\begin{enumerate}
+  \item \textbf{Marr 的计算神经科学}（1970s）：把视觉分成“早期滤波—中期整合—晚期识别”三级，
+        每级有明确的数学任务。它给了“分层”的理论框架，但没给可训练的实现。
+  \item \textbf{Grossberg 的自适应共振}（1976）：用竞争学习做聚类，强调“稳定性—可塑性”两难。
+        它影响了后来的 ART 网络，但与分类任务渐行渐远。
+  \item \textbf{Fukushima 的 Neocognitron}（1980）：唯一把“局部感受野 + 分层 + 平移容忍”
+        做成可运行网络的方案，因此成了 CNN 的直接祖先。
+\end{enumerate}
+
+\textbf{分野}：Marr 提供“为什么分层”，Grossberg 提供“怎么无监督”，Fukushima 提供“怎么搭结构”。
+三者缺一不可，但只有第三条能接上 1986 年的反向传播。
+

@@ -1,0 +1,22 @@
+{
+  "slug": "sign-book",
+  "title": "符号",
+  "subtitle": "从一个约定的记号，到把意义写成向量",
+  "category": "语言与符号",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "being-book",
+    "info-book",
+    "ism-book",
+    "ontology-book",
+    "think-book"
+  ],
+  "metrics": {
+    "pages": 81,
+    "bookmarks": 190,
+    "cjk_chars": 34890
+  },
+  "src_hash": "401df7985e65d8898454f39a6380507d6bb8ae14a274ea927f934e0d2d25cf7a"
+}

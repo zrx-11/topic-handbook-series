@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式与定义}\label{tab:cardA}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+嵌入表 & $E\in\R^{V\times d}$，参数 $Vd$ \\
+分布式假设 & 词义由共现上下文决定 \\
+注意力权重 & $\alpha_j=\exp(s(q,k_j))/\sum_l\exp(s(q,k_l))$ \\
+注意力输出 & $\sum_j\alpha_j v_j$ \\
+注意力成本 & $O(n^{2}d)$，相似度矩阵 $n\times n$ \\
+链式语言模型 & $p(x_{1:n})=\prod_t p(x_t\mid x_{<t})$ \\
+交叉熵损失 & $\mathcal{L}=-\sum_t\log p(x_t\mid x_{<t})$ \\
+困惑度 & $\mathrm{PPL}=\exp(\mathcal{L}/n)$ \\
+温度整形 & $p_T(x)\propto\exp(\log p(x)/T)$ \\
+训练算力估算 & $C\approx6ND$（FLOP，量级口径） \\
+缩放幂律 & $L(N)\propto N^{-\alpha}$，$L(D)\propto D^{-\beta}$ \\
+贪心解码 & $\arg\max_t p(x_t\mid x_{<t})$ \\
+采样解码 & $x_t\sim p(\cdot\mid x_{<t})$ \\
+对齐链条 & 预训练 → SFT → 偏好优化 → 评测部署 \\
+事实性幻觉 & 陈述与外部已知事实冲突 \\
+忠实性幻觉 & 与给定上下文不一致或无依据添加 \\
+解码算力 & $\sim mN$，$m$ 为输出步数 \\
+KV 缓存 & 保存历史键值，大小随序列长度增长 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 字符、词、子词三条路线在词表与序列长度上怎样取舍？
+        \textbf{要点}：字符词表小、序列长；词相反；子词居中。
+  \item 嵌入为什么能表达词与词的远近？
+        \textbf{要点}：稠密向量可算内积与余弦，距离关系由训练压出。
+  \item 静态嵌入与上下文嵌入的差别是什么？
+        \textbf{要点}：一词一向量 vs 按句子重算；后者解决多义。
+  \item 查询、键、值各管什么？
+        \textbf{要点}：想找什么、能被什么找到、给出什么内容。
+  \item 自监督的标签从哪里来？
+        \textbf{要点}：遮蔽文本自身，无需人工标注。
+  \item 困惑度度量的是什么，不度量什么？
+        \textbf{要点}：文本分布拟合；不度量事实与可用性。
+  \item 缩放定律的三个预算是什么？
+        \textbf{要点}：参数 $N$、数据 $D$、算力 $C$。
+  \item 对齐阶段主要改变什么，不制造什么？
+        \textbf{要点}：调用方式与边界；不制造新事实知识。
+  \item 事实性幻觉与忠实性幻觉如何区分？
+        \textbf{要点}：对外部事实 vs 对给定上下文。
+  \item 推理成本由哪两段构成？
+        \textbf{要点}：预填充 + 串行解码。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item $V=32000$、$d=1024$，嵌入表多少参数？
+        \textbf{要点}：$3.28\times10^{7}$。
+  \item $V=50000$、$d=768$，嵌入表多少参数？
+        \textbf{要点}：$3.84\times10^{7}$。
+  \item $n=2048$ 与 $n=512$，相似度矩阵元素差几倍？
+        \textbf{要点}：$(2048/512)^2=16$。
+  \item 平均交叉熵 2.30，PPL 约多少？
+        \textbf{要点}：$e^{2.30}\approx10$。
+  \item 平均交叉熵 1.79，PPL 约多少？
+        \textbf{要点}：$e^{1.79}\approx5.99$。
+  \item $N=10^{10}$、$D=2\times10^{10}$，估算 $C$。
+        \textbf{要点}：$1.2\times10^{21}$ FLOP。
+  \item $N=7\times10^{9}$、$D=1.4\times10^{10}$，估算 $C$。
+        \textbf{要点}：$5.88\times10^{20}$ FLOP。
+  \item 两向量 $u=(1,2,0)$、$v=(2,1,1)$，余弦相似度？
+        \textbf{要点}：$4/\sqrt{30}\approx0.73$。
+  \item 输出 500 步、$N=7\times10^{9}$，解码算力量级？
+        \textbf{要点}：$7\times10^{12}$ FLOP（每步 $2N$ 口径）。
+  \item 温度 $T=2$ 时，$p=(0.70,0.20,0.10)$ 首项概率约多少？
+        \textbf{要点}：归一化后约 0.52。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 推导链式语言模型的概率分解。
+        \textbf{要点}：条件概率连乘 $p(x_{1:n})=\prod_t p(x_t\mid x_{<t})$。
+  \item 由交叉熵推导困惑度，并说明 PPL 与平均不确定度的关系。
+        \textbf{要点}：$\mathrm{PPL}=\exp(\mathcal{L}/n)$，几何平均分支数。
+  \item 推导 $C\approx6ND$ 的量级口径，说明常数 6 的来源。
+        \textbf{要点}：前向加反向合计系数；量级估算用。
+  \item 推导注意力成本随 $n$ 平方增长的原因。
+        \textbf{要点}：两两相似度 $n^2$ 项，每项 $d$ 维。
+  \item 推导解码算力 $\sim mN$，并指出哪一项随输出长度线性增长。
+        \textbf{要点}：$m$ 步串行，每步过 $N$ 参数。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+分词 & tokenization & 把文本切成离散单元 \\
+子词 & subword & 常用片段成词、罕见片段拆开 \\
+字节对编码 & BPE & 按频率反复合并相邻符号对 \\
+词表 & vocabulary & 全部可登记单元的集合 \\
+嵌入 & embedding & 符号到稠密向量的映射 \\
+分布式表示 & distributed representation & 词义由共现上下文刻画 \\
+上下文嵌入 & contextual embedding & 向量按整句重算 \\
+注意力 & attention & 按相关度加权求和上下文 \\
+查询/键/值 & query/key/value & 找什么/被什么找到/给出内容 \\
+自监督 & self-supervised & 标签由文本自身构造 \\
+下一词预测 & next-token prediction & 给定前文预测下一 token \\
+交叉熵 & cross-entropy & 预测分布与真实分布的差距 \\
+困惑度 & perplexity & 平均不确定度的几何度量 \\
+温度 & temperature & 采样分布的确定性--随机性旋钮 \\
+缩放定律 & scaling law & 损失随规模变量的幂律经验关系 \\
+对齐 & alignment & 让模型按人的要求办事 \\
+监督微调 & supervised fine-tuning & 用指令--回答样本示范 \\
+偏好优化 & preference optimization & 按成对回答排序优化 \\
+幻觉 & hallucination & 连贯但无依据或失实的生成 \\
+推理成本 & inference cost & 每次调用的预填充加解码开销 \\
+\end{longtable}}

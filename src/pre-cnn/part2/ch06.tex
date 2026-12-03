@@ -1,0 +1,118 @@
+\chapter{2016--2017：连接与效率}
+\markboth{第 6 章\quad 2016--2017：连接与效率}{第 6 章\quad 2016--2017：连接与效率}
+
+ResNet 之后，精度不再是唯一目标：手机要跑、摄像头要实时。这两年出现两条支线：
+把连接做得更密（DenseNet），把卷积拆得更省（Xception、MobileNet、ShuffleNet）。
+
+\section{DenseNet：把每一层都接到后面}
+
+第 $l$ 层的输入是前面所有层输出的拼接：
+
+\begin{equation}
+x_l=H_l\big([x_0,x_1,\dots,x_{l-1}]\big),
+\end{equation}
+
+连接数是 $L(L+1)/2$。三个后果：
+
+\begin{enumerate}
+  \item 特征复用：后层可以直接看到前层的原始特征，参数效率高（DenseNet-121 只有 8M 参数）；
+  \item 梯度直通：每层都能从损失直接拿到梯度，深了也好训；
+  \item 内存贵：拼接让激活随深度线性增长，训练显存比 ResNet 高。
+\end{enumerate}
+
+它的增长率 $k$（每层新增多少通道）是核心超参，通常 12--32。
+
+\section{深度可分离卷积：把空间与通道拆开}
+
+标准卷积同时做“空间加权”与“通道混合”。Xception 的假设是这两件事可以解耦：
+
+\begin{equation}
+\text{DW: } k^2C\ \text{乘},\qquad \text{PW: } C C'\ \text{乘},\qquad \text{标准: } k^2CC'\ \text{乘}.
+\end{equation}
+
+比值
+
+\begin{equation}
+\frac{k^2C+CC'}{k^2CC'}=\frac{1}{C'}+\frac{1}{k^2}.
+\end{equation}
+
+$k=3$、$C'=256$ 时约 $1/8$--$1/9$。MobileNet 把它做成标准积木，再加两个乘子：
+宽度乘子 $\alpha$ 与分辨率乘子 $\rho$，计算量按 $\alpha^2\rho^2$ 缩放。
+
+\section{ShuffleNet：分组 + 打乱}
+
+分组卷积省算力，但组间不通信。ShuffleNet 在每组卷积后做一次通道重排：
+
+\begin{equation}
+\text{group conv}\ \to\ \text{channel shuffle}\ \to\ \text{group conv},
+\end{equation}
+
+用几乎零成本的操作恢复跨组信息流。它在同等 FLOPs 下比 MobileNet 高约 3--5 个点。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三种效率方案的分工}
+\label{tab:efficiency}
+\begin{tabular}{@{}p{3.0cm}p{4.0cm}p{3.2cm}p{4.2cm}@{}}
+\toprule
+\theadrow
+方案 & 省在哪 & 代价 & 适合 \\
+\midrule
+DenseNet & 参数（复用） & 显存 & 数据少、参数敏感 \\
+Xception/MobileNet & 计算（解耦） & 精度略降 & 端侧推理 \\
+ShuffleNet & 计算（分组+shuffle） & 实现复杂 & 极低算力 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keypoint}
+\kp{2017 年的分岔}从此卷积网络分成两条线：一条继续追精度（ResNet 系），
+一条追每瓦性能（Mobile 系）。两条线的评价指标不同——前者看 top-1，
+后者看“同等延迟下的精度”。混着比，结论一定错。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：MobileNet 的两个乘子}
+
+基准 MobileNet（$\alpha=1$、$\rho=1$，输入 $224^2$）约 569M 乘加。
+用 $\alpha=0.5$、$\rho=160/224$：
+
+\begin{equation}
+\text{FLOPs}\propto\alpha^2\rho^2=0.25\times0.51=0.128,
+\end{equation}
+
+即约 73M 乘加，参数量从 4.2M 降到 1.3M。ImageNet top-1 从 70.6\% 掉到 63.7\%——
+\textbf{算力降 8 倍，精度掉 7 个点}，这就是端侧模型的定价。
+
+\section{深入：depthwise 在 GPU 上为什么不划算}
+
+depthwise 的算术强度（附录 J.5）：
+
+\begin{equation}
+\text{AI}\approx k^2\ \text{FLOP/byte}.
+\end{equation}
+
+$k=3$ 时只有 9，远低于 GPU 拐点；而且每个通道独立卷积，无法用大矩阵乘。
+所以虽然 FLOPs 只有标准卷积的 $1/8$，在 GPU 上的实测延迟常常只快 $2$--$3$ 倍，
+甚至因为 kernel launch 开销而更慢。
+
+\textbf{结论}：depthwise 的收益在\textbf{手机 NPU}上才完整——那里有专门的 depthwise 内核，
+且功耗比延迟更值钱。同一结构在 GPU 与 NPU 上的排名可以完全相反。
+
+
+\needspace{15\baselineskip}
+\section{再深入：倒残差与线性瓶颈}
+
+MobileNetV2 的块是“先升维、再 depthwise、再降维”，与 ResNet 的“先降维、再卷积、再升维”相反。
+关键细节：\textbf{降维之后不接 ReLU}。
+
+\begin{equation}
+\text{linear bottleneck: } y=W_{\text{proj}}\cdot\mathrm{DW}(\mathrm{ReLU}(W_{\text{exp}}x)).
+\end{equation}
+
+原因：ReLU 会把低维特征里的负值清零，而降维后的通道很少，清零就是\textbf{信息不可逆丢失}。
+实验显示，去掉最后一个 ReLU，ImageNet 提升约 2 个点。
+
+这条经验后来被广泛引用：\textbf{瓶颈越窄，越不能用 ReLU 掐掉负半轴}。
+

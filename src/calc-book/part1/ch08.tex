@@ -1,0 +1,88 @@
+\chapter{多元与向量微积分}
+\markboth{第 8 章\quad 多元与向量微积分}{第 8 章\quad 多元与向量微积分}
+
+一元微积分推广到多个自变量，会多出方向、偏导、全微分与向量场这些结构。这一章
+讲偏导数与全微分、梯度与链式法则、重积分，以及散度旋度与线面积分的统一图像。
+代价先讲：多元可微比“偏导都存在”强得多；向量微积分的高维推广要靠微分形式
+（第二部第 10 章），本书只到经典场论口径。
+
+\section{偏导数与全微分}
+
+偏导数 $\partial f/\partial x_i$ 是固定其余变量对 $x_i$ 的导数。$f$ 在点可微，
+指存在线性映射 $J$ 使
+
+\begin{equation}
+f(\mathbf a+\mathbf h)-f(\mathbf a)=J(\mathbf a)\,\mathbf h+o(\|\mathbf h\|).
+\end{equation}
+
+可微则各偏导存在且 $J$ 即雅可比矩阵；偏导都存在不保证可微。可微是多元情形
+“线性化”的正确口径。
+
+\section{梯度、方向导数与链式法则}
+
+梯度 $\nabla f=(\partial_1 f,\dots,\partial_n f)$。方向导数
+$D_{\mathbf u}f=\nabla f\cdot\mathbf u$，梯度方向是函数增长最快的方向。链式
+法则：$z=f(x,y)$，$x=x(t),y=y(t)$，则
+$\mathrm dz/\mathrm dt=\partial_x f\,x'+\partial_y f\,y'$；多元复合按偏导
+网络分层相乘再相加。
+
+\section{重积分与累次积分}
+
+二元函数在平面区域上的重积分是分割体积累积；Fubini 定理保证在可积条件下重积分
+可化为累次积分，交换次序需核对区域与可积性。极坐标、柱坐标、球坐标变换带
+Jacobi 行列式因子，面积/体积元随之改变。
+
+\section{向量场：散度、旋度与线面积分}
+
+向量场 $\mathbf F=(P,Q,R)$。线积分沿路径累积场的切向分量，面积分累积法向分量。
+散度 $\nabla\cdot\mathbf F$ 刻画源汇强度，旋度 $\nabla\times\mathbf F$ 刻画局部
+旋转。Green 公式、Gauss 公式、Stokes 公式把区域内部积分与边界积分联系起来。
+
+\begin{keypoint}
+\kp{一句话}多元可微以全微分为准，梯度给最快增长方向；重积分可化累次积分；散度、
+旋度与三条场论公式把局部变化和边界累积接起来。
+\end{keypoint}
+
+\needspace{15\baselineskip}
+\section{算例：二元函数的偏导与梯度}
+
+$f(x,y)=x^2y+y^3$。偏导 $\partial_x f=2xy$，$\partial_y f=x^2+3y^2$。在点
+$(1,1)$ 处 $\nabla f=(2,4)$，方向 $\mathbf u=(1,1)/\sqrt2$ 的方向导数为
+$(2+4)/\sqrt2=3\sqrt2\approx4.243$。沿梯度方向增长最快，最大方向导数值为
+$\|\nabla f\|=\sqrt{20}\approx4.472$。
+
+\needspace{15\baselineskip}
+\section{深入：多元可微比偏导存在更强}
+
+反例 $f(x,y)=xy/(x^2+y^2)$（原点取 $0$）：两偏导在原点都存在且为 $0$，但沿
+$y=x$ 趋于 $0$ 时值为 $1/2$，不连续，故不可微。判据：偏导在某点邻域存在且
+在该点连续，则可微。雅可比矩阵把一元导数推广为线性映射，复合求导对应矩阵乘积。
+
+\needspace{15\baselineskip}
+\section{三个常见误解}
+
+\noindent\textbf{一、“偏导数都存在函数就可微”。}偏导只沿坐标方向；全方向线性
+逼近未必成立，上节反例即为证。
+
+\noindent\textbf{二、“重积分交换次序不影响结果”。}要满足 Fubini 条件；被积函数
+不可积或区域描述不清时，次序交换可能改变结果。
+
+\noindent\textbf{三、“散度就是导数”。}散度是向量场的标量源汇度量，旋度是向量
+旋转度量，二者不是一元导数的直接复制，需配合场论公式理解。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出多元可微的 $o(\|\mathbf h\|)$ 定义，说明与偏导存在的差别。
+        提示：线性映射加高阶小量；偏导存在只是必要条件。
+  \item 求 $f(x,y)=x^2+y^2$ 在 $(3,4)$ 处的梯度与最大方向导数。
+        提示：$\nabla f=(6,8)$，最大值 $10$。
+  \item 写出 $z=f(x(t),y(t))$ 的链式法则。
+        提示：$\mathrm dz/\mathrm dt=\partial_x f\,x'+\partial_y f\,y'$。
+  \item 极坐标面积元 $\mathrm dA$ 等于什么？
+        提示：$r\,\mathrm dr\,\mathrm d\theta$。
+  \item 散度与旋度各是什么类型的量？
+        提示：散度为标量，旋度为向量。
+\end{enumerate}
+
+\needspace{15\baselineskip}

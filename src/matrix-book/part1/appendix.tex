@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与复杂度}\label{tab:cardO}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+线性映射 & $T(\alpha u+\beta v)=\alpha T(u)+\beta T(v)$ \\
+矩阵乘法 & $(AB)_{ij}=\sum_k A_{ik}B_{kj}$，复合作用 \\
+秩-零度 & $\operatorname{rank}A+\dim N(A)=n$ \\
+特征方程 & $\det(A-\lambda I)=0$ \\
+对角化 & $A=X\Lambda X^{-1}$，需 $n$ 个无关特征向量 \\
+对称谱分解 & $A=Q\Lambda Q^T$，$Q^TQ=I$ \\
+奇异值分解 & $A=U\Sigma V^T$，$\sigma_1\ge\cdots\ge0$ \\
+低秩逼近 & $\|A-A_r\|_2=\sigma_{r+1}$，Eckart--Young \\
+条件数 & $\kappa(A)=\|A\|\,\|A^{-1}\|$ \\
+2-范数条件数 & $\kappa_2(A)=\sigma_{\max}/\sigma_{\min}$ \\
+误差放大 & $\|\delta x\|/\|x\|\le\kappa(A)\,\|\delta b\|/\|b\|$ \\
+向量范数 & $\|x\|_1=\sum|x_i|$，$\|x\|_2=\sqrt{\sum x_i^2}$，$\|x\|_\infty=\max|x_i|$ \\
+投影 & $p=\langle a,b\rangle/\langle a,a\rangle\cdot a$ \\
+LU 分解 & $PA=LU$，前代 $Ly=Pb$，回代 $Ux=y$；$O(n^3)$ \\
+QR 分解 & $A=QR$，$Q$ 正交；稠密 $O(2mn^2)$ \\
+Cholesky & $A=LL^T$，对称正定；约 LU 一半工作量 \\
+机器精度 & $\varepsilon_{\mathrm{mach}}\approx2.22\times10^{-16}$（双精度） \\
+CG 收缩率 & $2(\sqrt{\kappa}-1)/(\sqrt{\kappa}+1)$ \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 为什么说矩阵是映射在一组基下的坐标记录？换基时什么不变、什么变了？
+        \textbf{要点}：映射不变，坐标与矩阵数值变。
+  \item 列空间、零空间、行空间、左零空间各在哪个空间，两两怎么正交？
+        \textbf{要点}：$C(A)\perp N(A^T)$，$C(A^T)\perp N(A)$。
+  \item 秩在什么意义下是“像的维数”？数值秩与代数秩差在哪？
+        \textbf{要点}：阈值截断；近奇异情形要看口径。
+  \item 对称矩阵的特征值与特征向量有什么特殊性质？
+        \textbf{要点}：实特征值，标准正交特征向量。
+  \item SVD 与特征分解的关系是什么？为什么 SVD 能用于一般矩阵？
+        \textbf{要点}：分解 $A^TA$、$AA^T$；绕开不对称问题。
+  \item 条件数衡量什么？它与算法选择是什么关系？
+        \textbf{要点}：扰动放大倍数；问题性质，算法只能缓解。
+  \item 稀疏矩阵的三种存储格式各适合什么访问模式？
+        \textbf{要点}：COO 装配，CSR 按行乘向量，CSC 按列回代。
+  \item LU、QR、Cholesky 各适用于哪类矩阵？
+        \textbf{要点}：LU 通用，QR 求稳，Cholesky 对称正定。
+  \item 向后误差与向前误差有什么区别？中间隔着什么？
+        \textbf{要点}：邻近问题的解；条件数。
+  \item 为什么浮点下结合律不成立？
+        \textbf{要点}：舍入路径随括号位置改变。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item $A\in\R^{6\times9}$，秩 4，零空间与左零空间各几维？
+        \textbf{要点}：5 维与 2 维。
+  \item $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ 的特征值与特征向量？
+        \textbf{要点}：$3,(1,1)/\sqrt2$；$1,(1,-1)/\sqrt2$。
+  \item $\sigma_{\max}=100$，$\sigma_{\min}=0.01$，$\kappa_2$ 是多少？
+        \textbf{要点}：$10^4$。
+  \item $n=10^5$、非零率 $10^{-3}$，$\operatorname{nnz}$ 与稠密条目数？
+        \textbf{要点}：$10^7$ 与 $10^{10}$。
+  \item 解 $2x+y=4,\ 4x+3y=7$，写出 $L$、$U$ 与解。
+        \textbf{要点}：$L=[[1,0],[2,1]]$，$U=[[2,1],[0,1]]$，$x=2.5,y=-1$。
+  \item $b=(1,2)$ 投影到 $a=(1,1)$，投影与残差各是多少？
+        \textbf{要点}：$p=(1.5,1.5)$，残差 $(-0.5,0.5)$。
+  \item $\kappa=10^4$，右端相对误差 $10^{-8}$，解相对误差上界？
+        \textbf{要点}：$10^{-4}$。
+  \item $x=(3,4)$ 的三个向量范数？
+        \textbf{要点}：7、5、4。
+  \item 三阶 Hilbert 矩阵 $\kappa_2$ 约多少？五阶约多少？
+        \textbf{要点}：$5.24\times10^2$；$4.77\times10^5$。
+  \item $\kappa=10^{12}$ 双精度下剩几位可靠数字？
+        \textbf{要点}：约 4 位。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 推导秩-零度定理：$\operatorname{rank}A+\dim N(A)=n$。
+        \textbf{要点}：行空间基与零空间基拼成 $\R^n$ 的基。
+  \item 证明 Eckart--Young：秩 $r$ 最优逼近残差 2-范数为 $\sigma_{r+1}$。
+        \textbf{要点}：变分刻画 + 奇异值排序。
+  \item 推导条件数误差放大不等式 $\|\delta x\|/\|x\|\le\kappa(A)\|\delta b\|/\|b\|$。
+        \textbf{要点}：$\delta x=A^{-1}\delta b$，取范数并配 $\|x\|\ge\|b\|/\|A\|$。
+  \item 推导 CG 误差收缩率 $2(\sqrt\kappa-1)/(\sqrt\kappa+1)$。
+        \textbf{要点}：Chebyshev 多项式在区间 $[\lambda_{\min},\lambda_{\max}]$ 上的极值。
+  \item 证明正交矩阵 $\kappa_2(Q)=1$。
+        \textbf{要点}：$Q^TQ=I$，$\|Q\|_2=\|Q^{-1}\|_2=1$。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termO}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+向量空间 & vector space & 对加法与数乘封闭的集合 \\
+基 & basis & 张成空间且线性无关的一组向量 \\
+坐标 & coordinates & 向量在选定基下的读数 \\
+线性映射 & linear map & 保持加法与数乘的映射 \\
+矩阵乘法 & matrix multiplication & 对应映射的复合 \\
+列空间 & column space & 各列张成的子空间 \\
+零空间 & null space & 被映到零的全体输入 \\
+左零空间 & left null space & $A^T$ 的零空间 \\
+秩 & rank & 列空间维数 \\
+特征值 & eigenvalue & 不变方向上的拉伸系数 \\
+特征向量 & eigenvector & 方向不变的非零向量 \\
+对角化 & diagonalization & $A=X\Lambda X^{-1}$ \\
+奇异值分解 & singular value decomposition & $A=U\Sigma V^T$ \\
+低秩逼近 & low-rank approximation & 截断 SVD 的最优近似 \\
+条件数 & condition number & 扰动放大倍数 \\
+病态矩阵 & ill-conditioned matrix & 解对扰动极敏感的矩阵 \\
+稀疏矩阵 & sparse matrix & 非零元占比很低的矩阵 \\
+填充 & fill-in & 分解中产生的新非零元 \\
+范数 & norm & 满足三公理的大小度量 \\
+内积 & inner product & 给出夹角与投影的双线性型 \\
+\end{longtable}}

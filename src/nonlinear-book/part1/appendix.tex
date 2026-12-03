@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与条件}\label{tab:cardO}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+线性映射条件 & $f(a x_1+b x_2)=a f(x_1)+b f(x_2)$ \\
+状态空间方程 & $\dot x=Ax+Bu,\ y=Cx+Du$ \\
+冲激响应卷积 & $y(t)=\int_0^t h(\tau)u(t-\tau)\,d\tau$ \\
+传递函数 & $G(s)=C(sI-A)^{-1}B+D$ \\
+一阶泰勒展开 & $f(x_0+\delta x)\approx f(x_0)+J\delta x$ \\
+二阶余项界 & $\|R\|\le \tfrac12 M\|\delta x\|^2$ \\
+饱和环节 & $y=\operatorname{sat}(u)$，$|u|>u_s$ 时限幅 \\
+描述函数 & 正弦输入下输出基波等效复增益 $N(A,\omega)$ \\
+平衡点 & $f(x^*)=0$ \\
+雅可比矩阵 & $J(x^*)=\partial f/\partial x|_{x^*}$ \\
+鞍结范式 & $\dot x=\mu-x^2$ \\
+跨临界范式 & $\dot x=\mu x-x^2$ \\
+最大李雅普诺夫指数 & $\lambda=\lim_{t\to\infty}\frac1t\ln\|\delta x(t)\|/\|\delta x(0)\|$ \\
+误差翻倍时间 & $T_2=\ln 2/\lambda$ \\
+KdV 方程 & $\partial_t u+6u\,\partial_x u+\partial_x^3 u=0$ \\
+KdV 单孤波 & $u=2\kappa^2\operatorname{sech}^2[\kappa(x-4\kappa^2t-x_0)]$ \\
+双势阱 & $f(x)=\tfrac14 x^4-\tfrac12 x^2$ \\
+可预测步数 & $n_{\mathrm{pred}}\approx\lambda^{-1}\ln(\varepsilon_{\max}/\varepsilon_0)$ \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 线性映射的两条条件是什么？
+        \textbf{要点}：可加性 $f(x_1+x_2)=f(x_1)+f(x_2)$，齐次性 $f(ax)=af(x)$。
+  \item 线性映射为什么把零向量映到零向量？
+        \textbf{要点}：齐次性取 $a=0$，$f(0)=0\cdot f(x)=0$。
+  \item LTI 系统的三套等价描述是什么？
+        \textbf{要点}：状态空间、冲激响应、传递函数。
+  \item 因果性对冲激响应的要求是什么？
+        \textbf{要点}：$h(t)=0$（$t<0$），输出不依赖未来输入。
+  \item 一阶线性化截掉了哪些项？
+        \textbf{要点}：二阶及以上泰勒余项，含 Hessian 与更高阶张量项。
+  \item 死区与迟滞在记忆性上的差别？
+        \textbf{要点}：死区无记忆单值；迟滞有记忆、升程降程多值。
+  \item 雅可比出现零实部特征值时能否判定稳定？
+        \textbf{要点}：不能，临界情形需看二阶及以上非线性项。
+  \item 确定性与可预测性是什么关系？
+        \textbf{要点}：确定性演化不保证长期可预测，初值敏感使长期轨迹不可复现。
+  \item 孤波碰撞后保留什么、改变什么？
+        \textbf{要点}：形状、速度、幅度恢复；留下位置相移。
+  \item 局部极小与全局极小的差别？
+        \textbf{要点}：局部极小只在邻域内最优，全局极小对全定义域成立。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item $f(x)=3x$，$f(2+3)$ 与 $f(2)+f(3)$ 各是多少？
+        \textbf{要点}：$15=6+9$，满足可加性。
+  \item $f(x)=x^2$，$f(2+3)-[f(2)+f(3)]$ 是多少？
+        \textbf{要点}：$25-13=12$，可加性不成立。
+  \item 二阶振子 $\omega_0=2$、$\zeta=0.2$，特征值实部是多少？
+        \textbf{要点}：$-\zeta\omega_0=-0.4$。
+  \item $f(x)=x^2$ 在 $x_0=1$ 处的切线是什么？
+        \textbf{要点}：$f(1)=1$，$f'(1)=2$，切线 $2x-1$。
+  \item 饱和阈值 $u_s=1$，输入 $u=1.5$ 时输出是多少？
+        \textbf{要点}：$y=1.0$，被限幅。
+  \item 饱和描述函数 $A=2$、$u_s=1$ 时 $N(A)$ 约为多少？
+        \textbf{要点}：$N\approx0.61$。
+  \item $\dot x=\mu-x^2$，$\mu=1$ 的平衡点与稳定性？
+        \textbf{要点}：$x=\pm1$；$+1$ 稳定，$-1$ 不稳定。
+  \item $\lambda=0.23$ 时误差翻倍时间约多少？
+        \textbf{要点}：$T_2=\ln2/0.23\approx3.0$ 个时间单位。
+  \item KdV 单孤波 $\kappa=0.5$ 时幅度与速度各是多少？
+        \textbf{要点}：幅度 $0.5$，速度 $1$。
+  \item 双势阱 $f(x)=\tfrac14x^4-\tfrac12x^2$ 在 $x=\pm1$ 的函数值？
+        \textbf{要点}：$f(\pm1)=-1/4$。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 由齐次性推出线性映射满足 $f(0)=0$。
+        \textbf{要点}：$f(0)=f(0\cdot x)=0\cdot f(x)=0$。
+  \item 由状态空间方程推出传递函数 $G(s)=C(sI-A)^{-1}B+D$。
+        \textbf{要点}：零状态拉氏变换 $sX=AX+BU$，解出 $X=(sI-A)^{-1}BU$，代入 $Y=CX+DU$。
+  \item 说明一阶截断余项量级为 $O(\delta x^2)$。
+        \textbf{要点}：泰勒展开二阶项为 $\tfrac12\delta x^{\mathsf T}H\delta x$，量级平方。
+  \item 由指数分离律推出误差翻倍时间 $T_2=\ln2/\lambda$。
+        \textbf{要点}：$e^{\lambda T_2}=2$，取对数解出 $T_2$。
+  \item 判定双势阱 $f(x)=\tfrac14x^4-\tfrac12x^2$ 各临界点类型。
+        \textbf{要点}：$f'=x(x^2-1)$，临界点 $0,\pm1$；$f''=3x^2-1$，$0$ 为极大，$\pm1$ 为极小。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termO}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+叠加原理 & superposition principle & 线性对象的输入输出可按线性组合分解合并 \\
+齐次性 & homogeneity & $f(ax)=af(x)$，标量缩放可提出映射外 \\
+线性空间 & linear space & 带加法与数乘、满足八条公理的向量集合 \\
+线性映射 & linear map & 同时保持加法与数乘的映射，有限维即矩阵乘法 \\
+状态空间 & state space & 由状态、输入、输出与矩阵 $A,B,C,D$ 描述的系统 \\
+冲激响应 & impulse response & 零状态下对单位冲激输入的输出 $h(t)$ \\
+传递函数 & transfer function & 频域零状态输出与输入之比 $G(s)$ \\
+工作点 & operating point & 线性化所围绕的稳态工况或平衡点 $x_0$ \\
+小信号增量 & small-signal increment & 围绕工作点的扰动 $\delta x$，增量模型的自变量 \\
+饱和 & saturation & 输入超阈值后输出被限幅的无记忆非线性 \\
+死区 & dead zone & 输入幅度落在区间内时输出为零的无记忆非线性 \\
+迟滞 & hysteresis & 输出依赖历史路径、升降程形成回线的有记忆非线性 \\
+描述函数 & describing function & 正弦输入下输出基波的等效复增益 $N(A,\omega)$ \\
+平衡点 & equilibrium point & 满足 $f(x^*)=0$、状态不随时间改变的点 \\
+雅可比矩阵 & Jacobian matrix & 平衡点处偏导数构成的线性化矩阵 $J$ \\
+分岔 & bifurcation & 参数变化时平衡点数目或稳定性发生定性改变 \\
+极限环 & limit cycle & 相空间中孤立的周期轨道，自激振荡的几何形态 \\
+李雅普诺夫指数 & Lyapunov exponent & 邻近轨迹长时间平均指数发散率 $\lambda$ \\
+孤子 & soliton & 碰撞后形状速度复原的局域非线性行波解 \\
+局部极小 & local minimum & 邻域内函数值最低，未必为全局最优的临界点 \\
+\end{longtable}}

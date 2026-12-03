@@ -1,0 +1,134 @@
+\chapter{信号与系统：步幅就是下采样}
+\markboth{第 4 章\quad 信号与系统：步幅就是下采样}{第 4 章\quad 信号与系统：步幅就是下采样}
+
+卷积网络里最容易被忽略的一门课是采样。stride 不是“省算力”的开关，它是\textbf{降采样}；
+一旦降采样前没有低通，高频就会折回低频，这在图像上表现为棋盘格与纹理抖动。
+
+\section{卷积定理}
+
+对离散信号，
+
+\begin{equation}
+\widehat{(w*x)}_m=\hat w_m\,\hat x_m ,
+\end{equation}
+
+即空间域的卷积等于频域的逐点乘法。三条推论：
+
+\begin{enumerate}
+  \item 卷积是\textbf{滤波}：核的傅里叶变换就是它的频率响应，低通/高通/带通都由核决定；
+  \item 大核卷积在频域很便宜（一次乘法），但 FFT 本身有 $O(n\log n)$ 的成本；
+  \item 若核可分离（$w=w_hw_v^{\top}$），二维卷积拆成两次一维，计算量从 $k^2$ 降到 $2k$。
+\end{enumerate}
+
+\section{采样与混叠}
+
+以间隔 $s$ 采样，采样后能表示的最高频率是 $1/(2s)$（Nyquist）。高于这个频率的成分不会消失，
+而是\textbf{折回}到低频：
+
+\begin{equation}
+f\ \longmapsto\ \big|f-\tfrac{m}{s}\big|,\qquad m=\operatorname{round}(fs).
+\end{equation}
+
+stride $=2$ 的 $3\times3$ 卷积，其核的频率响应在 Nyquist 附近并不为零，
+所以高频纹理（细条纹、摩尔纹）会折成低频的块状伪影。这不是“模型学不好”，
+是采样定理的必然结果。
+
+\begin{keypoint}
+\kp{抗锯齿的三个做法}（i）stride 之前加低通：blur-pool 或 $3\times3$ 平均；
+（ii）用 stride 2 的 $1\times1$ 前先做 $3\times3$ depthwise 平滑；
+（iii）训练时对输入做低通增强，让模型见到混叠后的样子。
+第一条是信号处理的标准解，后两条是工程妥协。
+\end{keypoint}
+
+\section{空洞卷积：不增加参数的扩大}
+
+膨胀率 $d$ 的核，其有效尺寸
+
+\begin{equation}
+k_{\text{eff}}=k+(k-1)(d-1),
+\end{equation}
+
+感受野按 $k_{\text{eff}}$ 算，但参数量仍是 $k^2$。代价是\textbf{网格效应}：
+膨胀后的采样点在空间上不连续，高频细节被跳过。DeepLab 用“不同 $d$ 并联”
+（ASPP）来补这个洞，本质是用多个采样率覆盖频段。
+
+\section{频率视角下的一次对比}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{四种算子的频率行为}
+\label{tab:freq}
+\begin{tabular}{@{}p{3.4cm}p{4.2cm}p{7.2cm}@{}}
+\toprule
+\theadrow
+算子 & 频响形状 & 后果 \\
+\midrule
+$3\times3$ 卷积 & 温和低通 & 局部平滑，保留中频 \\
+stride 2 & 采样，无低通 & 高频折回，出现块状伪影 \\
+平均池化 & sinc 型低通 & 抑制高频，但旁瓣泄漏 \\
+max 池化 & 非线性，非常数频响 & 保留边缘，放大噪声 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\needspace{15\baselineskip}
+\section{算例：一个信号的混叠}
+
+取 $f=0.6$（单位：周期/样本，即每样本 0.6 周），采样率 $s=2$。采样后的表观频率
+
+\begin{equation}
+f_{\text{alias}}=|f-\operatorname{round}(f)|=|0.6-1|=0.4 .
+\end{equation}
+
+也就是说，$0.6$ 的正弦在 $s=2$ 下看起来与 $0.4$ 的正弦一模一样。这不是近似，
+是\textbf{恒等}：两串采样值逐点相同。奈奎斯特上限是 $s/2=1$，
+$0.6<1$ 本来不该混叠——真正的问题出在“重建时用了零阶保持”，
+它把 $0.6$ 的能量搬到了 $0.4$。
+
+\textbf{对卷积网络的推论}：第一层 stride 2、核 $3\times3$ 时，
+等效低通截止约为 $0.5$ 周期/像素（第一部 4.3 节），
+图像里高于它的纹理（细密条纹、摩尔纹）会折回到低频，表现为“奇怪的色块”。
+这就是为什么 stride 2 的第一层通常配一个 $5\times5$ 或 $7\times7$ 的核，或先做一次低通。
+
+\section{深入：线性卷积与循环卷积差在哪}
+
+DFT 做的是循环卷积：
+
+\begin{equation}
+(x\circledast w)_n=\sum_{m}x_m w_{(n-m)\bmod N},
+\end{equation}
+
+末尾的样本会绕回开头。要得到线性卷积，必须补零到 $N\ge n_x+n_w-1$：
+
+\begin{equation}
+\text{补零长度}=n_x+n_w-1 .
+\end{equation}
+
+$x$ 长 5、$w$ 长 3 时，补到 7 点做 DFT，结果与直接卷积逐点相同；
+只补到 5 点，前两点会被尾部“污染”。卷积网络里的 padding 是另一回事——
+它补的是空间边界，不是频域周期；混为一谈会得出“padding 等于循环卷积”的错误结论。
+
+
+\needspace{15\baselineskip}
+\section{再深入：卷积定理的证明骨架}
+
+连续情形要证
+
+\begin{equation}
+\mathcal F[f*g](\omega)=\hat f(\omega)\hat g(\omega).
+\end{equation}
+
+把卷积写开、交换积分次序：
+
+\begin{equation}
+\int e^{-i\omega t}\Big(\int f(\tau)g(t-\tau)d\tau\Big)dt
+=\int f(\tau)e^{-i\omega\tau}\Big(\int g(t-\tau)e^{-i\omega(t-\tau)}dt\Big)d\tau,
+\end{equation}
+
+内层积分换元 $u=t-\tau$ 后与 $\tau$ 无关，等于 $\hat g(\omega)$；外层剩 $\hat f(\omega)$。
+\textbf{关键一步是换元}，不是“显然”。
+
+离散版同理：DFT 把循环矩阵对角化（附录 I.3），所以“频域相乘”在离散情形是精确的，
+不是近似——前提是循环卷积，线性卷积要补零（4.6 节）。
+

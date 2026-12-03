@@ -1,0 +1,73 @@
+\chapter{移动与嵌入式：2007--2026}
+\markboth{第 11 章\quad 移动与嵌入式：2007--2026}{第 11 章\quad 移动与嵌入式：2007--2026}
+
+手机是“最普及的 OS 战场”，嵌入式是“最严格的 OS 战场”。
+两者都把“资源少、功耗紧、实时性”推到极限。
+
+\section{iOS 2007 与 Android 2008}
+
+iOS：XNU 内核（Mach + BSD）、沙箱、统一审核。
+Android：Linux 内核 + Binder + 应用框架。
+
+\begin{equation}
+\text{Android}\ =\ \text{Linux}\ +\ \text{Binder（IPC）}\ +\ \text{ART（运行时）}.
+\end{equation}
+
+\textbf{“移动 OS 的差异”不在内核，在“电源管理 + 权限 + 应用模型”}。
+
+\section{Android 与 Linux 内核}
+
+三件改造：
+\begin{enumerate}
+  \item \textbf{Binder}：一次拷贝的 IPC，替代“socket + 共享内存”；
+  \item \textbf{低内存杀手}：按“进程重要性”杀后台；
+  \item \textbf{wakelock}：显式持锁，防止休眠。
+\end{enumerate}
+
+\textbf{“省电”比“公平”优先}——这是移动 OS 与服务器 OS 的根本分歧。
+
+\section{RTOS 与实时}
+
+FreeRTOS、Zephyr：中断延迟 $\mu$s 级、确定性调度、无 MMU（或可选）。
+
+\begin{equation}
+\text{实时}\ =\ \text{最坏情况可证};\quad \text{不是“平均快”}.
+\end{equation}
+
+\textbf{“确定性”比“吞吐”重要}：车载刹车不能“平均 1 ms、偶尔 100 ms”。
+
+\section{算例：手机的内存压力}
+
+6 GB 手机、后台 20 个应用、每个 200 MB：需求 4 GB，加上系统 1.5 GB，接近上限。
+低内存杀手按“可见性/服务/缓存”分级回收。\textbf{“杀后台”不是 bug，是设计}。
+
+\section{深入：移动 OS 的三条约束}
+
+\begin{itemize}
+  \item \textbf{功耗}：每毫安都要算，调度要考虑“能效核”；
+  \item \textbf{权限}：每个应用都是“不可信”的，沙箱是默认；
+  \item \textbf{更新}：系统更新要过运营商/厂商，碎片化严重。
+\end{itemize}
+
+\textbf{“移动”把 OS 的“多用户”变成“多应用”}——隔离对象变了，问题没变。
+
+\begin{keypoint}
+\kp{移动的三件事}省电（wakelock/大小核）、隔离（沙箱/权限）、实时（RTOS）。
+\textbf{三件都比桌面严}——因为设备更小、用户更多、场景更硬。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、iPhone 的时间线。}2007 年 1 月 9 日发布，6 月上市；
+2008 年 3 月才开放 SDK。\textbf{“先封闭、后开放”是移动 OS 的典型路径}。
+
+\noindent\textbf{二、Android 的起点。}2008 年 9 月 HTC Dream 上市。
+Binder 来自 BeOS 的 IPC 设计，\textbf{“一次拷贝”是它在手机上的关键优化}。
+
+\noindent\textbf{三、FreeRTOS 的定位。}2003 年创立，几 KB 内核、无 MMU 可选。
+它赢在“便宜、可移植、可读”，\textbf{不是赢在“功能多”}。
+
+\section{格局判断}
+移动把“多用户”换成“多应用”，实时把“平均快”换成“最坏可证”。
+\textbf{两条约束都比桌面严}：设备更小、用户更多、场景更硬。
+判断一个移动/嵌入式 OS，先看它的“功耗模型”和“最坏中断延迟”。
+

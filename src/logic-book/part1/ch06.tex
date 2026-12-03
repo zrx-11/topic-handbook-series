@@ -1,0 +1,119 @@
+\chapter{模态逻辑}
+\markboth{第 6 章\quad 模态逻辑}{第 6 章\quad 模态逻辑}
+
+模态逻辑在命题逻辑之上加入“必然”“可能”算子，讨论句子在不同
+情形下的真假。这一章给语言、Kripke 框架与模型、公理与框架
+条件的对应，以及模态后承的可判定口径。代价是：模态语义引入
+了可达关系，比真值表多一层结构，框架性质要单独验证。
+
+\section{模态词与语言扩展}
+
+在命题变元与联结词之外，加必然算子 $\Box$ 与可能算子 $\Diamond$：
+
+\begin{align}
+\Box\varphi &: \varphi \text{ 是必然的},\\
+\Diamond\varphi &: \varphi \text{ 是可能的}.
+\end{align}
+
+两算子互为对偶：$\Diamond\varphi\equiv\neg\Box\neg\varphi$。
+同一语言还可按读法加时态算子、道义算子等，本书只以模态
+算子为样本。公式形成规则在命题语法上加一条：$\varphi$ 是
+公式则 $\Box\varphi$、$\Diamond\varphi$ 是公式。
+
+\section{可能世界与 Kripke 框架}
+
+\term{Kripke 框架}（frame）记 $\mathcal F=\langle W,R\rangle$，
+$W$ 是\term{可能世界}集合，$R\subseteq W\times W$ 是\term{可达
+关系}。\term{模型}再加赋值 $V$，给每个变元指定其为真的世界
+集合。满足定义：
+
+\begin{align}
+M,w\models\Box\varphi &: \text{每个 }R\text{ 可达的 }w'\text{ 皆 }M,w'\models\varphi,\\
+M,w\models\Diamond\varphi &: \text{存在某可达 }w'\text{ 使 }M,w'\models\varphi.
+\end{align}
+
+$\Box$ 在当前世界看全部后继，$\Diamond$ 看至少一个后继；
+可达关系决定“后继”是谁。
+
+\section{公理系统与框架对应}
+
+基础系统 K 含公理模式 K：$\Box(\varphi\to\psi)\to(\Box\varphi\to\Box\psi)$。
+常用公理及其\term{框架对应}：
+
+\begin{align}
+\text{T} &: \Box\varphi\to\varphi, & R\ \text{自反},\\
+\text{4} &: \Box\varphi\to\Box\Box\varphi, & R\ \text{传递},\\
+\text{B} &: \varphi\to\Box\Diamond\varphi, & R\ \text{对称},\\
+\text{5} &: \Diamond\varphi\to\Box\Diamond\varphi, & R\ \text{欧性}.
+\end{align}
+
+一个公理在某类框架上有效，当且仅当框架满足对应关系条件；
+这是模态语义把“公理”翻译成“图性质”的核心成果（第 10 章）。
+
+\section{模态后承与可判定性}
+
+模态后承 $\Sigma\models\varphi$：在所有模型、所有相关世界上，
+满足 $\Sigma$ 皆满足 $\varphi$。基本模态逻辑的可满足性可判定，
+复杂度为 PSPACE 完全；加入某些公理扩张后，系统仍多为可判定，
+但复杂度随公理与嵌套深度变化。模态公式经标准翻译可嵌入一阶
+片段，这也是可判定性的来源之一。
+
+\begin{keypoint}
+\kp{一句话}模态语言在命题逻辑上加 $\Box,\Diamond$；Kripke 模型
+由世界集、可达关系与赋值构成，$\Box$ 看全部后继、$\Diamond$
+看一个后继；公理 T/4/B/5 分别对应自反、传递、对称、欧性；
+基本模态逻辑可判定，PSPACE 完全。
+\end{keypoint}
+
+\section{算例：框架条件验证}
+
+取框架 $W=\{w_1,w_2,w_3\}$，$R=\{(w_1,w_2),(w_2,w_3)\}$。
+检查关系性质：
+
+\begin{enumerate}
+  \item \textbf{自反}：$w_1 R w_1$ 不成立，T 公理不普遍有效。
+  \item \textbf{传递}：$w_1 R w_2$ 且 $w_2 R w_3$，需 $w_1 R w_3$，
+        缺失，4 公理不普遍有效。
+  \item 若补入 $(w_1,w_3)$，传递性成立；再补全部自反对，
+        T 与 4 同时有效。
+\end{enumerate}
+
+公理是否有效，逐世界检查后继即可，不必构造具体公式赋值。
+
+\section{深入：模态作为一阶片段}
+
+标准翻译把模态公式翻成一阶公式：世界 $w$ 为自由变元，可达
+关系为二元谓词，$\Box$ 翻译为对后继全称量化，$\Diamond$ 翻译
+为存在量化。模态逻辑因此是一阶逻辑的一个受监护片段，量词
+受可达关系约束，避免了一阶不可判定的结构。代价是：能表达的
+关系内容受限，超出该片段的模态扩张要另作语义分析。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“可能世界是平行宇宙的事实设定”。}Kripke
+语义中的世界是形式结构的元素，用于定义满足；是否把它们当作
+实在对象，是形而上学立场问题，不影响形式定义。
+
+\noindent\textbf{二、“$\Box\varphi$ 就是 $\varphi$ 永远为真”。}
+$\Box$ 沿可达关系看后继世界，时间恒真只是其中一种读法；
+可达关系可以是认知、道义或反事实关系。
+
+\noindent\textbf{三、“加公理就增强表达力，框架性质自动跟上”。}
+公理选择同时约束可达关系；脱离框架谈公理有效性没有意义，
+对应关系必须逐条核对。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 写出 $\Diamond\varphi\equiv\neg\Box\neg\varphi$ 的对偶读法。
+        提示：可能有 $\varphi$ 即不必然非 $\varphi$。
+  \item T 公理对应什么框架性质？
+        提示：可达关系自反。
+  \item 传递关系上，4 公理为何有效？
+        提示：后继的后继仍是后继，两层 $\Box$ 可合并。
+  \item 基本模态可满足性属于哪一复杂度类？
+        提示：PSPACE 完全。
+  \item 把 $\Box P$ 作标准翻译，指出量词与关系谓词。
+        提示：$\forall w'\,(R(w,w')\to P(w'))$。
+\end{enumerate}
+
+\needspace{15\baselineskip}

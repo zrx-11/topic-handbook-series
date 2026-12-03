@@ -1,0 +1,84 @@
+\chapter{2015--2020：内核旁路与 eBPF}
+\markboth{第 9 章\quad 2015--2020：内核旁路与 eBPF}{第 9 章\quad 2015--2020：内核旁路与 eBPF}
+
+当网络到 10/40/100 GbE，Linux 协议栈成了瓶颈。两条路：
+绕开内核（DPDK/SPDK），或把逻辑塞进内核（eBPF/XDP）。
+
+\section{DPDK 2010 与 SPDK}
+
+DPDK：用户态轮询网卡，绕过中断与协议栈；SPDK：用户态 NVMe 驱动。
+
+\begin{equation}
+\text{轮询（poll）}\ \to\ \text{零中断、零拷贝};\quad
+\text{代价}\ =\ \text{独占一个核}.
+\end{equation}
+
+\textbf{“拿一个核换低延迟”}——在 100 GbE 上，这划算。
+
+\section{io\_uring 2019}
+
+Linux 5.1 引入：共享环（submission/completion）+ 内核异步执行。
+
+\begin{equation}
+\text{一次系统调用提交 N 个 I/O};\quad
+\text{开销}\ \approx\ \text{一次 syscall}\ +\ N\times\text{环操作}.
+\end{equation}
+
+\textbf{“批量提交”把 syscall 次数从 N 降到 1}——这是高 IOPS 场景的关键。
+
+\section{eBPF 2014 与 XDP}
+
+eBPF：内核内可编程、验证器保证安全、JIT 编译。
+XDP：在驱动层丢弃/重定向包，早于协议栈。
+
+\begin{equation}
+\text{收包路径}:\ \text{网卡}\to\text{XDP}\to\text{协议栈}\to\text{socket};\quad
+\text{XDP 在最早处决策}.
+\end{equation}
+
+\textbf{“可编程内核”}让“加功能”不用改内核、不用重启。
+
+\section{为什么“绕开内核”}
+
+三个瓶颈：
+\begin{enumerate}
+  \item \textbf{中断}：每包一次中断，10 Mpps 就压垮 CPU；
+  \item \textbf{拷贝}：内核缓冲区 $\to$ 用户缓冲区；
+  \item \textbf{协议栈}：多层解析、锁、状态机。
+\end{enumerate}
+
+\textbf{“内核旁路”不是“不要内核”，是“不要通用路径”}——专用路径总是更快。
+
+\section{算例：一次收包的内核开销}
+
+10 GbE、64 B 小包：约 14.8 Mpps。每包中断 + 协议栈约 1--2 $\mu$s，
+单核只能处理 0.5--1 Mpps。\textbf{差一个数量级}——所以 DPDK 要“轮询 + 批量”。
+
+\section{深入：eBPF 的边界}
+
+能做什么：观测（trace）、网络（XDP/TC）、安全（seccomp 替代）、调度（sched\_ext）。
+不能做什么：长时间循环（验证器限制）、任意内核函数调用（白名单）、
+睡眠操作（部分程序类型）。
+
+\textbf{“安全可编程”是 eBPF 的全部卖点}：验证器是“数学证明”，不是“信任”。
+
+\begin{keypoint}
+\kp{两条路}绕开（DPDK/SPDK，快但专用）、塞进去（eBPF/XDP，通用但受限）。
+\textbf{“快”与“通用”的取舍}，在 100 GbE 时代第一次这么尖锐。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、DPDK 的出身。}2010 年 Intel 发布，最初为“数据面加速”。
+它把网卡驱动搬到用户态，\textbf{“轮询换中断”在 10 GbE 上是划算的}。
+
+\noindent\textbf{二、io\_uring 的作者。}Jens Axboe（块层维护者），2019 年进 Linux 5.1。
+“uring”来自“ring buffer”，\textbf{核心是“共享环 + 批量提交”}。
+
+\noindent\textbf{三、eBPF 的起点。}2014 年进 3.18，Alexei Starovoitov 主导。
+从“包过滤”扩展到“任意内核观测”，\textbf{验证器是它能进内核的唯一理由}。
+
+\section{格局判断}
+两条路：绕开内核（DPDK/SPDK，快但专用）、塞进内核（eBPF/XDP，通用但受限）。
+\textbf{“专用快”与“通用够”各有边界}：100 GbE 上绕开划算，通用服务器上 eBPF 更实际。
+判断一个“高性能”方案，先问它“牺牲了哪条通用路径”。
+

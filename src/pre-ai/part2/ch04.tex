@@ -1,0 +1,86 @@
+\chapter{1974--1980：专家系统与知识工程}
+\markboth{第 4 章\quad 1974--1980：专家系统与知识工程}{第 4 章\quad 1974--1980：专家系统与知识工程}
+
+第二次浪潮不是“通用智能”，是“把专家的经验写成规则”。
+这条路在窄领域里真的能用，也因此暴露了“知识”本身的代价。
+
+\section{MYCIN 1976}
+
+斯坦福的抗生素咨询系统，约 450 条规则，用置信因子（CF）组合证据：
+
+\begin{equation}
+\mathrm{CF}(h)=\mathrm{CF}_1+\mathrm{CF}_2(1-\mathrm{CF}_1)\quad(\text{同向证据}).
+\end{equation}
+
+在脑膜炎测试集上，推荐正确率约 69\%，与专科医生相当或更好（同一测试）。
+\textbf{它是第一个“在窄领域达到专家水平”的系统}。
+
+\section{DENDRAL 与质谱}
+
+用规则解释质谱、推断分子结构。它的意义不在结果，在\textbf{方法}：
+把“专家怎么想”拆成“规则 + 搜索”，并证明这套拆法可工程化。
+
+\section{Prolog 1972 与逻辑编程}
+
+\begin{equation}
+\text{程序} = \text{事实} + \text{规则};\qquad \text{查询} = \text{归结}.
+\end{equation}
+
+Prolog 把“推理”写成程序，日本第五代机计划（1982）把它当核心。
+\textbf{它的局限}：归结的效率低，且“规则写不全”时无法补。
+
+\section{知识获取瓶颈}
+
+专家系统的死穴：
+
+\begin{enumerate}
+  \item \textbf{规则写不完}：一个领域几千条，维护成本指数上升；
+  \item \textbf{规则会冲突}：新规则与旧规则矛盾，需要人裁决；
+  \item \textbf{规则不覆盖边界}：专家自己也不知道“不知道什么”。
+\end{enumerate}
+
+\textbf{“知识获取”成了 1980 年代 AI 最贵的环节}——这也是后来“机器学习”要解决的问题。
+
+\section{算例：MYCIN 的置信组合}
+
+证据 1 支持 $h$ 的程度 0.6，证据 2 支持 0.5：
+
+\begin{equation}
+\mathrm{CF}=0.6+0.5(1-0.6)=0.8 .
+\end{equation}
+
+若证据 2 反对（$-0.4$）：
+
+\begin{equation}
+\mathrm{CF}=\frac{0.6-0.4}{1-\min(0.6,0.4)}=0.33 .
+\end{equation}
+
+\textbf{这套算术不是概率，是“经验的可加性”}——它好用，但没有概率语义。
+
+\section{深入：专家系统的规模上限}
+
+三个数字：
+\begin{itemize}
+  \item MYCIN：450 条规则，单领域；
+  \item XCON（1980）：约 2500 条规则，配置 VAX 机器；
+  \item Cyc（1984 起）：数百万条常识断言，仍未覆盖日常。
+\end{itemize}
+
+\textbf{规则数与覆盖面不是线性关系}：从 450 到 2500 还能维护，到百万级就失控。
+\textbf{“知识工程”的极限，就是“手工编码”的极限}。
+
+\begin{keypoint}
+\kp{专家系统的贡献}证明“窄领域 + 显式知识”可以超过普通人；
+\textbf{它的遗产}不是规则，是“知识要显式、要可维护”这条工程原则。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、MYCIN 的数字}。约 450 条规则；脑膜炎测试集上推荐正确率约 69\%，
+同期专科医生在 42--62\% 区间（同一测试）。\textbf{“超过专家”是有限定语的}。
+
+\noindent\textbf{二、Prolog 的出生地}。1972 年在马赛由 Colmerauer 团队实现，
+最初用于自然语言处理。\textbf{它把“逻辑”变成可执行语言}。
+
+\noindent\textbf{三、XCON 的账}。DEC 公布每年节省数千万美元，但维护团队数十人。
+\textbf{“省钱”与“养人”要一起算}。
+

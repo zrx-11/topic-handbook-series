@@ -1,0 +1,20 @@
+{
+  "slug": "tri-book",
+  "title": "理·工·文",
+  "subtitle": "从哲学统摄下的七艺，到 AI 对三种知识形态的重排",
+  "category": "科学与方法",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "arch-book",
+    "boundary-book",
+    "hist-book"
+  ],
+  "metrics": {
+    "pages": 84,
+    "bookmarks": 189,
+    "cjk_chars": 40339
+  },
+  "src_hash": "cc383a430e26b77f45223ae8a8f57eec91733818821a1f667b3080be32216d79"
+}

@@ -1,0 +1,138 @@
+\chapter{命题逻辑}
+\markboth{第 2 章\quad 命题逻辑}{第 2 章\quad 命题逻辑}
+
+命题逻辑把最小可判断真假的句子当作原子，只研究联结词组合出来的
+结构。这一章给语法（公式怎么形成）、语义（真值表怎么求值）与
+语义后承（什么时候一组公式保证另一公式）。代价是：原子命题内部
+的主词、谓词与量词全部看不见，那要等到第 3 章一阶逻辑才拆开。
+
+\section{语法：联结词与公式形成}
+
+\term{命题变元}记 $p,q,r,\ldots$，代表不可再分的原子命题。
+\term{联结词}包括否定 $\neg$、合取 $\land$、析取 $\lor$、
+蕴涵 $\to$、等值 $\leftrightarrow$。公式按形成规则归纳定义：
+
+\begin{itemize}
+  \item 命题变元是公式；
+  \item 若 $\varphi$ 是公式，则 $\neg\varphi$ 是公式；
+  \item 若 $\varphi,\psi$ 是公式，则 $(\varphi\land\psi)$、
+        $(\varphi\lor\psi)$、$(\varphi\to\psi)$、$(\varphi\leftrightarrow\psi)$
+        是公式；
+  \item 除此之外没有公式。
+\end{itemize}
+
+括号决定结合次序；约定 $\neg$ 最紧，其次 $\land,\lor$，再 $\to,\leftrightarrow$。
+语法只负责“哪些符号串算公式”，不负责公式真假。
+
+\section{真值表与联结词语义}
+
+一个\term{赋值}（valuation）给每个变元指派真或假，记 $1/0$。
+联结词按真值函数求值：否定翻转真值；合取两边皆 $1$ 才 $1$；
+析取两边皆 $0$ 才 $0$；蕴涵前真后假才为 $0$；等值两边同值为 $1$。
+
+\begin{equation}
+\begin{array}{c|ccccc}
+p & q & \neg p & p\land q & p\lor q & p\to q\\
+\hline
+1 & 1 & 0 & 1 & 1 & 1\\
+1 & 0 & 0 & 0 & 1 & 0\\
+0 & 1 & 1 & 0 & 1 & 1\\
+0 & 0 & 1 & 0 & 0 & 1
+\end{array}
+\end{equation}
+
+$n$ 个变元有 $2^n$ 种赋值，真值表逐行列出。公式在每个赋值下
+的真值由子公式逐层算出。
+
+\section{重言式、矛盾式与可满足式}
+
+按公式在全部赋值下的取值分三类：
+
+\begin{align}
+\text{重言式}\;&: \text{所有赋值下为 }1,\\
+\text{矛盾式}\;&: \text{所有赋值下为 }0,\\
+\text{可满足式}\;&: \text{至少存在一个赋值使其为 }1.
+\end{align}
+
+重言式是永真公式，如 $p\lor\neg p$；矛盾式如 $p\land\neg p$；
+可满足式包括重言式，也包括只在部分赋值下为真的公式。
+
+\section{语义后承与等价}
+
+\term{语义后承}记 $\Sigma\models\psi$：凡使 $\Sigma$ 中全部公式
+为真的赋值，也使 $\psi$ 为真。单个公式记 $\varphi\models\psi$。
+两公式\term{逻辑等价}记 $\varphi\equiv\psi$，即 $\varphi\models\psi$
+且 $\psi\models\varphi$，两者在同一组赋值下取值相同。常用等价：
+
+\begin{align}
+p\to q \;&\equiv\; \neg p\lor q,\\
+\neg(p\land q) \;&\equiv\; \neg p\lor\neg q,\\
+\neg(p\lor q) \;&\equiv\; \neg p\land\neg q.
+\end{align}
+
+后承与等价都可以用真值表逐行检查；命题逻辑因此是可判定的，
+第 5 章给复杂度口径。
+
+\begin{keypoint}
+\kp{一句话}命题逻辑在原子命题之上定义联结词语法，按赋值与真值
+函数给语义；重言式永真、矛盾式永假，语义后承由“满足前提的赋值
+皆满足结论”定义，等价是双向后承。
+\end{keypoint}
+
+\section{算例：真值表判定一组公式}
+
+判定 $(p\to q)\land p\models q$ 是否成立，三变元实为两变元，
+四行：
+
+\begin{equation}
+\begin{array}{cc|ccc}
+p & q & p\to q & (p\to q)\land p & q\\
+\hline
+1 & 1 & 1 & 1 & 1\\
+1 & 0 & 0 & 0 & 0\\
+0 & 1 & 1 & 0 & 1\\
+0 & 0 & 1 & 0 & 0
+\end{array}
+\end{equation}
+
+前提两列同时为 $1$ 的只有第一行，该行 $q=1$，故后承成立，
+即分离规则（modus ponens）的命题形式。再看 $p\models p\to q$：
+第一行前提真、结论真，第三行前提假不计；前提真的行中第二行
+$p=1,q=0$ 时 $p\to q=0$，后承不成立。
+
+\section{深入：联结词完备集}
+
+一个联结词集合\term{完备}（expressively complete），若任何
+真值函数都能用其中联结词写出。$\{\neg,\land\}$、$\{\neg,\lor\}$、
+$\{\neg,\to\}$ 各自完备；与非 NAND、或非 NOR 单独一个联结词
+就完备。完备性说的是“能表达多少真值函数”，不涉及推理难度；
+同一函数在不同联结词集下写成的公式长短差别可以很大。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“蕴涵就是因果关系”。}命题逻辑的 $p\to q$
+是实质蕴涵，只由前后件真值决定；$p$ 与 $q$ 之间无需内容因果
+关联，“雪是黑的则月亮是绿的”在形式上仍可求值。
+
+\noindent\textbf{二、“析取是排他的”。}真值表中的 $\lor$ 是
+相容析取，两边同真也为真；日常“要么……要么……”的排他读法
+需另加否定合取。
+
+\noindent\textbf{三、“可满足就是有效”。}可满足只要求存在一个
+成真赋值；有效（重言式）要求全部赋值成真，标准比可满足强得多。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 写出 $\neg(p\land q)$ 的真值表，并与 $\neg p\lor\neg q$ 对照。
+        提示：两行德摩根式取值应完全相同。
+  \item 判断 $p\lor q\models p$ 是否成立。
+        提示：取 $p=0,q=1$ 一行反例。
+  \item 把 $p\to q$ 改写成只用 $\neg,\lor$ 的公式。
+        提示：$p\to q\equiv\neg p\lor q$。
+  \item 三变元公式的真值表有多少行？$n$ 个变元呢？
+        提示：每变元两值，$2^n$ 行。
+  \item 说明 $\{\neg,\land\}$ 为何足以表达析取。
+        提示：用德摩根式把 $p\lor q$ 写成否定合取。
+\end{enumerate}
+
+\needspace{15\baselineskip}

@@ -1,0 +1,111 @@
+\chapter{缩放定律：参数、数据与算力的幂律}
+\markboth{第 6 章\quad 缩放定律}{第 6 章\quad 缩放定律}
+
+大模型时代的核心经验事实是：损失随参数规模、数据量与算力按幂律下降，且三者要一起放大。
+这一章讲三个预算怎么进同一条曲线、训练成本怎么估算、配比拐点在哪里，以及定律成立的条件与失效区间。
+缩放定律是“能力来自规模”这条主线最直接的证据。
+
+\section{幂律与三个预算}
+
+经验上，训练损失随规模变量呈幂律下降：
+
+\begin{equation}
+L(N)\propto N^{-\alpha},\qquad L(D)\propto D^{-\beta},\qquad L(C)\propto C^{-\gamma},
+\end{equation}
+
+其中 $N$ 参数数、$D$ 数据量（token 数）、$C$ 训练算力（FLOP）。
+\textbf{单加一个变量不够}：参数很大而数据不足，模型记不住也泛化不了；数据很多而参数太小，
+容量装不下规律。
+
+\section{参数、数据、算力的边界}
+
+三者互相约束：
+\begin{itemize}
+  \item \textbf{算力}是总预算，决定一次训练能排多大；
+  \item \textbf{参数}占用模型内存与每步计算；
+  \item \textbf{数据}决定参数能被喂到多饱，也决定长尾覆盖。
+\end{itemize}
+
+给定算力 $C$，存在一个参数与数据的最优配比：偏科的一侧会成为瓶颈。
+\textbf{缩放不是“把模型做大”，是在预算内同时调大三个量}。
+
+\section{训练成本估算}
+
+常用估算：一次训练的算力约为
+
+\begin{equation}
+C\approx 6\,N\,D\quad\text{(FLOP)},
+\end{equation}
+
+即参数量乘训练 token 数再乘常数 6（前向与反向的合计系数，量级估算用）。
+反过来，给定 $C$ 与目标损失，可以估出 $N$、$D$ 的可行区间。
+\textbf{这个估算是量级口径}：框架效率、并行通信、停顿重训都会改变实际开销。
+
+\section{缩放的失效与拐点}
+
+幂律不是全程成立：
+\begin{enumerate}
+  \item \textbf{数据耗尽}：高质量文本有限，继续放大只能混入低质语料，曲线变平；
+  \item \textbf{任务饱和}：基准任务被刷到接近上限，损失下降不再体现为可用能力；
+  \item \textbf{训练不稳}：规模越过某点后优化困难，需要调学习率与初始化；
+  \item \textbf{评测失真}：分数上升与真实任务提升不再同步（第 7 章）。
+\end{enumerate}
+
+\textbf{幂律描述已测区间的趋势，不保证外推到未测规模}。
+
+\section{算例：最优配比与算力账}
+
+设目标模型 $N=7\times10^{9}$，训练 $D=1.4\times10^{10}$ token，按 $C\approx6ND$：
+
+\begin{equation}
+C\approx6\times7\times10^{9}\times1.4\times10^{10}
+\approx5.88\times10^{20}\ \text{FLOP}.
+\end{equation}
+
+若单卡有效算力约 $1.5\times10^{14}$ FLOP/s，理想时间约 $5.88\times10^{20}/1.5\times10^{14}
+\approx3.92\times10^{6}$ 秒，约 45 天单卡；实际靠集群并行并扣除效率损失，周期另算。
+配比上，数据约为参数的 20 倍 token 量级；低于这个比例，参数偏饿。
+
+\section{深入：定律成立的条件}
+
+几条经验前提：
+\begin{enumerate}
+  \item \textbf{同分布语料}：曲线在相近质量与类型的语料上拟合；
+  \item \textbf{训练充分}：没有提前停、没有严重欠优化；
+  \item \textbf{架构可比}：结构改动会改变幂律系数；
+  \item \textbf{度量一致}：损失与下游任务不是一回事，定律主要拟合训练损失。
+\end{enumerate}
+
+\textbf{把幂律当成“越大越强”的保证，是对经验曲线的过度外推}。
+
+\begin{keypoint}
+\kp{一句话}缩放定律说损失随 $N$、$D$、$C$ 幂律下降，三者要一起放大；
+它是已测区间的经验规律，不是无限外推的保证。
+\end{keypoint}
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“参数翻倍，能力翻倍”。}损失是幂律下降，能力不是线性对应；
+且数据与算力必须跟上。
+
+\noindent\textbf{二、“算力够大就能训出任意强的模型”。}高质量数据、优化稳定性与对齐
+都是独立瓶颈。
+
+\noindent\textbf{三、“缩放定律预测了下一代模型的表现”。}定律只拟合已测区间，
+饱和、污染与分布变化都会让外推失真。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 写出 $C\approx6ND$ 中各符号的含义。
+        提示：$N$ 参数，$D$ token 数，$C$ FLOP。
+  \item $N=10^{10}$、$D=2\times10^{10}$，估算训练算力。
+        提示：$6\times10^{10}\times2\times10^{10}=1.2\times10^{21}$ FLOP。
+  \item 为什么参数大而数据少会成为瓶颈？
+        提示：参数更新样本不足，长尾覆盖不够。
+  \item 数据耗尽后曲线为什么变平？
+        提示：低质语料边际收益低。
+  \item 幂律拟合的主要是哪种损失？下游任务分数呢？
+        提示：训练损失；下游只是间接相关。
+\end{enumerate}
+
+\needspace{15\baselineskip}

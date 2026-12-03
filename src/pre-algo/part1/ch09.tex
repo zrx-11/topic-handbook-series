@@ -1,0 +1,90 @@
+\chapter{下界与复杂度类：为什么“更快”有尽头}
+\markboth{第 9 章\quad 下界与复杂度类：为什么“更快”有尽头}{第 9 章\quad 下界与复杂度类：为什么“更快”有尽头}
+
+上界是“我能做到”，下界是“谁都做不到”。前者靠构造，后者靠计数或对角化。
+两者之间的缝隙，就是算法研究的空间。
+
+\section{判定树：比较排序的严格下界}
+
+$n$ 个元素有 $n!$ 种排列，判定树至少 $n!$ 个叶子，深度至少 $\log_2(n!)$：
+
+\begin{equation}
+\log_2(n!)=\sum_{i=1}^n\log_2 i\ \ge\ n\log_2 n-1.44n .
+\end{equation}
+
+推导用积分：$\sum\log i\ge\int_1^n\log x\,dx=n\log n-n/\ln2$。$n=10^6$ 时下界约 $1.9\times10^7$ 次比较，
+归并排序约 $2\times10^7$ 次——只差 5\%，说明比较排序已到底。
+
+\section{代数判定树}
+
+只用 $+,-,\times,/$ 与常数，判定一个 $n$ 次多项式是否为零，需要 $\Omega(n)$ 次——
+因为一次乘法最多让次数翻倍。整数乘法在代数模型下 $\Omega(n)$ 是平凡界，
+真正的挑战是\textbf{构造}：Karatsuba $O(n^{1.585})$、Toom-Cook $O(n^{1.465})$、
+Schönhage--Strassen $O(n\log n\log\log n)$、2019 年 $O(n\log n)$。
+
+\section{P、NP、NPC}
+
+\begin{itemize}
+  \item \textbf{P}：可在多项式时间\textbf{判定}的语言；
+  \item \textbf{NP}：存在多项式长度的证书，可在多项式时间\textbf{验证}；
+  \item \textbf{NPC}：属于 NP，且所有 NP 问题都可多项式归约到它。
+\end{itemize}
+
+归约必须\textbf{保答案}且\textbf{多项式时间}。SAT 到 3SAT：每个长子句拆成若干三元子句，
+新增变量数 $O(m+n)$，所以归约是线性的。这是“3SAT 和 SAT 一样难”的证明方式。
+
+\section{空间类}
+
+Savitch 定理：
+
+\begin{equation}
+\mathrm{NSPACE}(s)\subseteq\mathrm{DSPACE}(s^2),
+\end{equation}
+
+非确定空间平方即可确定模拟。它说明“非确定”在空间上不比时间那么强——
+时间上 $\mathrm{NTIME}(t)$ 与 $\mathrm{DTIME}(t)$ 的差距被认为是指数的。
+
+\begin{keypoint}
+\kp{下界的读法}下界证明通常比上界难，因为它要对\textbf{所有}算法说话。
+看到一个 $\Omega$，先问“在什么模型下”——换模型，下界可能整体失效。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：把一个子句拆成三元}
+
+原子句 4 个文字：
+
+\begin{equation}
+(l_1\lor l_2\lor l_3\lor l_4).
+\end{equation}
+
+引入一个新变量 $y$，写成两个三元子句：
+
+\begin{equation}
+(l_1\lor l_2\lor y)\land(\bar y\lor l_3\lor l_4).
+\end{equation}
+
+两个方向都要成立：若原子句为真，$y$ 取适当值可满足两式；若两式都真且 $y$ 真，
+则 $l_3\lor l_4$ 真；$y$ 假则 $l_1\lor l_2$ 真。所以\textbf{等价}，不是“加强”。
+
+\textbf{规模}：$k$ 文字子句变 $k-2$ 个子句、$k-3$ 个新变量。$m$ 个子句、总文字 $L$：
+新变量 $O(L)$、新子句 $O(L)$，归约线性。
+
+
+\needspace{15\baselineskip}
+\section{深入：层级定理与对角化}
+
+时间层级：对任意 $k$，
+
+\begin{equation}
+\mathrm{DTIME}(n^k)\subsetneq\mathrm{DTIME}(n^{k+1}).
+\end{equation}
+
+证明用对角化：构造一台机器 $D$，在输入 $M$ 上模拟 $M(M)$ 并对结果取反，
+同时控制步数在 $n^{k+1}$ 内。任何 $n^k$ 时间的机器都被 $D$ 在某个输入上“反转”，
+所以 $D$ 不在 $\mathrm{DTIME}(n^k)$ 里。
+
+这条定理的意义：\textbf{时间资源每多一个多项式，能力严格变强}。
+它不告诉你 $P$ 与 $NP$ 是否相等（那需要更强的分离），但告诉你“层级是真实的”。
+

@@ -1,0 +1,91 @@
+\chapter{1933：Kolmogorov 测度公理化}
+\markboth{第 8 章\quad 1933：Kolmogorov 公理化}{第 8 章\quad 1933：Kolmogorov 公理化}
+
+古典概率靠等可能直觉，频率派靠重复极限；两者在无限空间、连续事件上
+都有说不清楚的地方。1933 年 Kolmogorov 把概率建立在测度论上，给出
+概率空间公理，概率论从此有了严格基础。这一章看公理化改了什么、没改
+什么。代价是：入门要先掌握测度与可测结构，工具门槛明显抬高。
+
+\section{测度论进入概率论}
+
+Lebesgue 测度给“长度、面积、体积”严格化；Kolmogorov 把概率看成
+总测度为 1 的测度。事件不再是朴素子集，而是 $\sigma$-代数 $\mathcal F$
+中的可测集；概率 $P$ 是定义在 $\mathcal F$ 上的测度。
+
+\begin{equation}
+(\Omega,\ \mathcal F,\ P),\qquad P(\Omega)=1,\quad P\ge0,\quad
+P\!\left(\bigsqcup_i A_i\right)=\sum_i P(A_i).
+\end{equation}
+
+\textbf{可测结构把“哪些事件能谈概率”明确下来}；不可测集合在常规
+概率讨论中不出现。
+
+\section{公理体系与概率空间}
+
+三条公理对应非负、规范、可列可加，与第 1 章第一部所列一致。公理化
+不回答“概率是不是频率”：它只约束概率的数学性质，频率解释、主观解释
+留在哲学层，各自与公理相容。
+
+\begin{equation}
+P(A)\ge0,\quad P(\Omega)=1,\quad
+A_i\cap A_j=\varnothing\Rightarrow P(\cup_i A_i)=\sum_i P(A_i).
+\end{equation}
+
+随机变量被定义为可测映射；分布、期望成为测度积分，极限定理有了
+严格的收敛概念依托。
+
+\section{独立性与条件期望的严格化}
+
+独立性写成事件族乘积测度分解；条件期望不再只是“除以条件概率”，
+而是关于子 $\sigma$-代数的测度论条件期望，满足投影性质。
+
+\begin{equation}
+\E[X\mid\mathcal G]\ \text{为 }\mathcal G\text{-可测，且对所有 }G\in\mathcal G
+\text{ 满足 }\int_G\E[X\mid\mathcal G]\,dP=\int_G X\,dP.
+\end{equation}
+
+\textbf{严格化让连续时间、无限序列与鞅论可以展开}；这些是古典框架
+处理不了的对象。
+
+\begin{keypoint}
+\kp{一句话}1933 年公理化把概率变成总测度为 1 的测度论分支：事件可测、
+期望为积分、条件期望有投影定义。\textbf{公理约束性质，不选边解释立场。}
+\end{keypoint}
+
+\section{算例：可测事件与零概率事件}
+
+连续空间 $\Omega=[0,1]$，$P$ 为长度测度。单点 $\{x\}$ 长度为零，
+$P(\{x\})=0$，但它不是不可能事件；区间 $[a,b]$ 的概率为长度 $b-a$。
+
+不可测集在常规教材中不参与运算；\textbf{零概率不等于空集}，这是
+公理化之后才说清楚的区别：古典直觉常把“概率为零”与“不会发生”
+混为一谈。
+
+\section{深入：公理化改变了什么、没改变什么}
+
+改变的是基础：极限、条件期望、随机过程有了严格定义，定理可以在
+测度层面证明。没改变的是应用层：工程师与统计学家仍用分布、期望与
+频率语言，不必每次回到测度空间。公理化也没有解决统计推断的立场之争；
+频率派与贝叶斯派在同一套公理之上继续分歧。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、著作与年代。}Kolmogorov《概率论基础》
+（\emph{Grundbegriffe der Wahrscheinlichkeitsrechnung}）1933 年出版，
+是测度概率论的奠基文本；作者时年 30 岁。
+
+\noindent\textbf{二、数学来源。}公理体系依托 Lebesgue 积分与测度论；
+20 世纪初实分析的成熟是公理化的前提，概率不能脱离这一背景单独出现。
+
+\noindent\textbf{三、国际接受。}公理化在 1930--1950 年代逐步成为标准
+教材框架；苏联概率论学派（Markov、Bernstein、Kolmogorov）由此与
+西欧统计传统汇合。
+
+\section{格局判断}
+
+公理化选择测度论，是因为无限空间与连续事件无法靠枚举处理；代价是
+入门门槛提高，但换来定理的严格性与随机过程的展开空间。\textbf{这是
+第二次重写}：赌桌频率被改写成测度公理；应用直觉保留在教材与实务层，
+基础层换成可测结构。
+
+\needspace{15\baselineskip}

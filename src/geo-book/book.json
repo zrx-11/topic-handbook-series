@@ -1,0 +1,16 @@
+{
+  "slug": "geo-book",
+  "title": "几何",
+  "subtitle": "",
+  "category": "",
+  "group": "new",
+  "chapters": 0,
+  "parts": 0,
+  "deps": [],
+  "metrics": {
+    "pages": 75,
+    "bookmarks": 189,
+    "cjk_chars": 34459
+  },
+  "src_hash": "9765800b5f6a57e719a340157f52821a7c13650ebbfd8e15acad06fc94064852"
+}

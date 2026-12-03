@@ -1,0 +1,20 @@
+{
+  "slug": "index-book",
+  "title": "索引",
+  "subtitle": "从图书馆的卡片，到向量库里最近邻的那一条",
+  "category": "语言与符号",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "halluc-book",
+    "llm-book",
+    "prob-book"
+  ],
+  "metrics": {
+    "pages": 74,
+    "bookmarks": 188,
+    "cjk_chars": 36299
+  },
+  "src_hash": "370780f30dbb2c34281e35afeca78107938e26b4c0f40e8166f63eb8a923989b"
+}

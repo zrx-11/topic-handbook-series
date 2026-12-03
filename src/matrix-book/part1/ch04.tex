@@ -1,0 +1,92 @@
+\chapter{奇异值分解}
+\markboth{第 4 章\quad 奇异值分解}{第 4 章\quad 奇异值分解}
+
+特征分解只对方阵（且多为对称阵）顺手，奇异值分解对任意 $m\times n$ 矩阵都成立。
+这一章讲 SVD 的几何读法、它和四个子空间的对应，以及低秩逼近定理。
+代价：SVD 计算成本不低，大规模场景通常用截断或随机版本。
+
+\section{几何解释：拉伸与旋转}
+
+任意实矩阵 $A\in\R^{m\times n}$ 可写成
+
+\begin{equation}
+A=U\Sigma V^T,
+\end{equation}
+
+其中 $U$、$V$ 列正交，$\Sigma$ 的对角元 $\sigma_1\ge\sigma_2\ge\cdots\ge0$
+为奇异值。几何上，$A$ 把单位球先由 $V^T$ 旋转，按 $\sigma_i$ 在各轴拉伸，
+再由 $U$ 转到值域方向。\textbf{一个线性映射总能拆成“旋转—拉伸—旋转”三段。}
+
+\section{三个子空间与秩}
+
+$V$ 的前 $r$ 列张成行空间，后 $n-r$ 列张成零空间；$U$ 的前 $r$ 列张成列空间，
+后 $m-r$ 列张成左零空间。非零奇异值的个数就是秩：
+
+\begin{equation}
+r=\operatorname{rank}A=\#\{i:\sigma_i>0\}.
+\end{equation}
+
+\textbf{SVD 把第 2 章的四子空间直接给出正交基}，不要求方阵、不要求对称。
+
+\section{低秩逼近与 Eckart--Young}
+
+取前 $r$ 个奇异值截断，$A_r=U_r\Sigma_rV_r^T$，则
+
+\begin{equation}
+\|A-A_r\|_2=\sigma_{r+1},
+\end{equation}
+
+且在所有秩不超过 $r$ 的矩阵中，$A_r$ 是最优逼近（Eckart--Young 定理）。
+\textbf{奇异值从大到小排，尾巴多长就决定了“压到秩 $r$”损失多大。}
+
+\section{算例：小矩阵 SVD 手算}
+
+取 $A=\begin{pmatrix}3&0\\0&2\end{pmatrix}$。$A^TA=\operatorname{diag}(9,4)$，
+特征值 9、4，故 $\sigma_1=3$，$\sigma_2=2$，$U=V=I$。
+单位圆被拉成半轴长 3 与 2 的椭圆。
+
+再取 $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$，$A^TA$ 的两个特征值约为
+$29.87$ 与 $0.134$，$\sigma_1\approx5.46$，$\sigma_2\approx0.366$，
+比值约 $14.9$，矩阵已经接近秩 1。
+
+\section{深入：SVD 与特征分解的关系}
+
+对 $A^TA$ 做特征分解，特征值是 $\sigma_i^2$，特征向量即 $V$ 的列；
+对 $AA^T$ 得到 $U$。\textbf{SVD 是绕开“不对称就不能对角化”的办法}：
+不分解 $A$ 本身，改分解两个对称半正定矩阵。
+
+数值上 $A^TA$ 会把条件数平方，直接由它求奇异值可能损失精度；
+现代算法（第二部第 8 章）用双对角化直接算 SVD，不形成 $A^TA$。
+
+\begin{keypoint}
+\kp{一句话}SVD 对任意矩阵给出正交基与拉伸量；截断 SVD 是最优低秩逼近。
+\textbf{看一张表能不能压，先看奇异值尾巴掉得多快。}
+\end{keypoint}
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“SVD 只用于图像压缩”。}压缩只是低秩逼近的一个应用；
+最小二乘、伪逆、谱聚类、缺失值填充、随机基线都建立在 SVD 结构上。
+
+\noindent\textbf{二、“奇异值就是特征值”。}方阵对称时两者数值一致（绝对值意义下），
+一般矩阵奇异值恒非负，特征值可为负、可为复数；来源矩阵也不同。
+
+\noindent\textbf{三、“截断到秩 $r$ 一定安全”。}Eckart--Young 给的是 2-范数与 Frobenius 范数下的最优，
+其他损失函数（分类误差、物理约束）下截断可能破坏关键结构。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item $A$ 是 $5\times 3$，秩 2，$\Sigma$ 上有几个正奇异值？
+        提示：正奇异值个数等于秩。
+  \item 证明 $\|A\|_2=\sigma_1$。
+        提示：诱导 2-范数是最大拉伸方向。
+  \item $\sigma_{\min}>0$ 时，$A^+$ 的奇异值是什么？
+        提示：伪逆把非零奇异值取倒数。
+  \item 奇异值全相等的矩阵，乘以正交变换后形状像什么？
+        提示：各向同性拉伸。
+  \item 截断到秩 1 后残差的 2-范数等于多少？
+        提示：Eckart--Young，$\sigma_2$。
+\end{enumerate}
+
+\needspace{15\baselineskip}

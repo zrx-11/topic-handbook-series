@@ -1,0 +1,109 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式速查卡}
+\markboth{附录 A\quad 公式速查卡}{附录 A\quad 公式速查卡}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{一页够用的公式}
+\label{tab:cheat}
+\begin{tabular}{@{}p{5.4cm}p{9.0cm}@{}}
+\toprule
+\theadrow
+量 & 公式 \\
+\midrule
+输出尺寸 & $\lfloor (H+2p-k)/s\rfloor+1$ \\
+有效核 & $k_{\text{eff}}=k+(k-1)(d-1)$ \\
+感受野 & $r_l=r_{l-1}+(k_l-1)\prod_{i<l}s_i$ \\
+参数量 & $C_{\text{out}}(C_{\text{in}}/g)k^2+C_{\text{out}}$ \\
+FLOPs & $2NWHC_{\text{out}}(C_{\text{in}}/g)k^2$ \\
+算术强度 & $\approx C_{\text{in}}C_{\text{out}}/(C_{\text{in}}+C_{\text{out}})$ \\
+核梯度 & $\partial L/\partial w_{uv}=\sum_{ij}G_{ij}X_{i+u,j+v}$ \\
+输入梯度 & $\partial L/\partial X=\operatorname{conv}_{\text{full}}(G,\operatorname{rot180}W)$ \\
+BN 折叠 & $W'=\gamma W/\sigma,\ b'=\beta-\gamma\mu/\sigma$ \\
+He 初始化 & $\Var(w)=2/n_{\text{in}}$ \\
+softmax 梯度 & $\partial L/\partial z=p-y$ \\
+复合缩放 & $\alpha\beta^2\gamma\approx2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{二十五道自测题}
+\markboth{附录 B\quad 二十五道自测题}{附录 B\quad 二十五道自测题}
+
+三组题，难度递增。答案不给，全部能在正文或附录 I、J 里找到推导。
+
+\section*{B.1\quad 概念（十题）}
+\begin{enumerate}
+  \item 为什么说深度学习里的“卷积”其实是互相关？
+  \item 权重共享带来的是参数减少还是样本效率提高？两者是一回事吗？
+  \item $1\times1$ 卷积的参数量是多少？它改变了什么、没改变什么？
+  \item stride 2 的 $3\times3$ 卷积，为什么可能产生棋盘格伪影？
+  \item 平均池化与最大池化的梯度差别，如何影响“死通道”？
+  \item BN 在训练与推理时分别用哪个统计量？为什么必须分开？
+  \item 为什么 depthwise 卷积 FLOPs 低但在 GPU 上不一定快？
+  \item 转置卷积是卷积的逆运算吗？如果不是，它是什么？
+  \item 空洞卷积扩大了感受野，代价是什么？
+  \item 残差连接解决的是梯度消失还是退化问题？两者区别在哪？
+\end{enumerate}
+
+\section*{B.2\quad 计算（十题）}
+\begin{enumerate}
+  \item $224\times224$ 输入、$7\times7$ 核、$p=3$、$s=2$，输出边长是多少？
+  \item 上题的卷积，$C_{\text{in}}=64$、$C_{\text{out}}=128$，参数量与 FLOPs 各是多少？
+  \item 五个 $3\times3$、stride 1 的卷积堆叠，感受野多大？换成 $5\times5$ 需要几个？
+  \item 一个 $3\times3$ 深度卷积（$C=256$）的参数量与 FLOPs（$H=W=56$）？
+  \item $C_{\text{in}}=512$、$C_{\text{out}}=512$、$1\times1$ 卷积的算术强度是多少？
+  \item ResNet-50 的 $3.8$\,GFLOPs 与 $25.6$M 参数，哪个更“贵”？
+  \item 输入 $32\times32$，做四次 stride 2，特征图边长依次是多少？
+  \item $F(2\times2,3\times3)$ Winograd 的乘法数相对直接卷积的比值？
+  \item batch 32、$224^2$、$C=64$、fp16，im2col 展开的内存是多少？
+  \item 把 BN 折进前面的卷积，写出新的权重与偏置。
+\end{enumerate}
+
+\section*{B.3\quad 推导（五题）}
+\begin{enumerate}
+  \item 证明：stride 卷积的反向梯度只在 $s$ 的整数倍位置非零。
+  \item 证明：循环卷积矩阵的特征向量是 DFT 基，特征值是核的 DFT。
+  \item 推导 BN 的反向传播（对 $\gamma,\beta,x$ 三个梯度）。
+  \item 推导 $k_{\text{eff}}$ 与感受野递推式，并说明为什么有效感受野更小。
+  \item 推导 depthwise 分离卷积相对标准卷积的 FLOPs 与参数比值。
+\end{enumerate}
+
+\chapter{术语表}
+\markboth{附录 C\quad 术语表}{附录 C\quad 术语表}
+
+\begin{longtable}{@{}p{4.4cm}p{3.4cm}p{7.2cm}@{}}
+\caption{中英对照}\label{tab:glossary-cnn}\\
+\toprule
+\theadrow
+中文 & English & 一句话 \\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+中文 & English & 一句话 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+感受野 & receptive field & 一个输出像素能看到的输入区域 \\
+有效感受野 & effective receptive field & 梯度实际集中的那块区域 \\
+步幅 & stride & 滑窗的间隔，等价于下采样 \\
+填充 & padding & 边界补零，控制输出尺寸 \\
+分组卷积 & grouped convolution & 通道分组，各自卷积后拼接 \\
+深度卷积 & depthwise convolution & 每组一个通道的极端分组 \\
+逐点卷积 & pointwise convolution & $1\times1$ 卷积，跨通道混合 \\
+可分离卷积 & separable convolution & depthwise + pointwise \\
+空洞卷积 & dilated convolution & 核内插零，扩大感受野 \\
+转置卷积 & transposed convolution & 卷积矩阵的转置，用于上采样 \\
+im2col & image to column & 把滑窗展开成矩阵列 \\
+Winograd & Winograd transform & 用加法换乘法的快速卷积 \\
+批归一化 & batch normalization & 用批统计归一化激活 \\
+层归一化 & layer normalization & 用单样本统计归一化 \\
+重参数化 & re-parameterization & 训练多分支、推理融合为单支 \\
+神经架构搜索 & NAS & 用搜索替代手工设计 \\
+复合缩放 & compound scaling & 深度/宽度/分辨率按比例同调 \\
+\end{longtable}

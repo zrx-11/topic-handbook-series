@@ -1,0 +1,84 @@
+\chapter{概率与测度：把“可能”变成公理}
+\markboth{第 5 章\quad 概率与测度：把“可能”变成公理}{第 5 章\quad 概率与测度：把“可能”变成公理}
+
+概率在 1933 年之前是“频率的直觉”，之后是一个测度。这一章讲公理化之后，
+“可能”怎样变成一个可计算、可证明的对象。
+
+\section{三条公理}
+
+样本空间 $\Omega$、事件域 $\mathcal F$（$\sigma$-代数）、概率测度 $\Pr$：
+
+\begin{enumerate}
+  \item $\Pr(A)\ge0$；
+  \item $\Pr(\Omega)=1$；
+  \item 可数不交并：$\Pr(\bigcup_i A_i)=\sum_i\Pr(A_i)$。
+\end{enumerate}
+
+第三条是“可数”而不是“有限”，这一条决定了连续概率能否成立。
+\textbf{没有 $\sigma$-代数，就没有“事件的概率”只有“频率”}。
+
+\section{条件概率与独立}
+
+\begin{equation}
+\Pr(A\mid B)=\frac{\Pr(A\cap B)}{\Pr(B)},\qquad \Pr(B)>0 .
+\end{equation}
+
+独立：$\Pr(A\cap B)=\Pr(A)\Pr(B)$。Bayes：
+
+\begin{equation}
+\Pr(A\mid B)=\frac{\Pr(B\mid A)\Pr(A)}{\Pr(B)} .
+\end{equation}
+
+\textbf{独立不是“没有关系”，是“关系被条件概率抹平”}——两件事容易混。
+
+\section{随机变量与期望}
+
+随机变量是可测映射 $X:\Omega\to\R$。期望
+
+\begin{equation}
+\E[X]=\int X\,d\Pr,\qquad
+\Var(X)=\E[X^2]-(\E X)^2 .
+\end{equation}
+
+期望的线性性不需要独立：$\E[X+Y]=\E X+\E Y$；方差的可加性需要不相关。
+\textbf{这两条的区别，是概率论里最常被误用的一处}。
+
+\section{四种收敛}
+
+\begin{itemize}
+  \item \textbf{几乎必然}：$\Pr[\lim X_n=X]=1$；
+  \item \textbf{依概率}：$\forall\epsilon,\ \Pr[|X_n-X|>\epsilon]\to0$；
+  \item \textbf{依分布}：分布函数逐点收敛；
+  \item \textbf{$L^p$}：$\E|X_n-X|^p\to0$。
+\end{itemize}
+
+包含关系：$L^p\Rightarrow$ 依概率 $\Rightarrow$ 依分布；几乎必然 $\Rightarrow$ 依概率。
+反向一般不成立，反例是这一节的重点。
+
+\section{算例：依概率收敛但不几乎必然}
+
+在 $[0,1]$ 上均匀取点，令 $X_n(\omega)=1$ 若 $\omega$ 的前 $n$ 位二进制全为 0，否则 0。
+$\Pr[X_n=1]=2^{-n}\to0$，所以依概率收敛到 0；但使 $X_n=1$ 无穷多次的点集非空
+（如 $\omega=0$），所以不几乎必然收敛。
+
+\textbf{同一个“收敛”，两种强度差一个零测集}——这就是为什么概率论要区分它们。
+
+\begin{keypoint}
+\kp{公理化的代价}把概率写成测度，换来的是可证明的定理；
+代价是“不可测集”的存在——它不是技术细节，是选择公理的必然后果。
+\end{keypoint}
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 三人独立破译，成功率 $0.4,0.5,0.6$，求至少一人成功的概率。
+        提示：$1-(0.6)(0.5)(0.4)=0.88$。
+  \item 已知 $\Pr(A)=0.4$、$\Pr(B\mid A)=0.5$、$\Pr(B\mid\neg A)=0.2$，求 $\Pr(A\mid B)$。
+        提示：先算 $\Pr(B)=0.4\cdot0.5+0.6\cdot0.2=0.32$，再 Bayes。
+  \item 证明 $\E[X^2]\ge(\E X)^2$。
+        提示：$\Var X=\E[(X-\E X)^2]\ge0$。
+  \item 举一个依概率收敛但不几乎必然收敛的序列。
+        提示：第 5.5 节的滑动指示函数。
+  \item 证明连续分布下 $\Pr[X=x]=0$ 对任意单点成立。
+        提示：单点集测度为 0，用可数可加。
+\end{enumerate}
+

@@ -1,0 +1,82 @@
+\chapter{1900--1930：集合论危机与公理化}
+\markboth{第 5 章\quad 1900--1930：集合论危机与公理化}{第 5 章\quad 1900--1930：集合论危机与公理化}
+
+Cantor 的集合论本来是分析的工具，结果自己出了悖论。这一章讲危机怎么出现、
+怎么被压住，以及压住之后留下了什么。
+
+\section{Cantor：从分析到集合}
+
+1874 年 Cantor 证“实数不可数”，1891 年给出对角线证明：
+
+\begin{equation}
+\text{设}\ (0,1)\ \text{可数，列出}\ x_1,x_2,\ldots,\ \text{构造}\ y_n\ne x_{n,n}\Rightarrow y\ \text{不在表内}.
+\end{equation}
+
+同时他建立基数：可数 $\aleph_0$、连续统 $\mathfrak c$，并证明 $\mathfrak c=2^{\aleph_0}$。
+\textbf{“无限”第一次有了大小之分}——这在当时是颠覆性的。
+
+\section{Russell 悖论}
+
+1901 年 Russell 构造：
+
+\begin{equation}
+R=\{x:\ x\notin x\},\qquad R\in R\iff R\notin R .
+\end{equation}
+
+无论怎么答都矛盾。这不是集合论的技术故障，是\textbf{“任意性质都能定义集合”这条朴素原则}的崩溃。
+
+同类悖论：Burali-Forti（最大序数）、Cantor（最大基数）、Richard（可定义性）。
+\textbf{四个悖论指向同一个病根：自指}。
+
+\section{ZFC：把集合论关进笼子}
+
+Zermelo 1908 给出一组公理，Fraenkel 1922 补上替换公理，Skolem 同年给出可数模型。
+共九条（常写十条）：
+
+\begin{itemize}
+  \item 外延、空集、配对、并集、幂集、无限、分离（子集）、替换、正则、选择；
+  \item \textbf{分离公理}是关键：只能从已有集合里“分出”子集，不能凭性质凭空造集合。
+\end{itemize}
+
+这一条正好堵住 Russell 悖论：$R$ 不能凭空定义，只能说“某集合中不含自身的元素”。
+
+\section{Hilbert 的纲领}
+
+1900 年巴黎国际数学家大会，Hilbert 提 23 个问题；1920 年代提出“希尔伯特纲领”：
+
+\begin{enumerate}
+  \item 把所有数学形式化（符号 + 规则）；
+  \item 证明这个形式系统\textbf{一致}（不会推出矛盾）；
+  \item 证明它\textbf{完备}（每个真命题可证）；
+  \item 给出\textbf{判定程序}（有限步判定任意命题真假）。
+\end{enumerate}
+
+四条合起来就是“数学可以自我担保”。\textbf{这个纲领是 20 世纪初数学的最高野心}。
+
+\section{算例：Russell 悖论为什么不能靠“类型”简单绕过}
+
+Russell 自己提出类型论：对象分层，$x$ 只能属于更高一层的集合。
+这确实挡住了 $R$，但代价是\textbf{每一层都要重复定义自然数}，用起来极其笨重。
+ZFC 的方案更轻：不加层次，只限制“怎么造集合”。
+
+\textbf{同一个问题，两种解法}：类型论改“对象”，ZFC 改“规则”。
+现代数学选了 ZFC，但类型论在计算机科学里复活了（第 11 章的 Lean 就是依赖类型论）。
+
+\section{深入：公理化的代价}
+
+ZFC 挡住了已知悖论，但没有证明“不会再有新悖论”。
+1931 年 Gödel 证明：\textbf{任何足够强的系统都无法在自身内证明自身一致}（第 6 章）。
+
+于是“数学的自我担保”这条路被堵死。今天的立场是：
+\textbf{我们相信 ZFC 一致，但无法在 ZFC 内证明这一点}。这是一个“工作假设”，不是定理。
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Russell 的信}。1902 年 6 月写信给 Frege，指出“所有不属于自身的集合”导致矛盾。
+Frege 回信说“算术的基础动摇了”。\textbf{这是数学史上最著名的一封纠错信}。
+
+\noindent\textbf{二、Zermelo 的动机}。1908 年他给出一组公理，直接目的是\textbf{为“选择公理”与“良序定理”提供合法基础}，
+不是回应 Russell。悖论的修补是附带效果。
+
+\noindent\textbf{三、Hilbert 的演讲}。1922 年汉堡演讲提出“元数学”（metamathematics）：
+用有限的、可检查的方法研究形式系统本身。\textbf{这是“证明论”作为独立学科的起点}。
+

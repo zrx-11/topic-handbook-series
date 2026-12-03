@@ -1,0 +1,432 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{整机大事年表（1642--2026）}\label{tab:chronE}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1642 & 帕斯卡加法机制成 & 齿轮自动进位的机械计算 \\
+1822 & 巴贝奇差分机构想 & 机械逼近多项式函数表 \\
+1837 & 分析机设想提出 & 存储/运算/输入输出的通用机器雏形 \\
+1941 & Z3 继电器机器 & 早期可编程自动计算机之一 \\
+1945 & ENIAC 建成 & 全电子大型计算机，插线编程 \\
+1945 & EDVAC 报告流传 & 存储程序结构的早期系统表述 \\
+1951 & UNIVAC 交付 & 商用整机与磁带批量处理起点 \\
+1950s & 磁带与外设家族配套 & 商用数据处理的外存体系 \\
+1964 & System/360 发布 & 系列兼容与机型分层规则确立 \\
+1965 & PDP-8 推出 & 小型机进入实验室与科室场景 \\
+1970s & 小型机扩散与分时实践 & 现场附属使用与多终端共用 \\
+1977 & 个人整机上市 & 整机进入家庭与桌面场景 \\
+1981 & IBM PC 推出 & 开放体系结构事实标准形成 \\
+1984 & Macintosh 推出 & 图形界面整机与一体化路线代表 \\
+1990s & 工作站与服务器分化 & 专业图形与多人服务各成形态 \\
+1990s & 集群组网实践 & 多台整机经互连拼成系统 \\
+2000s & 机架整机批量部署 & 数据中心集中供电散热 \\
+2000s & 虚拟化商用落地 & 一台物理机切多台逻辑整机 \\
+2008 & 云服务规模化交付 & 整机以租用实例形式提供 \\
+2010s & 智能手机成熟 & 随身整机成为完整计算机 \\
+2010s & 移动与嵌入整机普及 & 部件集成与能效优先路线 \\
+2020s & 异构超算与加速集群 & 通用节点加大量加速部件 \\
+2020s & 液冷进入高密机柜 & 散热与供电回到瓶颈主体 \\
+2023 & 先进封装规模采用 & 部件组合密度上升，板级布局调整 \\
+2026 & 本书截点 & 封装、边缘部署与能效指标并存 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、体系结构与整机通史（必读）}
+\begin{itemize}
+  \item Patterson \& Hennessy，《Computer Organization and Design》——整机部件、指令通路与存储层次的标准教材；
+  \item Blaauw \& Brooks，《Computer Architecture: Concepts and Evolution》——整机体系结构概念与形态演化。
+\end{itemize}
+
+\noindent\textbf{二、计算机产业史（必读）}
+\begin{itemize}
+  \item 计算机通史类著作（如 Rosen 一类产业史）——从大型机到个人机的市场与厂商脉络；
+  \item 各代经典整机的公开手册与产品说明——配置、接口与部署口径的原始材料。
+\end{itemize}
+
+\noindent\textbf{三、大型机与系列兼容}
+\begin{itemize}
+  \item System/360 一代公开技术资料——系列化、通道与外设家族的设计背景；
+  \item 大型机后续代际的公开介绍——兼容包袱与生态锁定的长期表现。
+\end{itemize}
+
+\noindent\textbf{四、小型机与个人机生态}
+\begin{itemize}
+  \item 小型机路线的产品资料——开放总线与现场附属使用形态；
+  \item IBM PC 兼容生态相关记述——公开体系结构与第三方配件市场的形成。
+\end{itemize}
+
+\noindent\textbf{五、集群、数据中心与云}
+\begin{itemize}
+  \item 集群与机间互连的公开技术综述——拓扑、带宽与调度口径；
+  \item 虚拟化与云服务公开文档——逻辑实例、租用计费与资源池化安排。
+\end{itemize}
+
+\noindent\textbf{六、移动、嵌入与超算整机}
+\begin{itemize}
+  \item 移动设备公开产品规格——紧功耗包络下的部件配置口径；
+  \item 超算公开披露材料——机柜层级、异构节点、液冷与系统效率指标。
+\end{itemize}
+
+\noindent\textbf{七、动手项目（选做）}
+\begin{itemize}
+  \item 按给定工作集估算主存余量，对照一台桌面整机配置；
+  \item 画 Amdahl 曲线，观察串行比例对节点规模拐点的影响；
+  \item 用 roofline 公式区分给定负载是计算约束还是带宽约束；
+  \item 按 MTBF/MTTR 估算可用率与年停机时间；
+  \item 按机柜功耗与时长估算年耗电与电费区间。
+\end{itemize}
+
+\chapter{从零实现：七个小实验}
+\markboth{附录 F\quad 从零实现：七个小实验}{附录 F\quad 从零实现：七个小实验}
+
+以下代码在普通 Python 环境可直接跑，用来“看见”正文里的概念；结果只作
+量级演示，不构成严格基准。
+
+\noindent\textbf{1. 工作集与主存余量}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def ram_for(working_set_gb, headroom=1.3):
+    return working_set_gb * headroom
+
+for ws in (4, 6, 12):
+    print("working set", ws, "GB -> RAM ~", round(ram_for(ws), 1), "GB")
+\end{lstlisting}
+
+\noindent\textbf{2. Amdahl 加速比曲线}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def amdahl(p, n):
+    return 1.0 / ((1 - p) + p / n)
+
+for p in (0.75, 0.85, 0.95):
+    row = [round(amdahl(p, n), 2) for n in (1, 2, 4, 8, 16)]
+    print("p =", p, "speedup:", row)
+print("limit p=0.85:", round(1 / (1 - 0.85), 2))
+\end{lstlisting}
+
+\noindent\textbf{3. roofline 利用率上界}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def roofline(flops, bytes_per_op, bandwidth_gb_s):
+    demand = flops * bytes_per_op / 1000.0      # GB/s
+    return min(1.0, bandwidth_gb_s / demand)
+
+print("util bound:", round(roofline(100, 2.5, 100), 3))
+\end{lstlisting}
+
+\noindent\textbf{4. 可用率与年停机时间}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def availability(mtbf, mttr):
+    return mtbf / (mtbf + mttr)
+
+for mttr in (4, 2, 1):
+    a = availability(2000, mttr)
+    print("MTTR", mttr, "h, A =", round(a, 4),
+          "downtime h/yr:", round(8760 * (1 - a), 2))
+\end{lstlisting}
+
+\noindent\textbf{5. 机柜功耗与年耗电}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def rack_kw(nodes, node_w):
+    return nodes * node_w / 1000.0
+
+def yearly_kwh(rack_kw):
+    return rack_kw * 8760.0
+
+kw = rack_kw(20, 300)
+print("rack kW:", kw, "yearly kWh:", round(yearly_kwh(kw)))
+\end{lstlisting}
+
+\noindent\textbf{6. 三类整机功耗区间对照}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+classes = {"mobile": (0.5, 2.0), "server": (200, 400), "rack": (4000, 8000)}
+for name, (lo, hi) in classes.items():
+    print(name, "power W:", lo, "-", hi)
+# 仅作量级区间，具体数值随型号与负载变化
+\end{lstlisting}
+
+\noindent\textbf{7. 三年持有成本账}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def three_year_cost(buy, year_energy, year_site, year_maintain, year_license):
+    opex = 3 * (year_energy + year_site + year_maintain + year_license)
+    total = buy + opex
+    return total, buy / total
+
+total, share = three_year_cost(30000, 2102, 3000, 0, 1500)
+print("3y total:", round(total), "buy share:", round(share, 2))
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termH}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+大型机 & mainframe & 集中部署的高可靠批量业务整机 \\
+小型机 & minicomputer & 贴近现场与小组的较轻整机 \\
+个人机 & personal computer & 桌面单人使用的通用整机 \\
+工作站 & workstation & 面向专业图形与工程负载的单人整机 \\
+服务器 & server & 面向多人并发服务的长期开机整机 \\
+集群 & cluster & 多台整机经互连组成的计算系统 \\
+刀片 & blade server & 薄节点插入共享机箱的高密形态 \\
+机架式 & rack-mounted & 装入标准机柜并排部署的整机形态 \\
+嵌入式 & embedded computer & 装入上层设备内部的长期运行整机 \\
+虚拟化 & virtualization & 物理机上划分多台逻辑整机的技术 \\
+虚拟机 & virtual machine & 虚拟化呈现的逻辑整机实例 \\
+云实例 & cloud instance & 服务商集中持有、按租用交付的整机 \\
+边缘整机 & edge computer & 部署在现场附近、就近处理的整机 \\
+异构节点 & heterogeneous node & 通用处理器加加速部件的计算节点 \\
+加速部件 & accelerator & 承担批量并行负载的专用处理部件 \\
+机间互连 & inter-node interconnect & 整机节点之间的链路与交换 \\
+液冷 & liquid cooling & 以液体回路带走机柜热量的散热方式 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 推导 Amdahl 加速比 $S(n)=1/((1-p)+p/n)$，并求 $n\to\infty$ 极限。
+        \textbf{提示}：并行段时间随 $n$ 缩短，串行段不变。
+        \textbf{要点}：极限 $1/(1-p)$，串行比例封顶。
+  \item 推导可用率 $A=\mathrm{MTBF}/(\mathrm{MTBF}+\mathrm{MTTR})$，
+        说明缩短 MTTR 的作用。
+        \textbf{提示}：正常运行时间除以总时间。
+        \textbf{要点}：MTTR 下降直接抬高 $A$；年停机 $8760(1-A)$。
+  \item 推导 roofline 带宽约束上界，说明何时取计算约束。
+        \textbf{提示}：需求带宽 $rC$ 与供给 $B$ 取小。
+        \textbf{要点}：$u=\min(1,B/(rC))$；需求小于供给时受计算约束。
+  \item 推导机柜年耗电量口径，指出散热配套损耗为何另计。
+        \textbf{提示}：功率(kW)乘 8760 小时。
+        \textbf{要点}：$E=P\cdot8760$ kWh；空调损耗在整机功耗之外。
+  \item 推导三年持有总成本构成，说明购置占比为何可能低于一半。
+        \textbf{提示}：折旧外持续发生电费、场地、维护、许可。
+        \textbf{要点}：总成本 $=$ 购置 $+3\times$ 年运营；运营项累加后占比上升。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 存储程序的换题成本}
+\textbf{要证什么}：存储程序下换题不再改电路，只更换存储器中的程序内容。\\
+\textbf{怎么证}：程序作为存储器内容存在，硬件结构与题目解耦。\\
+\textbf{数值核对}：布线式换题以小时计；存储程序换题以装载与启动计。\\
+\textbf{用在正文哪节}：1.1。\\
+\textbf{常见错解}：把“存盘保存程序”当成存储程序本身。
+
+\noindent\textbf{2. 整机通路往返次数}
+\textbf{要证什么}：操作数取入近端、结果写回主存共两次往返。\\
+\textbf{怎么证}：取数一次经通路到近端，写回一次经通路回主存。\\
+\textbf{数值核对}：两个操作数均在主存时，取数按位宽分次完成。\\
+\textbf{用在正文哪节}：2.2。\\
+\textbf{常见错解}：把运算时间当成通路时间。
+
+\noindent\textbf{3. 主存覆盖工作集}
+\textbf{要证什么}：主存容量应覆盖工作集并留余量。\\
+\textbf{怎么证}：工作集超出主存时数据在外存与主存间倒换。\\
+\textbf{数值核对}：工作集 $6\,\mathrm{GB}$，配 $8\,\mathrm{GB}$ 量级留余量。\\
+\textbf{用在正文哪节}：3.2。\\
+\textbf{常见错解}：认为主存越大单条指令越快。
+
+\noindent\textbf{4. 链路峰值带宽}
+\textbf{要证什么}：峰值带宽 $B=(w/8)f$。\\
+\textbf{怎么证}：位宽折成字节数，乘单位频率传送次数。\\
+\textbf{数值核对}：$16$ 位、$33\,\mathrm{MHz}$ 得 $66\,\mathrm{MB/s}$。\\
+\textbf{用在正文哪节}：4.3。\\
+\textbf{常见错解}：直接用位宽乘频率而不折字节。
+
+\noindent\textbf{5. 共享总线争用}
+\textbf{要证什么}：挂接部件增多，共享总线可用带宽被分摊。\\
+\textbf{怎么证}：同一时刻只有一组传送占用总线，其余等待仲裁。\\
+\textbf{数值核对}：争用次数随部件数与访问频率上升。\\
+\textbf{用在正文哪节}：4.2。\\
+\textbf{常见错解}：认为部件越多总线总能力越强。
+
+\noindent\textbf{6. Amdahl 加速比}
+\textbf{要证什么}：$S(n)=1/((1-p)+p/n)$。\\
+\textbf{怎么证}：串行段时间比例 $1-p$ 不变，并行段 $p$ 除以 $n$。\\
+\textbf{数值核对}：$p=0.85$、$n=4$，$S\approx2.35$。\\
+\textbf{用在正文哪节}：5.2。\\
+\textbf{常见错解}：把加速比直接等于节点数。
+
+\noindent\textbf{7. Amdahl 极限}
+\textbf{要证什么}：$n\to\infty$ 时 $S\to1/(1-p)$。\\
+\textbf{怎么证}：$p/n\to0$，只剩串行段。\\
+\textbf{数值核对}：$p=0.85$，极限约 $6.67$。\\
+\textbf{用在正文哪节}：5.2。\\
+\textbf{常见错解}：认为加节点可越过串行上限。
+
+\noindent\textbf{8. roofline 取小关系}
+\textbf{要证什么}：利用率上界取计算能力与带宽供给的较小约束。\\
+\textbf{怎么证}：需求带宽 $rC$ 超过 $B$ 时按 $B/(rC)$ 兑现。\\
+\textbf{数值核对}：需求 $250\,\mathrm{GB/s}$、供给 $100$，上界 $0.40$。\\
+\textbf{用在正文哪节}：5.3。\\
+\textbf{常见错解}：用核算力直接当可兑现吞吐。
+
+\noindent\textbf{9. 可用率公式}
+\textbf{要证什么}：$A=\mathrm{MTBF}/(\mathrm{MTBF}+\mathrm{MTTR})$。\\
+\textbf{怎么证}：正常时间除以正常加修复总时间。\\
+\textbf{数值核对}：$2000/(2000+4)\approx0.9980$。\\
+\textbf{用在正文哪节}：6.1。\\
+\textbf{常见错解}：只看 MTBF 不算修复时间。
+
+\noindent\textbf{10. ECC 纠错边界}
+\textbf{要证什么}：ECC 只能纠正有限位错误。\\
+\textbf{怎么证}：校验位可定位并恢复的错误位数有设计上限。\\
+\textbf{数值核对}：整体介质损坏不在纠错范围内。\\
+\textbf{用在正文哪节}：6.3。\\
+\textbf{常见错解}：认为有 ECC 就不需要备份。
+
+\noindent\textbf{11. 整机功耗构成}
+\textbf{要证什么}：整机功耗不止处理器一项。\\
+\textbf{怎么证}：存储、扩展卡、风扇、磁盘、通信与稳压损耗均计入。\\
+\textbf{数值核对}：仅算处理器会低估供电散热需求。\\
+\textbf{用在正文哪节}：7.1。\\
+\textbf{常见错解}：把处理器标称功耗当整机功耗。
+
+\noindent\textbf{12. 风冷密度边界}
+\textbf{要证什么}：高密机柜热密度可越过风冷能力。\\
+\textbf{怎么证}：风量与温差有限，单位时间带走热量有上界。\\
+\textbf{数值核对}：越界后需液冷回路承接。\\
+\textbf{用在正文哪节}：7.3。\\
+\textbf{常见错解}：认为加大风扇即可压住任意密度。
+
+\noindent\textbf{13. 形态四类约束}
+\textbf{要证什么}：整机形态由负载、环境、使用者、成本折中决定。\\
+\textbf{怎么证}：四类约束各自限定配置与部署，形态是其交集。\\
+\textbf{数值核对}：同一任务在桌面、机架、手持形态下配置不同。\\
+\textbf{用在正文哪节}：8.1。\\
+\textbf{常见错解}：把形态差异归于处理器等级。
+
+\noindent\textbf{14. 年耗电量口径}
+\textbf{要证什么}：年耗电 $E=P(\mathrm{kW})\times8760\,\mathrm{h}$。\\
+\textbf{怎么证}：功率乘运行时长，单位 kWh。\\
+\textbf{数值核对}：$300\,\mathrm{W}$ 整机年耗 $2628\,\mathrm{kWh}$。\\
+\textbf{用在正文哪节}：9.3。\\
+\textbf{常见错解}：漏乘运行时长或混淆 W 与 kW。
+
+\noindent\textbf{15. 三年总成本构成}
+\textbf{要证什么}：持有成本含折旧与持续运营两段。\\
+\textbf{怎么证}：购置折旧外，电费、场地、维护、许可逐年发生。\\
+\textbf{数值核对}：购置约占六成，运营项合计约四成。\\
+\textbf{用在正文哪节}：9.5。\\
+\textbf{常见错解}：只比较购置价格。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. 五大部件分工}
+\textbf{要证什么}：运算、控制、存储、输入、输出功能可独立指认。\\
+\textbf{怎么证}：按数据与控制流向划分职责，物理上可合并。\\
+\textbf{数值核对}：现代整机多部件集成于同一电路板。\\
+\textbf{用在正文哪节}：1.2。\\
+\textbf{常见错解}：要求五大部件对应五个独立机箱。
+
+\noindent\textbf{2. 中断替代轮询}
+\textbf{要证什么}：中断让处理器不必逐个查询外设。\\
+\textbf{怎么证}：事件到达经入口打断，处理完返回原序。\\
+\textbf{数值核对}：多外设场景下轮询开销随设备数上升。\\
+\textbf{用在正文哪节}：2.3。\\
+\textbf{常见错解}：把中断当成纯软件跳转。
+
+\noindent\textbf{3. 外存随机访问差异}
+\textbf{要证什么}：顺序介质与随机访问介质的访问单位不同。\\
+\textbf{怎么证}：磁带按顺序定位，磁盘/固态可按块寻址。\\
+\textbf{数值核对}：批量顺序处理与随机查询适配不同介质。\\
+\textbf{用在正文哪节}：3.3。\\
+\textbf{常见错解}：把外存当作可直接执行的主存。
+
+\noindent\textbf{4. 机内 fabric 点对点}
+\textbf{要证什么}：交换结构摆脱单一共享总线争用。\\
+\textbf{怎么证}：部件经交换节点建立点对点通路。\\
+\textbf{数值核对}：规模增大后带宽不被一组线全部分摊。\\
+\textbf{用在正文哪节}：4.4。\\
+\textbf{常见错解}：把 fabric 当成更快的共享总线。
+
+\noindent\textbf{5. 峰值与可兑现吞吐}
+\textbf{要证什么}：标称峰值是理想上界，实际吞吐扣除等待争用。\\
+\textbf{怎么证}：峰值条件无争用、负载规整；实际含串行与搬运开销。\\
+\textbf{数值核对}：交互负载与峰值差距通常大于批量负载。\\
+\textbf{用在正文哪节}：5.6。\\
+\textbf{常见错解}：把厂商标称值当作实际吞吐。
+
+\noindent\textbf{6. 冗余级别选择}
+\textbf{要证什么}：冗余按可承受停机损失分级配置。\\
+\textbf{怎么证}：部件/链路/数据/整机冗余逐级增加成本与复杂度。\\
+\textbf{数值核对}：级别越高，备件与功耗配套越多。\\
+\textbf{用在正文哪节}：6.2。\\
+\textbf{常见错解}：认为冗余越多整机越好。
+
+\noindent\textbf{7. 冗余切换与 MTTR}
+\textbf{要证什么}：备件切换缩短修复时间，抬高可用率。\\
+\textbf{怎么证}：故障时切到冗余件，避免等待人工更换。\\
+\textbf{数值核对}：MTTR 由 $4\,\mathrm{h}$ 降到 $1\,\mathrm{h}$，可用率上升。\\
+\textbf{用在正文哪节}：6.4。\\
+\textbf{常见错解}：把冗余等同于不发生故障。
+
+\noindent\textbf{8. 功耗包络约束}
+\textbf{要证什么}：部件配置必须落在供电与散热框住的包络内。\\
+\textbf{怎么证}：超出包络只能降频、减配或关闭部件。\\
+\textbf{数值核对}：包络越紧，能效优先级越高。\\
+\textbf{用在正文哪节}：7.4。\\
+\textbf{常见错解}：只按部件性能选配，不计供电散热。
+
+\noindent\textbf{9. 手持形态紧包络}
+\textbf{要证什么}：随身整机受电池能量与散热空间双重紧约束。\\
+\textbf{怎么证}：电池能量有限，无风扇依赖机身导热。\\
+\textbf{数值核对}：配置优先能效而非峰值性能。\\
+\textbf{用在正文哪节}：8.3。\\
+\textbf{常见错解}：拿移动整机峰值与桌面整机直接比较。
+
+\noindent\textbf{10. 租用模式成本转移}
+\textbf{要证什么}：租用把用户侧 CAPEX 摊为持续 OPEX。\\
+\textbf{怎么证}：设备产权在供应方，维护责任随合同绑定。\\
+\textbf{数值核对}：云实例租用是同一思路的后续形态。\\
+\textbf{用在正文哪节}：9.2。\\
+\textbf{常见错解}：认为云租用消除了成本。
+
+\noindent\textbf{11. 系列兼容换机成本}
+\textbf{要证什么}：兼容条件下换机从系统重建变为配置升级。\\
+\textbf{怎么证}：程序与数据格式跨机型保留，重写工作消除。\\
+\textbf{数值核对}：不兼容时换机需重写程序、转换数据与培训。\\
+\textbf{用在正文哪节}：4.2（第二部第 4 章）。\\
+\textbf{常见错解}：把兼容收益记为单一厂家技术优势。
+
+\noindent\textbf{12. 异构节点数据搬运}
+\textbf{要证什么}：异构整机常受数据供给与节点间通信约束。\\
+\textbf{怎么证}：加速部件等待数据时，核算力无法兑现。\\
+\textbf{数值核对}：roofline 带宽约束下利用率上界低于计算峰值。\\
+\textbf{用在正文哪节}：11.2（第二部第 11 章）。\\
+\textbf{常见错解}：把加速部件数量当成整机吞吐。

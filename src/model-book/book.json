@@ -1,0 +1,23 @@
+{
+  "slug": "model-book",
+  "title": "模型",
+  "subtitle": "从替代原型的表示，到可调用、可治理的近似系统",
+  "category": "语言与符号",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "measure-book",
+    "nonlinear-book",
+    "prob-book",
+    "science-book",
+    "sys-book",
+    "tool-book"
+  ],
+  "metrics": {
+    "pages": 74,
+    "bookmarks": 189,
+    "cjk_chars": 37834
+  },
+  "src_hash": "e2aa9fd119b5b4e6f1e879b6e1f4a59ddc3a2b80fd7664a4e5f7def5ee94a335"
+}

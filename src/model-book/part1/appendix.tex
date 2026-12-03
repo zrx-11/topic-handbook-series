@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{模型概念与口径速查卡}
+\markboth{附录 A\quad 模型概念与口径速查卡}{附录 A\quad 模型概念与口径速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用模型概念、定义与条件}\label{tab:cardO}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法与口径}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法与口径}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+原型 / 模型 & 被研究对象 $P$ / 为目的构造的替代物 $M$，二者为表示关系 \\
+映射 & $P\to M$，交代定义域、对应规则与取值对象 \\
+保真度 & 模型在目标用途上复现原型行为的程度，按用途判定 \\
+状态量 / 可观测量 & 系统内部情况 / 可测量记录值；二者不必相同 \\
+边界 & 模型截断位置；模型外部分以外部条件给定 \\
+解析模型 & 方程有闭式解或可推理的解结构，适用域由推导条件限定 \\
+数值模型 & 连续对象离散为网格/步长，递推或迭代求解 \\
+建模误差 & 来自第一批选择：忽略项、选错变量与边界 \\
+截断 / 舍入误差 & 离散格式有限步长/网格间距偏差；有限位浮点运算逐步累积的偏差 \\
+统计模型 & 带参数分布族 $p(D\mid\theta)$ 的数据生成假设式表示 \\
+似然 & $L(\theta\mid D)$，固定数据看参数支持程度 \\
+校准 & 在模型族内调整参数使输出贴近观测 \\
+验证 & 检查模型在哪些条件下与原型相符，结论带适用域 \\
+留出集 / 交叉检验 & 未参与调参的评估数据 / 分折轮流留出估计表现 \\
+偏差 / 方差 & 模型族的系统性差距 / 不同样本间估计波动 \\
+信息准则 & AIC $=2k-2\ln L$；BIC $=k\ln n-2\ln L$，加复杂度惩罚 \\
+敏感性 & 单输入变化对输出的牵动程度；局部偏导或全局方差贡献 \\
+外推 & 在校准验证覆盖范围之外使用模型，输出不按区间口径陈述 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 模型与原型之间是什么关系？
+        \textbf{要点}：表示关系，不是复制关系；映射覆盖选定特征。
+  \item 保真度为什么必须按用途判定？
+        \textbf{要点}：比较标准由用途给出，脱离用途不可判定。
+  \item 状态量与可观测量有何区别？
+        \textbf{要点}：内部情况 vs 测量记录；后者带噪声与口径偏差。
+  \item 解析模型与数值模型的分工是什么？
+        \textbf{要点}：闭式关系与方向判断 / 复杂结构与耦合过程。
+  \item 似然与概率的方向差别是什么？
+        \textbf{要点}：固定 $\theta$ 看数据 / 固定数据看 $\theta$。
+  \item 校准与验证分别处理什么？
+        \textbf{要点}：族内调参 / 族外查假设与适用域。
+  \item 不确定性分哪四类来源？
+        \textbf{要点}：参数、结构、观测、场景。
+  \item 过拟合的典型信号有哪些？
+        \textbf{要点}：留出误差回升、参数敏感、换样本结构改变。
+  \item 信息准则与交叉验证各偏向什么问题？
+        \textbf{要点}：模型族比较 / 预测表现估计。
+  \item 外推为什么不能按区间口径陈述结论？
+        \textbf{要点}：区间外模型结构是否延续无数据支撑。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 样本均值 52.3、标准差 8.6、$n=30$，均值标准误约多少？
+        \textbf{要点}：$8.6/\sqrt{30}\approx1.57$。
+  \item 同上，95\% 均值区间约多少？
+        \textbf{要点}：$52.3\pm1.96\times1.57\approx[49.2,55.4]$。
+  \item 比例 $p=0.5$、$N=100$，样本比例标准误约多少？
+        \textbf{要点}：$\sqrt{0.25/100}=0.05$。
+  \item $N$ 从 100 增至 10000，Monte Carlo 误差下降到原来的几分之几？
+        \textbf{要点}：$1/\sqrt{100}=1/10$。
+  \item 一维随机游走 $N=100$ 步，终点方差约多少？
+        \textbf{要点}：方差 $=N=100$，标准差 10。
+  \item 模型 $Y=aX^b$，$b$ 浮动 0.1、$X=10$，输出相对变化约多少？
+        \textbf{要点}：$0.1\ln10\approx0.23$，约 23\%。
+  \item AIC 中参数个数 $k=5$，似然项 $-2\ln L=120$，AIC 为多少？
+        \textbf{要点}：$2\times5+120=130$。
+  \item BIC 中 $k=5$、$n=100$、$-2\ln L=120$，BIC 为多少？
+        \textbf{要点}：$5\ln100+120\approx143.0$。
+  \item 线性模型局部传播：单输入方差 $v$、偏导 $s$，输出方差约多少？
+        \textbf{要点}：$s^2v$。
+  \item 训练 MSE 0.08、留出 MSE 0.21，退步幅度约多少（留出/训练）？
+        \textbf{要点}：$0.21/0.08\approx2.6$ 倍。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 写出预测误差的偏差--方差--噪声分解，并说明两项随复杂度的走向。
+        \textbf{要点}：偏差$^2$下降、方差上升、噪声不可约。
+  \item 由 $d=z\sqrt{p(1-p)/N}$ 说明比例估计误差为何按 $1/\sqrt N$ 下降。
+        \textbf{要点}：标准误含 $1/\sqrt N$，反解样本量。
+  \item 说明协方差项在不确定性传播公式中何时不可省略。
+        \textbf{要点}：输入参数相关时，交叉项贡献非零。
+  \item 论证留出集参与调参会污染评估口径。
+        \textbf{要点}：评估数据被模型见过，退步程度被掩盖。
+  \item 说明参数不可识别为何不能靠增大样本解决。
+        \textbf{要点}：结构等价使参数无法分开，样本只摊薄模糊。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termO}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+原型 & prototype & 被研究的真实对象、过程或系统 \\
+模型 & model & 为某个目的构造的可操作替代物 \\
+表示 & representation & 从原型挑出特征映到模型对象的方式 \\
+映射 & mapping & 原型特征到模型对象的对应规则 \\
+保真度 & fidelity & 模型在目标用途上复现原型行为的程度 \\
+尺度 & scale & 时间、空间与聚合层级的选择粒度 \\
+状态量 & state variable & 描述系统内部情况的变量 \\
+可观测量 & observable & 可被测量记录的量 \\
+边界 & boundary & 模型截断位置与外部条件分界 \\
+简化 & simplification & 按依据忽略选定特征之外的内容 \\
+解析模型 & analytical model & 方程有闭式解或可推理解结构的模型 \\
+数值模型 & numerical model & 离散结构上递推或迭代求解的模型 \\
+统计模型 & statistical model & 带参数分布族的假设式数据生成表示 \\
+参数 & parameter & 分布族或模型中待确定的量 \\
+似然 & likelihood & 给定观测下参数的支持程度 \\
+仿真 & simulation & 在模型内部递推运行并记录输出轨迹 \\
+蒙特卡洛 & Monte Carlo & 用随机采样代替解析积分的估计方法 \\
+校准 & calibration & 用观测调整参数使输出贴近观测 \\
+验证 & validation & 检查模型在何条件下与原型相符 \\
+过拟合 & overfitting & 把训练噪声与样本细节学进参数的现象 \\
+\end{longtable}}

@@ -1,0 +1,100 @@
+\chapter{同步与并发}
+\markboth{第 3 章\quad 同步与并发}{第 3 章\quad 同步与并发}
+
+并发的问题不是“同时跑”，是“同时改同一块数据”。这一章讲四个工具：
+原子指令、锁、信号量、条件变量，以及它们共同的敌人——死锁。
+
+\section{竞态与临界区}
+
+两个线程各执行 $\text{count}\leftarrow\text{count}+1$，实际是“读—改—写”三步。
+交错执行导致丢失更新：
+
+\begin{equation}
+\text{期望}\ 2,\quad \text{实际}\ 1 .
+\end{equation}
+
+临界区：一段“同一时刻只能一个线程进”的代码。\textbf{所有同步工具都在做一件事：
+让临界区互斥}。
+
+\section{原子指令与锁}
+
+CAS（compare-and-swap）：
+
+\begin{equation}
+\mathrm{CAS}(p,\ \text{old},\ \text{new}):\ \text{若}\ *p=\text{old}\ \text{则}\ *p\leftarrow\text{new},\ \text{返回成功}.
+\end{equation}
+
+自旋锁：循环 CAS。适合短临界区；长临界区浪费 CPU。
+互斥锁（mutex）：拿不到就睡，唤醒有开销。
+
+\textbf{选择标准}：临界区 $<$ 一次上下文切换（约 2 $\mu$s）用自旋，否则用睡眠锁。
+
+\section{信号量与条件变量}
+
+信号量：计数器 + 等待队列。$P$ 减一（可能阻塞），$V$ 加一（唤醒）。
+
+\begin{equation}
+P(S):\ S\leftarrow S-1;\ \text{若}\ S<0\ \text{阻塞};\qquad
+V(S):\ S\leftarrow S+1;\ \text{若}\ S\le0\ \text{唤醒}.
+\end{equation}
+
+条件变量：等“某个条件成立”，必须配一把锁（避免丢失唤醒）。
+
+\textbf{生产者—消费者}是标准练习：一个信号量管“空位”，一个管“满位”。
+
+\section{死锁}
+
+四个必要条件：互斥、持有并等待、不可抢占、循环等待。
+
+\begin{equation}
+\text{死锁}\iff \text{四条件同时成立}.
+\end{equation}
+
+四种对策：预防（破坏一个条件）、避免（银行家算法）、检测（等待图找环）、恢复（杀进程）。
+\textbf{工程上最常用的是“预防 + 超时”}，不是银行家算法——后者要预知最大需求。
+
+\section{算例：丢失更新的数字}
+
+两个线程各加 100 万次，期望 200 万。无锁时实测常是 120--160 万，
+丢失率 20--40\%。\textbf{这不是“偶尔错”，是“大概率错”}——并发 bug 的可怕之处。
+
+\section{深入：无锁与内存序}
+
+无锁队列用 CAS + 内存屏障。代价：
+\begin{enumerate}
+  \item \textbf{ABA 问题}：值回到原样，CAS 误判成功；
+  \item \textbf{内存序}：弱内存模型下，读写可能重排，要靠 fence/acquire-release；
+  \item \textbf{调试难}：出错概率随负载变化，复现困难。
+\end{enumerate}
+
+\textbf{无锁不是“更快的锁”，是“把等待换成重试”}。高竞争下，重试成本可能超过锁。
+
+\begin{keypoint}
+\kp{同步的三层}原子指令（硬件）、锁/信号量（OS）、无锁结构（库）。
+\textbf{越往上越通用，越往下越快}；选哪层，取决于临界区长度与竞争强度。
+\end{keypoint}
+
+\section{三个常见误解}
+\noindent\textbf{一、“锁越多越安全”。}锁粒度太细，开销与死锁风险都上升；
+正确做法是“先缩小共享，再谈锁”。
+
+\noindent\textbf{二、“volatile 能替代锁”。}它只保证“不被优化掉”，
+不保证原子性与顺序，\textbf{不是同步原语}。
+
+\noindent\textbf{三、“死锁是小概率事件”。}并发一高，概率按组合数涨；
+\textbf{“偶发”往往只是“还没压到那个量”}。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item CAS 在竞争激烈时为什么可能“越重试越慢”？
+        提示：失败重试消耗总线，缓存行在核间来回弹。
+  \item 自旋锁适合多长的临界区？2 $\mu$s 的分界怎么来的？
+        提示：短于两次上下文切换的成本，就自旋划算。
+  \item 死锁四条件中，破坏“持有等待”的两种常见做法是什么？
+        提示：一次性申请全部资源；申请不到就释放已持有。
+  \item 信号量初值为 0 表示什么？举一个“等待事件”的例子。
+        提示：等待“某件事已发生”，如生产者已放入数据。
+  \item 优先级反转如何发生？两种解法各是什么？
+        提示：低优先级持锁、中优先级插队；优先级继承、优先级天花板。
+\end{enumerate}
+

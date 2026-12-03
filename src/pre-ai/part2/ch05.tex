@@ -1,0 +1,75 @@
+\chapter{1980--1987：第二次繁荣与寒冬}
+\markboth{第 5 章\quad 1980--1987：第二次繁荣与寒冬}{第 5 章\quad 1980--1987：第二次繁荣与寒冬}
+
+这一轮繁荣靠“专家系统能赚钱”，崩塌也因为它“太贵”。
+中间夹着两件改变后来几十年的事：反向传播（1986）与日本第五代机（1982）。
+
+\section{XCON 与商业化}
+
+1980 年 DEC 部署 XCON（配置 VAX 订单），规则约 2500 条。
+据 DEC 公布，每年节省数千万美元。\textbf{这是 AI 第一次证明“能回本”}。
+
+代价：维护 2500 条规则要一个团队；每次产品改型，规则要重写。
+\textbf{“知识工程”从技术问题变成人力问题}。
+
+\section{反向传播 1986}
+
+Rumelhart、Hinton、Williams 在《Nature》给出多层网络的梯度算法（第 5 章已讲）。
+它解决了 1969 年的死结：\textbf{多层不能训}。
+
+\begin{equation}
+\text{XOR 两层解}:\ h_1=\mathrm{OR}(x_1,x_2),\ h_2=\mathrm{AND}(x_1,x_2),\ y=\mathrm{AND}(h_1,\neg h_2).
+\end{equation}
+
+\textbf{一个两层网络就能算 XOR}——理论上的“不可能”被结构打破。
+
+\section{第五代机 1982}
+
+日本通产省启动 ICOT 计划，十年、预算约 500 亿日元，目标：并行逻辑推理机 + Prolog。
+1992 年结束，\textbf{未达到“第五代”目标}，但培养了人才、推动了并行计算研究。
+
+\textbf{它的教训}：把“AI”押在单一技术上（逻辑编程），风险极高。
+
+\section{1987 寒冬}
+
+三件事同时发生：
+\begin{enumerate}
+  \item \textbf{LISP 机市场崩盘}：Symbolics、LMI 等专用机被工作站取代；
+  \item \textbf{专家系统维护成本失控}：企业发现“改规则比重新雇人贵”；
+  \item \textbf{第五代机未达预期}：经费方失去耐心。
+\end{enumerate}
+
+\textbf{这次寒冬比第一次短，但更“商业化”}：不是学术争论，是账算不过来。
+
+\section{算例：XOR 的两层网络}
+
+$x=(1,0)$：$h_1=\mathrm{OR}(1,0)=1$，$h_2=\mathrm{AND}(1,0)=0$，$y=\mathrm{AND}(1,\neg0)=1$。
+$x=(1,1)$：$h_1=1$，$h_2=1$，$y=\mathrm{AND}(1,0)=0$。
+四组输入全对。\textbf{两个阈值单元 + 一个与门，解决"线性不可分"}。
+
+\section{深入：1986 的 BP 为什么没立刻救活连接主义}
+
+三个原因：
+\begin{itemize}
+  \item \textbf{算力}：1980 年代末，训练一个多层网络要几天，数据只有几千条；
+  \item \textbf{数据}：没有大规模标注集，网络容量用不上；
+  \item \textbf{竞争}：SVM（1995）在同样数据上更稳、更有理论保证。
+\end{itemize}
+
+\textbf{BP 是对的，但“对的算法”要等“对的规模”}。这一等是二十年（第 8 章）。
+
+\begin{keypoint}
+\kp{第二次繁荣的结构}专家系统赚钱 → 资本进入 → 维护成本暴露 → 崩盘。
+\textbf{中间埋下的种子}（BP、并行计算）在二十年后发芽。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、BP 的发表}。1986 年《Nature》第 323 卷，Rumelhart、Hinton、Williams
+的论文只有几页；同年 PDP 书系统给出推导。\textbf{同一个算法，两处发表，两种读者}。
+
+\noindent\textbf{二、第五代机的预算}。1982--1992，约 500 亿日元，目标是并行推理机。
+\textbf{它失败了，但培养了日本一代并行计算人才}。
+
+\noindent\textbf{三、1987 的崩盘}。LISP 机公司（Symbolics 等）在 1987--1988 年裁员、
+被工作站替代。\textbf{专用硬件输给通用硬件，是这一轮寒冬的技术底色}。
+

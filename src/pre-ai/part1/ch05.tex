@@ -1,0 +1,89 @@
+\chapter{神经网络：反向传播与训练}
+\markboth{第 5 章\quad 神经网络：反向传播与训练}{第 5 章\quad 神经网络：反向传播与训练}
+
+1986 年的反向传播不是“新算法”，是“链式法则 + 计算图”。它让“多层”从理论变成可训练，
+也让“特征工程”第一次可以被“学表示”替代。
+
+\section{MLP 与万能逼近}
+
+\begin{equation}
+h=\sigma(W_1x+b_1),\qquad \hat y=W_2h+b_2 .
+\end{equation}
+
+万能逼近：单隐层、足够宽、非线性激活，可以逼近任意连续函数（紧集上）。
+\textbf{“能逼近”不等于“能学到”}：宽度可能指数大，优化可能失败。
+
+\section{反向传播}
+
+计算图上前向存激活，反向传梯度：
+
+\begin{equation}
+\frac{\partial L}{\partial W_1}=\frac{\partial L}{\partial h}\frac{\partial h}{\partial z_1}x^\top,\qquad
+\frac{\partial L}{\partial h}=W_2^\top\frac{\partial L}{\partial\hat y}.
+\end{equation}
+
+复杂度：前向 $O(\text{参数量})$，反向约两倍。\textbf{它把梯度的代价从“每参数一次前向”降到“一次反向”}。
+
+\section{激活与初始化}
+
+\begin{itemize}
+  \item Sigmoid：饱和区梯度 $\to0$，深网梯度消失；
+  \item ReLU：$ \max(0,z)$，正区梯度 1，缓解消失；
+  \item GELU/SiLU：平滑版，2017 年后主流。
+\end{itemize}
+
+初始化要保方差：Xavier 用 $1/\sqrt{n_{\text{in}}}$，He 用 $2/\sqrt{n_{\text{in}}}$（配 ReLU）。
+\textbf{初始化错，深网直接不收敛}——这不是调参细节，是必要条件。
+
+\section{归一化与正则}
+
+BatchNorm：对每个 mini-batch 的每个通道标准化，再学 $\gamma,\beta$。
+副作用：训练与推理行为不同（用滑动均值）。
+
+\begin{equation}
+\hat x=\frac{x-\mu_B}{\sqrt{\sigma_B^2+\epsilon}},\qquad y=\gamma\hat x+\beta .
+\end{equation}
+
+Dropout、weight decay、数据增强是另外三个常用正则。
+
+\section{算例：两层网络的手算梯度}
+
+$x=1$，$W_1=2$，$b_1=0$，ReLU，$W_2=3$，$b_2=0$，目标 $y=1$，平方损失。
+
+前向：$z_1=2$，$h=2$，$\hat y=6$，$L=\tfrac12(6-1)^2=12.5$。
+反向：$\partial L/\partial\hat y=5$；$\partial L/\partial W_2=5\times2=10$；
+$\partial L/\partial h=5\times3=15$；ReLU 正区导 1，$\partial L/\partial W_1=15\times1=15$。
+
+\textbf{一步梯度下降}（$\eta=0.01$）：$W_2\to2.9$，$W_1\to1.85$，损失降到约 10.9。
+
+\section{深入：为什么深比宽好}
+
+三个理由：
+\begin{enumerate}
+  \item \textbf{复合}：$k$ 层、每层 $w$ 宽，可表示 $w^k$ 种组合；单层要 $w^k$ 宽；
+  \item \textbf{参数效率}：深网的参数量常远小于达到同精度的浅网；
+  \item \textbf{特征层次}：低层边缘、中层部件、高层物体——与视觉世界的结构匹配。
+\end{enumerate}
+
+\textbf{代价是优化更难}：梯度消失、退化、训练不稳定。ResNet 的残差连接（2015）
+就是为“深”买的保险：$y=x+F(x)$，梯度可直通。
+
+\begin{keypoint}
+\kp{反向传播的三件套}计算图（存什么）、链式法则（怎么传）、初始化/归一化（能不能传得动）。
+三件缺一件，深网就训不起来。
+\end{keypoint}
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 手算：$W_1=1,b_1=0$，ReLU，$W_2=2$，$x=2$，$y=1$，平方损失。求 $\partial L/\partial W_2$。
+        提示：$\hat y=4$，$d=3$，梯度 $3\times2=6$。
+  \item 为什么 ReLU 比 sigmoid 更适合深网？
+        提示：正区导数恒 1，不饱和。
+  \item Xavier 初始化：$n_{\text{in}}=100$，标准差取多少？
+        提示：$1/\sqrt{100}=0.1$。
+  \item BatchNorm 训练与推理的差别在哪？
+        提示：训练用批统计，推理用滑动均值。
+  \item $784\to256\to10$ 全连接网络参数量（含偏置）？
+        提示：$784\cdot256+256+256\cdot10+10\approx203$k。
+\end{enumerate}
+

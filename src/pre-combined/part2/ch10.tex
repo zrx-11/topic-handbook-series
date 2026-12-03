@@ -1,0 +1,168 @@
+\chapter{工程侧：硬件如何反向塑造架构}
+\markboth{第 10 章\quad 工程侧：硬件如何反向塑造架构}{第 10 章\quad 工程侧：硬件如何反向塑造架构}
+
+前八章讲的是“谁提出了什么”。这一章换一个视角：\textbf{为什么只能是这些方案}。
+Transformer 的演化不是纯粹的思想史，它同时是一部硬件约束史。
+很多看起来“优雅”的设计，背后是一条算不过来的账；很多看起来“笨”的选择，
+背后是某张卡的带宽。
+
+\section{三个物理约束}
+
+所有架构决策最终都落在三个量上：
+
+\begin{enumerate}
+  \item \term{算力}（FLOPS）。决定训练要多久、prefill 有多快。
+  \item \term{显存带宽}（bytes/s）。决定 decode 有多快。
+  \item \term{显存容量}（GB）。决定模型能多大、上下文能多长、并发能多少。
+\end{enumerate}
+
+三者的关系可以用一个数刻画：\term{算术强度}（arithmetic intensity），
+即每搬运一个字节能做多少次浮点运算。
+
+\begin{equation}
+I=\frac{\text{FLOPs}}{\text{bytes moved}}
+\end{equation}
+
+硬件的“拐点”是峰值算力除以峰值带宽。以 H100 SXM 为例：
+
+\begin{equation}
+I_{\text{ridge}}=\frac{989\ \text{TFLOPS}}{3.35\ \text{TB/s}}\approx 295\ \text{FLOP/byte}
+\end{equation}
+
+算术强度高于 295，任务是算力受限；低于 295，任务是带宽受限。
+\textbf{这个数决定了所有优化该往哪个方向做。}
+
+\section{训练侧：并行策略写进了模型形状}
+
+并行不是训练时才考虑的事，它反过来规定了模型能长成什么样。
+
+\subsection{张量并行要求维度可整除}
+
+TP 把一层的矩阵按列或按行切开，切多少份就要能被多少整除。
+这解释了一批“看起来奇怪”的常数：
+
+\begin{itemize}
+  \item 头数几乎总是 8 的倍数（TP=8 时每个卡分到整数个头）；
+  \item $d_{model}$ 总是 128 的倍数（头维 × 头数，且要能被 TP 整除）；
+  \item 词表大小常取 32000、128256 这类数（嵌入矩阵也要能被切开）。
+\end{itemize}
+
+\subsection{流水并行要求层数可分段}
+
+PP 把层按段分到不同卡上。61 层的 DeepSeek-V3 分成 8 段时并不均匀，
+实际实现用的是“不均匀切分 + 虚拟流水”，把第一段和最后一段做薄
+（因为它们分别承担嵌入和输出）。层数为什么常是 32、48、61、80 这种数，
+背后是“能被段数整除”或“能凑成均匀切分”的工程考虑。
+
+\subsection{一个反例：为什么不是越深越好}
+
+深度增加会让 PP 的气泡比例上升（气泡约 $(p-1)/m$），
+同时反向传播的激活显存线性增长。所以在固定算力下，
+“加宽”通常比“加深”更容易训练——这解释了 2020 年之后
+宽度 4096、8192 的模型比 100 层的模型更常见。
+
+\section{推理侧：decode 是带宽问题}
+
+这是全书最该记住的一条工程事实。
+
+\subsection{算术强度的算法}
+
+decode 每生成一个 token，要把全部权重读一遍，做两次浮点运算（一次乘一次加）：
+
+\begin{equation}
+I_{\text{decode}}=\frac{2N}{2N}=1\ \text{FLOP/byte}
+\end{equation}
+
+离 295 差了将近 300 倍。也就是说，decode 时 GPU 的算力单元有 99\% 以上在等数据。
+瓶颈不是“算得慢”，是“搬得慢”。
+
+\begin{equation}
+\text{decode 吞吐上限}\approx\frac{\text{HBM 带宽}}{\text{模型字节数}}
+\end{equation}
+
+7B 模型用 bf16 是 14GB，H100 上理论上限约 239 token/s。
+实测通常在 100--150，差距来自 kernel 效率与 KV cache 读写。
+
+\subsection{batch 能救多少}
+
+批处理让同一份权重服务多个请求，算术强度变成
+
+\begin{equation}
+I_{\text{decode}}(B)=\frac{2BN}{2N}=B\ \text{FLOP/byte}
+\end{equation}
+
+$B=32$ 时是 32，仍远低于 295。所以\textbf{decode 在常规 batch 下永远是带宽受限}。
+这也解释了为什么“更省的算子”在 decode 上收益有限：
+FlashAttention 省的是 $O(n^2)$ 的中间矩阵读写，而 decode 的 $n=1$，本来就没有那个矩阵。
+
+\subsection{MoE 在 decode 上的特殊位置}
+
+MoE 每 token 只读激活的那部分专家，所以 decode 的带宽消耗按\textbf{激活参数}算：
+
+\begin{equation}
+\text{吞吐}\propto\frac{\text{带宽}}{2N_{\text{active}}}\quad\text{而不是}\ \frac{\text{带宽}}{2N_{\text{total}}}
+\end{equation}
+
+DeepSeek-V3 的 671B 总参数、37B 激活，decode 时按 37B 付带宽的钱，
+但显存里要装下全部 671B。\textbf{MoE 用显存容量换带宽}——这是它在推理侧真正的经济学。
+
+\section{KV cache 决定并发}
+
+显存里除了权重，还要放 KV cache。它能支持的并发数是
+
+\begin{equation}
+\text{并发}\approx\frac{\text{显存余量}}{\text{每 token KV}\times\text{上下文长度}}
+\end{equation}
+
+代入具体数：LLaMA-2 70B 规模的 MHA，每 token 2.6MB，8K 上下文就是 21GB——
+一张 80GB 卡放完权重（140GB，需要多卡）之后，几乎剩不下什么给并发。
+换成 GQA(8 组) 降到 0.33MB，同样 8K 只需要 2.7GB，并发数涨 8 倍。
+
+\begin{keypoint}
+\kp{这条链的因果方向}不是“先有 GQA，再发现它省显存”，
+而是“并发上不去，倒推出必须压缩 KV”。
+MQA/GQA/MLA 三个方案在四年内接连出现，驱动力都来自同一个除法。
+\end{keypoint}
+
+\section{把前面所有选择放进一张表}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{主要架构改动各自省的是哪一笔账}
+\label{tab:engineering}
+\begin{tabular}{@{}p{3.0cm}p{3.9cm}p{4.4cm}p{3.4cm}@{}}
+\toprule
+\theadrow
+\textbf{改动} & \textbf{省什么} & \textbf{代价} & \textbf{何时划算}\\
+\midrule
+GQA & KV 显存与带宽（$h/G$ 倍） & 表达力略降 & 长上下文、高并发\\
+MLA & KV 显存（约 1/57） & 实现复杂、低秩损失 & 极致长上下文\\
+MoE & decode 带宽、训练 FLOPs & 显存容量、路由不稳 & 大模型、多机部署\\
+线性层 & decode 显存与长序列计算 & 精确检索能力 & 长序列、流式场景\\
+FlashAttention & HBM 读写（非 FLOPs） & 重算约 +30\% 算力 & 训练与 prefill\\
+稀疏注意力 & $O(n^2)$ 项 & 访存不规则、精度 & 只在中长序列有效\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{warnbox}
+\kp{一条判断法则}看一个新架构，先问它省的是\emph{算力}、\emph{带宽}还是\emph{容量}。
+如果它宣称“更快”但只省了 FLOPs，而目标场景是 decode，那它大概率不会更快。
+2020 年那一批稀疏注意力方案集体失败，根因就在这里：
+它们省的是算力，而当时的瓶颈是带宽。
+\end{warnbox}
+
+\section{工程约束的边界在哪}
+
+这一章容易滑向“一切都是工程决定”的结论，这不准确。工程约束划定的是\emph{可行域}，
+不是\emph{唯一解}。同一个预算下，仍然有完全不同的架构选择：
+
+\begin{itemize}
+  \item 把预算给宽度还是给深度；
+  \item 用 3:1 的混合还是 7:1；
+  \item 把参数放在 FFN 还是放在嵌入。
+\end{itemize}
+
+这些选择之间没有硬件能替你决定，只能靠实验。所以更准确的说法是：
+\textbf{硬件决定了哪些方案不可能，实验决定了剩下那些里哪个最好}。
+九年的历史，是这两股力量交替主导的历史。

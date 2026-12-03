@@ -1,0 +1,81 @@
+\chapter{1931--1936：不完备与不可计算}
+\markboth{第 6 章\quad 1931--1936：不完备与不可计算}{第 6 章\quad 1931--1936：不完备与不可计算}
+
+这五年是数学史上最密集的“坏消息”：Gödel 说不完备，Turing 说不可判定。
+两条定理合起来，把希尔伯特纲领的四条目标打掉三条。
+
+\section{Gödel 第一不完备定理}
+
+任何包含算术、一致、可有效公理化的形式系统 $F$，都存在命题 $G_F$ 使
+
+\begin{equation}
+F\nvdash G_F\quad\text{且}\quad F\nvdash\neg G_F .
+\end{equation}
+
+$G_F$ 的直观意思是“$G_F$ 在本系统中不可证”。构造三步：
+
+\begin{enumerate}
+  \item \textbf{编码}：把公式、证明编成自然数（Gödel 数）；
+  \item \textbf{自指}：构造句子“我不可证”，用对角线实现；
+  \item \textbf{分析}：若可证则系统不一致；若不可证则它真——所以真但不可证。
+\end{enumerate}
+
+\textbf{关键不是“有些命题不知道真假”，是“真但不可证”}。
+
+\section{Gödel 第二不完备定理}
+
+\begin{equation}
+F\ \text{一致}\Rightarrow F\nvdash \operatorname{Con}(F).
+\end{equation}
+
+“$F$ 一致”这句话本身可以编码成算术命题 $\operatorname{Con}(F)$，
+但它不能在 $F$ 内被证明。\textbf{系统不能给自己担保}——这直接否定了 Hilbert 纲领第 2 条。
+
+\section{Turing 1936：不可计算}
+
+Turing 把“可计算”定义成图灵机可计算，然后证停机问题不可判定（第 8 章）。
+与 Gödel 的路线不同：
+
+\begin{itemize}
+  \item Gödel 走\textbf{语法}：编码、自指、不可证；
+  \item Turing 走\textbf{机器}：纸带、状态、不停机。
+\end{itemize}
+
+两条路后来被证明等价（Church--Turing 论题）：\textbf{不可证与不可计算是同一件事的两面}。
+
+\section{算例：Gödel 句子的构造思路}
+
+设 $\operatorname{Prf}(p,x)$ 表示“$p$ 是公式 $x$ 的证明编码”。定义
+
+\begin{equation}
+G\equiv\neg\exists p\ \operatorname{Prf}(p,\ulcorner G\urcorner).
+\end{equation}
+
+$G$ 说的是“不存在我的证明”。若 $F\vdash G$，则存在证明 $p$，于是 $G$ 假，
+系统推出矛盾；若 $F$ 一致，则 $G$ 不可证。而 $G$ 在标准模型里为真。$\square$
+
+\textbf{自指不是文字游戏}：$\ulcorner G\urcorner$ 是 $G$ 的编码，$G$ 通过编码“谈论自己”。
+
+\section{深入：这对数学实践意味着什么}
+
+三条实际影响：
+
+\begin{enumerate}
+  \item \textbf{没有“万能判定程序”}：不能写一个程序判定所有数学命题；
+  \item \textbf{一致性是假设}：ZFC 一致无法在 ZFC 内证，只能靠更强系统或经验；
+  \item \textbf{“真”与“可证”分离}：语义上的真，不等于语法上的可证。
+\end{enumerate}
+
+但日常数学几乎不受影响：具体定理照样证，只是“数学能自我担保”这个幻想破了。
+\textbf{Gödel 之后，数学从“绝对可靠”变成“有条件可靠”}。
+
+\section{史料注：三处细节}
+\noindent\textbf{一、论文规模}。Gödel 1931 年那篇《论〈数学原理〉及相关系统的形式不可判定命题》，
+正文约 25 页。\textbf{它终结了一个纲领，只用了二十五页}。
+
+\noindent\textbf{二、Turing 的标题}。1936 年《论可计算数及其在判定问题上的应用》，
+先定义“可计算”，再证“不可判定”。\textbf{顺序很重要：先有机器，才有不可判定}。
+
+\noindent\textbf{三、两人未见面}。Gödel 与 Turing 在普林斯顿有过短暂交集（1930s 末），
+但两人的工作路径独立。\textbf{“不可证”与“不可算”后来被证明等价}，是事后才看清的。
+

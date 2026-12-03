@@ -1,0 +1,88 @@
+\chapter{数系：从自然数到复数}
+\markboth{第 2 章\quad 数系：从自然数到复数}{第 2 章\quad 数系：从自然数到复数}
+
+数不是“天经地义”的，每一个数系都是\textbf{构造}出来的：从公理出发，用等价类或分割，
+把上一个数系嵌进去。这一章讲四步构造，每一步都解决一个“上一个数系不够用”的问题。
+
+\section{自然数：Peano 公理}
+
+\begin{enumerate}
+  \item $0\in\N$；
+  \item 每个 $n$ 有后继 $S(n)\in\N$；
+  \item $S$ 是单射，且 $S(n)\ne0$；
+  \item 归纳公理：若 $0\in A$ 且 $n\in A\Rightarrow S(n)\in A$，则 $A=\N$。
+\end{enumerate}
+
+加法与乘法由递归定义。\textbf{归纳公理不是“显然”，它是自然数区别于其他链的本质}——
+少了它，就可能有“0 之后还有别的链”的模型。
+
+\section{整数与有理数：等价类}
+
+整数是有序对 $(a,b)$ 的等价类：
+
+\begin{equation}
+(a,b)\sim(c,d)\iff a+d=b+c .
+\end{equation}
+
+有理数是 $(p,q)$（$q\ne0$）的等价类：
+
+\begin{equation}
+(p,q)\sim(r,s)\iff ps=qr .
+\end{equation}
+
+\textbf{同一个“数”是一堆表示法的集合}。这不是抽象废话：它解释了为什么 $1/2=2/4$ 是定义，不是巧合。
+
+\section{实数：两种构造}
+
+\begin{itemize}
+  \item \textbf{Dedekind 分割}：实数是有理数集的一个“下闭、非空、不最大”的子集。
+        $\sqrt2$ 对应 $\{q\in\Q:\ q<0\ \text{或}\ q^2<2\}$。
+  \item \textbf{Cauchy 序列}：实数是有理 Cauchy 序列的等价类，$(x_n)\sim(y_n)$ 当 $|x_n-y_n|\to0$。
+\end{itemize}
+
+两种构造给出同一个完备域 $\R$：有序、完备（每个非空有上界的子集有上确界）。
+\textbf{完备性是实数区别于有理数的唯一关键}——第 3 章的定理几乎都靠它。
+
+\section{复数：代数闭包}
+
+$\C=\R[i]/(i^2+1)$，或写成有序对 $(a,b)$ 带乘法 $(a,b)(c,d)=(ac-bd,ad+bc)$。
+代数基本定理：
+
+\begin{equation}
+\text{每个次数}\ \ge1\ \text{的复系数多项式都有根}.
+\end{equation}
+
+所以 $\C$ 是代数闭域，$\R$ 不是（$x^2+1$ 无实根）。\textbf{“够用”的标准从“有序”换成了“闭包”}。
+
+\section{算例：$0.999\ldots=1$}
+
+三种证明，一种比一种干净：
+
+\begin{enumerate}
+  \item 设 $x=0.999\ldots$，$10x=9.999\ldots$，相减 $9x=9$，所以 $x=1$；
+  \item 等比级数 $\sum_{k\ge1}9/10^k=9\cdot\frac{1/10}{1-1/10}=1$；
+  \item 实数没有“相邻两点”，若 $0.999\ldots<1$，两者之间必有有理数，但找不到。
+\end{enumerate}
+
+第三种是\textbf{结构证明}：它不依赖运算，直接用了实数的稠密性。三种都成立，
+但只有第三种说明“为什么在实数系里必须相等”。
+
+\begin{keypoint}
+\kp{构造的顺序}$\N\to\Z\to\Q\to\R\to\C$，每一步都在补上一个数系缺的性质：
+减法封闭、除法封闭、完备、代数闭。\textbf{数系史就是“缺什么补什么”的历史}。
+\end{keypoint}
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 用 Peano 公理证明 $2+2=4$。
+        提示：$2=S(S(0))$，加法递归定义 $a+0=a$、$a+S(b)=S(a+b)$。
+  \item 证明 $\sqrt2$ 的 Dedekind 分割没有最大元。
+        提示：若 $q<\!\!\sqrt2$，取有理数 $r$ 使 $q<r<\!\!\sqrt2$（有理数稠密）。
+  \item 验证复数乘法的结合律，用 $(a,b)$ 表示。
+        提示：展开两边，比较实部与虚部。
+  \item 用级数证明 $0.333\ldots=1/3$。
+        提示：$\sum_{k\ge1}3/10^k=3\cdot\frac{1/10}{1-1/10}$。
+  \item 证明任意两个有理数之间有有理数。
+        提示：取算术平均 $(a+b)/2$，验证它既在中间又有理。
+\end{enumerate}
+

@@ -1,0 +1,101 @@
+\chapter{同调群与链复形}
+\markboth{第 7 章\quad 同调群与链复形}{第 7 章\quad 同调群与链复形}
+
+基本群抓“圈”，但只抓一维的圈，且不可交换、难算。同调把这件事改成
+线性代数：链群、边界同态、闭链模边缘链，得到各维同调群。这一章整理
+单纯复形口径下的构造与 Betti 数。代价写清：同调算得出、可由矩阵秩
+计算，但它区分不了同伦型；两个同伦型不同的空间可以有相同同调群。
+
+\section{单纯复形与链群}
+
+\term{单纯复形} $K$ 是顶点、边、三角形、四面体等单形按面关系拼合的
+有限组合结构。$n$ 维链群 $C_n(K)$ 是 $n$ 维单形整系数（或 $\Z/2$
+系数）的形式线性组合，元素称为 $n$-链。
+
+\begin{equation}
+C_n(K)=\left\{\sum_i a_i\sigma_i:\ a_i\in\Z,\ \sigma_i\ n\text{-单形}\right\}.
+\end{equation}
+
+链群是自由阿贝尔群；系数环写清后，秩与可计算性才有口径。
+
+\section{边界同态与闭链、边缘链}
+
+\term{边界同态} $\partial_n:C_n\to C_{n-1}$ 取单形的定向面并带符号，
+满足 $\partial_{n-1}\partial_n=0$。$n$-链 $c$ 为\term{闭链}，若
+$\partial_n c=0$；为\term{边缘链}，若存在 $d$ 使 $c=\partial_{n+1}d$。
+
+\begin{equation}
+Z_n=\ker\partial_n,\qquad B_n=\operatorname{im}\partial_{n+1},
+\qquad B_n\subseteq Z_n\ (\partial^2=0).
+\end{equation}
+
+$\partial^2=0$ 保证边缘链都是闭链，商 $Z_n/B_n$ 才有定义。
+
+\section{同调群与 Betti 数}
+
+第 $n$ 个\term{同调群} $H_n(K)=Z_n/B_n$，即闭链模掉边缘链。其秩
+$\beta_n=\operatorname{rank}H_n(K)$ 称为第 $n$ 个\term{Betti 数}，
+数的是“不能填成边缘的 $n$ 维洞”的个数。
+
+\begin{equation}
+H_n(K)=\ker\partial_n/\operatorname{im}\partial_{n+1},
+\qquad \beta_n=\operatorname{rank}H_n(K).
+\end{equation}
+
+有限单纯复形上，$H_n$ 可由边界矩阵的秩算出：
+$\beta_n=\operatorname{rank}C_n-\operatorname{rank}\partial_n
+-\operatorname{rank}\partial_{n+1}$（整系数下另有挠系数）。
+
+\begin{keypoint}
+\kp{一句话}同调群 = 闭链模边缘链；Betti 数是各维洞的个数，可用边界矩阵
+秩计算。\textbf{同调可算但比同伦型粗，区分不了同伦型差别。}
+\end{keypoint}
+
+\section{算例：圆盘、圆周与闭曲面的同调}
+
+圆盘 $D^2$ 可缩：$H_0\cong\Z$，$H_n=0$（$n\ge1$）。圆周 $S^1$：
+$H_0\cong\Z$，$H_1\cong\Z$，$\beta_1=1$。闭定向亏格 $g$ 曲面：
+$H_0\cong\Z$，$H_1\cong\Z^{2g}$，$H_2\cong\Z$，$\beta_1=2g$。
+
+\begin{equation}
+H_1(S^1)\cong\Z,\quad H_1(T^2)\cong\Z^2,\quad
+H_2(\text{定向闭曲面})\cong\Z.
+\end{equation}
+
+环面 $\beta_1=2$，亏格 $2$ 曲面 $\beta_1=4$。整系数下非定向曲面
+含 $\Z/2$ 挠系数；换 $\Z/2$ 系数后挠项消失，秩的口径要另写。
+
+\section{深入：同调区分不了同伦型}
+
+同调是阿贝尔化的不变量：它把基本群里不可交换的部分压成交换群。存在
+空间 $X,Y$ 使 $H_*(X)\cong H_*(Y)$ 但 $\pi_1$ 不同、因而不同伦型；
+经典样本是同调同构但基本群不同的两个有限复形。反过来，同伦等价必
+诱导同调同构。要更细的分类，需要基本群、上同调乘积或更高阶不变量。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“同调群相同就是同一个空间”。}同调只记录各维洞的
+秩与挠，压掉了群的非交换结构；同调同构不蕴含同胚，甚至不蕴含同伦等价。
+
+\noindent\textbf{二、“$\beta_n$ 数的是 $n$ 维单形个数”。}它数的是
+不能填掉的 $n$ 维闭链类；单形个数在链群秩里，与 Betti 数不是一回事。
+
+\noindent\textbf{三、“边界矩阵秩怎么算都一样”。}系数环改变结果：整
+系数有挠系数，$\Z/2$ 系数消去符号与挠；写 Betti 数前必须声明系数。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出 $H_n=Z_n/B_n$，并说明为什么 $B_n\subseteq Z_n$。
+        提示：$\partial^2=0$，边缘链再取边界为零。
+  \item 写出 Betti 数与边界矩阵秩的关系。
+        提示：$\beta_n=r(C_n)-r(\partial_n)-r(\partial_{n+1})$。
+  \item 圆周与环面的 $H_1$ 各是什么？$\beta_1$ 各是多少？
+        提示：$\Z$ 与 $\Z^2$；$1$ 与 $2$。
+  \item 为什么同调比基本群粗？
+        提示：同调把非交换群压成阿贝尔群，丢掉拼接顺序信息。
+  \item 整系数与 $\Z/2$ 系数同调的差别在哪一项上最明显？
+        提示：挠系数在 $\Z/2$ 系数下消失。
+\end{enumerate}
+
+\needspace{15\baselineskip}

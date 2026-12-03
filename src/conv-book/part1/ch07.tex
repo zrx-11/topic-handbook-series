@@ -1,0 +1,128 @@
+\chapter{边界与形状：padding、stride、dilation}
+\markboth{第 7 章\quad 边界与形状：padding、stride、dilation}{第 7 章\quad 边界与形状：padding、stride、dilation}
+
+卷积输出尺寸由输入尺寸、核尺寸与三个形状参数决定。这一章讲 padding（补边）、
+stride（步长）、dilation（空洞）各自改变什么，以及输出尺寸公式怎么用。代价先讲：
+边界补边是人为造出来的样本，补法不同，边缘结果就不同；形状参数省下的计算量，
+靠减小输出尺寸或扩大感受野换取。
+
+\section{边界与输出长度}
+
+一维全卷积：输入长 $n$、核长 $m$，不补边、步长 1，输出长
+
+\begin{equation}
+L_{\mathrm{full}}=n+m-1.
+\end{equation}
+
+工程常用\textbf{有效卷积}（valid）：只在核完全覆盖输入处计算，输出长 $n-m+1$；
+\textbf{同长卷积}（same）：补边使输出与输入等长。二维对应公式：
+
+\begin{equation}
+H_{\mathrm{out}}=\left\lfloor\frac{H_{\mathrm{in}}+2p-k}{s}\right\rfloor+1,
+\qquad
+W_{\mathrm{out}}=\left\lfloor\frac{W_{\mathrm{in}}+2p-k}{s}\right\rfloor+1,
+\end{equation}
+
+$p$ 为单侧补边点数，$k$ 核尺寸，$s$ 步长。
+
+\section{padding 的几种方式}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{常见补边方式}
+\label{tab:padding}
+\begin{tabular}{@{}p{3.2cm}p{5.0cm}p{4.6cm}@{}}
+\toprule
+\theadrow
+\textbf{方式} & \textbf{填什么} & \textbf{特点}\\
+\midrule
+零填充 & 边缘外补 0 & 简单；边缘出现亮度下降假象 \\
+常数填充 & 补指定常数 & 避免零边，常数仍属人为设定 \\
+复制边界 & 重复边缘样本 & 边缘平缓，常用图像场景 \\
+反射填充 & 按边界镜像反射 & 边缘连续性好，无陡变 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+补边方式影响的是边缘那一圈输出；图像四角最敏感。\textbf{没有一种补法是“真实
+样本”}，选择要按边缘先验，不能默认零填充。
+
+\section{stride 与下采样}
+
+步长 $s>1$ 时核每隔 $s$ 个位置滑一次，输出尺寸按公式收缩，计算量同步下降。
+stride 是带滤波的下采样：先卷积再跳点，等价于先低通再抽取，可减少混叠；
+直接跳点再卷积会把高频混叠带进结果。
+
+\section{dilation 与感受野扩张}
+
+\textbf{空洞卷积}（dilation）在核元素之间插入 $d-1$ 个空位：核名义尺寸 $k$，
+实际覆盖跨度
+
+\begin{equation}
+k_d=k+(k-1)(d-1).
+\end{equation}
+
+ dilation 不增加参数量与计算量，就把感受野撑大；代价是相邻样本被跳过，
+细粒度信息在空洞处流失。$d=1$ 即普通卷积。
+
+\begin{keypoint}
+\kp{一句话}输出尺寸由 $H_{\mathrm{in}},W_{\mathrm{in}},p,k,s$ 决定；padding 管
+边缘口径，stride 管下采样收缩，dilation 管不增参数地扩感受野。
+\end{keypoint}
+
+\needspace{15\baselineskip}
+\section{算例：尺寸公式逐项代入}
+
+输入 $32\times32$，核 $5\times5$，$p=2$，$s=1$：
+
+\begin{equation}
+H_{\mathrm{out}}=(32+2\cdot2-5)/1+1=32,
+\end{equation}
+
+same 同长。改 $s=2$：$(32+4-5)/2+1=15.5$ 向下取整 $15+1=16$。
+再改 $d=2$、$k=3$：有效跨度 $3+(3-1)(2-1)=5$，$p=2$、$s=1$ 时
+$(32+4-5)+1=32$，感受野按 5 跨度计算而参数仍是 3 个。
+
+\needspace{15\baselineskip}
+\section{深入：形状参数之间的牵制}
+
+三个参数不能孤立调：
+
+\begin{enumerate}
+  \item stride 收缩尺寸，dilation 扩大跨度，两者叠加时感受野增长快于参数增长；
+  \item padding 补偿边缘覆盖，但补出来的样本不携带真实信息；
+  \item 维度不对称时（核 $k_h\times k_w$、补边 $p_h,p_w$），公式逐方向代入，
+        不能共用一个尺寸。
+\end{enumerate}
+
+\textbf{常见排查}：输出尺寸与预期差一圈，先查补边单侧还是双侧，再查 stride 取整
+方向；感受野算错，多半漏算了 dilation 跨度。
+
+\needspace{15\baselineskip}
+\section{三个常见误解}
+
+\noindent\textbf{一、“padding 补的是真实信号”。}补边是先验假设；零填充尤其会在
+暗边缘制造 artificial 低亮度带。
+
+\noindent\textbf{二、“stride 只是少算几个位置”。}步长是下采样口径，先滤波后抽取
+与先跳点后滤波，混叠后果不同。
+
+\noindent\textbf{三、“dilation 增大了核的参数”。}空洞只扩跨度，参数个数不变；
+代价是空洞位置不被采样。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出二维输出高、宽公式。
+        提示：$\lfloor(H+2p-k)/s\rfloor+1$，宽同理。
+  \item $n=100$、$k=5$、valid、$s=1$，输出多长？
+        提示：$100-5+1=96$。
+  \item same 卷积要求 $p$ 取多少（奇数核、一维）？
+        提示：$p=(k-1)/2$。
+  \item dilation $d=3$、$k=3$ 的实际跨度是多少？
+        提示：$3+2\cdot2=7$。
+  \item 反射填充与零填充在暗背景图像边缘各有什么表现？
+        提示：反射连续，零填充出现暗边。
+\end{enumerate}
+
+\needspace{15\baselineskip}

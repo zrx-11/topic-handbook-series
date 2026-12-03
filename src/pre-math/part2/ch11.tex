@@ -1,0 +1,81 @@
+\chapter{2010--2026：形式化与 AI 辅助}
+\markboth{第 11 章\quad 2010--2026：形式化与 AI 辅助}{第 11 章\quad 2010--2026：形式化与 AI 辅助}
+
+这一段的主题是“可检查性”的工程化：把证明写成机器能验的代码，再让机器参与找证明。
+两件事都还在进行中，截至 2026 年的状态如下。
+
+\section{Lean 与 mathlib}
+
+Lean 2013 年由 Microsoft Research 发布，基于依赖类型论（CIC）。
+mathlib 2017 年启动，2026 年规模约 200 万行、覆盖本科到研究生数学的大部分基础。
+
+形式化的样子：
+
+\begin{equation}
+\text{theorem}\ \textit{add\_comm}\ (a\ b:\N):\ a+b=b+a:=\ \text{by}\ \text{induction}\ b\ \langle\cdots\rangle
+\end{equation}
+
+\textbf{关键差别}：形式化证明的每一步都由内核检查，不依赖审稿人的信任。
+代价是写法冗长，一个本科定理可能要几十行。
+
+\section{Liquid Tensor Experiment 2021--2022}
+
+2021 年 6 月 Scholze 在博客提出挑战：把“液体张量实验”的一个关键引理形式化。
+2022 年 7 月完成（Lean 社区协作）。
+
+\textbf{意义}：第一次有“当代研究级”的定理被完整形式化。
+它证明形式化不只是“整理旧知识”，也能处理新结果。
+
+\section{AI 辅助：AlphaGeometry 与 AlphaProof}
+
+2024 年 1 月 AlphaGeometry（Nature）：IMO 几何题，30 题中解 25 题（人类金牌平均约 25.9）。
+2024 年 7 月 AlphaProof：IMO 2024 得 28/42，银牌水平。
+
+方法不同：
+\begin{itemize}
+  \item AlphaGeometry：符号推理 + 神经网络辅助作图；
+  \item AlphaProof：在 Lean 里搜索证明，用强化学习。
+\end{itemize}
+
+\textbf{两者都输出可检查的证明}——这是与“黑箱预测”的关键区别。
+
+\section{FunSearch 与 FrontierMath}
+
+2023 年 12 月 FunSearch（Nature）：用 LLM + 评估器搜索程序，改进 cap set 下界。
+2024 年 11 月 FrontierMath：Epoch AI 发布极难数学基准，前沿模型得分个位数到二十几（视模型与设置）。
+
+\textbf{基准的意义}：它把“AI 会不会做数学”变成可比的数字，
+但也暴露问题——题目偏竞赛风格，与真实研究距离远。
+
+\section{算例：形式化的代价}
+
+一个本科定理（如“素数无穷”）在 Lean 里约 30--50 行；
+一个研究生定理（如“紧流形上的 de Rham 定理”）可能上千行。
+mathlib 200 万行对应大约多少“人写的数学”？粗估：相当于几十本教材的定理量。
+
+\textbf{比例}：形式化代码 : 教材页数 $\approx$ 20:1 到 50:1。
+这个比例决定了“全面形式化”在 2026 年仍不现实。
+
+\section{深入：AI 证明的可信度}
+
+三种模式，可信度不同：
+
+\begin{enumerate}
+  \item \textbf{生成 + 形式检查}：AI 写 Lean 证明，内核验。可信度最高。
+  \item \textbf{生成 + 人工审}：AI 写自然语言证明，人读。可信度取决于审稿人。
+  \item \textbf{生成 + 数值验证}：AI 给猜想 + 算例。可信度最低，但能提出方向。
+\end{enumerate}
+
+\textbf{危险在第二种}：看起来像证明的文字，可能中间有跳跃。
+2023--2025 年已出现多起“AI 生成的证明被误认为完整”的案例。
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Lean 的起点}。2013 年 Microsoft Research 发布，作者是 de Moura。
+最初目的是“形式化数学”，后来变成“数学 + 程序验证”的双用途系统。
+
+\noindent\textbf{二、mathlib 的规模}。2017 年启动，2026 年约 200 万行，贡献者数百人。
+\textbf{它是一个“活的图书馆”，不是一本书}——每周都在变。
+
+\noindent\textbf{三、AlphaGeometry 的数字}。2024 年 Nature 论文：30 道 IMO 几何题解 25 道，
+人类金牌选手平均 25.9 道。\textbf{差距在 1 道以内，但题型限于“可作图”的几何}。
+

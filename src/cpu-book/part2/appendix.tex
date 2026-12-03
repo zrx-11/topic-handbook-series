@@ -1,0 +1,451 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{处理器大事年表（1945--2026）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1945 & ENIAC 建成 & 电子管开关，插线板编程 \\
+1945 & EDVAC 报告流传 & 存储程序结构的早期设想 \\
+1947 & 晶体管发明 & 开关器件换代起点 \\
+1958 & 集成电路出现 & 多元件同片集成 \\
+1965 & Moore 发表密度观察 & 晶体管密度趋势外推 \\
+1971 & Intel 4004 & 单片微处理器起点 \\
+1972 & 8 位处理器扩散 & 8008/8080 一类通用化 \\
+1978 & 8086 发布 & x86 指令集路线开启 \\
+1979 & 68000 系列 & 另一路 CISC 竞争路线 \\
+1981 & IBM PC 采用 x86 & 个人机指令集标准形成 \\
+1985 & SPARC 产品化 & RISC 商用路线落地 \\
+1985 & MIPS 商业化 & 学术 RISC 走向产品 \\
+1985 & ARM 起步 & 低功耗 RISC 嵌入路线 \\
+1989 & 80486 一类 & 片上缓存与集成流水 \\
+1993 & Pentium 一类超标量 & 多发射进入主流 \\
+1995 & 乱序核普及 & 重命名与 ROB 落地 \\
+1999 & GeForce 256 发布 & GPU 命名，图形并行阵列 \\
+2004 & 高频路线放缓 & 功耗墙显现，转向多核 \\
+2006 & 多核处理器普及 & 线程级并行成为主线 \\
+2006 & CUDA 发布 & GPU 通用计算入口 \\
+2010 & 统一着色器阵列成熟 & GPU 可编程结构定型 \\
+2012 & 机器学习加速器兴起 & 专用数据通路上车 \\
+2017 & TPU 公开披露 & 矩阵脉动阵列形态 \\
+2020 & Apple Silicon 进入桌面 & Arm SoC 与统一内存 \\
+2023 & chiplet 与 HBM 普及 & 封装维度绕行 \\
+2026 & 本手册截点 & 三道墙并存，封装与专用并行 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、体系结构通史（必读）}
+\begin{itemize}
+  \item Patterson \& Hennessy，《Computer Organization and Design》——指令集、流水线与缓存的标准教材；
+  \item Hennessy \& Patterson，《Computer Architecture: A Quantitative Approach》——量化性能与并行设计。
+\end{itemize}
+
+\noindent\textbf{二、指令集与微架构（必读）}
+\begin{itemize}
+  \item Sloss 等，《ARM Architecture Reference Manual》一类厂商手册——RISC 约定与寄存器模型；
+  \item Intel 开发人员手册中指令集与寻址章节——x86 兼容语义的原始口径。
+\end{itemize}
+
+\noindent\textbf{三、流水线、乱序与性能}
+\begin{itemize}
+  \item Johnson，《 Superscalar Microprocessor Design》——超标量与乱序的早期系统叙述；
+  \item Fog，《The Microarchitecture of Intel/AMD/VIA CPUs》一类公开微架构分析——各代流水线与缓存参数。
+\end{itemize}
+
+\noindent\textbf{四、GPU 与通用计算}
+\begin{itemize}
+  \item NVIDIA CUDA 编程指南——线程与内存层次的官方模型；
+  \item Kirk \& Hwu，《Programming Massively Parallel Processors》——SIMT 与 GPU 负载形状。
+\end{itemize}
+
+\noindent\textbf{五、专用加速器与产业史}
+\begin{itemize}
+  \item TPU 公开白皮书与相关论文——脉动阵列与数据通路口径；
+  \item 半导体产业史著作（如 von Handel 一类通史）——晶体管、集成电路与市场竞争脉络。
+\end{itemize}
+
+\noindent\textbf{六、评测与方法}
+\begin{itemize}
+  \item Lilja，《Measuring Computer Performance》——基准、负载与口径；
+  \item Amdahl 1967 原始论文——加速比与串行比例的出处。
+\end{itemize}
+
+\noindent\textbf{七、动手项目（选做）}
+\begin{itemize}
+  \item 用 Python 对比顺序访问与跨步访问的耗时，观察缓存局部性；
+  \item 写两段分支密度不同的循环，测量可预测与不可预测分支的差距；
+  \item 用多进程池跑同一负载，按核数记录时间，画 Amdahl 曲线；
+  \item 按 $P=\alpha C V^2 f$ 代入两组电压频率，算功耗倍率；
+  \item 给定向量宽度与数组长度，估算通道利用率与掩码余数。
+\end{itemize}
+
+\chapter{从零实现：七个小实验}
+\markboth{附录 F\quad 从零实现：七个小实验}{附录 F\quad 从零实现：七个小实验}
+
+以下代码在普通 Python 环境可直接跑，用来“看见”正文里的概念；结果只作
+量级演示，不构成严格基准。
+
+\noindent\textbf{1. 测整数算术的基础吞吐}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import time
+N = 5_000_000
+t0 = time.perf_counter()
+x = 0
+for i in range(N):
+    x += i * i
+t1 = time.perf_counter()
+print("ops/sec:", N / (t1 - t0), "x =", x)
+\end{lstlisting}
+
+\noindent\textbf{2. 顺序访问与跨步访问对比（局部性）}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import time
+n = 1 << 20
+a = list(range(n))
+for step in (1, 16, 64):
+    t0 = time.perf_counter()
+    s = 0
+    for i in range(0, n, step):
+        s += a[i]
+    t1 = time.perf_counter()
+    print("step", step, "time ms:", (t1 - t0) * 1000, "sum", s)
+\end{lstlisting}
+
+\noindent\textbf{3. 可预测与不可预测分支}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import time, random
+N = 2_000_000
+data = [i % 2 for i in range(N)]          # 可预测
+rnd = [random.randint(0, 1) for _ in range(N)]
+for name, arr in (("predictable", data), ("random", rnd)):
+    t0 = time.perf_counter()
+    s = 0
+    for v in arr:
+        if v: s += 1
+        else: s -= 1
+    t1 = time.perf_counter()
+    print(name, "ms:", (t1 - t0) * 1000, "s", s)
+\end{lstlisting}
+
+\noindent\textbf{4. Amdahl：多进程并行的收益}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import time, multiprocessing as mp
+def work(_):
+    x = 0
+    for i in range(1_000_000):
+        x += i
+    time.sleep(0.05)          # 人为串行段口径
+    return x
+if __name__ == "__main__":
+    for k in (1, 2, 4, 8):
+        t0 = time.perf_counter()
+        with mp.Pool(k) as p:
+            p.map(work, range(k))
+        print(k, "procs:", round(time.perf_counter() - t0, 3))
+\end{lstlisting}
+
+\noindent\textbf{5. 功耗平方律计算}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def power_ratio(v1, f1, v2, f2):
+    return (v2 / v1) ** 2 * (f2 / f1)
+print("ratio:", round(power_ratio(1.0, 3.0, 1.15, 3.6), 3))
+# 频率 +20%、电压 +15% 时功耗倍率
+\end{lstlisting}
+
+\noindent\textbf{6. 向量通道利用率估算}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import math
+def utilization(n, width):
+    full = n // width
+    rem = n % width
+    lanes = full * width + rem
+    return lanes / math.ceil(n / width) / width, math.ceil(n / width)
+for n in (100, 1000, 10000):
+    u, ins = utilization(n, 8)
+    print("n", n, "ins", ins, "util:", round(u, 3))
+\end{lstlisting}
+
+\noindent\textbf{7. 带宽受限的算力上界}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def bound(flops, bytes_per_flop, bandwidth_gb_s):
+    demand = flops * bytes_per_flop / 1e9      # GB/s
+    return min(1.0, bandwidth_gb_s / demand)
+print("util bound:", round(bound(100, 2.5, 100), 3))
+# 算力 100 GFLOPS、每 FLOP 2.5 B、带宽 100 GB/s
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termC2}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+微处理器 & microprocessor & 单片集成的 CPU \\
+CISC & complex instruction set computer & 复杂指令，硬件承担译码 \\
+RISC & reduced instruction set computer & 简单规整指令，复杂度交编译器 \\
+超标量 & superscalar & 每周期多发射的流水线设计 \\
+多发射 & multiple issue & 一条以上指令同期派发 \\
+乱序执行 & out-of-order execution & 就绪指令先调度，按序提交 \\
+分支预测器 & branch predictor & 记录历史猜分支方向与目标 \\
+GPU & graphics processing unit & 大量通道的并行处理器 \\
+着色器 & shader & GPU 上可编程的小段程序 \\
+warp & warp & GPU 一次调度的通道线程组 \\
+CUDA & compute unified device architecture & GPU 通用计算编程模型 \\
+FPGA & field-programmable gate array & 可重构逻辑阵列 \\
+ASIC & application-specific IC & 固定功能专用电路 \\
+脉动阵列 & systolic array & 数据在单元间流动的矩阵阵列 \\
+chiplet & chiplet & 小 die 封装互连拼装 \\
+HBM & high bandwidth memory & 堆叠宽接口近存内存 \\
+统一内存 & unified memory & 多部件共享的内存池 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 推导五级流水线 $n$ 条无冒险指令的总周期数，并求 $n\to\infty$ 时
+        的吞吐极限。
+        \textbf{提示}：首条 5 周期，此后每周期一条。
+        \textbf{要点}：$n+4$ 周期，极限 1 指令/周期。
+  \item 由动态功耗公式推导功耗对电压的平方依赖，说明频率提升为何被放大。
+        \textbf{提示}：$P=\alpha C V^2 f$，固定工艺下 $\alpha C$ 近似常数。
+        \textbf{要点}：$P_2/P_1=(V_2/V_1)^2(f_2/f_1)$，电压项平方。
+  \item 推导多级缓存平均访问时间，说明 $h_1$ 下降时未命中项如何放大。
+        \textbf{提示}：按命中率分层展开全期望。
+        \textbf{要点}：$t=h_1t_1+(1-h_1)[h_2t_2+(1-h_2)t_{\mathrm{DRAM}}]$。
+  \item 推导向量利用率公式，并列出三个压低有效通道数的因素。
+        \textbf{提示}：有效通道除以可用宽度。
+        \textbf{要点}：余数、控制流分叉、不连续访存。
+  \item 推导 Amdahl 加速比及其 $n\to\infty$ 极限，说明串行比例如何封顶。
+        \textbf{提示}：串行段不随核数缩短。
+        \textbf{要点}：$S=1/((1-p)+p/n)$，极限 $1/(1-p)$。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 流水线总周期}\\
+\textbf{要证什么}：无冒险时 $n$ 条指令总周期为 $n+4$。\\
+\textbf{怎么证}：首条经 5 段，后续每条错开一拍，末条在第 $n+4$ 拍写回。\\
+\textbf{数值核对}：$n=100$，总 104 周期。\\
+\textbf{用在正文哪节}：2.1、2.4。\\
+\textbf{常见错解}：把单条延迟当成总周期，得 $5n$。
+
+\noindent\textbf{2. 数据冒险阻塞拍数}\\
+\textbf{要证什么}：阻塞拍数为 $\max(0,\text{依赖距离}-\text{转发距离})$。\\
+\textbf{怎么证}：结果在转发可用段之后就绪，否则插气泡等待。\\
+\textbf{数值核对}：load 后立即用，依赖距离 2、转发距离 1，阻塞 1 拍。\\
+\textbf{用在正文哪节}：2.3。\\
+\textbf{常见错解}：认为有转发就零阻塞。
+
+\noindent\textbf{3. 误预测摊销}\\
+\textbf{要证什么}：每指令误预测摊销为分支频率乘冲刷周期。\\
+\textbf{怎么证}：期望线性性，$f_b$ 比例的分支各赔 $t_{\mathrm{flush}}$。\\
+\textbf{数值核对}：$f_b=0.15$、冲刷 10 周期，摊销 1.5 周期/指令。\\
+\textbf{用在正文哪节}：3.4。\\
+\textbf{常见错解}：只算单次损失，不按频率摊销。
+
+\noindent\textbf{4. 饱和计数器状态迁移}\\
+\textbf{要证什么}：两位计数器在 00/01/10/11 间按结果迁移，两端饱和。\\
+\textbf{怎么证}：命中加一、误预测减一，到界不再越界。\\
+\textbf{数值核对}：连续两次不跳后，计数停在 00。\\
+\textbf{用在正文哪节}：3.2。\\
+\textbf{常见错解}：当成一位跳翻转。
+
+\noindent\textbf{5. 重命名消除假依赖}\\
+\textbf{要证什么}：WAR、WAW 可被物理寄存器映射消除，RAW 保留。\\
+\textbf{怎么证}：架构名映射到独立物理条目，写不覆盖未读旧值。\\
+\textbf{数值核对}：物理寄存器多于架构寄存器时才有重命名空间。\\
+\textbf{用在正文哪节}：4.2。\\
+\textbf{常见错解}：认为重命名能去掉所有依赖。
+
+\noindent\textbf{6. ROB 保序提交}\\
+\textbf{要证什么}：执行可乱序，提交必须按程序顺序。\\
+\textbf{怎么证}：ROB 条目按序排列，前面未退休则结果不公布到架构状态。\\
+\textbf{数值核对}：异常位置由 ROB 顺序确定。\\
+\textbf{用在正文哪节}：4.3。\\
+\textbf{常见错解}：把乱序执行误解为乱序提交。
+
+\noindent\textbf{7. 平均访存时间}\\
+\textbf{要证什么}：$t_{\mathrm{avg}}=h t_{\mathrm{hit}}+(1-h)t_{\mathrm{miss}}$。\\
+\textbf{怎么证}：全期望公式按命中/未命中加权。\\
+\textbf{数值核对}：$h=0.95$、命中 1 ns、未命中 90 ns，得 5.45 ns。\\
+\textbf{用在正文哪节}：5.1、9.2。\\
+\textbf{常见错解}：只算未命中，忽略命中基础成本。
+
+\noindent\textbf{8. 多级缓存展开}\\
+\textbf{要证什么}：两级缓存平均时间按层级递归展开。\\
+\textbf{怎么证}：未命中 L1 后进入 L2 再按命中率加权。\\
+\textbf{数值核对}：见附录 A 多级缓存式。\\
+\textbf{用在正文哪节}：5.2。\\
+\textbf{常见错解}：把各级命中时间直接相加。
+
+\noindent\textbf{9. 向量通道数}\\
+\textbf{要证什么}：通道数等于向量位宽除以元素宽度。\\
+\textbf{怎么证}：同一寄存器按等宽元素等分。\\
+\textbf{数值核对}：128 位/32 位 = 4 通道；256 位 = 8 通道。\\
+\textbf{用在正文哪节}：6.2。\\
+\textbf{常见错解}：把字节数当通道数。
+
+\noindent\textbf{10. 向量利用率}\\
+\textbf{要证什么}：利用率为有效通道数除以向量宽度。\\
+\textbf{怎么证}：有效槽位 = 完整批通道 + 掩码余数通道。\\
+\textbf{数值核对}：$n=100$、宽 8，13 条指令，利用率约 0.96。\\
+\textbf{用在正文哪节}：6.4。\\
+\textbf{常见错解}：用数组长度除以宽度，忽略余数掩码。
+
+\noindent\textbf{11. Amdahl 极限}\\
+\textbf{要证什么}：$n\to\infty$ 时加速比趋于 $1/(1-p)$。\\
+\textbf{怎么证}：$p/n\to0$，只剩串行段。\\
+\textbf{数值核对}：$p=0.85$，极限约 6.67 倍。\\
+\textbf{用在正文哪节}：7.1。\\
+\textbf{常见错解}：认为加速比等于核数。
+
+\noindent\textbf{12. 动态功耗}\\
+\textbf{要证什么}：$P_{\mathrm{dynamic}}=\alpha C V^2 f$。\\
+\textbf{怎么证}：充放电能量按 $CV^2$，乘翻转率与频率。\\
+\textbf{数值核对}：电压平方项主导功耗增量。\\
+\textbf{用在正文哪节}：8.1。\\
+\textbf{常见错解}：把功耗写成与电压线性关系。
+
+\noindent\textbf{13. 功耗倍率}\\
+\textbf{要证什么}：$P_2/P_1=(V_2/V_1)^2(f_2/f_1)$。\\
+\textbf{怎么证}：两式相除，$\alpha C$ 约去。\\
+\textbf{数值核对}：$V+15\%$、$f+20\%$，倍率约 1.59。\\
+\textbf{用在正文哪节}：8.2。\\
+\textbf{常见错解}：只按频率比例估功耗。
+
+\noindent\textbf{14. NUMA 远端延迟}\\
+\textbf{要证什么}：远端访问等于本地延迟加互连延迟。\\
+\textbf{怎么证}：请求与响应跨节点各经互连一段。\\
+\textbf{数值核对}：本地 80 ns、互连 +55 ns，远端 135 ns。\\
+\textbf{用在正文哪节}：7.4、9.4。\\
+\textbf{常见错解}：把远端延迟当成本地水平。
+
+\noindent\textbf{15. 带宽利用率上界}\\
+\textbf{要证什么}：内存受限时利用率上界为供给带宽除以需求带宽。\\
+\textbf{怎么证}：计算速率受数据供给限制，取较小值。\\
+\textbf{数值核对}：需求 250 GB/s、供给 100 GB/s，上界 0.40。\\
+\textbf{用在正文哪节}：9.1、9.3。\\
+\textbf{常见错解}：用核算力直接当可兑现吞吐。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. 段式地址换算}\\
+\textbf{要证什么}：物理地址为段基址乘 16 加偏移。\\
+\textbf{怎么证}：段寄存器左移 4 位与偏移拼接。\\
+\textbf{数值核对}：段 $1000\mathrm{h}$、偏移 $0100\mathrm{h}$，得 $10100\mathrm{h}$。\\
+\textbf{用在正文哪节}：4.1。\\
+\textbf{常见错解}：把段值与偏移直接相加。
+
+\noindent\textbf{2. 定长指令解码并行度}\\
+\textbf{要证什么}：定长指令可按固定位段并行译码，变长需等前一条长度。\\
+\textbf{怎么证}：对齐边界确定后，各字段位置固定。\\
+\textbf{数值核对}：64 B 行放 16 条 32 位指令。\\
+\textbf{用在正文哪节}：5.1。\\
+\textbf{常见错解}：认为解码速度只跟指令条数有关。
+
+\noindent\textbf{3. 多发射峰值}\\
+\textbf{要证什么}：峰值吞吐等于发射宽度乘频率。\\
+\textbf{怎么证}：每周期最多派发宽度条，乘周期数。\\
+\textbf{数值核对}：宽 4、3 GHz，峰值 12 操作/周期口径。\\
+\textbf{用在正文哪节}：6.1。\\
+\textbf{常见错解}：把峰值当实际吞吐。
+
+\noindent\textbf{4. ILP 可用上限}\\
+\textbf{要证什么}：实际发射受程序可用 ILP 与窗口限制。\\
+\textbf{怎么证}：依赖链与未命中阻塞槽位，窗口外不可见。\\
+\textbf{数值核对}：ILP 1.8 时，宽 4 核兑现约 1.8。\\
+\textbf{用在正文哪节}：6.2、6.3。\\
+\textbf{常见错解}：加宽发射必然线性提速。
+
+\noindent\textbf{5. SIMT 通道规模}\\
+\textbf{要证什么}：GPU 吞吐由通道数乘单元速率决定，而非单核深度。\\
+\textbf{怎么证}：独立元素映射到独立通道并行处理。\\
+\textbf{数值核对}：数千通道对百万级元素分批喂入。\\
+\textbf{用在正文哪节}：7.3。\\
+\textbf{常见错解}：拿 GPU 单核与 CPU 核直接比深度。
+
+\noindent\textbf{6. 向量任务搬运带宽}\\
+\textbf{要证什么}：规整向量任务常由搬运字节数限定速度。\\
+\textbf{怎么证}：数据量除以接口带宽得搬运时间，与计算时间取大。\\
+\textbf{数值核对}：$N=10^8$、元素 4 B，双向搬运约 $8N$ 字节。\\
+\textbf{用在正文哪节}：8.2、8.3。\\
+\textbf{常见错解}：只算计算周期，不算数据搬运。
+
+\noindent\textbf{7. 专用通路能耗来源}\\
+\textbf{要证什么}：固定功能单元省掉取指译码、调度与缓存查找开销。\\
+\textbf{怎么证}：逐项对比通用核数据通路经过的阶段。\\
+\textbf{数值核对}：倍数随负载与工艺变化，不写固定值。\\
+\textbf{用在正文哪节}：9.1。\\
+\textbf{常见错解}：把能效优势等同于绝对性能领先。
+
+\noindent\textbf{8. 脉动阵列复用}\\
+\textbf{要证什么}：权重驻留单元、激活流过，部分和沿列累加，减少重复取数。\\
+\textbf{怎么证}：阵列内数据流复用，访存发生在阵列边界。\\
+\textbf{数值核对}：瓦片尺寸受片上存储容量限制。\\
+\textbf{用在正文哪节}：10.2。\\
+\textbf{常见错解}：把阵列当成大量独立通用核。
+
+\noindent\textbf{9. 统一内存省一次拷贝}\\
+\textbf{要证什么}：共享内存池取消主机到设备的整块总线拷贝。\\
+\textbf{怎么证}：引用同一地址内数据，省去一遍驻留与传输。\\
+\textbf{数值核对}：节省字节等于被搬运数据量。\\
+\textbf{用在正文哪节}：11.2。\\
+\textbf{常见错解}：认为统一内存等于无缓存一致性问题。
+
+\noindent\textbf{10. chiplet 良率}\\
+\textbf{要证什么}：小 die 单片缺陷报废概率低于同等总面积大 die。\\
+\textbf{怎么证}：缺陷按面积概率分布，拆分后各 die 独立判废。\\
+\textbf{数值核对}：具体良率随缺陷密度与面积计算。\\
+\textbf{用在正文哪节}：12.1。\\
+\textbf{常见错解}：认为拆分没有片间互连成本。
+
+\noindent\textbf{11. HBM 带宽与距离}\\
+\textbf{要证什么}：宽接口加堆叠近距，提升带宽并缩短搬运距离。\\
+\textbf{怎么证}：带宽由接口位宽乘频率堆叠通道数；距离由封装位置决定。\\
+\textbf{数值核对}：具体数字按代际型号，不跨代对比。\\
+\textbf{用在正文哪节}：12.2。\\
+\textbf{常见错解}：把 HBM 当成容量更大的常规内存条。
+
+\noindent\textbf{12. 三道墙约束并存}\\
+\textbf{要证什么}：频率、功耗、内存三类约束相互叠加，绕行路线各带新代价。\\
+\textbf{怎么证}：每条绕行换维度（并行/专用/封装），新维度引入自身约束。\\
+\textbf{数值核对}：截至 2026 年无单一方案同时绕开三墙。\\
+\textbf{用在正文哪节}：12.3。\\
+\textbf{常见错解}：把某一代绕行说成问题已解决。

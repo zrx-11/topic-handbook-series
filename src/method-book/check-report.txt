@@ -1,0 +1,58 @@
+[log] error=0 overfull=0 underfull=1
+[pdf] pages=91 bookmarks=203
+[toc] 章级条目 32 个
+      p 10  第一章  问题定义与研究设计
+      p 13  第二章  概念与操作化
+      p 16  第三章  抽样与代表性
+      p 19  第四章  实验与准实验
+      p 22  第五章  相关与因果
+      p 25  第六章  定量分析
+      p 28  第七章  定性方法
+      p 31  第八章  混合方法与三角验证
+      p 34  第九章  写作与伦理
+      p 37  附录 A  第二部章节反查表
+      p 39  附录 B  方法概念与口径速查卡
+      p 40  附录 C  二十五道自测
+      p 41  附录 D  术语表
+      p 43  第一章  公元前 4 世纪：亚里士多德《工具论》与演绎传统
+      p 46  第二章  1620：培根《新工具》与归纳
+      p 49  第三章  1637：笛卡尔与「分解–重构」
+      p 52  第四章  17–18 世纪：「假说不作」与牛顿式方法
+      p 55  第五章  19 世纪：实证主义与统计方法萌芽
+      p 58  第六章  1935：Fisher 与实验设计
+      p 61  第七章  20 世纪科学哲学：Popper、Kuhn、Lakatos 对「方法」的挑战
+      p 64  第八章  1930s–1960s：社会科学方法成型
+      p 67  第九章  1967：扎根理论与定性方法规范化
+      p 70  第十章  1980s–2000s：混合方法与评估研究
+      p 73  第十一章  2010s：计算社会科学与大规模数据
+      p 76  第十二章  2026：截点——预注册、开放方法与 AI 辅助分析
+      p 79  附录 E  论文与事件年表
+      p 81  附录 F  延伸阅读
+      p 82  附录 G  从零实现：六个小实验
+      p 84  附录 H  第二部术语表
+      p 85  附录 I  五道方法练习
+      p 86  附录 J  推导补遗：十五处
+      p 89  附录 K  推导补遗 II：十二处
+[sections] toc 中节号 96 个
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch10.tex sections=8 
+[OK  ] ch11.tex sections=8 
+[OK  ] ch12.tex sections=8 
+==> PASS

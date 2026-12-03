@@ -1,0 +1,16 @@
+{
+  "slug": "pre-algo",
+  "title": "算法",
+  "subtitle": "从冒泡到 FFT：一部用复杂度换可行性的历史",
+  "category": "前史六卷",
+  "group": "pre",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 78,
+    "bookmarks": 157,
+    "cjk_chars": 18700
+  },
+  "src_hash": "e4543ad8fe34ea7b266f821f7a974e6583d92d41b664646d7987d93761f6b0eb"
+}

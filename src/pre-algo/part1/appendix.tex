@@ -1,0 +1,118 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{复杂度与公式速查卡}
+\markboth{附录 A\quad 复杂度与公式速查卡}{附录 A\quad 复杂度与公式速查卡}
+
+{\small
+\begin{longtable}{@{}p{4.3cm}p{8.8cm}@{}}
+\caption{一张纸的速查}\label{tab:cheat}\\
+\toprule
+\theadrow
+条目 & 式子 / 界\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+条目 & 式子 / 界\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+主定理 1 & $f=O(n^{\log_b a-\epsilon})\Rightarrow T=\Theta(n^{\log_b a})$\\
+主定理 2 & $f=\Theta(n^{\log_b a})\Rightarrow T=\Theta(n^{\log_b a}\log n)$\\
+主定理 3 & $f=\Omega(n^{\log_b a+\epsilon})$ 且正则 $\Rightarrow T=\Theta(f)$\\
+调和数 & $H_n=\ln n+\gamma+o(1)$，$\gamma\approx0.5772$\\
+比较排序下界 & $\lceil\log_2(n!)\rceil=n\log_2 n-1.44n+O(\log n)$\\
+随机快排期望 & $2(n+1)H_n-4n\approx1.386\,n\log_2 n$\\
+哈希成功查找 & $\frac1\alpha\ln\frac1{1-\alpha}$（开放寻址）\\
+哈希失败查找 & $\frac1{1-\alpha}$\\
+Chernoff & $\Pr[X\ge(1+\delta)\mu]\le\exp(-\mu\delta^2/3)$\\
+并查集 & 单次摊还 $O(\alpha(n))$，$\alpha\le4$（$n\le2^{65536}$）\\
+work-span & $T_p\ge\max(T_1/p,\,T_\infty)$\\
+外存归并 & I/O $=O\!\big(\frac nB\log_{M/B}\frac nM\big)$\\
+集合覆盖贪心 & $H_n<1+\ln n$\\
+顶点覆盖 & 2-近似（极大匹配）\\
+Savitch & $\mathrm{NSPACE}(s)\subseteq\mathrm{DSPACE}(s^2)$\\
+整数乘法 & 下界 $\Omega(n)$；上界 $O(n\log n)$（2019）\\
+\bottomrule
+\end{longtable}}
+
+\chapter{二十五道自测题}
+\markboth{附录 B\quad 二十五道自测题}{附录 B\quad 二十五道自测题}
+
+\section*{B.1\quad 概念（10 道）}
+\begin{enumerate}
+  \item $O(n\log n)$ 与 $\Theta(n\log n)$ 差在哪？各举一个只有前者成立的例子。
+  \item 摊还与平均的区别；二进制计数器为什么摊还 $O(1)$。
+  \item 为什么试除法判素数是伪多项式算法？
+  \item 主定理的三个情形各自要求 $f$ 与 $n^{\log_b a}$ 是什么关系？
+  \item 邻接表下 BFS 为什么是 $O(V+E)$，矩阵下为什么不是？
+  \item 循环不变式的三步；二分查找的不变式怎么写。
+  \item 比较排序下界的证明用了什么计数事实？
+  \item 拉斯维加斯与蒙特卡洛的区别；Miller--Rabin 属于哪类？
+  \item 近似比 $\rho$ 的定义；PTAS 与 FPTAS 差在哪？
+  \item work-span 模型里 $T_\infty$ 的物理含义。
+\end{enumerate}
+
+\section*{B.2\quad 计算（10 道）}
+\begin{enumerate}
+  \setcounter{enumi}{10}
+  \item $T(n)=3T(n/3)+n$ 的解。
+  \item $T(n)=2T(n/2)+n^2$ 的解。
+  \item $n=1000$ 时随机快排的期望比较数（保留三位有效数字）。
+  \item $n=10^6$ 时比较排序的下界（量级）。
+  \item $\alpha=0.8$ 时开放寻址的成功/失败查找期望。
+  \item $H_{100}$ 的近似值。
+  \item 顶点覆盖 2-近似在 $K_3$ 上的输出与 $OPT$。
+  \item $n=10^9$、$B=4096$、$M=10^6$ 时外存归并的 I/O 量级。
+  \item 归并排序 $T_1=O(n\log n)$、$T_\infty=O(\log^2 n)$，$p=1024$ 时加速比上限。
+  \item $k=20$ 轮 Miller--Rabin 的误判概率上界。
+\end{enumerate}
+
+\section*{B.3\quad 推导（5 道）}
+\begin{enumerate}
+  \setcounter{enumi}{20}
+  \item 用积分证明 $\log_2(n!)\ge n\log_2 n-1.44n$。
+  \item 证明 $\sum_h n/2^{h+1}\cdot O(h)=O(n)$（建堆）。
+  \item 证明极大匹配给出顶点覆盖的 2-近似。
+  \item 推导 $T_p\ge T_1/p$ 与 $T_p\ge T_\infty$。
+  \item 证明集合覆盖贪心的 $H_n$ 界（提示：按首次覆盖计费）。
+\end{enumerate}
+
+\chapter{术语与符号}
+\markboth{附录 C\quad 术语与符号}{附录 C\quad 术语与符号}
+
+\begin{longtable}{@{}p{4.2cm}p{3.2cm}p{7.6cm}@{}}
+\caption{第一部术语}\label{tab:glossary-algo}\\
+\toprule
+\theadrow
+中文 & English & 一句话 \\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+中文 & English & 一句话 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+摊还 & amortized & 一串操作的平均代价 \\
+最坏 & worst case & 任何输入的上界 \\
+期望 & expected & 对算法随机性平均 \\
+伪多项式 & pseudo-polynomial & 对数值多项式、对位数指数 \\
+主定理 & master theorem & 分治递归式的三分情形 \\
+判定树 & decision tree & 比较模型的下界工具 \\
+循环不变式 & loop invariant & 每轮开始都成立的性质 \\
+交换论证 & exchange argument & 贪心正确性的标准证法 \\
+近似比 & approximation ratio & 算法/最优的上界比值 \\
+整数间隙 & integrality gap & LP 最优与整数最优之比 \\
+竞争比 & competitive ratio & 在线算法与离线最优之比 \\
+work-span & work-span & 总工作量与关键路径 \\
+外存模型 & external memory & 数 I/O 不数指令 \\
+缓存无关 & cache-oblivious & 不知 $M,B$ 也达最优阶 \\
+反阿克曼 & inverse Ackermann & 并查集的摊还因子 \\
+Savitch 定理 & Savitch's theorem & 非确定空间平方模拟 \\
+PCP 定理 & PCP theorem & 近似 hardness 的来源 \\
+\end{longtable}

@@ -1,0 +1,72 @@
+\chapter{1902：Lebesgue 积分与分割值域的转向}
+\markboth{第 6 章\quad Lebesgue 积分}{第 6 章\quad Lebesgue 积分}
+
+Lebesgue 1902 年博士论文把积分从“分割定义域”转向“分割值域”：按函数
+取值分层，统计每一层所在集合的测度再加权。这一章看这一转向为什么让
+Dirichlet 一类函数可积，以及收敛定理怎样第一次在新口径下落地。
+
+\section{分割值域的转向}
+
+把 $f$ 的取值区间切成小段，落在第 $i$ 层的点集记 $E_i$，积分近似为
+$\sum y_i\,m(E_i)$。与 Riemann 按横轴切段不同，Lebesgue 把取值相近
+的点归到同一层，局部抖动被摊进层内集合，不破坏整体求和。
+
+\begin{equation}
+\int f\,dm\approx\sum_i y_i\,m(E_i),\qquad
+E_i=\{y_i\le f<y_{i+1}\}.
+\end{equation}
+
+\section{可测集上的积分构造}
+
+先在可测集上定义指示函数积分等于测度，扩展到简单函数，再用非负简单
+函数上确界逼近一般非负函数，带符号函数拆正负部。构造沿第一部第 3 章
+的顺序展开；可测性是前提，不可测集合上没有这一套积分。
+
+\section{收敛定理的第一次落地}
+
+值域分层之后，单调收敛、Fatou 与控制收敛才有干净陈述：函数列的层集
+随极限变化，测度可沿单调方向取极限。Riemann 口径下无法处理的函数列
+交换问题，在新口径下按控制条件分类解决。
+
+\begin{keypoint}
+\kp{一句话}Lebesgue 按值域分层加权，可测函数进入积分范围，收敛定理获得
+严格前提。\textbf{转向的代价是：必须先有可测集与测度，不可测对象仍在
+积分之外。}
+\end{keypoint}
+
+\section{算例：Dirichlet 函数的 Lebesgue 积分}
+
+$D=1_{\mathbb Q\cap[0,1]}$，取值只有 $0,1$ 两层：$E_1=\mathbb Q\cap[0,1]$
+测度 $0$，$E_0$ 测度 $1$。Lebesgue 积分
+$\int D\,dm=1\cdot0+0\cdot1=0$；同一函数 Riemann 不可积。
+
+\begin{equation}
+\int_{[0,1]}D\,dm=0,\qquad D\ \text{Riemann 不可积}.
+\end{equation}
+
+\section{深入：Lebesgue 与 Stieltjes 的旁支}
+
+同期 Stieltjes 为处理矩问题引入权重测度的积分形式，后来发展为
+Lebesgue--Stieltjes 积分，覆盖带跳跃的分布；它与 Lebesgue 测度积分
+并行，不冲突。抽象积分在 1913 年后由 Radon 推广到一般测度空间。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、论文与年份。}Lebesgue 1902 年提交博士论文
+《积分、长度与面积》，1902 年刊于《Annales de Mathématiques》；
+1904 年专著《积分论讲义》系统化。
+
+\noindent\textbf{二、“分层”比喻的出处。}Lebesgue 本人用钱包分钱作
+类比：按面额归类再求和，对应按值域分层；这一比喻见于其后的科普文本。
+
+\noindent\textbf{三、接受过程。}新积分在 1902--1910 年间主要在法国
+分析圈传播，德国与英国教材采用较慢；收敛定理的完备陈述在 1910 年代
+补齐。
+
+\section{格局判断}
+
+值域分层是被病态函数逼出来的选择：定义域分割处理不了稠集抖动，只能
+换分割维度。转向之后，可积类显著扩大，代价是整套工具依赖测度与可测性
+先行，概念门槛高于 Riemann 积分。
+
+\needspace{15\baselineskip}

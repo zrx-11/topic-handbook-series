@@ -1,0 +1,16 @@
+{
+  "slug": "pre-ai",
+  "title": "人工智能",
+  "subtitle": "从感知机到缩放定律：一部把智能拆成任务的历史",
+  "category": "前史六卷",
+  "group": "pre",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 66,
+    "bookmarks": 184,
+    "cjk_chars": 17707
+  },
+  "src_hash": "ce264e7b949ac608180d934a3b0e3e62124d8f07c979e3e6012ab53b4a7cc34d"
+}

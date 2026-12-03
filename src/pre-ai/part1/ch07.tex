@@ -1,0 +1,87 @@
+\chapter{搜索、规划与决策}
+\markboth{第 7 章\quad 搜索、规划与决策}{第 7 章\quad 搜索、规划与决策}
+
+在“学”之前，AI 先会“找”。搜索解决“路在哪”，规划解决“先做什么”，
+强化学习解决“做错了怎么改”。三件事共用一套状态—动作语言。
+
+\section{无信息搜索}
+
+\begin{itemize}
+  \item BFS：队列，完备，时间 $O(b^d)$，空间 $O(b^d)$；
+  \item DFS：栈，不完备（无限深），空间 $O(bd)$；
+  \item UCS：按代价出队，最优（代价非负）。
+\end{itemize}
+
+$b$ 分支因子、$d$ 深度：$b=10,d=10$ 时 $10^{10}$ 个节点，BFS 不可行。
+\textbf{搜索的第一课是“空间比时间先爆”}。
+
+\section{A* 与启发式}
+
+\begin{equation}
+f(n)=g(n)+h(n),\qquad g\ \text{已花代价},\ h\ \text{估计剩余}.
+\end{equation}
+
+$h$ 可采纳（不高估）则 A* 最优；$h$ 一致（三角不等式）则不需重复展开。
+$h\equiv0$ 退化成 UCS；$h$ 完美则只走一条路。
+
+\textbf{启发式的本质是“把领域知识塞进估计”}——这是符号 AI 最成功的工具之一。
+
+\section{博弈}
+
+minimax：我最大、你最小。$\alpha$-$\beta$ 剪枝把有效分支降到 $\sqrt b$：
+$b=40,d=6$ 时，从 $4\times10^9$ 降到约 $4\times10^6$。
+
+MCTS：用采样代替全展开，四步（选择、扩展、模拟、回传）。AlphaGo 把“模拟”换成“网络评估”。
+
+\section{MDP 与强化学习}
+
+MDP：$(S,A,P,R,\gamma)$。值函数
+
+\begin{equation}
+V^\pi(s)=\E_\pi\left[\sum_{t\ge0}\gamma^tR_{t+1}\mid s_0=s\right],\qquad
+V^*(s)=\max_a\left[R(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V^*(s')\right].
+\end{equation}
+
+两条经典算法：值迭代（Bellman 最优方程迭代）、策略迭代（评估 + 改进）。
+Q-learning 无模型：$Q(s,a)\leftarrow Q(s,a)+\alpha[r+\gamma\max_{a'}Q(s',a')-Q(s,a)]$。
+
+探索：$\epsilon$-greedy、UCB（$c\sqrt{\ln t/n_a}$）、Thompson 采样。
+
+\section{算例：8-puzzle 的搜索规模}
+
+BFS 平均解长 22 步，分支约 2.5：$2.5^{22}\approx10^{8.8}$，不可行。
+A* 用“曼哈顿距离”启发式，平均展开约 40--100 个节点。
+\textbf{同一个问题，从一亿到一百}——启发式值这个价。
+
+\section{深入：搜索与学习的合流}
+
+三代方案：
+\begin{enumerate}
+  \item 1997 Deep Blue：手工评估 + $\alpha$-$\beta$，每秒 2 亿局面；
+  \item 2016 AlphaGo：策略网络 + 价值网络 + MCTS，减少宽度与深度；
+  \item 2017 AlphaZero：不用人类棋谱，自我对弈，$10^5$ 局训练。
+\end{enumerate}
+
+\textbf{三者都是“搜索 + 评估”，区别只在评估从哪来}：手工、监督、自博弈。
+“学习”没有取代“搜索”，它替换了搜索里最贵的那个部件。
+
+\begin{keypoint}
+\kp{搜索的账}时间、空间、最优性三者不可兼得。
+A* 用启发式换时间，MCTS 用采样换空间，RL 用试错换模型——
+\textbf{每一种“省”，都在别处付账}。
+\end{keypoint}
+
+\section{五道小练习}
+\begin{enumerate}
+  \item $b=3,d=5$，BFS 与 DFS 的空间复杂度各是多少？
+        提示：$O(b^d)=243$ vs $O(bd)=15$。
+  \item $h$ 满足三角不等式，是否一定可采纳？反过来呢？
+        提示：一致 $\Rightarrow$ 可采纳；反之不然。
+  \item $\alpha$-$\beta$：$b=30,d=4$，最好/最坏展开数？
+        提示：$30^4=810$k vs $\approx30^2\times2$。
+  \item Q-learning：$Q=0.4$，$r=1$，$\gamma=0.9$，$\max Q'=0.6$，$\alpha=0.1$，更新后？
+        提示：$0.4+0.1(1+0.54-0.4)=0.514$。
+  \item $\epsilon=0.1$ 的 $\epsilon$-greedy，长期探索比例是多少？
+        提示：约 10\%。
+\end{enumerate}
+

@@ -1,0 +1,84 @@
+\chapter{1985--1995：GUI 与微内核}
+\markboth{第 5 章\quad 1985--1995：GUI 与微内核}{第 5 章\quad 1985--1995：GUI 与微内核}
+
+这十年两件事：图形界面成为默认，内核架构吵成一团。
+Mach 提出“把内核做小”，Linux 坚持“把内核做大”——争论的结果写进了今天的系统。
+
+\section{Mach 1985 与微内核}
+
+CMU 的 Mach：内核只留调度、IPC、内存映射，文件系统、驱动放到用户态“服务器”。
+
+\begin{equation}
+\text{微内核}\ =\ \text{IPC} + \text{调度} + \text{地址空间};\quad
+\text{其余}\ =\ \text{用户态服务}.
+\end{equation}
+
+好处：模块化、易扩展、崩溃隔离。代价：\textbf{每次服务调用都是 IPC}。
+
+\section{Windows NT 1993}
+
+NT 用“混合内核”：微内核结构 + 在内核态放执行体（executive），减少 IPC。
+
+\begin{equation}
+\text{NT}\ =\ \text{HAL} + \text{内核} + \text{执行体} + \text{子系统（Win32/POSIX/OS2）}.
+\end{equation}
+
+\textbf{“取中”是工程妥协}：保留模块化，避免 IPC 开销。
+
+\section{Linux 1991}
+
+Torvalds 在 386 上写宏内核：进程、内存、文件系统、驱动都在内核态。
+
+\begin{equation}
+\text{Linux}\ =\ \text{宏内核} + \text{模块（可加载）} + \text{GPL}.
+\end{equation}
+
+\textbf{“大”换“快”}：系统调用是直接函数调用，没有 IPC。
+代价：一个驱动 bug 能崩全系统。
+
+\section{Tanenbaum--Torvalds 之争 1992}
+
+Tanenbaum 主张微内核是未来；Torvalds 回“Linux 已经能用，微内核还没”。
+争论的核心是\textbf{“理论正确”与“工程可用”哪个优先}。
+
+结果：Linux 赢了市场，微内核赢了“安全关键”领域（seL4、QNX）。
+
+\section{算例：IPC 的账}
+
+1980 年代 Mach 的 IPC 约 100 $\mu$s；Linux 系统调用约 1 $\mu$s。
+差两个数量级。\textbf{一次文件读要 3--4 次 IPC}，微内核的“模块化”直接变成“四倍延迟”。
+
+L4 用“直接切换 + 寄存器传递”把 IPC 压到 1--10 $\mu$s，才让微内核重新可用。
+
+\section{深入：微内核为什么没赢}
+
+三条：
+\begin{enumerate}
+  \item \textbf{IPC 开销}：跨地址空间传数据要拷贝；
+  \item \textbf{复杂度转移}：服务多了，服务间的协调更复杂；
+  \item \textbf{生态}：Linux 的驱动与硬件支持积累太快。
+\end{enumerate}
+
+\textbf{但微内核没死}：QNX 在车载、seL4 在形式化验证、Fuchsia 在新终端。
+\textbf{它赢在“可验证”，不在“通用性能”}。
+
+\begin{keypoint}
+\kp{内核架构的取舍}宏内核（快、脆）、微内核（稳、慢）、混合（折中）。
+\textbf{没有“更先进”，只有“对什么场景更合适”}。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Mach 的前身。}源于 CMU 的 Accent 项目，1985 年形成 Mach；
+它的 IPC 设计与“端口（port）”概念，后来进了 NeXTSTEP 与 macOS 的 XNU。
+
+\noindent\textbf{二、NT 的作者。}Dave Cutler 从 DEC 带来 VMS 的经验，
+NT 的“执行体 + 子系统”结构有明显 VMS 影子。\textbf{“重写”也是“搬家”}。
+
+\noindent\textbf{三、Linux 的起点。}1991 年 8 月 Torvalds 在新闻组发帖，
+9 月发布 0.01（约 1 万行），1994 年 1.0。\textbf{它一开始就不是“完整 OS”，是“能跑 bash 的内核”}。
+
+\section{格局判断}
+微内核赢在“可验证”，宏内核赢在“通用性能”，混合内核赢在“折中”。
+\textbf{三条线至今并行}，没有一条被淘汰：QNX 在车载、seL4 在航空、Linux 在服务器。
+判断内核架构，先问“错了的代价是崩溃还是人命”。
+

@@ -1,0 +1,502 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{索引大事年表（约前 3 世纪--2026）}\label{tab:chronO}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+约前 300 & 亚历山大图书馆 \emph{Pinakes} 目录编成 & 作者--著作--卷次映射骨架成型 \\
+前 1 世纪末 & 刘向、刘歆校理群书，《七略》撰成 & 中国古典目录按学术源流分类 \\
+7 世纪 & 经史子集四部分类定型 & 官私目录沿用的分类框架 \\
+13 世纪 & 拉丁文与希伯来文圣经词汇索引编成 & 检索粒度从书降到词句 \\
+17 世纪 & 印刷学术著作附书后索引渐成惯例 & 词项到页码映射制度化 \\
+1876 & 杜威十进制分类法（DDC）发表 & 主题层级用小数位编码 \\
+19 世纪末 & 卡片目录标准化并普及 & 条目可独立增删的手工映射 \\
+1945 & Bush 发表《诚如所思》，提出 memex 设想 & 关联跳转与个人轨迹的早期图景 \\
+1950s & Luhn 推进机器检索与定题服务（SDI） & 词项编码进入机器处理 \\
+50--60 年代 & KWIC 关键词上下文轮排索引生成 & 机器批量生成浏览型索引 \\
+1960s & 磁带批处理检索系统运行 & 倒排文件按顺序读写条件组织 \\
+1972 & Bayer 与 McCreight 发表 B 树论文 & 面向磁盘页的多路平衡有序索引 \\
+1980s & 商用全文检索系统发展 & 倒排进入工程软件与联机文档 \\
+1990s 前期 & 倒排段结构与压缩 posting 工程化 & 词典常驻、列表压缩、段合并成型 \\
+1996 & LSM 树概念提出 & 顺序写加后台合并的存储路线 \\
+1998 & 链接分析排序信号公开 & 超链接结构进入检索排序 \\
+1999 & Lucene 开源项目发布 & 倒排结构成为可复用检索库 \\
+2000s & 搜索引擎分布式倒排与抓取链路成型 & 索引分片、并行查询与滚动更新 \\
+2006 & BigTable 论文公开 SSTable 与内存表模型 & LSM 路线大规模落地代表 \\
+2010s 前期 & 嵌入向量表示普及 & 相似最近邻成为常规查询类型 \\
+2017 & FAISS 公开 IVF/PQ 向量检索部件 & ANN 工程化工具库成型 \\
+2018 & HNSW 分层近邻图结构公开 & 图索引进入主流向量检索 \\
+2020 & 检索增强生成（RAG）概念系统化 & 检索成为生成链路的前置层 \\
+2020s 前半 & 词项与向量混合检索成为常规配置 & 两路候选合并排序 \\
+2020s 中期 & 托管检索与索引即服务普及 & 索引运维打包为在线部件 \\
+2026 & 本书截点 & 新鲜度、权限过滤与多套索引同步并存 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、信息检索与倒排索引（必读）}
+\begin{itemize}
+  \item Manning, Raghavan, Schütze，\emph{Introduction to
+        Information Retrieval}：词典、posting、压缩与布尔查询的
+        系统教材，第 1、5 章对应本书第一部第 4 章。
+\end{itemize}
+
+\noindent\textbf{二、数据库索引与 B 树（必读）}
+\begin{itemize}
+  \item 数据库系统教材中有序索引与 B+ 树章节：页、分裂、
+        范围扫描与二级索引口径，对应第一部第 3 章。
+\end{itemize}
+
+\noindent\textbf{三、存储结构与 LSM（选读/动手）}
+\begin{itemize}
+  \item BigTable 论文（OSDI 2006）：memtable、SSTable 与
+        压实模型的原始披露。
+  \item LevelDB / RocksDB 官方文档：层级合并策略与压缩
+        参数的工程口径。
+\end{itemize}
+
+\noindent\textbf{四、向量检索与近似最近邻（选读/动手）}
+\begin{itemize}
+  \item FAISS 官方文档与相关论文：IVF、PQ 参数与召回口径。
+  \item Malkov 与 Yashunin，HNSW 论文：分层近邻图结构与
+        $ef$ 参数含义。
+\end{itemize}
+
+\noindent\textbf{五、目录与索引史（选读）}
+\begin{itemize}
+  \item 图书馆学史与书目编目资料：古代目录、卡片目录与
+        书后索引的编排规则，对应第二部第 1--4 章。
+\end{itemize}
+
+\noindent\textbf{六、动手实验（选读/动手）}
+\begin{itemize}
+  \item 本书附录 F 六个标准库脚本：哈希、树高层数、布隆
+        FPR、posting 求交、差值编码、最近邻对照，可直接
+        运行观察结构口径。
+\end{itemize}
+
+\chapter{从零实现：六个小实验}
+\markboth{附录 F\quad 从零实现：六个小实验}{附录 F\quad 从零实现：六个小实验}
+
+以下脚本仅用 Python 标准库，用来「看见」正文里的结构口径。
+随机种子固定，输出可复现；脚本规模为教学演示，不追求工程性能。
+
+\noindent\textbf{1. 链地址哈希表与负载因子}
+\begin{lstlisting}[style=py]
+# 链地址哈希表：插入、查找、负载因子
+class HashTable:
+    def __init__(self, m=8):
+        self.m = m
+        self.buckets = [[] for _ in range(m)]
+
+    def _slot(self, key):
+        return sum(ord(c) for c in key) % self.m
+
+    def insert(self, key):
+        self.buckets[self._slot(key)].append(key)
+
+    def contains(self, key):
+        return key in self.buckets[self._slot(key)]
+
+    def load(self):
+        return sum(len(b) for b in self.buckets) / self.m
+
+t = HashTable(8)
+for k in ("apple", "bread", "carrot", "date"):
+    t.insert(k)
+print("contains bread:", t.contains("bread"))
+print("load factor:", round(t.load(), 2))
+\end{lstlisting}
+
+\noindent\textbf{2. B+ 树扇出与层数估算}
+\begin{lstlisting}[style=py]
+import math
+fanout = 250
+n = 10_000_000
+height = math.ceil(math.log(n, fanout))
+print("fanout=", fanout, "n=", n, "height=", height)
+# 对照二叉树：log2(n) 约 24 层
+print("binary height=", math.ceil(math.log2(n)))
+\end{lstlisting}
+
+\noindent\textbf{3. 布隆过滤器误判率估算}
+\begin{lstlisting}[style=py]
+import math
+n = 1_000_000      # 条目数
+m = int(9.6 * n)   # 位数
+k = 6              # 哈希个数
+fpr = (1 - math.exp(-k * n / m)) ** k
+print("m/n=", round(m / n, 2), "k=", k, "FPR=", round(fpr, 4))
+\end{lstlisting}
+
+\noindent\textbf{4. 有序 posting list 双指针求交}
+\begin{lstlisting}[style=py]
+p1 = [1, 3, 5, 7, 9]
+p2 = [3, 4, 7, 10]
+i = j = 0
+inter = []
+while i < len(p1) and j < len(p2):
+    if p1[i] == p2[j]:
+        inter.append(p1[i])
+        i += 1
+        j += 1
+    elif p1[i] < p2[j]:
+        i += 1
+    else:
+        j += 1
+print("intersection:", inter)
+\end{lstlisting}
+
+\noindent\textbf{5. 差值编码与解压}
+\begin{lstlisting}[style=py]
+docs = [1, 5, 6, 20, 21, 100]
+gaps = [docs[0]] + [b - a for a, b in zip(docs, docs[1:])]
+decoded, prev = [], 0
+for g in gaps:
+    prev += g
+    decoded.append(prev)
+print("gaps:", gaps)
+print("decoded:", decoded)
+\end{lstlisting}
+
+\noindent\textbf{6. 暴力最近邻与简化 IVF 对照}
+\begin{lstlisting}[style=py]
+import math, random
+random.seed(0)
+vecs = [(random.gauss(0, 1), random.gauss(0, 1)) for _ in range(200)]
+q = (0.3, -0.2)
+
+def dist(a, b):
+    return math.hypot(a[0] - b[0], a[1] - b[1])
+
+brute = sorted(range(len(vecs)), key=lambda i: dist(vecs[i], q))[:5]
+# 简化 IVF：按第一维分两簇，只查最近簇
+clusters = [[i for i, v in enumerate(vecs) if v[0] >= 0],
+            [i for i, v in enumerate(vecs) if v[0] < 0]]
+centers = [(sum(vecs[i][0] for i in c) / len(c), 0.0) for c in clusters]
+near = min(range(len(clusters)), key=lambda c: dist(centers[c], (q[0], 0)))
+cand = sorted(clusters[near], key=lambda i: dist(vecs[i], q))[:5]
+print("brute:", brute)
+print("ivf candidates:", cand)
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termH}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+词汇索引 & concordance & 词项到篇章位置与上下文的对照清单 \\
+关键词上下文索引 & KWIC (Key Word in Context) & 关键词居中轮排、保留上下文的浏览型索引 \\
+卡片目录 & card catalog & 一条著录一张卡片、可独立增删的手工目录 \\
+分类号 & classification number & 按分类层级给图书或条目分配的号码 \\
+词项 & term & 经规整后可检索的基本词汇单位 \\
+文档号 & document identifier & 条目在集合中的编号或标识 \\
+段 & segment & 一批文档建成的不可变索引文件 \\
+有序字符串表 & SSTable & 按键有序排列的不可变磁盘文件 \\
+内存表 & memtable & 承接新写入的内存有序结构 \\
+追加日志 & write-ahead log & 记录未落盘写入、用于崩溃恢复的日志 \\
+压实 & compaction & 后台归并文件、清理旧版本与墓碑的动作 \\
+链接分析 & link analysis & 按超链接结构估计页面重要性的排序方法 \\
+召回 & recall & 检索结果覆盖标准答案的比例口径 \\
+混合检索 & hybrid search & 词项路与向量路并行检索后合并排序 \\
+检索增强生成 & RAG & 先检索相关片段再交生成模型作答的链路 \\
+托管检索 & managed retrieval & 索引存储与查询由服务方运维的交付形态 \\
+最近邻 & nearest neighbor & 距参照对象距离最小的若干条目 \\
+\end{longtable}}
+
+\chapter{五道索引练习}
+\markboth{附录 H\quad 五道索引练习}{附录 H\quad 五道索引练习}
+
+\begin{enumerate}
+  \item 为一个商品表分别写出点查、范围查、相似查各一个
+        查询语句式的需求，说明各适用哪类索引结构。
+        \textbf{提示}：编号精确取一条 / 价格区间 / 描述
+        语义相近。
+        \textbf{要点}：三类查询口径分清；哈希、B+ 树、
+        向量索引各对应其类型。
+  \item 同一批文本同时建倒排索引与向量索引，写出入库
+        时两路各自要做的动作。
+        \textbf{提示}：分词规整写 posting；切片编码写
+        向量结构。
+        \textbf{要点}：两路同步更新，删除与版本变更两边
+        一致。
+  \item 一个布隆过滤器误判率偏高，列出可调参数与各自
+        影响方向。
+        \textbf{提示}：位数 $m$、哈希个数 $k$。
+        \textbf{要点}：加位降 FPR 增空间；$k$ 有最优值，
+        过多反而填满位。
+  \item LSM 系统查询延迟波动，先区分读放大、空间放大
+        与压实滞后三类可能。
+        \textbf{提示}：跨层文件数 / 多版本冗余 / 旧版本
+        未清理。
+        \textbf{要点}：先定位放大类型，再调合并策略与
+        阈值。
+  \item 评价一套向量检索的实测结果，列出必须同时报告
+        的口径。
+        \textbf{提示}：基准集、维度、$k$、Recall@$k$、
+        延迟、内存。
+        \textbf{要点}：召回不能脱离基准集与 $k$ 单独
+        比较。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 索引映射的两端划分}\\
+\textbf{要证什么}：索引由键集合到位置集合的映射构成。\\
+\textbf{怎么证}：词典收录键，每条键指向位置列表 $P(k)$；
+查询先定位键再取位置。\\
+\textbf{数值核对}：重复键对应多条位置，$P(k)$ 为列表。\\
+\textbf{用在正文哪节}：1.1 键到位置的映射。\\
+\textbf{常见错解}：把索引当成数据本体的副本。
+
+\noindent\textbf{2. 三类查询的结构要求不同}\\
+\textbf{要证什么}：点查、范围查、相似查对相邻性要求不同。\\
+\textbf{怎么证}：点查只需直达槽位；范围查需相邻键相邻；
+相似查按距离取局部候选。\\
+\textbf{数值核对}：区间内连续扫描与逐条跳转成本不同。\\
+\textbf{用在正文哪节}：1.2 点查、范围查与相似查。\\
+\textbf{常见错解}：用同一个「快」字比较三类查询。
+
+\noindent\textbf{3. 索引是附加冗余层}\\
+\textbf{要证什么}：索引另存键与位置，不替代条目本体。\\
+\textbf{怎么证}：本体一份，多索引各存映射；写入须同步
+更新各索引。\\
+\textbf{数值核对}：多索引场景索引总体积可超过数据本体。\\
+\textbf{用在正文哪节}：1.3 索引与数据的关系：冗余、副本与一致性。\\
+\textbf{常见错解}：认为索引越多查询越快。
+
+\noindent\textbf{4. 哈希均匀性与平均复杂度}\\
+\textbf{要证什么}：哈希点查平均 $O(1)$ 以均匀分布为前提。\\
+\textbf{怎么证}：均匀时平均链长 $\alpha$，定位加链内比较
+为常数级；偏斜时个别链长线性增长。\\
+\textbf{数值核对}：$\alpha=0.68$ 时平均链长约 0.68。\\
+\textbf{用在正文哪节}：2.2 哈希函数与槽位。\\
+\textbf{常见错解}：把平均 $O(1)$ 当作最坏保证。
+
+\noindent\textbf{5. 哈希不保留顺序关系}\\
+\textbf{要证什么}：哈希打散相近键，不能支持范围扫描。\\
+\textbf{怎么证}：哈希函数刻意分散，区间内键落到全表各槽；
+顺序路径不存在。\\
+\textbf{数值核对}：区间查询退化为全表过滤 $O(n)$。\\
+\textbf{用在正文哪节}：2.6 深入：哈希在范围查询上的失效。\\
+\textbf{常见错解}：要求哈希表支持区间遍历。
+
+\noindent\textbf{6. 树高随扇出对数下降}\\
+\textbf{要证什么}：$n\approx f^{h}$，树高 $h\approx\log_f n$。\\
+\textbf{怎么证}：每层扇出 $f$，$h$ 层容纳 $f^{h}$ 条；
+反解取对数。\\
+\textbf{数值核对}：$f=250$、$n=10^7$ 时 $h\approx2.8$。\\
+\textbf{用在正文哪节}：3.2 页、扇出与层数。\\
+\textbf{常见错解}：按二叉树层高口径估算多路树。
+
+\noindent\textbf{7. B+ 树范围扫描走叶子链}\\
+\textbf{要证什么}：相邻键在叶子层连续排列。\\
+\textbf{怎么证}：叶子按键序双向链接；定位左端后沿链推进
+到右端边界。\\
+\textbf{数值核对}：扫描连续段不需回溯上层节点。\\
+\textbf{用在正文哪节}：3.4 范围扫描与叶子链。\\
+\textbf{常见错解}：以为范围扫描快在免取本体数据。
+
+\noindent\textbf{8. 倒排列表有序支持求交与压缩}\\
+\textbf{要证什么}：文档号升序是集合运算与差值编码的前提。\\
+\textbf{怎么证}：有序表可双指针对扫；相邻号差偏小，差值
+配可变长编码压缩。\\
+\textbf{数值核对}：压缩后每条 posting 约减半。\\
+\textbf{用在正文哪节}：4.3 编码与压缩。\\
+\textbf{常见错解}：认为压缩只省磁盘不影响查询 CPU。
+
+\noindent\textbf{9. 布隆过滤器不漏判只假阳性}\\
+\textbf{要证什么}：插入置过的位不会被清，漏判不可能。\\
+\textbf{怎么证}：查询位全 1 才判可能在；任一为 0 必不在；
+假阳性来自多位被他键同时置 1。\\
+\textbf{数值核对}：FPR 近似 $(1-e^{-kn/m})^k$。\\
+\textbf{用在正文哪节}：5.2 布隆过滤器：多位哈希。\\
+\textbf{常见错解}：把过滤器「在」的结论直接当命中。
+
+\noindent\textbf{10. 普通布隆删除不安全}\\
+\textbf{要证什么}：位被多键共享，清位误伤他键。\\
+\textbf{怎么证}：一位可能对应多个插入键；删除某键清位会
+影响共享该位的其他键。\\
+\textbf{数值核对}：替代方案为计数槽或整体重建。\\
+\textbf{用在正文哪节}：5.4 删除难题与计数布隆。\\
+\textbf{常见错解}：直接把对应位清 0 完成删除。
+
+\noindent\textbf{11. LSM 三项放大成对出现}\\
+\textbf{要证什么}：写放大、读放大、空间放大不能同时压到最低。\\
+\textbf{怎么证}：顺序写减少原地改，合并重写形成写放大；
+多版本分散多层形成读与空间放大。\\
+\textbf{数值核对}：压实不及时，冗余与查找层数同步上升。\\
+\textbf{用在正文哪节}：6.3 分层合并与写放大。\\
+\textbf{常见错解}：只比较写入吞吐判定 LSM 更优。
+
+\noindent\textbf{12. 空间索引靠区域剪枝}\\
+\textbf{要证什么}：查询只进入包围盒相交的分支。\\
+\textbf{怎么证}：父盒合并子区域；盒与查询不相交则整支
+跳过；相交才深入。\\
+\textbf{数值核对}：兄弟盒重叠越多，需进入的分支越多。\\
+\textbf{用在正文哪节}：7.2 R-tree：包围盒与分叉。\\
+\textbf{常见错解}：以为 R-tree 兄弟盒互不重叠。
+
+\noindent\textbf{13. GeoHash 边界邻近失真}\\
+\textbf{要证什么}：二维压一维后边界两侧点编码差异大。\\
+\textbf{怎么证}：二分边界两侧落在不同编码段，前缀不同；
+跨边界邻近不能只看前缀。\\
+\textbf{数值核对}：周边查询需补相邻编码段。\\
+\textbf{用在正文哪节}：7.4 GeoHash 与一维编码。\\
+\textbf{常见错解}：编码相近必然位置相近。
+
+\noindent\textbf{14. 召回率口径依赖基准集}\\
+\textbf{要证什么}：Recall@$k$ 不能脱离基准集与 $k$ 横比。\\
+\textbf{怎么证}：召回为前 $k$ 条覆盖标准答案前 $k$ 条的
+比例；基准集或 $k$ 更换，数值含义改变。\\
+\textbf{数值核对}：0.95 召回在 $k=10$ 与 $k=100$ 口径不同。\\
+\textbf{用在正文哪节}：8.1 相似查询与距离度量。\\
+\textbf{常见错解}：把召回率当作全库错误率。
+
+\noindent\textbf{15. 索引代价须三笔合并记账}\\
+\textbf{要证什么}：空间、写入、维护代价随索引数量累积。\\
+\textbf{怎么证}：每条索引占键与位置存储；写入同步更新各
+索引；分布变化后需整理重建。\\
+\textbf{数值核对}：未被查询命中的索引只付代价不产生收益。\\
+\textbf{用在正文哪节}：9.1 三笔代价：空间、写入、维护。\\
+\textbf{常见错解}：把索引建成后视为无需再管的资产。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+每处五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 静态索引不为写入留口子}\\
+\textbf{要证什么}：静态集合可把结构为查询极致优化。\\
+\textbf{怎么证}：一次性建库后集合不变，无扩容、分裂、
+合并路径；结构选择只看查询模式。\\
+\textbf{数值核对}：书后索引、只读词典属此类。\\
+\textbf{用在正文哪节}：1.5 深入：静态索引与动态索引。\\
+\textbf{常见错解}：把静态结构结论套到持续写入场景。
+
+\noindent\textbf{2. 直接寻址受键空间范围约束}\\
+\textbf{要证什么}：数组下标映射只在键空间紧凑时成立。\\
+\textbf{怎么证}：数组大小随取值范围开；范围过大时空置
+与内存不可承受。\\
+\textbf{数值核对}：32 位编号直接位图需 $2^{32}$ 位。\\
+\textbf{用在正文哪节}：2.1 直接寻址与数组下标。\\
+\textbf{常见错解}：以为任何整数键都能开数组直查。
+
+\noindent\textbf{3. 开放寻址装填存在上限}\\
+\textbf{要证什么}：$\alpha$ 过高时探测序列显著变长。\\
+\textbf{怎么证}：空位减少，冲突后探测距离增加；删除需
+墓碑标记，不能直接清槽。\\
+\textbf{数值核对}：工程阈值常见 0.7 上下。\\
+\textbf{用在正文哪节}：2.3 冲突：链地址与开放寻址。\\
+\textbf{常见错解}：为省空间把装填因子压到接近 1。
+
+\noindent\textbf{4. 扩容搬迁为 $O(n)$ 并分摊}\\
+\textbf{要证什么}：单次扩容搬迁全部条目，单条摊到常数。\\
+\textbf{怎么证}：新表重算哈希逐条迁入；搬迁间隔内插入
+分摊搬迁成本。\\
+\textbf{数值核对}：$n=800$ 扩容到 $m'=2048$ 搬 800 条。\\
+\textbf{用在正文哪节}：2.4 负载因子与扩容搬迁。\\
+\textbf{常见错解}：把扩容成本记到单次点查上。
+
+\noindent\textbf{5. 磁盘页读取决定节点大小}\\
+\textbf{要证什么}：节点对齐页大小以减少访盘次数。\\
+\textbf{怎么证}：一次页读取带回一批键指引；节点过大
+跨页，过小增加路径层数。\\
+\textbf{数值核对}：4 KB 页、16 字节指引对应扇出约 256。\\
+\textbf{用在正文哪节}：3.2 页、扇出与层数。\\
+\textbf{常见错解}：在内存口径下照搬磁盘页参数。
+
+\noindent\textbf{6. 叶子分裂逐层上浮中间键}\\
+\textbf{要证什么}：分裂向上传递，最坏直达根。\\
+\textbf{怎么证}：叶子对半拆，中间键上浮父节点；父满则
+继续分裂；根分裂树高加一层。\\
+\textbf{数值核对}：分裂路径长度随树高，非常数。\\
+\textbf{用在正文哪节}：3.3 插入分裂与合并。\\
+\textbf{常见错解}：认为插入只改叶子一页。
+
+\noindent\textbf{7. 词典与 posting 分离存放}\\
+\textbf{要证什么}：小而频访的词典与大而按需的列表分开组织。\\
+\textbf{怎么证}：词典条目少、查询常访问，优先常驻；
+posting 体积大，按词项读块。\\
+\textbf{数值核对}：万级词典条目与百万级 posting 体量
+不同量级。\\
+\textbf{用在正文哪节}：4.2 词典与 posting list。\\
+\textbf{常见错解}：把词典与列表按同一存储口径估算。
+
+\noindent\textbf{8. 段合并对应压实思路}\\
+\textbf{要证什么}：小段后台归并为大段，清理删除标记。\\
+\textbf{怎么证}：新写进小段避免改大列表；合并时重写
+词典与 posting，墓碑清除。\\
+\textbf{数值核对}：合并重写量随段数量与更新率上升。\\
+\textbf{用在正文哪节}：4.6 深入：更新与段合并。\\
+\textbf{常见错解}：以为新文档直接改大 posting 中间位置。
+
+\noindent\textbf{9. 位图空间随键空间走}\\
+\textbf{要证什么}：位向量大小由取值范围而非条目数决定。\\
+\textbf{怎么证}：每个可能键占一位；稀疏大键空间大量
+位空置。\\
+\textbf{数值核对}：短编号千级范围位图极省，32 位空间
+则不可行。\\
+\textbf{用在正文哪节}：5.1 位图：位向量做成员判定。\\
+\textbf{常见错解}：按条目数而非键空间估位图体积。
+
+\noindent\textbf{10. 计数布隆以空间换删除能力}\\
+\textbf{要证什么}：计数槽支持加减，但槽位变宽且有上限。\\
+\textbf{怎么证}：每槽小计数器，插入加一删除减一；计数
+溢出需兜底处理。\\
+\textbf{数值核对}：槽位从一位变为计数单元，空间上升。\\
+\textbf{用在正文哪节}：5.4 删除难题与计数布隆。\\
+\textbf{常见错解}：以为计数布隆没有额外空间代价。
+
+\noindent\textbf{11. IVF 漏召回来自簇边界}\\
+\textbf{要证什么}：未探查簇中的邻近样本会被漏掉。\\
+\textbf{怎么证}：查询只取最近 $n\_probe$ 簇；边界向量
+归属相邻簇，未探查即不在候选。\\
+\textbf{数值核对}：增大 $n\_probe$ 召回升、计算量同步升。\\
+\textbf{用在正文哪节}：8.2 倒排簇（IVF）。\\
+\textbf{常见错解}：把聚类分桶当作精确最近邻。
+
+\noindent\textbf{12. HNSW 成本在图边与维护}\\
+\textbf{要证什么}：图索引召回优势伴随内存与建图成本。\\
+\textbf{怎么证}：每条边存邻居编号；插入维护局部连接，
+高频更新需重连。\\
+\textbf{数值核对}：百万级条目图边数量随连接度增长。\\
+\textbf{用在正文哪节}：8.3 图索引 HNSW。\\
+\textbf{常见错解}：只比较查询延迟而不计内存与建图。

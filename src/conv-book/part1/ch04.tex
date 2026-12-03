@@ -1,0 +1,122 @@
+\chapter{卷积与微分方程：冲激响应与格林函数}
+\markboth{第 4 章\quad 卷积与微分方程：冲激响应与格林函数}{第 4 章\quad 卷积与微分方程：冲激响应与格林函数}
+
+微分方程的解怎么写成卷积？这一章回答：线性时不变（LTI）系统由冲激响应完全刻画，
+输出是输入与冲激响应的卷积；偏微分方程边值问题里，同一个对象叫格林函数。
+代价先讲：卷积表示成立的前提是线性与时不变性；非线性、时变系统没有一张统一的
+冲激响应表可查。
+
+\section{线性时不变系统}
+
+把系统看成映射 $x\mapsto y$。\textbf{线性}指可加性与齐次性：
+
+\begin{equation}
+T(\alpha x_1+\beta x_2)=\alpha T(x_1)+\beta T(x_2).
+\end{equation}
+
+\textbf{时不变}指输入延迟 $\tau$，输出只跟着延迟 $\tau$，形状不变。两个条件合起来，
+系统的行为可以用一个固定核 $h$ 记账：
+
+\begin{equation}
+y(t)=(x*h)(t)=\int x(\tau)h(t-\tau)\,d\tau .
+\end{equation}
+
+\section{冲激响应}
+
+\textbf{冲激响应} $h(t)$ 是系统在输入为单位冲激 $\delta$ 时的输出。冲激把能量
+集中到一瞬间，相当于“叩一下系统”；$h$ 记录这一叩之后系统如何回响。任何输入都
+可分解成一串加权冲激，线性性保证总输出是各冲激响应的加权叠加——这正是卷积式
+的来历。
+
+\begin{keypoint}
+\kp{一句话}LTI 系统 = 一张冲激响应表；输出 $y=x*h$。$h$ 既在时域刻画回响，
+又经 Fourier 变换给出频率响应。
+\end{keypoint}
+
+\section{微分方程的卷积表示}
+
+常系数线性微分方程
+
+\begin{equation}
+a_k y^{(k)}+\cdots+a_1 y'+a_0 y=x(t)
+\end{equation}
+
+在零初始条件下是 LTI 系统。对方程两边做 Fourier 变换，微分变成乘 $i\omega$，
+于是
+
+\begin{equation}
+Y(\omega)=\frac{X(\omega)}{a_k(i\omega)^k+\cdots+a_0}=H(\omega)X(\omega),
+\end{equation}
+
+$H=1/P(i\omega)$ 即频率响应，反变换得冲激响应 $h$，输出 $y=x*h$。
+\textbf{微分运算本身也可写成卷积：导数对应与差分核卷积。}
+
+\section{格林函数}
+
+偏微分方程边值问题中，\textbf{格林函数} $G(x,\xi)$ 是源点 $\xi$ 处一个单位点源
+在观测点 $x$ 产生的场。线性方程的解是点源影响的叠加：
+
+\begin{equation}
+u(x)=\int G(x,\xi)\,f(\xi)\,d\xi .
+\end{equation}
+
+齐次、平移不变的区域上 $G(x,\xi)=g(x-\xi)$，上式就是卷积。格林函数是冲激响应
+在边值问题里的同名对象：一个核，两种语言。
+
+\needspace{15\baselineskip}
+\section{算例：RC 电路的冲激响应}
+
+一阶 RC 低通电路满足 $RC\,y'+y=x$。频率响应
+
+\begin{equation}
+H(\omega)=\frac{1}{1+i\omega RC},
+\end{equation}
+
+反变换得冲激响应 $h(t)=\frac{1}{RC}e^{-t/RC}\,\mathbf 1_{t\ge0}$（因果指数拖尾）。
+时间常数 $\tau=RC$：$\tau$ 越大拖尾越长，低频通过越多。输入阶跃时输出按
+$1-e^{-t/\tau}$ 上升，这是卷积在一个具体物理系统里的形状。
+
+\needspace{15\baselineskip}
+\section{深入：卷积表示失效在哪}
+
+三条边界要分清：
+
+\begin{enumerate}
+  \item \textbf{非线性}：叠加原理失效，两个输入一起产生的输出不等于各自输出之和，
+        不能用一张 $h$ 记账；
+  \item \textbf{时变}：核随时间改变，$h(t,\tau)$ 不能只写成 $h(t-\tau)$；
+  \item \textbf{分布与广义函数}：冲激 $\delta$ 不是普通函数，卷积按分布意义理解，
+        工程上用窄脉冲近似即可。
+\end{enumerate}
+
+实际电路有饱和、漂移与参数老化，是“近似 LTI”；在工作点附近的小信号范围内，
+卷积表示才够用。
+
+\needspace{15\baselineskip}
+\section{三个常见误解}
+
+\noindent\textbf{一、“任何系统都有冲激响应”。}只有 LTI 系统有固定冲激响应；
+非线性或时变系统的“响应”依赖输入与时刻，不能写成单一核。
+
+\noindent\textbf{二、“格林函数是另一种数学，和卷积无关”。}平移不变区域上格林
+函数就是卷积核；差别只在问题来自边值问题还是时间系统。
+
+\noindent\textbf{三、“冲激响应必须因果”。}因果是实时约束；离线与空间系统的
+冲激响应可以非因果，对称核即是一例。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出线性与时不变的定义。
+        提示：线性看可加齐次；时不变看延迟是否整体平移。
+  \item 为什么任意输入可分解成加权冲激的叠加？
+        提示：采样式积分 $x(t)\approx\sum x(\tau)\delta(t-\tau)\Delta\tau$。
+  \item RC 电路 $H(\omega)=1/(1+i\omega RC)$，时间常数增大时频域怎样变？
+        提示：$\tau=RC$ 越大截止频率越低。
+  \item 格林函数积分在什么条件下退化为卷积？
+        提示：区域齐次平移不变，$G(x,\xi)=g(x-\xi)$。
+  \item 系统出现饱和削顶时，卷积表示还成立吗？
+        提示：非线性进入，叠加原理失效。
+\end{enumerate}
+
+\needspace{15\baselineskip}

@@ -1,0 +1,80 @@
+\chapter{评测：怎么知道一个 OS 好不好}
+\markboth{第 12 章\quad 评测：怎么知道一个 OS 好不好}{第 12 章\quad 评测：怎么知道一个 OS 好不好}
+
+“更快”是最容易说、最难证的话。这一章讲三件事：测什么、怎么测、什么时候“快 1\%”不算快。
+
+\section{测什么}
+
+\begin{itemize}
+  \item \textbf{吞吐}：每秒多少请求/字节；
+  \item \textbf{延迟}：平均值与 p99/p999（尾部）；
+  \item \textbf{可扩展性}：加核/加机，性能怎么变；
+  \item \textbf{公平}：Jain 指数、份额偏差。
+\end{itemize}
+
+\begin{equation}
+\text{报告}\ =\ (\text{指标},\ \text{规模},\ \text{区间})\ \text{三件套};\quad \text{缺一不可}.
+\end{equation}
+
+\section{怎么测}
+
+lmbench（系统调用/上下文切换）、fio（I/O）、sysbench（数据库/CPU）、
+perf/ftrace（内核内观测）。
+
+\textbf{“微基准”测单点，“宏基准”测组合}——两者不能互相替代。
+
+\section{“快 1\%”为什么不成立}
+
+\begin{equation}
+\text{置信区间}\ \approx\ \bar{x}\pm 1.96\frac{s}{\sqrt{n}};\quad
+n=5\ \Rightarrow\ \text{区间宽}\ \approx\ \pm 0.9s.
+\end{equation}
+
+5 次测量、标准差 3\%：95\% 区间约 $\pm2.6\%$。
+\textbf{“1\% 的提升”落在噪声里}——要证明它，要么多次测，要么换更敏感的实验。
+
+\section{尾部延迟}
+
+平均值 1 ms、p99 100 ms：\textbf{用户感受到的是 100 ms}。
+“平均快”掩盖“偶尔卡”。
+
+\begin{equation}
+\text{p99}\ \gg\ \text{均值}\ \Rightarrow\ \text{“均值”不是好指标}.
+\end{equation}
+
+\section{算例：Amdahl 与实测的差}
+
+理论：$p=0.95$、$n=16$，$S=1/(0.05+0.95/16)=9.14$。
+实测常见 6--7：差在“锁竞争、缓存一致性、NUMA 远端访问”。
+\textbf{“理论加速比”是上界，不是承诺}。
+
+\section{深入：评测的三个陷阱}
+
+\begin{enumerate}
+  \item \textbf{选错负载}：用“顺序读”证明“随机写快”；
+  \item \textbf{忽略预热}：冷缓存 vs 热缓存差 10 倍；
+  \item \textbf{只报均值}：掩盖尾部，用户不买账。
+\end{enumerate}
+
+\textbf{“可复现”是评测的底线}：脚本、配置、数据都要给。
+
+\begin{keypoint}
+\kp{评测三件套}指标、规模、区间。
+\textbf{说“快”必须带这三件}；否则只是“感觉”。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、lmbench 的出身。}1990 年代 McKeown 等，
+专测“系统调用、上下文切换、内存带宽”等微基准。\textbf{它让“OS 开销”第一次可比较}。
+
+\noindent\textbf{二、p99 的工程用法。}“99\% 的请求在多少毫秒内完成”，
+比均值更能反映“用户感受到的卡”。\textbf{云厂商的 SLA 常按 p99 写，不按均值}。
+
+\noindent\textbf{三、Amdahl 的原文。}1967 年 AFIPS 会议论文，
+原意是“批评并行计算的乐观”。\textbf{它从来不是“加速指南”，是“上界警告”}。
+
+\section{格局判断}
+评测的方法论比数字重要。\textbf{“快”必须带三件：指标、规模、区间}。
+单点微基准证明不了组合负载，均值掩盖尾部。
+判断一份性能报告，先问“负载是什么、预热做了吗、p99 多少”。
+

@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与口径}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法/口径}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法/口径}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+指令循环 & 取指 $\to$ 译码 $\to$ 执行 $\to$ 取下一条 \\
+存储层次 & 近端高速存储 $\to$ 主存 $\to$ 外存 \\
+总线三线 & 地址线、数据线、控制线（电源地线另计） \\
+链路峰值带宽 & $B=(w/8)\,f$，$w$ 位宽，$f$ 频率 \\
+Amdahl 加速比 & $S(n)=1/((1-p)+p/n)$，$p$ 可并行比例 \\
+Amdahl 极限 & $n\to\infty$ 时 $S\to1/(1-p)$ \\
+roofline 利用率上界 & $u=\min(1,\,B/(rC))$，$r$ 字节/操作，$C$ 计算速率 \\
+整机可用率 & $A=\mathrm{MTBF}/(\mathrm{MTBF}+\mathrm{MTTR})$ \\
+年不可用时间 & $8760(1-A)$ 小时/年 \\
+年耗电量 & $P(\mathrm{kW})\times8760\,\mathrm{h}$，单位 kWh \\
+整机总成本 & 购置折旧 $+$ 电费 $+$ 场地 $+$ 维护 $+$ 许可 \\
+主存配置口径 & 覆盖目标工作集并留出余量 \\
+冗余级别 & 部件冗余 / 链路冗余 / 数据冗余 / 整机冗余 \\
+ECC 边界 & 检出并纠正有限位错误；整体损坏仍靠副本 \\
+功耗包络 & 供电与散热能力框住的功耗上限 \\
+形态约束 & 负载形状、环境约束、使用者位置、成本口径 \\
+CAPEX / OPEX & 一次性设备投入 / 持有期持续费用 \\
+折旧 & 设备价值按使用年限逐年分摊 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 存储程序思想把程序放在哪里？与布线式编程差在哪？
+        \textbf{要点}：可读写存储器；换题从重接线变为更换程序内容。
+  \item 整机五大部件各是什么？
+        \textbf{要点}：运算器、控制器、存储器、输入、输出。
+  \item 整机通路中近端寄存器与主存各承担什么？
+        \textbf{要点}：近端高速暂存操作数；主存存放指令与当前数据。
+  \item 中断入口解决什么问题？
+        \textbf{要点}：外部事件到达时打断顺序执行，避免处理器轮询。
+  \item 存储层次按什么折中排列？
+        \textbf{要点}：速度、容量、单位成本随距离远近的折中。
+  \item 地址线、数据线、控制线各传什么？
+        \textbf{要点}：访问对象、实际数据、方向与时序应答。
+  \item 整机性能为什么必须连同负载一起说？
+        \textbf{要点}：同一机器不同负载形状下完成时间与吞吐不同。
+  \item 冗余分哪四级？
+        \textbf{要点}：部件、链路、数据、整机冗余。
+  \item 整机功耗除处理器外还含哪些项？
+        \textbf{要点}：存储、扩展卡、风扇、磁盘、通信与稳压损耗。
+  \item CAPEX 与 OPEX 如何区分？
+        \textbf{要点}：一次性设备投入；持有期持续发生的电费场地维护许可。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item $16$ 位、$33\,\mathrm{MHz}$ 链路峰值带宽约多少？
+        \textbf{要点}：$16/8\times33=66\,\mathrm{MB/s}$。
+  \item $p=0.85$，$4$ 节点 Amdahl 加速比？
+        \textbf{要点}：$1/(0.15+0.85/4)\approx2.35$。
+  \item $p=0.85$，Amdahl 极限加速比？
+        \textbf{要点}：$1/0.15\approx6.67$。
+  \item 峰值 $100$、带宽支撑 $40$，利用率上界？
+        \textbf{要点}：$40/100=0.40$。
+  \item MTBF $2000\,\mathrm{h}$、MTTR $4\,\mathrm{h}$，可用率？
+        \textbf{要点}：$2000/2004\approx0.9980$。
+  \item 上题年不可用时间约多少小时？
+        \textbf{要点}：$8760\times0.0020\approx17.5\,\mathrm{h}$。
+  \item MTTR 降到 $1\,\mathrm{h}$，可用率？
+        \textbf{要点}：$2000/2001\approx0.9995$。
+  \item $300\,\mathrm{W}$ 整机年耗电多少 kWh？
+        \textbf{要点}：$0.3\times8760=2628\,\mathrm{kWh}$。
+  \item $20$ 台、单台典型 $300\,\mathrm{W}$，机柜典型功耗？
+        \textbf{要点}：$6\,\mathrm{kW}$。
+  \item 工作集 $6\,\mathrm{GB}$，主存按覆盖加余量配多少？
+        \textbf{要点}：至少 $6\,\mathrm{GB}$ 以上，留余量到 $8\,\mathrm{GB}$ 量级。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 推导 Amdahl 加速比公式，并说明串行段如何封顶。
+        \textbf{要点}：并行段 $p/n$，串行段 $1-p$；和为总时间比例。
+  \item 由 roofline 说明带宽约束下利用率上界的取小关系。
+        \textbf{要点}：需求带宽 $rC$ 超过供给 $B$ 时按 $B/(rC)$ 计。
+  \item 推导可用率公式，并说明缩短 MTTR 的作用。
+        \textbf{要点}：正常时间除以总时间；MTTR 下降直接抬高 $A$。
+  \item 推导年耗电量口径，说明散热损耗为何要另计。
+        \textbf{要点}：功率乘时长；空调与配套损耗在整机功耗之外。
+  \item 推导三年总成本构成，指出购置占比为何可能低于一半。
+        \textbf{要点}：折旧外持续发生电费、场地、维护、许可。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termD}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+存储程序 & stored-program & 指令与数据同存于可读写存储器 \\
+五大部件 & five classic components & 运算/控制/存储/输入/输出 \\
+指令周期 & instruction cycle & 取指、译码、执行的循环 \\
+数据通路 & data path & 部件之间传送指令与数据的通道 \\
+中断 & interrupt & 外部事件打断顺序执行的入口 \\
+存储层次 & memory hierarchy & 按远近做速度--容量--成本折中 \\
+主存 & main memory / RAM & 运行时可直接寻址的存储器 \\
+外存 & secondary storage & 断电保持的长期存储介质 \\
+外设 & peripheral & 与外部交换信息的输入/输出/通信部件 \\
+总线 & bus & 部件共享的信息通道 \\
+仲裁 & bus arbitration & 多部件争用总线时决定先后 \\
+交换结构 & fabric / switch fabric & 点对点交换的机内互连结构 \\
+机间互连 & inter-node interconnect & 多台整机之间的连接通道 \\
+Amdahl 定律 & Amdahl's law & 并行加速比受串行段限制 \\
+roofline 模型 & roofline model & 计算与带宽两条约束的外包线 \\
+MTBF & mean time between failures & 平均无故障时间 \\
+MTTR & mean time to repair & 平均修复时间 \\
+ECC & error-correcting code & 检出并纠正有限位错误的校验码 \\
+功耗包络 & power envelope & 供电散热框住的功耗上限 \\
+CAPEX / OPEX & capital / operating expense & 购置折旧 / 持续运营费用 \\
+\end{longtable}}

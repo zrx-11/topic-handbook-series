@@ -1,0 +1,84 @@
+\chapter{2015--2022：学习增强与隐私}
+\markboth{第 10 章\quad 2015--2022：学习增强与隐私}{第 10 章\quad 2015--2022：学习增强与隐私}
+
+机器学习的成功反过来改了算法设计：用预测改进在线决策（学习增强），
+用噪声换隐私（差分隐私）。两者的共同点是\textbf{把“额外信息/额外约束”写进竞争比与误差界}。
+
+\section{学习增强算法}
+
+传统在线算法不知道未来。学习增强假设有一个预测器给出“下一步”的猜测 $\hat y$，
+并允许它错，错的程度记为 $\eta$（预测误差）。
+
+\begin{equation}
+\text{竞争比}\le\min\big(\text{经典界},\ 1+O(\eta)\big),
+\end{equation}
+
+且当 $\eta\to\infty$ 时退回经典界。Lykouris--Vassilvitskii（2018）用这个框架做缓存/租车，
+后续扩展到调度、滑雪租赁、分页。它的价值是\textbf{给“用好预测”一个可证的保证}——
+预测准就更好，预测错也不至于崩。
+
+\section{差分隐私}
+
+两个数据集只差一条记录，算法输出分布几乎相同：
+
+\begin{equation}
+\Pr[\mathcal A(D)\in S]\le e^{\epsilon}\Pr[\mathcal A(D')\in S]+\delta .
+\end{equation}
+
+拉普拉斯机制给计数查询加噪声 $\mathrm{Lap}(\Delta f/\epsilon)$；$\epsilon$ 是隐私预算。
+组合定理：$k$ 次 $\epsilon$ 查询总共 $k\epsilon$（基本组合）或 $O(\sqrt{k\log(1/\delta)})\epsilon$（高级组合）。
+
+\textbf{算法意义}：隐私不是“删掉名字”，是\textbf{输出分布的可证明接近}。
+这把“隐私”从 policy 问题变成了可计算的代价。
+
+\section{在线凸优化与 bandit}
+
+这十年在线学习成熟：跟随正则化领导者（FTRL）、EXP3、UCB。
+遗憾界从 $O(\sqrt T)$ 到 $O(\log T)$（强凸），把“在线”与“统计”接上。
+
+\begin{keypoint}
+\kp{共同的转向}2015 年之后，算法不再只对“输入”说话，还要对“额外信息”（预测）
+与“额外约束”（隐私、能耗）说话。\textbf{代价函数多了几项，最优的定义也变了。}
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：预测误差怎么换成竞争比}
+
+滑雪租赁，经典竞争比 2。学习增强后：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{$\eta$ 与竞争比}
+\label{tab:learn-aug}
+\begin{tabular}{@{}p{2.6cm}p{4.2cm}p{4.8cm}@{}}
+\toprule
+\theadrow
+预测误差 $\eta$ & 竞争比 & 含义 \\
+\midrule
+0 & 1.0 & 预测完全准，等于离线最优 \\
+0.1 & 约 1.1 & 略差于最优 \\
+1 & 约 2 & 退回经典界 \\
+$\infty$ & 2 & 预测完全无用 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+关键性质是\textbf{单调}：$\eta$ 越小，界越好；$\eta$ 再大也不超过经典界。
+这保证“用预测不会更差”——工程上敢上线的前提，不是“平均更好”，是“最坏不退化”。
+
+
+\needspace{15\baselineskip}
+\section{深入：隐私预算怎么组合}
+
+$k$ 次 $\epsilon$-差分隐私查询：
+
+\begin{equation}
+\text{基本组合：}k\epsilon;\qquad
+\text{高级组合：}\epsilon\sqrt{2k\ln(1/\delta)}+k\epsilon(e^{\epsilon}-1).
+\end{equation}
+
+$\epsilon=0.1$、$k=100$：基本给 10，高级给约 $0.1\sqrt{2\cdot100\cdot4.6}\approx1.36$。
+差别是“线性”与“平方根”——查询越多，高级组合越省。\textbf{隐私预算是会消耗的资源}，
+这是把“隐私”写成算法代价的关键一步。
+

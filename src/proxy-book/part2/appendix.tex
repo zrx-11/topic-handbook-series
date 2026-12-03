@@ -1,0 +1,487 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{反向代理大事年表（1995--2026）}\label{tab:chronP}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1995 & Harvest 缓存项目启动 & Squid 的技术前身 \\
+1996 & Squid 发布 & 早期正向代理与层级缓存 \\
+1998 & Akamai 成立 & 内容分发网络起步 \\
+2000 & Apache mod\_proxy 常见配置 & Web 服务器附带代理能力 \\
+2002 & 层级缓存与父代理普及 & 跨机构复用回源副本 \\
+2004 & nginx 0.1.0 公开发布 & 事件驱动代理路线 \\
+2006 & HAProxy 早期版本；Varnish 起步 & 均衡器与专用缓存分头发展 \\
+2008 & HAProxy 走向成熟 & 负载均衡专业化 \\
+2010 & CDN 边缘节点规模化 & 缓存下沉到就近位置 \\
+2011 & Varnish 3 发布 & 缓存策略可编程 \\
+2012 & 缓存层独立成常见结构 & 缓存与转发分层部署 \\
+2013 & 边缘规则与证书托管扩展 & 安全能力前置到边缘 \\
+2015 & HTTP/2 RFC 7540 发布 & 多路复用改写连接模型 \\
+2015 & TLS 终止集中到入口 & 证书与加解密入口化 \\
+2016 & Envoy 开源 & 云原生代理出现 \\
+2017 & service mesh 方案出现 & 边车模式进入实践 \\
+2018 & Envoy 随网格普及 & 数据面代理标准化 \\
+2019 & Kubernetes Ingress 广泛使用 & 入口配置对象化 \\
+2020 & NIST SP 800-207 发布 & 零信任架构框架化 \\
+2020 & 网格内 mTLS 默认互验 & 服务间身份认证普及 \\
+2020 & Gateway API 进入演进 & 入口角色分离 \\
+2022 & eBPF 在容器网络使用增多 & 转发下沉到可编程内核层 \\
+2023 & L7 网关与内核态转发配合 & 两层分工成型 \\
+2024 & AI 网关承接模型上游 & 入口对象扩展到模型 \\
+2025 & 模型路由与 token 计量普及 & 配额与计费进入口层 \\
+2026 & 入口层成本与可观测性独立成议题 & 入口作为系统收口 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、HTTP 与代理基础（必读）}
+\begin{itemize}
+  \item Fielding 等，RFC 7230--7235（HTTP/1.1 语义与报文）；
+  \item RFC 7540（HTTP/2）；RFC 7541（HPACK）。
+\end{itemize}
+
+\noindent\textbf{二、代理与均衡器实现文档（必读）}
+\begin{itemize}
+  \item nginx 官方文档：反向代理、负载均衡与缓存配置；
+  \item HAProxy 官方文档：调度算法、健康检查与粘性；
+  \item Varnish 官方文档：VCL 与缓存策略。
+\end{itemize}
+
+\noindent\textbf{三、缓存与 CDN（选读）}
+\begin{itemize}
+  \item CDN 厂商公开的缓存规则与回源策略说明；
+  \item 代理缓存相关 RFC 中关于 Cache-Control 与 Vary 的小节。
+\end{itemize}
+
+\noindent\textbf{四、service mesh 与边车（选读）}
+\begin{itemize}
+  \item Envoy 官方文档：xDS 接口与配置下发；
+  \item 公开的 mesh 架构说明：数据面与控制面职责划分。
+\end{itemize}
+
+\noindent\textbf{五、安全与零信任（必读）}
+\begin{itemize}
+  \item NIST SP 800-207《Zero Trust Architecture》；
+  \item mTLS 与证书轮换的工程实践文档。
+\end{itemize}
+
+\noindent\textbf{六、内核可编程与观测（选读）}
+\begin{itemize}
+  \item eBPF 官方文档：挂载点、验证器与网络观测；
+  \item 代理可观测性相关公开指南：指标、日志与链路追踪口径。
+\end{itemize}
+
+\noindent\textbf{七、动手项目（选做）}
+\begin{itemize}
+  \item 用附录 F 的脚本跑通令牌桶、连接分配与命中率数值表；
+  \item 在本机起一个反向代理，改写 Host 与 XFF 并观察上游收到的头；
+  \item 给一个示例服务配主动健康检查与熔断，模拟上游卡死观察摘除；
+  \item 按附录 F 的超时链脚本，串联三段超时并观察总预算。
+\end{itemize}
+
+\chapter{从零实现：六个小实验}
+\markboth{附录 F\quad 从零实现：六个小实验}{附录 F\quad 从零实现：六个小实验}
+
+以下代码为纯 Python 标准库实现，可直接运行，用来「看见」正文里的机制。
+
+\noindent\textbf{1. 令牌桶限流模拟}
+\begin{lstlisting}[style=py]
+import time
+
+class TokenBucket:
+    def __init__(self, rate, capacity):
+        self.rate = rate            # 每秒补充令牌数
+        self.capacity = capacity
+        self.tokens = capacity
+        self.last = 0.0
+
+    def allow(self, n=1, now=0.0):
+        self.tokens = min(self.capacity,
+                          self.tokens + (now - self.last) * self.rate)
+        self.last = now
+        if self.tokens >= n:
+            self.tokens -= n
+            return True
+        return False
+
+if __name__ == "__main__":
+    b = TokenBucket(rate=1000, capacity=200)
+    # 第一秒内涌入 1500：满桶 200 + 秒内补充 1000 = 1200 可放行
+    allowed = min(1500, b.capacity + b.rate * 1)
+    print("allowed:", allowed, "rejected:", 1500 - allowed)
+\end{lstlisting}
+
+\noindent\textbf{2. 轮询与最少连接分配}
+\begin{lstlisting}[style=py]
+class RoundRobin:
+    def __init__(self, upstreams):
+        self.u = upstreams
+        self.i = 0
+    def next(self):
+        u = self.u[self.i % len(self.u)]
+        self.i += 1
+        return u
+
+class LeastConn:
+    def __init__(self, upstreams):
+        self.conn = {u: 0 for u in upstreams}
+    def next(self):
+        u = min(self.conn, key=self.conn.get)
+        self.conn[u] += 1
+        return u
+    def release(self, u):
+        self.conn[u] -= 1
+
+if __name__ == "__main__":
+    rr = RoundRobin(["u1", "u2", "u3", "u4"])
+    print([rr.next() for _ in range(6)])
+    lc = LeastConn(["u1", "u2", "u3", "u4"])
+    pick = [lc.next() for _ in range(6)]
+    print(pick)
+\end{lstlisting}
+
+\noindent\textbf{3. 缓存命中率随 TTL 的数值表}
+\begin{lstlisting}[style=py]
+def avg_latency(h, hit_ms, miss_ms):
+    return h * hit_ms + (1 - h) * miss_ms
+
+if __name__ == "__main__":
+    hit, miss = 0.3, 12.0
+    for h in (0.50, 0.80, 0.95, 0.99):
+        print(f"h={h:.2f}  avg={avg_latency(h, hit, miss):.3f} ms"
+              f"  miss_share={1-h:.0%}")
+\end{lstlisting}
+
+\noindent\textbf{4. XFF 可信取值}
+\begin{lstlisting}[style=py]
+def client_ip(xff, trusted_hops):
+    parts = [p.strip() for p in xff.split(",") if p.strip()]
+    # 从右向左数 trusted_hops 个代理，其后第一个为真实客户端
+    if len(parts) <= trusted_hops:
+        return parts[0] if parts else None
+    return parts[-(trusted_hops + 1)]
+
+if __name__ == "__main__":
+    xff = "198.51.100.1, 203.0.113.7, 10.20.0.1, 10.20.0.9"
+    print(client_ip(xff, 2))   # 203.0.113.7
+\end{lstlisting}
+
+\noindent\textbf{5. 熔断三态状态机}
+\begin{lstlisting}[style=py]
+class CircuitBreaker:
+    CLOSED, OPEN, HALF = "closed", "open", "half"
+    def __init__(self, fail_threshold=3, recover_secs=5):
+        self.state = self.CLOSED
+        self.fails = 0
+        self.threshold = fail_threshold
+        self.recover = recover_secs
+        self.opened_at = 0.0
+    def on_failure(self, now):
+        self.fails += 1
+        if self.fails >= self.threshold:
+            self.state = self.OPEN
+            self.opened_at = now
+    def on_success(self):
+        self.fails = 0
+        self.state = self.CLOSED
+    def allow(self, now):
+        if self.state == self.OPEN:
+            if now - self.opened_at >= self.recover:
+                self.state = self.HALF
+            else:
+                return False
+        return True
+
+if __name__ == "__main__":
+    cb = CircuitBreaker()
+    for _ in range(3):
+        cb.on_failure(1.0)
+    print(cb.state, "allow?", cb.allow(2.0))
+    print(cb.allow(7.0))   # 进入半开，允许试探
+\end{lstlisting}
+
+\noindent\textbf{6. 超时链叠加}
+\begin{lstlisting}[style=py]
+def chain_budget(connect_s, header_s, body_s):
+    return connect_s + header_s + body_s
+
+if __name__ == "__main__":
+    budget = chain_budget(1.0, 3.0, 10.0)
+    print("timeout chain budget (s):", budget)
+    # 重试一次时，总预算还要乘上次数上限
+    print("with 1 retry:", budget * 2)
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termP2}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+CDN & content delivery network & 分布式就近缓存与分发网络 \\
+边缘节点 & edge node & 靠近用户的入口缓存/代理节点 \\
+anycast & anycast routing & 同前缀多地宣告，按路由就近接入 \\
+缓存层级 & cache hierarchy & 多级代理逐级回源的缓存结构 \\
+事件驱动 & event-driven & 少数执行体轮询大量连接 \\
+边车 & sidecar & 部署在服务实例旁的代理进程 \\
+服务网格 & service mesh & 数据面代理加控制面的整体结构 \\
+xDS & discovery service & 控制面向数据面流式下发配置的接口族 \\
+数据面 & data plane & 执行转发与策略的代理实例 \\
+控制面 & control plane & 聚合规则并下发数据面的组件 \\
+Ingress & Ingress resource & 集群内声明入口路由的资源对象 \\
+Gateway API & Gateway API & 角色分离的新一代入口接口 \\
+零信任 & zero trust & 每次访问都验证身份与权限 \\
+eBPF & extended BPF & 内核内受控执行的可编程探针 \\
+内核态转发 & kernel-space forwarding & 包路径在内核内完成分流 \\
+AI 网关 & AI gateway & 面向模型上游的路由、计量与流式网关 \\
+token 计量 & token metering & 按输入输出 token 记录配额与账单 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 推导四层代理串联的总转发开销，并说明尾延迟为何比均值更受层数影响。
+        \textbf{提示}：各层开销相加；p99 由各层长尾叠加。
+        \textbf{要点}：$t=\sum_i t_i$；均值可抵消波动，尾部叠加不抵消。
+  \item 推导令牌桶单秒放行上限与长期速率约束。
+        \textbf{提示}：初始满桶 + 秒内补充。
+        \textbf{要点}：突发 $\le B+r$，长期 $\le r$。
+  \item 推导缓存命中率与平均延迟的关系，并求 $h\to1$ 的极限。
+        \textbf{提示}：全期望加权。
+        \textbf{要点}：$\bar t=h t_{\text{hit}}+(1-h)t_{\text{miss}}$，
+        极限为 $t_{\text{hit}}$。
+  \item 推导边车在途连接数与每实例代理开销的总量关系。
+        \textbf{提示}：实例数乘单实例占用。
+        \textbf{要点}：$\Delta=n\cdot c$；规模线性放大代理成本。
+  \item 推导流式请求两段超时应如何分别设置。
+        \textbf{提示}：首 token 段与生成段分开计量。
+        \textbf{要点}：首段等首包，生成段按最长生成时长，不能共用普通请求超时。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+\noindent\textbf{1. 代理串联延迟}
+\textbf{要证什么}：$n$ 层代理的转发开销为各层之和。
+\textbf{怎么证}：路径串联，延迟可加。
+\textbf{数值核对}：四层 0.3+0.5+0.6+0.8=2.2 ms。
+\textbf{用在正文哪节}：1.5、12.4。
+\textbf{常见错解}：取各层最大值而不是相加。
+
+\noindent\textbf{2. XFF 可信位置}
+\textbf{要证什么}：可信代理以右的序列才可追溯。
+\textbf{怎么证}：每跳追加，预置值在最左且不可信。
+\textbf{数值核对}：两跳可信时取倒数第三项。
+\textbf{用在正文哪节}：2.2、2.5。
+\textbf{常见错解}：直接取第一个地址。
+
+\noindent\textbf{3. 轮询分配}
+\textbf{要证什么}：$n$ 节点第 $k$ 次落到 $u_{((k-1)\bmod n)+1}$。
+\textbf{怎么证}：周期为 $n$ 的循环取模。
+\textbf{数值核对}：四节点第六次回到第二台。
+\textbf{用在正文哪节}：3.1。
+\textbf{常见错解}：把轮询当成按负载分配。
+
+\noindent\textbf{4. WRR 比例}
+\textbf{要证什么}：节点 $i$ 分到 $w_i/\sum w_j$。
+\textbf{怎么证}：权重按比例占总权重。
+\textbf{数值核对}：4、2、2、1 时第一台约 4/9。
+\textbf{用在正文哪节}：3.1。
+\textbf{常见错解}：权重数值直接当请求数。
+
+\noindent\textbf{5. 命中率加权延迟}
+\textbf{要证什么}：$\bar t=h t_{\text{hit}}+(1-h)t_{\text{miss}}$。
+\textbf{怎么证}：全期望按命中率加权。
+\textbf{数值核对}：$h=0.95$、0.3/12 ms 得 0.885 ms。
+\textbf{用在正文哪节}：4.2、4.5。
+\textbf{常见错解}：只算回源或只算命中。
+
+\noindent\textbf{6. 令牌桶上限}
+\textbf{要证什么}：单秒放行 $\le B+r$，长期 $\le r$。
+\textbf{怎么证}：满桶初始令牌加秒内补充。
+\textbf{数值核对}：$B=200$、$r=1000$，上限 1200。
+\textbf{用在正文哪节}：7.1、7.5。
+\textbf{常见错解}：认为桶能无限吸收突发。
+
+\noindent\textbf{7. 漏桶匀速}
+\textbf{要证什么}：流出速率恒为 $r$，突发入桶排队。
+\textbf{怎么证}：桶以固定速率消费请求。
+\textbf{数值核对}：$r=1000$，1500 请求中 500 排队。
+\textbf{用在正文哪节}：7.1。
+\textbf{常见错解}：把漏桶当成允许突发的桶。
+
+\noindent\textbf{8. 连接池稳态吞吐}
+\textbf{要证什么}：吞吐上界为 $C/t_{\text{proc}}$。
+\textbf{怎么证}：并发数除以单请求占用时间。
+\textbf{数值核对}：$C=200$、20 ms 得 $10^4$/s。
+\textbf{用在正文哪节}：6.2、6.5。
+\textbf{常见错解}：把连接数当吞吐。
+
+\noindent\textbf{9. 超时链相加}
+\textbf{要证什么}：串联超时总预算为各段之和。
+\textbf{怎么证}：各段顺序占用时间。
+\textbf{数值核对}：1+3+10=14 s。
+\textbf{用在正文哪节}：6.3、11.3。
+\textbf{常见错解}：取最长一段作为总超时。
+
+\noindent\textbf{10. 熔断状态恢复条件}
+\textbf{要证什么}：半开试探通过才回到关闭。
+\textbf{怎么证}：状态机按失败计数与计时迁移。
+\textbf{数值核对}：连续 3 次失败打开，计时结束转半开。
+\textbf{用在正文哪节}：7.3、8.3。
+\textbf{常见错解}：超时一到直接全量放回。
+
+\noindent\textbf{11. 摘除后容量}
+\textbf{要证什么}：剩余容量为存活节点上限之和。
+\textbf{怎么证}：逐节点上限相加。
+\textbf{数值核对}：八台各 1000，摘一台余 7000/s。
+\textbf{用在正文哪节}：8.4、8.5。
+\textbf{常见错解}：默认七台能均分八台的流量。
+
+\noindent\textbf{12. 重试放大倍数}
+\textbf{要证什么}：故障期流量放大至 $1+$ 重试次数。
+\textbf{怎么证}：每次失败再发一次。
+\textbf{数值核对}：重试 2 次最多 3 倍上游压力。
+\textbf{用在正文哪节}：8.3。
+\textbf{常见错解}：认为重试不增加上游负载。
+
+\noindent\textbf{13. 终止式内网风险}
+\textbf{要证什么}：终止只加密到入口，内网段需另行设计。
+\textbf{怎么证}：解密点之后报文为明文。
+\textbf{数值核对}：无固定数值，按内网方案核验。
+\textbf{用在正文哪节}：5.1、5.5。
+\textbf{常见错解}：认为入口 TLS 即全链路加密。
+
+\noindent\textbf{14. 边车成本线性放大}
+\textbf{要证什么}：代理总量开销随实例数线性增长。
+\textbf{怎么证}：单实例占用乘实例数。
+\textbf{数值核对}：100 实例各 0.1 核 = 10 核。
+\textbf{用在正文哪节}：7.4。
+\textbf{常见错解}：把边车当成可忽略的零成本。
+
+\noindent\textbf{15. 流式两段延迟}
+\textbf{要证什么}：首 token 与生成段应分别计量超时。
+\textbf{怎么证}：两段等待性质不同，分段计时。
+\textbf{数值核对}：0.8 s + 50 s = 50.8 s。
+\textbf{用在正文哪节}：11.3、11.5。
+\textbf{常见错解}：用普通请求超时切断生成中的流。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. 正向与反向方向}
+\textbf{要证什么}：正向替客户端，反向替服务器。
+\textbf{怎么证}：按代理隐藏的对象与请求方向区分。
+\textbf{数值核对}：无。
+\textbf{用在正文哪节}：1.1。
+\textbf{常见错解}：把两种方向混称代理。
+
+\noindent\textbf{2. 四层与七层可见性}
+\textbf{要证什么}：四层只见地址端口，七层可读应用头。
+\textbf{怎么证}：按解析到的协议层划分。
+\textbf{数值核对}：无。
+\textbf{用在正文哪节}：1.3、3.1。
+\textbf{常见错解}：认为四层也能按路径路由。
+
+\noindent\textbf{3. 一致性哈希重映射范围}
+\textbf{要证什么}：增减节点只影响环上相邻段。
+\textbf{怎么证}：哈希环映射，键只改落到相邻节点。
+\textbf{数值核对}：证明细节见《架构》分册，本书只给结论。
+\textbf{用在正文哪节}：3.3。
+\textbf{常见错解}：把一致性哈希等同于普通取模。
+
+\noindent\textbf{4. Vary 副本组合}
+\textbf{要证什么}：Vary 列出的头构成副本维度。
+\textbf{怎么证}：按这些头取值拆分缓存键。
+\textbf{数值核对}：两个二值维度最多四组合。
+\textbf{用在正文哪节}：4.3。
+\textbf{常见错解}：忽略 Vary 把不同内容共用一份。
+
+\noindent\textbf{5. 穿透与击穿区分}
+\textbf{要证什么}：穿透是键不存在，击穿是热门键过期并发回源。
+\textbf{怎么证}：按 miss 成因分类。
+\textbf{数值核对}：无。
+\textbf{用在正文哪节}：4.4。
+\textbf{常见错解}：两类兜底手段互相替代。
+
+\noindent\textbf{6. SNI 选证书}
+\textbf{要证什么}：同一 IP 按 SNI 选择对应证书。
+\textbf{怎么证}：ClientHello 携带域名，握手前选定。
+\textbf{数值核对}：无。
+\textbf{用在正文哪节}：5.2。
+\textbf{常见错解}：把 SNI 与 Host 当成同一字段。
+
+\noindent\textbf{7. mTLS 认证方向}
+\textbf{要证什么}：mTLS 额外校验客户端证书。
+\textbf{怎么证}：握手阶段双向交换证书并验证。
+\textbf{数值核对}：无。
+\textbf{用在正文哪节}：5.4、9.3。
+\textbf{常见错解}：认为 mTLS 替代应用鉴权。
+
+\noindent\textbf{8. 主动检查滞后}
+\textbf{要证什么}：摘除滞后约为间隔乘失败次数。
+\textbf{怎么证}：探测间隔固定，连续失败达阈值才摘除。
+\textbf{数值核对}：5 s 间隔、3 次失败约 15 s。
+\textbf{用在正文哪节}：8.1、8.5。
+\textbf{常见错解}：认为主动检查零滞后。
+
+\noindent\textbf{9. 入口规则分层}
+\textbf{要证什么}：规则层与实现层解耦。
+\textbf{怎么证}：对象声明与代理配置经控制器翻译。
+\textbf{数值核对}：无。
+\textbf{用在正文哪节}：8.1、8.5。
+\textbf{常见错解}：规则没生效只查代理配置。
+
+\noindent\textbf{10. 控制面下发一致性}
+\textbf{要证什么}：数据面配置来自控制面推送。
+\textbf{怎么证}：xDS 流式下发，端点与规则同步。
+\textbf{数值核对}：无。
+\textbf{用在正文哪节}：7.2。
+\textbf{常见错解}：边车配置逐台手写。
+
+\noindent\textbf{11. 内核态能力边界}
+\textbf{要证什么}：内核可编程程序受验证器与挂载点约束。
+\textbf{怎么证}：有界指令集、越界访问被拦截。
+\textbf{数值核对}：指令与能力上限随内核版本而定。
+\textbf{用在正文哪节}：10.1、10.2。
+\textbf{常见错解}：把 eBPF 当成任意内核代码。
+
+\noindent\textbf{12. AI 网关机制延续性}
+\textbf{要证什么}：模型上游仍复用路由、限流、健康检查机制。
+\textbf{怎么证}：入口机制集合不变，路由键与计量对象扩展。
+\textbf{数值核对}：无。
+\textbf{用在正文哪节}：11.1、11.5。
+\textbf{常见错解}：认为 AI 网关另起一套网络栈。

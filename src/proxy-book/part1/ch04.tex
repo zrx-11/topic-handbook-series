@@ -1,0 +1,121 @@
+\chapter{缓存}
+\markboth{第 4 章\quad 缓存}{第 4 章\quad 缓存}
+
+入口层把上游的响应存一份，下次同样的请求直接回缓存，少打一轮上游。
+缓存降低上游压力与平均延迟，但也带来一套新故障：键选错、新鲜度判错、
+失效不彻底、未命中时并发打穿。本章讲缓存键、TTL、Vary 与失效穿透。
+
+\section{缓存键与可缓存性}
+
+缓存键由请求中影响响应的字段组成：通常是方法、主机、路径与查询串；
+需要区分用户时再带上授权标识的派生值。键的粒度决定命中率与正确性：
+
+\begin{itemize}
+  \item \textbf{键太粗}：不同用户、不同语言共用一份响应，串数据；
+  \item \textbf{键太细}：每个用户一份，命中率逼近零，缓存退化成副本。
+\end{itemize}
+
+可缓存性先看响应语义：GET/HEAD 一般可缓存；POST 多数不可缓存；
+带 \texttt{Cache-Control: no-store} 的响应禁止落缓存；需要鉴权且不共享的响应
+不进公共缓存。\textbf{错把不可共享的响应存进公共缓存，是入口侧最严重的缓存事故之一}。
+
+\section{TTL 与新鲜度}
+
+TTL（存活时间）决定一份响应能被直接复用多久。缓存还要服从响应头里的
+新鲜度指示：\texttt{max-age}、\texttt{stale-while-revalidate}、
+\texttt{stale-if-error}。新鲜期内直接回缓存；过期后可先回旧副本、
+后台再校验（revalidate）。
+
+\begin{equation}
+\text{命中率}\ h=\frac{\text{命中次数}}{\text{总请求次数}},\qquad
+\text{平均延迟}\ \bar t=h\,t_{\text{hit}}+(1-h)\,t_{\text{miss}}.
+\end{equation}
+
+\textbf{故障模式}：TTL 过长，数据陈旧；TTL 过短，命中率低、上游没减压；
+后台校验风暴让过期瞬间的 miss 同时回源。
+
+\section{Vary 与内容协商}
+
+同一 URL 对不同客户端返回不同内容（语言、编码、客户端类型），
+靠 \texttt{Vary} 头列出参与区分的请求头，如 \texttt{Accept-Encoding}、
+\texttt{Accept-Language}。缓存必须按这些头拆副本；忽略 Vary，
+会把压缩版回给未压缩客户端，或把 A 语言回给 B 语言。
+
+\textbf{代价}：Vary 字段越多，副本组合越多，命中率被切碎；
+\texttt{Vary: Cookie} 这类值几乎一人一份，公共缓存基本失效。
+
+\section{失效、穿透与击穿}
+
+三类故障常被混在一起：
+
+\begin{itemize}
+  \item \textbf{失效（invalidation）}：上游数据变了，缓存没及时更新，
+        回陈旧数据；主动失效要按键精确剔除，批量刷新要防回源风暴；
+  \item \textbf{缓存穿透（penetration）}：请求的键根本不存在（恶意探测或
+        非法参数），缓存与上游都没有，每次都打到上游；靠空结果短 TTL 或
+        布隆类过滤兜底；
+  \item \textbf{缓存击穿（breakdown）}：热门键过期瞬间，大量并发同时回源，
+        把上游打垮；靠单飞（single-flight，同一键只放一个回源请求）、
+        互斥重建或不过期加后台更新缓解。
+\end{itemize}
+
+\section{算例：命中率随 TTL 的数值表}
+
+上游回源 12 ms，缓存命中 0.3 ms。不同命中率下的平均延迟：
+
+\begin{center}
+\tabfont
+\begin{tabular}{@{}p{3.2cm}p{3.6cm}p{4.0cm}@{}}
+\toprule
+\theadrow
+\textbf{命中率 $h$} & \textbf{平均延迟 $\bar t$} & \textbf{上游压力占比}\\
+\midrule
+50\% & $0.5\cdot0.3+0.5\cdot12=6.15$ ms & 50\% \\
+80\% & $0.8\cdot0.3+0.2\cdot12=2.64$ ms & 20\% \\
+95\% & $0.95\cdot0.3+0.05\cdot12=0.885$ ms & 5\% \\
+99\% & $0.99\cdot0.3+0.01\cdot12=0.417$ ms & 1\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+命中率从 0.80 提到 0.95，平均延迟降约三分之二，上游压力从 20\% 降到 5\%。
+\textbf{命中率不是越高越好的单向命题}：以牺牲正确性（不区分用户、不刷新）
+换来的高命中率，代价是串数据。
+
+\section{深入：缓存是入口层的状态副本}
+
+缓存让入口层不再是无状态转发器：它持有上游响应的副本，也就承担了
+一致性责任。工程上要分清三件事：哪些内容值得缓存（可共享、可复用）、
+副本存多久（TTL 与校验）、变更后怎么剔（主动失效与版本号）。
+把缓存当「提速附件」而不是「需要维护的数据副本」，是陈旧事故的常见根因。
+
+\begin{keypoint}
+\kp{一句话}缓存用\textbf{空间与一致性风险}换延迟与上游减压：
+键决定对错，TTL 决定新旧，Vary 决定副本维度，失效与击穿决定高峰会不会回源打爆。
+\end{keypoint}
+
+\section{三个常见误解}
+\noindent\textbf{一、「缓存命中率越高越好」。}高命中率可能来自键粒度过粗或
+该刷新的没刷新；正确性优先于命中率数字。
+
+\noindent\textbf{二、「过期了就必须立刻回源」。}可先回旧副本再后台校验，
+避免过期瞬间的回源风暴，但要标出陈旧窗口。
+
+\noindent\textbf{三、「穿透和击穿是一回事」。}穿透是键不存在，每次都 miss；
+击穿是热门键过期瞬间并发回源；兜底手段不同。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 键里不带用户标识，却把登录后的响应存进公共缓存，会出什么问题？
+        提示：不同用户看到同一份私有数据。
+  \item 命中 0.3 ms、回源 12 ms，$h=0.90$ 时平均延迟是多少？
+        提示：$0.9\cdot0.3+0.1\cdot12=1.47$ ms。
+  \item \texttt{Vary: Cookie} 为什么常让公共缓存失效？
+        提示：Cookie 几乎一人一份，副本无法共享。
+  \item 热门键过期、并发 500 同时回源，单飞机制怎么挡住？
+        提示：同键只放一个回源，其余等重建结果。
+  \item 对不存在的用户 ID 反复探测，用什么短生命周期手段兜底？
+        提示：空结果缓存短 TTL，或前置过滤。
+\end{enumerate}
+
+\needspace{15\baselineskip}

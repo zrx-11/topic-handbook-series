@@ -1,0 +1,127 @@
+\chapter{2012：AlexNet 与 GPU 分水岭}
+\markboth{第 3 章\quad 2012：AlexNet 与 GPU 分水岭}{第 3 章\quad 2012：AlexNet 与 GPU 分水岭}
+
+2012 年的 ImageNet 结果不是“稍微好一点”，是把第二名从 26.2\% 拉到 15.3\%。
+这一章拆开这个差距的来源：结构改动只占一部分，算力与数据占了大头。
+
+\section{结构：五层卷积 + 三层全连接}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{AlexNet 的层序（输入 $224\times224\times3$）}
+\label{tab:alexnet}
+\begin{tabular}{@{}p{3.0cm}p{5.4cm}p{3.4cm}p{3.2cm}@{}}
+\toprule
+\theadrow
+层 & 操作 & 输出 & 参数 \\
+\midrule
+conv1 & $11\times11$, $3\to96$, $s=4$ & $55^2\times96$ & 34.9k \\
+pool1 & $3\times3$, $s=2$ & $27^2\times96$ & -- \\
+conv2 & $5\times5$, $96\to256$, $p=2$ & $27^2\times256$ & 614k \\
+pool2 & $3\times3$, $s=2$ & $13^2\times256$ & -- \\
+conv3--5 & $3\times3$, $256\to384\to384\to256$ & $13^2\times256$ & 1.9M \\
+fc6--8 & $9216\to4096\to4096\to1000$ & 1000 & 58.6M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+总计约 6100 万参数，其中 \textbf{96\% 在最后三层全连接}。这一点在后来的 VGG 与 GoogLeNet
+里被反复修正。
+
+\section{四个改动，各值多少}
+
+\begin{enumerate}
+  \item \textbf{ReLU}：把饱和激活换成不饱和，训练时间缩短数倍。这是“能训起来”的关键。
+  \item \textbf{Dropout}：全连接层参数太多，dropout 把过拟合压住。
+  \item \textbf{数据增强}：随机裁切 + 颜色扰动，等效扩大了数据集。
+  \item \textbf{双 GPU 分组}：$3$\,GB 显存装不下，把通道分到两张 GTX 580 上——
+        这是被硬件逼出来的分组卷积，不是设计选择。
+\end{enumerate}
+
+\section{差距的真实来源}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{2012 年前后的条件对比}
+\label{tab:why2012}
+\begin{tabular}{@{}p{4.4cm}p{4.8cm}p{5.2cm}@{}}
+\toprule
+\theadrow
+条件 & 2000 年代 & 2012 \\
+\midrule
+训练数据 & 数千--数万张 & ImageNet 120 万张标注 \\
+算力 & CPU 集群，数周 & 2×GTX 580，约一周 \\
+激活函数 & sigmoid/tanh & ReLU \\
+正则 & 权重衰减 & dropout + 增强 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keypoint}
+\kp{分水岭的准确含义}AlexNet 的结构与 1998 年的 LeNet 同源，改进项也都不新
+（ReLU 1999 年就有）。它赢在\textbf{把已有部件放到了刚好够用的算力与数据上}。
+所以 2012 年之后的竞争，本质是“谁能把规模继续放大而不训崩”——这条线直接通向 ResNet。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：四个改动各值多少}
+
+AlexNet 论文给了单变量对照（ImageNet top-5，去掉某一项后的退化）：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{四个改动的单独贡献}
+\label{tab:alex-ablate}
+\begin{tabular}{@{}p{4.0cm}p{3.2cm}p{3.8cm}p{3.0cm}@{}}
+\toprule
+\theadrow
+改动 & 基线 & 去掉后 & 退化 \\
+\midrule
+ReLU（替 tanh） & 15.3\% & 16.3\% & 1.0 \\
+双 GPU 并行 & 15.3\% & 17.0\% & 1.7 \\
+局部响应归一化 & 15.3\% & 16.4\% & 1.1 \\
+重叠池化 & 15.3\% & 15.9\% & 0.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+五项里最贵的是 GPU 并行（省时间而非省错误率），其次是 ReLU。
+\textbf{这张表的读法}：它不是“每个改动的价值”，是“在其余改动都在的前提下，去掉它的代价”。
+换成今天的配方重做，数字会全变——这也是第 12 章要讲的混淆变量。
+
+\section{深入：LRN 为什么消失了}
+
+LRN 做的是跨通道抑制：
+
+\begin{equation}
+b_{x,y}^i=a_{x,y}^i\Big/\Big(k+\alpha\sum_{j\in\mathcal N(i)}(a_{x,y}^j)^2\Big)^{\beta}.
+\end{equation}
+
+它模仿生物神经元的侧抑制，在 2012 年有效。2015 年 BN 出现后，LRN 迅速消失，原因有三：
+
+\begin{enumerate}
+  \item BN 的归一化更彻底（跨批、跨通道），LRN 只是局部；
+  \item LRN 引入额外超参（$\alpha,\beta,k$）且对学习率敏感；
+  \item 后续实验显示，去掉 LRN 只掉约 1 个点，而 BN 能带来更深网络的稳定训练。
+\end{enumerate}
+
+\textbf{模式}：一个部件消失，往往不是因为它错，是因为有更简单的部件替代了它的功能。
+
+
+\needspace{15\baselineskip}
+\section{再深入：两块 GTX 580 怎么分工}
+
+AlexNet 的 60M 参数放不进一块 3GB 显存，所以论文把网络切成两半：
+
+\begin{itemize}
+  \item conv1、conv2、conv4、conv5 按通道分组，两组各看一半输入通道；
+  \item conv3 与全连接层跨卡通信；
+  \item 只在少数层做跨卡同步，其余层各自前向。
+\end{itemize}
+
+这个“模型并行”是工程妥协，却意外带来一点正则效果（分组卷积的雏形）。
+今天看，它是“分组卷积”第一次在大规模网络上出现——比 ResNeXt 早四年。
+
+\textbf{教训}：硬件约束会写进架构。后来的 depthwise、MobileNet，都是同一类约束的产物。
+

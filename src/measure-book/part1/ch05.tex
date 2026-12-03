@@ -1,0 +1,98 @@
+\chapter{可测函数与几乎处处：零测集上的等价}
+\markboth{第 5 章\quad 可测函数与几乎处处}{第 5 章\quad 可测函数与几乎处处}
+
+积分只关心函数在可测集上的取值，零测集上的改动不改变积分值。这一章
+定义可测函数，引入“几乎处处”的说法，再把 a.e. 相等的函数视为同一
+等价类，搭出 $L^p$ 空间的雏形。代价是：忽略零测集要求测度是完备的，
+否则零测集的子集可能不可测。
+
+\section{可测函数}
+
+$f:\Omega\to\mathbb R$ 称为\term{可测函数}，若对每个开区间（等价地，
+每个 Borel 集 $B$），原像 $f^{-1}(B)=\{f\in B\}$ 属于 $\mathcal F$。
+
+\begin{equation}
+B\in\mathcal B(\mathbb R)\ \Longrightarrow\ f^{-1}(B)\in\mathcal F.
+\end{equation}
+
+连续函数在 Borel 空间上自动可测；可测函数经四则运算、上取下确界、
+极限运算后仍可测。
+
+\section{零测集与几乎处处}
+
+$\mu(E)=0$ 的集合称\term{零测集}。性质 $P$ 在 $E^c$ 上成立、只在
+某个零测集上失效，称\term{几乎处处}成立，记 $P$ a.e.。
+
+\begin{equation}
+f=g\ \text{a.e.}\ \Longleftrightarrow\ \mu(\{f\ne g\})=0.
+\end{equation}
+
+零测集的子集若也是零测可测集，测度空间称\term{完备}；不完备时，
+“a.e. 相等”可能涉及不可测的差异集，需要先做完备化。
+
+\section{\texorpdfstring{等价类与 $L^p$ 空间雏形}{等价类与 Lp 空间雏形}}
+
+把 a.e. 相等的函数归为同一\term{等价类}，积分、范数都定义在等价类上：
+$|f|^p$ 可积的函数类记 $L^p(\mu)$，$1\le p<\infty$。
+
+\begin{equation}
+L^p(\mu)=\{[f]:\ \int |f|^p\,d\mu<\infty\},
+\end{equation}
+
+其中 $[f]$ 表示 $f$ 所在的 a.e. 等价类。$L^1$ 就是可积函数类；不再
+区分同一个等价类里逐点不同的代表元。
+
+\begin{keypoint}
+\kp{一句话}可测函数把 Borel 集拉回可测集；零测集上的改动不进积分，
+a.e. 相等的函数按等价类处理。\textbf{忽略零测子集以测度完备为前提。}
+\end{keypoint}
+
+\section{算例：Dirichlet 函数的 a.e. 归属}
+
+Dirichlet 函数 $D(x)=1$ 当 $x\in\mathbb Q$，否则 $0$。$\mathbb Q$ 是
+可数集，Lebesgue 测度为零，故 $D=0$ a.e.。
+
+\begin{equation}
+\mu(\mathbb Q\cap[0,1])=0,\qquad D=0\ \text{a.e.},
+\end{equation}
+
+其 Lebesgue 积分等于零函数的积分 $0$；按 Riemann 口径它不可积，
+第 3 章第二部第 3 章对照这一差距。
+
+若在零测集上把 $D$ 改成任意值，例如令无理点处取 $5$，得到的函数
+与 $D$ 仍 a.e. 相等，积分不变。这正是等价类口径的实用处：积分只认
+$|f|$ 在正测集上的行为，单点与零测点上的改写不进结果。
+
+\section{深入：完备测度与零测子集}
+
+Borel 测度本身不完备：存在 Borel 零测集的子集不是 Borel 集。Lebesgue
+测度是 Borel 测度的完备化，把所有零测集子集纳入可测族。讨论 a.e. 命题
+时，默认空间已完备化；否则“在零测集上任意改动”这句话没有合法对象。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“a.e. 相等就是处处相等”。}不是；差异允许落在
+零测集上，逐点看仍有不同点。
+
+\noindent\textbf{二、“零测集一定可数”。}可数集必零测，反之不然：
+Cantor 集不可数但 Lebesgue 测度为零（第 9 章与第二部第 4 章）。
+
+\noindent\textbf{三、“可测函数必须连续”。}连续只是充分条件；Dirichlet
+函数不连续却可测，可测性比连续性弱得多。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出可测函数的原像条件。
+        提示：每个 Borel 集的原像属于 $\mathcal F$。
+  \item $f=g$ a.e. 的集合怎么写？
+        提示：$\mu(\{f\ne g\})=0$。
+  \item 什么叫完备测度空间？
+        提示：每个零测集的子集都可测且测度为零。
+  \item $L^1(\mu)$ 由哪些等价类组成？
+        提示：$\int|f|\,d\mu<\infty$ 的可测函数等价类。
+  \item Dirichlet 函数为什么 a.e. 等于零？
+        提示：有理点集可数，测度为零。
+\end{enumerate}
+
+\needspace{15\baselineskip}

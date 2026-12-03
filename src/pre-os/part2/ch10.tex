@@ -1,0 +1,79 @@
+\chapter{2020--2026：异构与安全}
+\markboth{第 10 章\quad 2020--2026：异构与安全}{第 10 章\quad 2020--2026：异构与安全}
+
+这一段的两个主题：芯片不再是“同构多核”（大小核、统一内存、加速器），
+安全不再是“权限检查”（侧信道、机密计算、内存安全）。
+
+\section{Apple Silicon 2020}
+
+M1（2020 年 11 月）：统一内存（CPU/GPU 共享）、大小核（P/E）、Rosetta 2 翻译。
+
+\begin{equation}
+\text{统一内存}\ \Rightarrow\ \text{零拷贝共享};\quad
+\text{代价}\ =\ \text{带宽被所有单元争用}.
+\end{equation}
+
+\textbf{“SoC”把 OS 的“设备管理”变成“片上资源管理”}。
+
+\section{机密计算}
+
+SGX（2015）、SEV、TDX：把 guest 内存加密，hypervisor 也看不到。
+
+\begin{equation}
+\text{威胁模型}\ \text{从“信任 hypervisor”}\ \to\ \text{“只信任 CPU 硬件”}.
+\end{equation}
+
+代价：内存加密/解密开销、受限于 EPC 大小、侧信道仍在。
+
+\section{Rust for Linux 2022}
+
+6.1 合入 Rust 基础设施：用 Rust 写驱动，编译期保证内存安全。
+
+\begin{equation}
+\text{“安全”}\ \text{从“运行时检查”}\ \to\ \text{“编译期证明”}.
+\end{equation}
+
+\textbf{它不是“替换 C”，是“给新驱动一个更安全的选项”}。
+
+\section{seL4 与形式化验证}
+
+seL4（2009 完成验证）：数学证明“内核不会越权”。
+代价：内核极小（约 1 万行）、功能受限、验证成本极高。
+
+\textbf{“可验证”是安全关键领域的硬指标}：车载、航空、医疗。
+
+\section{算例：Spectre 补丁的账}
+
+KPTI（2018）隔离页表：系统调用/中断要切换页表，开销 5--30\%（视负载）。
+\textbf{“安全补丁”直接变成“性能税”}——这是 2018 年最痛的一次取舍。
+
+\section{深入：异构 OS 的三个新问题}
+
+\begin{enumerate}
+  \item \textbf{调度}：大小核性能不同，“公平”怎么定义？
+  \item \textbf{内存}：统一内存，“本地/远端”变成“哪个单元”；
+  \item \textbf{安全}：加速器（GPU/NPU）有自己的 MMU，谁来管？
+\end{enumerate}
+
+\textbf{“异构”让 OS 从“管 CPU”变成“管一组不同的计算单元”}。
+
+\begin{keypoint}
+\kp{两句话}芯片异构 $\to$ 调度与内存要重画；安全升级 $\to$ 性能要付税。
+\textbf{2020 年代的 OS，一半在“适配新硬件”，一半在“补旧漏洞”}。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、M1 的发布。}2020 年 11 月 10 日，Apple 发布 M1，
+统一内存 + 大小核 + 统一缓存。\textbf{“SoC”让 OS 开始管“片上资源”，不再只管“外设”}。
+
+\noindent\textbf{二、SGX 的时间。}2015 年随 Skylake 商用，EPC 最初仅 128 MB。
+\textbf{“内存加密”解决了“信任 hypervisor”，但没解决“信任 CPU”}。
+
+\noindent\textbf{三、Rust 进内核。}2022 年 12 月 Linux 6.1 合入 Rust 基础设施。
+先落“驱动与基础设施”，不是“重写核心”，\textbf{“渐进”是它被接受的原因}。
+
+\section{格局判断}
+异构让 OS 从“管 CPU”变成“管一组计算单元”；安全让“性能”开始付税。
+\textbf{2020 年代的 OS，一半在适配新硬件，一半在补旧漏洞}。
+判断一个新内核特性，先问它“为哪种硬件、补哪类攻击”。
+

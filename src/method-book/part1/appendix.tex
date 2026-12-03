@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{方法概念与口径速查卡}
+\markboth{附录 A\quad 方法概念与口径速查卡}{附录 A\quad 方法概念与口径速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用方法概念、定义与条件}\label{tab:cardO}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法与口径}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法与口径}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+研究问题 & 在给定材料与时间窗内可被证据回答的问句 \\
+构念 & 为研究目的设定、有定义边界的抽象概念 $C$ \\
+操作化 & 构念转成可观测指标集合 $\{X_1,\dots,X_k\}$ 的过程 \\
+构念效度 & 测量是否真正测到目标构念，含内容覆盖、聚合与区分效度 \\
+测量误差 & $X=T+E$，分系统误差与随机误差；前者不随样本消除 \\
+总体 / 抽样框 & 结论覆盖对象 / 实际可抽对象的名单，二者常不一致 \\
+概率抽样 & 入样概率已知且非零，样本可按概率机制推广 \\
+比例样本量 & $n\approx z^2p(1-p)/d^2$，$p$ 未知取 0.5 \\
+实验 & 随机分组比较处理组 $T=1$ 与对照组 $T=0$ 的结果 $Y$ \\
+内部效度 & 处理与结果的因果联系在研究内部是否成立 \\
+外部效度 & 结论向其他人群、场景与时间推广的程度 \\
+准实验 & 借自然形成的比较结构，依赖可检验的识别假设 \\
+混杂 & 变量 $Z$ 同时影响 $X$ 与 $Y$，制造或掩盖共变 \\
+工具变量 & 只经 $X$ 通道影响 $Y$、与混杂无关的变量 $Z$ \\
+双重差分 & 处理组与对照组前后变化之差，依赖平行趋势假设 \\
+效应量 & 差异或关联的实际幅度，如标准化效应 $d=(\bar X_1-\bar X_2)/s$ \\
+$p$ 值 & 原假设下数据的罕见程度，不含效应大小与原假设概率 \\
+三角验证 & 不同来源材料互证、补充与对照；不一致本身是分析对象 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 可回答的研究问题要满足哪三条？
+        \textbf{要点}：概念清楚、材料可得、结论可判。
+  \item 构念与日常概念的区别是什么？
+        \textbf{要点}：构念有定义边界，写清包含与排除。
+  \item 系统误差为什么不能靠增大样本消除？
+        \textbf{要点}：固定偏向不随平均回拉真值。
+  \item 抽样框误差指什么？
+        \textbf{要点}：框外对象无法入样，框与总体覆盖不一致。
+  \item 概率抽样与非概率抽样的根本区别是什么？
+        \textbf{要点}：入样概率是否已知且非零。
+  \item 随机化在期望层面平衡了什么？
+        \textbf{要点}：已知与未知的分组前特征。
+  \item 混杂与反向因果有何不同？
+        \textbf{要点}：前者是第三变量共因，后者是结果反作用于处理。
+  \item 效应量与显著性各回答什么问题？
+        \textbf{要点}：幅度 vs 抽样波动能否解释差异。
+  \item 定性研究的可信度由什么支撑？
+        \textbf{要点}：透明工序、材料与解释可对照、负面案例纳入。
+  \item 预注册约束的是哪一类做法？
+        \textbf{要点}：事后改假设与选择性报告。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item $d=0.05$、95\%、$p=0.5$，比例估计样本量约多少？
+        \textbf{要点}：$1.96^2\times0.25/0.05^2\approx384$。
+  \item $d=0.03$、95\%、$p=0.5$，样本量约多少？
+        \textbf{要点}：约 1067。
+  \item 两组均值 78.4 与 73.9，合并标准差 7.86，标准化效应约多少？
+        \textbf{要点}：$d\approx4.5/7.86\approx0.57$。
+  \item 合并标准差 7.86、各 30 人，均值差的标准误约多少？
+        \textbf{要点}：$7.86\sqrt{2/30}\approx2.03$。
+  \item 比例 $p=0.3$、$n=300$，比例标准误约多少？
+        \textbf{要点}：$\sqrt{0.3\times0.7/300}\approx0.0265$。
+  \item 样本均值 52、标准差 12、$n=144$，均值标准误约多少？
+        \textbf{要点}：$12/12=1.0$。
+  \item 两组各 50，均值差 6 分，合并标准差 10，$d$ 约多少？
+        \textbf{要点}：$d=0.60$。
+  \item 95\% 区间 $4.5\pm1.96\times2.03$，上下界各是多少？
+        \textbf{要点}：约 $[0.52,8.48]$。
+  \item 无回答率三成，需回收 384 份，发放量约多少？
+        \textbf{要点}：$384/0.7\approx549$。
+  \item 相关系数 $r=0.3$，决定系数约多少？
+        \textbf{要点}：$r^2=0.09$。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 由样本方差定义说明 $s^2$ 为何除以 $n-1$。
+        \textbf{要点}：样本均值估计占用一个自由度，无偏性要求 $n-1$。
+  \item 推导比例估计样本量公式 $n=z^2p(1-p)/d^2$。
+        \textbf{要点}：$d=z\sqrt{p(1-p)/n}$，反解 $n$。
+  \item 说明为什么大样本下小效应也可能「显著」。
+        \textbf{要点}：标准误随 $\sqrt n$ 下降，检验统计量随样本增大。
+  \item 写出处理效应的反事实表述，并说明随机化如何提供对照。
+        \textbf{要点}：$\E[Y(1)-Y(0)]$；随机化使两组期望可比。
+  \item 说明混杂 $Z$ 为何能在 $X\not\to Y$ 时制造非零相关。
+        \textbf{要点}：$Z$ 共因使 $X,Y$ 共变，路径 $Z\to X,Z\to Y$。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termO}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+研究问题 & research question & 给定材料内可被证据回答的问句 \\
+构念 & construct & 有定义边界的抽象概念 \\
+操作化 & operationalization & 概念转成可观测指标的过程 \\
+指标 & indicator & 构念在观察渠道上的可记录条目 \\
+构念效度 & construct validity & 测量与目标构念的对应程度 \\
+测量误差 & measurement error & 测量值相对真值的偏离 \\
+抽样框 & sampling frame & 实际可从中抽取对象的名单 \\
+概率抽样 & probability sampling & 入样概率已知非零的抽样 \\
+分层抽样 & stratified sampling & 先分层再层内随机抽取 \\
+整群抽样 & cluster sampling & 先抽群再观察群内对象 \\
+非概率抽样 & non-probability sampling & 入样概率不可知的选样 \\
+随机化 & randomization & 入组概率独立于对象特征 \\
+对照组 & control group & 不施加处理的比较基准组 \\
+内部效度 & internal validity & 研究内部因果联系的成立程度 \\
+外部效度 & external validity & 结论向其他场景推广的程度 \\
+准实验 & quasi-experiment & 借自然比较结构的非随机设计 \\
+混杂 & confounding & 第三变量同时影响两侧造成的共变 \\
+工具变量 & instrumental variable & 经处理通道影响结果的外生变量 \\
+双重差分 & difference-in-differences & 前后变化之差的比较策略 \\
+效应量 & effect size & 差异或关联的实际幅度 \\
+\end{longtable}}

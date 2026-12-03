@@ -1,0 +1,22 @@
+{
+  "slug": "nonlinear-book",
+  "title": "线性与非线性",
+  "subtitle": "从在工作点附近取切线，到饱和、分岔与混沌",
+  "category": "数学与形式",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "conv-book",
+    "matrix-book",
+    "measure-book",
+    "model-book",
+    "sys-book"
+  ],
+  "metrics": {
+    "pages": 76,
+    "bookmarks": 180,
+    "cjk_chars": 33618
+  },
+  "src_hash": "9f5834c28e342482d51509a8face8c108b110cc21c2d9380969b0a52f7930bf0"
+}

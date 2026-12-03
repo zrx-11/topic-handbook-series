@@ -1,0 +1,80 @@
+\chapter{2017--2022：预训练时代}
+\markboth{第 10 章\quad 2017--2022：预训练时代}{第 10 章\quad 2017--2022：预训练时代}
+
+这五年，范式从“一个任务训一个模型”变成“先预训练、再微调/提示”。
+规模不再只是“锦上添花”，而是\textbf{能力的主要来源}。
+
+\section{Transformer 2017}
+
+自注意力替换循环（结构细节在另一分册）：
+
+\begin{equation}
+\mathrm{Attn}(Q,K,V)=\softmax\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V .
+\end{equation}
+
+\textbf{对 AI 史的意义}：把“序列建模”从“按时间递推”变成“全局并行”，
+于是“堆层 + 堆数据 + 堆算力”第一次没有架构瓶颈。
+
+\section{BERT 与 GPT 两条路}
+
+\begin{itemize}
+  \item \textbf{BERT 2018}：双向、掩码语言模型，适合理解类任务（GLUE 大幅提升）；
+  \item \textbf{GPT-1/2 2018/2019}：单向、下一词预测，适合生成；
+  \item \textbf{GPT-2 2019}：15 亿参数，零样本迁移初现。
+\end{itemize}
+
+\textbf{两条路的差别是“目标函数”}：填空 vs 续写。
+续写更通用——这是 2022 年后被验证的判断。
+
+\section{Scaling laws 2020}
+
+Kaplan 等给出幂律：损失随参数、数据、算力按幂下降。
+
+\begin{equation}
+L(N,D,C)\approx L_\infty+ aN^{-0.076}+bD^{-0.095}+cC^{-0.050}.
+\end{equation}
+
+\textbf{意义}：算力投入第一次有“可预测的回报曲线”。
+于是“堆规模”从赌博变成投资。
+
+\section{GPT-3 与多模态}
+
+GPT-3（2020）：1750 亿参数、约 3000 亿 token，few-shot 能力显著。
+ViT（2020）：图像切块当 token，视觉也用 Transformer。
+CLIP（2021）：图文对比学习，零样本分类接近监督。
+DDPM（2020）：扩散模型成为生成主流。
+
+\textbf{“一个架构 + 多种模态”}的格局初步成形。
+
+\section{算例：GPT-3 的规模账}
+
+1750 亿参数，FP16 约 350 GB 权重。若用 80GB A100，光存权重就要 5 张卡；
+训练用数千张卡、数月。\textbf{“模型”从此是一个“工程系统”}，不再是一篇论文的附录。
+
+\section{深入：预训练范式的代价}
+
+\begin{enumerate}
+  \item \textbf{数据}：高质量文本接近用尽，重复训练与合成数据成为问题；
+  \item \textbf{算力}：单次训练成本从百万美元到上亿美元；
+  \item \textbf{对齐滞后}：能力先长出来，安全与对齐后补（第 11 章）；
+  \item \textbf{评测失效}：旧基准迅速饱和，新基准跟不上。
+\end{enumerate}
+
+\textbf{“规模能换能力”是真的，但“换”的汇率在变}：数据质量、架构效率、
+对齐成本都在改这条曲线。
+
+\begin{keypoint}
+\kp{预训练范式的三句话}一个架构（Transformer）、一个目标（下一词）、一条曲线（幂律）。
+三句话合起来，把 AI 从“手工艺”变成“可规划的工业”。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Transformer 的发表}。2017 年 NIPS 论文，8 位作者，
+标题是“Attention Is All You Need”。\textbf{它删掉了循环，也删掉了卷积}。
+
+\noindent\textbf{二、GPT-3 的规模}。1750 亿参数、约 3000 亿 token、8 张 V100 的 3D 并行。
+\textbf{“few-shot”是规模的自然产物，不是新算法}。
+
+\noindent\textbf{三、幂律的拟合}。Kaplan 等 2020 年用数百次实验拟合指数，
+误差范围内可预测。\textbf{“可预测”是它被产业接受的原因}。
+

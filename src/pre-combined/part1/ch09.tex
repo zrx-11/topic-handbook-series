@@ -1,0 +1,135 @@
+\chapter{数值稳定与复杂度：两条工程硬约束}
+\markboth{第 9 章\quad 数值稳定与复杂度}{第 9 章\quad 数值稳定与复杂度}
+
+前八章讲的是“数学上对不对”。这一章讲“在机器上跑不跑得动”。
+两件事经常冲突：数学上等价的两种写法，一种能训，一种第一步就溢出；
+复杂度上更优的算法，实际跑起来更慢。主手册里大量“工程细节”的抱怨，根子都在这一章。
+
+\section{浮点的三种失效方式}
+
+一个浮点数由符号、指数、尾数三段组成。fp32 是 $1+8+23$，fp16 是 $1+5+10$，bf16 是 $1+8+7$。
+指数位决定\emph{范围}，尾数位决定\emph{精度}。三种失效方式各对应一段。
+
+\textbf{(1) 溢出（overflow）。}指数位不够。fp16 的最大正规数是 65504，
+注意力里 $e^{s}$ 只要 $s>11$ 就爆。bf16 的指数位与 fp32 相同，范围到 $3\times10^{38}$，不会因为这一项爆。
+
+\textbf{(2) 下溢（underflow）。}小于最小正规数（fp16 约 $6\times10^{-5}$）的数变成 0 或次正规数，
+精度骤降。梯度里大量小值，反向传播十几层后很容易整片落到这个区间——这是 fp16 必须做 loss scaling 的原因。
+
+\textbf{(3) 抵消（cancellation）。}两个相近的大数相减，有效位数被吃掉。
+典型场景是方差计算：$\frac1d\sum x_i^2-\mu^2$ 在 $\mu$ 很大、方差很小时会得到负数。
+所以方差要用 $E[(x-\mu)^2]$ 这种“先减后平方”的写法，而不是“平方均值减均值平方”。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三种格式的位分配与关键阈值}
+\label{tab:float-bits}
+\begin{tabular}{@{}p{2.0cm}p{2.6cm}p{3.6cm}p{3.2cm}p{2.2cm}@{}}
+\toprule
+\theadrow
+\textbf{格式} & \textbf{位分配} & \textbf{最大正规数} & \textbf{最小正规数} & \textbf{尾数精度}\\
+\midrule
+fp32 & 1+8+23 & $3.4\times10^{38}$ & $1.2\times10^{-38}$ & $2^{-24}$\\
+fp16 & 1+5+10 & 65504 & $6.1\times10^{-5}$ & $2^{-11}$\\
+bf16 & 1+8+7 & $3.4\times10^{38}$ & $1.2\times10^{-38}$ & $2^{-8}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表 \ref{tab:float} 的读法：\textbf{bf16 用 3 个尾数位换回了 fp32 的指数范围}。
+深度学习的数值大多“量级跨度大、精度要求不高”，所以 bf16 成了训练默认；
+推理则常回到 fp16 或 int8，因为那里更在意精度与带宽。
+
+\section{log-sum-exp：把溢出的一次性消掉}
+
+softmax 的分母是一个求和，直接算会溢出：只要有一个 $x_i>11$，
+fp16 里的 $e^{x_i}$ 就超过 65504 的上限，整行变成 \texttt{inf}。
+
+恒等变形（提出最大值）：
+
+\begin{equation}
+\log\sum_i e^{x_i}=m+\log\sum_i e^{x_i-m},\qquad m=\max_i x_i .
+\label{eq:P-lse}
+\end{equation}
+
+因为 $x_i-m\le0$，每一项都在 $(0,1]$ 内，求和最多是 $n$，不会溢出；
+分母至少是 1（最大项贡献 $e^{0}=1$），不会除零。这两条就是“数值稳定”的全部内容。
+
+softmax 的稳定实现是同一个变形：
+
+\begin{equation}
+\softmax(x)_i=\frac{e^{x_i-m}}{\sum_j e^{x_j-m}} .
+\end{equation}
+
+\begin{keypoint}
+\kp{为什么减最大值，而不是减均值}减任何常数都不改变 softmax 的结果（平移不变），
+但只有减\emph{最大值}能保证所有指数 $\le0$。减均值时若分布极尖，仍有 $x_i-\mu>11$ 的项会溢出。
+选择 $m$ 不是为了数学，是为了给浮点留出全部动态范围。
+\end{keypoint}
+
+交叉熵同理，不要先算 $p$ 再取对数，要用 log-softmax 的合并形式：
+
+\begin{equation}
+-\log p_y=\log\sum_i e^{z_i}-z_y ,
+\end{equation}
+
+右端两项都可能很大，但它们的\emph{差}是有限的（等于 $-\log p_y\ge0$）。
+实现上用式 \eqref{eq:P-lse} 算第一项，再相减——这就是 \texttt{cross\_entropy} 内部做的事。
+
+\section{混合精度与 loss scaling}
+
+训练时用 fp16 做前向与反向、用 fp32 存权重，能省一半显存与带宽。
+但 fp16 的尾数只有 10 位，梯度常常小于 $6\times10^{-5}$，直接下溢成 0。
+
+loss scaling 的做法：把 loss 乘一个常数 $S$（如 $2^{12}$），反向传播得到的所有梯度同比放大 $S$ 倍，
+于是它们从下溢区被抬进可表示区；更新前再除回 $S$。
+
+\begin{equation}
+g'=S\,\frac{\partial L}{\partial \theta}\ \Longrightarrow\ \frac{g'}{S}=\frac{\partial L}{\partial \theta}.
+\end{equation}
+
+判据：若某步梯度里出现 \texttt{inf} 或 \texttt{nan}，说明 $S$ 太大，跳过这一步并把 $S$ 减半；
+连续若干步无溢出则 $S$ 加倍。这套自适应逻辑就是 \texttt{GradScaler}。
+
+bf16 不需要 loss scaling（指数范围与 fp32 相同），代价是尾数更粗，
+累加类运算（softmax 分母、方差）要格外小心——通常做法是累加用 fp32。
+
+\section{复杂度：把 FLOPs 与字节分开数}
+
+第 6 章给过算术强度。这里把它变成可算的公式。
+
+\textbf{矩阵乘 $[m\times k]\cdot[k\times n]$}：$2mkn$ FLOPs，读写 $mk+kn+mn$ 个数。
+\textbf{注意力}（长度 $T$、维度 $d$）：$QK^{\top}$ 是 $2T^2d$，$AV$ 是 $2T^2d$，合计 $4T^2d$；
+另有投影 $4\times2Td^2=8Td^2$。两者相等的临界长度
+
+\begin{equation}
+4T^2d=8Td^2\ \Longrightarrow\ T=2d .
+\end{equation}
+
+$d=128$ 时临界长度是 256。\textbf{也就是说，只要序列超过 256，注意力的二次项就开始主导}——
+这就是长上下文问题的算术起点，比任何定性描述都直接。
+
+\textbf{FFN}：两层线性，$d\to4d\to d$，$2\cdot T\cdot d\cdot4d\times2=16Td^2$。
+所以一层 Transformer 里，FFN 的 FLOPs 是投影的 2 倍、是注意力（$T\gg2d$ 时）的 $4d/T$ 倍。
+这解释了为什么 MoE 优先拆 FFN：那里才是参数与计算的大头。
+
+\section{显存的账：训练时的四项}
+
+设参数量 $P$、精度 2 字节（fp16 权重）：
+
+\begin{enumerate}
+  \item \textbf{参数}：$2P$ 字节；
+  \item \textbf{梯度}：$2P$（若用 fp32 累加则 $4P$）；
+  \item \textbf{优化器状态}：Adam 的一阶、二阶矩各 $4P$，共 $8P$；
+  \item \textbf{激活}：与 batch、序列长度、层数成正比，粗算 $2\times B\times T\times d\times L\times c$，$c$ 是每层保存的张量个数（约 10--20）。
+\end{enumerate}
+
+7B 模型代入：参数 14 GB、梯度 14 GB、优化器状态 56 GB，合计 84 GB，
+还没算激活就已经超过单张 80 GB 卡。这就是 ZeRO 与张量并行的动机——
+不是模型太大，是\textbf{每个参数要背 12 字节的固定开销}（2+2+8，纯 fp16 训练）。
+
+\begin{keypoint}
+\kp{一条实用的估算公式}纯 fp16 + Adam 的训练，每个参数约需 12--16 字节（含主权重副本）；
+推理只需 2 字节。两者相差 6--8 倍，这解释了为什么“能推理”与“能训练”是两件完全不同的事。
+\end{keypoint}
+

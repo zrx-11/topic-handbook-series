@@ -1,0 +1,93 @@
+\chapter{纠缠}
+\markboth{第 3 章\quad 纠缠}{第 3 章\quad 纠缠}
+
+纠缠是多比特系统里“整体状态不能拆成各部分状态乘积”的性质。它是量子计算
+指数状态空间的主要来源，也是 EPR 争论与 Bell 检验的核心对象。这一章讲
+乘积态与纠缠态的判别、Bell 基，以及关联测量的代数界；超光速传信的边界
+放在深入一节交代。
+
+\section{双比特态与乘积态}
+
+两个比特的一般纯态写成
+\begin{equation}
+|\psi\rangle=\sum_{x,y\in\{0,1\}} c_{xy}|x\rangle|y\rangle,
+\end{equation}
+四个复系数，归一化 $\sum|c_{xy}|^2=1$。若状态能写成
+$|\psi\rangle=|\varphi_A\rangle\otimes|\varphi_B\rangle$，
+即系数矩阵可分解为外积 $c_{xy}=a_x b_y$，就是乘积态；否则是纠缠态。
+
+\begin{equation}
+|\Phi^+\rangle=\frac{1}{\sqrt2}(|00\rangle+|11\rangle)
+\end{equation}
+是最常用的 Bell 态：测第一个比特得 0，第二个必然也是 0；得 1 则第二个也是 1。
+
+\section{纠缠与 Schmidt 分解}
+
+任意双比特纯态都可做 Schmidt 分解
+\begin{equation}
+|\psi\rangle=\sum_k \lambda_k |u_k\rangle|v_k\rangle,\qquad \lambda_k\ge0,
+\end{equation}
+Schmidt 系数 $\lambda_k$ 的个数（Schmidt 秩）为 1 即乘积态，大于 1 即纠缠。
+纠缠度量可用 Schmidt 系数的熵表示；两比特最大纠缠态两个系数都是 $1/\sqrt2$。
+\textbf{纠缠是整体性质}：单独看其中一个比特，状态是混态（第 8 章），
+不存在“它自己的纯态”。
+
+\section{Bell 基与关联度量}
+
+四个 Bell 态构成双比特空间的一组正交基：
+\begin{equation}
+|\Phi^\pm\rangle=\frac{|00\rangle\pm|11\rangle}{\sqrt2},\quad
+|\Psi^\pm\rangle=\frac{|01\rangle\pm|10\rangle}{\sqrt2}.
+\end{equation}
+关联测量沿不同轴取观测量，把两端结果相乘再平均，得到关联函数。
+局域隐变量模型给关联组合一个代数上界；量子力学允许超出这个上界，
+这就是 Bell 不等式违反（第二部第 2 章展开）。
+
+\begin{keypoint}
+\kp{一句话}纠缠 = 状态不能拆成乘积；判别看 Schmidt 秩；最大纠缠态的两端
+完全关联。\textbf{纠缠带来关联，但关联本身不传递信息}——这条边界在第 3.5 节
+和第二部第 1 章反复用到。
+\end{keypoint}
+
+\section{算例：CHSH 关联的代数界}
+
+CHSH 组合为 $S=E(A,B)+E(A,B')+E(A',B)-E(A',B')$。局域隐变量模型下，
+每个端点取值 $\pm1$，代数约束给出 $|S|\le2$。量子力学中取最大纠缠态与
+合适的测量轴，可得 $|S|=2\sqrt2\approx2.828$。
+\textbf{2 与 2.828 之间的差，就是实验上判定“是否违反局域隐变量”的量化依据}；
+第二部第 2 章讲实验怎么逼近这个值。
+
+\section{深入：纠缠为什么不能超光速传信}
+
+两端各自测量的边缘概率，只由本地约化态决定，与另一端的测量选择无关。
+甲无法通过“测哪个轴”让乙的统计分布发生变化；乙看到的随机序列必须拿到
+甲的测量记录做对照，才能看出关联。\textbf{纠缠提供的是事后可比对的关联，
+不是即时可控的信号}。超光速传信需要可编码、可选择的消息，这在量子力学框架内
+被不可克隆定理与边缘概率不变性共同挡住。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“纠缠就是两个粒子之间有一根看不见的线拉着”。}纠缠是
+状态空间的非乘积结构，不预设粒子间有介质或信号；关联在测量时才显现。
+
+\noindent\textbf{二、“纠缠态可以用来瞬间把消息发到对方”。}本地边缘分布不变，
+没有可编码的信道；经典通信仍是比对关联所必需的。
+
+\noindent\textbf{三、“纠缠越多计算一定越快”。}纠缠是资源，但噪声下纠缠会退化，
+且可提取纠缠受码型与保真度约束；第 6 章的纠错开销与此直接相关。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 判断 $|00\rangle+|11\rangle$ 归一化前的系数是否应为 $1/\sqrt2$。
+        提示：两项模方和为 2，归一化除以 $\sqrt2$。
+  \item 写出 $|\Psi^-\rangle$ 的表达式，并指出它在 $|01\rangle,|10\rangle$ 上的相位。
+        提示：$|01\rangle-|10\rangle$。
+  \item Schmidt 秩为 1 的状态是什么态？秩为 2 的两比特态处于什么纠缠程度？
+        提示：秩 1 乘积态；秩 2 可到最大纠缠。
+  \item 为什么单独看 Bell 态的一个比特，得到的是混态？
+        提示：约化态对角元各 1/2，无纯态可表示。
+  \item CHSH 的经典上界与量子上界各是多少？
+        提示：2 与 $2\sqrt2\approx2.828$。
+\end{enumerate}
+
+\needspace{15\baselineskip}

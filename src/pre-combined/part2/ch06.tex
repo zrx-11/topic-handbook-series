@@ -1,0 +1,328 @@
+\chapter{2025--2026：注意力让出主角位}
+\markboth{第 6 章\quad 2025--2026：注意力让出主角位}{第 6 章\quad 2025--2026：注意力让出主角位}
+
+到 2024 年底，三条独立的线索汇到了一起：
+线性注意力在质量上追平了注意力，MoE 把 FFN 稀疏化，长上下文让 $O(n^2)$ 变得不可承受。
+2025 年之后，主流模型不再“每层都用全注意力”，而是\textbf{大部分层用线性递推，少数层保留全注意力}。
+这一章讲这个转折的技术细节，以及它对“Transformer 是什么”这个定义的冲击。
+
+\section{线性注意力：把 softmax 拿掉}
+
+\subsection{一个代数上的观察}
+
+标准注意力是
+
+\begin{equation}
+o_i = \frac{\sum_{j\le i}\exp(q_i^{\top}k_j)\,v_j}{\sum_{j\le i}\exp(q_i^{\top}k_j)}
+\end{equation}
+
+softmax 的归一化把分子分母耦合在一起，必须先算完所有 $j$ 才能得到 $o_i$，所以无法递推。
+如果把 $\exp(q^{\top}k)$ 换成一个可分离的核 $\phi(q)^{\top}\phi(k)$：
+
+\begin{equation}
+o_i = \frac{\phi(q_i)^{\top}\sum_{j\le i}\phi(k_j)\,v_j^{\top}}{\phi(q_i)^{\top}\sum_{j\le i}\phi(k_j)}
+\end{equation}
+
+分子里的求和\textbf{与 $i$ 无关}，可以维护成一个状态矩阵：
+
+\begin{equation}
+S_i = \sum_{j\le i}\phi(k_j)\,v_j^{\top} \in \R^{d_\phi\times d_v}
+\end{equation}
+
+每来一个新 token，只需 $S_i = S_{i-1} + \phi(k_i)v_i^{\top}$，然后 $o_i = \phi(q_i)^{\top}S_i$。
+复杂度从 $O(n^2 d)$ 降到 $O(n d_\phi d_v)$，推理时内存恒定。
+
+这就是 2020 年 Linear Transformer 的核心。它的问题也很明显：
+没有 softmax 的尖锐选择，注意力变得“平均化”，在需要精确检索的任务上表现很差。
+
+\subsection{所有变体都只是“状态怎么更新”}
+
+把上面这个递推抽象一下：
+
+\begin{equation}
+S_t = \alpha_t \odot S_{t-1} + \beta_t\, v_t k_t^{\top}
+\end{equation}
+
+不同的模型只是在改这三个东西：衰减 $\alpha$、更新强度 $\beta$、以及更新项的形状。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{线性层家族的统一视角}
+\label{tab:linear-family}
+\begin{tabular}{@{}p{3.7cm}p{6.7cm}p{4.5cm}@{}}
+\toprule
+\theadrow
+\textbf{方法} & \textbf{状态更新} & \textbf{特点}\\
+\midrule
+Linear Transformer & $S_t=S_{t-1}+v_tk_t^{\top}$ & 无衰减，记忆会被稀释\\
+RetNet & $S_t=\gamma S_{t-1}+v_tk_t^{\top}$ & 固定衰减，$\gamma$ 与位置无关\\
+GLA & $S_t=\alpha_t\odot S_{t-1}+v_tk_t^{\top}$ & 数据依赖的标量/通道门控\\
+DeltaNet & $S_t=S_{t-1}(I-\beta_tk_tk_t^{\top})+\beta_tv_tk_t^{\top}$ & 写前擦除，精确覆盖旧值\\
+Gated DeltaNet & 在 DeltaNet 上加 $\alpha_t$ 衰减 & 擦除 + 快速清空，当前主流\\
+Kimi Delta Attention & 通道级 $\alpha_t^{(i)}$ & 每个维度独立遗忘速率\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Delta 规则：一个值得展开的推导}
+
+\subsection{从最小二乘到状态更新}
+
+DeltaNet 的更新规则不是拍脑袋来的，它是“用当前键值对修正记忆”的最小二乘解。
+
+给定当前状态 $S_{t-1}$，来一个键值对 $(k_t,v_t)$。我们希望更新后的 $S_t$ 满足
+$S_t k_t \approx v_t$，同时对其他键的响应尽量不变。写成带约束的最小二乘：
+
+\begin{equation}
+S_t = \arg\min_{S}\ \|S - S_{t-1}\|_F^2 \quad \text{s.t.}\quad S k_t = v_t
+\end{equation}
+
+用拉格朗日乘子或直接投影，得到
+
+\begin{equation}
+S_t = S_{t-1} - \beta_t\left(S_{t-1}k_t - v_t\right)k_t^{\top}
+= S_{t-1}\left(I-\beta_t k_tk_t^{\top}\right) + \beta_t\,v_tk_t^{\top}
+\end{equation}
+
+其中 $\beta_t\in(0,1)$ 是步长。$I-\beta_t k_tk_t^{\top}$ 是一个“沿 $k_t$ 方向擦除”的投影算子：
+它先把旧记忆里与 $k_t$ 相关的分量减掉，再写入新的 $v_t$。
+\textbf{所以 delta 规则 = 先擦后写，而不是像线性注意力那样只加不减。}
+
+这就解释了为什么 DeltaNet 在 in-context 检索上明显优于普通线性注意力：
+普通线性注意力把所有历史叠加，键一旦重复，旧值会和新值混在一起；
+delta 规则会把旧值覆盖掉。
+
+\subsection{Gated DeltaNet：再加一个衰减}
+
+DeltaNet 的擦除只作用于“当前键的方向”，如果上下文切换、
+整段旧信息都该废弃，它没有办法快速清空。Mamba-2 的门控恰好补上这一点：
+
+\begin{equation}
+S_t = \alpha_t\,S_{t-1}\left(I-\beta_t k_tk_t^{\top}\right) + \beta_t\,v_tk_t^{\top},
+\qquad \alpha_t\in(0,1)
+\end{equation}
+
+$\alpha_t\to 0$ 时整体清空，$\alpha_t\to 1$ 时退化为纯 delta 规则。
+两个机制互补：一个负责“快速遗忘”，一个负责“精确覆盖”。
+
+Kimi Delta Attention 再往前一步，把标量 $\alpha_t$ 换成逐维的 $\alpha_t^{(i)}$，
+让每个特征维有独立的遗忘速率——相当于给状态矩阵的每一行配一个门。
+
+\subsection{训练怎么并行}
+
+递推形式无法并行，这是所有线性模型的老问题。解法是\term{分块}：
+把序列切成大小为 $C$ 的块，块内用矩阵乘（因为块内长度短，$O(C^2)$ 可以接受），
+块间只传状态。这种做法叫 chunkwise parallel，是所有线性注意力能训起来的关键。
+Gated DeltaNet 的贡献之一是把 delta 规则写成 WY 表示，
+使得带门控的版本也能做分块并行。
+
+\begin{keypoint}
+\kp{一句话}线性注意力不是“更差的注意力”，它是“另一种记忆机制”：
+用固定大小的状态代替无限增长的 KV cache。它的强项是流式整合，弱项是精确回看。
+\end{keypoint}
+
+\subsection{分块并行：把递推算成矩阵乘}
+
+上一条说“分块”，具体形式值得写出来，因为它是所有线性层能训练的根本。
+
+把序列切成 $C$ 大小的块，记第 $t$ 块的 $Q,K,V$ 为 $Q_t,K_t,V_t$。
+块内用带衰减的局部注意力，块间只传一个状态矩阵 $S_{t-1}$：
+
+\begin{equation}
+O_t=\underbrace{\left(Q_tK_t^{\top}\odot D\right)V_t}_{\text{块内：局部注意力}}
++\underbrace{Q_t\,S_{t-1}}_{\text{块间：读状态}}
+\end{equation}
+
+\begin{equation}
+S_t=\underbrace{\alpha^{C}\odot S_{t-1}}_{\text{旧状态衰减}}
++\underbrace{K_t^{\top}\left(\Lambda_t V_t\right)}_{\text{本块写入}}
+\end{equation}
+
+$D$ 是块内的衰减矩阵（$D_{ij}=\prod_{i<j}\alpha$），$\Lambda_t$ 是块内的累积衰减。
+两式合起来就是“块内 $O(C^2)$、块间 $O(1)$”。
+
+块大小 $C$ 是纯工程参数：取大了块内矩阵乘效率高但显存涨，取小了并行度不足。
+主流实现取 64--256。\textbf{这也是为什么线性层的“理论 $O(n)$”在实践中并不总是更快}——
+$n<C$ 时它和注意力差不多，只有长序列才显出优势。
+
+\section{混合架构：2025--2026 的答案}
+
+\subsection{比例是多少}
+
+既然线性层便宜、注意力精确，那就混着用。问题是配比。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{公开模型中的线性层与全注意力配比（据各家技术报告）}
+\label{tab:hybrid}
+\begin{tabular}{@{}p{3.4cm}p{4.6cm}p{3.0cm}p{2.4cm}@{}}
+\toprule
+\theadrow
+\textbf{模型} & \textbf{线性层} & \textbf{全注意力} & \textbf{比例}\\
+\midrule
+Qwen3-Next / 3.5 & Gated DeltaNet & 门控注意力 & 3:1\\
+Kimi Linear & Kimi Delta Attention & MLA & 3:1\\
+Ling 2.6 & Lightning Attention & MLA & 7:1\\
+Nemotron 3 & Mamba-2 & GQA & 多层混合\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+比例从 3:1 到 7:1 不等，说明这还是个经验问题，没有理论最优。
+背后的直觉是一致的：\textbf{语言模型的大部分计算在做“流式整合”，
+只有一小部分在做“精确检索”}。有分析估计，需要精确回看的计算约占 20\%--30\%，
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize,x=1cm,y=1cm]
+  \def\w{0.78}
+  \foreach \i/\t in {0/L,1/L,2/L,3/A,4/L,5/L,6/L,7/A,8/L,9/L,10/L,11/A}{
+    \pgfmathsetmacro{\x}{\i*\w}
+    \ifnum\pdfstrcmp{\t}{A}=0
+      \fill[rust!18] (\x,0) rectangle ++(\w-0.05,0.6);
+      \draw[rust!70] (\x,0) rectangle ++(\w-0.05,0.6);
+      \node[rust] at (\x+\w/2-0.025,0.3) {\textbf{A}};
+    \else
+      \fill[mist] (\x,0) rectangle ++(\w-0.05,0.6);
+      \draw[rule] (\x,0) rectangle ++(\w-0.05,0.6);
+      \node[graytx] at (\x+\w/2-0.025,0.3) {L};
+    \fi
+  }
+  \draw[decorate,decoration={brace,amplitude=3pt,raise=1pt},ink!70]
+    (-0.02,0.6) -- (3.1,0.6) node[midway,above=5pt,font=\scriptsize,ink]{3:1};
+  \node[below=1pt,font=\scriptsize,ink!70] at (4.6,-0.06) {层序（下→上）};
+\end{tikzpicture}
+\caption{混合堆叠的典型排布：三层线性层（L）打底，第四层放一个全注意力（A）。
+全注意力层负责精确寻址，线性层负责流式整合。}
+\label{fig:hybrid-stack}
+\end{figure}
+
+所以全注意力留 1/4 左右就够。
+
+\subsection{为什么不能全换成线性}
+
+因为有些能力只有全注意力能给：
+
+\begin{enumerate}
+  \item \term{精确复制}。从上下文里原样复制一个罕见词、一个数字、一段代码。
+        线性层的状态是有损压缩，压不出原文。
+  \item \term{长距离指代}。跨越几万 token 的指代消解，需要直接寻址到那个位置。
+  \item \term{in-context learning}。少样本示例之间的模式匹配，
+        有研究表明它对注意力头的依赖很强。
+\end{enumerate}
+
+这也解释了为什么混合架构的常见形态是“线性层打底、每 3--4 层插一个全注意力”——
+把精确寻址的能力保留成一个稀疏的、可负担的资源。
+
+\subsection{一个反讽的标题}
+
+2017 年的论文叫 \emph{Attention Is All You Need}。
+2026 年的架构共识更接近 \emph{Attention Is Sometimes What You Need}——
+不是每层都需要，但每几层必须有。
+这不是对原论文的否定，而是对它的一次精确定位：
+\textbf{注意力是无损寻址，无损寻址很贵，所以只在该用的地方用。}
+
+\section{稀疏与压缩：DeepSeek 的另一条路线}
+
+除了“换成线性层”，还有一条路线是\textbf{保留 softmax 注意力，但让它只看一部分}。
+
+\subsection{NSA：三条分支并行}
+
+2025 年 2 月，DeepSeek 提出 Native Sparse Attention，用三个分支处理长序列：
+压缩分支（把长段 KV 压成粗粒度表示）、选择分支（按块重要性挑 top-k）、
+滑窗分支（保留最近的局部细节），三路结果加权合并。
+
+它的关键设计是\term{原生可训练}：稀疏模式不是推理时外挂的，而是训练时就在，
+所以模型学会在这种稀疏下工作。
+
+三个分支写成公式是这样（$g$ 是每条分支的门控权重，由查询经一个小 MLP 生成）：
+
+\begin{equation}
+o_t=\sum_{c\in\{c,\,s,\,w\}} g_t^{c}\odot\mathrm{Attn}\!\left(q_t,\ K_t^{c},\ V_t^{c}\right)
+\end{equation}
+
+\begin{itemize}
+  \item 压缩分支 $K^{c}$：把每 $l$ 个 token 的 KV 用一个小 MLP 压成一个块表示，做粗粒度全局扫描；
+  \item 选择分支 $K^{s}$：用块级重要性分数挑 top-$n$ 个块，只在这些块上做完整注意力；
+  \item 滑窗分支 $K^{w}$：最近 $w$ 个 token，保证局部细节不丢。
+\end{itemize}
+
+三条分支的复杂度分别是 $O(n\cdot n/l)$、$O(n\cdot n_{\text{sel}})$、$O(n\cdot w)$，
+都低于 $O(n^2)$。关键不在公式，而在\textbf{选择分支的分数是可微的}：
+训练时梯度能穿过 top-$n$ 的选择，模型才会真的学会“哪里该看”。
+
+\subsection{DSA 与压缩 KV}
+
+DeepSeek-V3.2 用的是 DSA（DeepSeek Sparse Attention）：
+先用一个轻量的“索引器”给每个查询算出与各块的分数，只对 top-k 块做完整注意力。
+2026 年的 V4 进一步沿序列压缩 KV（把多个 token 的 KV 合成一个），
+在 1M 上下文下把每 token 的计算量和 cache 都压到很低。
+
+需要说明：这几代的实现细节，官方只披露了部分，具体数字以技术报告为准，
+不同来源的转述有出入。
+
+\section{其他值得记录的方向}
+
+\subsection{循环深度}
+
+2025--2026 年出现一类“权重共享”的设计：同一组层重复执行多次，
+用更少的参数换更深的计算。它相当于把“深度”从参数维度挪到了时间维度。
+公开信息显示已有产品采用这种结构，但效果数据尚不充分。
+
+\subsection{多 token 预测}
+
+DeepSeek-V3 引入 MTP（multi-token prediction）：训练时让模型一次预测未来多个 token，
+推理时可以作为投机解码的草稿。它不改变主干架构，但提升了训练效率和推理速度。
+
+\subsection{推理侧的两个结构变化}
+
+2024--2026 年，有两个与模型结构无关、但反过来影响架构设计的变化。
+
+\subsubsection{投机解码}
+
+用小模型（或 MTP 头）一次草拟 $k$ 个 token，再由大模型一次前向并行验证：
+
+\begin{equation}
+\text{期望接受长度}=\frac{1-\alpha^{k+1}}{1-\alpha},\qquad \alpha=\text{单 token 接受率}
+\end{equation}
+
+$\alpha=0.8$、$k=4$ 时期望接受约 3.4 个 token，相当于把解码步数降到三分之一。
+它要求模型能“一次验证多个位置”——这正是因果掩码天然支持的。
+所以 MTP 这类改动虽然不碰主干，却直接决定了推理吞吐。
+
+\subsubsection{Prefill 与 decode 分离}
+
+两个阶段的硬件特性完全不同：
+
+\begin{itemize}
+  \item \textbf{prefill}：一次处理整段 prompt，是大矩阵乘，\textbf{算力受限}；
+  \item \textbf{decode}：逐 token 生成，每步只做向量-矩阵乘，\textbf{带宽受限}。
+\end{itemize}
+
+放在同一张卡上，两者会互相排队，GPU 利用率都不高。2024 年之后的做法是把它们
+拆到不同的机器（P/D disaggregation），中间只传 KV cache。
+这直接催生了“KV cache 要可传输、可压缩”的架构需求——GQA、MLA 的收益因此又放大了一层。
+
+\subsection{回到编码器—解码器}
+
+2026 年有个别模型重新用起 encoder-decoder 结构
+（如某些版本的 DeepSeek 用 20 层编码器 + 20 层解码器，两侧激活参数不同）。
+这与 2018--2019 年的分化形成了一个有趣的回环：当“生成”和“理解”的负载差异变大时，
+分开两套参数反而更经济。
+
+\section{2026 年的现状：一句话概括}
+
+如果把今天的旗舰模型拆开，会看到这样的分层：
+
+\begin{itemize}
+  \item \textbf{主干}：decoder-only，残差流 + 注意力/线性层 + FFN，与 2017 年同构；
+  \item \textbf{注意力}：大部分层是线性/门控递推，少数层是压缩或稀疏的全注意力；
+  \item \textbf{FFN}：细粒度 MoE + 共享专家，激活参数远小于总参数；
+  \item \textbf{位置}：RoPE，配以外推插值；
+  \item \textbf{上下文}：1M 级别，靠压缩 KV + 序列并行 + 长数据训练；
+  \item \textbf{训练}：多 token 预测、FP8、以及大规模分布式。
+\end{itemize}
+
+\textbf{没有一层是 2017 年原样的，但没有一层的拓扑是新的。}
+这就是这份文档想说的核心：Transformer 的生命力来自它的“可改装性”，
+而不是某个具体部件的正确性。

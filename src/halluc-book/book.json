@@ -1,0 +1,21 @@
+{
+  "slug": "halluc-book",
+  "title": "幻觉",
+  "subtitle": "系统为什么自信地生成不存在的东西，人为什么把它当真",
+  "category": "哲学与存在",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "index-book",
+    "llm-book",
+    "prob-book",
+    "think-book"
+  ],
+  "metrics": {
+    "pages": 73,
+    "bookmarks": 205,
+    "cjk_chars": 34643
+  },
+  "src_hash": "5beaf8f19db6528b72c8084d273441d680c6e7c8457fc9fdf4c65f9d15d7152e"
+}

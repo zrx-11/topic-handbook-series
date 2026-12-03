@@ -1,0 +1,85 @@
+\chapter{设备与 I/O}
+\markboth{第 6 章\quad 设备与 I/O}{第 6 章\quad 设备与 I/O}
+
+OS 的一半代码在管 I/O。这一章讲四件事：设备怎么抽象、数据怎么搬、缓存怎么放、异步怎么做。
+
+\section{设备模型}
+
+三类设备：字符设备（按字节）、块设备（按块）、网络设备（按包）。
+统一接口：open/read/write/ioctl。
+
+\begin{equation}
+\text{应用}\ \to\ \text{系统调用}\ \to\ \text{通用块层}\ \to\ \text{驱动}\ \to\ \text{设备}.
+\end{equation}
+
+\textbf{“一切皆文件”不是修辞}：它让设备、管道、终端共用一套接口，
+代价是“设备的特殊性”要靠 ioctl 补。
+
+\section{中断、DMA、轮询}
+
+三种数据搬运：
+\begin{itemize}
+  \item \textbf{PIO}：CPU 逐字搬，最慢；
+  \item \textbf{中断}：设备就绪后打断 CPU，适合低速；
+  \item \textbf{DMA}：设备直接写内存，完成后中断，适合高速。
+\end{itemize}
+
+高速网络（100 Gbps）用“轮询 + 中断混合”：纯中断会被中断风暴打死。
+
+\section{页缓存与预读}
+
+页缓存把磁盘块映射到内存页。读命中直接返回；未命中触发 I/O。
+
+\begin{equation}
+\text{命中率}\ h:\quad \text{平均延迟}=(1-h)\,\text{磁盘延迟}+h\,\text{内存延迟}.
+\end{equation}
+
+预读（readahead）：检测顺序访问，提前取后续页。\textbf{顺序读靠预读，随机读靠缓存}。
+
+\section{异步 I/O}
+
+同步 read 阻塞线程；异步提交后继续跑，完成时通知。
+Linux 的三代方案：AIO（受限）、io\_uring（2019，提交/完成队列）、
+以及用户态旁路（DPDK/SPDK，绕过内核）。
+
+\section{算例：4 KB 随机读的 IOPS}
+
+机械盘：寻道约 5 ms + 旋转约 4 ms $\Rightarrow$ 约 110 IOPS。
+NVMe SSD：约 10--100 万 IOPS。\textbf{差三个数量级}——
+这就是“数据库从机械盘迁到 SSD 后，索引结构要重设计”的原因。
+
+\section{深入：I/O 栈的“每层加税”}
+
+一次 4 KB 读经过：VFS → 页缓存 → 文件系统 → 通用块层 → 调度器 → 驱动 → 设备。
+每层都有锁、拷贝、检查。\textbf{用户态旁路（SPDK）把整栈砍掉，换来 μs 级延迟}，
+代价是“自己管设备、自己管并发”。
+
+\begin{keypoint}
+\kp{I/O 的三个旋钮}批量（合并小请求）、缓存（留热数据）、异步（别堵线程）。
+三个都在“用内存换延迟”，代价是“内存与一致性”。
+\end{keypoint}
+
+\section{三个常见误解}
+\noindent\textbf{一、“DMA 一定比中断快”。}小包、低速率下，DMA 的 setup 成本更高；
+\textbf{“批量”才有优势}。
+
+\noindent\textbf{二、“页缓存越大越好”。}缓存占内存，挤占应用；
+命中率不高的缓存只是“占着茅坑”。
+
+\noindent\textbf{三、“预读总是有益”。}顺序读有益，随机读有害；
+预读策略要按负载调，不是“开越大越好”。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item PIO、中断、DMA 各适合什么设备？
+        提示：极低速用 PIO；中速用中断；高速块设备用 DMA。
+  \item 5 ms 寻道 + 4 ms 旋转 + 0.1 ms 传输，随机 4 KB 读的 IOPS？
+        提示：$1/(9.1\ \mathrm{ms})\approx110$。
+  \item 页缓存命中率 99\%、磁盘 10 ms，平均读延迟？
+        提示：$0.99\times0+0.01\times10\ \mathrm{ms}=100\ \mu$s。
+  \item 预读在随机负载下为什么反而有害？
+        提示：读了不用的页，占带宽、挤掉有用的缓存。
+  \item 异步 I/O 在高 IOPS 场景省的是什么？
+        提示：省“每次等待”的线程切换与阻塞，不是省磁盘时间。
+\end{enumerate}
+

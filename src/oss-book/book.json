@@ -1,0 +1,21 @@
+{
+  "slug": "oss-book",
+  "title": "开源",
+  "subtitle": "从用户组交换磁带，到供应链与许可的制度化",
+  "category": "智能与技术社会",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "arch-book",
+    "boundary-book",
+    "science-book",
+    "tool-book"
+  ],
+  "metrics": {
+    "pages": 86,
+    "bookmarks": 190,
+    "cjk_chars": 35336
+  },
+  "src_hash": "f4e8c4bb19d347f1d3a5068812e2af1e293b019363363d64c835cb6795f78815"
+}

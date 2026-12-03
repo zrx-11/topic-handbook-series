@@ -1,0 +1,142 @@
+\chapter{快速卷积：FFT 与分段处理}
+\markboth{第 6 章\quad 快速卷积：FFT 与分段处理}{第 6 章\quad 快速卷积：FFT 与分段处理}
+
+直接卷积是 $nm$ 次乘加；FFT 路线换成三次变换加逐点乘，复杂度降到 $O(n\log n)$
+量级。这一章讲 FFT 卷积路线、长信号分段方法（overlap-add / overlap-save）与
+精度常数代价。口径先讲：FFT 优势随核长与规模增长，短核小信号上直接法可能更快
+（第 9 章给交叉点账）。
+
+\section{直接卷积的代价}
+
+一维全卷积，信号长 $n$、核长 $m$：每个输出位置做 $m$ 次乘加，共 $n+m-1$ 个位置，
+
+\begin{equation}
+T_{\mathrm{direct}}=\Theta(nm).
+\end{equation}
+
+二维 $H\times W$ 图像、$k\times k$ 核：$\Theta(HWk^2)$。核不变、图像变大时，
+代价随像素数线性涨；图像大、核也大时，直接法很快成为瓶颈。
+
+\section{FFT 卷积的路线}
+
+由卷积定理，$y=x*h$ 可按四步完成：
+
+\begin{enumerate}
+  \item 把 $x$、$h$ 补零到 $N\ge n+m-1$；
+  \item 各做一次 FFT 得 $X$、$H$；
+  \item 频域逐点乘 $Y=XH$；
+  \item 逆 FFT 得 $y$，取实部并截到全卷积长度。
+\end{enumerate}
+
+三次 $N$ 点变换加一次 $N$ 点逐点乘，
+
+\begin{equation}
+T_{\mathrm{FFT}}=\Theta(N\log N),\qquad N\approx n+m.
+\end{equation}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{两条路线的复杂度对照}
+\label{tab:fast-complexity}
+\begin{tabular}{@{}p{3.6cm}p{4.0cm}p{5.2cm}@{}}
+\toprule
+\theadrow
+\textbf{路线} & \textbf{一维代价} & \textbf{占优情形}\\
+\midrule
+直接法 & $\Theta(nm)$ & 核短、信号小、缓存友好 \\
+FFT 法 & $\Theta(N\log N)$ & 核长、信号大、可复用核谱 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{overlap-add 与 overlap-save}
+
+核长 $m$ 固定、输入流很长（或分块到达）时，不做整段 FFT，把 $x$ 切成长度 $L$ 的
+块：
+
+\begin{itemize}
+  \item \textbf{overlap-add}：每块与核做卷积，块输出长 $L+m-1$；相邻块尾部
+        $m-1$ 点重叠，按位置相加。输出块间有重叠，事后叠加消去。
+  \item \textbf{overlap-save}：每块取带前缀重叠的输入段，卷积后丢掉被边界污染的
+        前 $m-1$ 点，保留中间干净段；重叠部分用来“借”上下文，不做事后相加。
+\end{itemize}
+
+两种方法把长流处理拆成固定规模的 FFT，内存占用与延迟都可控。
+
+\section{精度与常数}
+
+FFT 路线不是免费的：多次变换与复数乘加使舍入按 $O(\log N)$ 量级累积；实信号按
+复数变换，内存与带宽翻倍；补零到整齐长度有固定开销。核固定、反复卷积多个信号时，
+$H$ 只算一次，FFT 优势进一步放大。
+
+\begin{keypoint}
+\kp{一句话}FFT 卷积用 $O(n\log n)$ 换 $O(nm)$，代价是变换常数、复数开销与
+舍入累积；长信号靠 overlap-add / overlap-save 分段落地。
+\end{keypoint}
+
+\needspace{15\baselineskip}
+\section{算例：本机实测的交叉区间}
+
+本机（float64，scipy 1.17.1，三次取中位）一维 $n=2^{18}=262144$：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{一维直接法 vs FFT 法，$n=2^{18}$}
+\label{tab:fast-bench}
+\begin{tabular}{@{}p{3.0cm}p{3.6cm}p{3.6cm}p{3.6cm}@{}}
+\toprule
+\theadrow
+\textbf{核长 $m$} & \textbf{直接法} & \textbf{FFT 法} & \textbf{直接/FFT}\\
+\midrule
+64 & $1.94$ ms & $16.57$ ms & $0.12$ \\
+256 & $4.32$ ms & $16.50$ ms & $0.26$ \\
+1024 & $18.07$ ms & $18.20$ ms & $0.99$ \\
+4096 & $88.95$ ms & $18.23$ ms & $4.88$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+交叉点在 $m\approx1024$ 附近（此机此库口径）。二维 $7\times7$ 核：$256\times256$
+图像直接法 $3.88$ ms、FFT 法 $0.84$ ms；$512\times512$ 两者 $15.65$ ms 对
+$12.28$ ms，差距收窄。\textbf{数字随库实现、精度与硬件变化，口径比单点结论重要。}
+
+\needspace{15\baselineskip}
+\section{深入：FFT 为什么是 $n\log n$}
+
+Cooley--Tukey 把 $N$ 点 DFT 按奇偶下标拆成两个 $N/2$ 点 DFT，再用旋转因子合并，
+
+\begin{equation}
+T(N)=2T(N/2)+O(N)\quad\Longrightarrow\quad T(N)=O(N\log N).
+\end{equation}
+
+拆分只要求 $N$ 可分解；素数长度没有这个分治结构，这也是实现常把长度补到 2 的
+幂附近的原因。没有 1965 年的快速算法，频域相乘只是等价写法，不构成性能路线。
+
+\needspace{15\baselineskip}
+\section{三个常见误解}
+
+\noindent\textbf{一、“FFT 卷积渐近更快，所以永远更快”。}渐近忽略常数；短核小信号
+上变换固定开销占主导，直接法更快。
+
+\noindent\textbf{二、“分段卷积把 FFT 的精度问题解决了”。}分段只是切长度，每块
+内部仍有变换舍入；块长选择影响误差累积与延迟。
+
+\noindent\textbf{三、“核谱算一次就能用到所有信号上”。}核固定时 $H$ 可复用；
+核随层、随位置变化时，每次都要重算谱。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出一维直接卷积与 FFT 卷积的渐近代价。
+        提示：$\Theta(nm)$ 与 $\Theta(N\log N)$。
+  \item 线性卷积做 DFT，长度 $N$ 至少取多少？
+        提示：$N\ge n+m-1$。
+  \item overlap-add 与 overlap-save 的重叠部分各怎么处理？
+        提示：前者事后相加，后者丢弃污染段。
+  \item FFT 路线相比直接法多出来的三类代价是什么？
+        提示：舍入累积、复数开销、补零对齐常数。
+  \item 核反复复用为什么放大 FFT 路线优势？
+        提示：$H$ 只算一次，省去重复核谱变换。
+\end{enumerate}
+
+\needspace{15\baselineskip}

@@ -1,0 +1,16 @@
+{
+  "slug": "csci-book",
+  "title": "计算科学",
+  "subtitle": "",
+  "category": "",
+  "group": "new",
+  "chapters": 0,
+  "parts": 0,
+  "deps": [],
+  "metrics": {
+    "pages": 76,
+    "bookmarks": 201,
+    "cjk_chars": 32949
+  },
+  "src_hash": "d8430a9bde17a53a7ddf16604f95b444f093bbe421ed75fb732c8b374daaebf9"
+}

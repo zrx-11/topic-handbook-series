@@ -1,0 +1,111 @@
+\chapter{乘积测度与 Fubini：换序的代价}
+\markboth{第 6 章\quad 乘积测度与 Fubini}{第 6 章\quad 乘积测度与 Fubini}
+
+二维及以上的积分要回答：矩形的测度是否等于边长测度之积，累次积分能否
+换序。这一章搭乘积 $\sigma$-代数与乘积测度，给 Fubini 定理与 Tonelli
+引理，并列明换序失败的条件。代价是：非负函数可以无条件换序，带符号
+函数必须先确认绝对值可积。
+
+\section{\texorpdfstring{乘积 $\sigma$-代数}{乘积 σ-代数}}
+
+设 $(\Omega_1,\mathcal F_1)$、$(\Omega_2,\mathcal F_2)$ 为可测空间。
+乘积可测空间的 $\mathcal F_1\otimes\mathcal F_2$ 是由可测矩形
+$A_1\times A_2$（$A_i\in\mathcal F_i$）生成的 $\sigma$-代数。
+
+\begin{equation}
+\mathcal F_1\otimes\mathcal F_2
+=\sigma\{A_1\times A_2:\ A_1\in\mathcal F_1,\ A_2\in\mathcal F_2\}.
+\end{equation}
+
+$\mathbb R^2$ 上 Borel $\sigma$-代数与两个一维 Borel 代数的乘积一致。
+
+\section{乘积测度}
+
+在可测矩形上定义 $\mu_1\otimes\mu_2(A_1\times A_2)
+=\mu_1(A_1)\mu_2(A_2)$，再经 Carathéodory 式扩张到乘积 $\sigma$-代数，
+得到\term{乘积测度}。矩形测度等于两边测度之积，与平面矩形面积口径一致。
+
+\begin{equation}
+(\mu_1\otimes\mu_2)(A_1\times A_2)=\mu_1(A_1)\mu_2(A_2).
+\end{equation}
+
+$\sigma$-有限条件保证扩张唯一；非 $\sigma$-有限时乘积测度的构造会出现
+口径分歧（第 8 章再展开）。
+
+\section{Fubini 定理与 Tonelli 引理}
+
+\term{Tonelli 引理}：$f\ge0$ 可测，则两个累次积分都存在（可为
+$+\infty$）且相等，可与二重积分交换。
+
+\term{Fubini 定理}：若 $f$ 关于乘积测度可积（$\int|f|\,d(\mu_1\otimes\mu_2)<\infty$），
+则两个累次积分存在、相等，且等于二重积分。
+
+\begin{equation}
+\int_{\Omega_1\times\Omega_2} f\,d(\mu_1\otimes\mu_2)
+=\int_{\Omega_1}\!\left(\int_{\Omega_2}f\,d\mu_2\right)d\mu_1
+=\int_{\Omega_2}\!\left(\int_{\Omega_1}f\,d\mu_1\right)d\mu_2.
+\end{equation}
+
+\textbf{差别在符号}：非负靠 Tonelli 直接换；带符号必须先过绝对值可积
+这一关。
+
+\begin{keypoint}
+\kp{一句话}乘积测度在矩形上按边长测度相乘；非负函数换序无条件（Tonelli），
+带符号函数换序要求 $|f|$ 可积（Fubini）。\textbf{绝对值不可积时换序可能出错。}
+\end{keypoint}
+
+\section{算例：矩形测度与二次积分}
+
+$[0,2]\times[0,3]$ 的 Lebesgue 乘积测度为 $2\times3=6$。常函数 $1$ 在
+该矩形上的二重积分等于矩形测度 $6$；两个累次积分各得
+$\int_0^2\int_0^3 1\,dy\,dx=6$，换序一致。
+
+\begin{equation}
+\int_{[0,2]\times[0,3]}1\,d(x,y)=2\cdot3=6.
+\end{equation}
+
+非负函数 $f(x,y)=x+y$ 在同一矩形上，两个累次积分分别为
+$\int_0^2\int_0^3(x+y)\,dy\,dx$ 与反向次序；内层对 $y$ 积分为
+$3x+9/2$，再对 $x$ 积分得 $6+9=15$，换序结果相同。$|f|=f\ge0$，
+按 Tonelli 不必先验证可积即可换序。
+
+\section{深入：换序失败的反例}
+
+取 $f(x,y)=(x^2-y^2)/(x^2+y^2)^2$ 在 $[0,1]^2$ 上。$|f|$ 在正方形
+上不可积；先对 $x$ 再对 $y$ 与先对 $y$ 再对 $x$ 的累次积分分别为
+$-\pi/4$ 与 $\pi/4$，符号相反。
+
+\begin{equation}
+\int_0^1\!\!\int_0^1 f\,dx\,dy=-\frac{\pi}{4},\qquad
+\int_0^1\!\!\int_0^1 f\,dy\,dx=\frac{\pi}{4}.
+\end{equation}
+
+失败原因正是 $|f|$ 不可积：正负贡献在交换次序时以不同方式抵消。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“二重积分就是两个累次积分随便算”。}带符号情形下
+必须先验证可积；反例说明累次积分存在且不相等，二重积分仍可能不可积。
+
+\noindent\textbf{二、“Tonelli 也要先看绝对值”。}Tonelli 只对非负函数，
+不存在正负抵消问题，不需要可积前提。
+
+\noindent\textbf{三、“乘积测度一定等于边长测度相乘”。}矩形上如此；
+一般可测集上乘积测度由扩张得到，不能直接用边长乘积套。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 乘积 $\sigma$-代数由什么生成？
+        提示：可测矩形 $A_1\times A_2$。
+  \item 矩形 $A_1\times A_2$ 的乘积测度怎么算？
+        提示：$\mu_1(A_1)\mu_2(A_2)$。
+  \item Tonelli 引理对函数符号有什么要求？
+        提示：$f\ge0$，非负可测。
+  \item Fubini 定理换序前要确认哪一条？
+        提示：$\int|f|$ 关于乘积测度有限。
+  \item 反例中两个累次积分为什么符号相反？
+        提示：$|f|$ 不可积，正负贡献换序后抵消方式不同。
+\end{enumerate}
+
+\needspace{15\baselineskip}

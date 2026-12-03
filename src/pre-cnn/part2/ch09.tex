@@ -1,0 +1,102 @@
+\chapter{2020--2021：ConvNeXt，卷积的现代化}
+\markboth{第 9 章\quad 2020--2021：ConvNeXt，卷积的现代化}{第 9 章\quad 2020--2021：ConvNeXt，卷积的现代化}
+
+2021 年 Swin Transformer 在 ImageNet 上超过了所有卷积网络。ConvNeXt 的做法不是换算子，
+而是把 Swin 的\textbf{训练配方与结构选择}逐条搬到卷积上——结果卷积又赢了回去。
+这一章讲这次“对照实验”，它是全书最干净的一次消融。
+
+\section{逐条现代化}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{从 ResNet-50 到 ConvNeXt 的七处改动}
+\label{tab:convnext}
+\begin{tabular}{@{}p{3.2cm}p{4.4cm}p{3.2cm}p{3.6cm}@{}}
+\toprule
+\theadrow
+项目 & ResNet-50 & ConvNeXt & 收益 \\
+\midrule
+宏结构 & 3:4:6:3，stride 4 stem & 3:3:9:3，4×4 stem & +0.5 \\
+卷积核 & $3\times3$ & $7\times7$ depthwise & +0.7 \\
+瓶颈 & 4 倍扩张（bottleneck） & 4 倍扩张（inverted） & 同 \\
+归一化 & BN & LayerNorm & +0.4 \\
+激活 & ReLU & GELU & +0.2 \\
+通道比 & 4 & 4 & 同 \\
+下采样 & $3\times3$,$s=2$ & $2\times2$,$s=2$ & +0.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+七处改动单看都不大，合起来 top-1 从 76.1 到 82.1（ConvNeXt-T，$224^2$，仅 ImageNet-1k）。
+
+几个要点：
+
+\begin{enumerate}
+  \item \textbf{7×7 depthwise} 对应 Swin 的 $7\times7$ window。它在 GPU 上仍然划算，
+        因为大核把算术强度从个位数拉回到中间地带（第一部 7.3 节）。
+  \item \textbf{LN 替代 BN} 是对“小 batch 不稳”的正面回答，也让训练与推理成为同一函数。
+  \item \textbf{4×4、stride 4 的 stem} 等价于 patchify；它把第一层的计算与显存都降下来。
+  \item \textbf{3:3:9:3} 的深度分配把参数堆到中段，与 Swin 的 stage 比例一致。
+\end{enumerate}
+
+\section{结果与含义}
+
+ConvNeXt-B 在 $224^2$ 上 83.8\%，在 ImageNet-22k 预训练后 87.8\%（XL）。
+这个数字与 Swin 持平或略好。
+
+\begin{keypoint}
+\kp{这次对照的结论}卷积网络的精度落后，不是算子落后，是\textbf{配方落后}：
+BN 换 LN、ReLU 换 GELU、3×3 换 7×7、stem 换 patchify。把这些补上，卷积与 Transformer
+在同一预算下打平。它同时说明另一件事：\textbf{所谓“归纳偏置”的差别，在配方对齐后没有想象中大}。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：$7\times7$ depthwise 的算术强度}
+
+$C=96$、$H=W=56$、$k=7$ depthwise：
+
+\begin{itemize}
+  \item FLOPs：$2\cdot56^2\cdot96\cdot49=29.5$M；
+  \item 字节：读 $56^2\cdot96\cdot4$B $=1.2$MB，写同样 $1.2$MB，共 $2.4$MB；
+  \item AI：$2\cdot29.5$M / $2.4$MB $\approx24.5$ FLOP/byte。
+\end{itemize}
+
+对照 $3\times3$ 的 9 FLOP/byte，大核把这一层从 memory-bound 拉近了 compute-bound。
+但 24.5 仍低于 A100 的 156，所以它\textbf{依然}是 memory-bound，只是没那么严重——
+这就是“大核在 GPU 上不亏”的定量解释。
+
+\section{深入：LayerNorm 与 BatchNorm 的推理差别}
+
+BN 用批统计，推理时用滑动平均；LN 用\textbf{单样本内}的统计，训练与推理完全一致。
+
+\begin{equation}
+\text{LN}(x)=\frac{x-\mu(x)}{\sqrt{\sigma^2(x)+\epsilon}},\qquad
+\mu(x)=\frac1C\sum_c x_c .
+\end{equation}
+
+三个后果：
+
+\begin{enumerate}
+  \item batch=1 时 BN 不可用（统计不稳），LN 正常——端侧与流式场景必须用 LN；
+  \item LN 不改变样本间的耦合，梯度更“局部”，小 batch 训练更稳；
+  \item LN 对通道数敏感：$C$ 很小时统计噪声大，所以 ConvNeXt 在 $1\times1$ 之后用 LN，
+        而不是在所有位置。
+\end{enumerate}
+
+
+\needspace{15\baselineskip}
+\section{再深入：IsoFLOP 曲线}
+
+ConvNeXt 论文的关键图不是一张精度表，是三条 IsoFLOP 曲线：在 0.4G、1.0G、4.0G 三档预算下，
+分别扫 ConvNeXt 与 Swin 的深度/宽度，取各自最优点。
+
+\begin{equation}
+\text{每档预算下，两条曲线的包络几乎重合。}
+\end{equation}
+
+这条曲线的含义比单个数字强：\textbf{在同一预算、同一配方下，两种算子的可达精度相同}。
+它反驳的是“注意力有更高的上限”，支持的是“上限由预算与配方决定”。
+
+\textbf{方法上的启示}：比较架构要比“包络”，不要比“某一次配置”。单点比较永远能找到对己方有利的配置。
+

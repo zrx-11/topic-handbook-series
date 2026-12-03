@@ -1,0 +1,476 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{编程语言大事年表（1945--2026）}\label{tab:chronL}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1945 & 存储程序概念与机器码编程 & 地址手工分配，抽象层为零 \\
+1951 & 符号汇编逐步普及 & 助记符替换位模式，地址由汇编器登记 \\
+1957 & Fortran 第一版 & 公式写法与高效生成并存 \\
+1958 & Lisp 表处理模型提出 & 程序即数据、求值器与自动回收原型 \\
+1960 & ALGOL 60 报告发表 & 形式文法、块结构与词法作用域 \\
+1964 & BASIC 初版 & 入门级解释语言，降低编程门槛 \\
+1967 & Simula 67 提出类与对象 & 面向对象概念原型 \\
+1970 & Pascal 设计 & 静态类型纪律与教学取向 \\
+1972 & C 在 Unix 开发中成形 & 贴近机器的可移植系统语言 \\
+1975 & Scheme 作为 Lisp 谱系分支 & 词法作用域与闭包进一步清晰 \\
+1980 & Modula-2 出现 & 显式模块与导出边界 \\
+1983 & C++ 早期实现命名 & 在 C 之上叠加类与派生 \\
+1987 & Perl 发布 & 文本处理与粘合脚本传统 \\
+1990 & Haskell 标准报告 & 纯函数式与惰性求值系统化 \\
+1991 & Python 发布 & 高层动态类型与可读语法 \\
+1995 & Java 与 JavaScript 出现 & 字节码虚拟机与浏览器脚本 \\
+1995 & Ruby 发布 & 动态面向对象脚本 \\
+2000 & C\# 与公共类型框架 & 泛型与托管运行时进入主流 \\
+2004 & Scala 发布 & 面向对象与函数式结合 \\
+2007 & Kotlin 设计启动 & 虚拟机上的静态类型替代路线 \\
+2010 & Rust 项目发起 & 所有权与借用检查探索 \\
+2014 & Swift 发布 & 移动平台静态类型语言 \\
+2015 & Rust 1.0 稳定版 & 核心规则与承诺稳定 \\
+2016 & TypeScript 类型注解扩展 & 动态生态上的可选静态检查 \\
+2019 & WebAssembly 标准落地 & 通用编译目标与沙箱执行 \\
+2026 & 本手册截点 & 类型强约束、跨边界组合与工具链标配 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、语言概念教材（必读）}
+\begin{itemize}
+  \item Sebesta，《Concepts of Programming Languages》——概念分类最全的教材；
+  \item Scott，《Programming Language Pragmatics》——语言设计与实现的折中。
+\end{itemize}
+
+\noindent\textbf{二、编译与运行时（必读）}
+\begin{itemize}
+  \item Aho、Sethi、Ullman，《Compilers: Principles, Techniques, and Tools》——前端与中端经典；
+  \item Appel，《Compiling with Continuations》——求值与运行时结构。
+\end{itemize}
+
+\noindent\textbf{三、语言史与原始文献（必读）}
+\begin{itemize}
+  \item Wexelblat 编，《History of Programming Languages》——设计者自述与会议记录；
+  \item Ritchie，《The Development of the C Language》——C 的形成过程。
+\end{itemize}
+
+\noindent\textbf{四、类型系统（选读）}
+\begin{itemize}
+  \item Pierce，《Types and Programming Languages》——类型规则系统读本；
+  \item 各类语言规范手册（语言标准）——以官方版本为准。
+\end{itemize}
+
+\noindent\textbf{五、系统语言与内存安全（选读）}
+\begin{itemize}
+  \item Rust 官方手册与设计文档——所有权规则与借用检查；
+  \item 关于 C 缺陷与内存安全的公开研究报告——按发布机构原文引用。
+\end{itemize}
+
+\noindent\textbf{六、函数式与并发（选读）}
+\begin{itemize}
+  \item 函数式语言教材中关于高阶函数、不可变数据与惰性求值的章节；
+  \item 消息传递模型与 Actor 模型的原始论文。
+\end{itemize}
+
+\noindent\textbf{七、动手项目（选做）}
+\begin{itemize}
+  \item 写一个迷你词法分析器与递归下降解析器；
+  \item 为一门玩具语言实现按值与按名两种传参；
+  \item 实现可达性标记的迷你回收器；
+  \item 用两种语言各写同一小工具，记录类型与运行时成本差异；
+  \item 解析一个迷你依赖树，输出层级与循环依赖。
+\end{itemize}
+
+\chapter{从零实现：七个小实验}
+\markboth{附录 F\quad 从零实现：七个小实验}{附录 F\quad 从零实现：七个小实验}
+
+以下代码在 Python 3 上可直接跑，用来“看见”第一部里的概念；脚本只做演示，
+不构成性能结论。
+
+\noindent\textbf{1. 迷你词法切分}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import re
+src = "a = b + 3 * 4"
+pat = r"\s*(\d+|[A-Za-z_]\w*|[=+*])"
+toks = [m.group(1) for m in re.finditer(pat, src)]
+print(toks)
+# ['a', '=', 'b', '+', '3', '*', '4']
+\end{lstlisting}
+
+\noindent\textbf{2. 简单类型断言检查}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def check(env, expr, expected):
+    # 示意：环境给出名字类型，数字常量为 int
+    if expr in env:
+        return env[expr] == expected
+    if expr.lstrip("-").isdigit():
+        return expected == "int"
+    return False
+
+env = {"x": "int", "s": "str"}
+print(check(env, "x", "int"))   # True
+print(check(env, "s", "int"))   # False
+\end{lstlisting}
+
+\noindent\textbf{3. 闭包捕获的对象计数}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def make_counter():
+    count = 0
+    def inc():
+        nonlocal count
+        count += 1
+        return count
+    return inc
+
+c = make_counter()
+print(c(), c(), c())   # 1 2 3，count 被闭包捕获存活
+\end{lstlisting}
+
+\noindent\textbf{4. 按值与按名的重复计算}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import time
+def slow():
+    time.sleep(0.01)
+    return 1
+
+# 按值：先算一次
+t0 = time.perf_counter()
+v = slow()
+print("by value:", 2*v, time.perf_counter()-t0)
+# 按名示意：形参出现两次，实参算两遍
+t0 = time.perf_counter()
+print("by name:", slow()+slow())
+print(time.perf_counter()-t0)
+\end{lstlisting}
+
+\noindent\textbf{5. 可达性标记迷你回收}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+heap = {"a": ["b"], "b": [], "c": []}
+roots = {"a"}
+def reachable(roots, heap):
+    seen, stack = set(), list(roots)
+    while stack:
+        node = stack.pop()
+        if node in seen: continue
+        seen.add(node)
+        nxt = (x for x in heap.get(node, []) if x not in seen)
+        stack.extend(nxt)
+    return seen
+
+live = reachable(roots, heap)
+print("live:", sorted(live), "garbage:", sorted(set(heap)-live))
+\end{lstlisting}
+
+\noindent\textbf{6. 锁竞争吞吐示意}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import threading, time
+lock = threading.Lock()
+counter = 0
+def worker(_):
+    global counter
+    for _ in range(200000):
+        with lock:
+            counter += 1
+
+for n in (1, 2, 4):
+    counter = 0
+    t0 = time.perf_counter()
+    ts = [threading.Thread(target=worker, args=(i,))
+          for i in range(n)]
+    for t in ts: t.start()
+    for t in ts: t.join()
+    print(n, "threads:", round(time.perf_counter()-t0, 3), "s")
+\end{lstlisting}
+
+\noindent\textbf{7. 依赖树层级与环检测}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+deps = {"a": ["b", "c"], "b": ["d"], "c": [], "d": ["b"]}
+def walk(name, stack, seen):
+    if name in stack:
+        return f"cycle at {name}"
+    if name in seen:
+        return None
+    stack.append(name)
+    for d in deps.get(name, []):
+        r = walk(d, stack, seen)
+        if r: return r
+    stack.pop(); seen.add(name)
+    return None
+
+print(walk("a", [], set()))   # cycle at b
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termL2}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+助记符 & mnemonic & 代替操作码符号的汇编记号 \\
+元循环求值器 & metacircular evaluator & 用本语言实现的本语言求值器 \\
+序对 & cons pair & car/cdr 两个指针组成的表单元 \\
+块结构 & block structure & 声明与语句按块组织的作用域形式 \\
+结构化程序设计 & structured programming & 顺序/选择/重复的受控控制流 \\
+封装 & encapsulation & 状态与操作绑在对象边界内 \\
+继承 & inheritance & 在已有类型上扩展或特化 \\
+多态 & polymorphism & 同一接口按实际类型选实现 \\
+虚表 & vtable & 动态分派查找实现入口的表 \\
+字节码 & bytecode & 虚拟机执行的中间指令形式 \\
+泛型 & genericity & 类型作为参数的构件构造 \\
+类型推断 & type inference & 由上下文反推表达式类型 \\
+包管理器 & package manager & 解析版本与依赖的发布工具 \\
+中间表示 & IR & 多前端多后端共享的程序表示 \\
+所有权 & ownership & 编译期唯一所有者规则 \\
+借用 & borrowing & 在规则约束下临时出借引用 \\
+通用编译目标 & portable compilation target & 多语言编译到同一二进制格式 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 从“形参在函数体出现 $m$ 次、实参每次求值耗时 $t$”推导按名传递的
+        总耗时，并说明按需传递如何把它降到 $t$ 加簿记。
+        \textbf{提示}：按名代换 $m$ 次即求值 $m$ 次。
+        \textbf{要点}：按名 $mt$；按需首次 $t$，后续取缓存。
+  \item 推导临界区占用比例 $p=n f t_s$，说明 $p>1$ 时吞吐为何不再随核数增长。
+        \textbf{提示}：临界区串行段占用全部时间。
+        \textbf{要点}：$p>1$ 表示排队超过总时间，加速比受串行段上界限制。
+  \item 推导非泛型链表每次取值的运行时辨认与转换次数，对比泛型在编译期固定
+        类型后省下的操作。
+        \textbf{提示}：通用元素类型取值需检查与转换。
+        \textbf{要点}：非泛型每次访问一次转换；泛型编译期完成，运行时直接使用。
+  \item 推导依赖树节点数随层级的增长 $d r^h$，并说明传递依赖为何需要锁版本。
+        \textbf{提示}：每层乘数为平均传递依赖数 $r$。
+        \textbf{要点}：节点按几何级数增长，版本冲突面随之扩大。
+  \item 推导跨语言调用相比同语言调用多出的环节，并说明为何不宜放入高频内层循环。
+        \textbf{提示}：参数转换、边界穿过、返回转换。
+        \textbf{要点}：每次调用多次转换与边界检查；频率越高摊销越差。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 代换与按值传递}\\
+\textbf{要证什么}：按值传递下实参先求值一次，函数内拿到的是值的副本。\\
+\textbf{怎么证}：按值规则规定实参先归约为值，再绑定形参。\\
+\textbf{数值核对}：形参出现多少次都不重复求值实参。\\
+\textbf{用在正文哪节}：4.2 参数传递策略。\\
+\textbf{常见错解}：把按值与按共享混用，认为函数内修改会影响实参。
+
+\noindent\textbf{2. 按名重复求值}\\
+\textbf{要证什么}：按名传递下实参按形参出现次数重复求值。\\
+\textbf{怎么证}：代换把实参插进每个形参位置，各处独立归约。\\
+\textbf{数值核对}：$m$ 次出现、每次 $t$，总耗时 $mt$。\\
+\textbf{用在正文哪节}：4.2 参数传递策略、4.5 算例。\\
+\textbf{常见错解}：认为按名也会把实参算一次缓存起来。
+
+\noindent\textbf{3. 按需的记忆化}\\
+\textbf{要证什么}：按需求值只在首次用到时计算，之后取缓存。\\
+\textbf{怎么证}：thunk 标记未求值，首次归约后写入缓存。\\
+\textbf{数值核对}：首次 $t$，后续零求值，加簿记常数。\\
+\textbf{用在正文哪节}：4.6 深入：惰性求值与记忆化。\\
+\textbf{常见错解}：把惰性等价于按名，忽略缓存机制。
+
+\noindent\textbf{4. 可达性回收}\\
+\textbf{要证什么}：从根集合出发不可达的对象可被回收。\\
+\textbf{怎么证}：遍历可达集合，其余标记为垃圾。\\
+\textbf{数值核对}：扫描量等于可达对象数，非堆总量。\\
+\textbf{用在正文哪节}：5.3 所有权、回收与 GC。\\
+\textbf{常见错解}：以为 GC 回收所有不再被“记住”的字段，局部引用漏算。
+
+\noindent\textbf{5. 栈帧生命周期}\\
+\textbf{要证什么}：栈内局部存储随本次调用结束而撤销。\\
+\textbf{怎么证}：栈帧在调用时压入，返回时弹出。\\
+\textbf{数值核对}：帧内存储大小不超过栈上限。\\
+\textbf{用在正文哪节}：5.1 栈帧与自动存储。\\
+\textbf{常见错解}：认为出块后变量立即被销毁，忽略闭包捕获。
+
+\noindent\textbf{6. 别名约束优化}\\
+\textbf{要证什么}：两处写可能别名时，读不能擅自提到写之前。\\
+\textbf{怎么证}：两表达式可能指向同一存储，重排改变观测值。\\
+\textbf{数值核对}：无别名时编译器可自由重排。\\
+\textbf{用在正文哪节}：5.4 地址、别名与安全。\\
+\textbf{常见错解}：把编译器优化当成无条件重排。
+
+\noindent\textbf{7. 临界区占用比例}\\
+\textbf{要证什么}：$p=n f t_s$ 为临界区串行占用比例。\\
+\textbf{怎么证}：核数乘进入频率乘单次临界区耗时。\\
+\textbf{数值核对}：$f=10^5$、$t_s=1\ \mu$s、$n=16$，$p=1.6$。\\
+\textbf{用在正文哪节}：6.5 算例：锁竞争的吞吐曲线。\\
+\textbf{常见错解}：认为核数增加一定线性提升吞吐。
+
+\noindent\textbf{8. Amdahl 串行上界}\\
+\textbf{要证什么}：加速比上界 $S(n)=1/((1-p)+p/n)$。\\
+\textbf{怎么证}：串行段不随核数缩短，并行段按 $n$ 折半。\\
+\textbf{数值核对}：$p=0.9$、$n=8$，$S\approx 4.2$。\\
+\textbf{用在正文哪节}：6.4 并行、竞态与一致性抽象。\\
+\textbf{常见错解}：把加速比直接等于核数。
+
+\noindent\textbf{9. 闭包捕获内存}\\
+\textbf{要证什么}：被捕获对象的生命周期延长到闭包结束。\\
+\textbf{怎么证}：闭包持有引用，引用计数或可达性将其计入存活。\\
+\textbf{数值核对}：$10^4$ 元素、8 字节/元素约 80 KB。\\
+\textbf{用在正文哪节}：3.5 算例：闭包捕获的内存账。\\
+\textbf{常见错解}：把捕获按栈帧立即释放处理。
+
+\noindent\textbf{10. 静态检查可判定性}\\
+\textbf{要证什么}：类型匹配、名字声明等局部规则可静态判定。\\
+\textbf{怎么证}：规则只依赖有限的环境与表达式结构。\\
+\textbf{数值核对}：检查时间与程序规模线性相关。\\
+\textbf{用在正文哪节}：1.3 静态规则与可判定性。\\
+\textbf{常见错解}：把“程序是否终止”也当成可静态检查的性质。
+
+\noindent\textbf{11. 动态类型运行时成本}\\
+\textbf{要证什么}：动态操作每次执行要辨认类型并分派。\\
+\textbf{怎么证}：值携带类型标签，操作前读取标签选择实现。\\
+\textbf{数值核对}：单次辨认量级数十纳秒，随实现差异大。\\
+\textbf{用在正文哪节}：2.5 算例：动态类型的运行时成本。\\
+\textbf{常见错解}：把语言标签当成全部性能差距。
+
+\noindent\textbf{12. 虚表分派开销}\\
+\textbf{要证什么}：多态调用经虚表多一次间接跳转。\\
+\textbf{怎么证}：对象携虚表指针，按槽位取入口再跳转。\\
+\textbf{数值核对}：命中缓存几纳秒，未命中放大到数十纳秒。\\
+\textbf{用在正文哪节}：7.3 虚函数与动态分派。\\
+\textbf{常见错解}：认为动态分派与普通调用成本相同。
+
+\noindent\textbf{13. 传递依赖增长}\\
+\textbf{要证什么}：依赖树节点数按 $d r^h$ 增长。\\
+\textbf{怎么证}：每层节点数乘平均传递依赖数 $r$。\\
+\textbf{数值核对}：$d=5$、$r=2$，三层约 35 个节点。\\
+\textbf{用在正文哪节}：10.5 算例：一个依赖树的解析次数。\\
+\textbf{常见错解}：以为依赖数等于直接依赖数。
+
+\noindent\textbf{14. 异常路径开销}\\
+\textbf{要证什么}：异常抛出后栈展开遍历帧并查找处理器。\\
+\textbf{怎么证}：沿调用栈向上匹配，运行各帧清理动作。\\
+\textbf{数值核对}：量级数百纳秒到数微秒，随栈深变化。\\
+\textbf{用在正文哪节}：8.5 算例：异常路径的开销。\\
+\textbf{常见错解}：认为异常与返回值路径成本相同。
+
+\noindent\textbf{15. 复用回本条件}\\
+\textbf{要证什么}：抽象框架成本在使用次数达到临界值后回本。\\
+\textbf{怎么证}：令框架加每份抽象成本等于直写总成本。\\
+\textbf{数值核对}：$90+15k=120k$，$k\approx 0.82$，两处即回本。\\
+\textbf{用在正文哪节}：9.5 算例：同一功能三种抽象层数。\\
+\textbf{常见错解}：认为抽象层数越多长期一定越省。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. 机器码地址手工分配}\\
+\textbf{要证什么}：早期程序改动后后续地址可能全部重算。\\
+\textbf{怎么证}：地址由人工按存储布局分配，插入指令平移后续位置。\\
+\textbf{数值核对}：无自动重定位时改动成本随程序长度上升。\\
+\textbf{用在正文哪节}：1.1 机器码与地址结构。\\
+\textbf{常见错解}：以为早期也有符号地址自动计算。
+
+\noindent\textbf{2. 数组下标优化}\\
+\textbf{要证什么}：行基址提到循环外后，内层地址计算降为加法。\\
+\textbf{怎么证}：基址与行宽不变，下标用递增加法更新。\\
+\textbf{数值核对}：内层指令数可砍掉近半（随实现）。\\
+\textbf{用在正文哪节}：2.5 算例：循环的数值账。\\
+\textbf{常见错解}：把优化效果说成与硬件无关的固定倍数。
+
+\noindent\textbf{3. 递归栈深度}\\
+\textbf{要证什么}：非尾递归长度 $n$ 的表占用 $n$ 层栈帧。\\
+\textbf{怎么证}：每步递归调用未返回前栈帧保留。\\
+\textbf{数值核对}：$n=10^3$ 即 $10^3$ 层。\\
+\textbf{用在正文哪节}：3.5 算例：一条递归的展开次数。\\
+\textbf{常见错解}：认为递归深度与表长度无关。
+
+\noindent\textbf{4. 形式文法的解析价值}\\
+\textbf{要证什么}：文法形式化让解析器可系统构造、移植有据。\\
+\textbf{怎么证}：产生式描述合法结构，解析按推导匹配。\\
+\textbf{数值核对}：文法规则数十行，实现数倍于规则。\\
+\textbf{用在正文哪节}：4.5 算例：一篇报告的传播路径。\\
+\textbf{常见错解}：把文法报告当成编译器本体。
+
+\noindent\textbf{5. 静态声明拦下的错误}\\
+\textbf{要证什么}：显式类型在编译期拦下命名与类型不匹配。\\
+\textbf{怎么证}：声明固定类型，不匹配用法在检查阶段拒绝。\\
+\textbf{数值核对}：$2000$ 行模块拦下数十级（随代码质量）。\\
+\textbf{用在正文哪节}：5.5 算例：类型声明减少的错误数。\\
+\textbf{常见错解}：给出脱离测试覆盖的固定错误数承诺。
+
+\noindent\textbf{6. 指针运算无检查簿记}\\
+\textbf{要证什么}：C 取下标一次加法加一次访存，无边界检查。\\
+\textbf{怎么证}：地址由基址加偏移直接算出。\\
+\textbf{数值核对}：越界不被语言拦下。\\
+\textbf{用在正文哪节}：6.5 算例：指针运算的开销账。\\
+\textbf{常见错解}：把无检查当成性能优势而忽略风险。
+
+\noindent\textbf{7. 动态性的工程推迟}\\
+\textbf{要证什么}：动态类型把错误暴露推迟到运行路径。\\
+\textbf{怎么证}：检查在操作执行时进行，未覆盖路径不触发。\\
+\textbf{数值核对}：成本随测试覆盖与项目规模上升。\\
+\textbf{用在正文哪节}：8.6 深入：动态性的工程代价。\\
+\textbf{常见错解}：认为动态语言不需要类型与测试约束。
+
+\noindent\textbf{8. 泛型消除运行时转换}\\
+\textbf{要证什么}：泛型在编译期固定元素类型，取值免转换。\\
+\textbf{怎么证}：类型参数代入具体类型，检查期完成匹配。\\
+\textbf{数值核对}：$10^3$ 次访问省去对应转换检查。\\
+\textbf{用在正文哪节}：9.5 算例：泛型消除的强制转换数。\\
+\textbf{常见错解}：认为泛型只是宏替换。
+
+\noindent\textbf{9. 编译器框架复用}\\
+\textbf{要证什么}：统一 IR 让多前端共享中端与后端。\\
+\textbf{怎么证}：前端产出同一 IR 格式，后续阶段复用。\\
+\textbf{数值核对}：新语言可省掉后端重写。\\
+\textbf{用在正文哪节}：10.2 编译器框架与 IR。\\
+\textbf{常见错解}：认为框架选择不影响后续语言演进。
+
+\noindent\textbf{10. 借用检查的编译期拒绝}\\
+\textbf{要证什么}：可变借用期间其他引用访问同一数据被拒绝。\\
+\textbf{怎么证}：检查器核对生命周期与别名规则。\\
+\textbf{数值核对}：违例在编译期指出，不进入运行时。\\
+\textbf{用在正文哪节}：11.5 算例：借用检查拦下的一类错误。\\
+\textbf{常见错解}：把借用规则当成运行时 GC 的另一种实现。
+
+\noindent\textbf{11. 生命周期擦除}\\
+\textbf{要证什么}：生命周期信息编译期核对后，运行时不携带簿记。\\
+\textbf{怎么证}：规则在类型检查阶段成立，产物不含对应标记。\\
+\textbf{数值核对}：运行时无每对象生命周期字段。\\
+\textbf{用在正文哪节}：11.3 零成本抽象与生命周期。\\
+\textbf{常见错解}：以为生命周期注释在运行时参与检查。
+
+\noindent\textbf{12. 跨边界调用环节}\\
+\textbf{要证什么}：跨语言调用多出参数转换、边界穿过与返回转换。\\
+\textbf{怎么证}：两套运行时表示不同，边界处逐项转换。\\
+\textbf{数值核对}：纳秒到微秒量级，随绑定方式变化。\\
+\textbf{用在正文哪节}：12.5 算例：跨边界互操作的调用账。\\
+\textbf{常见错解}：把跨边界调用与同语言调用同价估算。

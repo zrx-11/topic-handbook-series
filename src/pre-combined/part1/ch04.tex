@@ -1,0 +1,354 @@
+\chapter{概率与信息论：为什么训练目标是交叉熵}
+\markboth{第 4 章\quad 概率与信息论}{第 4 章\quad 概率与信息论}
+
+这一章回答一个很实际的问题：语言模型的损失函数
+$\mathcal{L}=-\sum_t\log p_\theta(x_t\mid x_{<t})$ 为什么长这样。
+它不是凑出来的，它是“最大似然”这四个字的直接后果。
+
+\section{期望与方差}
+
+\subsection{定义}
+
+离散随机变量 $X$ 的期望：
+
+\begin{equation}
+\mathbb{E}[X]=\sum_x x\,P(X=x)
+\end{equation}
+
+方差：
+
+\begin{equation}
+\mathrm{Var}(X)=\mathbb{E}\big[(X-\mathbb{E}[X])^2\big]=\mathbb{E}[X^2]-\mathbb{E}[X]^2
+\end{equation}
+
+标准差是方差的平方根。
+
+\subsection{三条必须会用的性质}
+
+\begin{align}
+\mathbb{E}[aX+b] &= a\,\mathbb{E}[X]+b\\
+\mathrm{Var}(aX) &= a^2\,\mathrm{Var}(X)\\
+\mathrm{Var}\Big(\sum_i X_i\Big) &= \sum_i\mathrm{Var}(X_i)\quad(\text{各 }X_i\text{ 独立})
+\end{align}
+
+第三条是重点：\textbf{独立时方差可加}。这条性质在本书里出现两次，
+一次是 $\sqrt{d_k}$ 的推导，一次是低秩分解的误差分析。
+
+\subsection{一个必须会算的例子：内积的方差}
+
+设 $q,k\in\R^{d}$，各分量独立同分布，均值 0、方差 1。求 $\mathrm{Var}(q^{\top}k)$。
+
+\begin{align}
+\mathrm{Var}\Big(\sum_{i=1}^{d}q_ik_i\Big)
+&=\sum_{i=1}^{d}\mathrm{Var}(q_ik_i) &&(\text{各 }q_ik_i\text{ 相互独立})\\
+&=\sum_{i=1}^{d}\mathbb{E}\big[(q_ik_i)^2\big] &&(\text{均值为 }0)\\
+&=\sum_{i=1}^{d}\mathbb{E}[q_i^2]\,\mathbb{E}[k_i^2] &&(q_i\perp k_i)\\
+&=d
+\end{align}
+
+所以标准差是 $\sqrt{d}$。$d=128$ 时标准差约 11.3——
+在这个尺度上 softmax 已经饱和，梯度接近 0。
+\textbf{这就是主手册第 9 章 9.4.1 那个 $1/\sqrt{d_k}$ 的全部理由。}
+
+\section{高斯分布}
+
+\begin{equation}
+\mathcal{N}(x;\mu,\sigma^2)=\frac{1}{\sqrt{2\pi}\sigma}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)
+\end{equation}
+
+三条经验规则要记住：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{高斯分布的取值范围}
+\label{tab:gauss}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+区间 & $[\mu-\sigma,\mu+\sigma]$ & $[\mu-2\sigma,\mu+2\sigma]$ & $[\mu-3\sigma,\mu+3\sigma]$\\
+\midrule
+概率 & 68.3\% & 95.4\% & 99.7\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+为什么本书需要它：因为随机初始化的权重、随机梯度的噪声，都近似高斯。
+“logits 标准差是 $\sqrt{d}$”这个判断，用的就是“多个独立小量相加趋于高斯”
+（中心极限定理），所以才有“$3\sigma$ 之外几乎没有值”这种用法。
+
+\section{softmax：把打分变成分布}
+
+\subsection{定义}
+
+\begin{equation}
+p_i=\frac{\exp(z_i)}{\sum_{j=1}^{n}\exp(z_j)}
+\end{equation}
+
+三条性质：
+
+\begin{enumerate}
+  \item 所有 $p_i>0$；
+  \item $\sum_i p_i=1$；
+  \item \textbf{平移不变}：$p(z+c\mathbf{1})=p(z)$。所以实现时要先减去最大值，防止 $\exp$ 溢出。
+\end{enumerate}
+
+第三条在工程上很重要：$z$ 里有个 1000，$\exp(1000)$ 会溢出；
+减掉最大值后最大项变成 $\exp(0)=1$，结果不变。
+
+\subsection{它就是一个 categorical 分布}
+
+$p=(p_1,\dots,p_n)$ 定义了一个“$n$ 选 1”的分布。所以 softmax 输出可以直接当概率用：
+采样、算熵、算 KL，全部合法。
+
+\subsection{雅可比}
+
+\begin{equation}
+\frac{\partial p_i}{\partial z_j}=p_i(\delta_{ij}-p_j)
+\end{equation}
+
+写成矩阵：
+
+\begin{equation}
+J=\mathrm{diag}(p)-pp^{\top}
+\end{equation}
+
+这个式子在主手册第 9 章是核心，因为它决定了梯度会不会消失。这里给两条直接推论：
+
+\begin{itemize}
+  \item $J\mathbf{1}=0$（行和为零），所以 $J$ 有一个零特征值，秩 $\le n-1$；
+  \item $\mathrm{tr}\,J=\sum_i p_i(1-p_i)=1-\|p\|_2^2$。
+\end{itemize}
+
+第二条的含义：$\|p\|_2^2$ 是“纯度”，均匀分布时最小（$1/n$），one-hot 时最大（1）。
+所以\textbf{分布越尖，迹越小，梯度越小}。这就是熵坍缩的代数形式。
+
+\section{熵}
+
+\subsection{定义}
+
+\begin{equation}
+H(p)=-\sum_{i=1}^{n}p_i\log p_i
+\end{equation}
+
+直觉：\textbf{描述这个分布平均需要多少信息}（以 $e$ 为底时单位是奈特）。
+
+\subsection{取值范围}
+
+\begin{equation}
+0\le H(p)\le\log n
+\end{equation}
+
+左边在 one-hot 时取到（确定，零信息），右边在均匀分布时取到（最不确定）。
+$n=32000$（词表大小）时，$\log n\approx10.4$。
+所以一个完全不知道下一个词是什么的模型，每个词要花 10.4 奈特；
+一个好的模型可能只花 2--3 奈特。这个差就是“学到了多少”。
+
+\subsection{语言模型为什么用熵当指标}
+
+困惑度（perplexity）的定义是
+
+\begin{equation}
+\mathrm{PPL}=\exp\big(H(p_{\text{真实}})\big)=\exp\Big(-\frac1N\sum_t\log p_\theta(x_t\mid x_{<t})\Big)
+\end{equation}
+
+它就是“平均每步的不确定性”，只是换了个底数让人好读。
+PPL 从 100 降到 50，意思是“平均不确定性从 100 个候选降到 50 个”。
+
+\section{交叉熵与 KL 散度}
+
+\subsection{定义}
+
+交叉熵：
+
+\begin{equation}
+H(p,q)=-\sum_i p_i\log q_i
+\end{equation}
+
+KL 散度：
+
+\begin{equation}
+D_{\mathrm{KL}}(p\,\|\,q)=\sum_i p_i\log\frac{p_i}{q_i}
+\end{equation}
+
+两者的关系是一条恒等式：
+
+\begin{equation}
+H(p,q)=H(p)+D_{\mathrm{KL}}(p\|q)
+\end{equation}
+
+\textbf{因为 $H(p)$ 与模型无关，最小化交叉熵等价于最小化 KL 散度。}
+这就是“训练语言模型 = 让模型分布逼近数据分布”这句话的严格版本。
+
+\subsection{KL 的三条性质}
+
+\begin{enumerate}
+  \item \textbf{非负}：$D_{\mathrm{KL}}\ge0$，等号当且仅当 $p=q$（Gibbs 不等式）；
+  \item \textbf{不对称}：$D_{\mathrm{KL}}(p\|q)\neq D_{\mathrm{KL}}(q\|p)$，所以它不是距离；
+  \item \textbf{可以是无穷}：若存在 $p_i>0$ 而 $q_i=0$，则 $D_{\mathrm{KL}}=\infty$。
+\end{enumerate}
+
+第三条在实践中很重要：它意味着模型不能给任何真实词赋零概率。
+这也是为什么 softmax 要保持数值稳定（减最大值、加 $\epsilon$），
+以及为什么标签平滑（label smoothing）能防止模型过于自信。
+
+\section{最大似然 = 最小交叉熵}
+
+这是本节的重点。语言模型的训练目标是
+
+\begin{equation}
+\mathcal{L}(\theta)=-\frac1N\sum_{t=1}^{N}\log p_\theta(x_t\mid x_{<t})
+\end{equation}
+
+它从哪来？三步。
+
+\subsection{第一步：最大似然}
+
+给定数据 $x_1,\dots,x_N$，假设各样本独立，似然是
+
+\begin{equation}
+\mathcal{L}(\theta)=\prod_{t=1}^{N}p_\theta(x_t)
+\end{equation}
+
+最大似然就是找使它最大的 $\theta$。
+
+\subsection{第二步：取对数}
+
+连乘不好算（会下溢），取对数变成连加：
+
+\begin{equation}
+\log\mathcal{L}(\theta)=\sum_{t=1}^{N}\log p_\theta(x_t)
+\end{equation}
+
+对数是单调的，所以最大化对数似然等价于最大化似然。
+
+\subsection{第三步：取负号}
+
+优化习惯是最小化，所以加负号：
+
+\begin{equation}
+-\frac1N\log\mathcal{L}(\theta)=-\frac1N\sum_t\log p_\theta(x_t)
+\end{equation}
+
+\textbf{这正是交叉熵。}因为经验分布 $\hat p$ 在数据点上取值 $1/N$，
+于是
+
+\begin{equation}
+H(\hat p,p_\theta)=-\sum_x\hat p(x)\log p_\theta(x)=-\frac1N\sum_t\log p_\theta(x_t)
+\end{equation}
+
+\begin{keypoint}
+\kp{结论}语言模型的损失函数不是设计出来的，是\textbf{推}出来的：
+最大似然 $\to$ 对数 $\to$ 负号 $\to$ 交叉熵。
+中间没有一步是“为了效果好而加的”。
+理解这一点，就能理解为什么换目标函数（比如 RLHF）会改变模型的行为——
+因为那是在换一个不同的优化目标，而不是在“调参”。
+\end{keypoint}
+
+\section{采样与温度}
+
+\subsection{采样}
+
+从 $p$ 采样：按 $p_i$ 的概率取第 $i$ 个。工程上用逆变换采样或 Gumbel 技巧。
+
+\subsection{温度}
+
+把 logits 除以 $T$ 再 softmax：
+
+\begin{equation}
+p_i(T)=\frac{\exp(z_i/T)}{\sum_j\exp(z_j/T)}
+\end{equation}
+
+三种效果：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{温度对分布的影响}
+\label{tab:temp}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+$T$ & 分布形状 & 熵 & 用途\\
+\midrule
+$\to0$ & 趋近 one-hot（argmax） & $\to0$ & 贪心解码，确定性输出\\
+$=1$ & 原始分布 & 原值 & 默认\\
+$>1$ & 更平坦 & 变大 & 增加多样性、防止重复\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{warnbox}
+\kp{温度不是“调高一点更有创意”这么简单}温度改变的是\textbf{分布的形状}，
+不是“创造力”。高温会让低概率的胡话进入采样；低温会让模型反复输出同一句。
+更重要的是：训练时的温度（比如 distillation 里的 $T=4$）与推理时的温度，
+作用在\textbf{同一个 softmax 上但目的完全不同}，不能混为一谈。
+\end{warnbox}
+
+\section{KL 的两个方向：为什么它们不是同一件事}
+
+4.5 节给了定义 $D(p\|q)=\sum_i p_i\log(p_i/q_i)$。定义本身是对称写法的陷阱——
+$D(p\|q)$ 与 $D(q\|p)$ 数值不同，最优解也不同，而且差别常常是“覆盖”与“坍缩”的差别。
+
+\subsection{两个方向各自惩罚什么}
+
+\begin{equation}
+D(p\|q)=\sum_i p_i\log\frac{p_i}{q_i},
+\qquad
+D(q\|p)=\sum_i q_i\log\frac{q_i}{p_i}.
+\end{equation}
+
+\textbf{前向}（$p$ 在前）：凡 $p_i>0$ 而 $q_i\to0$ 的位置，$\log(p_i/q_i)\to\infty$，
+所以 $q$ 必须\textbf{把概率摊到 $p$ 的每一个支撑点}上——行为叫 \textbf{mode-covering}。
+
+\textbf{反向}（$q$ 在前）：凡 $q_i>0$ 而 $p_i\to0$ 的位置，$\log(q_i/p_i)\to\infty$，
+所以 $q$ \textbf{不敢在 $p$ 没有的地方放概率}，宁可只覆盖 $p$ 的一个峰——行为叫 \textbf{mode-seeking}。
+
+\begin{warnbox}
+\kp{支撑集不匹配时是无穷大}若 $p_i>0$、$q_i=0$，前向 KL 直接发散。
+这条在实际中很常见：蒸馏时学生分布用 softmax 不会真的为 0，但经过 top-$k$ 截断、
+或加了温度后下溢成 0，KL 就变成 \texttt{inf}，训练直接崩。
+这就是“不要在 softmax 之后再做硬截断”的原因。
+\end{warnbox}
+
+\subsection{一个可以算的例子}
+
+取 $p$ 为双峰高斯混合：$\tfrac12\mathcal N(-1,\,0.3^2)+\tfrac12\mathcal N(1,\,0.3^2)$，
+$q$ 限制为单峰高斯 $\mathcal N(\mu,\sigma^2)$，在 $(\mu,\sigma)$ 上网格搜索两个方向的最优解：
+
+\begin{center}
+\tabfont
+{\bfseries 表 4.3\quad 同一对分布，两个方向的最优单峰近似}\par\vspace{4pt}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+\theadrow
+方向 & 最优 $\mu$ & 最优 $\sigma$ & 结果形态 \\
+\midrule
+$D(p\|q)$（前向） & $0.00$ & $1.05$ & 一个宽峰盖住两个峰，$D=0.555$ \\
+$D(q\|p)$（反向） & $\pm1.00$ & $0.30$ & 贴住其中一个峰，$D=0.692$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+同一个 $p$、同一个候选族，两个方向选出两个完全不同的答案。这不是数值误差，
+是两种“近似”的哲学：\textbf{前向要求“不要漏”，反向要求“不要多”}。
+
+\subsection{各自出现在哪里}
+
+\begin{enumerate}
+  \item \textbf{最大似然} $=$ 最小化 $D(p_{\text{data}}\|p_\theta)$，是前向。
+        于是训练出来的模型倾向于把概率摊开（覆盖训练集里所有模式），代价是会生成“平均的废话”。
+  \item \textbf{变分推断}用反向 $D(q\|p)$，因为要对 $q$ 求期望，前向的 $\log p$ 算不动。
+        代价是解容易坍缩到单个峰（mode collapse 的理论根源）。
+  \item \textbf{RLHF 的 KL 惩罚}：$\beta\,D(\pi_\theta\|\pi_{\text{ref}})$——$\pi_\theta$ 在前，是反向。
+        效果是“不许在新分布上乱放概率”，即把模型\textbf{贴住}参考模型，防止 reward hacking。
+        注意这个方向的选择不是随手写的：换成前向，惩罚会变成“必须覆盖参考模型的所有输出”，
+        等于逼模型保留参考模型的坏习惯。
+  \item \textbf{蒸馏}用前向（学生去覆盖教师），所以学生倾向于学到教师的全部模式，
+        包括教师的长尾废话——这也是蒸馏模型“更啰嗦”的一个来源。
+\end{enumerate}
+
+\begin{keypoint}
+\kp{一句话记法}前向是“不许漏”，反向是“不许编”。
+前者用于“学会数据”，后者用于“别偏离参照”。看到 KL 项先问一句：
+\textbf{谁在前？}——答案决定了这个模型会变宽还是变窄。
+\end{keypoint}
+

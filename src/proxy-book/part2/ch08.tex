@@ -1,0 +1,95 @@
+\chapter{2019--2020：Ingress、Gateway 与 Kubernetes 入口}
+\markboth{第 8 章\quad Ingress、Gateway 与 Kubernetes 入口}{第 8 章\quad Ingress、Gateway 与 Kubernetes 入口}
+
+容器编排平台给入口层定义了自己的资源模型：入口不再是一台需要手工接线的
+代理，而是平台上可声明的规则对象。这一章讲 Ingress 资源模型、Gateway API
+的角色分离，以及集群内入口的收敛方式。
+
+\section{Ingress 资源模型}
+
+在 Kubernetes 里，外部访问集群服务先经过入口网关。Ingress 资源用声明式
+规则描述：按域名与路径把请求路由到集群内 Service；网关控制器
+（Ingress controller）把这些规则翻译成具体代理的配置。代理实现可以
+替换，规则对象保持一致。
+
+\begin{equation}
+\text{Ingress 规则}\to\text{控制器}\to\text{代理配置}
+\to\text{Service}\to\text{Pod}.
+\end{equation}
+
+\textbf{解决了什么}：入口配置与部署对象化，随集群一起声明、版本化；
+\textbf{引入了什么}：规则能力受代理实现差异限制，Ingress 模型较粗，
+高级能力（流量拆分、认证、限流）常要靠注解或平台扩展。
+
+\section{Gateway API 与角色分离}
+
+后继的 Gateway API 把入口角色拆开：基础设施提供者管理网关与底层设施，
+平台开发者配置路由，应用开发者引用服务。角色分离后，入口规则不再混在
+同一堆配置里，权限与职责边界更清楚（见 9.2 认证前置的职责分层）。
+
+\textbf{收益}：模型更贴近真实团队分工，能力表达更完整；\textbf{代价}：
+对象与概念增多，迁移期新旧模型并存，控制器对新 API 的支持进度不一。
+
+\section{集群内入口的收敛}
+
+集群入口要同时处理：南北向流量进入、TLS 证书绑定、按路由分发、
+把摘除与加回接到服务端点变化上（见第 8 章）。服务实例频繁启停时，
+入口配置随端点列表动态更新；入口组件自身通常多副本部署，避免单点。
+
+\textbf{边界问题}：入口规则写错会把外部流量引到错误 Service；控制器与
+代理版本不一致时，规则 silently 失效；集群外的传统均衡器与集群入口之间
+还要再叠一层转发。
+
+\section{算例：入口规则的转发账}
+
+外部请求经集群入口：入口代理解析域名/路径（约 0.3--0.8 ms），
+再到 Service 负载均衡，最后到 Pod。入口到 Pod 之间若还有一层内部代理，
+每跳 0.3--0.8 ms 叠加。按入口 0.5 ms、内部一跳 0.5 ms、上游 4 ms 计：
+
+\begin{equation}
+t_{\text{end-to-end}}\approx0.5+0.5+4=5.0\ \mathrm{ms}\ \text{（不含网络）}.
+\end{equation}
+
+\textbf{口径}：这是代理处理与上游处理的静态估算，不含跨网络 RTT；
+集群内跳数越多，尾延迟叠加越明显，入口层应尽量收敛多余转发。
+
+\section{深入：平台化入口的两层抽象}
+
+Kubernetes 入口把入口分成两层抽象：
+
+\begin{enumerate}
+  \item \textbf{规则层}：Ingress / Gateway 对象，声明「什么请求去哪」；
+  \item \textbf{实现层}：控制器与代理，真正执行转发、终止 TLS、限流。
+\end{enumerate}
+
+两层解耦后，规则可以跨实现复用，实现可以按性能与能力替换；但解耦也意味着
+排障要跨两层：规则没生效，可能是对象没写对，也可能是控制器没翻译或
+代理没重载。
+
+\begin{keypoint}
+\kp{一句话}平台化入口把代理配置\textbf{变成集群里的声明对象}：规则与实现
+解耦，角色按团队分工拆开；代价是模型能力受实现约束，排障要跨规则层与
+实现层两段。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Ingress 的演进。}Ingress 是 Kubernetes 较早提供的
+集群入口资源；早期能力有限，高级流量行为多通过各控制器的注解扩展，
+不同代理实现的注解互不通用。
+
+\noindent\textbf{二、Gateway API 定位。}Gateway API 是继 Ingress 之后的
+入口 API 方向，强调角色分离、更完整的路由表达与可移植性；各控制器对其
+支持程度随版本推进。
+
+\noindent\textbf{三、控制器的位置。}Ingress controller 运行在集群内，
+监听入口对象并同步到代理配置；代理本身可以是控制器的一部分，也可以是
+独立部署的网关实例。
+
+\section{格局判断}
+
+入口平台化成立的前提是服务已经由编排平台管理、实例动态启停、配置需要
+随部署声明式维护。平台提供统一模型的同时，也用平台能力边界约束了入口功能；
+传统裸机入口与集群入口在一段时间内并存，外部均衡与集群网关常分层配合。
+具体控制器选型依团队技术栈而定，不做趋势预言。
+
+\needspace{15\baselineskip}

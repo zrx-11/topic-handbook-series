@@ -1,0 +1,58 @@
+[log] error=0 overfull=0 underfull=2
+[pdf] pages=90 bookmarks=203
+[toc] 章级条目 32 个
+      p  9  第一章  样本空间与事件
+      p 12  第二章  条件概率与独立性
+      p 15  第三章  随机变量与分布
+      p 18  第四章  期望与方差
+      p 21  第五章  大数律与中心极限定理
+      p 24  第六章  贝叶斯推断
+      p 27  第七章  马尔可夫链
+      p 30  第八章  集中不等式
+      p 33  第九章  蒙特卡洛方法
+      p 36  附录 A  第二部章节反查表
+      p 38  附录 B  公式与定义速查卡
+      p 39  附录 C  二十五道自测
+      p 40  附录 D  术语表
+      p 42  第一章  1654：Pascal–Fermat 通信与赌金分配
+      p 45  第二章  1713：Bernoulli《猜度术》与大数律雏形
+      p 48  第三章  1763：Bayes 定理与逆概率
+      p 51  第四章  1812：Laplace《概率分析理论》与古典体系
+      p 54  第五章  1830s：最小二乘与正态误差定律
+      p 57  第六章  1906：Markov 链与相依事件序列
+      p 60  第七章  1930s：频率学派与 Fisher
+      p 63  第八章  1933：Kolmogorov 测度公理化
+      p 66  第九章  1950s：鞅与随机过程
+      p 69  第十章  1980s：MCMC 与计算采样
+      p 72  第十一章  2000s：概率与机器学习
+      p 75  第十二章  2026：截点与未决问题
+      p 78  附录 E  论文与事件年表
+      p 80  附录 F  延伸阅读
+      p 81  附录 G  从零实现：六个小实验
+      p 83  附录 H  第二部术语表
+      p 84  附录 I  五道推导练习
+      p 85  附录 J  推导补遗：十五处
+      p 88  附录 K  推导补遗 II：十二处
+[sections] toc 中节号 96 个
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch10.tex sections=8 
+[OK  ] ch11.tex sections=8 
+[OK  ] ch12.tex sections=8 
+==> PASS

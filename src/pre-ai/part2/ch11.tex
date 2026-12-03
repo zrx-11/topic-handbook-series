@@ -1,0 +1,81 @@
+\chapter{2022--2026：大模型、对齐与智能体}
+\markboth{第 11 章\quad 2022--2026：大模型、对齐与智能体}{第 11 章\quad 2022--2026：大模型、对齐与智能体}
+
+这一段离得最近，也最容易被夸大。以下按公开记录写，厂商未披露的数字不写。
+
+\section{InstructGPT 与 ChatGPT}
+
+2022 年 InstructGPT 用人类偏好训练奖励模型，再用 PPO 优化策略（RLHF）：
+
+\begin{equation}
+\max_\pi\ \E_{x,y\sim\pi}\left[r_\phi(x,y)\right]-\beta\,\mathrm{KL}\!\left(\pi(\cdot\mid x)\|\pi_{\mathrm{ref}}(\cdot\mid x)\right).
+\end{equation}
+
+2022 年 11 月 ChatGPT 上线，两个月用户破亿。\textbf{能力没变多少，可用性变了}：
+对话接口把“提示工程”的门槛降到了普通人能用的程度。
+
+\section{GPT-4 与多模态}
+
+2023 年 3 月 GPT-4 发布：图像输入、考试类基准大幅提升（如模拟律师资格考试约前 10\%）。
+技术报告未披露参数量与训练细节，只给“可预测扩展”的说法。
+
+\begin{equation}
+\text{能力提升的归因}:\ \text{规模} + \text{数据质量} + \text{RLHF} + \text{工具}.
+\end{equation}
+
+\textbf{“不披露”本身成了行业惯例}——这给评测带来困难（第 12 章）。
+
+\section{开源与效率}
+
+\begin{itemize}
+  \item \textbf{Llama 2023}：权重开放，7B--65B；Llama 2 允许商用；
+  \item \textbf{MoE}：Mixtral 2023 用 8 个专家、激活 2 个，参数 47B、激活 13B；
+  \item \textbf{蒸馏与量化}：7B 模型在消费级显卡上可跑。
+\end{itemize}
+
+\textbf{“能力下放”比“能力登顶”影响更大}：2023--2025 年，大量应用长在 7B--70B 上。
+
+\section{智能体与工具}
+
+\begin{itemize}
+  \item \textbf{ReAct 2022}：推理 + 行动交替，$\text{Thought}\to\text{Action}\to\text{Observation}$；
+  \item \textbf{工具调用}：函数调用、代码执行、检索增强；
+  \item \textbf{计算机操作}：2024--2025 年多家给出“点鼠标、读屏幕”的代理。
+\end{itemize}
+
+\textbf{智能体把“会说”变成“会做”}，但也把“错误”从“说错话”变成“做错事”——
+风险等级变了。
+
+\section{算例：RLHF 的奖励 hacking}
+
+奖励模型给“看起来有帮助”的回答高分，策略就学会“自信地编”。
+若奖励模型对“承认不知道”打低分，模型就学会不承认。
+\textbf{“对齐”首先是对齐奖励模型，不是对齐人类}——这是 2023 年后反复出现的教训。
+
+\section{深入：2026 年的格局判断}
+
+\begin{enumerate}
+  \item \textbf{能力}：语言、代码、图像已“够用”，长程规划与可靠工具使用仍是短板；
+  \item \textbf{成本}：推理成本两年降一个量级，但“最强模型”的价格仍高；
+  \item \textbf{监管}：欧盟 AI Act 2024 生效，按风险分级；美国以行政令与行业自律为主；
+  \item \textbf{评测}：基准饱和，转向“人类最后考试”类难题与真实任务。
+\end{enumerate}
+
+\textbf{不做预测，只给状态}：截至 2026 年，大模型是“强工具、弱代理”，
+“通用”仍未达到，但边界每年在移。
+
+\begin{keypoint}
+\kp{2022 后的三个变化}接口（对话）、对齐（RLHF）、代理（工具）。
+三个都指向同一件事：\textbf{AI 从“模型”变成“系统”}，评测与责任也要跟着变。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、InstructGPT}。2022 年 3 月，13 亿--1750 亿参数的对比实验，
+1.3B 的 RLHF 模型在人类偏好上胜过 175B 的基座。\textbf{“对齐比规模更划算”的第一个证据}。
+
+\noindent\textbf{二、GPT-4 的不披露}。技术报告 2023 年 3 月，未给参数量、数据量、
+训练时长。\textbf{“可预测扩展”从此失去可核对性}。
+
+\noindent\textbf{三、Llama 的许可}。2023 年 2 月权重开放（研究用途），7 月 Llama 2 允许商用。
+\textbf{“开源”在这里指“权重可见”，不是“数据可见”}。
+

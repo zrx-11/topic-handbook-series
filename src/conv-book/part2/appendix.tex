@@ -1,0 +1,472 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{卷积大事年表（1747--2026）}\label{tab:chronO}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1747 & d'Alembert 发表弦振动方程研究 & 线性波动方程与叠加雏形 \\
+1748--50 & Euler 给出行波通解 $f(x+ct)+g(x-ct)$ & 双向行波叠加的连续表述 \\
+1807 & Fourier 向科学院提交热传导论文 & 三角级数分解主张（未即刊印） \\
+1822 & Fourier《热的解析理论》出版 & 频域分解体系成型 \\
+1828 & Green 自费刊印势函数论文 & 格林函数作为点源核进入数学 \\
+1829 & Dirichlet 给出三角级数收敛条件 & Fourier 分解获得初步严格性 \\
+1854 & Riemann 积分与级数理论论文 & 可积口径走向现代 \\
+1928 & Nyquist 讨论采样速率与带宽关系 & 离散化口径的工程前身 \\
+1930s & 冲激响应在通信文献中定名 & LTI 系统有了标准核语言 \\
+1948 & Shannon《通信的数学理论》 & 采样与信息口径系统化 \\
+1949 & Wiener《时间序列的外推、内插与平滑》 & 统计最优滤波路线 \\
+1950s & 早期数字滤波在计算机上实现 & 离散卷积成为可执行循环 \\
+1965 & Cooley--Tukey 发表 FFT 算法 & DFT 降到 $O(N\log N)$ \\
+1968 & Sobel 提出边缘检测模板 & 二维差分核进入图像实践 \\
+1970s & 窗法与等波纹 FIR 设计系统化 & 滤波器指标可换算成核系数 \\
+1980 & Marr--Hildreth 提出 LoG 边缘检测 & 多尺度轮廓算子落地 \\
+1980 初 & Morlet--Grossmann 引入小波概念 & 伸缩平移的卷积族出现 \\
+1989 & Mallat 给出滤波器组快速小波变换 & 多尺度分解可机算 \\
+1989 & LeCun 等发表可训练卷积识别工作 & 核系数由数据学习的适配 \\
+1990 初 & Daubechies 构造紧支正交小波 & 小波理论与可实现性结合 \\
+1990s & 小波进入图像压缩研究 & 多尺度核用于编码工程 \\
+2000s & 深度卷积框架早期实现 & 滑动核进入可训练软件栈 \\
+2012 & AlexNet 双 GPU 训练节点 & 卷积成为 GPU 批量并行负载 \\
+2010 中 & GEMM 化与 Winograd 小核优化落地 & 实现侧路线分化 \\
+2022 前后 & 大核深度卷积设计回摆 & 核宽与感受野再权衡 \\
+2026 & 本册截点 & 局部卷积与全局算子按代价搭配 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、信号与系统教材（必读）}
+\begin{itemize}
+  \item Oppenheim, Willsky \& Nawab，《Signals and Systems》——卷积、冲激响应与
+        频率响应的标准口径；
+  \item Proakis \& Manolakis，《Digital Signal Processing》——离散卷积、滤波
+        设计与快速算法。
+\end{itemize}
+
+\noindent\textbf{二、傅里叶分析与滤波（必读）}
+\begin{itemize}
+  \item Bracewell，《The Fourier Transform and Its Applications》——卷积定理与
+        频域方法的直观讲法；
+  \item Parks \& Burrus，《Digital Filter Design》——FIR/IIR 设计与核长交换。
+\end{itemize}
+
+\noindent\textbf{三、小波与多尺度（选读）}
+\begin{itemize}
+  \item Daubechies，《Ten Lectures on Wavelets》——小波构造与正交、紧支约束；
+  \item Mallat，《A Wavelet Tour of Signal Processing》——滤波器组与多尺度分解。
+\end{itemize}
+
+\noindent\textbf{四、数值算法与性能（选读）}
+\begin{itemize}
+  \item Van Loan，《Computational Frameworks for the Fast Fourier Transform》——
+        FFT 分治结构与实现口径；
+  \item 各主流深度学习框架公开卷积优化文档：im2col、Winograd 与分组卷积约定。
+\end{itemize}
+
+\noindent\textbf{五、历史与原始文献（选读）}
+\begin{itemize}
+  \item Fourier, \emph{Théorie analytique de la chaleur}（1822）中译本或原本对照；
+  \item Cooley \& Tukey 1965 年 FFT 论文；LeCun 等 1989--1990 年识别工作论文。
+\end{itemize}
+
+\noindent\textbf{六、线性系统与格林函数（选读）}
+\begin{itemize}
+  \item 数理方法教材中格林函数章节：点源叠加与卷积积分的等价表述；
+  \item 控制论入门教材：状态空间递推与冲激响应的对应。
+\end{itemize}
+
+\noindent\textbf{七、动手项目（选做）}
+\begin{itemize}
+  \item 用 NumPy 手写直接卷积，与 scipy 结果对照残差；
+  \item 对同一信号分别走直接法与 FFT 法，扫描核长画交叉曲线；
+  \item 实现二维高斯核的可分离拆分，比较乘加次数与结果误差；
+  \item 计算一段模板与信号的 NCC 曲线，标出相关峰位置；
+  \item 按输出尺寸公式核对 padding、stride、dilation 对特征图大小的影响。
+\end{itemize}
+
+\chapter{从零实现：六个小实验}
+\markboth{附录 F\quad 从零实现：六个小实验}{附录 F\quad 从零实现：六个小实验}
+
+以下代码在装有 NumPy、SciPy 的 Python 环境可直接跑，用来“看见”正文里的概念。
+
+\noindent\textbf{1. 手写一维直接卷积，与 SciPy 对照}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+from scipy import signal
+
+rng = np.random.default_rng(0)
+x = rng.standard_normal(16)
+h = rng.standard_normal(4)
+
+def direct_conv(x, h):
+    n, m = len(x), len(h)
+    y = np.zeros(n + m - 1)
+    for k in range(m):
+        y[k:k+n] += h[k] * x
+    return y
+
+y0 = direct_conv(x, h)
+y1 = signal.convolve(x, h, mode="full", method="direct")
+print("max abs err =", np.max(np.abs(y0 - y1)))
+\end{lstlisting}
+
+\noindent\textbf{2. FFT 卷积与直接法对照}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+from scipy import signal
+
+rng = np.random.default_rng(1)
+x = rng.standard_normal(256)
+h = rng.standard_normal(16)
+y_direct = signal.convolve(x, h, mode="full", method="direct")
+y_fft = signal.fftconvolve(x, h, mode="full")
+print("length =", len(y_direct))
+print("max abs err =", np.max(np.abs(y_direct - y_fft)))
+\end{lstlisting}
+
+\noindent\textbf{3. 二维高斯核：直接卷积与可分离拆分}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+from scipy import signal
+
+rng = np.random.default_rng(2)
+img = rng.standard_normal((32, 32))
+g1 = signal.windows.gaussian(7, 1.5)
+g1 = g1 / g1.sum()
+g2 = np.outer(g1, g1)
+
+y2 = signal.convolve2d(img, g2, mode="same")
+ys = signal.convolve(signal.convolve(img, g1[:, None], mode="same"),
+                     g1[None, :], mode="same")
+print("separable max err =", np.max(np.abs(y2 - ys)))
+\end{lstlisting}
+
+\noindent\textbf{4. 归一化互相关（NCC）曲线}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+
+rng = np.random.default_rng(3)
+x = rng.standard_normal(40)
+tpl = x[10:16] + 0.05 * rng.standard_normal(6)
+
+def ncc(x, tpl):
+    m = len(tpl)
+    t = tpl - tpl.mean()
+    out = np.zeros(len(x) - m + 1)
+    for i in range(len(out)):
+        w = x[i:i+m] - x[i:i+m].mean()
+        out[i] = (w * t).sum() / (np.linalg.norm(w) * np.linalg.norm(t) + 1e-12)
+    return out
+
+c = ncc(x, tpl)
+print("peak at =", int(np.argmax(c)), "value =", round(float(c.max()), 3))
+\end{lstlisting}
+
+\noindent\textbf{5. 输出尺寸公式核对}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+
+def out_size(n, k, p, s, d=1):
+    kd = k + (k - 1) * (d - 1)
+    return (n + 2 * p - kd) // s + 1
+
+print("same 32, k5, p2, s1 =", out_size(32, 5, 2, 1))
+print("stride2 32, k5, p2, s2 =", out_size(32, 5, 2, 2))
+print("dilation2 k3, d2 =", out_size(32, 3, 2, 1, d=2))
+\end{lstlisting}
+
+\noindent\textbf{6. 直接法与 FFT 法计时扫描}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import time
+import numpy as np
+from scipy import signal
+
+rng = np.random.default_rng(4)
+n = 2 ** 18
+x = rng.standard_normal(n)
+for m in (64, 256, 1024, 4096):
+    h = rng.standard_normal(m)
+    t = time.perf_counter()
+    signal.convolve(x, h, mode="full", method="direct")
+    td = time.perf_counter() - t
+    t = time.perf_counter()
+    signal.fftconvolve(x, h, mode="full")
+    tf = time.perf_counter() - t
+    print(f"m={m:5d} direct={td*1000:8.2f}ms fft={tf*1000:8.2f}ms")
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termO2}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+行波 & traveling wave & 沿单一方向传播的波动分量 \\
+三角级数 & trigonometric series & 正弦余弦构成的函数展开 \\
+基本解 & fundamental solution & 全空间点源的响应函数 \\
+采样定理 & sampling theorem & 带限信号无损重建的采样率条件 \\
+混叠 & aliasing & 采样不足使高频折回低频 \\
+维纳滤波 & Wiener filter & 最小均方误差的统计最优滤波 \\
+数字滤波 & digital filtering & 离散序列上的核加权处理 \\
+快速傅里叶变换 & FFT & 分治的 $O(N\log N)$ DFT 算法 \\
+有限长响应 & FIR filter & 冲激响应有限长的滤波器 \\
+无限长响应 & IIR filter & 含递归反馈的滤波器 \\
+边缘检测核 & edge kernel & 差分型高通模板 \\
+高斯拉普拉斯 & LoG & 高斯平滑后拉普拉斯的轮廓核 \\
+小波 & wavelet & 伸缩平移生成的正交基函数族 \\
+滤波器组 & filter bank & 低通高通并列的分解通道结构 \\
+权值共享 & weight sharing & 同一组核权重在位置间复用 \\
+im2col & im2col & 滑动窗展开为矩阵的 GEMM 化步骤 \\
+状态空间模型 & state-space model & 递推形式的线性序列算子 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 验证离散卷积满足交换律：$(x*h)[n]=(h*x)[n]$。
+        \textbf{提示}：求和指标换元 $j=n-k$，整理求和范围。
+        \textbf{要点}：$\sum_k x[k]h[n-k]=\sum_j h[j]x[n-j]$。
+  \item 推导卷积定理：$\mathcal F\{x*h\}=XH$。
+        \textbf{提示}：代入卷积定义，交换积分与求和次序。
+        \textbf{要点}：剩余因子恰为 $h$ 的傅里叶变换 $H(\omega)$。
+  \item 证明可分离核 $h[k,l]=h_1[k]h_2[l]$ 的二维卷积可拆成两次一维卷积。
+        \textbf{提示}：双重求和按指标拆成两个单和。
+        \textbf{要点}：先沿列过 $h_2$，再沿行过 $h_1$，代价 $k_hk_w\to k_h+k_w$。
+  \item 推导二维输出尺寸公式 $\lfloor(H+2p-k)/s\rfloor+1$。
+        \textbf{提示}：首个覆盖起点与末点间距 $s$，末点位置向下取整。
+        \textbf{要点}：覆盖个数等于可放置位置数加一。
+  \item 线性时不变 SSM 递推 $h_t=Ah_{t-1}+Bx_t$ 展开后，说明输出为何仍是
+        输入与某冲激响应的卷积。
+        \textbf{提示}：迭代展开 $h_t$，按 $A$ 的幂次整理历史输入系数。
+        \textbf{要点}：系数序列即冲激响应，输出为加权历史叠加。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 连续卷积交换律}\\
+\textbf{要证什么}：$x*h=h*x$。\\
+\textbf{怎么证}：定义式换元 $u=t-\tau$，积分次序整理。\\
+\textbf{数值核对}：两函数数值卷积结果逐点一致。\\
+\textbf{用在正文哪节}：1.1 连续卷积定义。\\
+\textbf{常见错解}：以为交换律来自“两函数对称”，忽略变量改名实质。
+
+\noindent\textbf{2. 全卷积长度 $n+m-1$}\\
+\textbf{要证什么}：有限长 $x$（长 $n$）与 $h$（长 $m$）全卷积长 $n+m-1$。\\
+\textbf{怎么证}：最左输出只含 $x[0]h[0]$，最右只含 $x[n-1]h[m-1]$，
+中间位置连续衔接。\\
+\textbf{数值核对}：$n=5,m=3$，结果长 7。\\
+\textbf{用在正文哪节}：1.2 离散卷积定义。\\
+\textbf{常见错解}：把长度写成 $n+m$ 或 $nm$。
+
+\noindent\textbf{3. 卷积定理主方向}\\
+\textbf{要证什么}：$\mathcal F\{x*h\}=XH$。\\
+\textbf{怎么证}：代入定义交换积分次序，剩余因子为 $H(\omega)$。\\
+\textbf{数值核对}：随机序列两条路线谱乘积一致。\\
+\textbf{用在正文哪节}：2.2 卷积定理主方向。\\
+\textbf{常见错解}：只乘模、丢相位。
+
+\noindent\textbf{4. 对偶方向}\\
+\textbf{要证什么}：$\mathcal F\{x\cdot h\}\propto X*H$。\\
+\textbf{怎么证}：逆变换乘积式展开，用卷积定理反推。\\
+\textbf{数值核对}：乘窄窗后谱主瓣展宽。\\
+\textbf{用在正文哪节}：2.3 对偶：时域相乘。\\
+\textbf{常见错解}：忽略尺度系数 $1/(2\pi)$。
+
+\noindent\textbf{5. 循环卷积与线性卷积口径}\\
+\textbf{要证什么}：$N\ge n+m-1$ 时 DFT 循环卷积等于线性卷积。\\
+\textbf{怎么证}：周期延拓后两端不重叠，绕回污染消失。\\
+\textbf{数值核对}：$n=1000,m=50$，$N$ 取 1050 以上无绕回。\\
+\textbf{用在正文哪节}：2.4 定理成立条件。\\
+\textbf{常见错解}：补零长度不足导致两端周期条纹。
+
+\noindent\textbf{6. 线性相位条件}\\
+\textbf{要证什么}：偶/奇对称核的相位响应关于频率线性。\\
+\textbf{怎么证}：对称核谱写成实函数乘线性相位项。\\
+\textbf{数值核对}：对称高斯核群延迟近似常数。\\
+\textbf{用在正文哪节}：3.3 线性相位与群延迟。\\
+\textbf{常见错解}：把对称与线性相位划等号而不核对方程。
+
+\noindent\textbf{7. LTI 输出为卷积}\\
+\textbf{要证什么}：线性时不变系统输出 $y=x*h$。\\
+\textbf{怎么证}：输入分解为加权冲激，线性性叠加各冲激响应。\\
+\textbf{数值核对}：阶跃输入等于冲激响应的累加。\\
+\textbf{用在正文哪节}：4.2 冲激响应。\\
+\textbf{常见错解}：把非线性系统也套上单一冲激响应。
+
+\noindent\textbf{8. 微分方程频率响应}\\
+\textbf{要证什么}：$P(D)y=x$ 的 $H=1/P(i\omega)$。\\
+\textbf{怎么证}：Fourier 变换把 $D$ 换成 $i\omega$。\\
+\textbf{数值核对}：RC 电路 $H=1/(1+i\omega RC)$。\\
+\textbf{用在正文哪节}：4.3 微分方程卷积表示。\\
+\textbf{常见错解}：把微分换成乘 $\omega$ 而非 $i\omega$。
+
+\noindent\textbf{9. 格林函数退化为卷积}\\
+\textbf{要证什么}：平移不变区域 $G(x,\xi)=g(x-\xi)$，积分即卷积。\\
+\textbf{怎么证}：核只依赖差值 $x-\xi$，代入叠加积分。\\
+\textbf{数值核对}：三维 $1/(4\pi r)$ 只依赖距离。\\
+\textbf{用在正文哪节}：4.4 格林函数。\\
+\textbf{常见错解}：非齐次区域也直接写成平移卷积。
+
+\noindent\textbf{10. 相关与卷积差一个翻转}\\
+\textbf{要证什么}：$x\star h=x*\check h$，$\check h[k]=h[-k]$。\\
+\textbf{怎么证}：展开两式，比较核索引方向。\\
+\textbf{数值核对}：不对称核两结果整体错位一个索引。\\
+\textbf{用在正文哪节}：5.2 互相关与卷积差一个翻转。\\
+\textbf{常见错解}：框架内相关实现被当成数学卷积直接移植。
+
+\noindent\textbf{11. NCC 取值范围}\\
+\textbf{要证什么}：NCC 落在 $[-1,1]$。\\
+\textbf{怎么证}：去均值后由 Cauchy--Schwarz 不等式。\\
+\textbf{数值核对}：完全重合为 1，反相为 $-1$。\\
+\textbf{用在正文哪节}：5.4 归一化互相关。\\
+\textbf{常见错解}：未去均值就除以范数。
+
+\noindent\textbf{12. FFT 复杂度递推}\\
+\textbf{要证什么}：$T(N)=2T(N/2)+O(N)$ 解出 $O(N\log N)$。\\
+\textbf{怎么证}：递推展开 $N$ 层，每层 $O(N)$。\\
+\textbf{数值核对}：$N=2^{18}$，量级约 $N\log_2N$ 次运算。\\
+\textbf{用在正文哪节}：6.2 分治与复杂度。\\
+\textbf{常见错解}：把 FFT 记成 $O(N^2)$ 或 $O(\log N)$。
+
+\noindent\textbf{13. 可分离核代价下降}\\
+\textbf{要证什么}：分离后每位置乘加 $k_hk_w\to k_h+k_w$。\\
+\textbf{怎么证}：行、列各一次一维卷积，求和指标分开。\\
+\textbf{数值核对}：$7\times7$ 由 49 次降到 14 次。\\
+\textbf{用在正文哪节}：8.2 可分离核。\\
+\textbf{常见错解}：对秩大于 1 的核硬拆。
+
+\noindent\textbf{14. dilation 跨度公式}\\
+\textbf{要证什么}：$k_d=k+(k-1)(d-1)$。\\
+\textbf{怎么证}：$k$ 个元素间 $k-1$ 段空隙，每段插 $d-1$ 空。\\
+\textbf{数值核对}：$k=3,d=2$ 跨度为 5。\\
+\textbf{用在正文哪节}：7.4 dilation 与感受野扩张。\\
+\textbf{常见错解}：把跨度写成 $kd$。
+
+\noindent\textbf{15. 卷积与内积的对应}\\
+\textbf{要证什么}：滤波器系数是信号与基函数的相关。\\
+\textbf{怎么证}：Fourier 系数按内积积分定义。\\
+\textbf{数值核对}：方波奇次正弦系数按 $1/(2k+1)$ 衰减。\\
+\textbf{用在正文哪节}：2.1 傅里叶变换回顾。\\
+\textbf{常见错解}：把系数当成不依赖基函数的纯信号量。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. 一维直接卷积代价}\\
+\textbf{要证什么}：直接法 $\Theta(nm)$。\\
+\textbf{怎么证}：$n+m-1$ 个位置各 $m$ 次乘加。\\
+\textbf{数值核对}：$n=2^{18},m=64$，约 $1.7\times10^7$ 次乘加。\\
+\textbf{用在正文哪节}：6.1 直接卷积的代价。\\
+\textbf{常见错解}：按 $nm$ 之外多算一次核扫描。
+
+\noindent\textbf{2. FFT 卷积代价}\\
+\textbf{要证什么}：FFT 法 $\Theta(N\log N)$，$N\approx n+m$。\\
+\textbf{怎么证}：三次 $N$ 点变换加一次逐点乘。\\
+\textbf{数值核对}：$N=2^{18}$，变换主导 $N\log N$ 量级。\\
+\textbf{用在正文哪节}：6.2 FFT 卷积路线。\\
+\textbf{常见错解}：忽略逆变换那次成本。
+
+\noindent\textbf{3. overlap-add 重叠处理}\\
+\textbf{要证什么}：分块卷积尾部 $m-1$ 点重叠后按位置相加。\\
+\textbf{怎么证}：线性卷积可分配到输入块，尾部跨块叠加。\\
+\textbf{数值核对}：块长 $L$，块输出长 $L+m-1$。\\
+\textbf{用在正文哪节}：6.3 分段卷积。\\
+\textbf{常见错解}：把重叠部分截断丢弃。
+
+\noindent\textbf{4. 邻域复用对直接法的收益}\\
+\textbf{要证什么}：相邻输出共享 $m-1$ 个输入样本。\\
+\textbf{怎么证}：窗滑动一格，移出一列、移入一列。\\
+\textbf{数值核对}：短核信号留缓存，直接法 wall-clock 占优。\\
+\textbf{用在正文哪节}：9.3 内存访问与局部性。\\
+\textbf{常见错解}：只比较账面乘加，不计访存复用。
+
+\noindent\textbf{5. FFT 舍入累积量级}\\
+\textbf{要证什么}：多次变换误差按 $O(\log N)$ 量级累积。\\
+\textbf{怎么证}：每层蝶形引入一次舍入，深度 $\log_2N$。\\
+\textbf{数值核对}：长序列末端残差高于短序列。\\
+\textbf{用在正文哪节}：6.4 精度与常数。\\
+\textbf{常见错解}：认为 FFT 与直接法误差性质相同。
+
+\noindent\textbf{6. 二维卷积邻域体积代价}\\
+\textbf{要证什么}：$k\times k$ 核每位置 $k^2$ 次乘加。\\
+\textbf{怎么证}：双重邻域指标各取 $k$ 值。\\
+\textbf{数值核对}：$7\times7$ 为 49 次。\\
+\textbf{用在正文哪节}：8.1 二维卷积定义。\\
+\textbf{常见错解}：按 $2k$ 而非 $k^2$ 估代价。
+
+\noindent\textbf{7. 深度可分离两步分解}\\
+\textbf{要证什么}：深度卷积加 $1\times1$ 逐点卷积解耦空间与通道。\\
+\textbf{怎么证}：先通道内空间滤波，再通道维线性组合。\\
+\textbf{数值核对}：参数量低于同宽度普通卷积。\\
+\textbf{用在正文哪节}：8.3 深度可分离卷积。\\
+\textbf{常见错解}：认为两步与普通卷积严格等价。
+
+\noindent\textbf{8. 平移等变性质}\\
+\textbf{要证什么}：输入平移 $a$，卷积输出随之平移 $a$。\\
+\textbf{怎么证}：时不变性代入定义式，变量平移抵消。\\
+\textbf{数值核对}：特征图峰位置随输入峰同步移动。\\
+\textbf{用在正文哪节}：8.2 算子在网络里的适配。\\
+\textbf{常见错解}：把等变当成不变（输出数值不随位置变）。
+
+\noindent\textbf{9. 匹配滤波模板口径}\\
+\textbf{要证什么}：最优模板为已知波形的共轭翻转。\\
+\textbf{怎么证}：最大化输出信噪比等价于与波形对齐相关。\\
+\textbf{数值核对}：噪声中已知波形处出现相关峰。\\
+\textbf{用在正文哪节}：5.3 匹配滤波。\\
+\textbf{常见错解}：模板不做共轭翻转直接相乘。
+
+\noindent\textbf{10. SSM 与卷积等价范围}\\
+\textbf{要证什么}：线性时不变 SSM 展开为冲激响应卷积。\\
+\textbf{怎么证}：迭代展开递推，按 $A$ 幂次整理历史系数。\\
+\textbf{数值核对}：固定 $A,B,C$，两种写法输出一致。\\
+\textbf{用在正文哪节}：11.2 状态空间模型与卷积渊源。\\
+\textbf{常见错解}：时变或非线性后仍套用固定核。
+
+\noindent\textbf{11. 大核参数--感受野比}\\
+\textbf{要证什么}：核宽增大时感受野增长快于参数增长。\\
+\textbf{怎么证}：覆盖跨度随 $k$ 线性，参数随通道与 $k$ 计。\\
+\textbf{数值核对}：$3\to7$ 直接代价约 $(7/3)^2\approx5.4$ 倍。\\
+\textbf{用在正文哪节}：11.1 大核与卷积设计回摆。\\
+\textbf{常见错解}：忽略分组与分离结构对代价的压减。
+
+\noindent\textbf{12. 全局算子的配对代价}\\
+\textbf{要证什么}：全局配对计算与中间存储按序列规模增长。\\
+\textbf{怎么证}：任意位置两两打分，配对数 $O(N^2)$ 量级。\\
+\textbf{数值核对}：长序列上中间矩阵存储成为瓶颈。\\
+\textbf{用在正文哪节}：12.1 两类算子作用域对比。\\
+\textbf{常见错解}：把全局算子的代价与局部卷积同口径比较。

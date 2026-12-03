@@ -1,0 +1,125 @@
+\chapter{图与遍历：$O(V+E)$ 是怎么来的}
+\markboth{第 4 章\quad 图与遍历：$O(V+E)$ 是怎么来的}{第 4 章\quad 图与遍历：$O(V+E)$ 是怎么来的}
+
+图算法的代价几乎都写成 $O(V+E)$。这个界的前提是\textbf{邻接表}：每个顶点一次、每条边两次。
+换成邻接矩阵，BFS 就变成 $O(V^2)$——同样的算法，不同的形状。
+
+\section{两种表示}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{邻接表与邻接矩阵}
+\label{tab:graph-rep}
+\begin{tabular}{@{}p{3.2cm}p{3.2cm}p{3.8cm}p{4.0cm}@{}}
+\toprule
+\theadrow
+操作 & 邻接表 & 邻接矩阵 & 适用 \\
+\midrule
+空间 & $O(V+E)$ & $O(V^2)$ & 稀疏用表 \\
+查边 $(u,v)$ & $O(\deg u)$ & $O(1)$ & 稠密用矩阵 \\
+枚举邻居 & $O(\deg u)$ & $O(V)$ & BFS 用表 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$V=10^6$、$E=10^7$ 时，矩阵要 $10^{12}$ 位，表只要 $10^7$ 项。稀疏图用矩阵不是“慢一点”，是装不下。
+
+\section{BFS 与分层}
+
+BFS 从源点出发，按层扩展，每个顶点入队一次、每条边检查一次：
+
+\begin{equation}
+T=O(V+E).
+\end{equation}
+
+它给出\textbf{无权图的最短路径}（边数最少），也给出分层 $d(v)$。这三个用途常被混：
+最短路、连通分量、二分图判定，都是同一次 BFS 的副产物。
+
+\section{DFS 与 low-link}
+
+DFS 的时间戳 $\mathit{disc}[u]$、$\mathit{finish}[u]$ 把边分成树边、后向边、前向边、横叉边。
+割点与桥靠 low 值：
+
+\begin{equation}
+\mathit{low}[u]=\min\Big(\mathit{disc}[u],\ \min_{(u,v)\ \text{后向}}\mathit{disc}[v],\ \min_{(u,w)\ \text{树边}}\mathit{low}[w]\Big).
+\end{equation}
+
+$u$ 是割点当且仅当它有孩子 $w$ 满足 $\mathit{low}[w]\ge\mathit{disc}[u]$（根要两个以上孩子）。
+
+\section{拓扑排序}
+
+DAG 上删入度为零的点，$O(V+E)$。它同时给出 DAG 上的最长路（把图反向后做 DP），
+这是项目管理、编译依赖、电子表格重算的共同骨架。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{一个 6 顶点图的遍历结果}
+\label{tab:bfs-dfs}
+\begin{tabular}{@{}p{2.0cm}p{2.4cm}p{2.8cm}p{2.8cm}p{3.2cm}@{}}
+\toprule
+\theadrow
+顶点 & 邻居 & BFS 层 & $\mathit{disc}$ & $\mathit{low}$ \\
+\midrule
+1 & 2,3 & 0 & 1 & 1 \\
+2 & 1,4 & 1 & 2 & 1 \\
+3 & 1,5 & 1 & 4 & 4 \\
+4 & 2,5 & 2 & 3 & 1 \\
+5 & 3,4 & 2 & 5 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+边 $(3,5)$ 是树边、$(5,4)$ 是后向边，所以 $\mathit{low}[5]=3$，$\mathit{low}[3]=3$——
+$3$ 不是割点（去掉它，$5$ 仍能经 $4$ 回到 $1$）。
+
+\begin{keypoint}
+\kp{一个检查}$O(V+E)$ 只在邻接表下成立。若代码里对每个顶点扫一遍全部顶点，
+实际是 $O(V^2)$，即使“看起来”只做了 BFS。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{深入：DFS 的边分类为什么能判环}
+
+有向图 DFS 把边分四类：树边、后向边、前向边、横叉边。判环只用一条：
+
+\begin{equation}
+\text{有向图有环}\iff\text{DFS 中出现后向边}.
+\end{equation}
+
+证明两半：
+
+\begin{enumerate}
+  \item 若 $(u,v)$ 是后向边，$v$ 是 $u$ 的祖先，树路径 $v\to u$ 加上 $u\to v$ 构成环；
+  \item 若有环，取环上最先被发现的顶点 $x$，环上其余顶点都在 $x$ 的子树里，
+        回到 $x$ 的那条边就是后向边。
+\end{enumerate}
+
+\textbf{low 值的用途}：$\mathit{low}[u]$ 记录 $u$ 的子树能“回跳”到的最早时间戳。
+$\mathit{low}[u]=\mathit{disc}[u]$ 说明 $u$ 是某个强连通分量的根（Tarjan）。
+同一个量，既判环，又判割点，又判强连通——DFS 的时间戳是图算法的通用货币。
+
+
+\needspace{15\baselineskip}
+\section{深入：强连通分量的两种做法}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Kosaraju 与 Tarjan}
+\label{tab:scc}
+\begin{tabular}{@{}p{3.0cm}p{4.2cm}p{4.2cm}p{3.4cm}@{}}
+\toprule
+\theadrow
+算法 & 遍数 & 额外结构 & 代价 \\
+\midrule
+Kosaraju & 2 & 反图 & $O(V+E)$ \\
+Tarjan & 1 & 栈 + low & $O(V+E)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kosaraju 第二遍在反图上按完成时间逆序 DFS，每个树就是一个 SCC；
+Tarjan 用 low 值判断“栈顶到当前节点”是否构成一个 SCC。
+两者都是线性，但 Kosaraju 要存反图（空间翻倍），Tarjan 不用。
+\textbf{同一个问题，两种结构，选空间还是选常数}——这是图算法的常态。
+

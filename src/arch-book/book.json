@@ -1,0 +1,22 @@
+{
+  "slug": "arch-book",
+  "title": "架构",
+  "subtitle": "每一次结构选择，都明码标着代价",
+  "category": "计算与机器",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "boundary-book",
+    "ism-book",
+    "oss-book",
+    "sys-book",
+    "tri-book"
+  ],
+  "metrics": {
+    "pages": 76,
+    "bookmarks": 190,
+    "cjk_chars": 31970
+  },
+  "src_hash": "088a79be53d5ed337f86a5c637f636d6b51e0533b0dd8663479e89a2f86d9caa"
+}

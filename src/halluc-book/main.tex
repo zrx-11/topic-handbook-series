@@ -1,0 +1,73 @@
+\documentclass[11pt,oneside,openany]{book}
+\input{preamble}
+
+\begin{document}
+\def\CTEXthechapter{第\chinese{chapter}章}
+
+% ======================= 封面 =======================
+% ======================= 封面 =======================
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{3.6cm}
+\noindent{\sffamily\bfseries\fontsize{34}{44}\selectfont\color{ink}幻觉\par}
+\vspace{0.9cm}
+{\color{rust}\rule{3.2cm}{0.9pt}\par}
+\vspace{0.7cm}
+\noindent{\sffamily\fontsize{12}{21}\selectfont\color{graytx}系统为什么自信地生成不存在的东西，人为什么把它当真\par}
+\vfill
+\noindent{\sffamily\fontsize{8.2}{11}\selectfont\color{graytx}主题手册系列\quad·\quad 正文版\par}
+\end{titlepage}
+
+
+% ======================= 目录 =======================
+\frontmatter
+\begingroup
+\linespread{0.99}\selectfont
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+
+% （原前置说明章已删）
+\mainmatter
+\pagestyle{fancy}
+
+% ======================= 第一部 =======================
+\part[读幻觉之前]{读幻觉之前\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}现象·机制·口径\quad·\quad 9 章 + 4 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}先分清三种幻觉，再问自信从哪里来、人为什么信。}}
+\clearpage
+\setcounter{page}{1}
+\input{part1/ch01}
+\input{part1/ch02}
+\input{part1/ch03}
+\input{part1/ch04}
+\input{part1/ch05}
+\input{part1/ch06}
+\input{part1/ch07}
+\input{part1/ch08}
+\input{part1/ch09}
+\input{part1/appendix}
+
+% ======================= 第二部 =======================
+\clearpage
+\setcounter{chapter}{0}
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\theHchapter}{II\arabic{chapter}}
+\makeatletter\renewcommand{\@chapapp}{Chapter}\makeatother
+\def\CTEXthechapter{第\chinese{chapter}章}
+\chapstyle
+\part[幻觉的演化]{幻觉的演化\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}1838--2026\quad·\quad 12 章 + 7 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}同一现象被重新命名了三次：神视、错觉、模型幻觉。}}
+\clearpage
+\input{part2/ch01}
+\input{part2/ch02}
+\input{part2/ch03}
+\input{part2/ch04}
+\input{part2/ch05}
+\input{part2/ch06}
+\input{part2/ch07}
+\input{part2/ch08}
+\input{part2/ch09}
+\input{part2/ch10}
+\input{part2/ch11}
+\input{part2/ch12}
+\input{part2/appendix}
+
+\end{document}

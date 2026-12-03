@@ -1,0 +1,100 @@
+\chapter{2000--2009：流、降维与大数据}
+\markboth{第 8 章\quad 2000--2009：流、降维与大数据}{第 8 章\quad 2000--2009：流、降维与大数据}
+
+数据一大，“读一遍”成了硬约束。2000 年代的算法转向\textbf{亚线性}：不存全量、不只读一遍、
+用随机投影把维度压下去。
+
+\section{PageRank：幂迭代}
+
+1998 年，Brin--Page 把网页重要性写成马尔可夫链的平稳分布：
+
+\begin{equation}
+\pi=\alpha P^\top\pi+(1-\alpha)\frac{\mathbf 1}{n},
+\end{equation}
+
+幂迭代 $O(\text{迭代次数}\cdot E)$，通常几十轮收敛。它的算法意义是：
+\textbf{把“排序”变成“求主特征向量”}，从而可以用稀疏矩阵乘。
+
+\section{Count-Min：一页纸的流频次}
+
+2004 年，Cormode--Muthukrishnan 用 $d$ 行哈希表估计频次：
+
+\begin{equation}
+\text{宽度}=\left\lceil\frac{e}{\epsilon}\right\rceil,\qquad
+\text{深度}=\left\lceil\ln\frac1\delta\right\rceil,
+\end{equation}
+
+保证 $\Pr[\hat f_x\le f_x+\epsilon N]\ge1-\delta$。$\epsilon=0.01$、$\delta=0.01$ 时
+约 $272\times5=1360$ 个计数器——比全量哈希表小几个数量级。
+
+\section{JL 降维}
+
+Johnson--Lindenstrauss（1984）说：$n$ 个点可嵌入 $O(\epsilon^{-2}\log n)$ 维，
+距离失真不超过 $1\pm\epsilon$。2000 年代它从理论走进工程：
+
+\begin{equation}
+k=O\!\left(\frac{\log n}{\epsilon^2}\right).
+\end{equation}
+
+$n=10^6$、$\epsilon=0.1$ 时 $k\approx1400$ 维，从百万维压到千维，距离还保得住。
+
+\section{MapReduce：把算法写成两阶段}
+
+2004 年，Dean--Ghemawat 给出 map/shuffle/reduce 三阶段模型。
+它的算法意义不是“更快”，是\textbf{把通信量写进代价}：
+shuffle 的字节数常是瓶颈，而不是 map 的计算。
+
+\begin{keypoint}
+\kp{亚线性的代价}流算法用“近似”换“不存”，降维用“失真”换“维度”，
+MapReduce 用“落盘”换“规模”。三者都不是免费，但都把不可行的规模变成可行。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：两个误差参数要多少计数器}
+
+宽度 $e/\epsilon$、深度 $\ln(1/\delta)$：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Count-Min 的规模}
+\label{tab:countmin-size}
+\begin{tabular}{@{}p{2.2cm}p{2.6cm}p{3.0cm}p{4.6cm}@{}}
+\toprule
+\theadrow
+$\epsilon$ & 宽度 & $\delta=0.01$ 深度 & 计数器总数 \\
+\midrule
+0.01 & 272 & 5 & 1{,}360 \\
+0.001 & 2{,}719 & 5 & 13{,}595 \\
+0.0001 & 27{,}183 & 5 & 135{,}915 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+对比精确计数：$10^9$ 个不同键的哈希表要几十 GB。Count-Min 用 13KB 换
+“误差不超过 $0.1\%\cdot N$”的保证。\textbf{它不是“近似版哈希表”，是“用误差换内存”的另一类结构}。
+
+
+\needspace{15\baselineskip}
+\section{深入：三种 Sketching}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三种结构的保证}
+\label{tab:sketch}
+\begin{tabular}{@{}p{3.2cm}p{4.2cm}p{4.4cm}@{}}
+\toprule
+\theadrow
+结构 & 估计什么 & 误差方向 \\
+\midrule
+Count-Min & 频次 & 单边（只高估） \\
+AMS & 二阶矩 & 双边 \\
+HyperLogLog & 基数 & 相对误差 $1.04/\sqrt m$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+HyperLogLog 用 $m$ 个寄存器（常 $2^{14}=16{,}384$ 个 6 位桶）估计 $10^9$ 级基数，
+相对误差约 $0.8\%$，内存 12KB。三种结构的共同点是\textbf{把“存全量”换成“存统计量”}，
+误差方向与置信必须显式给。
+

@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与条件}\label{tab:cardO}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+测度公理 & $\mu(\varnothing)=0$；两两不交列 $\mu(\bigsqcup A_n)=\sum\mu(A_n)$ \\
+可测空间 & $(\Omega,\mathcal F)$，$\mathcal F$ 对补与可数并封闭 \\
+简单函数 & $s=\sum a_i\mathbf 1_{A_i}$，$A_i$ 可测、$a_i\ge0$ \\
+简单函数积分 & $\int s\,d\mu=\sum a_i\mu(A_i)$ \\
+非负函数积分 & $\int f\,d\mu=\sup\{\int s\,d\mu:0\le s\le f,\ s$ 简单$\}$ \\
+可积性 & $\int|f|\,d\mu<\infty$；正负部积分不同时为无穷 \\
+单调收敛 & $0\le f_n\uparrow f\Rightarrow\int f_n\,d\mu\uparrow\int f\,d\mu$ \\
+Fatou 引理 & $\int\liminf f_n\,d\mu\le\liminf\int f_n\,d\mu$，$f_n\ge0$ \\
+控制收敛 & $f_n\to f$ a.e.，$|f_n|\le g$、$g$ 可积 $\Rightarrow$ 积分可换序 \\
+几乎处处 & $f=g$ a.e. $\Longleftrightarrow\mu(\{f\ne g\})=0$ \\
+$L^p$ 空间 & $L^p(\mu)=\{[f]:\int|f|^p\,d\mu<\infty\}$ \\
+乘积 $\sigma$-代数 & $\mathcal F_1\otimes\mathcal F_2$，由可测矩形生成 \\
+乘积测度 & $(\mu_1\otimes\mu_2)(A_1\times A_2)=\mu_1(A_1)\mu_2(A_2)$ \\
+Tonelli 引理 & $f\ge0$ 时累次积分可换序，允许值为 $+\infty$ \\
+Fubini 定理 & $\int|f|$ 可积时两个累次积分相等且等于二重积分 \\
+Jordan 分解 & $\nu=\nu^+-\nu^-$，$|\nu|=\nu^++\nu^-$ \\
+绝对连续 & $\nu\ll\mu\Longleftrightarrow\mu(A)=0\Rightarrow\nu(A)=0$ \\
+RN 导数 & $\nu(A)=\int_A f\,d\mu$，$f=d\nu/d\mu$，$\sigma$-有限下 a.e. 唯一 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item Jordan 内外测度什么时候合拢？
+        \textbf{要点}：$m_*(E)=m^*(E)$ 时 Jordan 可测。
+  \item $\sigma$-代数比代数多封闭哪一条？
+        \textbf{要点}：可数并封闭（代数只到有限并）。
+  \item 测度与普通集合赋值的区别是什么？
+        \textbf{要点}：非负、空集零、可列可加。
+  \item Lebesgue 积分为什么先处理非负函数？
+        \textbf{要点}：避免正负部 $\infty-\infty$ 未定式。
+  \item MCT、Fatou、DCT 各自靠什么前提？
+        \textbf{要点}：单调非负；非负下半界；可积控制函数。
+  \item “a.e. 相等”与“处处相等”差在哪里？
+        \textbf{要点}：差异可落在零测集上。
+  \item 完备测度空间要求什么？
+        \textbf{要点}：零测集的子集仍可测且测度为零。
+  \item Tonelli 与 Fubini 的对象有何不同？
+        \textbf{要点}：Tonelli 对非负；Fubini 对可积带符号函数。
+  \item Hahn 分解与 Jordan 分解各拆什么？
+        \textbf{要点}：Hahn 拆空间为正侧负侧；Jordan 拆测度为正负部。
+  \item RN 定理的空间前提是什么？
+        \textbf{要点}：$\sigma$-有限；去掉前提可能无密度。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 矩形 $[0,3]\times[1,5]$ 的 Jordan 面积是多少？
+        \textbf{要点}：$3\times4=12$。
+  \item 简单函数 $s=\mathbf 1_A+2\mathbf 1_B$，$\mu(A)=0.5$、$\mu(B)=0.25$，求 $\int s\,d\mu$。
+        \textbf{要点}：$0.5+2\times0.25=1.0$。
+  \item $\mu(\Omega)=4$，常数 $3$ 的积分是多少？
+        \textbf{要点}：$3\times4=12$。
+  \item $f_n=n\mathbf 1_{(0,1/n)}$ 的积分是多少？
+        \textbf{要点}：$n\times1/n=1$。
+  \item $\nu^+(\Omega)=0.7$、$\nu^-(\Omega)=0.3$，净值与全变差？
+        \textbf{要点}：净值 $0.4$，全变差 $1.0$。
+  \item $\nu(A)=\int_A 3x^2\,d\mu$，RN 导数是多少？
+        \textbf{要点}：$3x^2$。
+  \item Cantor 集第 $3$ 步剩余总长是多少？
+        \textbf{要点}：$(2/3)^3=8/27$。
+  \item $[0,2]\times[0,3]$ 的乘积测度是多少？
+        \textbf{要点}：$2\times3=6$。
+  \item $\mathbb Q\cap[0,1]$ 的 Lebesgue 测度是多少？
+        \textbf{要点}：可数集，测度 $0$。
+  \item $\int\mathbf 1_A\,d\mu$ 等于多少？
+        \textbf{要点}：$\mu(A)$。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 由 De Morgan 律证明 $\sigma$-代数对可数交封闭。
+        \textbf{要点}：$(\bigcap A_n)^c=\bigcup A_n^c$。
+  \item 证明指示函数积分等于集合测度。
+        \textbf{要点}：$\mathbf 1_A$ 是取值 $1,0$ 的简单函数。
+  \item 写出 DCT 换序等式，并说明控制函数条件。
+        \textbf{要点}：$\lim\int f_n=\int f$；$|f_n|\le g$ 且 $g$ 可积。
+  \item 由 Jordan 分解验证全变差 $|\nu|=\nu^++\nu^-$。
+        \textbf{要点}：正负部不交集中变化总量相加。
+  \item 推导条件期望原型等式 $\int_B\mathbb E[f\mid\mathcal G]\,d\mu=\int_B f\,d\mu$。
+        \textbf{要点}：在子 $\sigma$-代数上保持子集积分相等。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termO}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+内测度 & inner measure & 内填图形大小和的上确界 \\
+外测度 & outer measure & 外包图形大小和的下确界 \\
+可测集 & measurable set & 属于指定 $\sigma$-代数的集合 \\
+代数 & algebra & 对补与有限并封闭的集合族 \\
+$\sigma$-代数 & sigma-algebra & 对补与可数并封闭的集合族 \\
+Borel 集 & Borel set & 由开区间生成的 $\sigma$-代数元素 \\
+可测空间 & measurable space & 全集配 $\sigma$-代数的二元组 \\
+测度 & measure & 满足可列可加的非负集合赋值 \\
+$\sigma$-有限 & sigma-finite & 全集可表为可数个有限测度集之并 \\
+简单函数 & simple function & 只取有限个值的可测函数 \\
+可积函数 & integrable function & 绝对值积分有限的可测函数 \\
+单调收敛定理 & monotone convergence theorem & 单调非负列可交换极限与积分 \\
+控制收敛定理 & dominated convergence theorem & 可积控制下可交换极限与积分 \\
+几乎处处 & almost everywhere (a.e.) & 差异仅发生在零测集上 \\
+等价类 & equivalence class & a.e. 相等的函数归为一类 \\
+乘积测度 & product measure & 乘积空间上边长测度相乘的测度 \\
+Fubini 定理 & Fubini theorem & 可积函数累次积分可换序 \\
+符号测度 & signed measure & 可取负值的可列可加集合赋值 \\
+全变差 & total variation & 符号测度正负部之和 \\
+Radon--Nikodym 导数 & Radon--Nikodym derivative & 两测度之间的密度函数 \\
+\end{longtable}}

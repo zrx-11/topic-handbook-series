@@ -1,0 +1,16 @@
+{
+  "slug": "topo-book",
+  "title": "拓扑",
+  "subtitle": "",
+  "category": "",
+  "group": "new",
+  "chapters": 0,
+  "parts": 0,
+  "deps": [],
+  "metrics": {
+    "pages": 67,
+    "bookmarks": 180,
+    "cjk_chars": 26602
+  },
+  "src_hash": "8e6015c5eace2dfdf3198c4790063cb9b5ea3cabe4538550e0f7d349e3aa8562"
+}

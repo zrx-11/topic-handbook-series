@@ -1,0 +1,92 @@
+\chapter{范数与内积}
+\markboth{第 8 章\quad 范数与内积}{第 8 章\quad 范数与内积}
+
+前面各章反复出现“长度”“距离”“正交”，这一章把这些说法落到严格定义上。
+范数给出向量与矩阵的大小度量，内积给出夹角与投影。代价：范数不止一种，
+换一种范数数值就变；比较误差时必须说明用的是哪一种。
+
+\section{向量范数：$\ell_1$、$\ell_2$、$\ell_\infty$}
+
+\begin{equation}
+\|x\|_1=\sum_i|x_i|,\quad
+\|x\|_2=\sqrt{\sum_i x_i^2},\quad
+\|x\|_\infty=\max_i|x_i|.
+\end{equation}
+
+$\ell_2$ 是几何长度，$\ell_1$ 是曼哈顿距离，$\ell_\infty$ 看最大分量。
+范数满足非负、齐次、三角不等式三条公理。\textbf{误差大小要说清范数，
+“误差很小”在不同范数下含义不同。}
+
+\section{矩阵范数与诱导范数}
+
+矩阵范数度量矩阵整体大小；由向量范数诱导的矩阵范数为
+
+\begin{equation}
+\|A\|=\max_{x\neq0}\frac{\|Ax\|}{\|x\|}.
+\end{equation}
+
+2-诱导范数等于最大奇异值 $\sigma_1$；Frobenius 范数
+$\|A\|_F=\sqrt{\sum_{ij}a_{ij}^2}$ 不是诱导范数，但计算方便。
+\textbf{矩阵--向量乘积不放大超过 $\|A\|$ 倍长度。}
+
+\section{内积、正交与投影}
+
+内积 $\langle x,y\rangle=x^Ty$ 给出夹角 $\cos\theta=\langle x,y\rangle/(\|x\|\|y\|)$；
+内积为零称正交。向量 $b$ 在方向 $a$ 上的投影为
+
+\begin{equation}
+p=\frac{\langle a,b\rangle}{\langle a,a\rangle}\,a,
+\end{equation}
+
+残差 $b-p$ 与 $a$ 正交。\textbf{最小二乘的几何本质就是把 $b$ 投影到列空间。}
+
+\section{算例：最小二乘的投影几何}
+
+把 $b=(1,2)^T$ 投影到 $a=(1,1)^T$：
+
+\begin{equation}
+p=\frac{a^Tb}{a^Ta}a=\frac{3}{2}(1,1)^T=(1.5,1.5)^T,
+\end{equation}
+
+残差 $b-p=(-0.5,0.5)^T$，与 $a$ 的内积 $-0.5+0.5=0$，确为正交。
+沿 $a$ 方向读到的分量是 1.5，垂直方向的信息留在残差里。
+
+\section{深入：范数等价与常数}
+
+有限维空间上所有范数互相等价：存在常数 $c,C$ 使
+$c\|x\|_a\le\|x\|_b\le C\|x\|_a$，但常数随维数变化。
+$\ell_1$ 与 $\ell_2$ 之间有 $\|x\|_2\le\|x\|_1\le\sqrt n\,\|x\|_2$。
+\textbf{范数等价保证收敛性与范数选择无关，但误差数值不能跨范数直接比。}
+
+\begin{keypoint}
+\kp{一句话}范数定大小，内积定夹角；投影是最小二乘的几何说法。
+\textbf{报误差先写范数，比条件数先写范数，否则数字没有对照基准。}
+\end{keypoint}
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“向量的长度是唯一的”。}长度由范数决定；$\ell_1$、$\ell_2$、$\ell_\infty$
+给出不同数值，只有几何直觉上的欧氏长对应 $\ell_2$。
+
+\noindent\textbf{二、“矩阵范数就是所有元素取绝对值求和”。}那是矩阵的一种元素范数；
+常用的诱导范数衡量最大放大倍数，二者数值与用途都不同。
+
+\noindent\textbf{三、“正交就是两个向量不相交”。}正交是内积为零，与是否相交无关；
+零向量与任何向量正交，但几何上不提供方向信息。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item $x=(3,4)$，三个范数各是多少？
+        提示：$\ell_1=7$，$\ell_2=5$，$\ell_\infty=4$。
+  \item 证明 $\|Ax\|_2\le\|A\|_2\|x\|_2$。
+        提示：诱导范数定义取最大值。
+  \item 写出 $\|A\|_F$ 与奇异值的关系。
+        提示：$\|A\|_F^2=\sum_i\sigma_i^2$。
+  \item $a=(2,0)$，$b=(1,1)$ 的投影是什么？
+        提示：投影到 $x$ 轴，$(1,0)$。
+  \item $\|x\|_1\le\sqrt n\|x\|_2$ 在什么取等？
+        提示：各分量绝对值相等。
+\end{enumerate}
+
+\needspace{15\baselineskip}

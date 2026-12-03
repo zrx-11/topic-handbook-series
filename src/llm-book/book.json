@@ -1,0 +1,22 @@
+{
+  "slug": "llm-book",
+  "title": "大语言模型",
+  "subtitle": "从数词表上的条件概率，到用算力与对齐换来的系统",
+  "category": "智能与技术社会",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "halluc-book",
+    "index-book",
+    "matrix-book",
+    "sys-book",
+    "think-book"
+  ],
+  "metrics": {
+    "pages": 72,
+    "bookmarks": 189,
+    "cjk_chars": 28351
+  },
+  "src_hash": "ed9069f6b35388b92168220f5e6dee504aa9c11911e93b36df150b7af06006f0"
+}

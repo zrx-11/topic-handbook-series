@@ -1,0 +1,22 @@
+{
+  "slug": "measure-book",
+  "title": "测度",
+  "subtitle": "从给集合量大小，到积分与概率的共同地基",
+  "category": "数学与形式",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "matrix-book",
+    "model-book",
+    "nonlinear-book",
+    "prob-book",
+    "science-book"
+  ],
+  "metrics": {
+    "pages": 67,
+    "bookmarks": 180,
+    "cjk_chars": 23479
+  },
+  "src_hash": "ba6f4a5e3ab86e34df27c276622988864aa0d9f126613c83fce9811435041e1c"
+}

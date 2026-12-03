@@ -1,0 +1,76 @@
+\chapter{1899 嘉当与外微分}
+\markboth{第 10 章\quad 1899 嘉当与外微分}{第 10 章\quad 1899 嘉当与外微分}
+
+经典向量微积分在三维里讲散度、旋度与三条场论公式；十九世纪末，微分形式把它们
+推广到任意维并写成统一语言。这一章看 Cartan 的外微分工作怎样把 Green、Gauss、
+Stokes 收进一个公式，以及坐标无关性带来的好处。代价先讲：形式语言抽象门槛高，
+本书只给对应关系，流形上的严格理论属于后续课程。
+
+\section{从向量微积分到微分形式}
+
+微分形式是带指标阶数的被积对象：0-形式是函数，1-形式如 $P\,\mathrm dx+Q\,\mathrm dy$，
+2-形式如 $P\,\mathrm dy\wedge\mathrm dz+\cdots$。外积 $\wedge$ 反交换，
+$\mathrm dx\wedge\mathrm dx=0$。形式把“沿路径的切向累积”“沿曲面的法向累积”
+写成同类对象，雅可比行列式自然进入坐标变换。
+
+\section{外微分与 Stokes 统一}
+
+外微分算子 $\mathrm d$ 把 $k$-形式映为 $(k+1)$-形式，满足 $\mathrm d^2=0$。
+统一 Stokes 公式：
+
+\begin{equation}
+\int_{\partial M}\omega=\int_M \mathrm d\omega .
+\end{equation}
+
+Green 公式、Gauss 公式、Stokes 公式是这一公式在低维的特例：边界上的形式积分
+等于区域内外微分的积分。散度、旋度各对应某阶外微分的向量翻译。
+
+\section{坐标无关性}
+
+形式与外微分不依赖具体坐标系：换坐标时形式按 Jacobi 行列式变换，公式形式不变。
+这使它适合在曲面、流形与物理场论中使用。经典向量分析是三维欧氏空间里的翻译版；
+任意维与弯曲空间中，形式是更自然的表述。
+
+\begin{keypoint}
+\kp{一句话}微分形式按阶组织被积对象，外微分统一了三条场论公式；Stokes 公式
+$\int_{\partial M}\omega=\int_M\mathrm d\omega$ 是散度旋度关系的一般形式。
+\end{keypoint}
+
+\needspace{15\baselineskip}
+\section{算例：Green、Gauss、Stokes 的统一写法}
+
+二维 Green 公式 $\oint_{\partial D}P\,\mathrm dx+Q\,\mathrm dy=\iint_D(\partial_x Q-\partial_y P)\,\mathrm dx\mathrm dy$，
+对应 1-形式 $\omega=P\,\mathrm dx+Q\,\mathrm dy$，$\mathrm d\omega=(\partial_xQ-\partial_yP)\,\mathrm dx\wedge\mathrm dy$。
+三维 Stokes 把旋度通量与环量连接，Gauss 把散度体积分与通量连接。三者都是
+$\int_{\partial M}\omega=\int_M\mathrm d\omega$ 取不同维数 $M$ 的实例。
+
+\needspace{15\baselineskip}
+\section{深入：形式语言与物理场的对应}
+
+0-形式的外微分是梯度，1-形式的外微分在三维对应旋度，2-形式的外微分对应散度；
+$\mathrm d^2=0$ 对应“旋度的散度为零”“梯度的旋度为零”。场论中的恒等式在
+形式语言里成为代数事实。本书第一部第 8 章的散度旋度是三维特例，形式给出的是
+任意维推广。
+
+\needspace{15\baselineskip}
+\section{史料注：三处细节}
+
+\noindent\textbf{一、年份与作者。}Élie Cartan 在 1899 年前后的工作中系统发展
+微分形式与外微分；外微分记号与形式体系在他二十世纪初的论文中定型，书名通常
+归于其讲义与研究论文。
+
+\noindent\textbf{二、前人准备。}Grassmann 1844 年《扩张论》给出外代数雏形，
+Pfaff、Poincaré 等人研究过微分方程与闭形式；Cartan 的综合贡献是把外微分与
+积分公式统一起来。
+
+\noindent\textbf{三、Stokes 公式的前身。}环流--通量关系在 Stokes、Green、
+Gauss 之前已有分别陈述；统一形式是十九世纪末的抽象结果，不是某一条旧公式的
+重新发现。
+
+\section{格局判断}
+
+选择形式化路线，是因为物理与几何问题超出三维欧氏空间，需要坐标无关、维数任意
+的语言。这一阶段没有改变微积分的计算内容，而是把已有场论关系重写为更紧凑、
+更可推广的代数结构。抽象代价是入门门槛，收益是高维与弯曲空间中的直接适用。
+
+\needspace{15\baselineskip}

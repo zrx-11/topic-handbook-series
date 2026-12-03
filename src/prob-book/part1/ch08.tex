@@ -1,0 +1,100 @@
+\chapter{集中不等式}
+\markboth{第 8 章\quad 集中不等式}{第 8 章\quad 集中不等式}
+
+极限定理说“长期怎样”，集中不等式说“现在离中心有多远的把握”。这一章从
+马尔可夫、切比雪夫到 Hoeffding 与切诺夫界，给出不依赖分布形态的尾部
+控制；代价是：界是粗的，常数宽松，且每一条都绑定适用的矩或有界条件。
+
+\section{马尔可夫不等式与切比雪夫}
+
+非负随机变量 $Y$ 满足\term{马尔可夫不等式}：
+
+\begin{equation}
+P(Y\ge a)\le \frac{\E[Y]}{a}\qquad(a>0).
+\end{equation}
+
+取 $Y=(X-\E X)^2$ 即得切比雪夫：
+
+\begin{equation}
+P(|X-\E X|\ge a)\le \frac{\Var(X)}{a^2}.
+\end{equation}
+
+\textbf{两条都只用一、二阶矩，对分布形状无要求}；切比雪夫界在方差小、
+偏离大时才有判别力。
+
+\section{切诺夫界与 Hoeffding}
+
+对独立有界变量之和，\term{矩母函数}方法给出指数型尾部：
+
+\begin{equation}
+P(S_n-\E S_n\ge t)\le \inf_{s>0}\exp\!\left(-st+\sum_i\log M_i(s)\right).
+\end{equation}
+
+\term{Hoeffding 不等式}对有界区间 $[a_i,b_i]$ 上的独立变量：
+
+\begin{equation}
+P(\bar X_n-\E\bar X_n\ge t)\le
+\exp\!\left(-\frac{2n^2t^2}{\sum_i(b_i-a_i)^2}\right).
+\end{equation}
+
+\textbf{尾部从 $1/a^2$ 改善为指数衰减}，代价是要求变量独立且取值有界。
+
+\section{不等式的适用条件}
+
+选用顺序：先看有哪些矩（一阶、二阶、矩母函数），再看变量是否独立、
+是否有界。矩母函数不存在（厚尾）时切诺夫界不能用；不独立时 Hoeffding
+的交叉项假设失效。\textbf{界给的是上界，不是实际尾部概率}，不可把
+$0.125$ 的上界当成 $12.5\%$ 的真实概率。
+
+\begin{keypoint}
+\kp{一句话}集中不等式把“偏离中心”控制成可算的上界；越往后的界越紧，
+附带的条件也越多。\textbf{先核条件，再套公式，最后区分上界与真值。}
+\end{keypoint}
+
+\section{算例：抽样误差的上界}
+
+$n$ 次独立 Bernoulli($p$)，频率 $\hat p$。Hoeffding 给出
+
+\begin{equation}
+P(|\hat p-p|\ge t)\le 2\exp(-2nt^2).
+\end{equation}
+
+$n=1000,\ t=0.05$：上界 $2e^{-5}\approx0.0135$；要让上界不超过 $0.05$，
+$n\ge \ln(40)/(2t^2)$，$t=0.05$ 时 $n\ge 599$。
+
+对照切比雪夫：$P(|\hat p-p|\ge0.05)\le p(1-p)/(n\cdot0.05^2)\le1/(4n\cdot0.0025)$，
+$n=1000$ 时为 $0.1$，明显更宽。\textbf{指数界紧得多，但要求独立有界。}
+
+\section{深入：尾部估计与定理常数}
+
+各不等式的常数来自证明路径：马尔可夫靠指示函数期望，切比雪夫靠二阶矩，
+Hoeffding 靠区间长度与指数优化。理论论证优先用条件最弱的切比雪夫；
+样本量规划、算法保证这类需要显式速率的场景，才上 Hoeffding/切诺夫。
+尾部精细估计仍要靠分布本身（正态近似、大偏差理论）。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“不等式界就是真实概率”。}上界只保证不超过，真值
+可能远小；报告时必须写“上界”，不能写成尾概率本身。
+
+\noindent\textbf{二、“Hoeffding 可以用于相关样本”。}推导依赖独立变量
+求和；相关样本需要计入协方差，直接套用会低估尾部。
+
+\noindent\textbf{三、“方差为零就能推出集中”。}方差小是集中的必要条件，
+厚尾下方差可能不存在；先确认矩存在，再谈界。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 非负 $Y$，$\E Y=5$，估计 $P(Y\ge20)$。
+        提示：马尔可夫，$5/20=0.25$。
+  \item $\Var X=9$，用切比雪夫估 $P(|X-\E X|\ge6)$。
+        提示：$9/36=0.25$。
+  \item Hoeffding 中变量无界时为什么不能直接用？
+        提示：区间长度 $b_i-a_i$ 不存在，分母失依。
+  \item $n=500$、$t=0.04$，Hoeffding 双侧上界约多少？
+        提示：$2e^{-2\times500\times0.0016}=2e^{-1.6}\approx0.404$。
+  \item 切比雪夫与马尔可夫各需要几阶矩？
+        提示：马尔可夫一阶；切比雪夫二阶（方差）。
+\end{enumerate}
+
+\needspace{15\baselineskip}

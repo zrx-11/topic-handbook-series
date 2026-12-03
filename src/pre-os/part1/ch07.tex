@@ -1,0 +1,87 @@
+\chapter{调度与公平}
+\markboth{第 7 章\quad 调度与公平}{第 7 章\quad 调度与公平}
+
+调度是 OS 最像“政治”的部分：给谁、给多久、按什么排。这一章讲五个算法与一个度量。
+
+\section{三个目标}
+
+\begin{itemize}
+  \item \textbf{吞吐}：单位时间完成多少任务；
+  \item \textbf{延迟}：任务从到达到完成多久；
+  \item \textbf{公平}：每个任务拿到“应得”的份额。
+\end{itemize}
+
+三者互斥：批量调度吞吐高、延迟差；分时公平好、切换多。
+
+\section{经典算法}
+
+FCFS（先来先服务）：简单，长任务堵后面（护航效应）。
+SJF（最短作业优先）：平均等待最短，但需预知长度，且长任务饿死。
+RR（时间片轮转）：公平，时间片 $q$ 决定响应；$q$ 太大退化成 FCFS。
+优先级：可抢占，需老化防饿死。
+MLFQ（多级反馈队列）：按行为动态调级，交互任务优先。
+
+\section{CFS 与权重}
+
+Linux 的完全公平调度：按权重分配 CPU，用“虚拟运行时间”排序。
+
+\begin{equation}
+\text{vruntime}_i=\text{vruntime}_i+\frac{\Delta t\times\ \text{weight}_0}{\text{weight}_i}.
+\end{equation}
+
+\textbf{权重越大，vruntime 涨得越慢，越容易被再次选中}。
+“公平”在这里是“按权重比例”，不是“绝对均分”。
+
+\section{实时调度}
+
+RM（速率单调）：周期越短优先级越高，可静态分析。
+EDF（最早截止优先）：利用率可到 100\%，但过载时全崩。
+
+优先级反转：低优先级持锁、高优先级等锁、中优先级插队。
+解法：优先级继承 / 优先级天花板。
+
+\section{算例：RR 的响应时间}
+
+100 个进程、时间片 10 ms、都在就绪队列：最后一个等到 $99\times10=990$ ms。
+\textbf{“1 秒才轮到”}——这就是分时系统把时间片调到 1--4 ms 的原因。
+
+\section{深入：公平怎么度量}
+
+Jain 指数：
+
+\begin{equation}
+J(x_1,\ldots,x_n)=\frac{(\sum x_i)^2}{n\sum x_i^2}\in\left[\frac1n,1\right].
+\end{equation}
+
+全相等为 1，最不均接近 $1/n$。\textbf{“公平”不是一个口号，是一个可算的数}；
+但选哪个指数、按什么时间窗算，仍是价值判断。
+
+\begin{keypoint}
+\kp{调度的取舍}吞吐要“批”，延迟要“短”，公平要“轮”。
+\textbf{没有同时满足三者的算法}——每个调度器都在选两个、牺牲一个。
+\end{keypoint}
+
+\section{三个常见误解}
+\noindent\textbf{一、“CFS 保证实时”。}CFS 保证“按权重公平”，
+不保证“最坏延迟”；实时要靠 SCHED\_FIFO/RR 或 RT 补丁。
+
+\noindent\textbf{二、“优先级越高越好”。}高优先级任务多，低优先级会被饿死；
+\textbf{优先级是“相对”，不是“绝对”}。
+
+\noindent\textbf{三、“公平就是平均分”。}公平是“按权重分”，
+CPU 密集型与交互型要区别对待，否则响应变差。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item FCFS 的护送效应：一个 100 s 的长作业在前，后面 10 个 1 s 的短作业各等多久？
+        提示：第 $k$ 个等 $100+(k-1)\times1$ s。
+  \item SJF 在理论上最优，为什么实际不可实现？
+        提示：下一个作业的运行时间未知，只能预测。
+  \item 100 个进程、时间片 10 ms，最后一个进程最坏等多久？
+        提示：$(100-1)\times10\ \mathrm{ms}=990$ ms。
+  \item MLFQ 的饥饿怎么产生？两种防法是什么？
+        提示：低优先级队列长期得不到 CPU；定期提升、按总用量降级。
+  \item CFS 中权重 1024 与 512 的两个任务，同一时段各得多少份额？
+        提示：2:1，约 66.7\% 与 33.3\%。
+\end{enumerate}
+

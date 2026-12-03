@@ -1,0 +1,123 @@
+\chapter{多维卷积：二维、可分离核与深度可分离}
+\markboth{第 8 章\quad 多维卷积：二维、可分离核与深度可分离}{第 8 章\quad 多维卷积：二维、可分离核与深度可分离}
+
+一维求和式把指标换成两个，就得到二维卷积；核的结构还能再拆。这一章讲二维定义、
+可分离核（二维核写成两个一维核的外积）与深度可分离卷积的代价账。代价先讲：
+可分离只对\textbf{结构符合外积形状}的核成立，不是所有二维核都能拆；硬拆一个
+不可分核，得到的是另一个算子。
+
+\section{二维卷积定义}
+
+图像 $x[u,v]$、核 $h[k,l]$ 的二维卷积
+
+\begin{equation}
+(x*h)[u,v]=\sum_{k}\sum_{l} x[u-k,v-l]\,h[k,l].
+\end{equation}
+
+核在平面上滑动，每个输出位置做 $k_h k_w$ 次乘加。多通道情形（彩色图像、特征图），
+核沿通道维同样求和；输出通道数由核组的个数决定。
+
+\section{可分离核：一维卷积的乘积}
+
+若二维核可写成两个一维核的外积，
+
+\begin{equation}
+h[k,l]=h_1[k]\,h_2[l],
+\end{equation}
+
+则二维卷积拆成先按行做 $h_2$、再按列做 $h_1$（次序可换）。代价从
+
+\begin{equation}
+O(HW\,k_h k_w)\quad\text{降到}\quad O(HW(k_h+k_w)).
+\end{equation}
+
+高斯核、Sobel 核都可分离：$7\times7$ 高斯直接法 $49$ 次乘加/位置，分离后
+$7+7=14$ 次。\textbf{可分离是核的结构性质}，判断办法之一是对核矩阵做秩分解：
+秩 1 才可分离。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{可分离与不可分的代价对照（每输出位置乘加次数）}
+\label{tab:separable-cost}
+\begin{tabular}{@{}p{3.4cm}p{4.2cm}p{4.6cm}@{}}
+\toprule
+\theadrow
+\textbf{核} & \textbf{直接二维} & \textbf{分离后}\\
+\midrule
+$3\times3$ 高斯 & 9 & $3+3=6$ \\
+$7\times7$ 高斯 & 49 & $7+7=14$ \\
+任意不可分核 & $k_hk_w$ & 不可拆 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{深度可分离卷积}
+
+普通卷积同时做空间融合与通道融合；\textbf{深度可分离}拆成两步：
+
+\begin{enumerate}
+  \item \textbf{深度卷积}：每个通道单独配一个空间核，通道间不混合；
+  \item \textbf{逐点卷积}：$1\times1$ 核在通道维做线性组合。
+\end{enumerate}
+
+两步把空间滤波与通道混合解耦，参数量与计算量显著低于同宽度普通卷积；代价是
+两步各有一次内存往返，且表达能力受“先空间后通道”这一顺序约束。
+
+\section{多维情形的代价账}
+
+$D$ 维卷积的乘加次数按邻域体积增长：一维 $k$、二维 $k^2$、三维 $k^3$。
+维度越高，核尺寸对代价越敏感；这也是三维、视频卷积常配小核与可分离结构的原因。
+
+\begin{keypoint}
+\kp{一句话}多维卷积是求和指标的展开；可分离核把二维拆成两次一维，深度可分离把
+空间融合与通道融合拆开——节省的前提是核结构符合可拆形状。
+\end{keypoint}
+
+\needspace{15\baselineskip}
+\section{算例：高斯核分离核对账}
+
+二维高斯 $h[k,l]\propto\exp(-(k^2+l^2)/(2\sigma^2))$ 可写成
+$\exp(-k^2/2\sigma^2)\exp(-l^2/2\sigma^2)$，即两个一维高斯外积。本机对照：
+$256\times256$ 图像、$7\times7$ 高斯，直接二维卷积与“行一维 + 列一维”结果
+数值一致（残差在浮点舍入量级），后者乘加次数约为前者的 $14/49\approx0.29$。
+
+\needspace{15\baselineskip}
+\section{深入：可分离性的边界}
+
+秩分解是判据：把核排成矩阵，秩 1 对应外积可分离。常见误判：
+
+\begin{enumerate}
+  \item 把“对称核”当成可分离——对称不保证外积结构；
+  \item 把“两次一维卷积的效果接近”当成可分离——近似不等于可拆；
+  \item 深度可分离被当成普通卷积的免费替换：它改变了算子的组合顺序，
+        对通道间强耦合的任务可能掉点。
+\end{enumerate}
+
+\needspace{15\baselineskip}
+\section{三个常见误解}
+
+\noindent\textbf{一、“任何二维核都能拆成两个一维核”。}只有秩 1 外积结构可拆；
+不可分核硬拆得到的是另一个核，响应会变。
+
+\noindent\textbf{二、“可分离核省掉的是参数，不省计算”。}乘加次数从 $k_hk_w$
+降到 $k_h+k_w$，计算与参数同时下降。
+
+\noindent\textbf{三、“深度可分离等于普通卷积压缩版”。}它解耦了空间与通道两步，
+顺序固定；表达范围与普通卷积不等价。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出二维卷积求和式。
+        提示：双重求和 $x[u-k,v-l]h[k,l]$。
+  \item $5\times5$ 核直接法与分离后，每位置各几次乘加？
+        提示：25 与 $5+5=10$。
+  \item 判断核可分离的代数判据是什么？
+        提示：核矩阵秩 1，可写成外积。
+  \item 深度可分离的两步各做什么？
+        提示：通道内空间滤波，再 $1\times1$ 通道混合。
+  \item 三维 $k\times k\times k$ 核的乘加次数按什么增长？
+        提示：$k^3$。
+\end{enumerate}
+
+\needspace{15\baselineskip}

@@ -1,0 +1,103 @@
+\chapter{Radon--Nikodym 与密度：条件期望的前身}
+\markboth{第 8 章\quad Radon--Nikodym 与密度}{第 8 章\quad Radon--Nikodym 与密度}
+
+两个测度之间什么时候存在一个“密度函数”，使一个测度是另一个测度按
+密度加权的结果？这一章给出绝对连续与 Radon--Nikodym 定理，解释 RN
+导数为什么是条件期望的前身。代价是：定理在一般测度上需要 $\sigma$-有限
+前提，去掉前提会出现没有密度的绝对连续测度。
+
+\section{测度的绝对连续}
+
+设 $\mu,\nu$ 为测度。称 $\nu$ 关于 $\mu$ \term{绝对连续}，记
+$\nu\ll\mu$，若
+
+\begin{equation}
+\mu(A)=0\ \Longrightarrow\ \nu(A)=0.
+\end{equation}
+
+口径：$\mu$ 视为零的集合，$\nu$ 也必须视为零。记号方向不要读反：
+$\nu\ll\mu$ 是 $\nu$ 跟着 $\mu$ 走。
+
+\section{Radon--Nikodym 定理}
+
+\term{Radon--Nikodym 定理}：设 $\mu$ 为 $\sigma$-有限测度，$\nu$ 为
+$\sigma$-有限符号测度且 $\nu\ll\mu$，则存在 $\mu$-a.e. 唯一的可测
+函数 $f$，使
+
+\begin{equation}
+\nu(A)=\int_A f\,d\mu,\qquad A\in\mathcal F.
+\end{equation}
+
+$f$ 称\term{Radon--Nikodym 导数}，记 $d\nu/d\mu=f$。普通密度
+$p(x)$ 就是 RN 导数：概率质量按 $p\,d\mu$ 分布。
+
+\section{密度函数与条件期望雏形}
+
+固定可测子集 $B$，定义 $\nu_B(A)=\nu(A\cap B)$；RN 导数在子集合上的
+限制、以及对子 $\sigma$-代数取平均的做法，正是\term{条件期望}
+$\mathbb E[f\mid\mathcal G]$ 的测度论原型：在子信息结构上把密度抹平
+成可测代表。
+
+\begin{equation}
+\mathbb E[f\mid\mathcal G]\ \text{满足}\ \int_B\mathbb E[f\mid\mathcal G]\,d\mu
+=\int_B f\,d\mu,\quad B\in\mathcal G.
+\end{equation}
+
+本书不在此展开条件期望的全套性质；分布与贝叶斯口径归《概率》处理。
+
+\begin{keypoint}
+\kp{一句话}$\nu\ll\mu$ 说零测集口径一致；RN 定理在 $\sigma$-有限下保证
+密度 $d\nu/d\mu$ 存在且 a.e. 唯一。\textbf{密度在子 $\sigma$-代数上的
+平均就是条件期望的原型。}
+\end{keypoint}
+
+\section{算例：RN 导数的计算}
+
+设 $\mu$ 为 $[0,1]$ 上 Lebesgue 测度，$\nu(A)=\int_A 2x\,d\mu$，则
+$d\nu/d\mu=2x$。验证：对任意区间 $[a,b]$，
+
+\begin{equation}
+\nu([a,b])=\int_a^b 2x\,dx=b^2-a^2,
+\end{equation}
+
+与按密度 $2x$ 加权一致。若 $\nu$ 是均匀概率测度、$\mu$ 是 Lebesgue
+测度，密度恒为 $1$。
+
+\section{\texorpdfstring{深入：$\sigma$-有限条件的边界}{深入：σ-有限条件的边界}}
+
+去掉 $\sigma$-有限前提，存在 $\nu\ll\mu$ 却没有 RN 导数的例子：取
+$\mu$ 为 $\mathbb N$ 上计数测度（$\sigma$-有限），反例通常在非
+$\sigma$-有限空间构造，如 $[0,1]$ 配计数测度 $\mu$、Lebesgue 测度
+$\nu$：$\mu$ 零测集只有空集，故 $\nu\ll\mu$ 平凡成立，但不存在函数
+$f$ 使 $\nu(A)=\int_A f\,d\mu$（计数测度积分是求和，无法表示连续质量）。
+
+\textbf{另一条边界}：绝对连续是测度之间的关系，与“函数连续”不是
+一回事；$d\nu/d\mu$ 作为函数也不必连续。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“$\nu\ll\mu$ 就是 $\nu$ 比 $\mu$ 小”。}它只约束
+零测集口径，不比较整体大小；$\nu$ 可以在 $\mu$ 非零的集合上取值很大。
+
+\noindent\textbf{二、“密度函数一定连续”。}RN 导数只要求可测，可测
+函数可以处处不连续（对照第 5 章 Dirichlet 函数）。
+
+\noindent\textbf{三、“RN 导数处处唯一”。}唯一性是 a.e. 意义上的；
+在零测集上导数可以任意改值。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出 $\nu\ll\mu$ 的定义。
+        提示：$\mu(A)=0\Rightarrow\nu(A)=0$。
+  \item RN 定理结论的积分等式怎么写？
+        提示：$\nu(A)=\int_A(d\nu/d\mu)\,d\mu$。
+  \item RN 导数在什么意义下唯一？
+        提示：$\mu$-a.e. 唯一，零测集上可改。
+  \item 定理的空间前提是什么？
+        提示：$\mu,\nu$ 为 $\sigma$-有限测度。
+  \item $\nu(A)=\int_A 2x\,d\mu$，$d\nu/d\mu$ 是多少？
+        提示：$2x$。
+\end{enumerate}
+
+\needspace{15\baselineskip}

@@ -1,0 +1,317 @@
+\chapter{深度学习工程基础：张量、广播、自动微分}
+\markboth{第 7 章\quad 深度学习工程基础}{第 7 章\quad 深度学习工程基础}
+
+这一章不是教 PyTorch，是讲清楚\textbf{公式里的符号怎么变成代码里的张量}。
+主手册附录 G 有 90 行实现，读它需要这一章的七成内容。
+
+\section{张量与形状}
+
+\subsection{形状约定}
+
+本书统一用
+
+\begin{equation}
+(\text{batch},\ \text{seq},\ \text{dim})=(B,\ T,\ d)
+\end{equation}
+
+所以一个 batch 的隐藏状态是 $X\in\R^{B\times T\times d}$。
+注意力里还要加一个“头”维：$Q\in\R^{B\times h\times T\times d_k}$。
+
+\begin{keypoint}
+\kp{形状是最有用的调试工具}代码跑不通时，先打印形状。
+九成的错误是某一维没对上：忘了 $\text{transpose}$、忘了 $\text{unsqueeze}$、
+或者把 $(T,d)$ 当成了 $(d,T)$。
+\end{keypoint}
+
+\subsection{一次注意力的完整形状}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{注意力的形状流转}
+\label{tab:attn-shape}
+\begin{tabular}{@{}p{4.94cm}p{4.54cm}p{5.93cm}@{}}
+\toprule
+\theadrow
+\textbf{量} & \textbf{形状} & \textbf{说明}\\
+\midrule
+$X$ & $(B,T,d)$ & 输入\\
+$Q=W_QX$ & $(B,T,d)$ & 先投影\\
+reshape & $(B,T,h,d_k)$ & 拆头\\
+transpose & $(B,h,T,d_k)$ & 头维提到前面\\
+$QK^{\top}$ & $(B,h,T,T)$ & 打分矩阵\\
+$\softmax(\cdot)V$ & $(B,h,T,d_k)$ & 每头输出\\
+merge & $(B,T,d)$ & 拼回头\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{广播规则}
+
+\subsection{规则}
+
+两个张量相加（或相乘）时，从\textbf{最后一维}开始对齐：
+
+\begin{enumerate}
+  \item 维度相等：直接对应；
+  \item 其中一个是 1：沿该维复制；
+  \item 都不满足：报错。
+\end{enumerate}
+
+\subsection{例子}
+
+\begin{lstlisting}[style=py]
+a = torch.randn(4, 1, 8)   # (B, 1, d)
+b = torch.randn(4, 5, 8)   # (B, T, d)
+c = a + b                  # -> (4, 5, 8)，a 沿 T 维复制 5 份
+
+d = torch.randn(4, 5, 1)   # (B, T, 1)
+e = b * d                  # -> (4, 5, 8)，d 沿最后一维复制 8 份
+\end{lstlisting}
+
+\subsection{最常见的坑}
+
+\begin{itemize}
+  \item $(B,T)$ 与 $(B,T)$ 相加是逐元素；$(B,T)$ 与 $(T,B)$ 相加会广播成 $(B,T)$ 或 $(B,T)$，不报错但结果全错。
+        \textbf{形状能广播，不代表语义对。}
+  \item $(T,1)$ 与 $(1,T)$ 相乘得到 $(T,T)$，这是个外积，不是逐元素乘。
+        主手册第 6 章的 $v_tk_t^{\top}$ 就是外积，靠的就是这一条。
+\end{itemize}
+
+\section{自动微分}
+
+\subsection{两种模式}
+
+\begin{itemize}
+  \item \textbf{前向模式}：输入动一点，跟着算到输出。适合“输入少、输出多”。
+  \item \textbf{反向模式}：输出动一点，反着算回每个输入。适合“输入多、输出少”。
+\end{itemize}
+
+神经网络的输出永远是一个标量（损失），输入是百万个参数。
+所以永远是反向模式。\textbf{这就是“反向传播”这个名字的由来，它不是什么独立的算法，
+只是自动微分的反向模式应用在链式法则上。}
+
+\subsection{计算图}
+
+每次运算都在图上记一笔：
+
+\begin{lstlisting}[style=py]
+x = torch.randn(3, requires_grad=True)   # 叶子
+y = x * 2                                 # 节点：mul
+z = y.sum()                               # 节点：sum
+z.backward()                              # 反向走一遍
+print(x.grad)                             # dz/dx = [2, 2, 2]
+\end{lstlisting}
+
+反向时每一步只需要\textbf{当前节点的局部导数}，所以
+
+\begin{equation}
+\frac{\partial z}{\partial x}
+=\frac{\partial z}{\partial y}\cdot\frac{\partial y}{\partial x}
+\end{equation}
+
+这正是第 3 章的链式法则，只是由框架自动完成。
+
+\subsection{梯度是累加的}
+
+\begin{lstlisting}[style=py]
+for step in range(2):
+    loss = model(x).sum()
+    loss.backward()
+    # x.grad 会累加！第二步之后是第一步的两倍
+    opt.zero_grad()      # 所以每步开头要清零
+\end{lstlisting}
+
+这条坑过所有人。\textbf{忘清零 = 梯度累积 = 学习率偷偷变大。}
+
+\section{一个最小的训练循环}
+
+\begin{lstlisting}[style=py]
+model = Model().cuda()
+opt = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.1)
+sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=10000)
+
+for step, batch in enumerate(loader):
+    x, y = batch                       # x: (B, T) token ids, y: 同形状
+    logits = model(x)                  # (B, T, V)
+    loss = F.cross_entropy(
+        logits.view(-1, logits.size(-1)),   # (B*T, V)
+        y.view(-1)                          # (B*T,)
+    )
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+    opt.step()
+    opt.zero_grad()
+    sched.step()
+\end{lstlisting}
+
+五个要点，对应前几章的概念：
+
+\begin{enumerate}
+  \item \texttt{view(-1)} 把 $(B,T,V)$ 摊平成 $(B\cdot T,V)$，因为交叉熵要求“每行一个分布”；
+  \item \texttt{backward()} 就是第 3 章的链式法则；
+  \item \texttt{clip\_grad\_norm\_} 是防梯度爆炸（第 5 章 $|1-\eta\lambda|>1$ 那种情况）；
+  \item \texttt{opt.step()} 用第 5 章的 Adam 更新式；
+  \item \texttt{zero\_grad()} 在 \texttt{step()} 之后也可以，但必须在下一次 \texttt{backward()} 之前。
+\end{enumerate}
+
+\section{嵌入与分类头：参数的账}
+
+\subsection{嵌入}
+
+\begin{equation}
+E\in\R^{V\times d}
+\end{equation}
+
+$V$ 是词表大小，$d$ 是模型宽度。查表就是取一行：$x_i=E_{x_i,:}$。
+
+以 $V=32000$、$d=4096$ 计，嵌入是 $1.31$ 亿参数；
+以 $V=128256$（Llama 3）计，是 $5.25$ 亿。
+\textbf{词表每翻一倍，嵌入参数就翻一倍}，这就是为什么大模型要纠结词表大小。
+
+\subsection{分类头}
+
+\begin{equation}
+p=\softmax(E_{\text{out}}\,h)
+\end{equation}
+
+$E_{\text{out}}\in\R^{V\times d}$ 是另一个 $V\times d$ 矩阵。
+\textbf{权重绑定}（weight tying）让 $E_{\text{out}}=E$，省掉一半参数——
+主手册附录 G 的 \texttt{head.weight = emb.weight} 就是这个。
+
+\subsection{这笔账为什么重要}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{7B 模型的参数去向（$d=4096$、32 层、$V=32000$）}
+\label{tab:param}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+\textbf{部件} & \textbf{每层} & \textbf{合计} & \textbf{占比}\\
+\midrule
+注意力（$4d^2$） & 67.1M & 2.15B & 32\%\\
+FFN（SwiGLU，$3d\cdot d_{ff}$） & 135.3M & 4.33B & 64\%\\
+词嵌入（$Vd$，与输出共享） & -- & 0.13B & 2\%\\
+\midrule
+总计 & -- & 6.6B & 100\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{三分之二的参数在 FFN 里。}这条账决定了后来所有“压缩”的方向：
+MoE 只动 FFN，不动注意力，因为动注意力动的是那 32\%。
+
+\section{token 化与词表}
+
+\subsection{为什么要 token 化}
+
+模型不能直接吃字符串。要先切成离散单元，再映射成整数 ID。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三种 token 化方式}
+\label{tab:tokenize}
+\begin{tabular}{@{}p{3.2cm}p{4.6cm}p{7.2cm}@{}}
+\toprule
+\theadrow
+\textbf{方式} & \textbf{粒度} & \textbf{后果}\\
+\midrule
+字符级 & 每个字符一个 token & 词表极小，但序列极长，注意力 $O(n^2)$ 吃不消\\
+词级 & 每个词一个 token & 词表巨大（几十万），且无法处理新词\\
+子词（BPE） & 高频词保留，低频词拆 & 折中：词表 3--12 万，序列长度可控\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{对架构的直接影响}
+
+\begin{itemize}
+  \item \textbf{词表大小决定嵌入层的参数量}，进而影响并行切分（词表必须能被卡数整除）；
+  \item \textbf{token 化效率决定序列长度}：同样一段中文，
+        有的分词器 1 字 1 token，有的 1.5 字 1 token，后者等效于上下文窗口大 50\%；
+  \item \textbf{数字怎么切}影响算术能力：把“1234”切成“1/2/3/4”还是“1234”，
+        模型学到的数值表示完全不同。
+\end{itemize}
+
+\section{六个常见坑}
+
+\begin{enumerate}
+  \item \textbf{忘记 mask 掉 padding}。补齐位置参与注意力，会把输出拉向无意义的位置。
+        主手册第 2 章那张“三种掩码”图里，赭色那两列就是这件事。
+  \item \textbf{训练和推理的 dropout 不一致}。\texttt{model.eval()} 忘了调，结果随机。
+  \item \textbf{归一化的维度搞错}。LayerNorm 是对最后一维（特征维）归一化，不是对序列维。
+  \item \textbf{softmax 的数值溢出}。忘了减最大值，长序列时直接 NaN。
+  \item \textbf{梯度累积时没除以步数}。等效学习率翻了几倍。
+  \item \textbf{混合精度下 loss 变成 NaN}。通常是学习率太大或忘了 grad clip。
+\end{enumerate}
+
+\section{激活值、重算与显存的那笔账}
+
+训练一个模型的显存由四块组成：参数、梯度、优化器状态、\textbf{激活值}。
+前三块随参数量线性增长、与 batch 无关；第四块随 batch 与序列长度增长，而且\textbf{每层都要留}。
+本节算清第四块，再说“用计算换显存”到底换掉了多少。
+
+\subsection{激活值有多大}
+
+反向传播要用前向的中间结果，所以每层的输入、注意力的 $Q/K/V$、FFN 的中间激活都得存着。
+按元素数估：
+
+\begin{equation}
+M_{\text{act}}\approx L\cdot s\cdot b\cdot h\cdot c\cdot \text{bytes},
+\end{equation}
+
+其中 $L$ 为层数、$s$ 为序列长度、$b$ 为 batch、$h$ 为隐藏维度，
+$c$ 是“每层每 token 存几个 $h$ 大小的张量”的经验系数，LLaMA 类结构约 $18$（含 $Q/K/V$、
+注意力输出、两次归一化输入、FFN 的 4 倍中间层与门控）。
+
+代入 $L=32$、$s=2048$、$b=4$、$h=4096$、bf16（2 字节）：
+
+\begin{equation}
+M_{\text{act}}\approx 32\times2048\times4\times4096\times18\times2\ \text{B}\approx 36.0\ \text{GiB}
+\end{equation}
+
+平均每层 $1.12$\,GiB。这个数字远超 7B 模型本身的权重（约 $14$\,GB），
+\textbf{激活值才是长序列训练的第一大开销}。
+
+\subsection{重算：拿一次前向换掉一层激活}
+
+做法：前向时只保留每层的\textbf{输入}（大小 $s\cdot b\cdot h$，比整层激活小一个数量级），
+反向到该层时重新跑一次前向算出中间量，用完即弃。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三种策略的账（同上配置）}
+\label{tab:ckpt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+策略 & 激活显存 & 额外前向 & 总计算量 \\
+\midrule
+全部保留 & $36.0$\,GiB & 无 & $1.0\times$ \\
+逐层重算 & $2.0$\,GiB & 每层一次 & $\approx1.33\times$ \\
+$\sqrt{L}$ 分段重算 & $2.4$\,GiB & 段内重算 & $\approx1.33\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+“逐层重算”的额外开销为什么是 $1/3$ 而不是 $1$：一次训练步的前向 $\approx F$、反向 $\approx 2F$，
+重算给每层补一次 $F$，总量从 $3F$ 变 $4F$，正好 $+33\%$。
+
+$\sqrt{L}$ 分段的思路：把 $L$ 层切成 $\sqrt L$ 段，只存每段入口，段内再逐层重算。
+显存从 $O(L)$ 降到 $O(\sqrt L)$，代价仍是常数倍。$L=32$ 时 $\sqrt L\approx6$ 段——
+这也是很多框架默认的 checkpoint 间隔取 4--8 的原因。
+
+\begin{keypoint}
+\kp{三件事不要混}梯度 checkpointing 只省\textbf{激活}；
+ZeRO/FSDP 省的是\textbf{参数、梯度、优化器状态}；offload 是把它们挪到 CPU 内存。
+三者可以叠加，但各自解决的是不同的一块。看到“显存不够”先问：是权重占满了，还是激活占满了？
+——前者加卡或分片，后者减 batch、切序列、开重算。
+\end{keypoint}
+
+\begin{warnbox}
+\kp{重算的隐藏代价}重算的那次前向要在反向过程中插入执行，会打乱算子融合与流水线排布，
+实测吞吐下降常高于理论 $33\%$（常见 $40\%$--$50\%$）。
+另外 dropout、随机深度这类随机操作在重算时必须复现同一份随机数，否则前向与反向对不上——
+这是“重算后 loss 抖动”的经典原因。
+\end{warnbox}
+

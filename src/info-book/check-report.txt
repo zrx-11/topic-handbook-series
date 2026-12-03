@@ -1,0 +1,58 @@
+[log] error=0 overfull=0 underfull=3
+[pdf] pages=88 bookmarks=203
+[toc] 章级条目 32 个
+      p  9  第一章  信息与不确定性
+      p 12  第二章  信源编码
+      p 15  第三章  信道与容量
+      p 18  第四章  纠错码
+      p 21  第五章  调制与传输
+      p 24  第六章  网络与分组
+      p 27  第七章  加密与认证
+      p 30  第八章  信息与计算
+      p 33  第九章  信息的语义
+      p 36  附录 A  第二部章节反查表
+      p 38  附录 B  公式与定义速查卡
+      p 39  附录 C  二十五道自测
+      p 40  附录 D  术语表
+      p 42  第一章  1837：电报与莫尔斯码
+      p 45  第二章  1928：Hartley 的度量提议
+      p 48  第三章  1948：Shannon《通信的数学理论》
+      p 50  第四章  1950：Hamming 码与纠错工程
+      p 52  第五章  1963：Gallager 与 LDPC
+      p 55  第六章  1960s–70s：分组网络与 ARPANET
+      p 58  第七章  1980s：调制解调器、光盘与数字音频
+      p 61  第八章  1990s：互联网与 JPEG/MP3
+      p 64  第九章  2000s：无线 MIMO
+      p 67  第十章  2008–2016：极化码与 5G
+      p 70  第十一章  2020s：语义通信、率失真与表示学习
+      p 73  第十二章  2026：截点——生成内容与真伪度量困境
+      p 76  附录 E  论文与事件年表
+      p 78  附录 F  延伸阅读
+      p 79  附录 G  从零实现：六个小实验
+      p 81  附录 H  第二部术语表
+      p 82  附录 I  五道推导练习
+      p 83  附录 J  推导补遗：十五处
+      p 86  附录 K  推导补遗 II：十二处
+[sections] toc 中节号 96 个
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch10.tex sections=8 
+[OK  ] ch11.tex sections=8 
+[OK  ] ch12.tex sections=8 
+==> PASS

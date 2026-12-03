@@ -1,0 +1,109 @@
+\chapter{1940--1959：单纯形、最大流与最短路}
+\markboth{第 2 章\quad 1940--1959：单纯形、最大流与最短路}{第 2 章\quad 1940--1959：单纯形、最大流与最短路}
+
+二战后的十五年，算法从“数学家的技巧”变成“工程学科”：线性规划、网络流、最短路、
+编码，四套骨架都在这个时期定型，而且都活到了今天。
+
+\section{单纯形：第一个工业级算法}
+
+Dantzig 1947 年为空军做后勤规划，把约束写成线性不等式，用单纯形沿顶点走：
+
+\begin{equation}
+\min c^\top x\quad\text{s.t.}\ Ax=b,\ x\ge0 .
+\end{equation}
+
+每次换一个基，目标不增；有限步到顶点最优。它的实际速度极快（$O(mn)$ 量级的迭代），
+但最坏是指数——Klee--Minty（1972）构造了走遍 $2^n$ 个顶点的反例。
+2001 年的平滑分析（Spielman--Teng）解释了“为什么实践中快”：扰动后的期望是多项式的。
+
+这一段历史是“最坏界与实测脱节”的第一个大案例，第二部第 12 章还会回来。
+
+\section{Ford--Fulkerson：增广路}
+
+最大流 = 最小割。从残量网络找一条增广路，沿路推流：
+
+\begin{equation}
+\text{每轮至少增 1 单位}\ \Rightarrow\ O(E\,|f|),
+\end{equation}
+
+是伪多项式（$|f|$ 是流量值，不是位数）。Edmonds--Karp（1972）每次选最短增广路，
+给出 $O(VE^2)$；Dinic（1970）用分层图做到 $O(V^2E)$。三个算法同一骨架，差别在“选哪条路”。
+
+\section{最短路与最小生成树}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{四个 1950 年代的骨架}
+\label{tab:1950s}
+\begin{tabular}{@{}p{3.2cm}p{2.8cm}p{4.0cm}p{3.8cm}@{}}
+\toprule
+\theadrow
+算法 & 年份 & 代价 & 关键条件 \\
+\midrule
+Dijkstra & 1959 & $O(E\log V)$（堆） & 非负权 \\
+Bellman--Ford & 1958 & $O(VE)$ & 允许负权，可判负环 \\
+Prim & 1957 & $O(E\log V)$ & 无向连通 \\
+Kruskal & 1956 & $O(E\log E)$ & 并查集 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dijkstra 的原始版本没有堆（$O(V^2)$），堆优化是 1970 年代之后的事。
+这提醒一件事：\textbf{算法的“复杂度”依赖数据结构，不只看思路}。
+
+\section{Huffman 编码}
+
+1952 年，Huffman 用优先队列合并最小频率的两个节点，得到最优前缀码。
+贪心正确性用交换论证：最优树里频率最小的两个节点一定在最深处，且可以互为兄弟。
+这是“课堂上的贪心证明”的原型。
+
+\begin{keypoint}
+\kp{这十五年的共同点}四个算法都建立在\textbf{一个可证明的结构}上：
+凸性（单纯形）、残量（最大流）、三角不等式（最短路）、前缀码（Huffman）。
+结构先于算法，算法只是把结构走一遍。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：Dijkstra 在 5 个顶点上}
+
+源点 $s$，边权：$(s,a,10)$、$(s,b,3)$、$(b,a,4)$、$(a,c,2)$、$(b,c,8)$、$(c,d,1)$。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{每次出堆后的松弛}
+\label{tab:dijkstra-trace}
+\begin{tabular}{@{}p{2.4cm}p{4.4cm}p{4.4cm}p{3.4cm}@{}}
+\toprule
+\theadrow
+出堆 & 松弛 & 当前距离 & 堆内 \\
+\midrule
+$s$ & $a=10$，$b=3$ & $d_s=0$ & $(3,b),(10,a)$ \\
+$b$ & $a=7$，$c=11$ & $d_b=3$ & $(7,a),(10,a),(11,c)$ \\
+$a$ & $c=9$ & $d_a=7$ & $(9,c),(10,a),(11,c)$ \\
+$c$ & $d=10$ & $d_c=9$ & $(10,d),(11,c)$ \\
+$d$ & -- & $d_d=10$ & 空 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+两处细节：旧条目 $(10,a)$ 仍在堆里，弹出时被 \texttt{d != dist[u]} 跳过；
+$c$ 被松弛两次（11 与 9），堆里同时有两条。\textbf{堆的条目数可以到 $O(E)$}，
+不是 $O(V)$——这是“懒惰删除”的代价。
+
+
+\needspace{15\baselineskip}
+\section{深入：单纯形的枢轴规则}
+
+每次换基要选一个“进基变量”和“出基变量”。规则不同，行为差很多：
+
+\begin{itemize}
+  \item \textbf{Dantzig 规则}（选检验数最负）：实际最快，但可能循环（退化顶点）；
+  \item \textbf{Bland 规则}（选下标最小）：保证不循环，但慢；
+  \item \textbf{最陡边}：折中，工程常用。
+\end{itemize}
+
+1972 年 Klee--Minty 的反例让 Dantzig 规则走遍 $2^n$ 个顶点；
+Bland 规则（1977）用字典序保证有限终止。\textbf{“防循环”与“快”在单纯形里是对立的}——
+这是“理论保证”与“工程性能”第一次大规模冲突。
+

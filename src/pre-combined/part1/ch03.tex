@@ -1,0 +1,279 @@
+\chapter{微积分：梯度到底在说什么}
+\markboth{第 3 章\quad 微积分}{第 3 章\quad 微积分}
+
+这一章要解决一个具体的困难：主手册里出现 $\partial L/\partial W$ 时，
+读者常常知道“这是导数”，但不知道\textbf{它到底能拿来干什么}。
+答案是：它告诉你“每个参数往哪个方向动一点点，损失会降一点点”。全部的优化都建立在这一句上。
+
+\section{偏导与梯度}
+
+\subsection{偏导}
+
+$f(x_1,\dots,x_n)$ 对 $x_i$ 的偏导，是\textbf{把其他变量当常数}时对 $x_i$ 求导：
+
+\begin{equation}
+\frac{\partial f}{\partial x_i}=\lim_{\epsilon\to0}\frac{f(\dots,x_i+\epsilon,\dots)-f(\dots,x_i,\dots)}{\epsilon}
+\end{equation}
+
+\subsection{梯度}
+
+把所有偏导排成一个向量，就是梯度：
+
+\begin{equation}
+\nabla f=\left(\frac{\partial f}{\partial x_1},\dots,\frac{\partial f}{\partial x_n}\right)^{\top}\in\R^{n}
+\end{equation}
+
+注意三件事：
+
+\begin{enumerate}
+  \item 梯度\textbf{与输入同形状}。输入是向量，梯度就是向量；输入是矩阵，梯度就是矩阵。
+        这就是为什么 $\partial L/\partial W$ 和 $W$ 同形状——不是巧合，是定义。
+  \item 梯度指向\textbf{上升最快}的方向（下一节证明）。所以优化要\textbf{减}它。
+  \item 梯度只描述\textbf{局部}。走一步之后要重算。
+\end{enumerate}
+
+\section{为什么梯度是上升最快的方向}
+
+这是一条常被背诵但很少被证明的性质。证明只要三行。
+
+\subsection{推导}
+
+在 $x$ 处沿单位方向 $v$ 走一小步 $t$，一阶泰勒展开：
+
+\begin{equation}
+f(x+tv)=f(x)+t\,\nabla f^{\top}v+O(t^2)
+\end{equation}
+
+所以方向导数是
+
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}t}f(x+tv)\bigg|_{t=0}=\nabla f^{\top}v=\|\nabla f\|\,\|v\|\cos\theta
+\end{equation}
+
+其中 $\theta$ 是 $v$ 与 $\nabla f$ 的夹角。在 $\|v\|=1$ 的约束下，
+这个量在 $\cos\theta=1$（即 $v$ 与 $\nabla f$ 同向）时取最大，最大值是 $\|\nabla f\|$。
+
+\textbf{证毕。}
+
+\begin{keypoint}
+\kp{这条性质解释了什么}它解释了为什么所有一阶优化都是“减梯度”；
+也解释了为什么\textbf{梯度的尺度不重要、方向才重要}——
+把学习率乘大一点，等于把步长乘大一点，方向不变。
+这也是归一化能起作用的根本原因（第 9 章 9.3.4）。
+\end{keypoint}
+
+\section{链式法则}
+
+\subsection{标量情形}
+
+若 $y=f(x)$，$z=g(y)$，则
+
+\begin{equation}
+\frac{\mathrm{d}z}{\mathrm{d}x}=\frac{\mathrm{d}z}{\mathrm{d}y}\cdot\frac{\mathrm{d}y}{\mathrm{d}x}
+\end{equation}
+
+\subsection{向量情形}
+
+若 $y=f(x)$（$f:\R^{n}\to\R^{m}$），$z=g(y)$（$g:\R^{m}\to\R$），则
+
+\begin{equation}
+\frac{\partial z}{\partial x}=\underbrace{\frac{\partial z}{\partial y}}_{1\times m}\underbrace{\frac{\partial y}{\partial x}}_{m\times n}
+\end{equation}
+
+这就是上一章的雅可比乘法，只是左边是标量对向量的导数，形状是 $1\times n$。
+
+\subsection{为什么反向传播要“反向”}
+
+因为计算顺序是从输出往输入走的：先算 $\partial z/\partial y$，再乘上 $\partial y/\partial x$。
+每一步只需要\textbf{当前层}的局部雅可比，不需要知道前面的层。
+这就是反向模式自动微分（第 7 章 7.3）。
+
+\section{泰勒展开：一阶与二阶}
+
+\subsection{一阶}
+
+\begin{equation}
+f(x+\delta)=f(x)+\nabla f(x)^{\top}\delta+O(\|\delta\|^2)
+\end{equation}
+
+这是梯度下降的全部依据：\textbf{在小范围内，函数可以被它的切平面近似}。
+
+\subsection{二阶}
+
+\begin{equation}
+f(x+\delta)=f(x)+\nabla f(x)^{\top}\delta+\frac12\delta^{\top}H(x)\,\delta+O(\|\delta\|^3)
+\end{equation}
+
+其中 $H$ 是 \textbf{Hessian 矩阵}：
+
+\begin{equation}
+H_{ij}=\frac{\partial^2 f}{\partial x_i\partial x_j}
+\end{equation}
+
+它描述\textbf{曲率}。$H$ 正定（所有特征值为正）意味着局部是碗，有唯一极小点；
+有负特征值意味着局部是马鞍，那个方向上还能往下走。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Hessian 特征值与局部形状}
+\label{tab:hessian}
+\begin{tabular}{@{}p{4.0cm}p{4.2cm}p{7.0cm}@{}}
+\toprule
+\theadrow
+\textbf{特征值符号} & \textbf{局部形状} & \textbf{含义}\\
+\midrule
+全正 & 碗 & 极小点，收敛\\
+全负 & 倒扣的碗 & 极大点\\
+有正有负 & 马鞍 & \textbf{鞍点}，梯度接近 0 但不是极值\\
+有 0 & 平坦 & 方向不定，梯度法走得慢\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keypoint}
+\kp{鞍点才是深度学习的真实障碍}高维空间里，要求所有方向都往上凸（全负）几乎不可能，
+所以真正的极大值点极少；但“有的方向上、有的方向下”的鞍点极多。
+在鞍点处梯度接近 0，\textbf{看起来像收敛了，其实没有}。
+这也是为什么随机梯度（噪声）反而有帮助：它能把你从鞍点上踢出去。
+\end{keypoint}
+
+\section{为什么优化只用一阶}
+
+理论上二阶方法（牛顿法）收敛更快：
+
+\begin{equation}
+x_{t+1}=x_t-H^{-1}\nabla f
+\end{equation}
+
+它用 $H^{-1}$ 把每个方向按曲率缩放，陡的地方走小步、平的地方走大步。
+但代价是：
+
+\begin{itemize}
+  \item \textbf{存储}：$H$ 是 $n\times n$。$n=10^9$ 参数时需要 $10^{18}$ 个数，不可能。
+  \item \textbf{计算}：解 $H\delta=-\nabla f$ 每步都要 $O(n^3)$（或至少 $O(n^2)$）。
+\end{itemize}
+
+所以实践中的“二阶”都是\textbf{近似}的：Adam 用梯度的二阶矩估计当对角近似，
+把曲率信息压缩成每个参数一个标量。这是精度与成本的折中，不是真正的牛顿法。
+
+\section{拉格朗日乘子：带约束的极值}
+
+\subsection{问题形式}
+
+\begin{equation}
+\min_x f(x)\quad\text{s.t.}\quad g(x)=0
+\end{equation}
+
+做法：构造拉格朗日函数
+
+\begin{equation}
+\mathcal{L}(x,\lambda)=f(x)+\lambda^{\top}g(x)
+\end{equation}
+
+然后解 $\nabla_x\mathcal{L}=0$ 与 $\nabla_\lambda\mathcal{L}=0$（后者就是约束本身）。
+
+\subsection{为什么这样对}
+
+直觉是：在最优解处，$f$ 的梯度必须与约束面的法向\textbf{平行}——
+否则沿约束面还能继续下降。$\lambda$ 就是这个平行比例。
+
+\subsection{一个完整例子：delta 规则}
+
+主手册第 6 章说 delta 规则是“带约束的最小二乘解”。这里把那一步算完。
+
+问题是：找 $S$，使 $Sk=v$，同时离 $S_{t-1}$ 最近：
+
+\begin{equation}
+\min_S\ \frac12\|S-S_{t-1}\|_F^2\quad\text{s.t.}\quad Sk=v
+\end{equation}
+
+构造拉格朗日函数：
+
+\begin{equation}
+\mathcal{L}(S,\lambda)=\frac12\|S-S_{t-1}\|_F^2+\lambda^{\top}(Sk-v)
+\end{equation}
+
+对 $S$ 求导（用上一章的矩阵求导公式）：
+
+\begin{equation}
+\frac{\partial\mathcal{L}}{\partial S}=(S-S_{t-1})+\lambda k^{\top}=0
+\quad\Longrightarrow\quad
+S=S_{t-1}-\lambda k^{\top}
+\end{equation}
+
+代回约束 $Sk=v$：
+
+\begin{equation}
+S_{t-1}k-\lambda(k^{\top}k)=v
+\quad\Longrightarrow\quad
+\lambda=\frac{S_{t-1}k-v}{k^{\top}k}
+\end{equation}
+
+于是
+
+\begin{equation}
+\boxed{\;S_t=S_{t-1}+\frac{v-S_{t-1}k}{k^{\top}k}\,k^{\top}
+=S_{t-1}\Big(I-\frac{k k^{\top}}{k^{\top}k}\Big)+v\,\frac{k^{\top}}{k^{\top}k}\;}
+\end{equation}
+
+把 $\beta_t=\frac{1}{k^{\top}k}$ 代进去，就得到主手册第 6 章那个式子：
+
+\begin{equation}
+S_t=S_{t-1}\big(I-\beta_tk k^{\top}\big)+\beta_t\,v k^{\top}
+\end{equation}
+
+\begin{keypoint}
+\kp{这个推导的额外收获}它告诉你 $\beta_t$ 的\textbf{规范值是 $\frac{1}{\|k\|^2}$}，
+不是随便取的。实际模型把 $\beta_t$ 做成可学习的，是因为真实的键向量不是单位向量、
+且约束未必精确成立；但“步长应该在 $1/\|k\|^2$ 附近”这个尺度是对的。
+这就是“先擦后写”的严格来源：那个 $I-\beta kk^{\top}$ 就是把 $k$ 方向投影掉。
+\end{keypoint}
+
+
+\section{一次完整的链式：从 logits 到交叉熵}
+
+第 4 章会讲交叉熵的含义，这里先把它的\emph{导数}算完——因为这是全书唯一一个
+“手算一遍就能永久记住”的梯度。
+
+取三分类，logits $z=(z_1,z_2,z_3)$，$p=\softmax(z)$，真实类别是第 $y$ 类，
+损失 $L=-\ln p_y$。
+
+\textbf{第一步，把 $L$ 写成不需要先算 $p$ 的形式。}
+
+\begin{equation}
+L=-\ln\frac{e^{z_y}}{\sum_j e^{z_j}}
+=-z_y+\ln\sum_j e^{z_j}.
+\end{equation}
+
+\textbf{第二步，逐项求偏导。}对 $z_y$：
+
+\begin{equation}
+\frac{\partial L}{\partial z_y}=-1+\frac{e^{z_y}}{\sum_j e^{z_j}}=p_y-1 .
+\end{equation}
+
+对 $j\ne y$：
+
+\begin{equation}
+\frac{\partial L}{\partial z_j}=0+\frac{e^{z_j}}{\sum_k e^{z_k}}=p_j .
+\end{equation}
+
+合起来就是
+
+\begin{equation}
+\frac{\partial L}{\partial z}=p-y .
+\label{eq:P-ce-grad}
+\end{equation}
+
+\begin{keypoint}
+\kp{三条可以带走的性质}(1) 梯度分量在 $(-1,1)$ 内，\emph{与 logits 的大小无关}——
+模型很自信时梯度不会爆炸，很犹豫时也不会消失；
+(2) 三个分量之和恒为 0，即梯度与 $\mathbf{1}$ 方向正交——这正是 softmax 平移不变的微分版本；
+(3) 它只依赖“预测与标签的差”，所以实现上永远不需要显式构造 softmax 的雅可比矩阵。
+\end{keypoint}
+
+数值核对：$z=(2,1,0)$，则 $p=(0.665,0.245,0.090)$。设 $y=1$（第二类），
+则 $p-y=(0.665,-0.755,0.090)$，三项相加恰为 $0$，与性质 (2) 对得上。
+
+这个“手算一次”的价值在于：以后看到任何“梯度消失/爆炸”的说法，先问一句
+\emph{是哪一层}。交叉熵这一层永远不会，问题都在它前面。
+

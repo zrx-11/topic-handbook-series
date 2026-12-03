@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式与定义}\label{tab:cardS}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法 / 口径}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法 / 口径}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+整体行为 & 要素性质 + 联系结构 + 边界约束 \\
+偏差 & $e=u-Ky$，$u$ 参考量，$y$ 输出 \\
+前向增益 / 反馈系数 & $G$ 前向通道，$K$ 反馈系数，回路增益 $L=GK$ \\
+负反馈闭环增益 & $y=\dfrac{G}{1+GK}u$ \\
+正反馈闭环增益 & $y=\dfrac{G}{1-GK}u$，$GK\to1$ 发散 \\
+调节延迟 & 偏差出现到动作生效的时间 $\tau$ \\
+度 & $k_i=|\{v_j:(v_i,v_j)\in E\}|$ \\
+关系数上限 & $n(n-1)/2$ \\
+聚类系数 & 邻居之间彼此相连的比例 \\
+PID 调节量 & $u=K_p e+K_i\int e\,d\tau+K_d\dot e$ \\
+状态空间 & $\dot x=Ax+Bu,\ y=Cx$；反馈律 $u=-Kx$ \\
+串联可靠度 & $R_{\mathrm{ser}}=\prod_i R_i$ \\
+并联可靠度 & $R_{\mathrm{par}}=1-\prod_i(1-R_i)$ \\
+共因失效 & 多单元因同一原因同时失效，独立假设不成立 \\
+验证 / 确认 & 验证对规格，确认对需求 \\
+V 模型 & 左侧分解设计，右侧集成测试，逐层对齐 \\
+复杂度口径 & 要素数 / 关系数 / 状态多样性 / 描述长度 \\
+模型边界 & 范围、抽象、参数、校验四类口径 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 分解法成立的三个前提是什么？
+        \textbf{要点}：联系弱、接口清、拆开后局部行为不变。
+  \item 整体论反对的到底是什么？
+        \textbf{要点}：反对把分解当全部，不反对分解本身。
+  \item 负反馈与正反馈各把偏差往哪个方向推？
+        \textbf{要点}：负反馈拉回目标，正反馈放大偏差。
+  \item 稳定性由哪三个量共同决定？
+        \textbf{要点}：增益、延迟（相位）、扰动工况。
+  \item 弱涌现与强涌现的分界是什么？
+        \textbf{要点}：原则上能否由要素规则推出；强涌现缺可检验判据。
+  \item 自组织成立需要哪些条件？
+        \textbf{要点}：要素数量、局部耦合、流入流出、随机涨落。
+  \item 鲁棒性结论必须说明对哪类失效？
+        \textbf{要点}：随机失效还是蓄意攻击，二者不可互推。
+  \item 验证与确认的区别？
+        \textbf{要点}：验证对设计规格，确认对原始需求。
+  \item 必要复杂度与偶然复杂度的区别？
+        \textbf{要点}：问题本身要求的 vs 方案选择与历史包袱带来的。
+  \item 模型边界包含哪四类口径？
+        \textbf{要点}：范围、抽象、参数、校验。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 负反馈 $G=20$、$K=0.1$，闭环增益是多少？
+        \textbf{要点}：$GK=2$，$20/3\approx6.67$。
+  \item 三个 $R=0.98$ 单元串联，可靠度？
+        \textbf{要点}：$0.98^3\approx0.9412$。
+  \item 两个 $R=0.90$ 单元并联（独立），可靠度？
+        \textbf{要点}：$1-0.10^2=0.99$。
+  \item 两单元并联，共因概率 $c=0.02$，独立剩余不可用度 $0.05^2$，粗估可靠度？
+        \textbf{要点}：$1-0.05^2-0.02\approx0.9775$。
+  \item $n=50$ 个要素两两相连，关系数上限？
+        \textbf{要点}：$50\times49/2=1225$。
+  \item $n$ 从 20 翻倍到 40，沟通通道数扩大几倍？
+        \textbf{要点}：190 $\to$ 780，约 4.1 倍。
+  \item PID 中积分项的作用是什么？副作用？
+        \textbf{要点}：消静差；放大滞后、易超调。
+  \item 状态空间反馈律 $u=-Kx$ 中 $K$ 分配什么？
+        \textbf{要点}：按各状态分量分配调节力度。
+  \item 串联可靠度与最低单个 $R_i$ 的大小关系？
+        \textbf{要点}：串联可靠度低于最低的单个 $R_i$。
+  \item 排队模型中到达率按淡季样本估计，高峰段哪类结论不可信？
+        \textbf{要点}：低等待时间与容量结论。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 推导负反馈闭环增益 $G/(1+GK)$，并说明 $|GK|$ 增大时输出对参数变化的敏感性。
+        \textbf{要点}：由 $e=u-Ky$、$y=Ge$ 联立；增益越大越贴近参考，越敏感。
+  \item 推导并联可靠度公式，并说明独立失效假设在何处被打破。
+        \textbf{要点}：全部失效概率 $\prod(1-R_i)$；共因失效时不成立。
+  \item 推导关系数随 $n$ 的增长阶，并解释协调成本为何高于线性。
+        \textbf{要点}：$n(n-1)/2=O(n^2)$；沟通通道二次增长。
+  \item 说明 V 模型左右两支如何对齐：每条需求在右侧对应哪一层测试。
+        \textbf{要点}：需求--系统测试，子系统设计--集成测试，模块设计--模块测试。
+  \item 论证「仿真精度不等于可靠度」：区分计算精度的来源与校验的来源。
+        \textbf{要点}：精度来自数值计算，可靠来自与实测对照；假设未标定则精度无依据。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termS}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+系统 & system & 要素、联系与边界构成的整体 \\
+要素 & element & 系统中被考察的组成单元 \\
+边界 & boundary & 系统与环境的分界 \\
+还原论 & reductionism & 分解为局部分别研究的立场 \\
+整体论 & holism & 整体行为不能由要素性质直接推出 \\
+层次 & level / hierarchy & 按组织层级划分的描述位阶 \\
+反馈 & feedback & 输出传回输入端影响后续行为 \\
+负反馈 & negative feedback & 把偏差拉回目标的回路 \\
+正反馈 & positive feedback & 放大偏差的回路 \\
+增益 & gain & 通道对信号的放大倍数 \\
+延迟 & delay & 动作晚于偏差出现的时间 \\
+涌现 & emergence & 整体有而单个要素没有的行为 \\
+自组织 & self-organization & 无外部全局指令下局部互动形成有序 \\
+对称性破缺 & symmetry breaking & 各向等价状态选定方向或位置 \\
+拓扑 & topology & 节点与边构成的连接结构 \\
+度分布 & degree distribution & 全网度数为 $k$ 的节点占比 \\
+聚类系数 & clustering coefficient & 邻居彼此相连的比例 \\
+鲁棒性 & robustness & 失效下保持功能的能力 \\
+闭环控制 & closed-loop control & 按输出偏差调节的控制方式 \\
+冗余 & redundancy & 为容忍失效设置的备用单元 \\
+\end{longtable}}

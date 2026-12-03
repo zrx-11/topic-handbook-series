@@ -1,0 +1,242 @@
+\chapter{记号：怎么把公式读成话}
+\markboth{第 1 章\quad 记号：怎么把公式读成话}{第 1 章\quad 记号：怎么把公式读成话}
+
+大多数人卡在公式上，不是因为数学不够，是因为\textbf{不知道这些符号是干什么用的}。
+公式是一种压缩过的自然语言，读它的顺序和读句子不一样：
+先看形状，再看符号，最后才看细节。
+
+\section{先看形状，再看符号}
+
+拿到一个式子，第一件事不是逐符号念，而是回答三个问题：
+
+\begin{enumerate}
+  \item \textbf{等号两边各是什么类型}？标量、向量，还是矩阵？
+  \item \textbf{谁在变，谁是常数}？哪些下标是求和变量，哪些是固定参数？
+  \item \textbf{这个式子在什么尺度上成立}？精确等式、近似、还是渐近？
+\end{enumerate}
+
+以主手册第 2 章那个式子为例：
+
+\begin{equation}
+\mathrm{Attn}(Q,K,V)=\softmax\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V
+\label{eq:attn}
+\end{equation}
+
+先看形状：$Q\in\R^{n\times d_k}$，$K\in\R^{m\times d_k}$，$V\in\R^{m\times d_v}$。
+$QK^{\top}$ 是 $n\times d_k$ 乘 $d_k\times m$，得 $n\times m$——这是\textbf{一个矩阵}，每行是一个查询对所有键的打分。
+除以标量 $\sqrt{d_k}$ 不改变形状。softmax 按行作用，仍是 $n\times m$。
+再乘 $V$（$m\times d_v$），得 $n\times d_v$——每个查询一个输出向量。
+
+\textbf{形状走通了，这个式子的结构就懂了一半。}剩下的只是弄清每个符号代表什么。
+
+\section{五类基本记号}
+
+\subsection{上下标与求和}
+
+求和号是最容易被跳过的符号，但它决定了“这一堆数最后怎么变成一个数”。
+下面四条规则覆盖了本书里出现的全部写法。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{求和与连乘}
+\label{tab:sum}
+\begin{tabular}{@{}p{2.12cm}p{5.20cm}p{8.09cm}@{}}
+\toprule
+\theadrow
+\textbf{写法} & \textbf{读法} & \textbf{例}\\
+\midrule
+$\sum_{i=1}^{n}x_i$ & 对 $i$ 从 1 到 $n$ 求和 & $x_1+x_2+\cdots+x_n$\\
+$\sum_{i\neq j}$ & 对所有不等于 $j$ 的 $i$ 求和 & 常见于“排除自己”\\
+$\prod_{i=1}^{n}a_i$ & 连乘 & $a_1a_2\cdots a_n$\\
+$\sum_{i,j}$ & 双重求和 & 先对 $j$ 求完再对 $i$ 求\\
+$x_{t}$ & 第 $t$ 个时间步的量 & 下标是\textbf{编号}，不是乘法\\
+$W_{:,j}$ & 矩阵的第 $j$ 列 & 冒号表示“全部”\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keypoint}
+\kp{最重要的一条}求和号里的变量叫\textbf{哑变量}（dummy index），它在求和结束后就消失了。
+所以 $\sum_i x_i$ 和 $\sum_j x_j$ 是同一个东西，可以随便换字母。
+反过来，\textbf{不在求和号里的下标叫自由指标}，它必须在等号两边同时出现。
+看到 $i$ 只出现在一边、另一边却是 $j$，通常是印错了，或者你漏了一个求和号。
+\end{keypoint}
+
+\subsection{关系符与量词}
+
+关系符回答的是“谁跟谁是什么关系”。$\ll$ 与 $\gg$ 尤其值得注意：
+它们表示量级差异，不是精确大小，读到时要自动换算成“差了几十倍”。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{常见关系符}
+\label{tab:rel}
+\begin{tabular}{@{}p{2.31cm}p{5.01cm}p{8.09cm}@{}}
+\toprule
+\theadrow
+\textbf{符号} & \textbf{含义} & \textbf{在本书里怎么用}\\
+\midrule
+$\in$ & 属于 & $x\in\R^{d}$：$x$ 是 $d$ 维实向量\\
+$\forall$ / $\exists$ & 对所有 / 存在 & 定理陈述用，正文少见\\
+$\le$ / $\ge$ & 小于等于 / 大于等于 & 不等式推导\\
+$\ll$ & 远小于 & $d_c\ll hd$：压缩比很大\\
+$\gg$ & 远大于 & $n\gg d$：长序列\\
+$\approx$ & 约等于 & 近似、渐近\\
+$\propto$ & 正比于 & $L\propto t^{-\alpha}$：差一个常数倍\\
+$\sim$ & 服从分布 & $x\sim\mathcal{N}(0,1)$\\
+$\to$ & 趋于 / 映射到 & $\beta\to\infty$；$f:x\to y$\\
+$\Rightarrow$ & 蕴含 & 由前者推出后者\\
+$\iff$ & 等价 & 互相推出\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{算子}
+
+算子是“对一个数做一个动作”的缩写。$\arg\max$ 与 $\max$ 的区别最容易出事，
+前者给下标、后者给数值，写错会让整句话的意思反过来。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{算子记号}
+\label{tab:op}
+\begin{tabular}{@{}p{2.89cm}p{6.16cm}p{6.36cm}@{}}
+\toprule
+\theadrow
+\textbf{符号} & \textbf{含义} & \textbf{例}\\
+\midrule
+$\arg\max_i f(i)$ & 使 $f$ 取最大的那个 $i$ & $\arg\max$ 返回\textbf{下标}，不是最大值\\
+$\arg\min$ & 同上，取最小 & 优化问题的解\\
+$\max_i f(i)$ & 最大值本身 & 与 $\arg\max$ 区别开\\
+$\log$ & 自然对数（本书统一） & 底数为 $e$\\
+$\exp(x)$ & $e^{x}$ & softmax 里常用\\
+$\|\cdot\|$ & 范数 & $\|x\|_2$ 欧氏长度\\
+$|\cdot|$ & 绝对值 / 行列式 & 看上下文\\
+$\odot$ & 逐元素相乘 & $\alpha\odot S$：对应位置相乘\\
+$\top$ & 转置 & $W^{\top}$\\
+$\mathbb{E}[\cdot]$ & 期望 & $\mathbb{E}[x]$\\
+$\mathrm{Var}[\cdot]$ & 方差 & $\mathrm{Var}(x)$\\
+$\mathbf{1}$ & 全 1 向量 & $\mathbf{1}\mathbf{1}^{\top}$ 是全 1 矩阵\\
+$I$ & 单位矩阵 & $I_{ij}=\delta_{ij}$\\
+$\delta_{ij}$ & 克罗内克 $\delta$ & $i=j$ 时为 1，否则 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{希腊字母}
+
+希腊字母本身没有含义，含义是这本书赋予的。同一个 $\alpha$ 在第 4 章是幂律指数、
+在第 6 章是门控系数，所以读的时候要看它出现在哪个公式里。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{本书用到的希腊字母}
+\label{tab:greek}
+\begin{tabular}{@{}p{1.93cm}p{4.24cm}p{9.24cm}@{}}
+\toprule
+\theadrow
+\textbf{字母} & \textbf{读音} & \textbf{在本书里的角色}\\
+\midrule
+$\alpha$ & alpha & 幂律指数、门控衰减系数、学习率（有时）\\
+$\beta$ & beta & 温度、delta 规则步长、Adam 动量系数\\
+$\gamma$ & gamma & 缩放系数、折扣因子\\
+$\delta$ & delta & 克罗内克 $\delta$、微小扰动\\
+$\epsilon$ & epsilon & 误差上限、数值稳定项（$10^{-6}$）\\
+$\eta$ & eta & 学习率\\
+$\theta$ & theta & 参数（本书少用，多用 $W$）\\
+$\lambda$ & lambda & 特征值、正则系数、波长\\
+$\mu$ & mu & 均值\\
+$\rho$ & rho & 谱半径、特征值密度\\
+$\sigma$ & sigma & 标准差、激活函数（sigmoid）、奇异值\\
+$\Phi$ & phi & 核函数、激活（GELU）\\
+$\omega$ & omega & 角频率（RoPE）\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{逐词读一遍注意力公式}
+
+回到式 \eqref{eq:attn}。把它拆成一句中文：
+
+\begin{quote}
+对每个查询 $q_i$，先算它与每个键 $k_j$ 的内积（相似度），除以 $\sqrt{d_k}$ 控制数值范围，
+再做 softmax 得到一组和为 1 的权重，最后用这组权重把所有值 $v_j$ 加权平均，得到输出。
+\end{quote}
+
+对应到符号：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{注意力公式的逐词对照}
+\label{tab:attn-read}
+\begin{tabular}{@{}p{4.24cm}p{4.43cm}p{6.74cm}@{}}
+\toprule
+\theadrow
+\textbf{符号片段} & \textbf{读作} & \textbf{含义}\\
+\midrule
+$QK^{\top}$ & $Q$ 乘 $K$ 转置 & 第 $i$ 行第 $j$ 列 $=q_i^{\top}k_j$，即相似度矩阵\\
+$/\sqrt{d_k}$ & 除以根号 $d_k$ & 把 logits 的方差归一到 1（主手册 9.4.1）\\
+$\softmax(\cdot)$ & 对每行做 softmax & 把打分变成和为 1 的权重\\
+$\cdot\,V$ & 再乘 $V$ & 按权重把值加权求和\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{最容易误读的六处}
+
+\subsection{把下标当成乘法}
+
+$x_t$ 是“第 $t$ 个 $x$”，不是 $x$ 乘 $t$。
+$h_{t-1}$ 是“上一时刻的状态”，不是 $h$ 乘 $(t-1)$。
+
+\subsection{把哑变量当自由变量}
+
+$\sum_{i=1}^{n}(x_i-y)^2$ 里，$i$ 是哑变量，$y$ 是自由变量。
+对 $y$ 求导时，求和号里的每一项都要对 $y$ 求导，结果是 $-2\sum_i(x_i-y)$。
+这里 $i$ 消失了，$y$ 留下了——形状上从“一堆数”变成“一个数”。
+
+\subsection{把 $\odot$ 当成矩阵乘}
+
+$\alpha\odot S$ 是\textbf{逐元素}相乘，要求两者同形状。
+$\alpha S$ 是矩阵乘，要求列数等于行数。
+主手册第 6 章的 $S_t=\alpha_t\odot S_{t-1}$ 是前者：$\alpha_t$ 是一个向量，
+按位置缩放状态矩阵的每一行（或每一列），不是矩阵乘。
+
+\subsection{把 argmax 与 max 混用}
+
+$\max_i q^{\top}k_i$ 返回一个\textbf{数值}；$\arg\max_i q^{\top}k_i$ 返回一个\textbf{下标}。
+主手册第 9 章那句“$\beta\to\infty$ 时注意力收敛到 $v_{i^*}$，其中 $i^*=\arg\max$”，
+说的是下标。
+
+\subsection{把 $\approx$ 当成 $=$}
+
+主手册里 $C\approx 6ND$ 是\textbf{量级估计}，不是恒等式。
+它的意思是“系数在 1 附近、不是 1000 倍”，用来判断“这笔账划不划算”，
+不能拿来做精确预算。
+
+\subsection{把 $\propto$ 的常数丢掉}
+
+$L\propto t^{-\alpha}$ 的意思是“存在常数 $c$ 使 $L=c\,t^{-\alpha}$”。
+画双对数图时它是直线，斜率是 $-\alpha$；这个斜率可以测，常数 $c$ 不能。
+所以主手册第 9 章能告诉你“指数是 $1-\alpha$”，不能告诉你“具体是多少”。
+
+\section{读式的三条习惯}
+
+\subsection{习惯一：先算形状}
+
+任何一个矩阵式子，先把每个量的维度标在旁边，走一遍形状。
+形状走不通，说明你抄错了；形状走通了，式子的结构就清楚了。
+主手册第 2 章的形状表（表 2.1）就是这么来的。
+
+\subsection{习惯二：先看极端}
+
+令某个量趋于 0 或无穷，看式子退化成什么。
+$\beta\to\infty$ 的 softmax 退化成 argmax，$\beta\to0$ 退化成平均——
+这一步往往比推导本身更能说明“这个参数是干什么的”。
+
+\subsection{习惯三：数下标}
+
+等号两边自由下标的个数与位置必须一致。
+$\sum_j a_{ij}v_j$ 的左边有自由下标 $i$，右边也只剩 $i$，对得上。
+如果右边还剩一个 $j$，那一定是漏了求和号。
+

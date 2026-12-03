@@ -1,0 +1,85 @@
+\chapter{2020：缩放定律与 GPT-3 范式}
+\markboth{第 7 章\quad 缩放定律与 GPT-3}{第 7 章\quad 缩放定律与 GPT-3}
+
+2020 年两件事把“规模”推到主线中央：GPT-3 以公开披露的 1750 亿参数展示少样本提示能力，
+缩放定律研究给出损失随参数、数据、算力幂律下降的经验曲线。此后模型评估的核心问题
+从“结构怎么改”部分转向“规模放多大、配比怎么调”。
+
+\section{GPT-3 与少样本提示}
+
+GPT-3 不在每个任务上微调，而在提示里给几个示例，模型按上下文格式完成任务：
+
+\begin{equation}
+\text{提示（指令 + 少量示例）}\ \to\ \text{上下文学习（in-context learning）}.
+\end{equation}
+
+\textbf{能力调用方式变了}：不再训练出专门模型，而是靠提示激发出已有能力。
+据公开披露，GPT-3 训练约 3000 亿 token；参数规模与训练成本未由厂商完整披露的部分，本书不估。
+
+\section{缩放定律的经验拟合}
+
+Kaplan 等 2020 年的工作在一组模型规模上拟合训练损失：
+
+\begin{equation}
+L(N)\propto N^{-\alpha},\quad L(D)\propto D^{-\beta},\quad L(C)\propto C^{-\gamma}.
+\end{equation}
+
+曲线在已测区间平滑下降，\textbf{规模与损失的关系可以外推做预算估算}，
+但外推到未测区间的不确定性随距离增大。
+
+\section{数据预算与模型规模}
+
+定律带来配比问题：给定算力，参数与数据各放多少。后续数据最优分析指出，
+早期部分大模型参数相对数据偏饿：模型很大，喂入 token 不足，规模收益没被吃满。
+
+\begin{itemize}
+  \item 参数偏大、数据偏少：容量闲置，长尾覆盖不足；
+  \item 数据偏大、参数偏小：容量成为瓶颈；
+  \item \textbf{最优配比要求两侧同步放大}。
+\end{itemize}
+
+\section{算例：训练算力与参数配比}
+
+按 $C\approx6ND$ 的量级口径：$N=1.75\times10^{11}$、$D=3\times10^{11}$，
+
+\begin{equation}
+C\approx6\times1.75\times10^{11}\times3\times10^{11}
+\approx3.15\times10^{23}\ \text{FLOP}.
+\end{equation}
+
+这是量级估算；实际集群效率、停顿与重训使真实开销高于理想值。数据最优配比的经验结论是
+训练 token 数应随参数同步增长，不能只堆参数。
+
+\section{深入：涌现与不可解释性}
+
+规模放大后出现小模型没有的行为（如多步推理、格式遵循），常被称为涌现：
+\begin{enumerate}
+  \item \textbf{涌现的度量敏感}：换指标或平滑方式，有些“突变”会变缓；
+  \item \textbf{不可解释}：能力来自大规模统计拟合，内部对应机制难以逐项指认；
+  \item \textbf{代价同步放大}：训练成本、数据需求、推理延迟随规模一起上升。
+\end{enumerate}
+
+\textbf{缩放是经验工程，不是可证明的能力保证}。
+
+\begin{keypoint}
+\kp{一句话}GPT-3 把能力调用变成提示式，缩放定律把规模变成可估算的预算问题；
+但幂律是已测区间的经验，涌现与不可解释性随规模一起到来。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、GPT-3 出处。}Brown 等 2020 年《Language Models are Few-Shot Learners》，
+1750 亿参数与约 3000 亿 token 为论文公开披露；后续闭源版本的参数与数据未披露。
+
+\noindent\textbf{二、缩放定律出处。}Kaplan 等 2020 年《Scaling Laws for Neural Language Models》；
+数据最优配比的修正由 2022 年 Chinchilla 相关工作给出，指出早期模型相对数据不足。
+
+\noindent\textbf{三、提示范式。}少样本示例写进上下文，不更新权重；这与微调在参数更新上有本质区别，
+上下文长度因此成为硬约束。
+
+\section{格局判断}
+
+2020 年的背景是\textbf{集群规模与高质量语料首次支撑百亿到千亿级训练}。
+选择继续放大，依据是幂律曲线的平滑外推；这一步把行业竞争推到算力与数据储备上。
+判断当时决策的依据是已测趋势，不代表对 2026 年规模上限的预测。
+
+\needspace{15\baselineskip}

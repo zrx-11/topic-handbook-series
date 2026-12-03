@@ -1,0 +1,147 @@
+\chapter{数值与复杂度：两条硬约束}
+\markboth{第 9 章\quad 数值与复杂度：两条硬约束}{第 9 章\quad 数值与复杂度：两条硬约束}
+
+这一章收口：先把浮点的失效模式列清，再把复杂度与感受野的公式算到能直接套用。
+后面每读一个架构，都可以用这一章的两组式子估一遍。
+
+\section{浮点的三种失效}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三种失效与触发条件}
+\label{tab:floatfail}
+\begin{tabular}{@{}p{3.2cm}p{5.3cm}p{6.6cm}@{}}
+\toprule
+\theadrow
+失效 & 触发 & 表现 \\
+\midrule
+上溢 & 累加超过格式上限 & inf，梯度变 NaN \\
+下溢 & 小于最小正规数 & 0，梯度消失 \\
+吸收 & 大小数相加 & 小数被吃掉，累加失真 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+卷积的累加长度是 $k^2C_{\text{in}}$，$C_{\text{in}}=512$、$k=3$ 时是 4608 项。
+fp16 的 11 位尾数在这样的累加里会明显失真，所以 Tensor Core 的 fp16 卷积内部用 fp32 累加器——
+这不是可选项，是必需项。
+
+\section{log-sum-exp}
+
+softmax 直接算 $e^{z_i}$ 会上溢。稳定写法：
+
+\begin{equation}
+\log\sum_i e^{z_i}=m+\log\sum_i e^{z_i-m},\qquad m=\max_i z_i,
+\end{equation}
+
+差值 $z_i-m\le0$，指数不会超过 1。代价是多一次减法与一次 max；
+现代算子把它融进 softmax 内核，额外开销可忽略。
+
+\section{复杂度：三个公式}
+
+\textbf{FLOPs}（乘加各算一次，故系数 2）：
+
+\begin{equation}
+\text{FLOPs}=2\,N\,H_{\text{out}}W_{\text{out}}\,C_{\text{out}}\,\frac{C_{\text{in}}}{g}\,k_hk_w .
+\end{equation}
+
+\textbf{参数量}：
+
+\begin{equation}
+\#W=C_{\text{out}}\,\frac{C_{\text{in}}}{g}\,k_hk_w+C_{\text{out}} .
+\end{equation}
+
+\textbf{激活显存}（推理时只需保留当前层，训练时全留）：
+
+\begin{equation}
+M_{\text{act}}\approx N\,H\,W\,C\times\text{bytes}\times(\text{保留层数}).
+\end{equation}
+
+以 ResNet-50、$224^2$、batch 32、fp16 粗算：约 $4.1$\,GFLOPs/图，参数 $25.6$M，
+训练激活约 $6$--$8$\,GB。这三个数字可以和任何一篇论文自报的数字对照。
+
+\section{感受野递推}
+
+\begin{equation}
+r_l=r_{l-1}+(k_l-1)\prod_{i<l}s_i,\qquad r_0=1 .
+\end{equation}
+
+ResNet-50 的最后一层理论感受野约 $483\times483$，但\textbf{有效感受野}远小于此：
+梯度贡献随距离近似高斯衰减，中心几个像素占了大半。这条结论来自 2017 年的实测，
+它解释了“为什么大感受野不等于大模型能看见”。
+
+\begin{keypoint}
+\kp{两句话收口}复杂度看 FLOPs 与参数量，能不能跑看算术强度与显存；
+感受野看递推式，能看见多少看有效感受野。四个数都算过，才谈得上“这个架构更高效”。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：三个量，两个网络}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{AlexNet 与 ResNet-50 的三本账（近似）}
+\label{tab:three-books}
+\begin{tabular}{@{}p{3.0cm}p{4.2cm}p{4.2cm}p{2.8cm}@{}}
+\toprule
+\theadrow
+项目 & AlexNet & ResNet-50 & 比值 \\
+\midrule
+参数量 & 61M & 25.6M & 0.42 \\
+FLOPs & 0.72G & 4.1G & 5.7 \\
+激活（单图 fp32） & 2.3MB & 11MB & 4.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+AlexNet 参数多、算力少：参数集中在三层全连接（$4096\times4096$ 一层就 16.8M），
+卷积部分只有约 2.5M。ResNet-50 相反：算力集中在卷积，参数集中在 bottleneck。
+
+\textbf{这三个量的用途不同}：参数量决定显存与模型体积；FLOPs 决定算力预算；
+激活决定训练时的显存峰值（推理时可以复用）。混用会导致“为什么 FLOPs 降了但更慢”的困惑。
+
+\section{深入：感受野的递推表}
+
+以 VGG-16 的前五层为例（$3\times3$、$s=1$，池化 $2\times2$、$s=2$）：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{逐层感受野}
+\label{tab:rf-vgg}
+\begin{tabular}{@{}p{2.4cm}p{2.4cm}p{2.4cm}p{2.8cm}p{3.2cm}@{}}
+\toprule
+\theadrow
+层 & $k$ & $s$ & $r_l$ & 累计 stride \\
+\midrule
+conv1 & 3 & 1 & 3 & 1 \\
+conv2 & 3 & 1 & 5 & 1 \\
+pool1 & 2 & 2 & 6 & 2 \\
+conv3 & 3 & 1 & 10 & 2 \\
+pool2 & 2 & 2 & 12 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$r_l=r_{l-1}+(k_l-1)\prod_{i<l}s_i$：pool1 那步 $6=5+(2-1)\cdot1$，
+conv3 那步 $10=6+(3-1)\cdot2$。到 pool2 只有 12，而输入是 $224$——
+换句话说，VGG 前五层每个输出只看 $12\times12$ 的输入，剩下的靠后面的层与全局池化补。
+\textbf{理论感受野}到最后一层才覆盖全图，\textbf{有效}感受野更小（附录 J.4）。
+
+
+\needspace{15\baselineskip}
+\section{再深入：bf16 训练为什么还要 fp32 主权重}
+
+bf16 的相对分辨率是 $2^{-8}\approx3.9\times10^{-3}$。SGD 的更新量
+
+\begin{equation}
+\Delta w=\eta g\approx10^{-3}\cdot10^{-2}=10^{-5},
+\end{equation}
+
+而 $w\approx0.1$ 时 bf16 能表示的最小间隔是 $0.1\times3.9\times10^{-3}\approx4\times10^{-4}$。
+\textbf{更新量比可表示的最小间隔还小两个数量级}，直接更新会被舍入成“没变”。
+
+解决办法：保留一份 fp32 主权重，更新在 fp32 上做，再把结果转成 bf16 供前向使用。
+显存账：主权重 $4$B/参数 + bf16 副本 $2$B/参数 = $6$B，比纯 fp32 的 $4$B 还多 50\%。
+所以混合精度省的是\textbf{激活与带宽}，不是权重显存。
+

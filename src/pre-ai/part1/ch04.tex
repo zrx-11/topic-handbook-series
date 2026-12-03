@@ -1,0 +1,86 @@
+\chapter{线性模型与核方法}
+\markboth{第 4 章\quad 线性模型与核方法}{第 4 章\quad 线性模型与核方法}
+
+从感知机到 SVM，这三十年是“线性 + 核”的时代。它证明了一件事：
+\textbf{把数据映射到高维，线性方法就够用}——直到数据规模把核矩阵撑爆。
+
+\section{感知机}
+
+1958 年的规则：错分就更新。
+
+\begin{equation}
+w\leftarrow w+\eta y_ix_i\quad(\text{若}\ y_iw^\top x_i<0).
+\end{equation}
+
+Novikoff 定理：线性可分、间隔 $\gamma$、半径 $R$ 时，最多 $ (2R/\gamma)^2 $ 次更新。
+
+\textbf{它的意义}：第一个“从数据学参数”的算法；\textbf{它的局限}：不可分就永远震荡（1969 年被指出）。
+
+\section{Logistic 回归与交叉熵}
+
+\begin{equation}
+p(y=1\mid x)=\sigma(w^\top x),\qquad
+L=-\sum_i\left[y_i\log p_i+(1-y_i)\log(1-p_i)\right].
+\end{equation}
+
+梯度形式极简：$\nabla_wL=\sum_i(p_i-y_i)x_i$。\textbf{“预测减标签，乘输入”}——这个形式在深度网络里复现。
+
+\section{SVM 与间隔}
+
+最大化间隔等价于最小化 $\|w\|^2$，约束 $y_i(w^\top x_i+b)\ge1$：
+
+\begin{equation}
+\min_{w,b}\ \tfrac12\|w\|^2\quad\text{s.t.}\ y_i(w^\top x_i+b)\ge1 .
+\end{equation}
+
+对偶给出“只有支持向量起作用”：$w=\sum_i\alpha_iy_ix_i$，$\alpha_i>0$ 的样本是支持向量。
+软间隔加松弛 $\xi_i$，代价参数 $C$ 控制“间隔 vs 错分”。
+
+\section{核技巧}
+
+把内积换成核函数：
+
+\begin{equation}
+k(x,z)=\langle\phi(x),\phi(z)\rangle,\qquad
+\text{RBF}:\ k(x,z)=e^{-\|x-z\|^2/2\sigma^2}.
+\end{equation}
+
+\textbf{不用显式算 $\phi$}，只要算 $k$。于是“无穷维特征”也能用。
+代价：训练要 $n\times n$ 核矩阵，$O(n^2)$ 内存、$O(n^3)$ 求逆。
+
+\section{算例：感知机的更新次数}
+
+$R=1$、$\gamma=0.1$：上界 $(2/0.1)^2=400$ 次。实际常远小于上界。
+若 $\gamma=0.01$：上界 $4\times10^4$ 次。\textbf{间隔越小，界越松，训练越慢}。
+
+\section{深入：核方法为什么在 2012 年后退场}
+
+三个数字对比：
+\begin{itemize}
+  \item SVM 在 MNIST（$n=6\times10^4$）：核矩阵 $3.6\times10^9$ 项，$O(n^3)$ 不可行；
+  \item 线性 SVM + 特征：$O(nd)$，能跑；
+  \item CNN：同样数据，错误率从 SVM 的 0.6\% 降到 0.3\% 以下（2012 前已如此）。
+\end{itemize}
+
+\textbf{退场不是因为“理论错”，是因为“规模不划算”}：核方法精度上限受核选择限制，
+而深度网络可以从数据学表示。\textbf{核方法没死}：小样本、可解释、理论清楚的场景仍在用。
+
+\begin{keypoint}
+\kp{核的教训}“映射到高维”能解决线性不可分，但代价是 $n^2$。
+当 $n$ 从 $10^3$ 涨到 $10^6$，这条路就走不通——\textbf{规模会重画方法的地图}。
+\end{keypoint}
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 感知机：$w=(1,0)$，$b=0$，样本 $x=(1,1),y=1$，是否需要更新？更新后 $w$ 是多少（$\eta=1$）？
+        提示：$w^\top x=1>0$，不更新。
+  \item 推导 logistic 回归在 $p=0.9$、$y=1$ 时的梯度方向。
+        提示：$p-y=-0.1$，梯度沿 $-x$。
+  \item SVM 中 $C$ 变大，间隔与错分怎么变？
+        提示：更少错分、更窄间隔。
+  \item 验证 $k(x,z)=x^\top z+1$ 是合法核。
+        提示：对应特征 $[x_1,x_2,1]$ 的内积。
+  \item $n=10^5$ 时核矩阵占多少内存（双精度）？
+        提示：$10^{10}\times8$ B $=80$ GB。
+\end{enumerate}
+

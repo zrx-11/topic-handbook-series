@@ -1,0 +1,105 @@
+\chapter{\texorpdfstring{$\sigma$-代数与可测集：为什么需要可数并}{σ-代数与可测集：为什么需要可数并}}
+\markboth{第 2 章\quad σ-代数与可测集}{第 2 章\quad σ-代数与可测集}
+
+给集合分配大小之前，先要规定“哪些集合允许被赋值”。这一章把允许赋值的
+集合族写成代数与 $\sigma$-代数：对补、并封闭，并且封闭到可数并。代价是：
+这套封闭性条件本身不产生测度，它只是把可讨论的对象圈定在一个稳定的
+家族里。
+
+\section{集合族：代数与补、并}
+
+设 $\Omega$ 是全集，$\mathcal A$ 是 $\Omega$ 的一些子集构成的族。
+\term{代数}（algebra）要求：$\Omega\in\mathcal A$；若 $A\in\mathcal A$，
+则补集 $A^c\in\mathcal A$；若 $A,B\in\mathcal A$，则 $A\cup B\in\mathcal A$。
+
+\begin{equation}
+\Omega\in\mathcal A,\quad A\in\mathcal A\Rightarrow A^c\in\mathcal A,\quad
+A,B\in\mathcal A\Rightarrow A\cup B\in\mathcal A.
+\end{equation}
+
+由 De Morgan 律，代数对有限交、有限差也封闭。代数只要求\textbf{有限}
+次集合运算后仍留在族内。
+
+\section{\texorpdfstring{$\sigma$-代数：可数并封闭}{σ-代数：可数并封闭}}
+
+\term{$\sigma$-代数}在代数基础上加强一条：若 $A_1,A_2,\dots\in\mathcal F$，
+则可数并 $\bigcup_{n=1}^{\infty}A_n\in\mathcal F$。
+
+\begin{equation}
+A_n\in\mathcal F\ (n\ge1)\ \Longrightarrow\
+\bigcup_{n=1}^{\infty} A_n\in\mathcal F.
+\end{equation}
+
+由 De Morgan 律，可数交、可数差随之封闭。配好对的 $(\Omega,\mathcal F)$
+称为\term{可测空间}；$\mathcal F$ 中的元素叫\term{可测集}。
+
+\textbf{为什么必须可数并}：测度的可列可加性要对一列可测集的并赋值；
+若族只封闭到有限并，第 4 章的收敛定理在取集合列极限时就会出族。
+
+\section{\texorpdfstring{Borel $\sigma$-代数与可测空间}{Borel σ-代数与可测空间}}
+
+$\mathbb R$ 上由所有开区间生成的最小 $\sigma$-代数称为
+\term{Borel $\sigma$-代数}，记 $\mathcal B(\mathbb R)$；其中的元素叫
+Borel 集。闭区间、单点、开集、闭集、可数集、以及它们的可数并与交
+都在 $\mathcal B(\mathbb R)$ 内。
+
+\begin{equation}
+\mathcal B(\mathbb R)=\sigma\bigl(\{(a,b):\ a,b\in\mathbb R\}\bigr).
+\end{equation}
+
+最小性意思是：任何包含全体开区间的 $\sigma$-代数都包含 $\mathcal B(\mathbb R)$。
+平面 $\mathbb R^2$ 上同理有 $\mathcal B(\mathbb R^2)$。
+
+\begin{keypoint}
+\kp{一句话}可测空间是“全集 + 一族对补与可数并封闭的子集”；$\sigma$-代数
+先圈定可讨论的集合，测度后填大小。\textbf{封闭性是结构条件，不是大小赋值。}
+\end{keypoint}
+
+\section{算例：由区间生成的 Borel 集}
+
+单点 $\{a\}=\bigcap_{n=1}^{\infty}(a-1/n,a+1/n)$，可数交封闭故 $\{a\}$
+是 Borel 集；有理数集 $\mathbb Q=\bigcup_{q\in\mathbb Q}\{q\}$ 是可数个
+单点的并，也是 Borel 集。
+
+\begin{equation}
+\{a\}\in\mathcal B(\mathbb R),\qquad
+\mathbb Q\in\mathcal B(\mathbb R).
+\end{equation}
+
+反过来，存在 Borel 集之外的集合；它们在第 9 章的不可测议题里出现。
+
+\section{深入：为什么有限并不够}
+
+取 $E_n=[0,1-1/n]$，有限并停在 $[0,1-1/N]$，可数并为 $[0,1)$。
+集合列的极限操作（上极限、下极限）本质上是可数并交；只封闭到有限并的
+族，在取极限时会漏出族外。收敛定理、乘积结构与分解定理都要在对可数
+运算封闭的族上陈述。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“$\sigma$-代数就是所有子集的集合”。}一般不是。
+$\mathcal F$ 是指定的一族；$2^\Omega$ 是一个特例，而在连续统上取
+$2^\Omega$ 往往无法配上满足可列可加的非平凡测度（第 9 章）。
+
+\noindent\textbf{二、“可测集就是 Borel 集”。}Borel 集是一类可测集；
+在完备化测度下，零测集的子集也算可测，它们未必是 Borel 集。
+
+\noindent\textbf{三、“生成 $\sigma$-代数只做有限次并交”。}生成过程要
+把可数并、可数交反复作用到极限，最小 $\sigma$-代数通常不可数构造完毕。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 验证：代数对有限交封闭。
+        提示：$A\cap B=(A^c\cup B^c)^c$，用 De Morgan 律。
+  \item $\sigma$-代数对可数交封闭吗？
+        提示：$(\bigcap_n A_n)^c=\bigcup_n A_n^c$。
+  \item 写出 $\{a\}$ 作为可数个开区间交的表达式。
+        提示：$\{a\}=\bigcap_n(a-1/n,a+1/n)$。
+  \item $\mathbb Q$ 为什么是 Borel 集？
+        提示：可数个单点的可数并。
+  \item 为什么测度的可列可加性要求族对可数并封闭？
+        提示：可列可加的对象就是一列可测集的并。
+\end{enumerate}
+
+\needspace{15\baselineskip}

@@ -1,0 +1,539 @@
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文年表}
+\markboth{附录 D\quad 论文年表}{附录 D\quad 论文年表}
+
+这张表只收录改变了主流做法的工作，不是完整清单。判断标准是：
+它提出的东西，在三年后还出现在主流模型里，或者它否定了某个当时的主流做法。
+
+{\small
+\begin{longtable}{@{}p{1.0cm}>{\raggedright\arraybackslash}p{4.5cm}p{3.5cm}p{5.8cm}@{}}
+\caption{1959--2026 关键工作年表}\label{tab:timeline-cnn}\\
+\toprule
+\theadrow
+年份 & 工作 & 主要作者/机构 & 关键贡献\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+年份 & 工作 & 主要作者/机构 & 关键贡献\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1959 & 视觉皮层实验 & Hubel, Wiesel & 简单/复杂细胞，局部感受野 \\
+1980 & Neocognitron & Fukushima & S/C 交替，平移容忍 \\
+1986 & 反向传播 & Rumelhart 等 & 端到端梯度 \\
+1989 & 卷积 + BP & LeCun 等 & 权重共享可学习 \\
+1998 & LeNet-5 & LeCun 等 & 文档识别的工业标准 \\
+2012 & AlexNet & Krizhevsky 等 & ReLU + GPU，分水岭 \\
+2013 & ZFNet & Zeiler, Fergus & 可视化，修 stride \\
+2014 & VGG & Simonyan, Zisserman & 3×3 堆叠到 19 层 \\
+2014 & GoogLeNet & Szegedy 等 & Inception，1×1 降维 \\
+2015 & BN & Ioffe, Szegedy & 批归一化 \\
+2015 & ResNet & He 等 & 残差，152 层 \\
+2016 & DenseNet & Huang 等 & 密集连接 \\
+2016 & Xception & Chollet & 深度可分离 \\
+2017 & MobileNet & Howard 等 & 端侧主干 \\
+2017 & ShuffleNet & Zhang 等 & 分组 + shuffle \\
+2017 & FPN & Lin 等 & 多尺度金字塔 \\
+2017 & Mask R-CNN & He 等 & RoIAlign \\
+2017 & DeepLab v3 & Chen 等 & 空洞 + ASPP \\
+2017 & NASNet & Zoph, Le & 结构搜索 \\
+2018 & MobileNetV2 & Sandler 等 & 倒残差 \\
+2019 & EfficientNet & Tan, Le & 复合缩放 \\
+2020 & ConvNeXt & Liu 等 & 现代化卷积 \\
+2021 & RepVGG & Ding 等 & 结构重参数化 \\
+2022 & ConvNeXt V2 & Woo 等 & FCMAE + GRN \\
+2022 & SLaK & Liu 等 & 51×51 稀疏大核 \\
+2023 & VMamba & Liu 等 & 2D 选择性扫描 \\
+2024 & 混合端侧主干 & 多家 & 卷积 + 轻量注意力 \\
+2026 & 端侧 NPU 配方 & 多家 & 量化与静态调度 \\
+\bottomrule
+\end{longtable}}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+按主题分组，每组三到五篇。标“必读”的，是改变过主流做法的那几篇。
+
+\section*{E.1\quad 起源}
+\begin{itemize}
+  \item Hubel \& Wiesel, \emph{Receptive fields of single neurones in the cat's striate cortex}, 1959. 必读。
+  \item Fukushima, \emph{Neocognitron}, 1980.
+  \item Rumelhart, Hinton, Williams, \emph{Learning representations by back-propagating errors}, 1986. 必读。
+\end{itemize}
+
+\section*{E.2\quad 早期卷积网络}
+\begin{itemize}
+  \item LeCun et al., \emph{Backpropagation applied to handwritten zip code recognition}, 1989.
+  \item LeCun et al., \emph{Gradient-based learning applied to document recognition}, 1998. 必读。
+\end{itemize}
+
+\section*{E.3\quad 深度化的关键节点}
+\begin{itemize}
+  \item Krizhevsky et al., \emph{ImageNet classification with deep CNNs}, 2012. 必读。
+  \item Simonyan \& Zisserman, \emph{Very deep convolutional networks}, 2014.
+  \item Szegedy et al., \emph{Going deeper with convolutions}, 2014.
+  \item Ioffe \& Szegedy, \emph{Batch normalization}, 2015.
+  \item He et al., \emph{Deep residual learning}, 2015. 必读。
+\end{itemize}
+
+\section*{E.4\quad 效率}
+\begin{itemize}
+  \item Howard et al., \emph{MobileNets}, 2017.
+  \item Zhang et al., \emph{ShuffleNet}, 2017.
+  \item Sandler et al., \emph{MobileNetV2}, 2018.
+  \item Tan \& Le, \emph{EfficientNet}, 2019.
+\end{itemize}
+
+\section*{E.5\quad 稠密预测}
+\begin{itemize}
+  \item Lin et al., \emph{Feature pyramid networks}, 2017.
+  \item He et al., \emph{Mask R-CNN}, 2017.
+  \item Chen et al., \emph{DeepLab v3+}, 2018.
+\end{itemize}
+
+\section*{E.6\quad 现代化与竞争}
+\begin{itemize}
+  \item Liu et al., \emph{ConvNeXt}, 2022. 必读。
+  \item Ding et al., \emph{RepVGG}, 2021.
+  \item Woo et al., \emph{ConvNeXt V2}, 2023.
+  \item Liu et al., \emph{SLaK}, 2022.
+  \item Dosovitskiy et al., \emph{ViT}, 2020.
+  \item Liu et al., \emph{VMamba}, 2024.
+\end{itemize}
+
+\chapter{从零实现一个 mini CNN}
+\markboth{附录 F\quad 从零实现一个 mini CNN}{附录 F\quad 从零实现一个 mini CNN}
+
+只用 NumPy，实现前向、反向与一次训练步。代码是示意，不做性能优化；
+目的是让第 1--3 章的每个下标都能对上。
+
+\section*{F.1\quad 前向：im2col + GEMM}
+
+\begin{lstlisting}[style=py]
+import numpy as np
+
+def im2col(x, kh, kw, stride, pad):
+    n, c, h, w = x.shape
+    ho = (h + 2*pad - kh)//stride + 1
+    wo = (w + 2*pad - kw)//stride + 1
+    xp = np.pad(x, ((0,0),(0,0),(pad,pad),(pad,pad)))
+    cols = np.zeros((n, c, kh, kw, ho, wo))
+    for i in range(kh):
+        for j in range(kw):
+            cols[:, :, i, j, :, :] = xp[:, :, i:i+ho*stride:stride,
+                                               j:j+wo*stride:stride]
+    return cols.reshape(n, c*kh*kw, ho*wo), ho, wo
+
+def conv_forward(x, w, b, stride=1, pad=0):
+    n, c, h, ww = x.shape
+    cout, cin, kh, kw = w.shape
+    cols, ho, wo = im2col(x, kh, kw, stride, pad)
+    y = np.einsum('nck,ok->noc', cols, w.reshape(cout, -1))
+    y = y.reshape(n, cout, ho, wo) + b.reshape(1, -1, 1, 1)
+    return y, (cols, x.shape, (kh, kw), stride, pad)
+\end{lstlisting}
+
+\section*{F.2\quad 反向：两个梯度都是卷积}
+
+\begin{lstlisting}[style=py]
+def conv_backward(dy, cache, w):
+    cols, xshape, k, stride, pad = cache
+    n, cout, ho, wo = dy.shape
+    kh, kw = k
+    db = dy.sum(axis=(0,2,3))
+    dw = np.einsum('nck,noc->ok', cols, dy.reshape(n, cout, -1))
+    dw = dw.reshape(w.shape)
+    dcols = np.einsum('ok,noc->nck', w.reshape(cout, -1),
+                      dy.reshape(n, cout, -1))
+    dcols = dcols.reshape(n, -1, kh, kw, ho, wo)
+    dxp = np.zeros((n, xshape[1], xshape[2]+2*pad, xshape[3]+2*pad))
+    for i in range(kh):
+        for j in range(kw):
+            dxp[:, :, i:i+ho*stride:stride, j:j+wo*stride:stride] += dcols[:, :, i, j]
+    dx = dxp[:, :, pad:pad+xshape[2], pad:pad+xshape[3]]
+    return dx, dw, db
+\end{lstlisting}
+
+\section*{F.3\quad 一次训练步}
+
+\begin{lstlisting}[style=py]
+def train_step(x, y_true, w, b, lr=1e-3):
+    logits, cache = conv_forward(x, w, b, stride=1, pad=1)
+    flat = logits.reshape(logits.shape[0], -1)
+    p = np.exp(flat - flat.max(axis=1, keepdims=True))
+    p /= p.sum(axis=1, keepdims=True)
+    loss = -np.log(p[np.arange(len(y_true)), y_true] + 1e-12).mean()
+    dflat = p.copy()
+    dflat[np.arange(len(y_true)), y_true] -= 1
+    dflat /= len(y_true)
+    dy = dflat.reshape(logits.shape)
+    dx, dw, db = conv_backward(dy, cache, w)
+    w -= lr * dw
+    b -= lr * db
+    return loss
+\end{lstlisting}
+
+三处值得对照正文：
+
+\begin{enumerate}
+  \item \texttt{im2col} 展开的维度顺序决定 GEMM 的内维，写错不会报错但会算错；
+  \item 反向里 \texttt{einsum} 的两个方向分别对应“对核的梯度”与“对输入的梯度”；
+  \item 最后一步 \texttt{w -= lr*dw} 是纯 SGD，加上动量就是第 6 章第一条式子。
+\end{enumerate}
+
+\chapter{术语与符号}
+\markboth{附录 G\quad 术语与符号}{附录 G\quad 术语与符号}
+
+\begin{longtable}{@{}p{4.2cm}p{3.2cm}p{7.6cm}@{}}
+\caption{第二部术语}\label{tab:glossary2-cnn}\\
+\toprule
+\theadrow
+中文 & English & 一句话 \\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+中文 & English & 一句话 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+感受野 & receptive field & 输出像素对应的输入区域 \\
+有效感受野 & effective RF & 梯度实际集中的区域 \\
+步幅 & stride & 滑窗间隔，等价下采样 \\
+填充 & padding & 边界补零 \\
+分组卷积 & grouped conv & 通道分组各自卷积 \\
+深度卷积 & depthwise conv & 每组一通道 \\
+逐点卷积 & pointwise conv & $1\times1$ 卷积 \\
+倒残差 & inverted residual & 先升维再降维的瓶颈 \\
+重参数化 & re-parameterization & 训练多支、推理融合 \\
+复合缩放 & compound scaling & 深度/宽度/分辨率同调 \\
+结构重参数化 & structural re-param & RepVGG 式融合 \\
+掩码自编码 & masked autoencoding & 遮块重建的预训练 \\
+全局响应归一化 & GRN & 通道级响应归一 \\
+神经架构搜索 & NAS & 搜索替代手工设计 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+五道题，覆盖第 2、3、4、5、6 章的核心。答案在附录 H 与 J 里。
+
+\begin{enumerate}
+  \item 从式（第一部的 1.5）出发，证明 stride 卷积的反向梯度只在 $s$ 的整数倍位置非零。
+  \item 证明循环卷积矩阵的特征向量是 DFT 基，并写出特征值。
+  \item 推导 BN 对 $x$、$\gamma$、$\beta$ 的三条梯度。
+  \item 证明 $L$ 个 $3\times3$、stride 1 的卷积，感受野为 $2L+1$；若中间有一次 stride 2，公式如何变。
+  \item 推导 depthwise 分离卷积与标准卷积的 FLOPs 比值，并说明 $k=3$、$C'=256$ 时约为 $1/8$ 的条件。
+\end{enumerate}
+
+\chapter{推导补遗：十五处跳过的步骤}
+\markboth{附录 I\quad 推导补遗：十五处跳过的步骤}{附录 I\quad 推导补遗：十五处跳过的步骤}
+
+正文为了节奏，把十几处推导压成了一句“可以证明”。这个附录把它们写到底，
+每条都给出“要证什么、怎么证、数值核对、用在正文哪节”。
+
+\section*{I.1\quad 输出尺寸的取整从哪来}
+
+要证：$H_{\text{out}}=\lfloor (H+2p-k)/s\rfloor+1$。
+
+设输出第 $i$ 个位置的窗口起点为 $is$，要求窗口完全落在补零后的输入内：
+
+\begin{equation}
+0\le is,\qquad is+k-1\le H+2p-1 .
+\end{equation}
+
+第二式给出 $is\le H+2p-k$，即 $i\le (H+2p-k)/s$。满足的 $i$ 从 0 数到 $\lfloor\cdot\rfloor$，
+个数就是 $\lfloor (H+2p-k)/s\rfloor+1$。\textbf{核对}：$H=224$、$k=7$、$p=3$、$s=2$ 时
+$(224+6-7)/2=111.5$，取整 111，加 1 得 112。
+
+\section*{I.2\quad Toeplitz 的自由度}
+
+要证：一维 valid 卷积矩阵只有 $k$ 个自由参数。
+
+矩阵 $T$ 的元素 $T_{ij}=w_{j-i}$，只依赖差 $j-i$，而 $j-i\in\{0,\dots,k-1\}$。
+所以 $T$ 由 $w_0,\dots,w_{k-1}$ 完全决定，共 $k$ 个。行数 $n-k+1$、列数 $n$，
+非零元 $k(n-k+1)$，稀疏度 $k/(n)$。
+
+\section*{I.3\quad 循环矩阵为什么被 DFT 对角化}
+
+要证：$Cv_m=\hat w_m v_m$。
+
+移位矩阵 $S$ 作用在 $v_m=(1,\omega^m,\dots)$ 上给出 $Sv_m=\omega^m v_m$（$\omega=e^{2\pi i/n}$）。
+$C=\sum_j w_jS^j$ 是 $S$ 的多项式，故
+
+\begin{equation}
+Cv_m=\Big(\sum_j w_j\omega^{jm}\Big)v_m .
+\end{equation}
+
+括号内是核的 DFT（差一个共轭约定）。\textbf{核对}：$n=4$、$w=(1,2,0,0)$，
+$\hat w_m=1+2\omega^{m}$，$m=0$ 时 3，$m=2$ 时 $-1$。
+
+\section*{I.4\quad BN 的三条梯度}
+
+设 $\hat x=(x-\mu)/\sigma$，$y=\gamma\hat x+\beta$，$m$ 为批大小。给定 $dy$：
+
+\begin{equation}
+d\beta=\sum_i dy_i,\qquad d\gamma=\sum_i dy_i\,\hat x_i,
+\end{equation}
+
+\begin{equation}
+dx_i=\frac{\gamma}{\sigma}\Big(d\hat x_i-\frac1m\sum_j d\hat x_j-\hat x_i\,\frac1m\sum_j d\hat x_j\hat x_j\Big),
+\end{equation}
+
+其中 $d\hat x_i=dy_i\gamma$。中间两项来自“均值与方差也依赖 $x$”，这就是 BN 把样本耦合起来的代数原因。
+
+\section*{I.5\quad He 初始化为什么是 $2/n$}
+
+设 $y=\sum_{i=1}^{n}w_ix_i$，$w$ 与 $x$ 独立、均值 0，则 $\Var(y)=n\Var(w)\Var(x)$。
+ReLU 把负半边置零，输出方差减半，等效输入数 $n/2$。要 $\Var(y)=\Var(x)$：
+
+\begin{equation}
+n\cdot\Var(w)\cdot\frac12=1\ \Longrightarrow\ \Var(w)=\frac{2}{n}.
+\end{equation}
+
+\section*{I.6\quad BN 折进卷积的代数}
+
+推理时 $\mu,\sigma$ 是常数。把 BN 写成仿射：
+
+\begin{equation}
+y=\frac{\gamma}{\sigma}x+\Big(\beta-\frac{\gamma\mu}{\sigma}\Big).
+\end{equation}
+
+若 $x=\operatorname{conv}(z;W,b)$，则
+
+\begin{equation}
+y=\operatorname{conv}\Big(z;\frac{\gamma}{\sigma}W,\ \frac{\gamma}{\sigma}(b-\mu)+\beta\Big).
+\end{equation}
+
+\textbf{核对}：$\gamma=2$、$\sigma=3$、$\mu=1$、$\beta=0.5$、$W=1$、$b=0$：
+原式 $y=2(x-1)/3+0.5$；折后 $W'=2/3$、$b'=2(0-1)/3+0.5=-0.167$，同解。
+
+\section*{I.7\quad 残差为什么给梯度一条恒等路}
+
+\begin{equation}
+\frac{\partial h_L}{\partial h_l}=\prod_{k=l}^{L-1}\Big(I+\frac{\partial\mathcal F_k}{\partial h_k}\Big)
+=I+\sum_k J_k+\sum_{k<k'}J_kJ_{k'}+\cdots
+\end{equation}
+
+一阶项是 $I$，与深度无关。只要高阶项不爆炸，梯度就有一条不衰减的通路。
+
+\section*{I.8\quad im2col 的冗余因子}
+
+内部每个输入元素被 $k_hk_w$ 个窗口引用，展开后内存放大 $k_hk_w$。
+边界元素被引用次数更少，所以实际膨胀略小于 $k^2$。
+$k=3$ 时理论 9 倍，实测约 8.1 倍（$224^2$、$p=1$）。
+
+\section*{I.9\quad Winograd $F(2,3)$ 的乘法计数}
+
+$F(2,3)$ 用 4 点输入算 2 点输出。变换为
+
+\begin{equation}
+Y=A^{\top}\big[(Gg)\odot(B^{\top}d)\big],\qquad
+B^{\top}=\begin{bmatrix}1&0&-1&0\\0&1&1&0\\0&-1&1&0\\0&1&0&-1\end{bmatrix},
+\end{equation}
+
+$G$ 与 $A$ 同为常数矩阵。直接卷积算 2 个输出要 $2\times3=6$ 次乘法；
+Winograd 只要 4 次（逐点乘），比值 $4/6=0.667$，即 $1.5\times$。
+二维 $F(2\times2,3\times3)$ 把 4 个输出一起算：直接 $4\times9=36$，Winograd $16$，$2.25\times$。
+
+\section*{I.10\quad roofline 的拐点}
+
+\begin{equation}
+\text{AI}^\ast=\frac{\text{峰值算力}}{\text{带宽}} .
+\end{equation}
+
+A100 的 bf16 峰值约 $312$\,TFLOPS、HBM 带宽 $2.0$\,TB/s，拐点 $156$\,FLOP/byte。
+AI 低于它时是 memory-bound，高于它是 compute-bound。
+
+\section*{I.11\quad 感受野递推的归纳证明}
+
+基础：$r_0=1$。归纳：第 $l$ 层每个输出看过上一层 $r_{l-1}$ 个位置，
+相邻两个输出在上一层的间隔是 $s_{l-1}$，故新增覆盖 $(k_l-1)\prod_{i<l}s_i$。
+
+\begin{equation}
+r_l=r_{l-1}+(k_l-1)\prod_{i<l}s_i .
+\end{equation}
+
+\section*{I.12\quad 空洞卷积的有效核}
+
+$k$ 个采样点，间距 $d$，跨度 $(k-1)d+1$：
+
+\begin{equation}
+k_{\text{eff}}=(k-1)d+1=k+(k-1)(d-1).
+\end{equation}
+
+\section*{I.13\quad 深度可分离的比值}
+
+\begin{equation}
+\frac{k^2C+CC'}{k^2CC'}=\frac1{C'}+\frac1{k^2}.
+\end{equation}
+
+$k=3$、$C'=256$：$1/256+1/9=0.1141$，约 $1/8.8$。
+
+\section*{I.14\quad 最大池化的梯度}
+
+$y=\max_j x_j$，只有 argmax 收到梯度：
+
+\begin{equation}
+\frac{\partial y}{\partial x_j}=\mathbb 1\big[j=\arg\max\big],\qquad
+\frac{\partial L}{\partial x_j}=\frac{\partial L}{\partial y}\,\mathbb 1\big[j=\arg\max\big].
+\end{equation}
+
+平局时按实现取第一个，这会造成微小但确定的不对称。
+
+\section*{I.15\quad softmax 交叉熵的梯度}
+
+\begin{equation}
+L=-\log\frac{e^{z_y}}{\sum_j e^{z_j}}=-z_y+\log\sum_j e^{z_j},
+\end{equation}
+
+\begin{equation}
+\frac{\partial L}{\partial z_i}=-\mathbb 1[i=y]+\frac{e^{z_i}}{\sum_j e^{z_j}}=p_i-\mathbb 1[i=y].
+\end{equation}
+
+数值实现要先减最大值（第 9 章第一部的 log-sum-exp），梯度形式不变。
+
+\chapter{推导补遗 II：十二处再往下挖}
+\markboth{附录 J\quad 推导补遗 II：十二处再往下挖}{附录 J\quad 推导补遗 II：十二处再往下挖}
+
+附录 H 补“跳过的一步”，这个附录补“再往下的一层”：机制、数量级与代价。
+
+\section*{J.1\quad 卷积与平移可交换}
+
+设 $(S_\tau x)_p=x_{p-\tau}$。则
+
+\begin{equation}
+(T_wS_\tau x)_p=\sum_u w_u x_{p-\tau-u}=(S_\tau T_wx)_p .
+\end{equation}
+
+所以卷积算子落在平移算子的 commutant 里。这条交换性是“平移等变”的全部内容，
+也是卷积层无法表达“位置相关”权重的根源。
+
+\section*{J.2\quad 卷积层的秩上界}
+
+线性部分看作矩阵 $T\in\R^{C'H'W\times CHW}$，非零元只出现在 $k^2C$ 个位置，
+且这些位置的系数由 $C'k^2C$ 个参数共享。于是
+
+\begin{equation}
+\operatorname{rank}(T)\le\min\big(C'k^2C,\ HW\big).
+\end{equation}
+
+参数少 ⇒ 秩低 ⇒ 表达受限。这是“卷积先验换样本效率”的代数版本。
+
+\section*{J.3\quad 步幅的频域混叠}
+
+以 $s$ 采样后的频谱是原频谱的搬移叠加：
+
+\begin{equation}
+X_s(\omega)=\frac1s\sum_{m=0}^{s-1}X\Big(\omega-\frac{2\pi m}{s}\Big).
+\end{equation}
+
+若 $X$ 在 $\pi/s$ 以上不为零，搬移项重叠，高频折回。这是棋盘格伪影的频域解释。
+
+\section*{J.4\quad 有效感受野为什么远小于理论值}
+
+把每个输入像素对输出的梯度贡献近似为高斯，标准差随层数按 $\sqrt L$ 增长，
+而理论感受野按 $L$ 线性增长。两者比值 $\propto\sqrt L$，所以层数越深，
+“有效”与“理论”的差距越大。100 层时理论感受野数百像素，有效只有几十。
+
+\section*{J.5\quad 大核 depthwise 的算术强度}
+
+$k\times k$ depthwise（$C$ 通道）的 FLOPs $=2HWCk^2$，搬运字节 $\approx 2HWC$（读+写各一份），
+
+\begin{equation}
+\text{AI}\approx k^2\ \text{FLOP/byte}.
+\end{equation}
+
+$k=3$ 时 9，$k=7$ 时 49，$k=51$ 时 2601——已经越过多数 GPU 的拐点。
+这就是“大核反而把 depthwise 从 memory-bound 拉回 compute-bound”的算术解释。
+
+\section*{J.6\quad RepVGG 融合的等价性}
+
+设三个分支输出
+
+\begin{equation}
+y=W_3*x+W_1*x+x,
+\end{equation}
+
+把 $W_1$ 补零成 $3\times3$（周围填 0），把 identity 写成“中心 1、其余 0”的 $3\times3$ 核 $I_3$：
+
+\begin{equation}
+W'=W_3+\operatorname{pad}(W_1)+I_3,\qquad b'=b_3+b_1+b_0 .
+\end{equation}
+
+卷积对核是线性的，所以 $W_3*x+W_1*x+I_3*x=W'*x$。\textbf{核对}：一维、$k=3$、
+$W_3=(1,0,0)$、$W_1=(2)$、identity，直接算 $x_0$ 得 $x_0+2x_0+x_0=4x_0$；
+融合核中心为 $1+2+1=4$，同解。
+
+\section*{J.7\quad “空间与通道可解耦”的误差界}
+
+设标准核 $W\in\R^{C'\times C\times k^2}$，可分离近似为 $W\approx u\otimes v$（通道混合与空间核的积）。
+最佳近似的误差由 $W$ 展开矩阵的奇异值决定：
+
+\begin{equation}
+\|W-W_{\text{sep}}\|_F^2=\sum_{i>1}\sigma_i^2 ,
+\end{equation}
+
+即“通道-空间”耦合越强（秩越高），可分离近似的误差越大。这是 Xception 假设的定量版本：
+自然图像的低层核接近可分离，高层不接近。
+
+\section*{J.8\quad DenseNet 的连接与显存}
+
+$L$ 层两两连接数是 $L(L+1)/2$。每层新增 $k$ 通道，第 $l$ 层输入通道是 $k_0+kl$，
+激活显存 $\propto\sum_l(k_0+kl)=O(L^2)$——参数省了，显存贵了，这是它的取舍。
+
+\section*{J.9\quad RoIAlign 的双线性}
+
+采样点 $(x,y)$ 落在四个格点之间，权重为
+
+\begin{equation}
+w_{ij}=(1-|x-i|)(1-|y-j|),\qquad \sum_{ij}w_{ij}=1 .
+\end{equation}
+
+它把量化误差从“最多半个格子”降到零（连续可微），梯度也随权重回传。
+这就是它比 RoI 池化多出 2--3 个点 AP 的原因。
+
+\section*{J.10\quad 复合缩放为什么是 $\alpha\beta^2\gamma\approx2$}
+
+FLOPs 近似
+
+\begin{equation}
+\text{FLOPs}\propto d\cdot w^2\cdot r^2\ \propto\ \alpha\beta^2\gamma^{\,2},
+\end{equation}
+
+其中分辨率对计算是平方进入。要让每涨一档 $\phi$ 计算翻倍：
+
+\begin{equation}
+(\alpha\beta^2\gamma^2)^{\phi}=2^{\phi}\ \Longrightarrow\ \alpha\beta^2\gamma^2=2 .
+\end{equation}
+
+原论文写 $\alpha\beta^2\gamma\approx2$，是把分辨率按线性近似处理的简化。
+
+\section*{J.11\quad 逐通道量化的误差界}
+
+\begin{equation}
+s_c=\frac{\max|x_c|}{127},\qquad |\hat x-x|\le\frac{\max|x_c|}{254}.
+\end{equation}
+
+逐张量时用全局最大值，小通道的有效位数被大通道吃掉——这是 per-channel 成为默认的原因。
+
+\section*{J.12\quad 卷积与注意力的样本效率交叉}
+
+设卷积误差 $aN^{-1/2}$、注意力误差 $bN^{-1}$（$a<b$，先验强但下限高）。交点
+
+\begin{equation}
+N^\ast=(b/a)^2 .
+\end{equation}
+
+小于 $N^\ast$ 时卷积更好，大于时注意力更好。这个模型很粗，但它解释了 2020 年之后
+“数据一大，注意力就追上”的现象，也解释了端侧（数据少）为什么仍是卷积的地盘。

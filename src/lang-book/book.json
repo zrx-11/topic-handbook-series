@@ -1,0 +1,20 @@
+{
+  "slug": "lang-book",
+  "title": "编程语言",
+  "subtitle": "从机器码到 Rust，一部用抽象换控制的历史",
+  "category": "语言与符号",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "cpu-book",
+    "sys-book",
+    "vibe-book"
+  ],
+  "metrics": {
+    "pages": 78,
+    "bookmarks": 201,
+    "cjk_chars": 33288
+  },
+  "src_hash": "70308f9759d8690a6777b1298940737db5b585612d85046215fffc3c7bfd419f"
+}

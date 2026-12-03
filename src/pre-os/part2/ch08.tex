@@ -1,0 +1,85 @@
+\chapter{2010--2015：容器与编排}
+\markboth{第 8 章\quad 2010--2015：容器与编排}{第 8 章\quad 2010--2015：容器与编排}
+
+虚拟机“隔离但重”，容器“轻但共享内核”。这一章讲三个元件：namespace、cgroup、镜像分层。
+
+\section{namespace 与 cgroup}
+
+namespace：隔离“看到什么”（pid、net、mnt、uts、ipc、user）。
+cgroup：限制“能用多少”（cpu、memory、io、pids）。
+
+\begin{equation}
+\text{容器}\ =\ \text{namespace（视图）}\ +\ \text{cgroup（配额）}\ +\ \text{rootfs（文件）}.
+\end{equation}
+
+\textbf{两者都不是“新发明”}：namespace 2002 年起、cgroup 2007 年进内核；
+Docker 只是把它们打包成好用的工具。
+
+\section{Docker 2013}
+
+镜像分层：每条 Dockerfile 指令一层，层可复用、可缓存。
+
+\begin{equation}
+\text{镜像}\ =\ \text{base}\ +\ \text{层}_1\ +\ \cdots\ +\ \text{层}_n;\quad
+\text{容器}\ =\ \text{镜像}\ +\ \text{可写层}.
+\end{equation}
+
+\textbf{“分层”让分发变便宜}：只传差异层；也让“回滚”变成“换层”。
+
+\section{Kubernetes 2014}
+
+把“容器”变成“集群”：调度、副本、滚动更新、服务发现。
+
+\begin{equation}
+\text{期望状态}\ \to\ \text{控制器}\ \to\ \text{实际状态};\quad \text{差异}\ \to\ \text{动作}.
+\end{equation}
+
+\textbf{“声明式 + 控制器”}是 K8s 的核心：你说“要 3 个”，它自己收敛到 3 个。
+
+\section{容器不是“轻量虚拟机”}
+
+\begin{itemize}
+  \item \textbf{隔离强度}：容器共享内核，一个内核漏洞可能穿透；
+  \item \textbf{启动速度}：容器 ms 级，VM 秒级；
+  \item \textbf{资源粒度}：容器按进程，VM 按整机。
+\end{itemize}
+
+\textbf{“轻”的代价是“弱隔离”}——这是 2018 年后“机密容器”要补的。
+
+\section{算例：启动时间的账}
+
+VM 启动：引导固件 + 内核 + init，约 10--60 s；
+容器启动：clone + mount + exec，约 10--100 ms。
+\textbf{差三个数量级}——这是“每次提交都起一个环境”能成立的原因。
+
+\section{深入：容器共享内核的安全边界}
+
+三类风险：
+\begin{enumerate}
+  \item \textbf{内核漏洞}：容器逃逸（如 2019 年 runc 漏洞）；
+  \item \textbf{侧信道}：共享 CPU 缓存，Spectre 类攻击跨容器；
+  \item \textbf{配置错误}：特权容器 = 几乎无隔离。
+\end{enumerate}
+
+\textbf{“容器安全”不是“容器技术”，是“内核安全 + 配置纪律”}。
+
+\begin{keypoint}
+\kp{容器的三件套}namespace（看见什么）、cgroup（用多少）、镜像（带什么）。
+\textbf{三件合起来才叫“容器”}；少一件，就只是“一个进程”。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Docker 的发布。}2013 年 3 月 PyCon 上，dotCloud 把内部工具开源为 Docker。
+它没有发明 namespace/cgroup，\textbf{它发明的是“镜像 + 分层 + 一行命令”}。
+
+\noindent\textbf{二、Kubernetes 的名字。}希腊语“舵手”，2014 年 6 月由 Google 发布。
+“K8s”是“K + 8 个字母 + s”的缩写。\textbf{声明式 + 控制器}的架构来自 Borg 的经验。
+
+\noindent\textbf{三、cgroup v2。}2016 年起统一层级，2022 年前后成为默认。
+v1 的“每个控制器一棵树”导致配额难协调，\textbf{v2 改成“一棵树、多个控制器”}。
+
+\section{格局判断}
+容器赢在“分发”：镜像分层让“交付环境”变成“拉几层”。
+\textbf{它没赢在隔离}——共享内核的欠账，2018 年后靠“机密容器”补。
+判断一个容器方案，先问“内核漏洞能不能穿透”。
+

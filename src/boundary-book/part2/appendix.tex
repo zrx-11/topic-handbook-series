@@ -1,0 +1,432 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{边界大事年表（1665--2026）}\label{tab:chronE}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1665 & Hooke《显微图谱》观察软木分格 & 细胞概念进入观察记录 \\
+1839 & 细胞学说提出 & 动植物由细胞构成，生命边界成研究对象 \\
+1895 & Overton 发现穿膜难易与脂溶性相关 & 膜含脂类成分的早期证据 \\
+1925 & Gorter--Grendel 提取红细胞脂类 & 脂双层结构被提出 \\
+1948 & Wiener《控制论》出版 & 动物与机器按输入输出与反馈统一描述 \\
+1968 & Bertalanffy《一般系统论》出版 & 系统—环境边界与层次概念定型 \\
+1972 & Singer--Nicolson 提出流动镶嵌模型 & 膜结构被表述为流动中的脂双层镶嵌 \\
+1974 & Cerf--Kahn 发表 TCP 相关论文 & 端到端传输协议与互连边界起步 \\
+1979 & chroot 工具出现于早期 Unix & 文件系统视图隔离的早期手段 \\
+1981 & OSI 分层模型概念推进 & 网络层间接口边界框架形成 \\
+1984 & OSI 参考标准文本形成 & 七层划分进入标准话语 \\
+1988 & 包过滤设备出现 & 按头部规则放行阻断的网络关口 \\
+1989 & 代理防火墙早期产品出现 & 集中中转与加深检查的边界形态 \\
+1994 & 状态检测产品化 & 按连接上下文判定往来 \\
+1996 & 浏览器代码内置沙箱 & 不可信代码受限执行环境普及 \\
+2000 & FreeBSD Jail 发布 & 文件、进程与资源受限环境 \\
+2003 & Xen 虚拟机监视器发布 & 硬件层多租户隔离方案普及 \\
+2007 & cgroup 进入 Linux 内核 & 资源配额边界机制成形 \\
+2008 & 网络 namespace 合并入内核 & 容器视图隔离机制补齐 \\
+2010 & 零信任思路提出 & 放弃内网默认可信，按请求核验 \\
+2013 & Docker 发布 & 容器打包为标准化部署单元 \\
+2010s & 可信执行环境产品化 & 使用中数据的加密隔离边界 \\
+2019 & 零信任框架进入部署讨论 & 位置信任假设被逐次核验取代 \\
+2020 & 模型服务隔离问题进入公开讨论 & 输入归属与可见性成为新边界问题 \\
+2021 & 跨租户与输入归属议题扩大 & 共享模型服务的隔离面被关注 \\
+2024 & 机密计算与模型边界实践推进 & 执行域隔离与输出间接推断持续改进 \\
+2026 & 本手册截点 & 零信任、机密计算、模型边界仍在演进 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、生物边界（必读）}
+\begin{itemize}
+  \item 普通生理学或细胞生物学教材中细胞膜结构与跨膜运输章节——选择透过、
+        通道、载体与主动运输的标准表述；
+  \item 生物膜结构模型演化的综述材料——从脂双层到流动镶嵌模型。
+\end{itemize}
+
+\noindent\textbf{二、制度边界机制（必读）}
+\begin{itemize}
+  \item 城市史与制度史教材中城墙、关卡与市场管理部分——屏障、验核与
+        计价机制的历史形态；
+  \item 财政史教材中关税与通行税章节——过境计价的制度结构。
+\end{itemize}
+
+\noindent\textbf{三、系统与控制论（必读）}
+\begin{itemize}
+  \item Wiener《控制论》导论章节——输入、输出与反馈的基本词汇；
+  \item Bertalanffy《一般系统论》系统与环境、开放系统章节。
+\end{itemize}
+
+\noindent\textbf{四、网络分层与防火墙（必读）}
+\begin{itemize}
+  \item 计算机网络教材中 OSI 模型与 TCP/IP 协议族章节——分层与封装；
+  \item 网络安全教材中包过滤、代理与状态检测章节——规则表与信任边界。
+\end{itemize}
+
+\noindent\textbf{五、隔离与虚拟化（选读/动手）}
+\begin{itemize}
+  \item 操作系统教材中进程地址空间与系统调用章节；
+  \item Xen、容器运行时的公开文档——虚拟机、namespace 与 cgroup 机制说明。
+\end{itemize}
+
+\noindent\textbf{六、新边界形态（选读）}
+\begin{itemize}
+  \item 零信任框架公开资料——按请求授权与最小权限；
+  \item 机密计算联盟与处理器厂商公开文档——可信执行环境能力口径；
+  \item 模型服务公开条款与隔离说明——输入归属与可见性边界。
+\end{itemize}
+
+\noindent\textbf{七、动手项目（选做）}
+\begin{itemize}
+  \item 为一处日常边界列三问清单：能过、被挡、税费；
+  \item 写一个白名单判定脚本，统计放行与阻断条数；
+  \item 按分层方式给一组数据加封装头并逐层拆封；
+  \item 画出某软件的子系统边界与接口往来图；
+  \item 对照审计记录格式，列一条过界行为应留的要素。
+\end{itemize}
+
+\chapter{从零实现：六个小实验}
+\markboth{附录 F\quad 从零实现：六个小实验}{附录 F\quad 从零实现：六个小实验}
+
+以下代码在 Python 3 或 Bash 上可直接跑，用来“看见”正文里的概念；数据均为演示样本。
+
+\noindent\textbf{1. 白名单放行判定}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+allow = {"svc-a", "svc-b", "svc-c"}
+requests = ["svc-a", "svc-x", "svc-b", "svc-d"]
+for r in requests:
+    print(r, "allow" if r in allow else "deny")
+\end{lstlisting}
+
+\noindent\textbf{2. 过界成本分解}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def crossing_cost(copy=0, convert=0, serialize=0, approve=0):
+    return copy + convert + serialize + approve
+print("cost:", crossing_cost(copy=1, convert=2, serialize=1, approve=6))
+\end{lstlisting}
+
+\noindent\textbf{3. 分层封装与拆封}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+layers = ["app", "transport", "network", "link"]
+data = "payload"
+packed = data
+for layer in layers:
+    packed = f"[{layer}]{packed}"
+print("packed:", packed)
+for layer in reversed(layers):
+    packed = packed[len(layer) + 2:-1]
+    print("unwrap", layer, "->", packed)
+\end{lstlisting}
+
+\noindent\textbf{4. 防火墙规则匹配}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+rules = [
+    {"src": "10.0.0.0/8", "dst": "10.1.0.0/16", "port": 443, "act": "allow"},
+]
+def decide(src, dst, port):
+    for r in rules:
+        if src.startswith("10.") and dst.startswith("10.1") and port == r["port"]:
+            return r["act"]
+    return "deny"
+print(decide("10.0.0.5", "10.1.0.9", 443))
+print(decide("10.0.0.5", "10.1.0.9", 22))
+\end{lstlisting}
+
+\noindent\textbf{5. 命名空间视图集合}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+views = {
+    "container-1": ["app", "config"],
+    "container-2": ["app", "logs"],
+}
+for ctr, items in views.items():
+    print(ctr, "sees:", sorted(items))
+print("shared kernel:", "not in any view")
+\end{lstlisting}
+
+\noindent\textbf{6. 资源配额检查}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\small]
+# 规则：单容器 CPU 上限 2.0，内存上限 512 MB
+for entry in "web:1.5:300" "batch:3.0:600"; do
+  name=$(echo "$entry" | cut -d: -f1)
+  cpu=$(echo "$entry" | cut -d: -f2)
+  mem=$(echo "$entry" | cut -d: -f3)
+  if awk -v c="$cpu" 'BEGIN{exit !(c <= 2.0)}' && [ "$mem" -le 512 ]; then
+    echo "$name: within quota"
+  else
+    echo "$name: over quota"
+  fi
+done
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termH}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+细胞膜 & cell membrane & 细胞表面选择透过的边界膜 \\
+选择透过性 & selective permeability & 按物质种类放行与阻挡的性质 \\
+关卡 & checkpoint & 边界开口处验核出入的检查点 \\
+关税 & tariff / transit duty & 货物过界按种类数量计价的税费 \\
+行政边界 & administrative boundary & 簿籍登记与管辖规则划定的范围 \\
+学院 & faculty & 大学中按学科建制的组织单元 \\
+孤立系统 & isolated system & 与环境不交换物质与能量的系统 \\
+开放系统 & open system & 与环境交换物质与能量的系统 \\
+黑箱 & black box & 只看输入输出、不打开内部的分析对象 \\
+反馈 & feedback & 输出结果回送输入端比较的回路 \\
+协议栈 & protocol stack & 分层协议逐层封装往来的结构 \\
+包过滤 & packet filtering & 按分组头部规则放行阻断 \\
+状态检测 & stateful inspection & 按连接上下文判定往来的机制 \\
+沙箱 & sandbox & 不可信代码受限执行的环境 \\
+租户 & tenant & 共享资源上归属独立的使用者单元 \\
+容器 & container & 共享内核上的轻量隔离单元 \\
+零信任 & zero trust & 不按位置定信任、按请求逐次核验 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 推导细胞膜选择透过性为何同时需要通道或载体，而不能只靠脂双层。
+        \textbf{提示}：对照带电离子与大分子的穿膜难度。
+        \textbf{要点}：脂双层只放行小分子与脂溶性物质，其余须经装置运输。
+  \item 推导热力学三类系统划分与边界放行规则的对应关系。
+        \textbf{提示}：按物质交换与能量交换有无分类。
+        \textbf{要点}：孤立两者皆无，封闭只换能量，开放两者皆换。
+  \item 推导分层边界为何要求相邻层接口契约先写清。
+        \textbf{提示}：层内替换不能影响相邻层。
+        \textbf{要点}：契约固定输入输出与条件，内部实现才可独立改动。
+  \item 推导容器隔离强度低于虚拟机的结构性原因。
+        \textbf{提示}：对照共享内容与边界位置。
+        \textbf{要点}：容器共享宿主内核，缺陷可跨容器；虚拟机边界在硬件层。
+  \item 推导零信任为何把边界从外围网络推到每次访问判定。
+        \textbf{提示}：内网位置不再可靠代表信任。
+        \textbf{要点}：每次请求携带身份与上下文逐次核验，权限取最小范围。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处按五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 边界先于内外被定义}\\
+\textbf{要证什么}：切开之后才有内与外，而非先有两侧再画线。\\
+\textbf{怎么证}：分界动作划定范围，两侧身份由边界规则赋予。\\
+\textbf{数值核对}：无数量级，属概念判断。\\
+\textbf{用在正文哪节}：1.1 一次切开。\\
+\textbf{常见错解}：把边界当成现成存在的线条。
+
+\noindent\textbf{2. 膜与壳的指标分工}\\
+\textbf{要证什么}：膜看选择透过，壳看强度防护。\\
+\textbf{怎么证}：对照两类边界的核心机制与失效方式。\\
+\textbf{数值核对}：无；孔隙筛分与强度贯穿各属一类。\\
+\textbf{用在正文哪节}：2.1 膜与壳。\\
+\textbf{常见错解}：把厚壁当成可通透的膜。
+
+\noindent\textbf{3. 接口契约独立于内部实现}\\
+\textbf{要证什么}：内部重写不波及外部调用方。\\
+\textbf{怎么证}：契约固定输入输出与条件，实现藏于边界内。\\
+\textbf{数值核对}：字段不变即兼容。\\
+\textbf{用在正文哪节}：3.2 接口契约。\\
+\textbf{常见错解}：把函数名当成契约全部。
+
+\noindent\textbf{4. 高内聚低耦合的划分方向}\\
+\textbf{要证什么}：同类工作集中内部，跨边界联系集中于接口。\\
+\textbf{怎么证}：内聚看内部紧密程度，耦合看互知细节程度。\\
+\textbf{数值核对}：无；耦合目标是集中而非归零。\\
+\textbf{用在正文哪节}：3.3 耦合与内聚。\\
+\textbf{常见错解}：追求零耦合导致没有协作。
+
+\noindent\textbf{5. 默认动作决定边界基调}\\
+\textbf{要证什么}：规则未覆盖时默认放行或阻断，整体强度不同。\\
+\textbf{怎么证}：遗漏规则在两种默认下分别造成漏挡与误挡。\\
+\textbf{数值核对}：方向判断，无固定数值。\\
+\textbf{用在正文哪节}：4.3 防火墙规则。\\
+\textbf{常见错解}：只看已写规则，忽略默认动作。
+
+\noindent\textbf{6. 权限与责任必须对应}\\
+\textbf{要证什么}：有多大权限担多大责任。\\
+\textbf{怎么证}：权限三元组与责任归属逐条对照。\\
+\textbf{数值核对}：无；转让权限不转移责任即留缺口。\\
+\textbf{用在正文哪节}：5.3 责任归属。\\
+\textbf{常见错解}：认为责任随人自动走，不随权限边界。
+
+\noindent\textbf{7. 可判定性区别于尚未判定}\\
+\textbf{要证什么}：不可判定是框架内无程序，尚未判定是证据不足。\\
+\textbf{怎么证}：对照是否存在保证终止的判定程序。\\
+\textbf{数值核对}：无；与问题重要性无关。\\
+\textbf{用在正文哪节}：6.3 可判定性。\\
+\textbf{常见错解}：把尚未判定当作无解。
+
+\noindent\textbf{8. 数字对象扩散税高于拷贝税}\\
+\textbf{要证什么}：数字副本边际成本低，收回难度大。\\
+\textbf{怎么证}：对照实物与数字两类副本的复制与收回条件。\\
+\textbf{数值核对}：副本数随扩散放大。\\
+\textbf{用在正文哪节}：7.2 拷贝与扩散税。\\
+\textbf{常见错解}：以为拷贝免费就没有成本。
+
+\noindent\textbf{9. 序列化界定信息保留范围}\\
+\textbf{要证什么}：格式约定决定哪些内部细节必须保留。\\
+\textbf{怎么证}：序列化字段清单对照内部表示。\\
+\textbf{数值核对}：丢弃字段比例可计数。\\
+\textbf{用在正文哪节}：7.3 转换与序列化。\\
+\textbf{常见错解}：把序列化只当成格式技术问题。
+
+\noindent\textbf{10. 白名单遗漏造成误挡}\\
+\textbf{要证什么}：默认阻断下清单遗漏即误挡正常对象。\\
+\textbf{怎么证}：对照白名单与黑名单默认动作。\\
+\textbf{数值核对}：无；维护方向是补全清单。\\
+\textbf{用在正文哪节}：8.2 白名单与黑名单。\\
+\textbf{常见错解}：断言白名单必然更安全而不计清单质量。
+
+\noindent\textbf{11. 审计不阻止当次过界}\\
+\textbf{要证什么}：留痕服务事后追溯，不当场判定。\\
+\textbf{怎么证}：区分规则判定与记录归档两个环节。\\
+\textbf{数值核对}：审计条数可统计占比。\\
+\textbf{用在正文哪节}：8.4 审计留痕。\\
+\textbf{常见错解}：把审计当成实时防护。
+
+\noindent\textbf{12. 侧信道走明规则之外}\\
+\textbf{要证什么}：间接观测可绕过明文规则带出信息。\\
+\textbf{怎么证}：对照直接读取与时间流量等观测面。\\
+\textbf{数值核对}：差异来自可观测现象。\\
+\textbf{用在正文哪节}：9.3 侧信道观测。\\
+\textbf{常见错解}：挡住直接读取即认为无泄漏。
+
+\noindent\textbf{13. 失效重建须回到规则集合}\\
+\textbf{要证什么}：只清理事故结果不修补规则脱节。\\
+\textbf{怎么证}：止损、定位、重画三步对照失效路径。\\
+\textbf{数值核对}：无；同类路径需逐条复查。\\
+\textbf{用在正文哪节}：9.4 失效后重建。\\
+\textbf{常见错解}：补上当前个案即宣告安全。
+
+\noindent\textbf{14. 隔离强度与运行开销成对}\\
+\textbf{要证什么}：边界下沉越强，冗余与开销越高。\\
+\textbf{怎么证}：对照进程、虚拟机、容器三类边界的共享内容。\\
+\textbf{数值核对}：启停速度与系统占用量级不同。\\
+\textbf{用在正文哪节}：2.4 物理边界代价。\\
+\textbf{常见错解}：认为某类隔离方案单边占优。
+
+\noindent\textbf{15. 跨域类比仅限结构层面}\\
+\textbf{要证什么}：生物、工程与组织边界结构相似，机制材料不同。\\
+\textbf{怎么证}：对照各域边界的装置与失效条件。\\
+\textbf{数值核对}：无；类比不移植具体机制。\\
+\textbf{用在正文哪节}：5.4 跨域统一看法。\\
+\textbf{常见错解}：把生物膜机制直接套到工程边界。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. 细胞边界先见轮廓后认机制}\\
+\textbf{要证什么}：观察顺序受分辨力与分析手段限制。\\
+\textbf{怎么证}：从软木死壁观察到膜化学组成确认的时间间隔。\\
+\textbf{数值核对}：间隔以百年计。\\
+\textbf{用在正文哪节}：第二部 1.1。\\
+\textbf{常见错解}：以为早期看到的就是活细胞膜。
+
+\noindent\textbf{2. 主动运输克服浓度梯度}\\
+\textbf{要证什么}：逆差方向运输须耗能。\\
+\textbf{怎么证}：对照顺差扩散与逆差主动运输。\\
+\textbf{数值核对}：演示浓度比 8 倍。\\
+\textbf{用在正文哪节}：第二部 1.5。\\
+\textbf{常见错解}：认为膜上物质流动都不耗能。
+
+\noindent\textbf{3. 关卡四层机制缺一开口}\\
+\textbf{要证什么}：屏障、验核、计税、登记各管一段。\\
+\textbf{怎么证}：缺一层即对应位置失去判定或留痕。\\
+\textbf{数值核对}：无。\\
+\textbf{用在正文哪节}：第二部 2.5。\\
+\textbf{常见错解}：把收税当成关卡全部职能。
+
+\noindent\textbf{4. 分科换深度也换协作成本}\\
+\textbf{要证什么}：专门化提高积累深度，抬高跨学科往来成本。\\
+\textbf{怎么证}：对照方法补训、术语翻译与标准对齐三项。\\
+\textbf{数值核对}：无。\\
+\textbf{用在正文哪节}：第二部 3.6。\\
+\textbf{常见错解}：把分科边界当成自然现成。
+
+\noindent\textbf{5. 封闭系统熵增走向均一}\\
+\textbf{要证什么}：无外部输入时内部差异自发抹平。\\
+\textbf{怎么证}：第二定律按孤立与封闭系统表述。\\
+\textbf{数值核对}：平衡态无可用梯度差。\\
+\textbf{用在正文哪节}：第二部 4.2。\\
+\textbf{常见错解}：把封闭当成稳定不变。
+
+\noindent\textbf{6. 黑箱隐藏内部状态}\\
+\textbf{要证什么}：外部只承认输入输出接口。\\
+\textbf{怎么证}：对照可观察面与内部状态集合。\\
+\textbf{数值核对}：无。\\
+\textbf{用在正文哪节}：第二部 5.2。\\
+\textbf{常见错解}：把输出可见当成内部全部可知。
+
+\noindent\textbf{7. 分层封装逐层加头}\\
+\textbf{要证什么}：发送向下加头，接收向上拆封。\\
+\textbf{怎么证}：按协议栈层级跟踪数据形态。\\
+\textbf{数值核对}：层数即封装拆封环节数。\\
+\textbf{用在正文哪节}：第二部 7.4。\\
+\textbf{常见错解}：以为下层能读上层应用内容。
+
+\noindent\textbf{8. 规则顺序影响判定结果}\\
+\textbf{要证什么}：规则按序匹配，先后写错会改判。\\
+\textbf{怎么证}：调整规则顺序对照同一条连接。\\
+\textbf{数值核对}：无。\\
+\textbf{用在正文哪节}：第二部 8.6。\\
+\textbf{常见错解}：把规则集当成无序清单。
+
+\noindent\textbf{9. chroot 不是完整隔离}\\
+\textbf{要证什么}：视图切分之外仍共享内核与系统资源。\\
+\textbf{怎么证}：对照可见文件集与共享资源清单。\\
+\textbf{数值核对}：无。\\
+\textbf{用在正文哪节}：第二部 9.2。\\
+\textbf{常见错解}：把文件视图隔离当成强隔离。
+
+\noindent\textbf{10. 租户边界以归属定责任}\\
+\textbf{要证什么}：资源、网络与数据按租户划分归属。\\
+\textbf{怎么证}：对照权限授予与事故追溯依据。\\
+\textbf{数值核对}：无。\\
+\textbf{用在正文哪节}：第二部 10.3。\\
+\textbf{常见错解}：共享硬件上默认互为可信。
+
+\noindent\textbf{11. namespace 管视图，cgroup 管配额}\\
+\textbf{要证什么}：两类机制分工不同，合起来才是容器边界。\\
+\textbf{怎么证}：对照“看到什么”与“能用多少”。\\
+\textbf{数值核对}：配额按 CPU、内存限额计。\\
+\textbf{用在正文哪节}：第二部 11.2、11.3。\\
+\textbf{常见错解}：只用视图隔离判断容器隔离强度。
+
+\noindent\textbf{12. 零信任不取消边界}\\
+\textbf{要证什么}：信任判定位置从外围推到每次请求。\\
+\textbf{怎么证}：对照位置信任与上下文核验两种依据。\\
+\textbf{数值核对}：无。\\
+\textbf{用在正文哪节}：第二部 12.1。\\
+\textbf{常见错解}：以为零信任等于没有边界。

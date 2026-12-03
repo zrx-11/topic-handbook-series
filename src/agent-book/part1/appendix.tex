@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与复杂度口径}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法/口径}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法/口径}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+智能体循环 & $o_t\to\text{决策}\to a_t\to o_{t+1}$，harness 组装上下文并执行动作 \\
+环境转移 & $s_{t+1}=f(s_t,a_t)$，观察 $o_t=g(s_t)$，状态不可直接访问 \\
+目标驱动判定 & 终态对照验收条件 $q(\tau)$；奖励驱动按 $\sum_t\gamma^t r_t$ 评估 \\
+工具登记 & $t_j=(\text{name},\text{description},\text{schema})$，参数含类型/范围/必填 \\
+幂等 & 同一意图重复执行多次，结果与一次相同；靠幂等键与唯一约束保证 \\
+错误回执 & $o_{\mathrm{tool}}=(\text{status},\text{message},\text{detail},\text{retryable})$ \\
+上下文预算 & 固定项 + 历史 + 观察 + 记忆 $\le W$（token 计） \\
+轨迹 & $\tau=(o_1,r_1,a_1,o_2,\dots,a_t)$，推理与动作交替留存 \\
+ReAct & 思考—动作—回执逐轮交替；步数与预算由外层计数 \\
+搜索树 & 根节点任务，分支为动作；评估函数剪枝；写动作分支谨慎回退 \\
+子目标粒度 & 一到几步可完成，验收条件可独立判定，依赖与工具写明 \\
+评审分层 & 自检 → 可执行校验 → 独立评审；关键交付保留人工复核 \\
+消息结构 & 发送/接收角色、意图、内容、引用、状态标记；经 harness 通道传递 \\
+任务通过率 & 通过样本数 / 样本总数，按难度桶与判分器版本分别统计 \\
+任务成本 & $C=\sum_t(p_{\mathrm{in}}b_{\mathrm{in},t}+p_{\mathrm{out}}b_{\mathrm{out},t})$，失败重试计入 \\
+延迟分解 & $T=T_{\mathrm{queue}}+T_{\mathrm{prefill}}+T_{\mathrm{gen}}+T_{\mathrm{tool}}+T_{\mathrm{loop}}$ \\
+权限 & $P=(\text{角色},\text{工具集},\text{范围},\text{有效期},\text{确认要求})$，默认拒绝 \\
+可复现记录 & 系统版本、任务集版本、判分器版本、种子、完整轨迹一并存档 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item Agent 与 Harness 各自指什么？哪些部件属于编排层？
+        \textbf{要点}：感知—决策—行动的实体；包成可执行系统的编排层（工具、状态、循环、权限、评测）。
+  \item 状态 $s_t$ 与观察 $o_t$ 的区别是什么？智能体能直接拿到哪个？
+        \textbf{要点}：$o_t=g(s_t)$；只能拿到观察，历史观察用于估计状态。
+  \item 奖励驱动环境与目标驱动环境在反馈时机与信号上有何不同？
+        \textbf{要点}：逐步数值奖励 vs 终态验收判定。
+  \item 工具 schema 至少要写清哪些字段？描述说明由谁消费？
+        \textbf{要点}：名称、类型、范围、必填、约束；模型选择工具时消费。
+  \item 为什么写入类动作需要幂等键？重复回执丢失时如何处理？
+        \textbf{要点}：防重复副作用；先按键查询，命中返回原记录。
+  \item 上下文预算由哪几部分组成？哪部分随轨迹增长？
+        \textbf{要点}：指令/目标/工具/观察/历史/记忆；历史项增长。
+  \item ReAct 轨迹由哪几类元素交替组成？循环控制由谁持有？
+        \textbf{要点}：观察、推理、动作；步数上限与回退在 harness。
+  \item 自检、可执行校验、独立评审各能抓哪类问题？
+        \textbf{要点}：疏漏不一致；确定结论；独立视角与语义质量。
+  \item 多智能体的角色按什么判据划分？新增角色要回答什么？
+        \textbf{要点}：职责可独立验收；独立交付物与去掉后缺的一段。
+  \item 最小授权的默认取向是什么？临时提权如何管理？
+        \textbf{要点}：默认拒绝、按需开放；限时、有理由、结束回收。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 轨迹 20 步、每步观察 300 token，历史占用多少？固定项 1800 token 时共多少？
+        \textbf{要点}：历史 6000；合计 7800 token。
+  \item 窗口 8000 token，固定项 1800，最近 4 步逐步留存共 1200，历史还剩多少预算？
+        \textbf{要点}：$8000-1800-1200=5000$ token。
+  \item 任务集 50 题：简单 19/20、中等 14/20、困难 4/10，整体通过率？
+        \textbf{要点}：37/50 = 74\%。
+  \item 上题规则通过 37 题中 2 题语义不达标，修正后通过率？
+        \textbf{要点}：35/50 = 70\%。
+  \item 9 步任务，每轮输入 4.0k、输出 120 token，输入与输出各多少？
+        \textbf{要点}：输入 36k；输出 1.08k token。
+  \item 稳定前缀每轮 1.8k，9 步共多少前缀 token？历史观察每轮 2.2k 共多少？
+        \textbf{要点}：前缀 16.2k；观察 19.8k token。
+  \item 失败样本 12 步、8.1k token；成功 9 步、6.2k token，各列成本口径。
+        \textbf{要点}：失败与成功分开统计，失败重试计入。
+  \item 延迟五段：排队 1.5s、prefill 0.8s、生成每轮 3s×9、工具 25s，总时长量级？
+        \textbf{要点}：约 $1.5+0.8+27+25\approx54.3$ 秒（口径估算）。
+  \item 双角色任务消息 7 条，每轮上下文 4k token，粗算上下文装载量（轮次口径）。
+        \textbf{要点}：约按角色轮次 × 4k；消息往返另计。
+  \item 权限清单：只读工具 3 个、写入目录 1 个前缀、外发域名 0 个，属哪一级授权？
+        \textbf{要点}：只读优先的最小授权；写入限定范围，无外发。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 推导任务成本公式，并说明失败重试为何必须计入实际轮次。
+        \textbf{要点}：逐轮输入输出求和；重试发生即占轮次与 token。
+  \item 由上下文预算式推导压缩必要性：历史项随步数线性增长时窗口如何被挤占。
+        \textbf{要点}：固定项之外留给历史的余量随步数收窄。
+  \item 推导延迟分解式，说明多轮任务总时长为何主要由轮次与工具等待决定。
+        \textbf{要点}：$T_{\mathrm{loop}}$ 与 $T_{\mathrm{tool}}$ 按轮次累加。
+  \item 推导评审分层的必要性：同一系统为何难以抓出自身系统性误判。
+        \textbf{要点}：执行与判断共享同一偏向；独立视角补盲区。
+  \item 推导最小授权与沙箱的分工：哪一层防越界，哪一层防路径破口。
+        \textbf{要点}：权限层限定可用能力，沙箱限制执行环境边界。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termD}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+智能体 & agent & 能感知—决策—行动的实体 \\
+编排层 & harness & 把模型包成可执行系统的工具/状态/循环/权限/评测层 \\
+状态 & state & 环境全貌，不被智能体直接访问 \\
+观察 & observation & 状态经观察函数落到眼前的部分 \\
+动作 & action & 智能体作用回环境的操作 \\
+目标 & goal & 任务方向与终态验收依据 \\
+工具 & tool & 注册表中可调用的结构化能力 \\
+模式描述 & schema & 参数名称、类型、范围与必填约定 \\
+幂等 & idempotency & 重复执行多次结果与一次相同 \\
+上下文窗口 & context window & 单轮可见信息的 token 上限 \\
+外部记忆 & external memory & 窗口之外可检索取回的留存 \\
+规划 & planning & 子目标分解与先后依赖安排 \\
+自检 & self-check & 生成后对照清单复查疏漏 \\
+可执行校验 & executable check & 断言、测试与回读比对等确定检查 \\
+评审器 & reviewer & 与执行方分离的独立判断者 \\
+多智能体 & multi-agent & 多角色按消息协作完成任务 \\
+任务集 & benchmark/task set & 带输入、目标与验收的评测样本集合 \\
+最小授权 & least privilege & 只授予完成任务所必需的能力与范围 \\
+沙箱 & sandbox & 受限的受控执行环境 \\
+注入攻击 & prompt injection & 外部内容伪装成指令带偏系统 \\
+\end{longtable}}

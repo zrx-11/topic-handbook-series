@@ -1,0 +1,126 @@
+\chapter{许可证家族：copyleft、宽松许可与文件级 copyleft}
+\markboth{第 2 章\quad 许可证家族}{第 2 章\quad 许可证家族}
+
+第 1 章定义了权利清单，这一章看权利清单在实际许可证中怎么落地。
+家族按\textbf{回传义务的强度}分三档：强 copyleft、宽松许可、文件级 copyleft。
+选许可证不是选立场，是给“代码被拿走之后可以发生什么”定规则。
+
+\section{copyleft 谱系：GPL / LGPL / AGPL}
+
+GNU 通用公共许可证（GPL）是强 copyleft：基于 GPL 代码形成的\textbf{衍生作品}，
+整体再分发时必须以 GPL 发布，并提供对应源码。三档变体覆盖不同场景：
+
+\begin{itemize}
+  \item \textbf{GPL}：强 copyleft。静态或动态链接形成的整体是否构成衍生作品，
+        实践中按具体形态判断；分发二进制必须随附源码或源码获取方式。
+  \item \textbf{LGPL}：弱 copyleft，面向函数库。专有程序可以以约定方式链接 LGPL 库；
+        库本身的修改仍须以 LGPL 公开。
+  \item \textbf{AGPL}：在 GPL 基础上把触发条件延伸到\textbf{网络交互}：
+        用户通过网络与程序交互，即须向其提供对应源码。
+\end{itemize}
+
+\textbf{copyleft 的保护对象是“自由”本身}：它要求下游把同样的权利传下去，
+代价是对闭源再利用形成约束。三档之间不是高低优劣，是回传范围与适用场景不同。
+
+\section{宽松许可谱系：MIT / BSD / Apache}
+
+宽松许可授予使用、修改、再分发权利，\textbf{不要求衍生作品回传源码}。
+
+\begin{itemize}
+  \item \textbf{MIT}：条款最短，保留版权声明与许可文本即可；未写显式专利授权条款。
+  \item \textbf{BSD}：二分条款版与三分条款版；三分条款额外禁止用原作者名义为衍生产品背书。
+  \item \textbf{Apache License 2.0}：宽松许可之外，加入显式专利授权、
+        专利报复条款（专利诉讼触发授权终止）与商标使用限制。
+\end{itemize}
+
+\textbf{宽松许可的代价由谁承担}：作者不要求下游回馈代码，但也不阻止下游把
+修改版闭源商用。选择宽松许可，等于放弃“强制回传”这一工具。
+
+\section{MPL 与文件级 copyleft}
+
+Mozilla 公共许可证（MPL）走中间路线：copyleft 作用在\textbf{文件粒度}。
+
+\begin{enumerate}
+  \item MPL 覆盖的文件，修改后再分发仍须以 MPL 公开；
+  \item 同一更大作品中，MPL 文件可以与专有文件组合，专有文件不受 MPL 约束；
+  \item 不要求整个聚合作品统一许可证。
+\end{enumerate}
+
+\textbf{文件级 copyleft 是对“强 copyleft 覆盖过宽”与“宽松许可无回传”的折中}：
+保住核心文件的自由，同时允许与其他许可的代码混合。
+
+\section{兼容性与许可证选择}
+
+许可证兼容指代码能否在同一作品中组合。基本规则：
+
+\begin{equation}
+\text{宽松许可代码}\to\text{可被 GPL 作品吸收};\quad
+\text{GPL 代码}\to\text{不能并入专有作品}.
+\end{equation}
+
+常见兼容关系：MIT、BSD 代码可进入 GPL 项目；Apache 2.0 与 GPLv3 兼容，
+与 GPLv2 不兼容；GPLv2 代码与 GPLv3 代码默认不能直接合并（具体以两份许可证文本为准）。
+选择时先回答三个问题：是否允许闭源商用？修改是否要求回传？网络服务是否触发披露？
+
+\begin{keypoint}
+\kp{一句话}许可证按回传强度分三档：强 copyleft（GPL/AGPL）、文件级（MPL）、
+宽松（MIT/BSD/Apache）；兼容与否看组合方向，不看名字长短。
+\end{keypoint}
+
+\section{算例：一次许可兼容性推演}
+
+某项目由三个模块组成：模块 A 为 MIT，模块 B 为 GPLv3，模块 C 为 Apache 2.0。
+
+\begin{enumerate}
+  \item A 进入整体：MIT 不阻止，整体可按 GPLv3 发布；
+  \item C 进入整体：Apache 2.0 与 GPLv3 兼容，可随整体以 GPLv3 发布；
+  \item 若计划把整体并入专有闭源产品：B 的 GPLv3 阻止这一路径，
+        除非取得版权人另行授权（双许可，见第 7 章）。
+\end{enumerate}
+
+再假设该产品以网络服务形式对外提供、不分发二进制：AGPL 模块会因网络交互
+触发源码提供义务；GPL 模块在不分发的形态下，回传义务不被触发。
+\textbf{触发条件随分发形态与网络形态变化}，推演时必须先写清交付方式。
+
+\section{深入：条款逐条比对}
+
+六类条款在各许可证中的有无，是合规审查的对照清单：
+
+\begin{enumerate}
+  \item \textbf{版权声明保留}：六类许可证均要求再分发时保留原声明；
+  \item \textbf{专利授权}：Apache 2.0 显式授予；MIT/BSD 未写；GPL 家族在后续版本中含专利条款；
+  \item \textbf{专利报复}：Apache 2.0 与 GPLv3 含诉讼触发终止条款；
+  \item \textbf{背书限制}：BSD 三分条款与 Apache 2.0 禁止冒用名义；
+  \item \textbf{源码回传范围}：GPL 覆盖衍生作品，LGPL 覆盖库，MPL 覆盖文件，宽松许可不要求；
+  \item \textbf{免责声明}：全部许可证均按现状提供，排除担保责任。
+\end{enumerate}
+
+\textbf{没有“最开放”的单一许可证}：回传越宽，对下游闭源利用约束越强；
+条款越短，专利与背书等灰色地带留得越多。
+
+\section{三个常见误解}
+\noindent\textbf{一、“MIT 是最自由的许可证。”}MIT 条款短、限制少，
+但未含显式专利授权；自由软件标准下它满足四大自由，“最自由”是评价而非分类。
+
+\noindent\textbf{二、“用了 GPL 就必须公开全部代码。”}GPL 的回传义务在\textbf{再分发}时触发；
+内部使用、未对外分发的修改，不触发源码公开义务。
+
+\noindent\textbf{三、“链接方式决定一切。”}链接是判断衍生作品的证据之一，
+不是唯一标准；静态/动态链接、整体功能划分、接口约定都在判断范围内，
+边界情形以许可证文本与法律意见为准。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 说出 GPL、LGPL、AGPL 各自最主要的适用场景。
+        提示：整体作品、函数库、网络服务。
+  \item MIT 与 Apache 2.0 在专利条款上差在哪？
+        提示：后者显式授权并含报复条款。
+  \item MPL 的 copyleft 作用在什么粒度？
+        提示：文件级，允许与专有文件同处一个作品。
+  \item 把 GPL 模块并入专有闭源产品，受哪一条阻止？有哪一条例外路径？
+        提示：强 copyleft；双许可另行授权。
+  \item 网络服务形态下，哪类许可证的披露义务会被触发？
+        提示：AGPL 的网络交互条款。
+\end{enumerate}
+
+\needspace{15\baselineskip}

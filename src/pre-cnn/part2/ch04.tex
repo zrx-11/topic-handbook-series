@@ -1,0 +1,122 @@
+\chapter{2013--2014：VGG 与 GoogLeNet，两条路线}
+\markboth{第 4 章\quad 2013--2014：VGG 与 GoogLeNet，两条路线}{第 4 章\quad 2013--2014：VGG 与 GoogLeNet，两条路线}
+
+AlexNet 之后，问题变成“怎么再深一点”。2014 年给出两个答案：VGG 用 $3\times3$ 一路堆到 19 层，
+GoogLeNet 用多尺度并联堆到 22 层、参数只有前者的 1/25。这一章对比这两条路线。
+
+\section{2013：ZFNet 的可视化}
+
+ZFNet 的贡献不是结构，是\textbf{把卷积核画出来看}：底层学边缘与颜色，
+中层学纹理与部件，高层学物体。它还发现 AlexNet 的第一层 $11\times11$、$s=4$ 太粗，
+改成 $7\times7$、$s=2$。这一改动带来约 1.5 个点——说明\textbf{步幅与核尺寸的搭配}本身就是信息通道。
+
+\section{VGG：把深度做成可复制的配方}
+
+核心观察：两个 $3\times3$ 堆叠的感受野等于一个 $5\times5$，三个等于 $7\times7$，但参数更少：
+
+\begin{equation}
+\frac{2\cdot3^2}{5^2}=0.72,\qquad \frac{3\cdot3^2}{7^2}=0.55 .
+\end{equation}
+
+同时多了一次非线性。于是 VGG 只用 $3\times3$、$s=1$，每过一个 stage 做一次 $2\times2$ 池化，
+一路堆到 16/19 层。结果是 138M 参数、$15.5$\,GFLOPs、top-5 8.8\%。
+
+代价说清楚：\textbf{参数几乎全在最后三个全连接}（约 119M），卷积部分只占 15M。
+这也解释了为什么后来的架构都在想办法去掉全连接。
+
+\section{GoogLeNet：宽度与多尺度}
+
+Inception 模块把 $1\times1$、$3\times3$、$5\times5$ 与池化\textbf{并联}，再拼接。
+两个关键设计：
+
+\begin{enumerate}
+  \item \textbf{$1\times1$ 降维}：$3\times3$ 与 $5\times5$ 分支前先降到 16--32 通道，
+        把计算压到可接受；$5\times5$ 的 $25$ 倍成本被这一步吃掉大半；
+  \item \textbf{全局平均池化替代全连接}：参数量从 119M 降到 5M，模型只有 7M 参数。
+\end{enumerate}
+
+结果 top-5 6.7\%，比 VGG 好，参数少 25 倍。代价是模块结构复杂、实现琐碎，
+以及“每个分支几通道”需要手工调。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{2014 年的两种路线}
+\label{tab:vgg-vs-goog}
+\begin{tabular}{@{}p{3.2cm}p{3.4cm}p{3.6cm}p{4.6cm}@{}}
+\toprule
+\theadrow
+ & VGG-19 & GoogLeNet & 差别在哪 \\
+\midrule
+深度 & 19 层 & 22 层 & 相近 \\
+参数 & 138M & 7M & 20 倍 \\
+计算 & 19.6G & 1.4G & 14 倍 \\
+拓扑 & 单链 & 多分支 & 宽度换深度 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keypoint}
+\kp{这一年的真正教训}“更深”不是唯一方向。VGG 证明堆叠有效但昂贵，
+GoogLeNet 证明\textbf{结构化的稀疏连接}可以在同等精度下把计算压一个数量级。
+2015 年之后的效率竞赛，起点在这里。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：VGG-16 与 GoogLeNet 的账}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{两种“更深”的代价（ImageNet，单 crop）}
+\label{tab:vgg-goog-flops}
+\begin{tabular}{@{}p{3.2cm}p{2.3cm}p{2.3cm}p{2.9cm}p{2.9cm}@{}}
+\toprule
+\theadrow
+模型 & 深度 & 参数 & FLOPs & top-5 \\
+\midrule
+VGG-16 & 16 & 138M & 15.5G & 7.3\% \\
+GoogLeNet & 22 & 7M & 1.4G & 6.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+GoogLeNet 更深、更准、参数少 20 倍、算力少 11 倍。差别不在深度，在\textbf{怎么花算力}：
+VGG 把算力平摊在 $3\times3$ 上，GoogLeNet 把算力花在多尺度与 $1\times1$ 降维上。
+
+\section{深入：Inception 的 $1\times1$ 降维算术}
+
+一个 Inception 模块的输入是 $28\times28\times256$。若直接做 $5\times5$、64 通道卷积：
+
+\begin{equation}
+5^2\cdot256\cdot64\cdot28^2=321\text{M 乘加}.
+\end{equation}
+
+先 $1\times1$ 降到 32 通道，再 $5\times5$ 升到 64：
+
+\begin{equation}
+1^2\cdot256\cdot32\cdot28^2+5^2\cdot32\cdot64\cdot28^2=6.4\text{M}+40.1\text{M}=46.5\text{M},
+\end{equation}
+
+降了 7 倍，精度几乎不掉。这就是“瓶颈”思想：\textbf{先用 $1\times1$ 把通道压下去，再做空间卷积}。
+ResNet 的 bottleneck 是同一思想的另一版（第一部 1.5 节的误读清单里提过）。
+
+
+\needspace{15\baselineskip}
+\section{再深入：辅助分类器为什么消失}
+
+GoogLeNet 在中间层挂了两个辅助分类头，损失加权 0.3：
+
+\begin{equation}
+L=L_{\text{main}}+0.3L_{\text{aux1}}+0.3L_{\text{aux2}} .
+\end{equation}
+
+论文的说法是“缓解深层梯度消失”。但后续实验发现：
+
+\begin{enumerate}
+  \item 有 BN 与残差之后，梯度不再需要“中间监督”；
+  \item 辅助头在推理时被删掉，训练/推理结构不一致；
+  \item 去掉它只掉 0.2--0.3 个点，而实现复杂度翻倍。
+\end{enumerate}
+
+\textbf{模式}：辅助损失是“没有残差时的权宜之计”。残差解决了梯度通路之后，它就失去了存在理由。
+

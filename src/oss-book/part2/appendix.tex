@@ -1,0 +1,434 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{开源大事年表（1955--2026）}\label{tab:chronO}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1955 & SHARE 成立 & 用户组织共享程序与经验 \\
+1961 & DECUS 形成 & DEC 用户组交换磁带软件 \\
+1969 & Unix 起步 & Bell 实验室原型系统 \\
+1973 & C 重写 Unix & 跨机可移植性确立 \\
+1979 & V7 Unix 流传 & 学术渠道扩散源码 \\
+1983 & GNU 公告发布 & 自由软件运动起点 \\
+1985 & FSF 成立 & 资金归集与法律通道 \\
+1989 & GPL v1 发布 & copyleft 条款定型 \\
+1991 & GPLv2 与 Linux 公告 & 强 copyleft 稳定；内核原型起步 \\
+1992 & GNU 工具链结合 Linux & 组装出完整自由系统 \\
+1993 & NetBSD/FreeBSD 起步 & BSD 谱系分叉演进 \\
+1994 & 4.4BSD-Lite 发布 & 清理后的净版基线 \\
+1995 & Apache 项目起步 & Web 服务器基础设施形成 \\
+1998 & Netscape 开放源码 & Mozilla 基线公开 \\
+1998 & OSI 成立 & 开源定义与许可证认证 \\
+2000 & IBM 押注 Linux & 商业支持链条成形 \\
+2004 & Firefox 1.0 发布 & 基金会支撑终端产品 \\
+2004 & Ubuntu 发起 & 发行版商业化路径 \\
+2007 & GPLv3 发布 & 专利与反锁定条款入文 \\
+2008 & GitHub 上线 & Web 托管协作平台 \\
+2010 & OpenStack 起步 & 多公司共治云平台 \\
+2010s & Hadoop 生态成形 & 大数据托管与分工 \\
+2021 & Log4Shell 披露 & 传递依赖风险公开暴露 \\
+2021 & Elastic 许可变更 & 源码可见受限形态出现 \\
+2022 & Redis 许可变更 & 社区分叉出 Valkey \\
+2026 & 本手册截点 & SBOM 制度化、AI 许可争议进行中 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、通史与纲领（必读）}
+\begin{itemize}
+  \item Stallman，GNU 宣言与自由软件立场文本——四大自由的原始表述；
+  \item Raymond，《大教堂与集市》——分布式协作的早期论述。
+\end{itemize}
+
+\noindent\textbf{二、许可证原文（必读）}
+\begin{itemize}
+  \item GPLv2、GPLv3、LGPL、AGPL 文本——copyleft 谱系条款；
+  \item MIT、BSD 二分/三分条款、Apache 2.0、MPL 文本——宽松与文件级谱系。
+\end{itemize}
+
+\noindent\textbf{三、治理与社区（必读）}
+\begin{itemize}
+  \item Linux 内核治理与子系统维护者文档；
+  \item 典型基金会章程与项目治理文档样本。
+\end{itemize}
+
+\noindent\textbf{四、供应链合规（选读/动手）}
+\begin{itemize}
+  \item SBOM 公开交换格式规范字段说明；
+  \item 许可证扫描工具的文档与归类规则。
+\end{itemize}
+
+\noindent\textbf{五、商业模式（选读）}
+\begin{itemize}
+  \item 开放核心产品的公开案例说明；
+  \item 双许可厂商的商业版条款说明。
+\end{itemize}
+
+\noindent\textbf{六、AI 许可（选读）}
+\begin{itemize}
+  \item 典型模型权重许可条款文本；
+  \item OSI 关于“开源模型”定义的公开讨论材料。
+\end{itemize}
+
+\noindent\textbf{七、动手项目（选做）}
+\begin{itemize}
+  \item 克隆一个仓库，通读 LICENSE/COPYING 并归类许可证家族；
+  \item 为一个小项目生成 SBOM 清单；
+  \item 跑一次许可证扫描，标出未声明条目；
+  \item 统计某仓库近一年贡献者分布与集中度；
+  \item 按模块熟悉度粗估一个项目的巴士系数。
+\end{itemize}
+
+\chapter{从零实现：七个小实验}
+\markboth{附录 F\quad 从零实现：七个小实验}{附录 F\quad 从零实现：七个小实验}
+
+以下代码在 Python 3 上可直接跑，用来“看见”正文里的概念；数据均为演示样本。
+
+\noindent\textbf{1. 统计直接依赖与传递依赖}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+deps = {"app": ["a", "b"], "a": ["c"], "b": [], "c": ["d"], "d": []}
+direct = deps["app"]
+seen, queue = set(), list(direct)
+while queue:
+    x = queue.pop()
+    for n in deps.get(x, []):
+        if n not in seen:
+            seen.add(n); queue.append(n)
+print("direct:", len(direct), "transitive:", len(seen))
+\end{lstlisting}
+
+\noindent\textbf{2. 按关键词归类许可证}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+text = """Permission is hereby granted, free of charge, ...
+          Permission to use, copy, modify, distribute."""
+t = text.lower()
+if "patent" in t:
+    kind = "Apache-like (patent clause)"
+elif "warranty" in t and "liability" in t:
+    kind = "MIT/BSD-like permissive"
+else:
+    kind = "unclassified"
+print(kind)
+\end{lstlisting}
+
+\noindent\textbf{3. 贡献者分布统计}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+shortlog = [("Alice", 42), ("Bob", 30), ("Carol", 12), ("Dave", 6)]
+total = sum(n for _, n in shortlog)
+top2 = sum(n for _, n in shortlog[:2])
+print("total commits:", total)
+print("top2 share: %.1f%%" % (100 * top2 / total))
+\end{lstlisting}
+
+\noindent\textbf{4. 巴士系数粗估}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+module_people = {"net": ["Alice"], "fs": ["Bob", "Carol"], "drv": ["Dave"]}
+single = [m for m, p in module_people.items() if len(p) == 1]
+print("modules with single owner:", single)
+print("bus factor ~", 1 if single else 2)
+\end{lstlisting}
+
+\noindent\textbf{5. issue 关闭率}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+statuses = ["closed", "closed", "open", "closed", "open", "closed"]
+closed = statuses.count("closed")
+print("close rate: %.1f%%" % (100 * closed / len(statuses)))
+\end{lstlisting}
+
+\noindent\textbf{6. 生成 SBOM JSON}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import json
+components = [
+    {"name": "liblog", "version": "1.2.0", "license": "Apache-2.0"},
+    {"name": "httpcli", "version": "3.0.1", "license": "MIT"},
+]
+sbom = {"components": components}
+print(json.dumps(sbom, ensure_ascii=False, indent=2))
+\end{lstlisting}
+
+\noindent\textbf{7. 许可证兼容推演}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\small]
+# 规则：宽松(MIT/BSD/Apache)可进入 GPL 作品；GPL 不可并入专有产品
+for combo in "MIT+GPL" "GPL+proprietary" "Apache+GPLv3"; do
+  case "$combo" in
+    *"+proprietary") echo "$combo: blocked by copyleft" ;;
+    *) echo "$combo: compatible by direction" ;;
+  esac
+done
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termO2}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+用户组 & user group & 厂商用户互助组织 \\
+教育许可 & educational license & 限教学研究用途的分发 \\
+分叉 & fork & 复制代码独立演进 \\
+补丁 & patch & 文本格式的改动集合 \\
+邮件列表 & mailing list & 线程存档的公开讨论通道 \\
+内核治理 & kernel governance & 子系统维护者分层结构 \\
+公共品 & public good & 使用不排他的共享资源 \\
+搭便车 & free riding & 享用收益而不回馈投入 \\
+双许可 & dual licensing & 双轨许可证并行提供 \\
+托管服务 & managed hosting & 部署运维并转售服务 \\
+发行版 & distribution & 打包适配的系统集成 \\
+反锁定 & anti-tivoization & 禁止技术措施阻止改版运行 \\
+版本分裂 & license fragmentation & 许可证版本间默认不兼容 \\
+利益错位 & upstream-host mismatch & 上游与托管方收益不对等 \\
+传递漏洞 & transitive vulnerability & 二级以下依赖中的漏洞 \\
+开放权重 & open weights & 模型权重按条款开放 \\
+源码可见 & source-visible & 代码或权重可查看但条款受限 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 从“著作权自动取得”推导多人贡献后权利为何分散，以及集中处置需要什么前提。
+        \textbf{提示}：各段补丁各归其作者；集中处置需 CLA 授权或转让。
+        \textbf{要点}：分散权属下项目方不能单独换许可或对外授权。
+  \item 推导强 copyleft 作品在“分发二进制 / 网络服务 / 内部使用”三种形态下
+        回传义务的触发差异。
+        \textbf{提示}：触发条件看再分发与交付形态。
+        \textbf{要点}：AGPL 另按网络交互触发；内部使用不触发回传。
+  \item 推导巴士系数为何是风险指标而非声望指标，并说明系数 1 的风险含义。
+        \textbf{提示}：看模块熟悉度与权限集中度。
+        \textbf{要点}：系数 1 表示退出一名核心成员即可能停滞。
+  \item 推导开放核心分层中，核心与企业功能的边界争议由什么决定。
+        \textbf{提示}：看核心是否被有意削薄。
+        \textbf{要点}：争议在于外部贡献者对路线图与功能归属的信任。
+  \item 推导许可变更不溯及既往：旧版本、新版本、新贡献分别适用哪份条款。
+        \textbf{提示}：许可与版本对应，新贡献按现行条款。
+        \textbf{要点}：旧版本不追溯；变更只及于新版本与后续贡献。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处按五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 源码是自由 1 与自由 3 的前提}\\
+\textbf{要证什么}：研究修改与分发修改版以拿到源码为前提。\\
+\textbf{怎么证}：无源码则无法阅读改动，也无法向他人提供修改对应代码。\\
+\textbf{数值核对}：无数量级，属条件判断。\\
+\textbf{用在正文哪节}：1.1 四大自由。\\
+\textbf{常见错解}：把可执行文件可见当成源码可得。
+
+\noindent\textbf{2. 自由与价格相互独立}\\
+\textbf{要证什么}：权利判断与价格判断是两条线。\\
+\textbf{怎么证}：构造收费自由软件与零价闭源软件两类反例。\\
+\textbf{数值核对}：标价 999 元不影响权利判断；零价不产生自由。\\
+\textbf{用在正文哪节}：1.2 自由与免费。\\
+\textbf{常见错解}：免费下载即等同于自由软件。
+
+\noindent\textbf{3. GPL 回传方向}\\
+\textbf{要证什么}：衍生作品整体须同许可回传。\\
+\textbf{怎么证}：copyleft 条件随许可授予，违反即终止授权。\\
+\textbf{数值核对}：无；范围以作品划分为准。\\
+\textbf{用在正文哪节}：2.1 copyleft 谱系。\\
+\textbf{常见错解}：认为用了 GPL 就必须公开全部内部代码。
+
+\noindent\textbf{4. LGPL 的链接边界}\\
+\textbf{要证什么}：专有程序可链接 LGPL 库，库修改须回传。\\
+\textbf{怎么证}：弱 copyleft 把回传范围限定在库本身。\\
+\textbf{数值核对}：边界随链接与组织方式判断。\\
+\textbf{用在正文哪节}：2.1 copyleft 谱系。\\
+\textbf{常见错解}：把 LGPL 当成强 copyleft。
+
+\noindent\textbf{5. AGPL 网络触发}\\
+\textbf{要证什么}：网络交互触发源码提供义务。\\
+\textbf{怎么证}：条款把触发条件从分发延伸到远程交互。\\
+\textbf{数值核对}：与用户是否下载二进制无关。\\
+\textbf{用在正文哪节}：2.1 copyleft 谱系。\\
+\textbf{常见错解}：以为不分发二进制就免除 AGPL 义务。
+
+\noindent\textbf{6. MIT 未写专利授权}\\
+\textbf{要证什么}：宽松短条款不当然授予专利许可。\\
+\textbf{怎么证}：对照条款文本有无专利授权段落。\\
+\textbf{数值核对}：无；专利权仍归专利权人。\\
+\textbf{用在正文哪节}：2.2 宽松许可谱系。\\
+\textbf{常见错解}：宽松许可都包含显式专利授权。
+
+\noindent\textbf{7. Apache 专利报复}\\
+\textbf{要证什么}：相关专利诉讼触发授权终止。\\
+\textbf{怎么证}：条款把授权与不提起相关诉讼绑定。\\
+\textbf{数值核对}：终止范围以条款文本为准。\\
+\textbf{用在正文哪节}：3.3 专利条款与报复。\\
+\textbf{常见错解}：报复覆盖一切诉讼，实际只限相关专利主张。
+
+\noindent\textbf{8. MPL 文件粒度}\\
+\textbf{要证什么}：copyleft 作用在文件级，可与专有文件组合。\\
+\textbf{怎么证}：条款按文件划定回传范围，不覆盖整个聚合作品。\\
+\textbf{数值核对}：无。\\
+\textbf{用在正文哪节}：2.3 MPL 与文件级 copyleft。\\
+\textbf{常见错解}：把 MPL 当成强 copyleft 或纯宽松许可。
+
+\noindent\textbf{9. CLA 集中授权}\\
+\textbf{要证什么}：双许可可行以版权集中为前提。\\
+\textbf{怎么证}：项目方需持有再许可权利才能单独签商业授权。\\
+\textbf{数值核对}：DCO 不授予再许可权。\\
+\textbf{用在正文哪节}：3.2 贡献者协议。\\
+\textbf{常见错解}：把 DCO 当作轻量 CLA。
+
+\noindent\textbf{10. DCO 不转让权利}\\
+\textbf{要证什么}：DCO 是瑕疵声明，不是权利转让。\\
+\textbf{怎么证}：声明证明原创与有权贡献，未列转让条款。\\
+\textbf{数值核对}：无。\\
+\textbf{用在正文哪节}：3.2 贡献者协议。\\
+\textbf{常见错解}：签 DCO 等于把版权交给项目。
+
+\noindent\textbf{11. 商标不随代码走}\\
+\textbf{要证什么}：分叉可带走代码，不能沿用原商标。\\
+\textbf{怎么证}：商标权不在代码许可证授予范围内。\\
+\textbf{数值核对}：无。\\
+\textbf{用在正文哪节}：3.4 署名、商标与域名。\\
+\textbf{常见错解}：衍生版本可沿用原名与 Logo 暗示官方。
+
+\noindent\textbf{12. 巴士系数估算}\\
+\textbf{要证什么}：系数由模块熟悉度与权限集中度决定。\\
+\textbf{怎么证}：统计单人掌握的模块数量与关键权限归属。\\
+\textbf{数值核对}：单人模块越多，系数越接近 1。\\
+\textbf{用在正文哪节}：9.2 巴士系数。\\
+\textbf{常见错解}：把巴士系数当成项目声望排名。
+
+\noindent\textbf{13. 关闭率口径}\\
+\textbf{要证什么}：关闭率需按累计登记为分母。\\
+\textbf{怎么证}：已关闭数除以累计登记条目数。\\
+\textbf{数值核对}：140/200 = 70\%。\\
+\textbf{用在正文哪节}：9.3 issue 生命周期。\\
+\textbf{常见错解}：用新登记条目数当分母。
+
+\noindent\textbf{14. SBOM 缩短定位时间}\\
+\textbf{要证什么}：有清单才能先定位受影响版本。\\
+\textbf{怎么证}：漏洞匹配按组件名与版本在 SBOM 中检索。\\
+\textbf{数值核对}：200 组件中受影响 5 个，占 2.5\%。\\
+\textbf{用在正文哪节}：8.2 SBOM 与成分披露。\\
+\textbf{常见错解}：把 SBOM 当成一次性静态文档。
+
+\noindent\textbf{15. 许可不溯及既往}\\
+\textbf{要证什么}：旧版本按旧许可证继续适用。\\
+\textbf{怎么证}：许可与已发布版本对应，变更只及新版本。\\
+\textbf{数值核对}：新贡献按现行条款。\\
+\textbf{用在正文哪节}：7.6 许可变更后果。\\
+\textbf{常见错解}：换许可证后老用户也须按新条款。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. 用户组共享的边界}\\
+\textbf{要证什么}：早期共享受机型与介质边界限制。\\
+\textbf{怎么证}：跨厂商程序难移植，复制依赖邮寄与会议交换。\\
+\textbf{数值核对}：流转周期以周计。\\
+\textbf{用在正文哪节}：第二部 1.1、1.2。\\
+\textbf{常见错解}：把早期互助当成后来的自由纲领。
+
+\noindent\textbf{2. 源码可得不等于自由}\\
+\textbf{要证什么}：教育许可下再分发权利未授予。\\
+\textbf{怎么证}：对照四大自由，缺再分发与修改版公开。\\
+\textbf{数值核对}：改进无法合法外流。\\
+\textbf{用在正文哪节}：第二部 2.5。\\
+\textbf{常见错解}：拿到源码即视为开源。
+
+\noindent\textbf{3. 工具链先于内核}\\
+\textbf{要证什么}：GNU 先补齐编译器与命令集。\\
+\textbf{怎么证}：工具链是组装其他程序的前提，优先可复用部件。\\
+\textbf{数值核对}：内核 Hurd 周期较长。\\
+\textbf{用在正文哪节}：第二部 3.2。\\
+\textbf{常见错解}：以为自由系统先有完整内核。
+
+\noindent\textbf{4. copyleft 反向构造}\\
+\textbf{要证什么}：用著作权法形成回传约束。\\
+\textbf{怎么证}：版权人保留控制权，再以同条件许可授予下游。\\
+\textbf{数值核对}：违反条件许可自动终止。\\
+\textbf{用在正文哪节}：第二部 4.1。\\
+\textbf{常见错解}：copyleft 取消著作权。
+
+\noindent\textbf{5. 补丁是最小协作单元}\\
+\textbf{要证什么}：列表年代补丁可邮寄、可存档、可回溯。\\
+\textbf{怎么证}：文本补丁不要求双方共用系统。\\
+\textbf{数值核对}：本地历史由开发者自行管理。\\
+\textbf{用在正文哪节}：第二部 5.2。\\
+\textbf{常见错解}：以为早期就有中心仓库写入权限。
+
+\noindent\textbf{6. 净版逐段清理}\\
+\textbf{要证什么}：4.4BSD-Lite 以移除或重写被主张段落形成。\\
+\textbf{怎么证}：逐文件标来源，争议代码替换，留存记录。\\
+\textbf{数值核对}：不是整体重写。\\
+\textbf{用在正文哪节}：第二部 6.3。\\
+\textbf{常见错解}：认为净版是全部推翻重写。
+
+\noindent\textbf{7. OSI 条款逐条对照}\\
+\textbf{要证什么}：合规判断对照许可证文本而非宣传语。\\
+\textbf{怎么证}：逐条核对再分发、源码、修改、非歧视、绑定条款。\\
+\textbf{数值核对}：用途限制即对应条款不通过。\\
+\textbf{用在正文哪节}：第二部 7.2。\\
+\textbf{常见错解}：以项目口号代替条款审查。
+
+\noindent\textbf{8. 开源路径成本结构}\\
+\textbf{要证什么}：开源省许可费，不省维护人力。\\
+\textbf{怎么证}：成本项含许可、支持、内部人力、迁移适配。\\
+\textbf{数值核对}：人力不足时购买商业订阅。\\
+\textbf{用在正文哪节}：第二部 8.4。\\
+\textbf{常见错解}：把零许可费等同于零总成本。
+
+\noindent\textbf{9. 平台降低参与门槛}\\
+\textbf{要证什么}：门槛下降主要在环境准备与流程熟悉度。\\
+\textbf{怎么证}：对比列表年代与平台年代的准备步骤。\\
+\textbf{数值核对}：评审标准与设计取舍未消失。\\
+\textbf{用在正文哪节}：第二部 9.4。\\
+\textbf{常见错解}：以为平台消除了核心维护负担。
+
+\noindent\textbf{10. v3 专利与反锁定}\\
+\textbf{要证什么}：v3 补强 v2 沉默的专利与设备锁定领域。\\
+\textbf{怎么证}：对照授权条款与技术措施限制条款。\\
+\textbf{数值核对}：copyleft 回传框架保留。\\
+\textbf{用在正文哪节}：第二部 10.2。\\
+\textbf{常见错解}：把 v3 当成另起一套许可结构。
+
+\noindent\textbf{11. 分叉保留旧许可}\\
+\textbf{要证什么}：社区按旧基线分叉，沿用变更前许可证。\\
+\textbf{怎么证}：旧版本权利未被追溯收回，分叉基于旧基线。\\
+\textbf{数值核对}：新版本条款不约束分叉旧版。\\
+\textbf{用在正文哪节}：第二部 11.3。\\
+\textbf{常见错解}：认为分叉版本也须遵守新许可。
+
+\noindent\textbf{12. 传递依赖风险}\\
+\textbf{要证什么}：漏洞藏在二级以下依赖，直接清单不可见。\\
+\textbf{怎么证}：展开依赖树后定位受影响组件。\\
+\textbf{数值核对}：直接 30、传递累计约 200。\\
+\textbf{用在正文哪节}：第二部 12.1。\\
+\textbf{常见错解}：只核查直接依赖即可合规。

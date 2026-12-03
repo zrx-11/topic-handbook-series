@@ -1,0 +1,82 @@
+\chapter{2021：稀疏专家与检索增强}
+\markboth{第 8 章\quad 稀疏专家与检索增强}{第 8 章\quad 稀疏专家与检索增强}
+
+数据与算力瓶颈在 2021 年前后出现两条绕行：混合专家（MoE）把参数摊给多个专家、
+每次只激活一部分；检索增强（RAG）把一部分知识从参数挪到外部文档。
+这一章讲两条路线的基本想法、激活参数与缓存成本，以及它们各自没有解决的问题。
+
+\section{稀疏专家与条件计算}
+
+MoE 把一层换成多个专家子网络，路由器按 token 选择少数专家：
+
+\begin{equation}
+y=\sum_{i\in\mathcal{S}} g_i(x)\,E_i(x),\qquad |\mathcal{S}|\ll\text{专家数}.
+\end{equation}
+
+总参数可以很大，但单次前向只激活其中一部分。\textbf{条件计算想用“存得多、算得少”
+换取容量}：参数规模不受单步算力直接锁死。
+
+\section{检索增强与外部知识}
+
+RAG 在生成前先检索相关文档，把证据放进上下文，再由模型作答：
+
+\begin{equation}
+\text{检索}\ D(x)\ \to\ \text{拼入上下文}\ \to\ \text{基于证据生成}.
+\end{equation}
+
+知识不全部压进参数：更新知识改文档即可，不必重训；答案可挂出处，便于核验。
+\textbf{RAG 同时回应两件事：参数装不下的长尾事实，与幻觉的可核验性}。
+
+\section{数据瓶颈的两条绕行}
+
+两条路线针对不同约束：
+\begin{enumerate}
+  \item \textbf{MoE}：绕算力瓶颈——容量增加而激活增长有限，代价是路由、显存与通信；
+  \item \textbf{RAG}：绕知识瓶颈——知识外置，代价是检索质量、上下文长度与引用一致性。
+\end{enumerate}
+
+\textbf{绕行不消除约束}：MoE 仍要训练全部专家，RAG 仍受检索召回与上下文窗口限制。
+
+\section{算例：MoE 的激活参数}
+
+设总专家参数 $N_{\text{total}}=1\times10^{11}$，每次路由激活 2 个专家，
+激活参数约为总额的 $2/k$（$k$ 为每专家均分比例）。粗算若激活比例为 1/8，
+单次前向激活约 $1.25\times10^{10}$ 参数；但显存要存全部专家，
+\textbf{存储成本按总额付，计算成本按激活付}。RAG 一侧，检索文档拼入上下文后，
+每步解码都要带上这段上下文，KV 缓存随上下文长度增长。
+
+\section{深入：稀疏化的工程代价}
+
+MoE 的实际负担：
+\begin{itemize}
+  \item \textbf{路由不均衡}：部分专家过载，部分闲置；
+  \item \textbf{显存与通信}：专家分散在多卡，token 路由跨设备传输；
+  \item \textbf{训练不稳定}：负载均衡需要额外约束与辅助损失；
+  \item \textbf{部署复杂}：不同专家组合使批处理与缓存更难组织。
+\end{itemize}
+
+RAG 的实际负担：检索召回率决定上限；证据冲突时模型要取舍；
+长上下文同样受注意力平方成本约束。
+
+\begin{keypoint}
+\kp{一句话}MoE 用稀疏激活换容量，RAG 用外部文档换知识与可核验性；
+两条绕行都把原约束换成新的工程代价，没有绕开规模本身。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、MoE 节点。}Shazeer 等 2017 年早期稀疏混合专家工作；
+GShard 2020 年把 MoE 扩展到大规模 Transformer；Switch Transformer 2021 年简化为每次单专家路由。
+
+\noindent\textbf{二、RAG 出处。}Lewis 等 2020 年《Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks》，
+把检索记忆与生成模型结合；此前问答系统已有检索组件，RAG 的差别是与生成端端到端配合。
+
+\noindent\textbf{三、知识外置的边界。}检索只能提供库里有的内容；库外事实仍要靠参数，
+检索质量差时，RAG 反而引入噪声证据。
+
+\section{格局判断}
+
+2021 年的背景是\textbf{稠密放大的边际成本变高，系统开始找结构性绕行}。
+MoE 面向算力，RAG 面向知识与核验，两者都是在不放弃规模的前提下改成本结构。
+它们没有回到小模型路线，而是在大规模框架内重新分配参数与知识的位置。
+
+\needspace{15\baselineskip}

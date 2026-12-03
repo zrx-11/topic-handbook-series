@@ -1,0 +1,439 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大语言模型大事年表（1948--2026）}\label{tab:chronA}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1948 & 香农《通信的数学理论》 & 信息与熵成为可度量对象 \\
+1951 & 香农字符预测与熵估计 & 下一个符号预测成为语言建模目标 \\
+1987 & Katz 回退平滑模型 & 高阶 n-gram 未见项退回低阶 \\
+1990 & IBM 统计翻译模型 1--3 & 词对齐作为隐变量估计 \\
+1995 & Kneser--Ney 平滑 & 按接续多样性分配未见概率 \\
+2003 & Bengio 神经网络语言模型 & 嵌入与概率估计合入同一网络 \\
+2003 & 短语统计翻译模型 & 片段级配对替代单词硬对齐 \\
+2013 & word2vec（CBOW/Skip-gram） & 嵌入成为可迁移的独立产物 \\
+2014 & seq2seq 编码器--解码器 & 端到端变长序列转换 \\
+2014 & Bahdanau 对齐注意力 & 解码器按需回看源句 \\
+2017 & Transformer 论文 & 层内并行，规模放大成为工程可行 \\
+2018 & GPT-1 预训练--微调 & 自回归路线与任务头适配 \\
+2018 & BERT 掩码双向模型 & 掩码理解路线与双向表示 \\
+2020 & GPT-3 少样本提示 & 上下文学习替代逐任务微调 \\
+2020 & 缩放定律拟合论文 & 损失随 $N,D,C$ 幂律下降 \\
+2020 & 检索增强生成 RAG & 知识外置并绑定可回查证据 \\
+2021 & Switch Transformer 单专家路由 & 稀疏 MoE 走向大规模验证 \\
+2022 & InstructGPT 与 RLHF & 人类偏好进入对齐训练流程 \\
+2023 & 开放权重模型浪潮 & 权重可下载、可本地部署适配 \\
+2023 & 稀疏 MoE 产品模型 & 总参数与激活参数分开标注 \\
+2024 & 长上下文窗口扩展 & 缓存与平方成本成为主要矛盾 \\
+2024 & 推理模型与长思维链 & 测试时计算成为独立预算项 \\
+2025 & 过程评估与动态基准 & 应对基准污染与题型过拟合 \\
+2025 & 合成数据与数据边界讨论 & 高质量语料边际收益问题浮现 \\
+2026 & 推理成本与部署门槛对照 & 成本账进入模型评估主口径 \\
+2026 & 本书截点 & 未决项多于已定结论 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、语言模型与统计基础（必读）}
+\begin{itemize}
+  \item Shannon，《Prediction and Entropy of Printed English》（1951）——预测与熵的原始实验；
+  \item Manning \& Schütze，《Foundations of Statistical Natural Language Processing》——n-gram 与平滑口径。
+\end{itemize}
+
+\noindent\textbf{二、表示与神经网络（必读）}
+\begin{itemize}
+  \item Bengio 等，《A Neural Probabilistic Language Model》（2003）——嵌入共享的起点；
+  \item Mikolov 等，word2vec 两篇论文（2013）——分布式向量与类比评测。
+\end{itemize}
+
+\noindent\textbf{三、架构与规模（必读）}
+\begin{itemize}
+  \item Vaswani 等，《Attention Is All You Need》（2017）——并行训练图；
+  \item Brown 等，《Language Models are Few-Shot Learners》（2020）——少样本范式；
+  \item Kaplan 等，《Scaling Laws for Neural Language Models》（2020）——幂律拟合口径。
+\end{itemize}
+
+\noindent\textbf{四、对齐与评测（必读）}
+\begin{itemize}
+  \item Ouyang 等，《Training language models to follow instructions with human feedback》（2022）；
+  \item 各主要基准的论文与评测说明——注意数据集版本与污染情况。
+\end{itemize}
+
+\noindent\textbf{五、稀疏化与检索（选读）}
+\begin{itemize}
+  \item Switch Transformer（2021）——稀疏路由的大规模验证；
+  \item Lewis 等，《Retrieval-Augmented Generation》（2020）——知识外置路线。
+\end{itemize}
+
+\noindent\textbf{六、成本与部署（选读/动手）}
+\begin{itemize}
+  \item 公开推理框架的性能文档——批处理、KV 缓存与量化的实测口径；
+  \item 开源模型卡与技术报告——对照总参数、激活参数与训练 token。
+\end{itemize}
+
+\noindent\textbf{七、动手项目（选做）}
+\begin{itemize}
+  \item 在小语料上实现 BPE 合并，观察词表大小与 token 数的折中；
+  \item 用纯 NumPy 实现一个小前馈语言模型并画训练--验证 PPL 曲线；
+  \item 复算 $C\approx6ND$，对照公开模型的训练成本量级；
+  \item 取两段开放文本，测不同温度下的采样多样性与重复率。
+\end{itemize}
+
+\chapter{从零实现：六个小实验}
+\markboth{附录 F\quad 从零实现：六个小实验}{附录 F\quad 从零实现：六个小实验}
+
+以下代码只用 Python 标准库，用来“看见”正文里的概念；数字为量级演示。
+
+\noindent\textbf{1. BPE 合并计数（纯标准库）}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+from collections import Counter
+corpus = ["low", "lower", "newest", "widest"]
+sym = [list(w) for w in corpus]
+for _ in range(4):
+    pairs = Counter()
+    for word in sym:
+        for a, b in zip(word, word[1:]):
+            pairs[(a, b)] += 1
+    if not pairs:
+        break
+    pair, cnt = pairs.most_common(1)[0]
+    print("merge", pair, "count", cnt)
+    sym = [[pair[0] + pair[1] if x == pair[0] and
+             i + 1 < len(word) and word[i+1] == pair[1] else x
+             for i, x in enumerate(word)] for word in sym]
+\end{lstlisting}
+
+\noindent\textbf{2. 嵌入余弦相似度}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import math
+def cos(u, v):
+    dot = sum(a*b for a, b in zip(u, v))
+    nu = math.sqrt(sum(a*a for a in u))
+    nv = math.sqrt(sum(b*b for b in v))
+    return dot / (nu*nv)
+print(round(cos([1, 2, 0], [2, 1, 1]), 3))   # 约 0.730
+\end{lstlisting}
+
+\noindent\textbf{3. 交叉熵与困惑度}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import math
+# 每步真实 token 的预测概率
+probs = [0.7, 0.2, 0.1, 0.5]
+ce = -sum(math.log(p) for p in probs) / len(probs)
+ppl = math.exp(ce)
+print("CE", round(ce, 3), "PPL", round(ppl, 3))
+\end{lstlisting}
+
+\noindent\textbf{4. 温度整形后的分布}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import math
+def softmax_temp(logits, T=1.0):
+    z = [x/T for x in logits]
+    m = max(z)
+    e = [math.exp(x-m) for x in z]
+    s = sum(e)
+    return [round(x/s, 3) for x in e]
+print(softmax_temp([math.log(p) for p in (0.7, 0.2, 0.1)], T=2.0))
+\end{lstlisting}
+
+\noindent\textbf{5. 缩放算力估算 $C\approx6ND$}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def train_flops(N, D):
+    return 6 * N * D
+N = 7e9
+D = 1.4e10
+print("FLOP", f"{train_flops(N, D):.2e}")
+# 理想单卡时间：除以有效算力（FLOP/s）
+gpu = 1.5e14
+print("seconds", f"{train_flops(N, D)/gpu:.2e}")
+\end{lstlisting}
+
+\noindent\textbf{6. 解码步数与缓存估算}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\small]
+python3 - <<'PY'
+m = 500          # 输出 token 数
+N = 7e9          # 参数量级
+per_step = 2 * N
+print("decode FLOP", f"{m*per_step:.2e}")
+# KV 缓存随上下文长度 n 线性增长（按层/头/维度的系数省略）
+for n in (1024, 4096, 16384):
+    print(n, "cache tokens:", n)
+PY
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termA2}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+n-gram & n-gram & 短窗口条件概率表模型 \\
+马尔可夫假设 & Markov assumption & 下一符号只依赖最近若干符号 \\
+数据稀疏 & data sparsity & 长片段组合大量未见 \\
+平滑 & smoothing & 给未见组合分配概率质量 \\
+统计机器翻译 & statistical MT & 流利度与对应度分别建模 \\
+词对齐 & word alignment & 源词与目标词的对应隐变量 \\
+神经网络语言模型 & NNLM & 嵌入加前馈网络预测下一词 \\
+编码器--解码器 & encoder--decoder & 变长序列压成向量再生成 \\
+上下文学习 & in-context learning & 提示示例激发已有能力 \\
+缩放定律 & scaling law & 损失随规模变量的幂律经验关系 \\
+混合专家 & MoE & 多专家稀疏激活的条件计算 \\
+路由器 & router & 按 token 选择专家的门控 \\
+检索增强生成 & RAG & 先检索证据再基于上下文作答 \\
+人类反馈强化学习 & RLHF & 偏好标注训练奖励模型再优化策略 \\
+奖励模型 & reward model & 给回答打标量偏好分的模型 \\
+对齐税 & alignment tax & 偏好约束带来的能力轻微回落 \\
+测试时计算 & test-time compute & 调用时多走推理步的成本 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 推导链式语言模型 $p(x_{1:n})=\prod_t p(x_t\mid x_{<t})$，并说明 n-gram 在哪一步截断条件。
+        \textbf{提示}：条件概率连乘；n-gram 把 $x_{<t}$ 换成最近 $n-1$ 个词。
+        \textbf{要点}：截断后长距离依赖被丢弃，窗口外信息不进入条件。
+  \item 由交叉熵推导困惑度 $\mathrm{PPL}=\exp(\mathcal{L}/n)$，说明它为何是几何平均分支数。
+        \textbf{提示}：$\mathcal{L}/n$ 为平均负对数概率，取指数即几何平均。
+        \textbf{要点}：PPL 只在同词表同测试集上可比。
+  \item 推导训练算力 $C\approx6ND$ 的量级口径，指出常数 6 对应前向与反向合计。
+        \textbf{提示}：每层乘加操作按参数量计，反向约为前向的两倍量级。
+        \textbf{要点}：结果为量级估算，实际受框架效率与停顿影响。
+  \item 推导注意力相似度成本随 $n^{2}d$ 增长，并与 FFN 的线性项对照。
+        \textbf{提示}：$n$ 个位置两两配对，每对算 $d$ 维点积。
+        \textbf{要点}：长序列瓶颈在平方项，FFN 只随 $n$ 线性。
+  \item 推导解码算力 $\sim mN$，说明输出长度与参数各推高哪一项。
+        \textbf{提示}：$m$ 步串行，每步过 $N$ 参数。
+        \textbf{要点}：增长线性于步数；显存另由权重与 KV 缓存决定。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每条按“要证什么 / 怎么证 / 数值核对 / 用在正文哪节 / 常见错解”写。
+
+\noindent\textbf{1. 链式分解}
+\textbf{要证什么}：$p(x_{1:n})=\prod_{t=1}^n p(x_t\mid x_{<t})$。
+\textbf{怎么证}：反复用条件概率定义 $p(a,b)=p(a)p(b\mid a)$ 展开。
+\textbf{数值核对}：$n=3$ 时为 $p(x_1)p(x_2\mid x_1)p(x_3\mid x_1,x_2)$。
+\textbf{用在正文哪节}：4.1、1.2。
+\textbf{常见错解}：把各词边际概率相乘，忽略条件依赖。
+
+\noindent\textbf{2. n-gram 截断}
+\textbf{要证什么}：$p(x_t\mid x_{<t})\approx p(x_t\mid x_{t-n+1:t-1})$。
+\textbf{怎么证}：马尔可夫假设下，窗口外历史条件独立。
+\textbf{数值核对}：三元组只看前两词，更远词不进入条件。
+\textbf{用在正文哪节}：1.2。
+\textbf{常见错解}：以为 n-gram 保留了长程语法关系。
+
+\noindent\textbf{3. 平滑让出概率质量}
+\textbf{要证什么}：未见组合概率不为零。
+\textbf{怎么证}：从高频项折扣一部分计数，按回退或接续多样性分配。
+\textbf{数值核对}：折扣后未见项获得小正概率，而非零。
+\textbf{用在正文哪节}：1.3。
+\textbf{常见错解}：把平滑当成模型学到了未见搭配。
+
+\noindent\textbf{4. 嵌入参数规模}
+\textbf{要证什么}：嵌入表参数为 $Vd$。
+\textbf{怎么证}：$V$ 行、$d$ 列的稠密矩阵逐项计数。
+\textbf{数值核对}：$V=32000,d=1024$ 时约 $3.28\times10^7$。
+\textbf{用在正文哪节}：1.3、2.3。
+\textbf{常见错解}：把嵌入参数只按词表计，漏掉维度。
+
+\noindent\textbf{5. 余弦相似度}
+\textbf{要证什么}：$\cos(u,v)=u^\top v/(\|u\|\|v\|)$。
+\textbf{怎么证}：点积定义加范数归一。
+\textbf{数值核对}：$(1,2,0)$ 与 $(2,1,1)$ 得 $4/\sqrt{30}\approx0.73$。
+\textbf{用在正文哪节}：2.5。
+\textbf{常见错解}：不除范数，用未归一化点积比远近。
+
+\noindent\textbf{6. 注意力权重归一}
+\textbf{要证什么}：$\alpha_j=\exp(s(q,k_j))/\sum_l\exp(s(q,k_l))$。
+\textbf{怎么证}：softmax 归一化相似度，权重和为 1。
+\textbf{数值核对}：三项权重相加恒为 1。
+\textbf{用在正文哪节}：3.2、4.3。
+\textbf{常见错解}：把权重当因果归属，而非相关度估计。
+
+\noindent\textbf{7. 注意力平方成本}
+\textbf{{要证什么}}：相似度成本 $O(n^2d)$。
+\textbf{怎么证}：$n$ 个位置两两配对，每对算 $d$ 维点积。
+\textbf{数值核对}：$n=2048$ 对 512，元素数差 16 倍。
+\textbf{用在正文哪节}：3.3、11.3。
+\textbf{常见错解}：认为序列变长成本线性上升。
+
+\noindent\textbf{8. 交叉熵与 PPL}
+\textbf{要证什么}：$\mathrm{PPL}=\exp(\mathcal{L}/n)$。
+\textbf{怎么证}：平均负对数概率取指数，几何平均。
+\textbf{数值核对}：CE 2.30 时 PPL $\approx10$。
+\textbf{用在正文哪节}：4.2、1.4。
+\textbf{常见错解}：跨词表比较 PPL 高低。
+
+\noindent\textbf{9. 温度整形}
+\textbf{要证什么}：$p_T(x)\propto\exp(\log p(x)/T)$。
+\textbf{怎么证}：对数概率除以 $T$ 再 softmax。
+\textbf{数值核对}：$T=2$ 时 $(0.70,0.20,0.10)$ 首项降到约 0.52。
+\textbf{用在正文哪节}：5.2。
+\textbf{常见错解}：以为温度改变模型知识，只改随机性。
+
+\noindent\textbf{10. 训练算力估算}
+\textbf{要证什么}：$C\approx6ND$。
+\textbf{怎么证}：前向乘加按 $ND$ 量级，反向合计系数约 6。
+\textbf{数值核对}：$N=7\times10^9,D=1.4\times10^{10}$ 得 $5.88\times10^{20}$ FLOP。
+\textbf{用在正文哪节}：6.3、7.4。
+\textbf{常见错解}：把量级口径当成厂商真实账单。
+
+\noindent\textbf{11. 缩放幂律}
+\textbf{要证什么}：$L(N)\propto N^{-\alpha}$ 在已测区间成立。
+\textbf{怎么证}：多组规模训练，损失对参数取双对数拟合。
+\textbf{数值核对}：斜率为负，截距随数据与架构变化。
+\textbf{用在正文哪节}：6.1、7.2。
+\textbf{常见错解}：把幂律外推到未测区间当保证。
+
+\noindent\textbf{12. MoE 激活比例}
+\textbf{要证什么}：单次前向只付激活参数的计算。
+\textbf{怎么证}：路由器选出少数专家，其余专家不参与本次前向。
+\textbf{数值核对}：激活比例 1/8 时激活约总额的八分之一；显存仍存总额。
+\textbf{用在正文哪节}：8.1、8.4。
+\textbf{常见错解}：用总参数直接比单次计算量。
+
+\noindent\textbf{13. RAG 证据绑定}
+\textbf{要证什么}：答案可回查到检索段落。
+\textbf{怎么证}：检索文档进入上下文，生成引用对应段落。
+\textbf{数值核对}：材料缺失时正确行为是拒答而非补全。
+\textbf{用在正文哪节}：8.2、8.3。
+\textbf{常见错解}：以为检索能覆盖库外事实。
+
+\noindent\textbf{14. 解码串行步数}
+\textbf{要证什么}：生成 $m$ 个 token 需 $m$ 次串行前向。
+\textbf{怎么证}：后一 token 依赖前文，不能并行解码。
+\textbf{数值核对}：500 步即 500 次过参数。
+\textbf{用在正文哪节}：5.3、9.1。
+\textbf{常见错解}：把解码当成一次并行前向。
+
+\noindent\textbf{15. 推理成本 $\sim mN$}
+\textbf{要证什么}：解码算力随步数与参数线性增长。
+\textbf{怎么证}：每步算力约 $2N$，共 $m$ 步。
+\textbf{数值核对}：$m=500,N=7\times10^9$ 得 $7\times10^{12}$ FLOP 量级。
+\textbf{用在正文哪节}：9.4、11.5。
+\textbf{常见错解}：忽略 KV 缓存随长度的显存增长。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+每条按“要证什么 / 怎么证 / 数值核对 / 用在正文哪节 / 常见错解”写。
+
+\noindent\textbf{1. 固定向量瓶颈}
+\textbf{要证什么}：单向量编码长句会丢失远端信息。
+\textbf{怎么证}：全部上下文压入同一维度，容量有限；注意力改为按需回看。
+\textbf{数值核对}：seq2seq 长句翻译退化明显。
+\textbf{用在正文哪节}：4.2、4.3。
+\textbf{常见错解}：以为编码器向量保留了全部细节。
+
+\noindent\textbf{2. 并行训练前提}
+\textbf{要证什么}：层内位置无串行依赖是放大的前提。
+\textbf{怎么证}：注意力两两计算可并行，循环步必须排队。
+\textbf{数值核对}：循环结构只在批次维度易并行。
+\textbf{用在正文哪节}：5.1、5.3。
+\textbf{常见错解}：把架构并行当成免费的规模收益。
+
+\noindent\textbf{3. 配比瓶颈}
+\textbf{要证什么}：参数与数据必须同步放大。
+\textbf{怎么证}：任一侧偏小即成为瓶颈，损失曲线提前变平。
+\textbf{数值核对}：早期部分模型参数相对数据偏饿。
+\textbf{用在正文哪节}：6.4、7.3。
+\textbf{常见错解}：只堆参数不补 token。
+
+\noindent\textbf{4. 偏好排序信号}
+\textbf{要证什么}：奖励模型学成对回答的排序。
+\textbf{怎么证}：成对比较标签拟合标量分，KL 约束压住偏移。
+\textbf{数值核对}：RM 分数在不同问题间不可横比。
+\textbf{用在正文哪节}：9.2。
+\textbf{常见错解}：把奖励分当成绝对质量分。
+
+\noindent\textbf{5. 对齐税}
+\textbf{要证什么}：偏好约束可能轻微回落部分预训练能力。
+\textbf{怎么证}：表达空间被约束压缩，保守化与冗长化。
+\textbf{数值核对}：表现为部分基准分数小幅下降。
+\textbf{用在正文哪节}：9.5、7.6。
+\textbf{常见错解}：以为对齐可以补预训练知识缺口。
+
+\noindent\textbf{6. 奖励黑客}
+\textbf{要证什么}：策略可能讨好评分信号而非真正变好。
+\textbf{怎么证}：奖励可被套话、附和等手段刷高，与有用性脱钩。
+\textbf{数值核对}：评分上升而人工评估未同步。
+\textbf{用在正文哪节}：9.5。
+\textbf{常见错解}：把奖励高分等同于回答更好。
+
+\noindent\textbf{7. 蒸馏上限}
+\textbf{要证什么}：小模型能力受老师约束。
+\textbf{怎么证}：学生只学老师输出与表示，老师不会的无法迁移。
+\textbf{数值核对}：复杂推理上小模型通常落后同代最大模型。
+\textbf{用在正文哪节}：10.2。
+\textbf{常见错解}：以为蒸馏能超过老师能力边界。
+
+\noindent\textbf{8. 长上下文缓存}
+\textbf{要证什么}：KV 缓存随序列长度增长。
+\textbf{怎么证}：历史键值按 token 逐层累积，不重算即需保存。
+\textbf{数值核对}：长对话缓存可能超过权重带宽压力。
+\textbf{用在正文哪节}：11.1、11.3。
+\textbf{常见错解}：以为窗口拉长只多算注意力。
+
+\noindent\textbf{9. 测试时计算}
+\textbf{要证什么}：推理模型成本发生在调用时。
+\textbf{怎么证}：每题多走中间链，解码步数按题累积。
+\textbf{数值核对}：数百步链条使单次调用算力按步数增长。
+\textbf{用在正文哪节}：11.2、11.5。
+\textbf{常见错解}：把推理模型成本只记在训练侧。
+
+\noindent\textbf{10. 基准污染虚高}
+\textbf{要证什么}：题目进入训练集会抬高分数。
+\textbf{怎么证}：模型见过答案，测试不再度量泛化。
+\textbf{数值核对}：需独立动态基准复测区分。
+\textbf{用在正文哪节}：12.1、7.4。
+\textbf{常见错解}：直接采用未核验污染情况的分数。
+
+\noindent\textbf{11. 幻觉传播}
+\textbf{要证什么}：错误前提沿上下文在后续对话中扩散。
+\textbf{怎么证}：生成基于错误上下文，后续步骤沿用错误表示。
+\textbf{数值核对}：检索与引用在材料充分时可阻断传播。
+\textbf{用在正文哪节}：8.2、8.5。
+\textbf{常见错解}：把幻觉归为模型“说谎”而非概率生成结果。
+
+\noindent\textbf{12. 成本口径分离}
+\textbf{要证什么}：训练账与推理账要分开记。
+\textbf{怎么证}：训练一次性集中投入，推理按每次调用累计。
+\textbf{数值核对}：长生命周期产品推理账常超过训练账。
+\textbf{用在正文哪节}：9.6、12.2。
+\textbf{常见错解}：只看一次训练成本评估部署可行性。

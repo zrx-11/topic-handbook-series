@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与条件}\label{tab:cardO}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+自信息 & $I(x)=-\log_2 p(x)$ bit \\
+信息熵 & $H(X)=-\sum_x p(x)\log_2 p(x)$ bit/符号 \\
+二元熵 & $H_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$ \\
+互信息 & $I(X;Y)=H(X)-H(X\mid Y)$ \\
+条件熵 & $H(X\mid Y)=\sum_y p(y)H(X\mid Y=y)$ \\
+Kraft 不等式 & $\sum_i 2^{-l_i}\le 1$ \\
+Huffman 平均码长 & $\bar L=\sum_i p_i l_i$，$H\le\bar L<H+1$ \\
+信源编码定理 & 平稳无记忆信源平均码长可逼近 $H(X)$，不长期低于它 \\
+BSC 容量 & $C=1-H_2(p)$ bit/信道使用 \\
+高斯信道容量 & $C=B\log_2(1+S/N)$ bit/s \\
+纠错位数 & $t=\lfloor(d_{\min}-1)/2\rfloor$ \\
+$(7,4)$ 汉明码 & 4 bit 消息编成 7 bit 码字，$d_{\min}=3$ \\
+比特率与符号率 & $R_b=kR_s$，$k=\log_2 M$ \\
+星座映射 & 格雷映射使相邻点仅差 1 bit \\
+比特能量信噪比 & $E_b/N_0=(S/R_b)/N_0$ \\
+M/M/1 等待 & $W=\rho/[\mu(1-\rho)]$，$\rho=\lambda/\mu<1$ \\
+一次一密条件 & $I(M;C)=0$，密钥等长、真随机、不复用 \\
+Kolmogorov 复杂度 & $K(x)=\min_{U(p)=x}|p|$，不可计算 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 自信息为什么取对数？
+        \textbf{要点}：独立事件可加、数量级压平、单位对接二进制。
+  \item 熵的上下界各是什么？
+        \textbf{要点}：$0\le H\le\log_2 M$，等可能时取最大。
+  \item 互信息为零与独立是什么关系？
+        \textbf{要点}：等价；相关系数为零不代表独立。
+  \item 前缀码解决什么译码问题？
+        \textbf{要点}：码字不作为他人前缀，切分无歧义。
+  \item Huffman 最优的范围是什么？
+        \textbf{要点}：单符号、已知分布的二进制前缀码类内。
+  \item 信道容量定义成什么？
+        \textbf{要点}：输入输出互信息在输入分布上的上确界。
+  \item 纠错位数由码的哪个参数决定？
+        \textbf{要点}：最小汉明距离 $d_{\min}$。
+  \item 符号率与比特率何时相等？
+        \textbf{要点}：每符号 1 bit 时。
+  \item 信息论安全与计算安全的区别？
+        \textbf{要点}：是否假设敌手算力有限。
+  \item Kolmogorov 复杂度与熵的对象差异？
+        \textbf{要点}：单条串的最短程序；分布的平均不确定度。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item $p=1/16$ 的自信息是多少？
+        \textbf{要点}：$4$ bit。
+  \item 二元分布 $p=0.25$，熵约为多少？
+        \textbf{要点}：$H_2(0.25)\approx0.811$ bit。
+  \item 分布 $(0.5,0.25,0.25)$ 的熵？
+        \textbf{要点}：$1.5$ bit/符号。
+  \item 码字长 $2,2,2$，Kraft 和是多少？
+        \textbf{要点}：$3/4\le1$，前缀码存在。
+  \item BSC $p=0.05$，$H_2(0.05)\approx0.286$，容量？
+        \textbf{要点}：$C\approx0.714$ bit/使用。
+  \item $B=4$ kHz、$S/N=63$，容量约多少？
+        \textbf{要点}：$\log_2 64=6$，$C=24$ kbit/s。
+  \item $d_{\min}=9$ 可纠几位错？
+        \textbf{要点}：$\lfloor8/2\rfloor=4$。
+  \item 16-QAM、符号率 1 MBaud，比特率？
+        \textbf{要点}：$4$ Mbit/s。
+  \item $\mu=50$/s、$\rho=0.75$，M/M/1 平均等待？
+        \textbf{要点}：$W=0.75/(50\cdot0.25)=0.06$ s。
+  \item 128 位对称密钥穷举空间量级？
+        \textbf{要点}：$2^{128}\approx3.4\times10^{38}$。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 等可能 $M$ 个符号的分布，其熵 $H$ 等于 $\log_2 M$，由熵定义推出。
+        \textbf{要点}：$p_i=1/M$，代入 $-\sum p_i\log_2 p_i$。
+  \item 推导互信息恒等式 $I(X;Y)=H(X)+H(Y)-H(X,Y)$。
+        \textbf{要点}：联合熵定义展开，对照条件熵分解。
+  \item 由 Shannon--Hartley 公式说明信噪比按对数进入容量。
+        \textbf{要点}：$C=B\log_2(1+S/N)$，求导见收益递减。
+  \item 推导 $t=\lfloor(d_{\min}-1)/2\rfloor$ 的纠错口径。
+        \textbf{要点}：两码字距 $d$，中间判决区半径需小于 $d/2$。
+  \item 推导 $R_b=kR_s$，$k=\log_2 M$。
+        \textbf{要点}：每符号 $k$ 比特，符号率乘每符号比特数。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termO}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+自信息 & self-information & 单个结果的意外程度，$-\log_2 p(x)$ \\
+熵 & entropy & 分布上自信息的期望，bit/符号 \\
+互信息 & mutual information & 知道 $Y$ 后 $X$ 不确定性的减少量 \\
+条件熵 & conditional entropy & 已知条件下残留的不确定性 \\
+前缀码 & prefix code & 任一码字都不是另一码字前缀 \\
+Kraft 不等式 & Kraft inequality & 前缀码长度可行的充要条件 \\
+Huffman 编码 & Huffman coding & 已知分布下最优单符号变长码 \\
+算术编码 & arithmetic coding & 整段消息映射为区间小数的编码 \\
+信道容量 & channel capacity & 互信息在输入分布上的上确界 \\
+二元对称信道 & binary symmetric channel & 以概率 $p$ 独立翻转比特的信道 \\
+信噪比 & signal-to-noise ratio & 信号功率与噪声功率之比，dB 表示 \\
+汉明距离 & Hamming distance & 两码字不同比特位的个数 \\
+分组码 & block code & 按固定长度分组加冗余的纠错码 \\
+卷积码 & convolutional code & 经移位寄存器线性组合的连续码 \\
+低密度校验码 & LDPC code & 稀疏校验矩阵上迭代译码的长码 \\
+星座图 & constellation diagram & 符号在复平面上的排布图 \\
+误码率 & bit error rate & 接收比特判错的比例 \\
+统计复用 & statistical multiplexing & 按到达情况共享链路的复用方式 \\
+信息论安全 & information-theoretic security & 不依赖敌手算力的保密口径 \\
+Kolmogorov 复杂度 & Kolmogorov complexity & 输出该串的最短程序长度 \\
+\end{longtable}}

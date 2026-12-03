@@ -1,0 +1,477 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{智能体大事年表（1956--2026）}\label{tab:chronE}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1956 & Logic Theorist 公开演示 & 符号推理与搜索证明的早期样板 \\
+1957 & GPS 问题求解器 & 手段-目的分析与子目标拆分 \\
+1966 & ELIZA 对话程序发表 & 模式匹配与拟人化错觉的起点 \\
+1970 & SHRDLU 积木世界原型 & 语言—状态—规划闭环的封闭域验证 \\
+1980 & 合同网协作机制提出 & 招标投标式多角色分工 \\
+1986 & 包容架构等反应式路线 & 感知—动作直接映射的主张 \\
+1987 & BDI 模型形式化 & 信念、愿望、意图的审慎结构 \\
+1988 & 时序差分方法系统化 & 从反馈估计值函数的基础方法 \\
+1992 & TD-Gammon 一类棋类实验 & 学习驱动策略的早期棋类证据 \\
+1995 & 多智能体系统综述 & 自主性、社会性与协调概念梳理 \\
+1998 & 强化学习教材与方法定型 & MDP、TD 与逼近方法体系化 \\
+2013 & DQN 预印本公开 & 非线性逼近与经验回放进游戏智能体 \\
+2015 & DQN 期刊发表 & 深度强化学习智能体路线确立 \\
+2016 & AlphaGo 战胜人类棋手 & 搜索加学习、自我对弈的标志性事件 \\
+2017 & AlphaGo Zero 公开披露 & 不依赖人类棋谱的自我对弈路线 \\
+2019 & 大规模预训练模型扩散 & 语言模型开始被当作条件策略 \\
+2022 & 思维链方法提出 & 推理步骤显式展开 \\
+2022 & ReAct 范式提出 & 推理与工具行动交替编排 \\
+2023 & 结构化函数调用接口 & 工具动作走向 schema 化 \\
+2023 & 自主循环原型引发讨论 & 循环不收敛与成本失控问题暴露 \\
+2024 & computer-use 系统演示 & 屏幕截图作观察、界面动作作输出 \\
+2024 & 多角色编排框架出现 & 规划、执行、评审角色分工工程化 \\
+2025 & 上下文工程成为独立课题 & 窗口策略、记忆与压缩部件化 \\
+2025 & 子智能体委派机制普及 & 计划层与执行层分离编排 \\
+2026 & 评测基准与成本约束常态化 & 能力与成本并列记账 \\
+2026 & 本册截点 & 编排层工程化进行中，结论以公开记录为准 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、智能体与多智能体基础（必读）}
+\begin{itemize}
+  \item Wooldridge，《An Introduction to MultiAgent Systems》——角色、通信、协调
+        与冲突的教材式梳理；
+  \item Russell \& Norvig，《Artificial Intelligence: A Modern Approach》中
+        智能体架构与决策章节——环境、状态、动作与学习的基础口径。
+\end{itemize}
+
+\noindent\textbf{二、规划与推理范式（必读）}
+\begin{itemize}
+  \item ReAct 与 Chain-of-Thought 原始论文——推理-行动交替与步骤展开的出处；
+  \item 经典问题求解与搜索教材章节——手段-目的分析、分支搜索与剪枝的基础结构。
+\end{itemize}
+
+\noindent\textbf{三、强化学习与反馈回路（必读）}
+\begin{itemize}
+  \item Sutton \& Barto，《Reinforcement Learning: An Introduction》——MDP、
+        TD 与值函数的标准教材；
+  \item DQN 与 AlphaGo 原始论文——函数逼近、经验回放、搜索与自我对弈的原始口径。
+\end{itemize}
+
+\noindent\textbf{四、工具、上下文与编排工程（选读）}
+\begin{itemize}
+  \item 主要模型厂商的函数调用与工具使用文档——schema、回执与权限约定的工程
+        实例；以公开文档版本为准。
+  \item 上下文管理与记忆系统的公开技术文章——压缩、检索与写入策略的实践讨论。
+\end{itemize}
+
+\noindent\textbf{五、评测、成本与安全（选读）}
+\begin{itemize}
+  \item 智能体基准与评测方法论文——任务集、判分层与可复现记录的设计；
+  \item 代理权限、沙箱与提示注入相关公开报告——护栏分层的工程与威胁清单。
+\end{itemize}
+
+\noindent\textbf{六、历史与思想史（选读）}
+\begin{itemize}
+  \item 人工智能通史著作——符号主义、反应式与学习路线的脉络与分歧；
+  \item ELIZA、SHRDLU、BDI 等原始文献——各时期问题域与表述的一手来源。
+\end{itemize}
+
+\noindent\textbf{七、动手项目（选做）}
+\begin{itemize}
+  \item 用 Python 写一个最小 ReAct 循环：注册两个只读工具，记录轨迹与步数；
+  \item 实现上下文预算计数器，按固定项、历史、观察分段统计 token；
+  \item 写一个规则判分器，对一组样例产出通过率与失败类型分布；
+  \item 设计权限表：按角色限定工具集与目录前缀，拦截越权调用；
+  \item 模拟一次失控循环，加入步数与 token 上限，观察触发闸门时的收尾状态。
+\end{itemize}
+
+\chapter{从零实现：七个小实验}
+\markboth{附录 F\quad 从零实现：七个小实验}{附录 F\quad 从零实现：七个小实验}
+
+以下代码在普通 Python 环境可直接跑，用来“看见”正文里的概念；结果只作量级
+演示，不构成严格基准。
+
+\noindent\textbf{1. 最小环境循环：状态—动作—观察}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def transition(state, action):
+    if action == "lookup":
+        return {"files": 12}, "观察到 12 个文件"
+    if action == "move":
+        return {"files": 11}, "文件已移动"
+    return state, "未知动作"
+
+state, obs = {}, ""
+for step in range(3):
+    action = "lookup" if step == 0 else "move"
+    state, obs = transition(state, action)
+    print(step + 1, action, obs)
+\end{lstlisting}
+
+\noindent\textbf{2. 工具注册表与 schema 校验}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+TOOLS = {
+    "search": {"required": ["query"], "types": {"query": str}},
+    "write": {"required": ["path", "text"], "types": {"path": str, "text": str}},
+}
+
+def call(name, **params):
+    spec = TOOLS[name]
+    for key in spec["required"]:
+        if key not in params:
+            return ("rejected", f"缺参数 {key}")
+        if not isinstance(params[key], spec["types"][key]):
+            return ("rejected", f"{key} 类型不符")
+    return ("ok", f"{name} 执行完成")
+
+print(call("search", query="报告"))
+print(call("write", path=7))
+\end{lstlisting}
+
+\noindent\textbf{3. 上下文预算与裁剪}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+WINDOW = 8000
+fixed = {"sys": 1800, "tools": 600}
+history = [300] * 20
+
+def budget(history):
+    used = sum(fixed.values()) + sum(history)
+    recent = history[-4:]
+    compressed = 400 + 600  # 早期摘要 + 实体表
+    return used, WINDOW - (sum(fixed.values()) + compressed + sum(recent))
+
+used, headroom = budget(history)
+print("原始占用:", used, "裁剪后余量:", headroom)
+\end{lstlisting}
+
+\noindent\textbf{4. ReAct 轨迹记录器}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+trajectory = []
+
+def react(thought, action, observation):
+    trajectory.append({"thought": thought, "action": action,
+                        "observation": observation})
+
+react("需要先找资料", "search: 预算口径", "返回两条片段")
+react("核对数值", "calc: 1200/3", "结果 400")
+print("步数:", len(trajectory))
+for t in trajectory:
+    print("-", t["action"], "->", t["observation"])
+\end{lstlisting}
+
+\noindent\textbf{5. 规则判分与通过率}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+samples = [True, True, False, True, False, True]
+passed = sum(samples)
+print("通过率:", passed, "/", len(samples), "=", round(passed / len(samples), 2))
+fail = [i for i, ok in enumerate(samples) if not ok]
+print("失败样例:", fail)
+\end{lstlisting}
+
+\noindent\textbf{6. 成本记账器}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+PRICE_IN, PRICE_OUT = 2.0, 8.0  # 每百万 token 口径单价
+
+def task_cost(rounds):
+    total_in = total_out = 0
+    for b_in, b_out in rounds:
+        total_in += b_in
+        total_out += b_out
+    cost = total_in / 1e6 * PRICE_IN + total_out / 1e6 * PRICE_OUT
+    return total_in, total_out, round(cost, 4)
+
+rounds = [(4000, 120), (3800, 110), (4200, 130)]
+print(task_cost(rounds))
+\end{lstlisting}
+
+\noindent\textbf{7. 权限检查器（最小授权）}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+ROLES = {
+    "reader": {"tools": {"search"}, "prefixes": ["work/"]},
+    "writer": {"tools": {"search", "write"}, "prefixes": ["work/"]},
+}
+
+def allowed(role, tool, path):
+    spec = ROLES[role]
+    if tool not in spec["tools"]:
+        return False
+    return any(path.startswith(p) for p in spec["prefixes"])
+
+print(allowed("reader", "write", "work/a.md"))
+print(allowed("writer", "write", "work/a.md"))
+print(allowed("writer", "write", "etc/shadow"))
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termH}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+符号推理 & symbolic reasoning & 规则与表达式上的证明搜索 \\
+通用问题求解器 & GPS & 手段-目的分析的早期求解框架 \\
+模式匹配 & pattern matching & 按关键词与槽位匹配重组输出 \\
+世界模型 & world model & 系统内部维护的对象与关系表示 \\
+BDI & belief-desire-intention & 信念、愿望、意图的审慎智能体模型 \\
+反应式智能体 & reactive agent & 感知直接映射动作，少建世界模型 \\
+包容架构 & subsumption architecture & 分层行为叠加的反应式结构 \\
+多智能体系统 & multi-agent system & 多角色按协议协作的系统 \\
+通信协议 & communication protocol & 消息类型与回合规则的约定 \\
+合同网 & contract net & 招标-投标-中标的分工机制 \\
+马尔可夫决策过程 & MDP & 状态、动作、转移与奖励的回路模型 \\
+时序差分 & temporal difference & 用下一步估计更新当前估值 \\
+深度 Q 网络 & DQN & 神经网络逼近动作价值的学习方法 \\
+蒙特卡洛树搜索 & MCTS & 采样展开并按评估剪枝的搜索方法 \\
+自我对弈 & self-play & 策略互弈生成训练数据的方式 \\
+思维链 & chain-of-thought & 推理步骤显式展开的生成方式 \\
+ReAct & ReAct & 推理与工具行动交替的循环范式 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 由环境转移式推导部分可观测条件下，历史观察为何是状态估计的原料。
+        \textbf{提示}：$o_t=g(s_t)$，状态不可直接访问；$s_t$ 只能从 $o_{1:t}$
+        推断。
+        \textbf{要点}：观察序列构成可用信息，上下文留存策略因此重要。
+  \item 推导任务成本公式，说明失败重试为何必须计入实际轮次。
+        \textbf{提示}：$C=\sum_t(p_{\mathrm{in}}b_{\mathrm{in},t}+p_{\mathrm{out}}b_{\mathrm{out},t})$；
+        重试发生即占轮次与 token。
+        \textbf{要点}：成本按实际轨迹记账，成功与失败样本分列。
+  \item 推导上下文预算随步数收窄的过程，说明压缩与外存的必要性。
+        \textbf{提示}：固定项不变，历史项随步数线性增长，余量 $W-\text{固定}-\text{历史}$ 收窄。
+        \textbf{要点}：早期步骤摘要化，近期证据原样保留。
+  \item 推导评审分层中独立视角的必要性：同一系统为何难抓自身系统性误判。
+        \textbf{提示}：执行与判断共享同一偏向；独立评审只见产出与验收。
+        \textbf{要点}：自检抓疏漏，独立评审补视角，关键交付保留人工复核。
+  \item 推导最小授权与沙箱的分工边界：哪一层限定能力，哪一层限定执行环境。
+        \textbf{提示}：权限层绑定工具集与范围；沙箱限制目录、网络与进程边界。
+        \textbf{要点}：默认拒绝、按需开放；两层配合，缺一留破口。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 状态与观察的映射}\\
+\textbf{要证什么}：智能体可获得的是 $o_t=g(s_t)$，而非完整状态 $s_t$。\\
+\textbf{怎么证}：观察函数是状态到信号的投影，投影丢失不可由单步恢复。\\
+\textbf{数值核对}：同一观察可对应多个状态，歧义由历史观察消解。\\
+\textbf{用在正文哪节}：1.1。\\
+\textbf{常见错解}：把上下文里的历史当作环境状态本身。
+
+\noindent\textbf{2. 环境转移的回路}\\
+\textbf{要证什么}：$s_{t+1}=f(s_t,a_t)$，动作经环境改变下一状态。\\
+\textbf{怎么证}：转移函数把当前状态与动作映射到后继状态。\\
+\textbf{数值核对}：回路为 $o_t\to a_t\to o_{t+1}$，逐轮推进。\\
+\textbf{用在正文哪节}：1.1。\\
+\textbf{常见错解}：认为动作直接修改观察而不经过环境。
+
+\noindent\textbf{3. 上下文预算式}\\
+\textbf{要证什么}：各组成部分 token 之和不超过窗口 $W$。\\
+\textbf{怎么证}：固定项、历史、观察、记忆并列求和，余量为 $W$ 减占用。\\
+\textbf{数值核对}：固定 1800、历史 1200、观察与输出留 5000 量级。\\
+\textbf{用在正文哪节}：3.1。\\
+\textbf{常见错解}：只统计历史长度，漏掉指令与工具固定项。
+
+\noindent\textbf{4. 轨迹压缩的信息损失}\\
+\textbf{要证什么}：摘要化早期步骤不可逆，关键证据必须原样留存。\\
+\textbf{怎么证}：压缩映射 many-to-one，被删细节不能从摘要复原。\\
+\textbf{数值核对}：20 步压成 400 token 摘要，步数编号可回查。\\
+\textbf{用在正文哪节}：3.2。\\
+\textbf{常见错解}：以为摘要覆盖不到的内容仍可随时找回。
+
+\noindent\textbf{5. 幂等键唯一性}\\
+\textbf{要证什么}：同一意图重复执行不产生第二条记录。\\
+\textbf{怎么证}：幂等键加唯一约束，重交先按键查询，命中返回原记录。\\
+\textbf{数值核对}：30 行各一键，重复提交不增行。\\
+\textbf{用在正文哪节}：2.2。\\
+\textbf{常见错解}：靠重试成功回执保证不重复，回执丢失即破口。
+
+\noindent\textbf{6. 错误回执分级}\\
+\textbf{要证什么}：参数错误与环境失败不能用同一重试策略。\\
+\textbf{怎么证}：回执带 retryable 标志；可重试退避，不可重试换动作。\\
+\textbf{数值核对}：超时可重试；权限不足重试无用。\\
+\textbf{用在正文哪节}：2.3。\\
+\textbf{常见错解}：所有失败一律原地重发。
+
+\noindent\textbf{7. ReAct 轨迹交替}\\
+\textbf{要证什么}：轨迹由推理、动作、观察交替构成。\\
+\textbf{怎么证}：每轮生成推理段与动作段，回执作为观察段回灌。\\
+\textbf{数值核对}：5--7 轮任务含同等数量的观察段。\\
+\textbf{用在正文哪节}：4.1。\\
+\textbf{常见错解}：把轨迹只记动作，丢掉推理与证据链。
+
+\noindent\textbf{8. 搜索剪枝依据}\\
+\textbf{要证什么}：分支按评估放弃，避免每条路走到底。\\
+\textbf{怎么证}：评估函数给候选打分，低质分支不展开。\\
+\textbf{数值核对}：只读分支可并行，写动作分支谨慎回退。\\
+\textbf{用在正文哪节}：4.2。\\
+\textbf{常见错解}：把环境写动作的失败分支当成可随意撤销。
+
+\noindent\textbf{9. 子目标粒度判据}\\
+\textbf{要证什么}：合适粒度为一到几步可完成、验收可独立判定。\\
+\textbf{怎么证}：过粗隐含多步决策，过细放大编排对齐成本。\\
+\textbf{数值核对}：6 条子目标对应 14--18 步动作。\\
+\textbf{用在正文哪节}：4.4。\\
+\textbf{常见错解}：认为拆分越细越稳。
+
+\noindent\textbf{10. 评审独立性}\\
+\textbf{要证什么}：评审上下文与执行轨迹分离，避免自我背书。\\
+\textbf{怎么证}：评审只见产出与验收，不携带执行方辩护路径。\\
+\textbf{数值核对}：模型评审定期用人工样本校准一致度。\\
+\textbf{用在正文哪节}：5.3。\\
+\textbf{常见错解}：让执行方自审作为唯一验收。
+
+\noindent\textbf{11. 消息角色隔离}\\
+\textbf{要证什么}：角色间只传允许的消息，内部上下文互不可见。\\
+\textbf{怎么证}：通信经 harness 通道，权限随角色绑定。\\
+\textbf{数值核对}：评审角色不持有写工具。\\
+\textbf{用在正文哪节}：6.2。\\
+\textbf{常见错解}：把全部推理过程共享给所有角色。
+
+\noindent\textbf{12. 通过率口径}\\
+\textbf{要证什么}：通过率必须绑定样本数、难度桶与判分器版本。\\
+\textbf{怎么证}：按桶统计通过比例，换判分器不横比。\\
+\textbf{数值核对}：37/50 = 74\%；复核后 35/50 = 70\%。\\
+\textbf{用在正文哪节}：7.1、7.4。\\
+\textbf{常见错解}：只报总体均值，隐藏难度分布。
+
+\noindent\textbf{13. 任务成本构成}\\
+\textbf{要证什么}：任务成本为各轮输入输出费用之和。\\
+\textbf{怎么证}：逐轮计费求和，失败重试计入实际轮次。\\
+\textbf{数值核对}：9 轮输入 36k、输出 1.08k token 量级。\\
+\textbf{用在正文哪节}：8.1。\\
+\textbf{常见错解}：只计输出 token，忽略累积输入。
+
+\noindent\textbf{14. 延迟分段}\\
+\textbf{要证什么}：总时长为排队、prefill、生成、工具、循环各段之和。\\
+\textbf{怎么证}：各段按时序累加，多轮段按轮次乘。\\
+\textbf{数值核对}：9 轮任务延迟主要在轮次与工具等待。\\
+\textbf{用在正文哪节}：8.4。\\
+\textbf{常见错解}：把延迟只归因于单次生成速度。
+
+\noindent\textbf{15. 最小授权边界}\\
+\textbf{要证什么}：角色只获得完成任务所必需的工具与范围。\\
+\textbf{怎么证}：权限按角色与任务双绑定，默认拒绝，结束回收。\\
+\textbf{数值核对}：reader 无写工具，路径限定前缀。\\
+\textbf{用在正文哪节}：9.1。\\
+\textbf{常见错解}：默认全开再用提示词约束。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. LT 反向搜索}\\
+\textbf{要证什么}：证明链从目标反向展开到公理或已证定理。\\
+\textbf{怎么证}：待证式分解为子式，匹配已知定理代入，失败分支回退。\\
+\textbf{数值核对}：候选子式十余处，逐条尝试匹配。\\
+\textbf{用在正文哪节}：1.1。\\
+\textbf{常见错解}：把符号搜索当成可训练策略。
+
+\noindent\textbf{2. GPS 差异消除}\\
+\textbf{要证什么}：操作按能消除的差异类型选择，逐步逼近目标。\\
+\textbf{怎么证}：比较当前状态与目标差异，差异表对应可用操作。\\
+\textbf{数值核对}：差异表依赖人工构造，跨域迁移有限。\\
+\textbf{用在正文哪节}：1.2。\\
+\textbf{常见错解}：认为手段-目的分析天然通用。
+
+\noindent\textbf{3. ELIZA 槽位回填}\\
+\textbf{要证什么}：模板从输入取槽位重组，不建立语义表示。\\
+\textbf{怎么证}：命中模式后搬运句子成分到反问模板。\\
+\textbf{数值核对}：同句式输入得到结构相同的反问。\\
+\textbf{用在正文哪节}：2.1。\\
+\textbf{常见错解}：把通顺回应当成理解证据。
+
+\noindent\textbf{4. SHRDLU 状态回写}\\
+\textbf{要证什么}：动作执行后世界模型随之更新，后续问题基于新状态。\\
+\textbf{怎么证}：搬动改变堆叠关系，模型记录同步修改。\\
+\textbf{数值核对}：指代在模型中解析到具体积木对象。\\
+\textbf{用在正文哪节}：3.2。\\
+\textbf{常见错解}：把封闭域表示能力外推到开放世界。
+
+\noindent\textbf{5. BDI 意图承诺}\\
+\textbf{要证什么}：选定意图后约束后续规划，避免每轮重权衡。\\
+\textbf{怎么证}：信念筛选愿望，承诺选择形成意图，动作围绕意图组织。\\
+\textbf{数值核对}：前提失效时才回到愿望层重选。\\
+\textbf{用在正文哪节}：4.1。\\
+\textbf{常见错解}：把意图当成不可修订的死计划。
+
+\noindent\textbf{6. 反应层优先}\\
+\textbf{要证什么}：即时风险由底层反射处理，不等上层推理。\\
+\textbf{怎么证}：避让行为在低层直接映射，高层计划随后续推进。\\
+\textbf{数值核对}：sonar 近处障碍触发即时转向。\\
+\textbf{用在正文哪节}：4.2。\\
+\textbf{常见错解}：要求所有决策都经过审慎规划。
+
+\noindent\textbf{7. MAS 招标回合}\\
+\textbf{要证什么}：分工经标书、投标、中标、回执回合完成。\\
+\textbf{怎么证}：管理者发布条件，参与者回报能力，中标后授权履约。\\
+\textbf{数值核对}：消息条数随角色数与轮次增长。\\
+\textbf{用在正文哪节}：5.2。\\
+\textbf{常见错解}：把不可拆分的判断也切成多角色招标。
+
+\noindent\textbf{8. TD 更新式}\\
+\textbf{要证什么}：用下一状态估值修正当前动作价值。\\
+\textbf{怎么证}：$Q\gets Q+\alpha[r+\gamma\max Q'-Q]$，按预测误差更新。\\
+\textbf{数值核对}：表格型在有限状态上迭代收敛。\\
+\textbf{用在正文哪节}：6.2。\\
+\textbf{常见错解}：把 TD 当成等终局才更新的蒙特卡洛法。
+
+\noindent\textbf{9. DQN 回放与稳定}\\
+\textbf{要证什么}：经验回放与目标网络缓解非线性逼近的不稳定。\\
+\textbf{怎么证}：轨迹入缓冲池采样打破时序相关；目标网络延迟更新。\\
+\textbf{数值核对}：成绩限于被测游戏集与环境设定。\\
+\textbf{用在正文哪节}：6.3。\\
+\textbf{常见错解}：把游戏基准成绩外推到通用任务。
+
+\noindent\textbf{10. 搜索与网络分工}\\
+\textbf{要证什么}：网络给候选与估值，搜索展开局部推演。\\
+\textbf{怎么证}：策略网络出先验，价值网络评局面，MCTS 展开选着。\\
+\textbf{数值核对}：每步搜索成本按回合累加。\\
+\textbf{用在正文哪节}：7.1。\\
+\textbf{常见错解}：表述为单个网络独立完成对弈。
+
+\noindent\textbf{11. 条件策略接口}\\
+\textbf{要证什么}：模型按任务、历史与工具条件生成下一步。\\
+\textbf{怎么证}：上下文组装为条件，模型输出候选动作或回应。\\
+\textbf{数值核对}：早期原型状态与约束挤在提示文本里。\\
+\textbf{用在正文哪节}：8.1。\\
+\textbf{常见错解}：把接口层职责也算作模型能力。
+
+\noindent\textbf{12. 自主循环终止闸门}\\
+\textbf{要证什么}：终止、预算与权限裁定必须留在 harness 外层。\\
+\textbf{怎么证}：外层持有轨迹、预算计数与权限表，触限即停并收尾。\\
+\textbf{数值核对}：失控循环数十轮后单轮输入达数万 token 量级。\\
+\textbf{用在正文哪节}：10.2、10.3。\\
+\textbf{常见错解}：把“何时停、能不能做”交给模型自行判断。

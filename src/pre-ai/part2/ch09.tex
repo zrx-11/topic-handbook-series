@@ -1,0 +1,88 @@
+\chapter{2012--2017：感知突破与强化学习}
+\markboth{第 9 章\quad 2012--2017：感知突破与强化学习}{第 9 章\quad 2012--2017：感知突破与强化学习}
+
+这五年，AI 在“看”和“玩”两件事上同时突破：视觉架构一年一代，
+DQN 从 Atari 玩到 AlphaGo。也是“深度学习”变成一个产业词的五年。
+
+\section{视觉架构的五年}
+
+\begin{itemize}
+  \item \textbf{VGG 2014}：3$\times$3 卷积堆到 19 层，证明“深”有效；
+  \item \textbf{GoogLeNet 2014}：Inception 模块，22 层，参数只有 VGG 的十二分之一；
+  \item \textbf{ResNet 2015}：残差连接，152 层，ImageNet top-5 3.57\%。
+\end{itemize}
+
+ResNet 的关键一行：
+
+\begin{equation}
+y=x+F(x)\Rightarrow\frac{\partial y}{\partial x}=1+\frac{\partial F}{\partial x}.
+\end{equation}
+
+\textbf{“1”保证梯度永远有一条直通路}——深网从此可以堆到上百层。
+
+\section{DQN 2013/2015}
+
+DeepMind 用同一个网络玩 49 个 Atari 游戏，输入是像素，输出是每个动作的 Q 值。
+
+\begin{equation}
+L=\E\left[\left(r+\gamma\max_{a'}Q(s',a';\theta^-)-Q(s,a;\theta)\right)^2\right].
+\end{equation}
+
+两个技巧：\textbf{经验回放}（打破相关性）、\textbf{目标网络}（稳定目标）。
+\textbf{“一个网络、一套超参、多个游戏”}——这是“通用”的第一个实证。
+
+\section{AlphaGo 2016}
+
+策略网络（监督学习人类棋谱）+ 价值网络（自博弈）+ MCTS。
+2016 年 3 月对 Lee Sedol，5:1；2017 年 AlphaGo Zero 不用人类棋谱，自我对弈更强。
+
+\begin{equation}
+\text{选择}:\ \argmax_a\left(Q(s,a)+u(s,a)\right),\quad u\propto\frac{P(s,a)}{1+N(s,a)}.
+\end{equation}
+
+\textbf{第二局的“第 37 手”}：人类棋手评估概率万分之一，AlphaGo 自评五千分之一——
+它下出了人没想到的棋。\textbf{这是“超越”而非“模仿”的第一个清晰信号}。
+
+\section{生成模型}
+
+\begin{itemize}
+  \item \textbf{VAE 2013}：变分下界，生成模糊但可插值；
+  \item \textbf{GAN 2014}：对抗训练，生成清晰但难训；
+  \item \textbf{Diffusion 2015/2020}：加噪—去噪，2020 年后成为主流。
+\end{itemize}
+
+\textbf{三种路线的取舍}：VAE 稳但糊，GAN 清晰但崩，Diffusion 慢但质量最高。
+
+\section{算例：AlphaGo 的数据账}
+
+监督阶段：3000 万局人类棋谱中的约 30 万局，训练策略网络。
+自博弈阶段：数百万局自我对弈，生成价值网络训练数据。
+\textbf{“数据”从“人的棋”换成“自己的棋”}——这一步把上限从人类水平抬到超越人类。
+
+\section{深入：感知突破的边界}
+
+三个“还没会”：
+\begin{enumerate}
+  \item \textbf{组合泛化}：会认“戴帽子的猫”，不一定认“戴帽子的狗”；
+  \item \textbf{对抗脆弱}：一个像素扰动就能让分类器改判；
+  \item \textbf{因果}：能预测“伞→雨”，不知道“雨→伞”。
+\end{enumerate}
+
+\textbf{感知突破是“模式匹配的胜利”，不是“理解的胜利”}。
+这个判断，在 2022 年后的大模型讨论里还会回来。
+
+\begin{keypoint}
+\kp{五年的两条线}架构（更深、更宽、更快）与强化（从游戏到棋）。
+两条线在 2017 年交汇：Transformer 给“通用序列”，AlphaZero 给“通用自博弈”。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、ResNet 的数字}。152 层、top-5 3.57\%，2015 年 ILSVRC 冠军。
+\textbf{“残差”两个字，解决了“深”的梯度问题}。
+
+\noindent\textbf{二、AlphaGo 的比分}。2016 年 3 月首尔，5:1；唯一输的一局是第四局，
+Lee Sedol 的“神之一手”。\textbf{输的那局比赢的五局更有名}。
+
+\noindent\textbf{三、GAN 的发表}。2014 年 NIPS，Goodfellow 的论文只有几页，
+却开启了五年的对抗训练热潮。\textbf{它难训，但生成的图像最锐}。
+

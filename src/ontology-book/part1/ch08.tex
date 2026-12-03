@@ -1,0 +1,123 @@
+\chapter{逻辑与表示}
+\markboth{第 8 章\quad 逻辑与表示}{第 8 章\quad 逻辑与表示}
+
+本体要被机器推理，就得写成形式语言。本章给出一阶逻辑的词汇与
+模型语义，再介绍描述逻辑的概念、角色、个体与推理任务，最后交代
+可判定性换来的表达力边界。代价是：表达力越强的逻辑，推理越难；
+可落地的本体语言往往在可判定性与覆盖力之间取折中。
+
+\section{一阶逻辑词汇}
+
+一阶逻辑（FOL）符号分四类：个体常元 $a,b$、变元 $x,y$；
+谓词 $C,R$；函数符号；逻辑联结词 $\neg,\land,\lor,\to$ 与
+量词 $\forall,\exists$。项与公式按形成规则递归生成：
+
+\begin{align}
+C(a)\,,\ R(a,b)\,,\ \forall x\,(C(x)\to D(x))\,,\ 
+\exists x\,R(x,a).
+\end{align}
+
+谓词分一元（性质）与多元（关系）；量词只约束变元，不约束谓词，
+这是“一阶”的含义。
+
+\section{模型与解释}
+
+\term{模型}（model）由论域 $\Delta^\mathcal I$ 与\term{解释}
+$\cdot^\mathcal I$ 构成：常元解释为论域元素，一元谓词解释为
+论域子集，多元谓词解释为论域上的关系。
+
+\begin{equation}
+C^\mathcal I\subseteq\Delta^\mathcal I,\qquad
+R^\mathcal I\subseteq\Delta^\mathcal I\times\Delta^\mathcal I.
+\end{equation}
+
+公式在模型中为真按归纳定义；一个公式集\term{可满足}，当存在
+模型使全部公式为真。推论关系 $\Sigma\models\varphi$ 指：凡满足
+$\Sigma$ 的模型都满足 $\varphi$。
+
+\section{描述逻辑构件}
+
+\term{描述逻辑}（DL）是为本体设计的片段化一阶逻辑，三类构件：
+
+\begin{itemize}
+  \item \term{个体}（individual）：$a,b$，对应实例；
+  \item \term{概念}（concept）：$C,D$，对应类，解释为子集；
+  \item \term{角色}（role）：$R,S$，对应二元关系。
+\end{itemize}
+
+典型概念构造子：合取 $C\sqcap D$、析取 $C\sqcup D$、否定
+$\neg C$、量词约束 $\exists R.C$、$\forall R.C$。断言分
+\term{概念断言} $C(a)$ 与\term{角色断言} $R(a,b)$；术语层
+\term{公理}形如 $C\sqsubseteq D$。
+
+\section{推理任务与复杂度}
+
+标准推理任务包括：
+
+\begin{enumerate}
+  \item \term{可满足性}：概念是否有非空解释；
+  \item \term{包含}（subsumption）：$C\sqsubseteq D$ 是否在所有
+        模型成立；
+  \item \term{分类}：把新概念挂到已有层级的正确位置；
+  \item \term{实例检查}：个体是否属于某概念。
+\end{enumerate}
+
+基础 DL 片段 $\mathcal{ALC}$ 的可满足性判定已知为 PSPACE
+完全；向 OWL 对应的富表达方言，推理复杂度进一步上升。工程上
+查询类型、本体规模与推理耗时必须一起报告，不能只说“支持推理”。
+
+\begin{keypoint}
+\kp{一句话}一阶逻辑由常元、变元、谓词、量词与模型解释给出语义；
+描述逻辑把本体拆成个体、概念、角色三类构件；推理任务围绕可满足、
+包含、分类与实例检查，复杂度随表达力上升。
+\end{keypoint}
+
+\section{算例：把自然语句翻译成概念断言}
+
+语句：“一只哺乳的哺乳动物是哺乳动物，且有一个哺乳对象。”
+
+\begin{align}
+\text{Mammal}\sqsubseteq \text{Animal},\\
+\text{Nursing}\equiv \text{Mammal}\sqcap \exists\text{nurses}.\text{Mammal}.
+\end{align}
+
+个体断言：$\mathrm{Nursing}(m)$，$\mathrm{nurses}(m,c)$。
+对照自然句：主语落概念，关系落角色，量词对应 $\exists$；
+隐含的“哺乳对象也是哺乳动物”写进概念等价式，而不是留在语境里。
+
+\section{深入：可判定性的代价}
+
+完整一阶逻辑的推论关系不可判定；DL 限制量词与谓词阶，换来
+可判定推理。限制的代价：不能直接表达任意高阶谓词、部分递归
+定义与某些关系闭包；需要这些表达时，往往要在系统外挂规则或
+接受更重的推理负担。OWL 各档案（lite/DL/full）正是在表达力与
+可判定性上分层（第二部第 11 章）。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“本体就是一阶逻辑公式集”。}本体包含类、
+关系、实例与约束的建模层；逻辑是其表示与推理的基底，二者
+不等同。
+
+\noindent\textbf{二、“推理越快越好，不问支持什么查询”。}复杂度
+与查询类型绑定：分类、实例查询、一致性检查代价不同；只报耗时
+不报任务类型没有口径。
+
+\noindent\textbf{三、“DL 概念可以随意套任意深度量词”。}
+构造子受所选方言约束；超出生成规则的表达式不被推理机接受。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 写出“所有狗都是哺乳动物”的 FOL 全称式。
+        提示：$\forall x\,(\mathrm{Dog}(x)\to\mathrm{Mammal}(x))$。
+  \item 解释模型中一元谓词与二元谓词各解释为什么。
+        提示：子集与二元关系。
+  \item 把“有一个父母是人类”写成 DL 概念 $\exists$ 约束。
+        提示：$\exists\text{parent}.\text{Human}$。
+  \item 包含关系 $C\sqsubseteq D$ 与概念断言 $C(a)$ 层次有何不同？
+        提示：前者术语公理，后者个体事实。
+  \item 为什么完整 FOL 不可判定，DL 仍要保留可判定性？
+        提示：本体工程需要可靠自动推理，表达力作折中。
+\end{enumerate}
+
+\needspace{15\baselineskip}

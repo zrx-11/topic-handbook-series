@@ -1,0 +1,16 @@
+{
+  "slug": "pre-os",
+  "title": "操作系统",
+  "subtitle": "从批处理到虚拟内存：把硬件包装成抽象",
+  "category": "前史六卷",
+  "group": "pre",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 66,
+    "bookmarks": 200,
+    "cjk_chars": 18308
+  },
+  "src_hash": "94765ca0763ed56f8f625084ec8182f6884738ac6613d340ef380706260edccc"
+}

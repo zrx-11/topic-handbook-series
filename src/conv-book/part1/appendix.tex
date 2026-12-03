@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与复杂度}\label{tab:cardO}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+连续卷积 & $(x*h)(t)=\int x(\tau)h(t-\tau)\,d\tau$ \\
+离散卷积 & $(x*h)[n]=\sum_k x[k]h[n-k]$ \\
+全卷积长度 & $n+m-1$（信号长 $n$，核长 $m$） \\
+卷积定理 & $\mathcal F\{x*h\}=X(\omega)H(\omega)$ \\
+对偶方向 & $\mathcal F\{x\cdot h\}\propto(X*H)(\omega)$ \\
+互相关 & $(x\star h)[n]=\sum_k x[k]h[k-n]$ \\
+相关与卷积 & $x\star h=x*\check h$，$\check h[k]=h[-k]$ \\
+NCC & 去均值除标准差后求内积，取值 $[-1,1]$ \\
+LTI 输出 & $y=x*h$，$h$ 为冲激响应 \\
+格林函数解 & $u(x)=\int G(x,\xi)f(\xi)\,d\xi$ \\
+群延迟 & $\tau_g(\omega)=-d\angle H(\omega)/d\omega$ \\
+二维输出高宽 & $\lfloor(H+2p-k)/s\rfloor+1$，宽同理 \\
+dilation 跨度 & $k_d=k+(k-1)(d-1)$ \\
+直接卷积代价 & 一维 $\Theta(nm)$；二维 $\Theta(HWk^2)$ \\
+FFT 卷积代价 & $\Theta(N\log N)$，$N\ge n+m-1$ \\
+可分离核 & $h[k,l]=h_1[k]h_2[l]$，代价 $k_hk_w\to k_h+k_w$ \\
+匹配滤波 & 模板为已知波形共轭翻转，最大化输出信噪比 \\
+循环卷积口径 & DFT 周期延拓；线性卷积需 $N\ge n+m-1$ 补零 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 卷积定义里核先做哪两次操作？
+        \textbf{要点}：对折 $\tau\mapsto-\tau$，再平移 $t$。
+  \item 卷积与互相关的差别是什么？
+        \textbf{要点}：核是否对折；相关 $=x*\check h$。
+  \item 卷积定理两个方向各是什么？
+        \textbf{要点}：时域卷积 $\leftrightarrow$ 频域相乘；时域相乘 $\leftrightarrow$ 频域卷积。
+  \item 什么叫因果核？它是算子性质还是核性质？
+        \textbf{要点}：$t<0$ 时为零；核的性质。
+  \item 低通、高通、带通按什么区分？
+        \textbf{要点}：通过频段；由频率响应形状决定。
+  \item 线性相位与群延迟各指什么？
+        \textbf{要点}：相位随频率线性；群延迟是相位斜率。
+  \item LTI 系统由什么完全刻画？
+        \textbf{要点}：冲激响应 $h$，输出 $y=x*h$。
+  \item 格林函数与冲激响应是什么关系？
+        \textbf{要点}：平移不变区域上同一卷积核的两种名称。
+  \item 可分离核的代数判据是什么？
+        \textbf{要点}：核矩阵秩 1，可写成外积。
+  \item FFT 卷积相比直接法多出哪几类代价？
+        \textbf{要点}：舍入累积、复数开销、补零对齐常数。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item $x$ 长 $8$、$h$ 长 $5$，全卷积结果多长？
+        \textbf{要点}：$8+5-1=12$。
+  \item $n=1000$、$m=50$，线性卷积 DFT 至少多少点？
+        \textbf{要点}：$N\ge 1049$。
+  \item 输入 $32\times32$、核 $5\times5$、$p=2$、$s=1$，输出尺寸？
+        \textbf{要点}：$32\times32$（same）。
+  \item $k=3$、$d=2$ 的空洞卷积实际跨度？
+        \textbf{要点}：$3+2\cdot1=5$。
+  \item $7\times7$ 可分离核每位置乘加次数？
+        \textbf{要点}：$7+7=14$（直接为 49）。
+  \item 三点平均核 $[1/3,1/3,1/3]$ 对直流序列输出多少？
+        \textbf{要点}：仍为 1。
+  \item 差分核 $[-1,0,1]$ 权重和是多少？直流增益？
+        \textbf{要点}：和 0，直流增益 0。
+  \item 一维直接卷积 $n=2^{18}$、$m=1024$，本机直接/FFT 比约多少？
+        \textbf{要点}：约 0.99，接近交叉点。
+  \item NCC 取值范围？$0.8$ 表示什么？
+        \textbf{要点}：$[-1,1]$；强正线性相关。
+  \item $256\times256$ 图像、$7\times7$ 核，本机直接/FFT 各约多少？
+        \textbf{要点}：直接 $3.88$ ms，FFT $0.84$ ms。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 由连续卷积定义验证交换律 $x*h=h*x$。
+        \textbf{要点}：换元 $u=t-\tau$，整理积分次序。
+  \item 推导卷积定理：$\mathcal F\{x*h\}=XH$。
+        \textbf{要点}：代入定义交换积分次序，剩 $h$ 的变换。
+  \item 推导常系数微分方程的频率响应 $H=1/P(i\omega)$。
+        \textbf{要点}：Fourier 变换把微分变乘 $i\omega$。
+  \item 证明可分离核把二维代价从 $k_hk_w$ 降到 $k_h+k_w$。
+        \textbf{要点}：行、列各一次一维卷积。
+  \item 推导二维输出尺寸公式 $\lfloor(H+2p-k)/s\rfloor+1$。
+        \textbf{要点}：覆盖起点间距 $s$，末点取整。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termO}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+卷积 & convolution & 核对折后滑动加权积分/求和 \\
+互相关 & cross-correlation & 核不对折的滑动内积 \\
+冲激响应 & impulse response & 单位冲激输入下的系统输出 \\
+频率响应 & frequency response & 冲激响应的傅里叶变换 \\
+卷积定理 & convolution theorem & 时域卷积等价频域相乘 \\
+滤波 & filtering & 按频段保留或压制信号成分 \\
+低通 & low-pass filter & 保留低频、压制高频 \\
+高通 & high-pass filter & 保留高频、压制低频 \\
+带通 & band-pass filter & 保留指定中间频段 \\
+线性相位 & linear phase & 相位随频率线性，波形不扭曲 \\
+群延迟 & group delay & 相位响应对频率的斜率 \\
+因果核 & causal kernel & 负索引处为零的核 \\
+支撑集 & support & 函数/序列非零的位置范围 \\
+格林函数 & Green's function & 点源产生场的边值问题核 \\
+匹配滤波 & matched filter & 已知波形的相关接收检测 \\
+归一化互相关 & normalized cross-correlation & 去均值除标准差后的相似度量 \\
+快速傅里叶变换 & fast Fourier transform (FFT) & $O(N\log N)$ 的 DFT 分治算法 \\
+补零 & zero padding & 边缘外补零或常数的边界处理 \\
+步长 & stride & 核滑动的位置间隔 \\
+空洞卷积 & dilated convolution & 核元素间插空以扩感受野 \\
+\end{longtable}}

@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式与定义}\label{tab:cardA}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+演绎 & 前提为真时有效形式保证结论为真，结论不超出前提 \\
+归纳 & 由样例推出一般结论，强度由样本量、代表性与随机性决定 \\
+贝叶斯后验 & $p(D\mid E)=p(E\mid D)p(D)/p(E)$ \\
+联结强度 & 随共同出现频率上升，随停止配对消退；指标为概率、反应时、正确率 \\
+工作记忆容量 & Miller 口径 $7\pm2$ 个组块；去组块补偿后约 $4$ 个独立项目量级 \\
+长时记忆分类 & 情景记忆 / 语义记忆 / 程序记忆 \\
+图式 & 图式 = 槽位 + 默认取值 + 关系约束 \\
+原型归类 & 新对象与原型按相似度比较，距离近者归入 \\
+样例归类 & $p(C\mid x)\propto\sum_{x'\in C}\mathrm{sim}(x,x')$ \\
+问题空间 & 状态集合 + 合法算子集合 \\
+手段—目的分析 & 比较现状与目标差距，选缩小差距的算子，阻碍拆为子目标 \\
+可得性 & 类别频率估计 $\sim$ 提取样本的流畅程度 \\
+代表性 & 按与类别典型的相似性判断归属，基线概率常被压低 \\
+出租车后验 & $p(G\mid 指绿)=0.80\times0.15/(0.80\times0.15+0.20\times0.85)\approx0.414$ \\
+情感启发式 & 好感上调收益估计、下调风险估计；恶感相反 \\
+校准 & 信心 $p$ 对应题目组的正确率应接近 $p$ \\
+Brier 分数 & $\mathrm{BS}=\frac{1}{n}\sum_i(p_i-y_i)^2$，越接近 0 越好 \\
+知道感 / 舌尖现象 & 提取受阻时的监控感受，与后续提取成功率相关但不等同 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 思维作为内部过程包含哪些要素？
+        \textbf{要点}：表征、操作、延迟到行为输出。
+  \item 演绎、归纳、类比各靠什么保证结论？
+        \textbf{要点}：形式保真；样本代表性；结构对应。
+  \item 判断与决策的差别是什么？
+        \textbf{要点}：判断赋值；决策选动作并承担后果。
+  \item 三条传统联想律是什么？
+        \textbf{要点}：接近、相似、对比。
+  \item 工作记忆与长时记忆怎样分工？
+        \textbf{要点}：暂时保持与操作；相对持久贮存。
+  \item 原型说与样例说的分歧在哪里？
+        \textbf{要点}：抽象代表表征 vs 具体实例集合。
+  \item 问题空间由什么界定？
+        \textbf{要点}：初始/目标状态与合法算子。
+  \item 可得性与代表性各自按什么估计概率？
+        \textbf{要点}：提取流畅度；相似性。
+  \item 语言相对论强、弱版本的差别是什么？
+        \textbf{要点}：决定能想什么 vs 影响注意与分类偏向。
+  \item 元认知的监控与控制各指什么？
+        \textbf{要点}：状态评估；据评估分配时间与选策略。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 基线 $1\%$、灵敏度 $95\%$、误报 $5\%$，阳性后患病概率约多少？
+        \textbf{要点}：$0.95\times0.01/(0.95\times0.01+0.05\times0.99)\approx0.161$。
+  \item 基线 $2\%$、灵敏度 $90\%$、误报 $10\%$，阳性后概率约多少？
+        \textbf{要点}：$0.90\times0.02/(0.90\times0.02+0.10\times0.98)\approx0.155$。
+  \item 出租车问题：绿 $15\%$、辨认正确率 $80\%$，被指绿色时实际绿色概率？
+        \textbf{要点}：约 $0.414$。
+  \item 10000 人、患病 $1\%$，患者中阳性与健康者中误报各约多少？
+        \textbf{要点}：95 与 495。
+  \item 信心 0.9 组 20 题答对 15，过度自信多少个百分点？
+        \textbf{要点}：$90\%-75\%=15$ 个百分点。
+  \item Brier 分数两项：$p=(0.8,0.6)$，$y=(1,1)$，BS 约多少？
+        \textbf{要点}：$(0.04+0.16)/2=0.10$。
+  \item 组块后 10 个单数字变为 5 个两位数组块，占用组块数减半，依据什么口径？
+        \textbf{要点}：Miller 组块口径，容量按组块计。
+  \item 样例相似度求和：三类各有样例，新对象对各类相似和为 3、5、4，归入哪类？
+        \textbf{要点}：相似和最大的第二类。
+  \item 合取题：$p(A)=0.6$、$p(A\cap B)\le 0.6$，合取项能否比 $A$ 更可能？
+        \textbf{要点}：不能，合取概率不高于任一合取项。
+  \item 保存曲线 $R(t)=R_0e^{-t/\tau}$，$R_0=0.95$、$\tau=1$ 小时，1 小时后约多少？
+        \textbf{要点}：$0.95/e\approx0.35$。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 推导贝叶斯后验并说明基线在分子分母中的位置。
+        \textbf{要点}：$p(D\mid E)$ 正比于 $p(E\mid D)p(D)$；先验出现在分子与全部分母。
+  \item 推导合取概率不高于合取项。
+        \textbf{要点}：$A\cap B\subseteq A$，故 $p(A\cap B)\le p(A)$。
+  \item 由校准定义说明过度自信在信心—正确率图上的位置。
+        \textbf{要点}：点在对角线下方；同信心下正确率更低。
+  \item 推导样例归类的相似度投票公式。
+        \textbf{要点}：类别得分由贮存样例相似度求和，按大小归类。
+  \item 推导可得性与真实频率脱节的条件。
+        \textbf{要点}：提取流畅度受新近、显著、报道量影响，与客观频率不同步。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+思维 & thinking & 对内部表征做操作的内部过程 \\
+表征 & representation & 留在内部的信息内容 \\
+演绎 & deduction & 从一般前提保真推出具体结论 \\
+归纳 & induction & 由样例推出一般结论 \\
+类比 & analogy & 在领域间迁移结构关系 \\
+判断 & judgment & 在不确定下给对象赋值 \\
+决策 & decision & 在多个选项间选择动作 \\
+联想 & association & 观念按接近、相似、对比互相唤起 \\
+联结强度 & association strength & 随练习上升、随消退下降的学习量 \\
+工作记忆 & working memory & 暂时保持并操作当前任务信息的系统 \\
+长时记忆 & long-term memory & 相对持久的内容贮存 \\
+图式 & schema & 带槽位与默认取值的结构化知识 \\
+原型 & prototype & 类别最具代表性的抽象表征 \\
+样例 & exemplar & 贮存的具体类别成员 \\
+范畴化 & categorization & 判断对象属于哪类的过程 \\
+问题空间 & problem space & 状态与合法算子构成的搜索空间 \\
+启发式 & heuristic & 信息有限时的快速估计规则 \\
+可得性 & availability & 按提取流畅度估计频率 \\
+代表性 & representativeness & 按相似性判断类别归属 \\
+元认知 & metacognition & 对自身认知的监控与调节 \\
+\end{longtable}}

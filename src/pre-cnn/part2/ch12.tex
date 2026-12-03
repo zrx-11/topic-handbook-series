@@ -1,0 +1,114 @@
+\chapter{评测：怎么判断一个卷积架构真的更好}
+\markboth{第 12 章\quad 评测：怎么判断一个卷积架构真的更好}{第 12 章\quad 评测：怎么判断一个卷积架构真的更好}
+
+前十一章讲“发生了什么、为什么”。这一章讲“凭什么这么说”。它不给结论，给工具。
+
+\section{三种口径}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三种口径各自能回答什么}
+\label{tab:eval-cnn}
+\begin{tabular}{@{}p{3.0cm}p{3.6cm}p{7.4cm}@{}}
+\toprule
+\theadrow
+口径 & 控制什么 & 能回答 / 不能回答 \\
+\midrule
+等参数 & 参数量相同 & 同容量下谁更强；不能回答“多花的算力值不值” \\
+等 FLOPs & 乘加数相同 & 同预算下谁更划算；不能回答“延迟谁更低” \\
+等延迟 & 实测 ms 相同 & 端侧可用性；不能回答“上限谁更高” \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+三者经常互相矛盾，而且都成立。读论文先找那句“我们与基线在什么上对齐”。
+
+\section{四个混淆变量}
+
+\begin{enumerate}
+  \item \textbf{训练配方}：epoch 数、增强、优化器、EMA。2020 年之后，
+        配方差异可以单独造出 2--3 个点。
+  \item \textbf{分辨率}：$224$ 与 $384$ 的差距常被忽略；测试分辨率与训练不一致也会掉点。
+  \item \textbf{预训练数据}：ImageNet-1k 与 22k 的差距是 2--4 个点，不能混着比。
+  \item \textbf{测试协议}：单 crop / 多 crop、center crop 比例、是否 TTA。
+\end{enumerate}
+
+\section{方差}
+
+ImageNet top-1 的训练随机性标准差约 $0.2$--$0.4$ 个点；小数据集（CIFAR-100）更大。
+所以：
+
+\begin{equation}
+\text{两个模型的差距}\ <\ 2\sigma\ \Longrightarrow\ \text{不能称为“更好”}.
+\end{equation}
+
+三个种子、报均值与区间，是最低要求；只报最好一次的结果，多半不可复现。
+
+\section{五个陷阱}
+
+\begin{enumerate}
+  \item 拿调过的配方比没调的基线；
+  \item 用验证集选超参，再在测试集上报数；
+  \item 把实现优化（更快的内核、更好的布局）当成架构收益；
+  \item 只报 FLOPs 不报延迟，在端侧场景下等于没报；
+  \item 用 ImageNet-22k 预训练的模型比 ImageNet-1k 训练的基线，然后说“架构更好”。
+\end{enumerate}
+
+\section{五步消融协议}
+
+\begin{enumerate}
+  \item 固定口径（参数 / FLOPs / 延迟三者选一，写清楚）；
+  \item 固定配方预算（同样的 epoch、增强、优化器）；
+  \item 三个以上种子，报均值与标准差；
+  \item 单变量消融：一次只改一处，且给出该处的单独收益；
+  \item 只在这个区间内下结论，超出区间写“未验证”。
+\end{enumerate}
+
+\begin{keypoint}
+\kp{一句话}“更好”不是一个形容词，是一个带口径、带区间、带预算的命题。
+没有这三样，任何“提升 X 个点”都只是描述，不是结论。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：差 0.4 个点，要几个种子}
+
+设单次训练的 top-1 标准差 $\sigma=0.3$，两个模型的真实差距 $\Delta=0.4$。
+用 $n$ 个种子取均值，均值差的标准误是 $\sigma\sqrt{2/n}$。要在 $95\%$ 置信下显著：
+
+\begin{equation}
+\frac{\Delta}{\sigma\sqrt{2/n}}>1.96\ \Longrightarrow\ n>2\Big(\frac{1.96\sigma}{\Delta}\Big)^2
+=2\Big(\frac{1.96\cdot0.3}{0.4}\Big)^2\approx4.3 .
+\end{equation}
+
+即至少 5 个种子。若差距只有 0.1，则要 $n\approx69$——现实中没人做，
+所以“提升 0.1 个点”的论文结论大多不可靠。
+
+\section{深入：消融的交互效应}
+
+单变量消融假设各改动可加，但真实情况常有交互：
+
+\begin{equation}
+\Delta(A+B)\neq\Delta(A)+\Delta(B).
+\end{equation}
+
+例：BN 与残差。单独加 BN 提升 2 点，单独加残差提升 1 点，一起加提升 5 点——
+因为 BN 让深网络的残差分支可训。\textbf{可加性不成立时，单变量消融会低估组合的价值}，
+也会高估“最后一个加进去的部件”。正确做法是全因子消融（$2^k$ 组），至少对关键的两三个部件做。
+
+
+\needspace{15\baselineskip}
+\section{再深入：ImageNet 饱和之后比什么}
+
+top-1 到 90\% 以上后，单看精度已经没有区分度。四个替代口径：
+
+\begin{enumerate}
+  \item \textbf{鲁棒性}：ImageNet-C（corruption）、ImageNet-R（rendition）、对抗扰动；
+  \item \textbf{校准}：ECE、可靠性图——模型说 90\% 时真的对 90\% 吗；
+  \item \textbf{效率}：同等延迟下的精度，或同等精度下的能耗；
+  \item \textbf{迁移}：VTAB、COCO、ADE20K——预训练特征在下游任务上的通用性。
+\end{enumerate}
+
+\textbf{一个反例}：某模型 top-1 高 1 个点，但 ImageNet-C 低 5 个点、ECE 差一倍。
+它在“干净基准”上更好，在“真实部署”上更差。选哪个口径，等于选 deployment 场景。
+

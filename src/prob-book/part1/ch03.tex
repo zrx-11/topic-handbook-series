@@ -1,0 +1,98 @@
+\chapter{随机变量与分布}
+\markboth{第 3 章\quad 随机变量与分布}{第 3 章\quad 随机变量与分布}
+
+事件是定性的，随机变量把结果映射成数，概率才算得动。这一章讲随机变量的
+两种类型、常见分布族，以及多个变量的联合与边缘。代价是：分布不是一条
+曲线而已，它要连同参数与取值范围一起交代，单凭形状无法比较两个分布。
+
+\section{随机变量}
+
+\term{随机变量} $X$ 是从样本空间 $\Omega$ 到实数集的映射
+$X:\Omega\to\R$。我们关心的是它取各值的概率，而不是映射本身怎么写。
+
+\begin{equation}
+P(X=x)=P(\{\omega:X(\omega)=x\}),\qquad
+F(x)=P(X\le x).
+\end{equation}
+
+$F$ 为累积分布函数，单调不减、右连续，$F(-\infty)=0$、$F(+\infty)=1$。
+
+\section{离散分布与连续分布}
+
+离散型用分布律 $p_k=P(X=x_k)$，$\sum_k p_k=1$；连续型用密度
+$f(x)$，$P(a\le X\le b)=\int_a^b f(x)\,dx$。常见族：
+
+\begin{itemize}
+  \item 二项 $\mathrm{Bin}(n,p)$：$n$ 次独立成功试验中成功次数；
+  \item 泊松 $\mathrm{Pois}(\lambda)$：单位时间内稀有事件计数；
+  \item 正态 $N(\mu,\sigma^2)$：对称钟形，密度由参数 $\mu,\sigma^2$ 定；
+  \item 均匀 $\mathrm{Unif}(a,b)$：区间上等可能。
+\end{itemize}
+
+\textbf{密度不是概率}：连续变量单点概率为零，密度值可大于 1，概率是
+密度在区间上的积分。
+
+\section{联合分布与边缘分布}
+
+两个变量 $(X,Y)$ 的\term{联合分布}给出同时取值的概率；固定一个变量
+求和（或积分）得到\term{边缘分布}。
+
+\begin{equation}
+p_X(x)=\sum_y p(x,y),\qquad f_X(x)=\int f(x,y)\,dy.
+\end{equation}
+
+$X,Y$ 独立当且仅当联合分布等于边缘分布之积。相关系数刻画线性关联，
+不独立不代表有线性关联，这一点第 4 章再展开。
+
+\begin{keypoint}
+\kp{一句话}随机变量把不确定性变成可计算的数；分布由“族 + 参数 + 取值范围”
+共同确定。\textbf{离散看分布律，连续看密度，多变量先写联合再求边缘。}
+\end{keypoint}
+
+\section{算例：二项、泊松与正态的对照}
+
+$\mathrm{Bin}(100,0.02)$ 的均值 $2$、方差 $1.96$，与 $\mathrm{Pois}(2)$
+很接近：$n$ 大 $p$ 小、$np$ 适中时泊松是二项的近似。$\mathrm{Bin}(100,0.5)$
+对称且接近 $N(50,25)$，这是中心极限定理的小样本预览（第 5 章）。
+
+\begin{equation}
+\mathrm{Bin}(n,p)\ \xrightarrow[\,n\to\infty,\ p\to0\,]{\,np=\lambda\,}\
+\mathrm{Pois}(\lambda),\qquad
+\mathrm{Bin}(n,p)\ \xrightarrow[\,n\to\infty\,]\ \text{正态近似}.
+\end{equation}
+
+对照口径：近似都有条件，$p$ 接近 0 或 1 时正态近似会在尾部失真。
+
+\section{深入：分布族与参数}
+
+同一族分布靠参数区分位置（$\mu$）、尺度（$\sigma$）与形状；换族不是
+调参数能解决的。厚尾分布（如柯西）均值不存在，正态模型套上去会低估
+极端事件；选择分布前先看数据的取值范围、对称性与尾部厚度。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“密度高的区间概率就大”。}概率是面积不是高度；
+窄而高的密度峰，面积可能小于宽而平的肩区。
+
+\noindent\textbf{二、“两个变量相关就是不独立”。}相关只测线性关系；
+独立蕴含不相关，反过来不成立，非线性对称关系可以相关系数为零。
+
+\noindent\textbf{三、“直方图就是分布”。}直方图是样本刻画，分箱宽度改变
+形状；分布是总体对象，样本直方图只是它的估计。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item $\mathrm{Bin}(20,0.3)$ 的均值与方差各是多少？
+        提示：$np=6$，$np(1-p)=4.2$。
+  \item $\mathrm{Pois}(3)$ 取 0 次的概率是多少？
+        提示：$e^{-3}\approx0.0498$。
+  \item 连续密度 $f(x)=2x$ 在 $[0,1]$ 上，求 $P(0.5\le X\le1)$。
+        提示：积分 $\int_{0.5}^1 2x\,dx=0.75$。
+  \item 联合律 $p(0,0)=0.2,\ p(0,1)=0.3,\ p(1,0)=0.3,\ p(1,1)=0.2$，
+        求 $X$ 的边缘分布。
+        提示：按 $x=0,1$ 分别求和，$0.5,\ 0.5$。
+  \item 为什么正态分布不能直接用作非负寿命变量的模型？
+        提示：正态在负半轴有正密度，与取值范围矛盾。
+\end{enumerate}
+
+\needspace{15\baselineskip}

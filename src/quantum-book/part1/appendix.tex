@@ -1,0 +1,140 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式与定义}\label{tab:cardQ}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+单比特纯态 & $|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$，$\alpha,\beta\in\C$ \\
+归一化 & $\langle\psi|\psi\rangle=|\alpha|^2+|\beta|^2=1$ \\
+内积 & $\langle\varphi|\psi\rangle=\varphi^*\psi$ \\
+Born 概率 & $p(x)=|\langle x|\psi\rangle|^2$ \\
+酉算符 & $U^\dagger U=I$，保内积、保归一化 \\
+厄米算符 & $A=A^\dagger$，本征值为实 \\
+投影测量 & $p(a_j)=\langle\psi|\Pi_j|\psi\rangle$，后态 $\Pi_j|\psi\rangle/\sqrt{p}$ \\
+期望值 & $\langle A\rangle=\langle\psi|A|\psi\rangle=\sum_j a_jp(a_j)$ \\
+多比特维度 & $m$ 比特空间维度 $2^m$，振幅 $2^m$ 个 \\
+密度矩阵 & $\rho=\sum_j p_j|\psi_j\rangle\langle\psi_j|$，$\operatorname{tr}\rho=1$ \\
+混态判据 & $\operatorname{tr}\rho^2<1$；纯态等于 1 \\
+约化态 & $\rho_A=\operatorname{tr}_B\rho$ \\
+Schmidt 秩 & 秩 1 为乘积态，秩 $>1$ 为纠缠态 \\
+Bell 态 & $(|00\rangle\pm|11\rangle)/\sqrt2$，$(|01\rangle\pm|10\rangle)/\sqrt2$ \\
+CNOT & $|c\rangle|t\rangle\to|c\rangle|t\oplus c\rangle$ \\
+通用门集 & 单比特旋转 + 一个两比特纠缠门 \\
+相干时间 & $T_1$ 能量弛豫；$T_2$ 相位相干，$T_2\lesssim2T_1$ 量级 \\
+BQP & 量子多项式时间、有界错误可解类；$P\subseteq$ BQP $\subseteq$ PSPACE \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 量子态与经典比特状态的根本差别是什么？
+  \item 振幅与概率的区别在哪？相位为什么不可省略？
+  \item 酉算符为什么保归一化？它与厄米算符有何不同？
+  \item 投影测量后状态为什么不可逆？
+  \item 乘积态与纠缠态如何用 Schmidt 秩区分？
+  \item 纠缠为什么不能单独用来超光速传信？
+  \item 两比特门在生成纠缠中起什么作用？
+  \item $T_1$ 与 $T_2$ 各描述哪一类衰减？
+  \item 量子纠错为什么不能照搬经典重复码？
+  \item BQP 与 NP 的包含关系目前是否已解决？
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item $|\psi\rangle=\frac35|0\rangle+\frac45|1\rangle$，两概率各多少？
+  \item 求 $|+\rangle$ 与 $|-\rangle$ 的内积模方。
+  \item $n=12$ 比特状态向量有多少个振幅？
+  \item 密度矩阵模拟与向量模拟各是多少量级（按 $m$ 比特）？
+  \item 单门错误 $2\times10^{-3}$、150 门线路，粗略成功概率？
+  \item CHSH 经典上界与量子上界各是多少？
+  \item $N=2^{24}$，Grover 迭代量级是多少？
+  \item 码距 $d=5$ 可纠正几个错误？
+  \item $T_2=30\ \mu\mathrm{s}$、门时长 $0.1\ \mu\mathrm{s}$，粗略可用门时位？
+  \item $n=20$ 向量按每复数 16 字节估内存，约多少 MB？
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 由 Born 法则推导归一化条件，并说明整体相位不可观测。
+  \item 推导 $X$ 作用下 $|0\rangle,|1\rangle$ 的交换，说明它为何对应比特翻转。
+  \item 推导纯态 $\operatorname{tr}\rho^2=1$、混态小于 1 的判据。
+  \item 推导码距 $d=2t+1$ 与可纠错位数 $t$ 的关系。
+  \item 推导 Grover 步数 $\pi\sqrt N/4$ 的量级来源，并说明为何只是平方加速。
+\end{enumerate}}
+
+\medskip
+\noindent\textbf{答案要点。}
+\begin{itemize}[itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item 概念：1 状态是复向量而非离散取值；2 振幅复数可带相位，概率模方非负；
+  3 $U^\dagger U=I$；4 塌缩丢失其余振幅信息；5 秩 1 vs 大于 1；
+  6 边缘分布与测量选择无关；7 单比特门保持乘积结构；8 能量 vs 相位；
+  9 不可克隆、测量扰动、错误类型多；10 尚未解决，不能说 BQP 包含 NP。
+  \item 计算：11 0.36 / 0.64；12 0（正交）；13 $2^{12}=4096$；
+  14 向量 $\Theta(2^m)$，矩阵 $\Theta(4^m)$；15 $(1-2\times10^{-3})^{150}\approx0.741$；
+  16 2 与 $2\sqrt2\approx2.828$；17 $2^{12}=4096$；18 $t=2$；
+  19 约 300；20 $2^{20}\times16\mathrm B\approx16$ MB。
+  \item 推导：21 $|\alpha|^2+|\beta|^2=1$，$e^{i\theta}$ 在模方消去；
+  22 $X|0\rangle=|1\rangle$，$X|1\rangle=|0\rangle$；
+  23 纯态秩 1 迹方为 1，混态谱有多个非零元；24 区分 $t$ 个错误需码字
+  距离 $2t+1$；25 幅度随轮次按角度增长，满幅需 $\sqrt N$ 轮，
+  空间大小 $N$ 只被开方。
+\end{itemize}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termQ}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+态矢 & state vector & 希尔伯特空间中的归一化复向量 \\
+振幅 & amplitude & 态矢的复系数，概率来自模方 \\
+布洛赫球 & Bloch sphere & 单比特纯态的几何表示 \\
+内积 & inner product & 两态重叠的复数值度量 \\
+算符 & operator & 状态空间上的线性映射 \\
+厄米算符 & Hermitian operator & 自伴算符，对应可观测物理量 \\
+酉算符 & unitary operator & 保内积的可逆演化算符 \\
+投影测量 & projective measurement & 按本征态投影取值并塌缩 \\
+期望值 & expectation value & 测量结果的概率平均 \\
+纠缠态 & entangled state & 不可分解为张量积的多比特态 \\
+乘积态 & product state & 可写成局部张量积的状态 \\
+Schmidt 分解 & Schmidt decomposition & 双体态的正交基展开 \\
+Bell 基 & Bell basis & 四个最大纠缠态构成的正交基 \\
+量子门 & quantum gate & 作用在线路上的酉算符 \\
+CNOT 门 & controlled-NOT & 受控比特翻转的两比特门 \\
+线路模型 & circuit model & 门序列加末端测量的计算框架 \\
+退相干 & decoherence & 比特向环境泄露能量与相位 \\
+弛豫时间 & relaxation time ($T_1$) & 激发态衰减的时间尺度 \\
+去相位时间 & dephasing time ($T_2$) & 叠加相位弥散的时间尺度 \\
+密度矩阵 & density matrix & 纯态与混态的统一描述 \\
+\end{longtable}}

@@ -1,0 +1,79 @@
+\chapter{1913--1930：Radon--Nikodym、抽象测度与 Haar 测度}
+\markboth{第 8 章\quad 抽象测度与 RN 定理}{第 8 章\quad 抽象测度与 RN 定理}
+
+积分脱离实数轴之后，测度论进入一般空间：Radon 把积分推广到抽象
+集合上的集合函数，Nikodym 给出密度存在的一般定理，Haar 在群上构造
+平移不变测度。这一章看抽象化丢掉坐标之后留下了什么，又需要哪些前提。
+
+\section{Radon 的抽象积分}
+
+Radon 1913 年论文把 Lebesgue 积分推广到任意给定测度的空间，测度
+不再绑定长度或面积，而是一般 $\sigma$-代数上的非负可列可加赋值。
+积分写成 $\int f\,d\mu$，对象从“区间上的函数”变成“测度空间上的
+可测映射”。
+
+\begin{equation}
+\int f\,d\mu,\qquad (\Omega,\mathcal F,\mu)\ \text{为任意测度空间}.
+\end{equation}
+
+\section{Nikodym 的 RN 定理}
+
+1930 年 Nikodym 证明：$\sigma$-有限口径下，若 $\nu\ll\mu$，则存在
+密度 $d\nu/d\mu$ 使 $\nu(A)=\int_A(d\nu/d\mu)\,d\mu$。定理把“带密度
+的测度”从直观函数提升为一般测度间关系，是条件期望与统计密度的理论
+前身。
+
+\begin{equation}
+\nu\ll\mu,\ \sigma\text{-有限}\ \Longrightarrow\
+\nu(A)=\int_A\frac{d\nu}{d\mu}\,d\mu.
+\end{equation}
+
+\section{Haar 测度：群上的不变测度}
+
+Haar 1933 年在局部紧群上构造左平移不变测度：$\mu(gA)=\mu(A)$，
+差一个常数因子唯一。群上有了不变“大小”，卷积、表示与随机过程的
+群论分析才有度量基础；这是测度从欧氏空间走向对称结构的一步。
+
+\begin{keypoint}
+\kp{一句话}Radon 把积分搬到抽象测度空间，Nikodym 给出 RN 密度定理，
+Haar 在局部紧群上造不变测度。\textbf{抽象化保留可列可加与积分规则，
+坐标与几何直观被移除。}
+\end{keypoint}
+
+\section{算例：RN 导数与密度换算}
+
+$\nu(A)=\int_A 2x\,d\mu$，则 $d\nu/d\mu=2x$；两测度之间换密度时，
+链式法则 $d\nu/d\rho=(d\nu/d\mu)(d\mu/d\rho)$ 在 a.e. 意义下成立。
+
+\begin{equation}
+\frac{d\nu}{d\rho}=\frac{d\nu}{d\mu}\cdot\frac{d\mu}{d\rho}
+\quad \mu\text{-a.e.}
+\end{equation}
+
+\section{深入：抽象空间丢掉坐标后留下了什么}
+
+抽象测度不再有区间长度，可依靠的只有集类、可列可加与逼近规则。代价是
+前提必须写明：RN 定理要 $\sigma$-有限；Haar 唯一性要求局部紧且不计
+常数因子；非 $\sigma$-有限空间上密度可能不存在（对照第一部第 8 章
+反例）。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、Radon 1913。}Radon 论文同时处理抽象测度与
+Stieltjes 型积分；“Radon 测度”后来特指局部紧空间上的有限紧支集
+测度，口径比原文窄。
+
+\noindent\textbf{二、Nikodym 1930。}RN 定理完整陈述见 Nikodym
+1930 年论文；Bochner、Radon 此前在特殊情形有过相关结果，归属以
+一般定理的首次发表为准。
+
+\noindent\textbf{三、Haar 1933 与唯一性。}Haar 测度构造于 1933 年；
+唯一性（差常数因子）由 von Neumann 随后证明，紧群情形更早有先例。
+
+\section{格局判断}
+
+抽象化是工具成熟后的自然收缩：把依赖坐标的部分剥掉，留下可列可加与
+积分逼近。群上不变测度则回应对称结构的度量需求；前提条件被逐条写明，
+是抽象理论区别于直观积分的地方。
+
+\needspace{15\baselineskip}

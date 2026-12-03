@@ -1,0 +1,58 @@
+[log] error=0 overfull=0 underfull=0
+[pdf] pages=88 bookmarks=212
+[toc] 章级条目 32 个
+      p  9  第一章  观察与测量
+      p 12  第二章  假说与演绎
+      p 15  第三章  实验与对照
+      p 18  第四章  因果与相关
+      p 21  第五章  模型与近似
+      p 24  第六章  统计推断与不确定性
+      p 27  第七章  可重复性与证据等级
+      p 30  第八章  范式与共同体
+      p 33  第九章  自然科学与社会科学的边界
+      p 36  附录 A  第二部章节反查表
+      p 38  附录 B  公式与定义速查卡
+      p 39  附录 C  二十五道自测
+      p 41  附录 D  术语表
+      p 43  第一章  自然哲学与古代科学
+      p 46  第二章  哥白尼与牛顿：数学化的自然
+      p 49  第三章  18 世纪：化学与分类学
+      p 52  第四章  1859：达尔文与演化论的方法转向
+      p 55  第五章  1830s–1890s：社会科学的诞生
+      p 58  第六章  19 世纪末：统计与实验
+      p 61  第七章  1930s：证伪主义与维也纳学派
+      p 64  第八章  1962：库恩与范式
+      p 67  第九章  20 世纪物理学：从定律到模型
+      p 70  第十章  1970s–2000s：社会科学的因果推断
+      p 73  第十一章  2010s：重复危机与开放科学
+      p 76  第十二章  2026 截点：大数据、AI 与可复现
+      p 79  附录 E  论文与事件年表
+      p 81  附录 F  延伸阅读
+      p 82  附录 G  从零实现：七个小实验
+      p 84  附录 H  第二部术语表
+      p 85  附录 I  五道推导练习
+      p 86  附录 J  推导补遗：十五处
+      p 88  附录 K  推导补遗 II：十二处
+[sections] toc 中节号 105 个
+[OK  ] ch01.tex sections=9 
+[OK  ] ch02.tex sections=9 
+[OK  ] ch03.tex sections=9 
+[OK  ] ch04.tex sections=9 
+[OK  ] ch05.tex sections=9 
+[OK  ] ch06.tex sections=9 
+[OK  ] ch07.tex sections=9 
+[OK  ] ch08.tex sections=9 
+[OK  ] ch09.tex sections=9 
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch10.tex sections=8 
+[OK  ] ch11.tex sections=8 
+[OK  ] ch12.tex sections=8 
+==> PASS

@@ -1,0 +1,331 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{操作系统大事年表（1945--2026）}\label{tab:chronO}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1945 & ENIAC 建成 & 插线板编程，无 OS \\
+1956 & GM-NAA I/O & 第一个批处理监控程序 \\
+1961 & CTSS（MIT） & 第一个分时系统 \\
+1964 & System/360 与 OS/360 & 兼容性成为卖点 \\
+1964 & Multics 启动 & 现代 OS 特性清单 \\
+1969 & Unix（PDP-7） & 小、可移植 \\
+1973 & Unix 第四版（C 重写） & 可移植性确立 \\
+1973 & Xerox Alto & 第一个 GUI 原型 \\
+1974 & CP/M & 微型机 OS 分层 \\
+1981 & MS-DOS / IBM PC & 个人机标准 \\
+1984 & Macintosh & GUI 产品化 \\
+1985 & Windows 1.0 & PC 上的窗口 \\
+1985 & Mach（CMU） & 微内核 \\
+1991 & Linux 0.01 & 宏内核 + 社区 \\
+1992 & Tanenbaum--Torvalds 之争 & 微内核 vs 宏内核 \\
+1993 & Windows NT & 混合内核 \\
+2001 & Linux 2.4 / ext3 & SMP 与日志 \\
+2003 & Linux 2.6 / Xen 2.0 & 细粒度锁、半虚拟化 \\
+2006 & AWS EC2 & 云按小时租 \\
+2007 & KVM / cgroup & 内核即 hypervisor、配额 \\
+2008 & Android 1.0 & 移动 Linux \\
+2013 & Docker & 镜像分层 \\
+2014 & Kubernetes / eBPF & 编排、可编程内核 \\
+2019 & io\_uring & 批量异步 I/O \\
+2020 & Apple M1 & 统一内存 SoC \\
+2022 & Rust for Linux 合入 & 编译期内存安全 \\
+2023 & 机密容器普及 & 多租户强隔离 \\
+2026 & 本手册截点 & 异构 + 安全 + 可验证 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、通史（必读）}
+\begin{itemize}
+  \item Tanenbaum \& Bos，《Modern Operating Systems》——结构最全的教材；
+  \item Silberschatz 等，《Operating System Concepts》——“恐龙书”，概念清楚。
+\end{itemize}
+
+\noindent\textbf{二、Unix 史（必读）}
+\begin{itemize}
+  \item Ritchie，《The Evolution of the Unix Time-sharing System》——作者自述；
+  \item Salus，《A Quarter Century of Unix》——社区视角。
+\end{itemize}
+
+\noindent\textbf{三、Linux 内核}
+\begin{itemize}
+  \item Bovet \& Cesati，《Understanding the Linux Kernel》——机制细节；
+  \item Love，《Linux Kernel Development》——调度与内存入门。
+\end{itemize}
+
+\noindent\textbf{四、虚拟化与容器}
+\begin{itemize}
+  \item Barham 等，Xen 论文（SOSP 2003）；
+  \item Kivity 等，KVM 论文（2007）；
+  \item Merkel，《Docker: Lightweight Linux Containers》。
+\end{itemize}
+
+\noindent\textbf{五、安全与验证}
+\begin{itemize}
+  \item Klein 等，seL4 论文（SOSP 2009）；
+  \item Kocher 等，Spectre 论文（2019）。
+\end{itemize}
+
+\noindent\textbf{六、评测}
+\begin{itemize}
+  \item McKeown 等，lmbench 论文；
+  \item Gregg，《Systems Performance》——观测方法论。
+\end{itemize}
+
+\noindent\textbf{七、动手项目（选做）}
+\begin{itemize}
+  \item 用 \texttt{unshare} 与 \texttt{cgroup} 手工做一个“最小容器”；
+  \item 用 \texttt{fio} 测 ext4 与 XFS 在随机写下的 p99；
+  \item 用 \texttt{perf} 抓一次上下文切换的栈；
+  \item 用 \texttt{eBPF} 统计每个进程的读盘字节；
+  \item 用 \texttt{lmbench} 对比裸机与虚拟机的系统调用开销。
+\end{itemize}
+
+\chapter{从零实现：七个小实验}
+\markboth{附录 F\quad 从零实现：七个小实验}{附录 F\quad 从零实现：七个小实验}
+
+以下代码在 Linux 上可直接跑，用来“看见”正文里的概念。
+
+\noindent\textbf{1. 测管道往返（约等于两次上下文切换）}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import time, os
+N = 100000
+a, b = os.pipe()
+t0 = time.perf_counter()
+for _ in range(N):
+    os.write(a, b"x"); os.read(b, 1)
+t1 = time.perf_counter()
+print("per switch us:", (t1-t0)/N*1e6)
+\end{lstlisting}
+
+\noindent\textbf{2. 测页表与缺页}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import mmap, time
+N = 1 << 20          # 1M pages
+m = mmap.mmap(-1, N*4096)
+t0 = time.perf_counter()
+for i in range(0, N*4096, 4096):
+    m[i] = 1
+t1 = time.perf_counter()
+print("per page us:", (t1-t0)/N*1e6)
+\end{lstlisting}
+
+\noindent\textbf{3. 测 Amdahl（用多进程，Python 线程受 GIL 限制）}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import time, multiprocessing as mp
+def work(_):
+    x = 0
+    for i in range(2000000): x += i*i
+    time.sleep(0.05)      # 人为的串行段，用来演示 Amdahl
+    return x
+if __name__ == "__main__":
+    for k in (1, 2, 4, 8):
+        with mp.Pool(k) as p:
+            t0 = time.perf_counter()
+            p.map(work, range(k))
+            print(k, "procs:", time.perf_counter()-t0)
+\end{lstlisting}
+
+\noindent\textbf{4. 测容器启动}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\small]
+for i in $(seq 1 10); do
+  /usr/bin/time -f "%e" docker run --rm alpine true
+done
+\end{lstlisting}
+
+\noindent\textbf{5. 测 p99 延迟}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import time, statistics
+lat = []
+for _ in range(10000):
+    t0 = time.perf_counter()
+    sum(range(1000))
+    lat.append(time.perf_counter()-t0)
+lat.sort()
+print("mean", statistics.mean(lat)*1e6)
+print("p99 ", lat[int(len(lat)*0.99)]*1e6)
+\end{lstlisting}
+
+\noindent\textbf{6. 验证 namespace 隔离（需要 root）}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\small]
+unshare -p -f --mount-proc bash -c 'echo pid=$$; ps -ef | head -3'
+# 容器里看到的 PID 从 1 开始，宿主机看到的是真实 PID
+\end{lstlisting}
+
+\noindent\textbf{7. 验证 cgroup 限额（cgroup v2，需要 root）}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\small]
+mkdir -p /sys/fs/cgroup/demo
+echo 100M > /sys/fs/cgroup/demo/memory.max
+echo $$ > /sys/fs/cgroup/demo/cgroup.procs
+python3 -c "a=bytearray(200*1024*1024)"   # 预期被 OOM 杀掉
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termO2}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+批处理 & batch processing & 作业排队连续跑 \\
+分时 & time-sharing & 多用户轮转 \\
+多道 & multiprogramming & 内存里多个作业 \\
+微内核 & microkernel & 内核只留 IPC/调度/地址空间 \\
+宏内核 & monolithic kernel & 驱动/文件系统都在内核态 \\
+混合内核 & hybrid kernel & 微内核结构 + 内核态执行体 \\
+半虚拟化 & paravirtualization & guest 主动配合 \\
+hypercall & hypercall & guest 到 hypervisor 的调用 \\
+二级页表 & EPT/NPT & guest 物理到机器物理 \\
+命名空间 & namespace & 视图隔离 \\
+控制组 & cgroup & 资源配额 \\
+镜像分层 & image layer & 可复用的只读层 \\
+编排 & orchestration & 集群级调度与收敛 \\
+内核旁路 & kernel bypass & 用户态直接驱动 \\
+可编程内核 & programmable kernel & eBPF/XDP \\
+机密计算 & confidential computing & 内存加密，hypervisor 不可见 \\
+统一内存 & unified memory & CPU/GPU 共享地址空间 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 从“锁持有时间 $t_s$、临界区进入频率 $f$、核数 $n$”推导扩展性上界，
+        并说明 $n=64$、$t_s=1\ \mu$s、$f=10^5$/s 时能否线性扩展。
+        \textbf{提示}：串行比例 $p=f\cdot t_s$，用 Amdahl。
+        \textbf{要点}：$p=0.1$，$S_{\max}=10$，64 核上限 10 倍。
+  \item 推导 EPT 下的一次缺页处理路径，指出比原生多几次内存访问。
+        \textbf{提示}：guest 页表 4 次 + EPT 每级再 4 次。
+        \textbf{要点}：最坏 20 次访存，这是 EPT 缺页贵的原因。
+  \item 推导容器启动时间的三个组成部分，并说明为什么它比 VM 少两个数量级。
+        \textbf{提示}：clone、mount、exec。
+        \textbf{要点}：VM 还要引导固件与内核，秒级不可省。
+  \item 推导 p99 延迟与均值的关系，给出“均值 1 ms、p99 100 ms”的分布直觉。
+        \textbf{提示}：长尾来自排队与抢占。
+        \textbf{要点}：均值被大量快请求拉低，尾部决定体验。
+  \item 推导 KPTI 的开销来源，并解释为什么它“视负载”从 5\% 到 30\%。
+        \textbf{提示}：每次进出内核 2 次 CR3 写 + TLB 失效。
+        \textbf{要点}：系统调用越密，摊销越差，开销越高。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处四行：要证什么、怎么证、数值核对、用在正文哪节。
+
+\noindent\textbf{1. Amdahl 极限}\\ \textbf{常见错解}：加速比等于核数。\\
+要证：$n\to\infty$ 时 $S\to1/(1-p)$。怎么证：令 $n\to\infty$ 取极限。
+数值：$p=0.95$，极限 20 倍。用在 9.1、12.5。
+
+\noindent\textbf{2. 有效访问时间}\\ \textbf{常见错解}：只算缺页、忽略命中成本。\\
+要证：$(1-p)t_h+p\,t_f$。怎么证：全期望公式。数值：$p=10^{-4}$、$t_f=100\ \mu$s，得 10.1 $\mu$s。用在 4.4。
+
+\noindent\textbf{3. RR 等待上界}\\ \textbf{常见错解}：等待等于进程数乘时间片。\\
+要证：第 $k$ 个等待 $\le(k-1)q$。怎么证：每轮至少前进一个。数值：100 进程、10 ms，990 ms。用在 7.2。
+
+\noindent\textbf{4. CFS 的 vruntime}\\ \textbf{常见错解}：权重就是优先级数值。\\
+要证：$\Delta v=\Delta t\cdot w_0/w_i$。怎么证：按权重反比累计。数值：权重 1024 vs 512，2:1。用在 7.3。
+
+\noindent\textbf{5. 死锁必要性}\\ \textbf{常见错解}：四条件缺一也可能死锁。\\
+要证：四条件同时成立才可能死锁。怎么证：逐一去掉，构造反例。数值：无。用在 3.4。
+
+\noindent\textbf{6. inode 最大文件}\\ \textbf{常见错解}：间接块数算进直接块。\\
+要证：$12+256+256^2+256^3$ 块。怎么证：等比求和。数值：约 64 GB（4 KB 块）。用在 5.1。
+
+\noindent\textbf{7. 日志写放大}\\ \textbf{常见错解}：日志等于备份。\\
+要证：一次写 = 日志 + 数据 = 2 倍。怎么证：数写入次数。数值：2--3 倍。用在 5.3。
+
+\noindent\textbf{8. Jain 指数下界}\\ \textbf{常见错解}：指数 0 表示最公平。\\
+要证：$n$ 个流时最小 $1/n$。怎么证：均分时取等。数值：15 流，0.067。用在 7.3。
+
+\noindent\textbf{9. DMA 带宽}\\ \textbf{常见错解}：带宽等于频率。\\
+要证：带宽 $\approx$ 总线宽度 $\times$ 频率。怎么证：位宽/周期。数值：PCIe 4.0 x16 约 32 GB/s。用在 6.2。
+
+\noindent\textbf{10. 中断开销}\\ \textbf{常见错解}：中断开销可忽略。\\
+要证：每秒中断数 $\times$ 每次开销 $\le$ CPU 占比。怎么证：乘法。数值：1 万次、1--2 $\mu$s，1--2\%。用在 1.2。
+
+\noindent\textbf{11. 页表大小}\\ \textbf{常见错解}：页表只有一级。\\
+要证：4 级、512 项、8 B = 4 KB/页。怎么证：$512\times8$。数值：4 KB。用在 4.2。
+
+\noindent\textbf{12. TLB 覆盖}\\ \textbf{常见错解}：TLB 命中就不用访存。\\
+要证：$N$ 项 TLB 覆盖 $N\times$ 页大小。怎么证：直接乘。数值：1024 项、4 KB = 4 MB。用在 4.3。
+
+\noindent\textbf{13. IOPS}\\ \textbf{常见错解}：IOPS 与容量成正比。\\
+要证：$1/(\text{寻道}+\text{旋转}+\text{传输})$。怎么证：倒数。数值：机械约 110。用在 6.1。
+
+\noindent\textbf{14. NUMA 延迟}\\ \textbf{常见错解}：远端等于本地。\\
+要证：远端 = 本地 + 互连。怎么证：加法。数值：100 vs 150--200 ns。用在 9.2。
+
+\noindent\textbf{15. eBPF 复杂度}\\ \textbf{常见错解}：eBPF 能跑任意代码。\\
+要证：验证器是“有界模型检查”。怎么证：状态空间有限 + 上界。数值：指令数上限 4096（早期）。用在 9.3。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. 容器启动}\\
+要证：ms 级 = clone + mount + exec。怎么证：三段计时。数值：10--100 ms。用在 8.2。
+
+\noindent\textbf{2. 虚拟化陷入}\\
+要证：开销 = 陷入次数 $\times$ 每次 1--2 $\mu$s。怎么证：计数。数值：I/O 密集时 20--30\%。用在 7.1。
+
+\noindent\textbf{3. SMP 锁竞争}\\
+要证：需求 = $n\cdot f\cdot t_s$。怎么证：乘法。数值：16 核、$10^5$、1 $\mu$s = 1.6。用在 6.1。
+
+\noindent\textbf{4. COW 的成本}\\
+要证：fork 只复制页表，写时复制一页。怎么证：页表项数 $\times$ 8 B。数值：几十 $\mu$s。用在 2.3。
+
+\noindent\textbf{5. 信号量}\\
+要证：$P$ 减一、$V$ 加一，阻塞/唤醒。怎么证：不变式。数值：无。用在 3.2。
+
+\noindent\textbf{6. 优先级反转}\\
+要证：低优先级持锁 $\to$ 高优先级等 $\to$ 中优先级插队。怎么证：构造三任务。数值：无界。用在 7.4。
+
+\noindent\textbf{7. KPTI}\\
+要证：每次进出内核切页表 = 2 次 CR3 写 + TLB 失效。怎么证：路径计数。数值：5--30\%。用在 10.2。
+
+\noindent\textbf{8. XDP 的位置}\\
+要证：在驱动层，早于 skb 分配。怎么证：收包路径排序。数值：省一次分配。用在 9.3。
+
+\noindent\textbf{9. io\_uring}\\
+要证：N 次 I/O 只需 1 次 syscall。怎么证：环批量。数值：syscall 开销降为 1/N。用在 6.4。
+
+\noindent\textbf{10. 页缓存命中}\\
+要证：命中率 $h$ 时，平均延迟 $=(1-h)t_{\text{disk}}$。怎么证：加权。数值：$h=0.99$，10 ms $\to$ 100 $\mu$s。用在 6.3。
+
+\noindent\textbf{11. RCU}\\
+要证：读者零开销，写者复制 + 宽限。怎么证：不变式“旧版本在宽限期内有效”。数值：读侧接近 0。用在 9.2。
+
+\noindent\textbf{12. Spectre}\\
+要证：推测执行可越权读缓存。怎么证：侧信道计时。数值：4 周期 vs 200 周期。用在 8.3。

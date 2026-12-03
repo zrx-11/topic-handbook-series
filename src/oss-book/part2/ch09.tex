@@ -1,0 +1,99 @@
+\chapter{2004--2008：Firefox、Ubuntu 与 GitHub}
+\markboth{第 9 章\quad Firefox、Ubuntu 与 GitHub}{第 9 章\quad Firefox、Ubuntu 与 GitHub}
+
+2004 到 2008 年，协作设施换代：浏览器项目独立成基金会产品，发行版走向
+定期商业化，代码托管从邮件列表迁移到 Web 平台。这一章看三件事如何降低
+参与门槛、扩大贡献规模，以及平台化带来的新问题。
+
+\section{浏览器之战与 Firefox}
+
+2004 年 Firefox 1.0 发布，代码基线来自 Mozilla 项目：
+
+\begin{itemize}
+  \item Mozilla 基金会承接产品开发，外部贡献者参与补丁与本地化；
+  \item 浏览器在专有浏览器垄断格局下提供可选替代；
+  \item 项目沿用文件级 copyleft 许可，产品由基金会组织发布。
+\end{itemize}
+
+Firefox 显示\textbf{基金会 + 外部贡献}可以支撑面向终端用户的产品，
+不依赖单一厂商主导路线图。
+
+\section{Ubuntu 与发行版商业化}
+
+Ubuntu 于 2004 年发起，基于 Debian 谱系，由商业公司 Canonical 支持：
+
+\begin{enumerate}
+  \item 固定发布节奏，定期提供新版本与维护周期；
+  \item 商业模式为商业支持与服务，软件本身以既有自由许可分发；
+  \item 面向桌面与服务器场景，降低普通用户安装使用的门槛。
+\end{enumerate}
+
+发行版商业化的位置：\textbf{在上游组件与终端用户之间}，打包、适配、
+测试与支持是收费环节，组件许可仍沿用上游条款。
+
+\section{GitHub 与托管协作平台}
+
+GitHub 于 2008 年上线，把 Git 托管与 Web 协作界面结合：
+
+\begin{itemize}
+  \item 网页端分叉（fork）、Pull Request、issue 跟踪、评审讨论集中在同一平台；
+  \item 项目主页、贡献记录与社交关系链公开可见；
+  \item CI 与检查服务与平台条目集成，补丁通过后进入合并流程。
+\end{itemize}
+
+\textbf{托管平台把第 5 章描述的设施整合到同一界面}：讨论、代码、评审、
+记录不再分散在邮件列表与本地仓库，贡献门槛显著降低。
+
+\section{算例：平台托管前后的贡献门槛}
+
+同一类小补丁，平台前后两种路径：
+
+\begin{enumerate}
+  \item \textbf{列表年代}：订阅邮件列表、本地克隆仓库、生成补丁、
+        邮件发送并等待评审；环境与礼仪都需自行熟悉；
+  \item \textbf{平台年代}：网页点按分叉、在线或本地修改、提交 Pull Request，
+        CI 结果与评审评论挂在条目上，状态可见。
+\end{enumerate}
+
+门槛下降主要在\textbf{环境准备与流程熟悉度}：不需要配置邮件客户端与补丁工具，
+记录在网页上可查。但评审标准、设计取舍并未因平台消失，核心维护负担仍在。
+
+\section{深入：托管平台改变了什么}
+
+平台化改变协作的几个方面：
+
+\begin{itemize}
+  \item \textbf{参与可见性}：分叉、提交、评审记录公开，声誉积累在平台主页可见；
+  \item \textbf{门槛结构}：从工具配置转向界面操作，新人上手更快；
+  \item \textbf{数据归属}：讨论、代码与关系链集中在平台，迁出需导出迁移；
+  \item \textbf{平台集中}：大量项目托管在同一平台，平台条款与服务状态
+        影响整个协作生态。
+\end{itemize}
+
+\textbf{平台是基础设施，不是中立容器}：记录放在哪里、能否导出、离开时
+带走什么，是协作决策的一部分（与第 5 章 5.6 对应）。
+
+\begin{keypoint}
+\kp{一句话}Firefox 走基金会产品路线，Ubuntu 走发行版商业化，GitHub 把
+Git 托管、评审与 issue 整合为 Web 平台；门槛下降、规模扩大，代价是数据与协作向平台集中。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Firefox 1.0。}Firefox 1.0 于 2004 年发布，
+基线来自 1998 年开放的 Mozilla 代码，由 Mozilla 基金会组织开发。
+
+\noindent\textbf{二、Ubuntu 起步。}Ubuntu 于 2004 年发起，基于 Debian 谱系，
+由 Canonical 提供商业支持；固定周期发布是其产品化特征之一。
+
+\noindent\textbf{三、GitHub 上线。}GitHub 于 2008 年上线，以 Git 分布式模型
+为基础，叠加 Web 评审与 issue 工具，成为 2010 年代主要托管平台之一。
+
+\section{格局判断}
+
+2004--2008 年，协作从邮件列表与本地仓库迁移到托管平台：基金会承接终端产品，
+发行版公司承接打包与支持，平台把代码、讨论与评审整合到同一界面。门槛下降
+使贡献规模扩大，这一变化对应工具条件成熟：分布式版本库提供克隆基础，
+Web 界面降低操作成本。平台同时成为协作基础设施，数据归属与集中风险
+随之成为新的治理问题。
+
+\needspace{15\baselineskip}

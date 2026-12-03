@@ -1,0 +1,120 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式与定义}\label{tab:cardA}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+任务三件套 & $(\mathcal X,\mathcal Y,L)$，$\min_f\E[L]$ \\
+ERM & $\argmin_f\frac1n\sum L(f(x_i),y_i)$ \\
+偏差—方差 & $\E[(y-\hat f)^2]=\text{偏差}^2+\text{方差}+\text{噪声}$ \\
+VC 维 & 线性分类器 $=d+1$ \\
+梯度下降 & $\theta\leftarrow\theta-\eta\nabla L$ \\
+动量 & $v\leftarrow\beta v+\nabla L$ \\
+Adam & $\hat m/\sqrt{\hat v}$ 逐坐标 \\
+感知机 & $w\leftarrow w+\eta y_ix_i$（错分时） \\
+感知机界 & $(2R/\gamma)^2$ 次更新 \\
+SVM & $\min\frac12\|w\|^2$ s.t. $y_i(w^\top x_i+b)\ge1$ \\
+核 & $k(x,z)=\langle\phi(x),\phi(z)\rangle$ \\
+反向传播 & $\partial L/\partial W_1=(\partial L/\partial h)\cdot x^\top$ \\
+BatchNorm & $(x-\mu_B)/\sqrt{\sigma_B^2+\epsilon}$ \\
+Bellman & $V^*(s)=\max_a[R+\gamma\sum P V^*]$ \\
+Q-learning & $Q\leftarrow Q+\alpha[r+\gamma\max Q'-Q]$ \\
+A* & $f=g+h$，$h$ 可采纳则最优 \\
+HMM & $O(TK^2)$ 前向/Viterbi \\
+RLHF & $\max_\pi\E[r]-\beta\mathrm{KL}(\pi\|\pi_{\text{ref}})$ \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 B\quad 二十五道自测}{附录 B\quad 二十五道自测}
+
+\noindent\textbf{概念（10 题）}
+\begin{enumerate}
+  \item 写出 AI 任务的三件套，并说明为什么换任务不能直接搬能力。
+  \item 状态空间搜索的五个要素是什么？
+  \item 没有免费的午餐定理说明什么？它对“通用 AI”意味着什么？
+  \item 偏差—方差分解的三项各是什么？复杂度如何影响它们？
+  \item VC 维的定义；为什么“VC 维大”不等于“一定过拟合”？
+  \item 核技巧为什么能避免显式高维映射？代价是什么？
+  \item 反向传播的复杂度为什么约等于两倍前向？
+  \item 贝叶斯网的条件独立怎么从图结构读出？
+  \item A* 的可采纳性与一致性各是什么？哪个更强？
+  \item 基准污染的三种检测方法，各有什么盲区？
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}
+  \setcounter{enumi}{10}
+  \item 8-puzzle 的可达状态数是多少？为什么是一半？
+  \item $f(x)=x^2/2$、$\eta=0.1$，50 步后误差是初值的多少？
+  \item 线性分类器在 $\R^{10}$ 的 VC 维是多少？
+  \item 感知机 $R=1,\gamma=0.05$，更新次数上界是多少？
+  \item 三层网络：$784\to256\to10$，参数量（含偏置）是多少？
+  \item HMM $T=200,K=30$，前向算法多少次乘加？
+  \item $\alpha$-$\beta$ 剪枝把 $b=40,d=6$ 的有效分支降到多少？
+  \item Q-learning：$\alpha=0.1,\gamma=0.9$，$Q=0.5$，$r=1$，$\max Q'=0.8$，更新后 $Q$ 是多少？
+  \item 某基准 2000 题，污染 3\%，准确率最多虚高多少个百分点？
+  \item 7 次多项式拟合 7 个点，训练误差是多少？这说明什么？
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}
+  \setcounter{enumi}{20}
+  \item 推导平方损失下两层线性网络的梯度。
+  \item 证明：$h$ 一致 $\Rightarrow$ $h$ 可采纳。
+  \item 推导 logistic 回归的梯度 $\sum(p_i-y_i)x_i$。
+  \item 证明 SVM 对偶中 $w=\sum\alpha_iy_ix_i$。
+  \item 写出 Bellman 最优方程，并说明值迭代为什么收敛。
+\end{enumerate}
+
+\chapter{术语表}
+\markboth{附录 C\quad 术语表}{附录 C\quad 术语表}
+
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+归纳偏置 & inductive bias & 假设类对任务的先验 \\
+假设类 & hypothesis class & 可选模型的集合 \\
+经验风险 & empirical risk & 训练集上的平均损失 \\
+泛化 & generalization & 测试分布上的表现 \\
+VC 维 & VC dimension & 能打散的最大点集 \\
+正则化 & regularization & 用约束换泛化 \\
+核技巧 & kernel trick & 用内积代替显式映射 \\
+支持向量 & support vector & 决定间隔的样本 \\
+反向传播 & backpropagation & 链式法则 + 计算图 \\
+计算图 & computation graph & 前向存、反向传 \\
+批归一化 & batch normalization & 按批标准化激活 \\
+贝叶斯网 & Bayesian network & 有向图编码条件独立 \\
+变分推断 & variational inference & 用优化近似后验 \\
+启发式 & heuristic & 估计剩余代价的函数 \\
+可采纳 & admissible & 不高估剩余代价 \\
+MDP & Markov decision process & 状态—动作—奖励 \\
+值函数 & value function & 期望折扣回报 \\
+策略梯度 & policy gradient & 直接优化策略参数 \\
+对齐 & alignment & 行为符合人类意图 \\
+\end{longtable}

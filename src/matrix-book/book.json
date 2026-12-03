@@ -1,0 +1,23 @@
+{
+  "slug": "matrix-book",
+  "title": "矩阵",
+  "subtitle": "从一张系数表，到硅片上的矩阵乘指令",
+  "category": "数学与形式",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "conv-book",
+    "cpu-book",
+    "llm-book",
+    "measure-book",
+    "nonlinear-book",
+    "quantum-book"
+  ],
+  "metrics": {
+    "pages": 71,
+    "bookmarks": 185,
+    "cjk_chars": 25406
+  },
+  "src_hash": "b87df39a7d0a4c8d090b04fd0aed4b81ae9f9747e31688efb1484f3536303bf6"
+}

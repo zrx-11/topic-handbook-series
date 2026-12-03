@@ -1,0 +1,121 @@
+\chapter{数据结构：代价长在形状上}
+\markboth{第 3 章\quad 数据结构：代价长在形状上}{第 3 章\quad 数据结构：代价长在形状上}
+
+算法的代价一半由数据结构的形状决定：同样的查找，数组 $O(\log n)$、链表 $O(n)$、哈希期望 $O(1)$。
+这一章只讲“形状怎么换成代价”，不讲实现细节。
+
+\section{四种基本形状}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{四种结构的代价（最坏/期望）}
+\label{tab:ds-cost}
+\begin{tabular}{@{}p{2.7cm}p{2.7cm}p{2.7cm}p{2.7cm}p{2.7cm}@{}}
+\toprule
+\theadrow
+结构 & 查找 & 插入 & 删除 & 范围 \\
+\midrule
+有序数组 & $O(\log n)$ & $O(n)$ & $O(n)$ & $O(k)$ \\
+链表 & $O(n)$ & $O(1)$ & $O(1)$ & $O(n)$ \\
+哈希表 & $O(1)$ 期望 & $O(1)$ 期望 & $O(1)$ 期望 & $O(n)$ \\
+平衡 BST & $O(\log n)$ & $O(\log n)$ & $O(\log n)$ & $O(\log n+k)$ \\
+二叉堆 & $O(1)$ 取最小 & $O(\log n)$ & $O(\log n)$ & 不支持 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+“范围”这一列经常被忽略，但它决定选型：日志按时间查、数据库按区间扫，都需要范围查询，
+哈希表再快也替代不了平衡树。
+
+\section{堆：建堆为什么是 $O(n)$}
+
+上滤建堆是 $O(n\log n)$，但自底向上的下滤是 $O(n)$：
+
+\begin{equation}
+\sum_{h=0}^{\lfloor\log n\rfloor}\frac{n}{2^{h+1}}\,O(h)=O\!\left(n\sum_h\frac{h}{2^h}\right)=O(n).
+\end{equation}
+
+关键是\textbf{大多数节点在底层，下滤距离短}。这个界不是常数优化，是渐进改进：
+$n=10^6$ 时上滤约 $2\times10^7$ 次交换，下滤约 $2\times10^6$。
+
+\section{哈希：负载因子决定一切}
+
+开放寻址、负载因子 $\alpha=n/m<1$：
+
+\begin{equation}
+\text{成功查找期望}=\frac1\alpha\ln\frac1{1-\alpha},\qquad
+\text{失败查找期望}=\frac1{1-\alpha}.
+\end{equation}
+
+$\alpha=0.5$：$1.39$ 与 $2$；$\alpha=0.9$：$2.56$ 与 $10$。所以工程上负载因子超过 0.7 就扩容，
+不是为了“不溢出”，是为了不让探测长度爆炸。
+
+\section{并查集：反阿克曼}
+
+路径压缩 + 按秩合并，单次操作摊还 $O(\alpha(n))$，且
+
+\begin{equation}
+\alpha(n)\le4\quad\text{对一切 }n\le2^{65536}.
+\end{equation}
+
+也就是说，在可写出的任何输入规模上，它就是一个常数。Kruskal 的总代价因此是
+$O(E\log E+E\alpha(V))$，排序支配。
+
+\begin{keypoint}
+\kp{选型的顺序}先看操作组合（有没有范围查询、要不要删除），再看最坏界，最后才看常数。
+反过来选，通常会在某个真实负载下崩掉。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：并查集在 Kruskal 上的调用次数}
+
+8 个顶点、10 条边，先按权重排序，再逐条尝试：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{一个 8 顶点图的 Kruskal 过程}
+\label{tab:kruskal-dsu}
+\begin{tabular}{@{}p{2.2cm}p{2.8cm}p{3.6cm}p{4.0cm}@{}}
+\toprule
+\theadrow
+边 & 权重 & find 结果 & 动作 \\
+\midrule
+(1,2) & 1 & 不同 & 合并，选 \\
+(3,4) & 2 & 不同 & 合并，选 \\
+(2,3) & 3 & 不同 & 合并，选 \\
+(5,6) & 4 & 不同 & 合并，选 \\
+(1,3) & 5 & 相同 & 跳过（成环） \\
+(4,5) & 6 & 不同 & 合并，选 \\
+(6,7) & 7 & 不同 & 合并，选 \\
+(7,8) & 8 & 不同 & 合并，选 \\
+(2,8) & 9 & 相同 & 跳过 \\
+(1,7) & 10 & 相同 & 跳过 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+选满 7 条边即停。并查集调用：每条边 2 次 find，成功的再 1 次 union，
+共 $20$ 次 find + $7$ 次 union。总代价 $O(E\log E)$ 里，排序占九成以上，
+并查集部分只有 $27$ 次操作——这就是“$\alpha(n)$ 可以当常数”的实际含义。
+
+
+\needspace{15\baselineskip}
+\section{深入：哈希的最坏为什么是 $O(n)$}
+
+全域哈希保证\textbf{期望} $O(1)$，但对手若知道你的哈希函数，可以构造全部冲突的键：
+
+\begin{equation}
+h(x_1)=\cdots=h(x_n)\ \Rightarrow\ \text{查找 }O(n).
+\end{equation}
+
+两条应对：
+
+\begin{enumerate}
+  \item \textbf{随机化哈希函数}（每次运行换种子），对手无法预构造；
+  \item \textbf{最坏保证结构}（如完美哈希、跳表），用 $O(\log n)$ 换确定性。
+\end{enumerate}
+
+工程上多数语言用“随机种子 + 链地址”，因为攻击面主要是“可预测的哈希”。
+这不是理论问题，是 2011 年哈希碰撞攻击的真实教训。
+

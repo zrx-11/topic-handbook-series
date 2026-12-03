@@ -1,0 +1,33 @@
+% ============================================================
+%  _shared/macros.tex — 系列宏单一真源（数学记号 / 排版语义宏）
+%  各册 preamble.tex 可用 \input{../_shared/macros.tex} 引入；
+%  现存 43 册 preamble 仍内联同名宏（双轨过渡，见 docs/DECISIONS.md）。
+%  本文件只放宏定义，不依赖字体 / 颜色 / 版式宏包。
+% ============================================================
+
+% ---------- 语义盒子 ----------
+\newcommand{\kp}[1]{\textbf{\textcolor{ink}{#1}}\textcolor{ink}{：}\quad}
+\newcommand{\term}[1]{\textbf{#1}}
+\newcommand{\en}[1]{\textsf{\small #1}}
+\newcommand{\tabfont}{\small}
+\newcommand{\theadrow}{\rowcolor{mist}}
+
+% ---------- 数集与算子 ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\softmax}{\operatorname{softmax}}
+\newcommand{\LN}{\operatorname{LayerNorm}}
+\newcommand{\RMSNorm}{\operatorname{RMSNorm}}
+\newcommand{\Attn}{\operatorname{Attn}}
+\newcommand{\MHA}{\operatorname{MHA}}
+\newcommand{\FFN}{\operatorname{FFN}}
+\newcommand{\concat}{\operatorname{Concat}}
+\newcommand{\dk}{\sqrt{d_k}}
+\newcommand{\E}{\operatorname{\mathbb{E}}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}

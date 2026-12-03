@@ -1,0 +1,104 @@
+\chapter{评测：怎么判断一个算法真的更快}
+\markboth{第 12 章\quad 评测：怎么判断一个算法真的更快}{第 12 章\quad 评测：怎么判断一个算法真的更快}
+
+前十一章讲“发生了什么、为什么”。这一章讲“凭什么这么说”。它不给结论，给工具。
+
+\section{四种口径}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{四种口径各自能回答什么}
+\label{tab:eval-algo}
+\begin{tabular}{@{}p{3.0cm}p{3.8cm}p{7.2cm}@{}}
+\toprule
+\theadrow
+口径 & 控制什么 & 能回答 / 不能回答 \\
+\midrule
+时间 & 实测秒数 & 端到端可用性；不能分离常数与渐进 \\
+空间 & 峰值内存 & 能否装下；不能回答速度 \\
+I/O & 块搬运数 & 外存可用性；不能回答 CPU 时间 \\
+能耗 & 焦耳 & 端侧续航；不能回答峰值性能 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+四者经常互相矛盾，而且都成立。读论文先找那句“我们在什么模型、什么规模上比”。
+
+\section{五个混淆变量}
+
+\begin{enumerate}
+  \item \textbf{输入分布}：随机、有序、对抗，三种输入能差一个数量级；
+  \item \textbf{常数}：$O(n\log n)$ 的常数可以差 5 倍，渐进相同；
+  \item \textbf{编译器/实现}：同一算法换实现，差 2--3 倍是常态；
+  \item \textbf{缓存与内存层次}：$n$ 跨过 L3 边界，曲线会拐；
+  \item \textbf{随机种子}：随机化算法的单次结果不能代表期望。
+\end{enumerate}
+
+\section{方差与基准}
+
+以排序为例，同一实现的运行时间标准差约 3\%--8\%（受调度、频率、缓存影响）。
+所以：
+
+\begin{equation}
+\text{两个实现的差距}<2\sigma\ \Longrightarrow\ \text{不能称为“更快”}.
+\end{equation}
+
+至少 5 次重复、报中位数与四分位距；只报最好一次，多半不可复现。
+
+\section{下界匹配：怎么判断“已最优”}
+
+一个算法“已最优”要有两条：
+
+\begin{enumerate}
+  \item 上界 $O(f)$ 有证明；
+  \item 下界 $\Omega(f)$ 在同模型下成立。
+\end{enumerate}
+
+只有上界，只能说“目前最好”；只有下界，只能说“不可能更快”。
+两者同阶，问题才关闭。排序、并查集、整数乘法都是这样关闭的。
+
+\section{五步评测协议}
+
+\begin{enumerate}
+  \item 固定模型（RAM / 外存 / 并行 / 位）；
+  \item 固定规模与输入分布（至少三档规模、三类输入）；
+  \item 固定实现预算（同一语言、同一编译选项、同一硬件）；
+  \item 重复 5 次以上，报中位数与区间；
+  \item 只在这个区间内下结论，超出写“未验证”。
+\end{enumerate}
+
+\begin{keypoint}
+\kp{一句话}“更快”不是形容词，是带模型、带规模、带区间的命题。
+没有这三样，任何“快 10 倍”都只是描述，不是结论。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：差 2 个百分点，要跑几次}
+
+设单次运行时间标准差 $\sigma=5\%$，两个实现差 $\Delta=2\%$。要在 $95\%$ 置信下显著：
+
+\begin{equation}
+n>2\left(\frac{1.96\sigma}{\Delta}\right)^2
+=2\left(\frac{1.96\cdot5}{2}\right)^2\approx48 .
+\end{equation}
+
+即至少 48 次重复。若差距 10\%，只需 $n\approx2$；若差距 1\%，要 192 次。
+现实中“快 1\%”的宣传大多只跑了一次——\textbf{不是造假，是统计上不够}。
+
+
+\needspace{15\baselineskip}
+\section{深入：基准饱和之后比什么}
+
+排序、最短路、矩阵乘法的“最快”早已趋稳。四个替代口径：
+
+\begin{enumerate}
+  \item \textbf{尾延迟}：P99 而不是平均，分布式更看重；
+  \item \textbf{能效}：每次操作焦耳，端侧决定续航；
+  \item \textbf{可扩展性}：$10^3$ 到 $10^6$ 核的弱 scaling；
+  \item \textbf{鲁棒性}：对抗输入、异常分布下的退化。
+\end{enumerate}
+
+\textbf{一个反例}：某实现平均快 20\%，但 P99 慢 3 倍——在在线服务里是退步。
+口径选择等于场景选择，没有“绝对更快”。
+

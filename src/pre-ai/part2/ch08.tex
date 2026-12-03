@@ -1,0 +1,76 @@
+\chapter{2006--2012：深度学习复兴}
+\markboth{第 8 章\quad 2006--2012：深度学习复兴}{第 8 章\quad 2006--2012：深度学习复兴}
+
+这一章讲“复兴”的六个零件：逐层预训练（2006）、ReLU（2010）、Dropout（2012）、
+GPU、大数据、以及一个叫 ImageNet 的竞赛。六个零件凑齐，才有 2012 年那一声响。
+
+\section{深度信念网 2006}
+
+Hinton 用受限玻尔兹曼机逐层无监督预训练，再整体微调：
+
+\begin{equation}
+\text{逐层}:\ \text{训练}\ RBM_1\to\text{固定}\to\text{训练}\ RBM_2\to\cdots\to\text{微调}.
+\end{equation}
+
+\textbf{它解决的是“深网训不动”}：预训练把权重放到一个好起点。
+后来发现，ReLU + 好的初始化可以替代预训练——\textbf{这个方法被自己的后继淘汰}。
+
+\section{关键组件}
+
+\begin{itemize}
+  \item \textbf{ReLU}（2010）：正区梯度不衰减，缓解消失；
+  \item \textbf{Dropout}（2012）：随机置零，近似模型集成；
+  \item \textbf{GPU}：矩阵乘并行，2012 年 AlexNet 用两块 GTX 580；
+  \item \textbf{大数据}：ImageNet 120 万张标注图、1000 类。
+\end{itemize}
+
+\textbf{四个零件缺一不可}：有算法没算力，训不动；有算力没数据，过拟合。
+
+\section{语音的突破}
+
+2010--2012，DNN 替换 HMM-GMM 的声学模型，词错误率相对降 20--30\%。
+\textbf{这是深度学习第一次在工业级任务上“明显更好”}——比图像早两年。
+
+\section{AlexNet 2012}
+
+8 层、6000 万参数、2 块 GPU、训练约 5--6 天。
+ImageNet top-5 错误率 15.3\%，第二名 26.2\%。
+
+\begin{equation}
+\text{相对提升} = \frac{26.2-15.3}{26.2}\approx41.6\% .
+\end{equation}
+
+\textbf{第二名也是深度方法}——差距不是“深度 vs 传统”，是“深度 + GPU + 大数据 vs 深度不够”。
+
+\section{算例：AlexNet 的算力账}
+
+每张图前向约 $7\times10^8$ 次乘加；120 万张、90 轮 ≈ $7.5\times10^{16}$ 次。
+两块 GTX 580 约 1 TFLOPs 峰值，实测算力利用率三成，约 5 天。
+\textbf{同样的网络在 CPU 上要几个月}——这就是“算力拐点”。
+
+\section{深入：2012 年的“三件套”}
+
+\begin{enumerate}
+  \item \textbf{算法}：ReLU + Dropout + 卷积（都不是 2012 年新发明）；
+  \item \textbf{数据}：ImageNet（2009）；
+  \item \textbf{算力}：GPU（2006 CUDA 起）。
+\end{enumerate}
+
+\textbf{2012 年没有“新理论”，只有“旧零件凑齐”}。
+这也是后来反复出现的模式：突破常发生在“零件齐了”的那一年，不在“想法有了”的那一年。
+
+\begin{keypoint}
+\kp{复兴的六个零件}预训练、ReLU、Dropout、GPU、大数据、竞赛。
+六个都在 2006--2012 之间到位；\textbf{缺一个，2012 就不会发生}。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、DBN 的发表}。2006 年《Neural Computation》两篇，
+逐层预训练 + 微调。\textbf{它先被当作“解法”，后被当作“历史”}。
+
+\noindent\textbf{二、AlexNet 的硬件}。两块 GTX 580、3GB 显存，模型跨卡切分。
+\textbf{“显存不够”逼出了模型并行}。
+
+\noindent\textbf{三、ReLU 的传播}。2010 年 Nair--Hinton 提出，2011 年 Glorot 等推广，
+2012 年 AlexNet 用。\textbf{一个激活函数，走了三年才成为默认}。
+

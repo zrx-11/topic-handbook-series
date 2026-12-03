@@ -1,0 +1,113 @@
+\chapter{2021--2023：重参数化、大核与 V2}
+\markboth{第 10 章\quad 2021--2023：重参数化、大核与 V2}{第 10 章\quad 2021--2023：重参数化、大核与 V2}
+
+ConvNeXt 之后，卷积的改进转向三个方向：把训练时的多分支压成推理时的单支（重参数化），
+把核继续放大（大核），以及换训练目标（掩码预训练）。
+
+\section{RepVGG：训练多分支，推理单分支}
+
+训练时一个块是
+
+\begin{equation}
+y=\operatorname{conv}_{3\times3}(x)+\operatorname{conv}_{1\times1}(x)+x,
+\end{equation}
+
+推理时三者可以\textbf{代数合并}成一个 $3\times3$ 卷积：$1\times1$ 补零成 $3\times3$，
+identity 变成“中心为 1、其余为 0”的 $3\times3$ 核，偏置相加。
+
+\begin{equation}
+W'=W_{3\times3}+\operatorname{pad}(W_{1\times1})+\operatorname{diag}_{3\times3}(1),\qquad b'=b_3+b_1+b_0 .
+\end{equation}
+
+好处是：训练时有残差的可训性，推理时是 VGG 式的直筒结构，GPU 上更快。
+VGG-16 级别的结构在 ImageNet 上拿到 75\% 以上，延迟比 ResNet-50 低。
+
+\section{大核：从 7×7 到 51×51}
+
+有效感受野的实测（第一部 9.4 节）说明：堆叠小核得到的有效感受野增长得很慢。
+于是出现两条路线：
+
+\begin{itemize}
+  \item \textbf{直接放大}：ConvNeXt 的 $7\times7$、RepLKNet 的 $31\times31$；
+  \item \textbf{稀疏分解}：SLaK 用 $51\times5$ 与 $5\times51$ 的并行核近似 $51\times51$，
+        参数量与计算量都降两个数量级。
+\end{itemize}
+
+大核的代价是深度方向的感受野“空洞化”：$51\times51$ 的核在 7×7 的局部纹理上响应弱，
+需要与小核并联。这也是 RepLKNet 保留 $3\times3$ 支路的原因。
+
+\section{ConvNeXt V2：换训练目标}
+
+V2 的两处改动都不是结构：
+
+\begin{enumerate}
+  \item \textbf{FCMAE}：掩码自编码预训练——遮住 40\%--60\% 的 patch，让模型重建。
+        卷积网络原本缺少这种“自监督预训练”配方，补上后在小数据上收益明显。
+  \item \textbf{GRN}（Global Response Normalization）：对每个通道做全局响应归一化，
+        抑制“通道死掉”，让特征更分散：
+        \begin{equation}
+        \text{GRN}(x)=\gamma\,\frac{x}{\operatorname{RMS}(x)}+\beta .
+        \end{equation}
+\end{enumerate}
+
+在 ImageNet-22k 预训练后，ConvNeXt V2 达到 87.7\%，与同期 Swin V2 持平。
+
+\begin{keypoint}
+\kp{这三年说明什么}卷积的改进已经很少发生在“算子”上：重参数化是代数等价变换，
+大核是感受野的重新分配，V2 是训练目标与归一化。
+\textbf{能改的都改完了，剩下的是配方与预训练。}
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：融合前后的参数量}
+
+一个 RepVGG 块：$C=256$、$3\times3$ 分支与 $1\times1$ 分支。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{融合前后的参数（单块，$C=256$）}
+\label{tab:repvgg-params}
+\begin{tabular}{@{}p{3.4cm}p{4.0cm}p{4.0cm}p{2.8cm}@{}}
+\toprule
+\theadrow
+阶段 & 核 & 参数 & 推理算子 \\
+\midrule
+训练 & $3\times3$ & $256^2\cdot9=590$K & 3 支 \\
+训练 & $1\times1$ & $256^2=65.5$K & \\
+训练 & identity & 0 & \\
+推理 & 融合 $3\times3$ & $590$K & 1 支 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+融合把三支压成一支，参数从 $655$K 降到 $590$K（identity 无参数），
+但\textbf{推理算子数从 3 降到 1}——真正的收益是调度与访存，不是参数。
+
+\section{深入：$51\times51$ 为什么能用}
+
+SLaK 把 $51\times51$ 分解成 $51\times5$ 与 $5\times51$ 的并行核。参数量：
+
+\begin{equation}
+51^2C^2\ \longrightarrow\ 2\cdot51\cdot5\cdot C^2=510C^2,
+\end{equation}
+
+降 5 倍；感受野仍是 $51\times51$ 的外接。代价是\textbf{中间的空洞}：
+两个长条核的并集是“十字”，不是满的方形。对纹理（条纹、边缘）有效，
+对需要二维联合统计的模式（角点、圆）不足，所以要并联一个 $5\times5$ 补中心。
+
+
+\needspace{15\baselineskip}
+\section{再深入：掩码比例为什么不同}
+
+MAE 在 ViT 上遮 75\%，FCMAE 在卷积上只遮 40--60\%。原因在感受野：
+
+\begin{itemize}
+  \item ViT 的每个 token 只看自己（无卷积），遮 75\% 仍有 25\% 的 token 提供上下文；
+  \item 卷积的每一层都在局部混合，遮得太少，未遮像素的信息会通过卷积“泄漏”到被遮位置，
+        重建任务变得太容易，学不到东西。
+\end{itemize}
+
+所以卷积的 MAE 要\textbf{遮得更少但块更大}（32×32 的块），让泄漏路径被切断。
+这是“同一训练目标在不同算子上的适配”，不是超参随意。
+

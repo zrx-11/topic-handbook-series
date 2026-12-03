@@ -1,0 +1,73 @@
+\documentclass[11pt,oneside,openany]{book}
+\input{preamble}
+
+\begin{document}
+\def\CTEXthechapter{第\chinese{chapter}章}
+
+% ======================= 封面 =======================
+% ======================= 封面 =======================
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{3.6cm}
+\noindent{\sffamily\bfseries\fontsize{34}{44}\selectfont\color{ink}科学\par}
+\vspace{0.9cm}
+{\color{rust}\rule{3.2cm}{0.9pt}\par}
+\vspace{0.7cm}
+\noindent{\sffamily\fontsize{12}{21}\selectfont\color{graytx}从把自然写成方程，到把方法本身做成制度\par}
+\vfill
+\noindent{\sffamily\fontsize{8.2}{11}\selectfont\color{graytx}主题手册系列\quad·\quad 正文版\par}
+\end{titlepage}
+
+
+% ======================= 目录 =======================
+\frontmatter
+\begingroup
+\linespread{0.99}\selectfont
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+
+% （原前置说明章已删）
+\mainmatter
+\pagestyle{fancy}
+
+% ======================= 第一部 =======================
+\part[读科学之前]{读科学之前\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}观察·假说·实验·因果·模型·统计·证据·共同体·边界\quad·\quad 9 章 + 4 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}科学不是一组结论，是一套把错误挑出来的办法。}}
+\clearpage
+\setcounter{page}{1}
+\input{part1/ch01}
+\input{part1/ch02}
+\input{part1/ch03}
+\input{part1/ch04}
+\input{part1/ch05}
+\input{part1/ch06}
+\input{part1/ch07}
+\input{part1/ch08}
+\input{part1/ch09}
+\input{part1/appendix}
+
+% ======================= 第二部 =======================
+\clearpage
+\setcounter{chapter}{0}
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\theHchapter}{II\arabic{chapter}}
+\makeatletter\renewcommand{\@chapapp}{Chapter}\makeatother
+\def\CTEXthechapter{第\chinese{chapter}章}
+\chapstyle
+\part[科学的演化]{科学的演化\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}1687--2026\quad·\quad 12 章 + 7 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}方法每往前走一步，都要回答“这条证据凭什么成立”。}}
+\clearpage
+\input{part2/ch01}
+\input{part2/ch02}
+\input{part2/ch03}
+\input{part2/ch04}
+\input{part2/ch05}
+\input{part2/ch06}
+\input{part2/ch07}
+\input{part2/ch08}
+\input{part2/ch09}
+\input{part2/ch10}
+\input{part2/ch11}
+\input{part2/ch12}
+\input{part2/appendix}
+
+\end{document}

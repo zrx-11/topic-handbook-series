@@ -1,0 +1,88 @@
+\chapter{17 世纪：坐标与无穷小}
+\markboth{第 2 章\quad 17 世纪：坐标与无穷小}{第 2 章\quad 17 世纪：坐标与无穷小}
+
+17 世纪做了两件事：把几何写成方程（Descartes），把运动写成导数（Newton、Leibniz）。
+前者让“证明”变成“计算”，后者让“变化”变成“对象”。两件事都留下了麻烦，
+要等 19 世纪才收拾干净。
+
+\section{Descartes：几何的代数化}
+
+1637 年《La Géométrie》给出坐标法：点 $(x,y)$，曲线 $f(x,y)=0$。
+圆、抛物线、椭圆都成了方程。三个后果：
+
+\begin{enumerate}
+  \item \textbf{作图问题变成解方程问题}：尺规作图对应二次方程；
+  \item \textbf{几何定理可以“算”出来}：证明变成代数变形；
+  \item \textbf{曲线分类有了统一标准}：按次数分。
+\end{enumerate}
+
+\textbf{代价}：几何的“直观”被削弱。一个图形“看起来对”不再算证明——
+这为 19 世纪的严格化埋下伏笔。
+
+\section{Newton 与 Leibniz：两种微积分}
+
+Newton（1665--1666，瘟疫年）用“流数”（fluxion）：$x$ 随时间流动，$\dot x$ 是流数。
+Leibniz（1684 发表微分、1686 发表积分）用“微分”：$dx$ 是无穷小增量，$dy/dx$ 是商。
+
+\begin{equation}
+\frac{dy}{dx}=\lim_{\Delta x\to0}\frac{\Delta y}{\Delta x}\quad(\text{现代写法}),\qquad
+\dot x=\frac{dx}{dt}\quad(\text{Newton 写法}).
+\end{equation}
+
+\textbf{Leibniz 的记号赢了}：$dy/dx$ 能像分数一样运算，链式法则、积分换元都自然。
+今天除了物理里的时间导数，几乎全用 Leibniz 记号。
+
+\section{无穷小的合法性危机}
+
+Berkeley 1734 年《The Analyst》质问：$dx$ 到底是什么？是 0 还是不是 0？
+
+\begin{itemize}
+  \item 若 $dx=0$，$dy/dx$ 是 $0/0$，无意义；
+  \item 若 $dx\ne0$，则“最后丢掉 $dx$”是作弊。
+\end{itemize}
+
+Berkeley 称无穷小为“消失量的鬼魂”。这个批评在逻辑上完全成立——
+微积分在 17--18 世纪确实\textbf{没有严格基础}，靠的是结果正确。
+
+\textbf{这不是小事}：一个学科用了两百年的方法，其核心概念无法定义。
+
+\section{Euler 与级数}
+
+Euler 把函数、级数、复数揉在一起：$e^{ix}=\cos x+i\sin x$，$\sum1/n^2=\pi^2/6$，
+$\zeta$ 函数、变分法、图论（Königsberg 七桥，1736）。
+
+\begin{equation}
+\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6},\qquad
+e^{i\pi}+1=0 .
+\end{equation}
+
+\textbf{Euler 的风格是“先算，再证”}：他大量使用发散级数、形式运算，结果常常对，
+但理由要等后人补。19 世纪的严格化，很大程度上是在给 Euler 补理由。
+
+\section{算例：Leibniz 的 $\pi/4$ 级数}
+
+\begin{equation}
+\frac{\pi}{4}=1-\frac13+\frac15-\frac17+\cdots
+\end{equation}
+
+收敛极慢：取 $n$ 项误差约 $1/(2n)$。要精确到 $10^{-6}$ 需约五十万项。
+\textbf{“公式对”与“能算”是两件事}——这个区别在数值分析里会反复出现。
+
+\section{深入：优先权之争与记号的胜利}
+
+Newton 与 Leibniz 的支持者争了十几年（1711--1713 皇家学会调查）。
+今天看，两人独立发明，路径不同：Newton 从物理直觉出发，Leibniz 从符号运算出发。
+
+\textbf{赢的是记号}：$dy/dx$、$\int f\,dx$ 让微积分可教、可算、可推广。
+一个学科的形式语言，往往比它的发现者更能决定它的走向。
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Newton 的年代}。流数法的手稿集中在 1665--1666 年（瘟疫闭校期间），
+但《原理》1687 年才出版，微积分作为“方法”公开要晚于 Leibniz 的 1684 年论文。
+
+\noindent\textbf{二、Leibniz 的论文标题}。1684 年那篇叫《求极大极小与切线的新方法》，
+只有六页，给出 $dx$、$dy$ 与微分法则。\textbf{六页纸定义了此后三百年的记号}。
+
+\noindent\textbf{三、Berkeley 的立场}。1734 年《分析家》不是反对微积分的结果，是反对其逻辑。
+他写道：先让 $dx$ 非零做除法，再让它为零丢项，\textbf{“这两步必有一错”}。批评完全成立。
+

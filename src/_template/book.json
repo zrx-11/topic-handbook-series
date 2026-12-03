@@ -1,0 +1,12 @@
+{
+  "slug": "_template",
+  "title": "书名（占位）",
+  "subtitle": "一句话副题（占位）",
+  "category": "分类（占位）",
+  "group": "main",
+  "chapters": 21,
+  "parts": 2,
+  "deps": [],
+  "metrics": {"pages": null, "bookmarks": null, "cjk_chars": null},
+  "src_hash": null
+}

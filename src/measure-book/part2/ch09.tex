@@ -1,0 +1,82 @@
+\chapter{1933：Kolmogorov——概率作为测度}
+\markboth{第 9 章\quad Kolmogorov 公理化}{第 9 章\quad Kolmogorov 公理化}
+
+1933 年 Kolmogorov《概率论基础》把概率写成测度空间上的规范测度：
+$P(\Omega)=1$，事件是可测集，随机变量是可测映射。这一章只讲这一步
+对应关系；分布族、期望方差、贝叶斯与估计检验归《概率》一书，不在此
+重复。
+
+\section{概率空间三元组}
+
+概率空间写成 $(\Omega,\mathcal F,P)$：$\Omega$ 为样本空间，
+$\mathcal F$ 为事件 $\sigma$-代数，$P$ 为规范测度
+$P(\Omega)=1$、$P\ge0$、可列可加。
+
+\begin{equation}
+P:\mathcal F\to[0,1],\quad P(\Omega)=1,\quad
+P\!\left(\bigsqcup_n A_n\right)=\sum_n P(A_n).
+\end{equation}
+
+概率由此成为测度的特例：一般测度的结论搬到概率上，只需加规范性
+$P(\Omega)=1$。
+
+\section{随机变量作为可测映射}
+
+随机变量 $X:\Omega\to\mathbb R$ 是可测映射；事件 $\{X\in B\}$ 是
+可测集。分布由 $P_X(B)=P(X\in B)$ 诱导到实数轴上的测度，条件期望
+由 RN 导数给出原型。
+
+\begin{equation}
+P_X(B)=P(X^{-1}(B)),\qquad B\in\mathcal B(\mathbb R).
+\end{equation}
+
+\section{条件期望与独立的测度写法}
+
+独立对应集合族的乘积关系：$P(A\cap B)=P(A)P(B)$；条件期望
+$\mathbb E[X\mid\mathcal G]$ 是关于子 $\sigma$-代数的 RN 导数，
+在子信息结构上保持子集积分相等。测度语言把“相关”“条件”写成集合
+与积分关系。
+
+\begin{keypoint}
+\kp{一句话}Kolmogorov 把概率定义为规范测度，事件、随机变量、条件期望
+全部译成测度论对象。\textbf{本书到此为止：分布模型与统计推断不在本章
+展开。}
+\end{keypoint}
+
+\section{算例：概率事件就是可测集}
+
+抛硬币空间 $\Omega=\{H,T\}$，$\mathcal F=2^\Omega$，
+$P(H)=P(T)=1/2$。事件“正面”是可测集 $\{H\}$；连续型例子中，
+区间事件的概率等于密度在区间上的 Lebesgue 积分。
+
+规范条件只加一条 $P(\Omega)=1$：一般测度论的 MCT、DCT、Fubini、
+RN 定理原样搬到概率空间，不需要为概率重证。分布函数、密度与随机
+变量取值规律属《概率》一书，本章不展开。
+
+\section{深入：本书与《概率》的分工边界}
+
+《概率》一书讲样本空间建模、分布族、期望方差、大数律、贝叶斯与估计
+检验；本书只确认“概率是一种测度”这一地基关系。遍历定理、鞅与随机
+过程在本书第二部第 10 章只作测度代数口径的对照，不展开随机过程
+结论。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、著作与年份。}Kolmogorov《Grundbegriffe der
+Wahrscheinlichkeitsrechnung》1933 年在 Springer 出版；中译本
+《概率论基础》。
+
+\noindent\textbf{二、此前的概率基础。}Borel 已把概率与测度关联，
+Cantelli、Fréchet 等人讨论过公理形式；Kolmogorov 的完成是整套
+测度论语言的系统化嵌入，而非第一条概率定义。
+
+\noindent\textbf{三、公理与解释分离。}公理化不指定频率解释或主观
+解释；概率哲学立场的分歧在测度公理之下并行，本书不替任一解释下结论。
+
+\section{格局判断}
+
+1933 年的选择是把概率收进成熟的测度框架：可列可加、可测映射、RN
+导数都已具备，概率由此获得严格地基。代价是入门概率必须先过可测性
+语言；这也是本书与《概率》分工的由来——地基归测度，模型与推断归概率。
+
+\needspace{15\baselineskip}

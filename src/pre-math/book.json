@@ -1,0 +1,16 @@
+{
+  "slug": "pre-math",
+  "title": "数学",
+  "subtitle": "从勾股到哥德尔：一部把“显然”变成证明的历史",
+  "category": "前史六卷",
+  "group": "pre",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 65,
+    "bookmarks": 174,
+    "cjk_chars": 18917
+  },
+  "src_hash": "8c1965dc74c0391e7039f1dce887c3e55463b427d25abf5f79aa7cf0af4aaa02"
+}

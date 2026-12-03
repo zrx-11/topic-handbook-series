@@ -1,0 +1,349 @@
+\chapter{前史：注意力为何诞生}
+\markboth{第 1 章\quad 前史：注意力为何诞生}{第 1 章\quad 前史：注意力为何诞生}
+
+要理解 Transformer，得先知道它在替代什么。2017 年之前，序列建模的主流是循环神经网络；
+注意力不是凭空出现的，它是为了补一个具体漏洞而被造出来的工具。
+这一章讲三件事：递归的原罪、seq2seq 的瓶颈、以及注意力如何从补丁变成主角。
+
+\section{递归的原罪}
+
+\subsection{一个状态，一条时间链}
+
+循环网络的核心假设极其简洁：序列的信息可以被压缩进一个不断更新的状态向量。
+
+\begin{equation}
+h_t = \tanh\!\left(W_h h_{t-1} + W_x x_t + b\right),\qquad y_t = W_y h_t
+\end{equation}
+
+这里的 $h_t \in \R^{d}$ 承载“读到第 $t$ 个词为止的全部历史”。这个假设有两个直接后果，
+在 2014 年就已经是公认的痛点，只是一直没有被正面解决。
+
+\subsubsection{时间维不可并行}
+
+$h_t$ 依赖 $h_{t-1}$，$h_{t-1}$ 依赖 $h_{t-2}$。一条长度为 $T$ 的序列必须串行计算 $T$ 步。
+GPU 有几千个核心，擅长的是“同一时刻做大量互不依赖的乘法”；
+而 RNN 在时间维上恰好互不依赖不了。训练一个 100 词的句子，
+前向传播就要走 100 次串行的小矩阵乘法——矩阵小到 GPU 根本喂不饱。
+这不是工程优化能解决的问题，是结构性的。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  st/.style={circle,draw=ink!60,fill=ink!12,minimum size=8.5mm,inner sep=0pt,font=\scriptsize},
+  io/.style={draw=rule,fill=white,minimum size=6.5mm,inner sep=0pt,font=\scriptsize},
+  arr/.style={-{Stealth[length=1.5mm]},draw=graytx,line width=0.4pt}
+]
+\foreach \i/\t in {0/1,1/2,2/3,3/4}{
+  \node[st] (h\i) at (\i*1.55,0) {$h_{\t}$};
+  \node[io] (x\i) at (\i*1.55,-1.15) {$x_{\t}$};
+  \node[io] (y\i) at (\i*1.55,1.15) {$y_{\t}$};
+  \draw[arr] (x\i)--(h\i);
+  \draw[arr] (h\i)--(y\i);
+}
+\foreach \i/\j in {0/1,1/2,2/3}{
+  \draw[arr,rust,line width=0.9pt] (h\i)--node[above,font=\scriptsize,pos=0.5]{\color{rust}$W_h$} (h\j);
+}
+\node[font=\scriptsize,anchor=west] at (4.9,0) {$\cdots$};
+\node[font=\scriptsize,anchor=west,align=left] at (5.2,-0.55) {同一条权重\\在每一步复用};
+\end{tikzpicture}
+\caption{RNN 沿时间展开。同一个单元、同一组权重被反复使用；
+相邻状态之间那条标着 $W_h$ 的边，就是会连乘 $T-t$ 次的雅可比。}
+\label{fig:rnn}
+\end{figure}
+
+\subsubsection{梯度沿时间连乘}
+
+反向传播穿过时间（BPTT）时，损失对早期状态的梯度要穿过每一层的雅可比矩阵：
+
+\begin{equation}
+\frac{\partial h_T}{\partial h_t}
+= \prod_{k=t+1}^{T} \frac{\partial h_k}{\partial h_{k-1}}
+= \prod_{k=t+1}^{T} W_h^{\top}\,\mathrm{diag}\!\left(\tanh'(\cdot)\right)
+\end{equation}
+
+连乘 $T-t$ 次。若这些矩阵的谱半径小于 1，梯度指数衰减到零（早期信息学不到）；
+大于 1，指数爆炸（训练发散）。\textbf{这不是调参问题，是连乘本身的性质。}
+序列越长，越学不到远距离依赖。
+
+\begin{keypoint}
+\kp{一句话概括}RNN 把“历史”存进一个固定大小的向量，并且只允许沿着时间一步一步地读写它。
+容量有限、路径太长、无法并行——后面所有的架构创新，本质上都在攻击这三点中的某一点。
+
+\subsection{BPTT 的定量：为什么会是指数}
+
+前面只说“连乘会消失”，这里把它算清楚。
+
+第 $k$ 步对第 $k-1$ 步的雅可比是
+
+\begin{equation}
+J_k = \frac{\partial h_k}{\partial h_{k-1}}
+= W_h^{\top}\,\mathrm{diag}\!\left(1-\tanh^2(z_k)\right),\qquad z_k = W_h h_{k-1}+W_x x_k+b
+\end{equation}
+
+从第 $t$ 步传到第 $T$ 步，要穿过 $T-t$ 个这样的矩阵：
+
+\begin{equation}
+\frac{\partial h_T}{\partial h_t} = \prod_{k=t+1}^{T} J_k
+\end{equation}
+
+用谱半径 $\rho$ 估上界：$\left\|\prod J_k\right\| \le C\rho^{T-t}$。
+取 $\rho=0.9$，跨 100 步是 $0.9^{100}\approx 2.6\times10^{-5}$；
+取 $\rho=1.1$，$1.1^{100}\approx 1.4\times10^{4}$。
+
+这两个数字说明了问题的性质：\textbf{它不是“学得慢”，而是“梯度要么小到低于数值精度，
+要么大到让参数一步飞出去”}。在单精度下，$10^{-5}$ 量级的梯度乘以学习率之后，
+参数更新已经小于权重本身的舍入误差，优化器根本分不清方向。
+
+三种补救各有边界：梯度裁剪只治爆炸，不治消失；门控把 $W_h$ 的连乘换成对角矩阵的连乘，
+能撑到几百步，撑不到几千步；残差缩短的是“深度方向”的路径，不是“时间方向”的路径。
+\textbf{只要计算还沿时间串行展开，这条路径的长度就消不掉。}
+\end{keypoint}
+
+\subsection{LSTM：用加法通道绕开连乘}
+
+1997 年 Hochreiter 与 Schmidhuber 的 LSTM 是第一次真正有效的反击。它的关键不是“门”这个花哨的名字，
+而是\textbf{把状态更新从乘法改成加法}：
+
+\begin{align}
+f_t &= \sigma\!\left(W_f [h_{t-1}, x_t]\right) &&\text{遗忘门}\\
+i_t &= \sigma\!\left(W_i [h_{t-1}, x_t]\right) &&\text{输入门}\\
+o_t &= \sigma\!\left(W_o [h_{t-1}, x_t]\right) &&\text{输出门}\\
+C_t &= f_t \odot C_{t-1} + i_t \odot \tanh\!\left(W_c [h_{t-1}, x_t]\right) &&\text{细胞状态}\\
+h_t &= o_t \odot \tanh(C_t)
+\end{align}
+
+回头看梯度：$\partial C_t / \partial C_{t-1} = \mathrm{diag}(f_t)$。
+这是一个对角矩阵，不再是 $W_h$ 的连乘。只要遗忘门学到接近 1 的值，
+梯度就能沿细胞状态无损地穿过很多步。\textbf{这就是“门控”真正的贡献：
+它把一条容易消失的乘法路径，换成了一条容易保持的加法路径。}
+
+代价也随之而来：参数量变成四倍，串行性一点没变，而且“接近 1 的遗忘门”
+是学出来的近似，不是结构保证。LSTM 能处理几百步的依赖，处理不了几千步。
+2014 年 Cho 提出的 GRU 把三个门合并成两个，是同一思路的简化版。
+
+\section{seq2seq：把翻译写成条件生成}
+
+\subsection{编码器—解码器}
+
+2014 年 Sutskever 等人把两个 LSTM 拼成一个整体，用于机器翻译：
+
+\begin{equation}
+c = h^{\mathrm{enc}}_T,\qquad
+p(y_1,\dots,y_{T'}\mid x_1,\dots,x_T) = \prod_{t=1}^{T'} p\!\left(y_t \mid y_{<t}, c\right)
+\end{equation}
+
+编码器读完整个源句，把最后时刻的隐状态 $c$ 当作“整句话的意思”；
+解码器从这个向量出发，一个词一个词地生成译文。这个范式叫 \term{seq2seq}，
+它是“输入一个序列、输出另一个序列”这件事的通用写法，
+后来被套用到摘要、对话、语音识别、代码生成上。
+
+\subsection{瓶颈在哪}
+
+问题一眼可见：\textbf{$c$ 的维度是固定的}（通常 512 或 1024），而源句长度可变。
+一句 10 词的句子和一句 60 词的句子，都要挤进同一个向量。
+信息论上这叫有损压缩，而且压缩率随长度恶化。
+
+Sutskever 当年用一个工程 trick 缓解：把源句\textbf{倒序}输入编码器。
+这样源句开头的词在编码器里最后被读，离解码器最近，短期记忆还新鲜。
+这个 trick 有效，恰恰说明了瓶颈的真实存在——它是在用输入顺序迁就一个容量不足的通道。
+
+\begin{warnbox}
+\kp{值得记住的对照}倒序输入这个 trick，本质上是“让重要的信息在时间上离解码器更近”。
+注意力机制做的事，是把这个“距离”彻底取消——任何一个源位置到解码器的路径长度都是 1。
+从“迁就距离”到“取消距离”，这一步是整部历史的转折点。
+\end{warnbox}
+
+\section{Bahdanau 注意力：第一次让模型回头看}
+
+\subsection{结构}
+
+2014 年 9 月（正式发表于 2015 年 ICLR）Bahdanau、Cho、Bengio 提出了一个改动很小的方案：
+不要只把编码器最后一个状态交给解码器，而是\textbf{把编码器每个位置的输出都留着，解码时按需挑着看}。
+
+编码器改成双向 GRU，每个位置得到一对前向与后向状态，拼接成
+
+\begin{equation}
+h_j = \left[\overrightarrow{h}_j;\ \overleftarrow{h}_j\right] \in \R^{2n},\qquad j=1,\dots,T
+\end{equation}
+
+解码器在第 $i$ 步，用上一步的状态 $s_{i-1}$ 去和每一个 $h_j$ 算一个匹配分数：
+
+\begin{align}
+e_{ij} &= v_a^{\top}\tanh\!\left(W_a s_{i-1} + U_a h_j\right) &&\text{（加性打分）}\label{eq:bahdanau-energy}\\
+\alpha_{ij} &= \frac{\exp(e_{ij})}{\sum_{k=1}^{T}\exp(e_{ik})} &&\text{（归一化成权重）}\label{eq:bahdanau-alpha}\\
+c_i &= \sum_{j=1}^{T}\alpha_{ij}\,h_j &&\text{（加权求和得到上下文）}\label{eq:bahdanau-ctx}\\
+s_i &= f\!\left(s_{i-1},\, y_{i-1},\, c_i\right) &&\text{（用上下文更新状态）}\label{eq:bahdanau-state}
+\end{align}
+
+这四行是整部历史的种子。它包含了一个完整的、可微的“软查表”：
+\emph{查询}是 $s_{i-1}$，\emph{键}和\emph{值}都是 $h_j$（此时还没分开），
+\emph{权重}由查询与键的相容度决定。
+
+\subsection{为什么它真的有用：两条独立的原因}
+
+教科书常把注意力的好处说成“可解释、能对齐”，这只是次要的一条。更本质的一条是\textbf{梯度路径变短}。
+
+没有注意力时，解码器要影响编码器第 $j$ 个位置，信号必须先经过 $h_j \to h_{j+1} \to \cdots \to h_T$ 才能到达 $c$，
+路径长度 $T-j$。有了注意力，$c_i$ 直接是 $h_j$ 的加权和，梯度可以从损失一步跳到 $h_j$，
+路径长度变成 $O(1)$。\textbf{所以注意力首先解决的是优化问题，其次才是表达能力问题。}
+这也解释了为什么它后来能彻底取代循环——它把“长距离依赖”从“需要学很久的东西”变成了“结构上本来就短的东西”。
+
+第二条才是表达力：上下文向量 $c_i$ 现在是\textbf{每个解码步都不一样}的动态向量，
+而不是一个静态的 $c$。模型可以在生成“bank”这个词时去盯“河岸”，生成“money”时去盯“账户”。
+
+\subsection{同一个结构，三种读法}
+
+注意力的公式只有一行，但可以用三种完全不同的语言解释它。三种读法都成立，
+工程上的分量却不一样。
+
+\subsubsection{读法一：软对齐}
+
+这是原论文的语言。翻译时“bank”该对应“河岸”还是“银行”，取决于目标语言正在生成哪个词。
+$\alpha_{ij}$ 显示的就是这种对应关系：语言相近时可视化出来是一条对角线，
+语序不同时是一条斜带。这个读法的价值在可解释性——你能看见模型在看哪。
+
+\subsubsection{读法二：键值检索}
+
+把 $h_j$ 拆成“用于匹配的部分”和“用于取回的部分”，注意力就是一次软检索：
+查询与每个键算相似度，softmax 把相似度变成权重，再按权重把值加权取回。
+这个读法解释了为什么 2017 年要把 $K$ 与 $V$ 用两组不同的投影——
+它们本来就承担不同职能：一个负责“找得到”，一个负责“取得出”。
+
+\subsubsection{读法三：梯度捷径}
+
+从优化角度看，注意力做的是\textbf{给梯度开一条短路}。
+没有它，损失要影响编码器第 $j$ 个位置，信号必须穿过 $h_j\to h_{j+1}\to\cdots\to h_T$；
+有了它，$\partial\mathcal{L}/\partial h_j$ 直接沿 $\alpha_{ij}$ 这条边回传，路径长度 1。
+
+三种读法并不等价。第一种是事后解释，第二种是结构直觉，
+\textbf{第三种才是它能在 2017 年取代循环的根本原因}——
+它把一个“需要长期训练才能建立的依赖”，变成了一条“结构上本来就短的连接”。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.92, transform shape,
+  node distance=6mm,
+  cell/.style={draw=rule,fill=mist,minimum width=7mm,minimum height=8mm,inner sep=0pt},
+  enc/.style={draw=ink!70,fill=ink!12,minimum width=7mm,minimum height=8mm,inner sep=0pt},
+  dec/.style={draw=rust!80,fill=rust!12,minimum width=7mm,minimum height=8mm,inner sep=0pt},
+  arr/.style={-{Stealth[length=2mm]},draw=graytx,line width=0.4pt}
+]
+% encoder row
+\node[enc] (e1) at (0,2.2) {};
+\node[enc,right=of e1] (e2) {};
+\node[enc,right=of e2] (e3) {};
+\node[enc,right=of e3] (e4) {};
+\node[anchor=south,font=\scriptsize\sffamily\color{graytx}] at ([yshift=1mm]e1.north) {编码器状态 $h_j$};
+\foreach \a/\b in {e1/e2,e2/e3,e3/e4}{\draw[arr] (\a)--(\b);}
+% decoder row
+\node[dec] (d1) at (0.9,-0.9) {};
+\node[dec,right=of d1] (d2) {};
+\node[dec,right=of d2] (d3) {};
+\node[anchor=north,font=\scriptsize\sffamily\color{graytx}] at ([yshift=-1mm]d1.south) {解码器状态 $s_{i-1}$};
+\foreach \a/\b in {d1/d2,d2/d3}{\draw[arr] (\a)--(\b);}
+% attention weights
+\draw[arr,rust!80,line width=0.9pt] (d1) -- node[above,font=\scriptsize,sloped,pos=0.55]{\color{rust}$\alpha_{i1}$} (e1);
+\draw[arr,rust!80,line width=0.9pt] (d1) -- node[above,font=\scriptsize,sloped,pos=0.5]{\color{rust}$\alpha_{i2}$} (e2);
+\draw[arr,rust!80,line width=0.4pt,opacity=0.5] (d1) -- (e3);
+\draw[arr,rust!80,line width=0.4pt,opacity=0.3] (d1) -- (e4);
+% context node
+\node[draw=ink,fill=white,font=\scriptsize,inner sep=3pt] (ctx) at (3.6,-0.9) {$c_i=\sum_j \alpha_{ij}h_j$};
+\draw[arr,dashed] (d2) -- (ctx);
+\draw[arr,dashed] (ctx) to[bend left=18] (d1);
+\end{tikzpicture}
+\caption{Bahdanau 注意力的连接方式。解码器每一步都直接连到编码器的\textbf{每一个}位置，
+权重 $\alpha_{ij}$ 由当前解码状态与编码状态共同决定。红色连线的粗细即权重大小。}
+\label{fig:bahdanau}
+\end{figure}
+
+\subsection{一个容易被忽略的细节：打分函数的形状}
+
+式 \eqref{eq:bahdanau-energy} 里，$W_a$ 把 $s_{i-1}$ 映射到与 $h_j$ 相同的维度，
+$U_a$ 把 $h_j$ 也映射到该维度，两者相加后过 $\tanh$，再用一个向量 $v_a$ 压成标量。
+这叫\term{加性注意力}（additive attention）。
+
+它有一个实际缺点：对每个 $(i,j)$ 组合都要算一次前馈，时间复杂度是 $O(T^2 \cdot d)$ 且常数很大。
+更重要的是，它把查询和键\textbf{先各自投影再相加}，这意味着它无法分解成“先做一次矩阵乘法”的形式。
+2017 年的点积注意力之所以能吃掉它，很大程度上是因为点积可以写成 $QK^{\top}$——
+一个 $T\times d$ 乘 $d \times T$ 的矩阵乘，GPU 极其擅长。
+
+\section{Luong 注意力：把打分改成点积}
+
+2015 年 Luong 等人做了三项简化，每一项都指向“更便宜”。
+
+\subsection{三种打分函数}
+
+\begin{align}
+\text{dot：}\quad & \mathrm{score}(s_t, h_j) = s_t^{\top} h_j\\
+\text{general：}\quad & \mathrm{score}(s_t, h_j) = s_t^{\top} W_a h_j\\
+\text{concat：}\quad & \mathrm{score}(s_t, h_j) = v_a^{\top}\tanh\!\left(W_a[s_t;h_j]\right)
+\end{align}
+
+dot 无需任何参数，但在 $s_t$ 与 $h_j$ 维度不同时不可用；general 补一个方阵；concat 就是 Bahdanau。
+实验结果是 general 最稳、dot 最省。这个“用点积做相容度”的选择，直接活到了今天：
+Transformer 的全部注意力都是点积形式。
+
+\subsection{global 与 local}
+
+Luong 还区分了两种注意力范围。\term{global} 看全部源位置，代价 $O(T^2)$；
+\term{local} 先预测一个对齐位置 $p_t$，只在窗口 $[p_t-D, p_t+D]$ 内算权重，代价 $O(T\cdot D)$。
+这是“稀疏注意力”最早的雏形——比 Longformer、BigBird 早了五年，
+只是当时没人把它当成主线，因为在 100 词量级的翻译任务上，$O(T^2)$ 还不算贵。
+
+\subsection{input feeding}
+
+另一个小改动：把上一步的上下文向量 $c_{t-1}$ 和上一步的输出拼在一起，喂给下一步。
+这缓解了“每一步都要重新算注意力、信息不连贯”的问题。这个做法后来演变成
+decoder 里的各种“上一 token 回灌”设计。
+
+\subsection{GNMT：循环路线的工程上限}
+
+2016 年 Google 的 GNMT 是这条路的集大成者：8 层 LSTM 编码器 + 8 层解码器，
+层间残差，编码器双向，解码器带注意力，最后用强化学习直接优化 BLEU。
+参数量约 210M，WMT 英德 BLEU 24.6，比此前最好的系统高出一大截。
+
+这是“把 RNN 堆到极限”的样本：能加的工程手段都加了——残差、层归一化、
+注意力、集成、RL 微调。收益仍然有限，因为每一层都要串行等前一层，
+8 层就是 8 倍串行延迟；而参数堆到 210M 后继续加层已不再涨点。
+
+一年后 Transformer 用 65M 参数、8 张 P100 训练 12 小时，在同一任务上拿到 28.4。
+\textbf{这不是“更大的模型赢了”，是“另一种连接方式赢了”。}
+
+\section{这一阶段留下了什么}
+
+把 2014--2016 的工作拆开看，注意力的雏形已经完整，只差一次命名和一次删减。
+
+\begin{table}[htbp]
+\centering
+\tabfont
+\caption{2013--2016：注意力诞生期的关键节点}
+\label{tab:prehistory}
+\begin{tabular}{@{}p{1.9cm}p{4.3cm}p{6.6cm}@{}}
+\toprule
+\theadrow
+\textbf{年份} & \textbf{工作} & \textbf{留下的东西} \\
+\midrule
+2013 & word2vec & 词的分布式表示，为一切后续提供输入层 \\
+2014 & seq2seq（Sutskever） & 编码器—解码器 + 条件生成范式 \\
+2014 & GRU（Cho） & 门控的简化版，seq2seq 的默认组件 \\
+2014/15 & Bahdanau attention & 查询—键—值的软加权结构、可微对齐 \\
+2015 & Luong attention & 点积打分、global/local、input feeding \\
+2016 & GNMT（Google） & 八层 LSTM + 残差 + 强化学习微调，工程上限 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{已经有的：}
+一个查询 $q$、一组键值 $(k_j, v_j)$、一个打分函数、一次 softmax、一次加权求和。
+这就是注意力的全部语义。
+
+\textbf{还没有的：}
+\begin{enumerate}
+  \item 键和值没有分开（都用 $h_j$），也没有独立的投影矩阵；
+  \item 注意力仍然挂在 RNN 上，是为循环服务的配件，不是独立算子；
+  \item 只发生在编码器与解码器之间（cross-attention），序列内部还没有自我注意力；
+  \item 打分还是加性的，无法写成一次大矩阵乘。
+\end{enumerate}
+
+接下来的一步，是把这四件事一次全部改掉。那一年是 2017。

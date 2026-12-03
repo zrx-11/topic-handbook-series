@@ -1,0 +1,84 @@
+\chapter{1970--1980 年代：Hausdorff 测度、分形与维数}
+\markboth{第 11 章\quad Hausdorff 测度与分形}{第 11 章\quad Hausdorff 测度与分形}
+
+整数维长度、面积、体积装不下自相似碎结构。Hausdorff 早在 1918 年给出
+按覆盖直径定义的维数测度；1970--1980 年代 Mandelbrot 把分形概念推广
+开来，几何测度论用覆盖与维数重新刻画不规则集合。这一章看 Hausdorff
+测度怎样定义、维数与拓扑为什么不是一回事。
+
+\section{Hausdorff 外测度与覆盖}
+
+对集合 $E$，用直径不超过 $\delta$ 的可数覆盖 $\{U_i\}$ 求和
+$\sum_i(\operatorname{diam}U_i)^s$，令 $\delta\to0$ 取下确界，
+得到 $s$ 维 Hausdorff 外测度 $\mathcal H^s(E)$。
+
+\begin{equation}
+\mathcal H^s(E)=\lim_{\delta\to0}\inf\left\{
+\sum_i(\operatorname{diam}U_i)^s:\ E\subseteq\bigcup_i U_i,\
+\operatorname{diam}U_i<\delta\right\}.
+\end{equation}
+
+$s$ 取整数时与常规长度、面积、体积口径衔接；$s$ 可为非整数。
+
+\section{分形维数与自相似集}
+
+\term{Hausdorff 维数}是使 $\mathcal H^s(E)$ 从无穷跳到零的临界值：
+$s<\dim_H E$ 时测度无穷，$s>\dim_H E$ 时为零。自相似集由 $r$ 倍率
+复制 $N$ 份，维数满足 $N r^d=1$，即 $d=\log N/\log(1/r)$。
+
+\begin{equation}
+d=\frac{\log N}{\log(1/r)}.
+\end{equation}
+
+Cantor 集 $N=2$、$r=1/3$，$d=\log2/\log3\approx0.631$；Sierpiński
+三角 $N=3$、$r=1/2$，$d=\log3/\log2\approx1.585$。
+
+对照单位区间：$N=2$、$r=1/2$，$d=\log2/\log2=1$；单位正方形
+$N=4$、$r=1/2$，$d=\log4/\log2=2$。整数维规则图形的公式值与
+常规维数吻合，非整数出现在自相似倍率不等于整数份数比的集合上。
+
+\section{几何测度论的对象扩张}
+
+1970--1980 年代几何测度论把可求积集、周长与切片理论系统化，Hausdorff
+测度成为研究低维不规则曲面的基本度量。对象从光滑曲线曲面扩展到自相似
+集、极限集与分形边界。
+
+\begin{keypoint}
+\kp{一句话}Hausdorff 测度按覆盖直径的 $s$ 次幂求和，临界指数给出
+非整数维数；自相似集维数由复制份数与倍率决定。\textbf{维数度量的是
+覆盖尺度，不是拓扑复杂度。}
+\end{keypoint}
+
+\section{算例：Cantor 集的 Hausdorff 维数}
+
+三等分 Cantor 集：每步一分为二、每份倍率 $1/3$，
+$d=\log2/\log3\approx0.631$。其 Lebesgue 测度为零，但 $\mathcal H^d$
+在该集上为正有限；整数维口径下它“没有长度也没有面积”，$d$ 维口径
+下有确定大小。
+
+\section{深入：维数不是拓扑不变量}
+
+拓扑维数（覆盖维数）对同胚不变；Hausdorff 维数可以在同胚下改变。
+分形的不规则程度由尺度衰减方式决定，不能用连通性或局部形状概括。
+维数数值依赖度量与覆盖口径，不同维数定义（盒维数、关联维数）未必相等。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、Hausdorff 1918。}Hausdorff 测度与维数定义载于
+1918 年论文；分形数学材料在 1930--1960 年代已有零散发展，晚于测度
+定义半个多世纪。
+
+\noindent\textbf{二、Mandelbrot 的推广。}“fractal”一词由 Mandelbrot
+1975 年提出，1982 年《The Fractal Geometry of Nature》把自相似与
+尺度不变性推广到地理、生物与信号现象；概念普及与测度定义是两层工作。
+
+\noindent\textbf{三、维数口径分歧。}Hausdorff 维数、盒维数、信息维数
+在一般集上不等；文献中只写“分形维数”时需注明是哪一种。
+
+\section{格局判断}
+
+Hausdorff 路线是把“大小”从整数维解放出来：覆盖求和允许任意幂次，
+不规则集合才有确定度量。1970--1980 年代的普及得益于计算机图形与
+迭代可视化，理论内核仍是 1918 年的覆盖构造。
+
+\needspace{15\baselineskip}

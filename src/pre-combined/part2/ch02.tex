@@ -1,0 +1,605 @@
+\chapter{2017：把循环删掉}
+\markboth{第 2 章\quad 2017：把循环删掉}{第 2 章\quad 2017：把循环删掉}
+
+2017 年 6 月，八位作者在 arXiv 上挂出 \emph{Attention Is All You Need}。
+这篇论文的全部野心可以压缩成一句话：\textbf{序列建模不需要递归}。
+它没有发明新部件，而是把已有部件的角色重新分配了一遍——注意力从配件变成主干，
+循环和卷积被彻底移除，位置信息改由一个三角函数表提供。
+这一章逐个拆解这五个部件，重点是每个设计\textbf{为什么必须是那个样子}。
+
+\section{动机：两条路都走不通}
+
+在 Transformer 之前，把序列映射到序列只有两条路。
+
+\subsection{循环：路径太长}
+
+第 1 章已经说过，$h_t$ 依赖 $h_{t-1}$，任意两个位置之间的信号传递路径长度是 $O(|t-s|)$。
+这个长度有两个后果：梯度要穿过这么多次矩阵乘法，以及无法并行。
+WMT 上最好的系统（GNMT）堆到 8 层 LSTM 加残差，已经是在用工程手段硬撑。
+
+\subsection{卷积：感受野要拿层数换}
+
+ByteNet、ConvS2S 用一维卷积做序列建模。卷积可以并行，这是优点，
+但两个位置之间的路径长度是 $O(\log_k n)$（用膨胀卷积）或 $O(n/k)$（用普通卷积）。
+要覆盖 100 个词的距离，膨胀卷积需要约 $\log_2 100 \approx 7$ 层。
+\textbf{层数换距离，代价是深度带来的优化困难。}
+
+\begin{keypoint}
+\kp{论文的核心论证}自注意力层里，任意两个位置之间的路径长度是 $O(1)$——
+一次矩阵乘就把所有位置两两相连。这是第一篇论文真正的立论基础，
+其余所有设计都是为了让这个 $O(1)$ 能跑起来、能训起来。
+\end{keypoint}
+
+\section{缩放点积注意力}
+
+\subsection{定义}
+
+把第 1 章的“软查表”抽象成三个矩阵：查询 $Q$、键 $K$、值 $V$，
+每一行是一个 token 的向量表示。
+
+\begin{equation}
+\Attn(Q,K,V) = \softmax\!\left(\frac{QK^{\top}}{\dk}\right)V
+\label{eq:attention}
+\end{equation}
+
+其中 $Q\in\R^{n\times d_k}$，$K\in\R^{m\times d_k}$，$V\in\R^{m\times d_v}$。
+$QK^{\top}$ 是一个 $n\times m$ 的相容度矩阵，第 $(i,j)$ 项是第 $i$ 个查询与第 $j$ 个键的内积。
+softmax 按行归一化，得到每行和为 1 的权重；再乘 $V$ 得到输出。
+
+与 Bahdanau 的差别只有一处：\textbf{打分从“先投影再相加过 tanh”变成了一次内积}。
+这一处改动把整个计算变成了两次大矩阵乘，GPU 的利用率从个位数变成接近峰值。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  arr/.style={-{Stealth[length=1.6mm]},draw=graytx,line width=0.5pt},
+  bx/.style={draw=rule,fill=mist,minimum width=2.5cm,minimum height=6.5mm,font=\scriptsize\sffamily,inner sep=1pt},
+  op/.style={draw=ink!55,fill=ink!9,minimum width=2.5cm,minimum height=6.5mm,font=\scriptsize\sffamily,inner sep=1pt},
+  io/.style={draw=graytx,fill=white,minimum width=1.4cm,minimum height=6mm,font=\scriptsize\sffamily,inner sep=1pt}
+]
+\node[bx] (q) at (0,0) {$Q$};
+\node[bx] (k) at (2.9,0) {$K$};
+\node[bx] (v) at (5.7,0) {$V$};
+\node[op] (mm) at (1.45,-1.05) {MatMul};
+\node[op] (sc) at (1.45,-2.0) {Scale $1/\sqrt{d_k}$};
+\node[op] (mk) at (1.45,-2.95) {Mask（可选）};
+\node[op] (sm) at (1.45,-3.9) {Softmax};
+\node[op] (mm2) at (1.45,-4.85) {MatMul};
+\node[io] (out) at (1.45,-5.75) {输出};
+\draw[arr] (q)--(mm); \draw[arr] (k)--(mm);
+\draw[arr] (mm)--(sc); \draw[arr] (sc)--(mk); \draw[arr] (mk)--(sm);
+\draw[arr] (sm)--(mm2); \draw[arr] (mm2)--(out);
+\draw[arr] (v.south) -- (5.7,-4.85) -- (mm2.east);
+\end{tikzpicture}
+\caption{缩放点积注意力的数据流。$Q$ 与 $K$ 先做一次矩阵乘得到 $n\times m$ 的相容度矩阵；
+缩放与掩码都在 softmax 之前，最后与 $V$ 相乘得到输出。全程可微，且能合并成少量大矩阵乘。}
+\label{fig:attention-flow}
+\end{figure}
+
+\subsection{为什么必须除以 $\sqrt{d_k}$}
+
+这是全文最容易被略过、也最需要算清楚的一步。
+
+设 $q$ 与 $k$ 的各分量独立、均值 0、方差 1（这是初始化时的典型情形）。内积
+
+\begin{equation}
+q^{\top}k = \sum_{i=1}^{d_k} q_i k_i
+\end{equation}
+
+每一项 $q_i k_i$ 的方差为 $\mathrm{Var}(q_i)\mathrm{Var}(k_i)=1$，各分量独立，故
+
+\begin{equation}
+\mathrm{Var}\!\left(q^{\top}k\right) = d_k,\qquad
+\mathrm{Std}\!\left(q^{\top}k\right) = \sqrt{d_k}
+\end{equation}
+
+若 $d_k=64$，点积的标准差是 8，取值很容易落在 $\pm 30$ 的量级。
+把这样一组数送进 softmax 会怎样？softmax 对输入的尺度极其敏感：
+
+\begin{equation}
+\softmax(z)_i = \frac{e^{z_i}}{\sum_j e^{z_j}}
+\end{equation}
+
+当某个 $z_i$ 比其余大 20 以上，$e^{z_i}$ 会压过所有项，输出接近 one-hot。
+此时 softmax 的雅可比矩阵趋于零，\textbf{梯度消失}，注意力无法学习。
+除以 $\sqrt{d_k}$ 把方差拉回 1，logits 落在合理区间，softmax 处于“有梯度”的工作区。
+
+从另一个角度看，这等价于给 softmax 设了一个与维度匹配的\term{温度}：
+温度 $T=\sqrt{d_k}$，维度越大温度越高，分布越平缓。
+如果不做这个缩放，$d_k$ 一变你就得重新调初始化——这在工程上是不可接受的。
+
+\begin{warnbox}
+\kp{一个常被误解的点}缩放不是为了让数值“变小好看”，而是为了让 softmax 的输入方差与维度无关。
+这也是为什么后来所有变体（包括 MLA）都保留了这一项：一旦去掉，$d_k=128$ 的模型基本训不动。
+\end{warnbox}
+
+\subsection{与加性注意力的复杂度对比}
+
+两者理论复杂度同为 $O(n^2 d)$，但常数不同。点积注意力可以拆成两步矩阵乘：
+先算 $QK^{\top}$（$n\times d$ 乘 $d\times n$），再过 softmax，再乘 $V$（$n\times n$ 乘 $n\times d$）。
+每一步都是高度优化的 BLAS 调用。加性注意力需要对每个 $(i,j)$ 做一次前馈，
+无法合并成大矩阵乘。在 GPU 上，前者的实测吞吐常常是后者的数倍。
+
+\subsection{矩阵形状与算力账}
+
+把形状写清楚，后面所有“省算力”的讨论才有共同的分母。
+设序列长度 $n$、宽度 $d$、头数 $h$、$d_k=d_v=d/h$，FFN 取 $d_{ff}=4d$。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{一层 Transformer 的参数与计算（每 token 前向）}
+\label{tab:flops}
+\begin{tabular}{@{}p{4.2cm}p{4.4cm}p{5.2cm}@{}}
+\toprule
+\theadrow
+\textbf{部件} & \textbf{参数量} & \textbf{前向 FLOPs}\\
+\midrule
+$Q,K,V$ 投影 & $3d^2$ & $6nd^2$\\
+$QK^{\top}$ & 0 & $2n^2d$\\
+softmax & 0 & $\approx n^2$\\
+加权求和 $\cdot V$ & 0 & $2n^2d$\\
+输出投影 & $d^2$ & $2nd^2$\\
+FFN（两层） & $8d^2$ & $16nd^2$\\
+\midrule
+合计 & $12d^2$ & $24nd^2+4n^2d$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+这张表能解释一个常被忽略的换算。每层参数 $12d^2$，每 token 前向计算约 $24d^2$
+（$n\ll d$ 时注意力项可忽略），比值正好是 2。这就是“前向每参数约 2 次浮点运算”的来历：
+一次乘加算 2 次。反向约是前向的两倍，于是
+
+\begin{equation}
+C \approx 6ND
+\end{equation}
+
+这就是第 4 章 scaling law 里那个 $C\approx 6ND$ 的出处。
+
+另一件能看出来的事：\textbf{注意力项 $4n^2d$ 与 FFN 项 $24nd^2$ 的比值是 $n/6d$}。
+$n=6d$ 时两者相等。取 $d=4096$，这个临界点约在 24K token。
+超过它，注意力就成为主要开销——这正好对应各家技术报告里
+“32K 之后 attention 占 60\% 以上 FLOPs”的说法。
+
+\begin{keypoint}
+\kp{一个可以直接用的判据}判断一个架构改动值不值，先算它在哪一项上省钱。
+省 $n^2$ 项的是注意力算子，省 $d^2$ 项的是 FFN 与宽度，省 $n$ 项的是 KV cache 与访存。
+三者不在一个量级上，混着谈容易得出错误结论。
+\end{keypoint}
+
+\section{多头注意力}
+
+\subsection{为什么一个头不够}
+
+单个注意力头只能产生\textbf{一种}加权方式：给定查询，它对所有键给出一个分布。
+但语言里的关系是多重叠加的：这个词与哪个词有指代关系、与哪个词有句法依存、
+与哪个词只是主题相关——这些需要不同的“看的方式”同时存在。
+
+多头把表示空间切开：
+
+\begin{equation}
+\mathrm{head}_i = \Attn\!\left(QW_i^{Q},\, KW_i^{K},\, VW_i^{V}\right),\qquad
+\MHA(Q,K,V) = \concat(\mathrm{head}_1,\dots,\mathrm{head}_h)\,W^{O}
+\end{equation}
+
+其中 $W_i^{Q}\in\R^{d_{model}\times d_k}$，$W_i^{K}\in\R^{d_{model}\times d_k}$，
+$W_i^{V}\in\R^{d_{model}\times d_v}$，$W^{O}\in\R^{h d_v \times d_{model}}$。
+原论文取 $h=8$，$d_k=d_v=d_{model}/h=64$。
+
+\subsection{它到底在学什么}
+
+原论文的说法比较保守：“让模型同时关注不同表示子空间、不同位置的信息”。
+后来的可解释性研究给出了更具体的图像：有的头专门盯相邻位置（位置头），
+有的头负责把代词连回先行词，有的头负责稀有词的复制，还有一类“归纳头”
+（induction head）实现了上下文里的模式补全。
+
+但要客观：\textbf{这些分工不是设计出来的，是训练出来的}，而且并非必需——
+大量剪枝实验表明，多数头可以被剪掉而不显著掉点，少数头极其关键。
+所以多头的价值要分两层看：一层是表达多样性（真实存在但不均等），
+一层是并行度（把一个大矩阵乘拆成 8 个小矩阵乘，在 GPU 上更好调度）。
+后者常被忽略，但在工程上同样重要。
+
+\subsection{注意力的三种用法}
+
+Transformer 的编码器和解码器里，注意力出现在三个位置，靠\textbf{掩码}区分：
+
+\begin{enumerate}
+  \item \term{编码器自注意力}：$Q,K,V$ 都来自编码器自身，无掩码，每个位置看见全部位置（双向）。
+  \item \term{解码器掩码自注意力}：$Q,K,V$ 都来自解码器自身，加因果掩码，
+        第 $i$ 个位置只能看见 $\le i$ 的位置。这是“不能偷看未来”的实现方式。
+  \item \term{交叉注意力}：$Q$ 来自解码器，$K,V$ 来自编码器输出。这是第 1 章那个
+        Bahdanau 结构的直系后代，只是打分换成了点积。
+\end{enumerate}
+
+因果掩码的实现极其简单：在 softmax 之前把上三角部分填成 $-\infty$。
+
+\begin{equation}
+M_{ij} = \begin{cases} 0, & j \le i\\ -\infty, & j > i\end{cases}
+\qquad
+\softmax\!\left(\frac{QK^{\top}}{\dk} + M\right)
+\end{equation}
+
+$e^{-\infty}=0$，被屏蔽的位置权重严格为零，且不影响归一化。
+\textbf{一个加法掩码，就决定了模型是双向的还是因果的。}
+这一点后面会反复出现：GPT 与 BERT 的全部差异，本质上就是这一个掩码。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+% ---- 左：多头切分
+\node[font=\scriptsize\sffamily\bfseries] at (2.5,2.95) {多头：把宽度切成 $h$ 份};
+\foreach \i in {0,...,7}{
+  \draw[fill=ink!12,draw=ink!50] (\i*0.62,1.62) rectangle ++(0.58,0.32);
+}
+\node[font=\tiny] at (0.29,1.78) {64};
+\node[font=\tiny] at (2.48,1.78) {$\cdots$};
+\draw[decorate,decoration={brace,amplitude=3.5pt},graytx] (0,1.98)--(4.94,1.98)
+  node[midway,above=3pt,font=\scriptsize]{$d_{model}=512$，等分成 8 份};
+\draw[-{Stealth[length=1.4mm]},graytx] (2.47,1.2)--(2.47,0.95);
+\node[draw=rule,fill=white,minimum width=4.7cm,minimum height=5mm,font=\scriptsize] at (2.47,0.72) {8 个头各自做一次注意力};
+\draw[-{Stealth[length=1.4mm]},graytx] (2.47,0.52)--(2.47,0.27);
+\node[draw=ink!55,fill=ink!8,minimum width=3.0cm,minimum height=5mm,font=\scriptsize] at (2.47,0.02) {拼接后乘 $W^O$};
+
+% ---- 右：三种掩码
+\begin{scope}[xshift=6.2cm]
+\node[font=\scriptsize\sffamily\bfseries] at (2.85,2.95) {掩码决定模型能看见什么};
+\foreach \k/\lab in {0/双向,1/因果,2/补齐}{
+  \node[font=\scriptsize,anchor=north] at (\k*1.95+0.9,2.1) {\lab};
+}
+\foreach \i in {0,...,4}{
+  \foreach \j in {0,...,4}{
+    \draw[fill=white,draw=graytx,line width=0.3pt] (\j*0.36,1.55-\i*0.36) rectangle ++(0.34,-0.34);
+  }
+}
+\foreach \i in {0,...,4}{
+  \foreach \j in {0,...,4}{
+    \ifnum\j>\i\relax
+      \fill[ink!22] (1.95+\j*0.36,1.55-\i*0.36) rectangle ++(0.34,-0.34);
+    \fi
+    \draw[draw=graytx,line width=0.3pt] (1.95+\j*0.36,1.55-\i*0.36) rectangle ++(0.34,-0.34);
+  }
+}
+\foreach \i in {0,...,4}{
+  \foreach \j in {0,...,4}{
+    \ifnum\j>2\relax
+      \fill[rust!22] (3.9+\j*0.36,1.55-\i*0.36) rectangle ++(0.34,-0.34);
+    \fi
+    \draw[draw=graytx,line width=0.3pt] (3.9+\j*0.36,1.55-\i*0.36) rectangle ++(0.34,-0.34);
+  }
+}
+\end{scope}
+\end{tikzpicture}
+\caption{左：多头的实现方式——$d_{model}$ 切成 $h$ 段分别投影，各自做注意力后拼接再乘 $W^O$。
+右：三种掩码（行是查询、列是被看的键）。灰色是因果掩码屏蔽的未来位置，赭色是补齐掩码屏蔽的 padding 列。}
+\label{fig:multihead-mask}
+\end{figure}
+
+\section{位置编码：给无序的算子注入顺序}
+
+\subsection{问题}
+
+自注意力对输入排列是\term{等变的}：把句子里的词打乱顺序，输出只是跟着打乱，
+模型内部没有任何东西能感知“谁在前谁在后”。
+$QK^{\top}$ 里没有任何位置信息，softmax 加权求和也不关心次序。
+所以必须额外注入位置。
+
+\subsection{正弦编码}
+
+原论文用一个固定公式，不参与训练：
+
+\begin{align}
+PE_{(pos,\,2i)} &= \sin\!\left(pos\,/\,10000^{2i/d_{model}}\right)\\
+PE_{(pos,\,2i+1)} &= \cos\!\left(pos\,/\,10000^{2i/d_{model}}\right)
+\end{align}
+
+每一维对应一个不同频率的正弦波，波长构成几何级数：
+$\lambda_i = 2\pi \cdot 10000^{2i/d_{model}}$，从 $2\pi$（最快，周期约 6 个位置）一直到
+$2\pi\cdot 10000$（最慢，周期约 6 万个位置）。这个设计让\textbf{不同维度负责不同尺度的位置分辨率}：
+低位维度分辨相邻词，高位维度分辨段落级距离。
+
+\subsection{为什么这个公式能表达相对位置}
+
+关键性质：对任意固定偏移 $k$，$PE_{pos+k}$ 可以写成 $PE_{pos}$ 的一个\textbf{线性变换}，
+且这个变换只依赖 $k$、不依赖 $pos$。证明只用两条和角公式。对第 $i$ 对维度：
+
+\begin{align}
+\sin\!\left(\omega_i (pos+k)\right) &= \sin(\omega_i pos)\cos(\omega_i k) + \cos(\omega_i pos)\sin(\omega_i k)\\
+\cos\!\left(\omega_i (pos+k)\right) &= \cos(\omega_i pos)\cos(\omega_i k) - \sin(\omega_i pos)\sin(\omega_i k)
+\end{align}
+
+写成矩阵就是二维旋转：
+
+\begin{equation}
+\begin{bmatrix} PE_{pos+k,\,2i}\\ PE_{pos+k,\,2i+1}\end{bmatrix}
+=
+\begin{bmatrix} \cos(\omega_i k) & \sin(\omega_i k)\\ -\sin(\omega_i k) & \cos(\omega_i k)\end{bmatrix}
+\begin{bmatrix} PE_{pos,\,2i}\\ PE_{pos,\,2i+1}\end{bmatrix}
+\end{equation}
+
+这意味着“位置 $pos$ 加上偏移 $k$”这件事，在编码空间里是一个\textbf{与绝对位置无关的旋转}。
+线性层可以学会这个旋转，从而提取相对位置。正弦编码的真正卖点不是“不用训练”，
+而是\textbf{它把相对位移写成了一个可学的线性算子}。
+
+\subsection{它的问题，以及后来的替代}
+
+正弦编码有两个隐患。其一，它是“加”到词向量上的，加法会与词义表示纠缠，
+模型必须学会把位置成分分离出来；其二，外推性只是理论上的——
+训练时只见过 $pos \le 512$，超出后频率组合是没见过的，性能会掉。
+
+后来这条链换了三代：可学习绝对编码（BERT/GPT-2，简单但没有外推性）→
+RoPE（2021，用旋转作用于 $Q,K$ 而非相加，相对性内建）→
+各种插值与频率改造（NTK-aware、YaRN，为了把 4K 拉到 128K）。
+第 5 章会专门拆 RoPE。
+
+\subsection{为什么频率要按几何级数排}
+
+把每一对的波长写出来：
+
+\begin{equation}
+\lambda_i = \frac{2\pi}{\omega_i} = 2\pi\cdot 10000^{2i/d},\qquad i=0,1,\dots,\tfrac{d}{2}-1
+\end{equation}
+
+$i=0$ 时 $\lambda\approx 6.28$（周期约 6 个位置），$i=d/2-1$ 时 $\lambda\approx 6.3\times10^4$。
+相邻位置的相位差就是 $\omega_i$：最快维约 1 弧度/位置，最慢维约 $10^{-4}$ 弧度/位置。
+
+为什么是几何级数而不是线性间隔？因为位置分辨率在不同尺度上都需要。
+如果频率线性排布，绝大多数维度会落在高频区，只能分辨相邻词，
+没有任何维度负责“第 1000 个词和第 1005 个词差多少”。
+几何级数等价于在\textbf{对数频率轴上均匀布点}，每个尺度都有代表。
+
+这套思路与 NeRF 的傅里叶特征编码同源：想让网络学到高频变化，
+就得给它一组从低到高、跨度足够大的频率基。Transformer 在 2017 年就用了这个办法，
+只是当时的解释是“不同维度关注不同位置”，没有说到频率采样这一层。
+
+\section{前馈网络、残差、归一化}
+
+\subsection{FFN：逐位置的两层 MLP}
+
+\begin{equation}
+\FFN(x) = \max(0,\,xW_1 + b_1)\,W_2 + b_2
+\end{equation}
+
+$W_1\in\R^{d_{model}\times d_{ff}}$，$W_2\in\R^{d_{ff}\times d_{model}}$，
+原论文 $d_{ff}=2048=4d_{model}$。它对每个位置独立作用，不混合位置信息。
+
+这个部件看起来平淡，但它是\textbf{参数量的主体}：两层的参数量是 $2 d_{model} d_{ff} = 8 d_{model}^2$，
+而一个注意力层四个投影加起来是 $4 d_{model}^2$。也就是说，FFN 占了每层约三分之二的参数。
+
+后来的研究给了它一个更有意思的解释：FFN 的第一层相当于一组“键”，
+激活函数决定哪些键被触发，第二层相当于对应的“值”。
+所以 FFN 可以看成一个\textbf{key-value 记忆}，存储的是训练语料里的模式，
+而不是当前上下文的信息。这解释了为什么模型的知识主要存在 FFN 里，
+而注意力负责的是“把上下文里的信息搬来搬去”。
+两者分工不同，这也是后来 MoE 只稀疏化 FFN、不动注意力的原因。
+
+\subsection{残差连接}
+
+\begin{equation}
+x \leftarrow x + \mathrm{Sublayer}(x)
+\end{equation}
+
+没有残差，12 层以上的 Transformer 基本训不动。残差的作用有两个层面：
+前向看，它给信息和梯度提供了一条恒等通路，深层可以“按需增量”地修改表示；
+反向看，梯度可以沿恒等路径直接回传，不必穿过每一层的雅可比。
+
+后来的“残差流”（residual stream）视角把这个结构讲得更透：
+把 $x$ 看成一条贯穿所有层的\textbf{总线}，每个子层从总线读取、计算、再写回。
+层与层之间不是串联的管道，而是并联在一条共享内存上。这个视角在解释
+可解释性、MLA 的权重吸收、以及 2026 年的“注意力残差”实验时都会用到。
+
+\subsection{LayerNorm 放在哪里：一个改变行业的位置问题}
+
+原论文的写法是 \term{Post-LN}：
+
+\begin{equation}
+x \leftarrow \LN\!\left(x + \mathrm{Sublayer}(x)\right)
+\end{equation}
+
+归一化放在残差相加之后。问题在于：残差分支的输出尺度不受控，
+层数一深，输出方差逐层累积，必须靠 learning rate warmup 把早期训练压住，
+否则会发散。原论文的 warmup 4000 步正是为此存在——它不是超参数偏好，是结构缺陷的补丁。
+
+2019--2020 年间，\term{Pre-LN} 成为默认：
+
+\begin{equation}
+x \leftarrow x + \mathrm{Sublayer}\!\left(\LN(x)\right)
+\end{equation}
+
+归一化移到子层输入端。此时残差路径是一条纯恒等通路，梯度可以无损直达底层，
+训练稳定性大幅提升，warmup 可以缩短甚至取消。
+GPT-2 是第一批全面改用 Pre-LN 的大模型，此后的 LLaMA、Qwen、DeepSeek 全部沿用。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.95, transform shape,
+  blk/.style={draw=ink!55,fill=ink!8,minimum width=2.85cm,minimum height=6.4mm,inner sep=0pt,font=\scriptsize\sffamily},
+  op/.style={draw=rule,fill=white,minimum width=2.85cm,minimum height=5.6mm,inner sep=0pt,font=\scriptsize\sffamily},
+  sum/.style={circle,draw=graytx,fill=white,inner sep=1.2pt,font=\scriptsize},
+  arr/.style={-{Stealth[length=1.6mm]},draw=graytx,line width=0.4pt},
+  res/.style={-{Stealth[length=1.6mm]},draw=rust,line width=0.7pt,dashed},
+  ident/.style={-{Stealth[length=1.6mm]},draw=ink,line width=0.9pt,dashed}
+]
+% ---------------- Post-LN ----------------
+\node[font=\small\sffamily\bfseries\color{ink}] at (0,8.35) {Post-LN（2017 原版）};
+\node[font=\scriptsize] (in1) at (0,7.85) {$x$};
+\node[blk] (a1) at (0,6.95) {自注意力};
+\node[sum] (s1) at (0,6.15) {$+$};
+\node[op]  (n1) at (0,5.35) {LayerNorm};
+\node[blk] (a2) at (0,4.55) {前馈网络};
+\node[sum] (s2) at (0,3.75) {$+$};
+\node[op]  (n2) at (0,2.95) {LayerNorm};
+\node[font=\scriptsize] (out1) at (0,2.2) {输出};
+\draw[arr] (in1)--(a1); \draw[arr] (a1)--(s1); \draw[arr] (s1)--(n1);
+\draw[arr] (n1)--(a2); \draw[arr] (a2)--(s2); \draw[arr] (s2)--(n2); \draw[arr] (n2)--(out1);
+% 残差总线（穿过 LayerNorm）
+\draw[res] (in1.west) -- (-2.05,7.85) -- (-2.05,6.15) -- (s1.west);
+\draw[res] (-2.05,6.15) -- (-2.05,3.75) -- (s2.west);
+\node[font=\scriptsize\sffamily\color{rust},anchor=south,rotate=90] at (-2.28,5.0) {残差穿过 LN};
+% ---------------- Pre-LN ----------------
+\node[font=\small\sffamily\bfseries\color{ink}] at (6.1,8.35) {Pre-LN（GPT-2 之后）};
+\node[font=\scriptsize] (in2) at (6.1,7.85) {$x$};
+\node[op]  (m1) at (6.1,6.95) {LayerNorm};
+\node[blk] (b1) at (6.1,6.15) {自注意力};
+\node[sum] (t1) at (6.1,5.35) {$+$};
+\node[op]  (m2) at (6.1,4.55) {LayerNorm};
+\node[blk] (b2) at (6.1,3.75) {前馈网络};
+\node[sum] (t2) at (6.1,2.95) {$+$};
+\node[font=\scriptsize] (out2) at (6.1,2.2) {输出};
+\draw[arr] (in2)--(m1); \draw[arr] (m1)--(b1); \draw[arr] (b1)--(t1);
+\draw[arr] (t1)--(m2); \draw[arr] (m2)--(b2); \draw[arr] (b2)--(t2); \draw[arr] (t2)--(out2);
+% 恒等通路（绕过子层）
+\draw[ident] (in2.east) -- (8.15,7.85) -- (8.15,5.35) -- (t1.east);
+\draw[ident] (8.15,5.35) -- (8.15,2.95) -- (t2.east);
+\node[font=\scriptsize\sffamily\color{ink},anchor=north,rotate=90] at (8.36,4.2) {恒等通路};
+\end{tikzpicture}
+\caption{两种归一化位置。左图里残差信号必须穿过每个 LayerNorm，尺度被反复调制，
+深层时方差累积、训练不稳，这是原论文必须用 warmup 的结构性原因。
+右图把归一化移到子层输入端，残差变成一条从头贯到尾的纯恒等通路，梯度可无损回传。}
+\label{fig:preln}
+\end{figure}
+
+\subsection{顺带一提：LayerNorm 与 BatchNorm 的区别}
+
+\begin{equation}
+\LN(x) = \gamma \odot \frac{x - \mu}{\sqrt{\sigma^2+\epsilon}} + \beta,\qquad
+\mu = \frac{1}{d}\sum_{i=1}^{d} x_i
+\end{equation}
+
+均值与方差沿\textbf{特征维}统计，每个 token 独立计算，与 batch 里其他样本无关。
+这一点对变长序列至关重要：BatchNorm 需要沿 batch 维统计，序列长度不一致时统计量会失真，
+推理时还要维护滑动均值。LN 没有这些问题，也因此成为序列模型的标准选择。
+
+\section{训练配方：那些不起眼但决定成败的数字}
+
+原论文的超参数表比模型结构更能说明“训练一个 Transformer 有多难”。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{原始 Transformer 的配置（base 与 big）}
+\label{tab:orig-config}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\theadrow
+\textbf{配置项} & \textbf{base} & \textbf{big}\\
+\midrule
+编码器/解码器层数 & 6 / 6 & 6 / 6\\
+$d_{model}$ & 512 & 1024\\
+注意力头数 $h$ & 8 & 16\\
+$d_k=d_v$ & 64 & 64\\
+$d_{ff}$ & 2048 & 4096\\
+参数量 & 65M & 213M\\
+dropout & 0.1 & 0.1\\
+label smoothing & 0.1 & 0.1\\
+warmup 步数 & \multicolumn{2}{c}{4000}\\
+训练硬件 & 8×P100 & 8×P100\\
+训练时长 & 12 小时 & 3.5 天\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{学习率：warmup 不是玄学}
+
+\begin{equation}
+\mathrm{lrate}(step) = d_{model}^{-0.5}\cdot \min\!\left(step^{-0.5},\ step\cdot warmup^{-1.5}\right)
+\end{equation}
+
+前 4000 步线性升温，之后按 $step^{-0.5}$ 衰减。
+$d_{model}^{-0.5}$ 这个系数让不同宽度的模型共享同一套超参：
+宽度翻倍，学习率自动减半。这个设计在 2017 年是经验，后来被 Pre-LN 取代后，
+warmup 的必要性大幅下降，但“小步预热再衰减”的骨架一直保留。
+
+\subsection{其他细节}
+
+Adam 用 $\beta_1=0.9,\beta_2=0.98,\epsilon=10^{-9}$——
+$\beta_2$ 比默认的 0.999 小，是为了让二阶矩估计对稀疏梯度反应更快。
+label smoothing 0.1 缓解过拟合，同时降低模型对最高概率的过度自信。
+解码端用 beam search，长度惩罚 $\alpha=0.6$。
+
+\subsection{结果}
+
+WMT 2014 英德：big 模型 BLEU 28.4，比此前最好的集成系统高 2 个点以上；
+英法：41.8。训练成本只有对比系统的一小部分。
+这两个数字在当时的意义是：\textbf{一个没有循环、没有卷积、只有注意力的模型，
+在标准翻译任务上直接超过了所有精心调过的 RNN 系统}。
+
+\subsection{原论文的消融：哪些设计是必需的}
+
+论文附表给了一组很有用的消融（WMT 英德，base 模型 27.3 BLEU）：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{关键部件的消融（数字取自原论文 Table 3）}
+\label{tab:ablation2017}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+\textbf{配置} & \textbf{头数 $h$} & \textbf{$d_k$} & \textbf{BLEU}\\
+\midrule
+base & 8 & 64 & 27.3\\
+单头 & 1 & 512 & 24.9\\
+4 头 & 4 & 128 & 25.5\\
+16 头 & 16 & 32 & 25.8\\
+32 头 & 32 & 16 & 25.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+三个结论：
+
+\begin{enumerate}
+  \item \textbf{多头不是装饰}。退回单头要掉 2.4 分，这个幅度在翻译任务上很大。
+  \item \textbf{头数有甜点}。8 附近最好；继续加头会让每个头的维度 $d_k$ 变小，
+        单个头能表达的东西变少，收益被抵消。
+  \item \textbf{位置编码怎么选差别不大}。论文明确说正弦编码与可学习编码“结果几乎一致”。
+        这提醒一件事：正弦编码的价值不在效果，而在\textbf{不占参数}和\textbf{理论上可外推}——
+        后者在 2017 年没人在意，到 2023 年成了刚需。
+\end{enumerate}
+
+\section{这一章留下的三个隐患}
+
+2017 年的论文是划时代的，但它并不完美。三个问题在随后几年逐个被修补，
+每一次修补都成了后来架构演化的节点。
+
+\begin{enumerate}
+  \item \textbf{Post-LN 的训练不稳定}。warmup 是补丁不是解法。修法是 Pre-LN（2019--2020），
+        这是全书最典型的“一个位置移动带来质变”的例子。
+  \item \textbf{正弦位置编码的表达力有限}。修法是 RoPE（2021），
+        把位置从“加在输入上”改成“旋转在查询和键上”，相对性变成结构性质而非学出来的近似。
+  \item \textbf{注意力的 $O(n^2)$ 成本}。$n=512$ 时没人觉得贵，$n=32768$ 时就是灾难。
+        修法分两条：稀疏化（2019--2020 的一批工作，多数失败），
+        和 IO 优化（FlashAttention，2022，成功了）。
+\end{enumerate}
+
+第三个隐患最终催生了 2025--2026 年的混合架构：当序列长到百万级，
+人们发现不是“怎么把 $O(n^2)$ 算得更快”的问题，而是“根本不该让每一层都做 $O(n^2)$”的问题。
+这条线索会一直延伸到第 6 章。
+
+\section{事后复盘：2017 年该改哪三处}
+
+把九年后的答案摊开，原论文有三处可以立刻改，而且每一处都不需要重新设计模型。
+
+\subsection{第一处：把 LayerNorm 挪到子层前面}
+
+原论文的 Post-LN 需要 4000 步 warmup 才不发散，这不是超参数问题。
+改成 Pre-LN 之后，残差成为恒等通路，warmup 可以缩到几百步甚至取消，
+同一套超参在 24 层、48 层、96 层上都能直接复用。
+这是三处改动里收益最大、代价最小的一处。
+
+\subsection{第二处：把位置编码从加法改成旋转}
+
+正弦编码是“加到词向量上”，模型必须自己学会从混合表示里分离出位置成分。
+RoPE 把这个负担从网络转移到代数：位置信息以旋转的形式作用在 $Q,K$ 上，
+内积天然只依赖相对距离。这处改动在 2017 年就能做，只是当时没人想到。
+
+\subsection{第三处：把 $K,V$ 的组数降下来}
+
+原论文是完整的 MHA，每个头一套 $K,V$。推理时的 KV cache 因此是 $2hd$ 每层每 token。
+GQA 把组数降到 $G$，cache 直接缩小 $h/G$ 倍，而质量几乎不掉。
+这处改动在原论文的训练场景（翻译，短序列）看不出价值，
+但它是后来长上下文能落地的前提。
+
+\begin{keypoint}
+\kp{三处改动的共同点}它们都不改块的拓扑，只改\emph{插槽里装什么}或\emph{接口怎么接}。
+这正是这份文档反复说的那件事：Transformer 的演化空间，几乎全部长在插槽上。
+\end{keypoint}

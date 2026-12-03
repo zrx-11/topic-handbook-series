@@ -1,0 +1,58 @@
+[log] error=0 overfull=0 underfull=0
+[pdf] pages=91 bookmarks=212
+[toc] 章级条目 32 个
+      p 10  第一章  模型与原型：表示、映射与保真度
+      p 13  第二章  建模的第一批选择：尺度、变量、边界与简化
+      p 16  第三章  解析模型与数值模型
+      p 19  第四章  统计模型与推断：参数、似然、贝叶斯
+      p 22  第五章  仿真与数值实验：Monte Carlo、时间步与稳定性
+      p 25  第六章  校准与验证：校准、验证与留出集
+      p 28  第七章  不确定性与敏感性
+      p 31  第八章  模型选择与过拟合：偏差–方差、信息准则、交叉验证
+      p 34  第九章  模型与决策：黑箱、外推与责任边界
+      p 37  附录 A  第二部章节反查表
+      p 39  附录 B  模型概念与口径速查卡
+      p 40  附录 C  二十五道自测
+      p 41  附录 D  术语表
+      p 43  第一章  约 150：托勒密天球——可计算但可错
+      p 46  第二章  1543 / 1687：哥白尼与牛顿——从本轮到万有引力
+      p 49  第三章  19 世纪：傅里叶与麦克斯韦——场与波动模型
+      p 52  第四章  19 世纪末：高尔顿回归与皮尔逊相关
+      p 55  第五章  1940s–1950s：蒙特卡洛与数值仿真
+      p 58  第六章  1960s：系统动力学与大型经济模型
+      p 61  第七章  1970s：气候 GCM——环流模型与圈层耦合
+      p 64  第八章  1980s–1990s：有限元与 CFD
+      p 67  第九章  2000s：机器学习模型
+      p 70  第十章  2012–2016：深度学习与「模型即产品」
+      p 73  第十一章  2020s：基础模型与世界模型
+      p 76  第十二章  2026 截点：模型即服务、可解释性与模型治理
+      p 79  附录 E  论文与事件年表
+      p 81  附录 F  延伸阅读
+      p 82  附录 G  从零实现：六个小实验
+      p 84  附录 H  第二部术语表
+      p 85  附录 I  五道模型练习
+      p 86  附录 J  推导补遗：十五处
+      p 89  附录 K  推导补遗 II：十二处
+[sections] toc 中节号 105 个
+[OK  ] ch01.tex sections=9 
+[OK  ] ch02.tex sections=9 
+[OK  ] ch03.tex sections=9 
+[OK  ] ch04.tex sections=9 
+[OK  ] ch05.tex sections=9 
+[OK  ] ch06.tex sections=9 
+[OK  ] ch07.tex sections=9 
+[OK  ] ch08.tex sections=9 
+[OK  ] ch09.tex sections=9 
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch10.tex sections=8 
+[OK  ] ch11.tex sections=8 
+[OK  ] ch12.tex sections=8 
+==> PASS

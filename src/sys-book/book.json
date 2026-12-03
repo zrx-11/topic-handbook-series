@@ -1,0 +1,25 @@
+{
+  "slug": "sys-book",
+  "title": "系统",
+  "subtitle": "从「整体大于部分之和」，到可解释、可治理的系统",
+  "category": "计算与机器",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "agent-book",
+    "arch-book",
+    "boundary-book",
+    "computer-book",
+    "lang-book",
+    "llm-book",
+    "model-book",
+    "nonlinear-book"
+  ],
+  "metrics": {
+    "pages": 72,
+    "bookmarks": 180,
+    "cjk_chars": 32947
+  },
+  "src_hash": "972738a80a0cbb03f1f89329fa3c09b57ef13e30b5bc58442a3729ce617e92a8"
+}

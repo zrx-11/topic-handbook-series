@@ -1,0 +1,125 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式与定义}\label{tab:cardO}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+地址翻译 & $\mathrm{VA}=(\mathrm{VPN},\text{offset})\to\mathrm{PT}\to\mathrm{PPN}$ \\
+多级页表 & 48 位、4 KB 页、4 级、每级 512 项 \\
+有效访问时间 & $(1-p)t_{\text{hit}}+p\,t_{\text{fault}}$ \\
+上下文切换 & 2--5 $\mu$s（Linux 实测） \\
+Amdahl & $S(n)=1/((1-p)+p/n)$ \\
+Jain 指数 & $(\sum x_i)^2/(n\sum x_i^2)$ \\
+CFS & $\text{vruntime}\mathrel{+}=\Delta t\cdot w_0/w_i$ \\
+RR 响应 & 第 $k$ 个等待 $(k-1)q$ \\
+死锁 & 互斥 + 持有等待 + 不可抢占 + 循环等待 \\
+信号量 & $P$ 减一阻塞，$V$ 加一唤醒 \\
+inode & 12 直接 + 1/2/3 间接 \\
+日志 & begin → journal → commit → data \\
+IOPS & 机械 $\approx110$，NVMe $10^5$--$10^6$ \\
+DMA & 设备写内存，完成后中断 \\
+RCU & 读不加锁，写复制替换 \\
+NUMA & 本地 100 ns，远端 150--200 ns \\
+eBPF & 验证器 + JIT + 挂载点 \\
+namespace & 视图隔离（pid/net/mnt） \\
+cgroup & 资源限额（cpu/mem/io） \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 B\quad 二十五道自测}{附录 B\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 特权级为什么是 OS 的地基？去掉它会怎样？
+  \item 中断与异常的区别；各举两例。
+  \item 进程与线程的三点差别。
+  \item 为什么 fork 用 COW 能变便宜？
+  \item 自旋锁与互斥锁各适合什么临界区？
+  \item 死锁四条件；破坏哪一个最常用？
+  \item 多级页表为什么能省内存？
+  \item TLB 命中与未命中的延迟差多少？
+  \item 日志文件系统的三种模式各牺牲什么？
+  \item Amdahl 定律说明什么？它对多核设计意味着什么？
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 4 KB 页、256 指针/块，三间接最大文件多大？
+  \item 缺页率 $10^{-4}$、缺页 100 $\mu$s、命中 100 ns，平均访问时间？
+  \item 100 进程、时间片 10 ms，最后一个等待多久？
+  \item $p=0.9$、$n=8$，Amdahl 加速比？
+  \item 两线程各加 100 万次，无锁丢失 30\%，最终计数约多少？
+  \item 48 位地址、4 级页表，单进程页表最坏多少页表页？
+  \item 机械盘 5 ms 寻道 + 4 ms 旋转，4 KB 随机读 IOPS？
+  \item 15 个进程、Jain 指数最小是多少？
+  \item CFS：权重 1024 与 512，同一时段各得多少份额？
+  \item 16 核想达到 12 倍，串行比例上限是多少？
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 推导有效访问时间公式，并说明 $p$ 的敏感度。
+  \item 证明 RR 的等待时间上界 $(k-1)q$。
+  \item 推导 Amdahl 定律，并求 $n\to\infty$ 的极限。
+  \item 证明死锁四条件同时成立才可能死锁（必要性）。
+  \item 推导 CFS 的 vruntime 更新，并说明权重的作用。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 C\quad 术语表}{附录 C\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termO}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+特权级 & privilege level & ring 0/3 的权限分层 \\
+系统调用 & system call & 用户态请求内核服务 \\
+中断 & interrupt & 外部事件打断当前流 \\
+异常 & exception & 当前指令出错 \\
+上下文切换 & context switch & 保存/恢复执行现场 \\
+临界区 & critical section & 只能一个线程进的代码 \\
+自旋锁 & spinlock & 循环等待的忙锁 \\
+信号量 & semaphore & 计数器 + 等待队列 \\
+死锁 & deadlock & 四条件同时成立 \\
+页表 & page table & 虚拟页到物理页的映射 \\
+TLB & translation lookaside buffer & 地址翻译缓存 \\
+缺页 & page fault & 页不在内存触发异常 \\
+inode & index node & 文件元数据与块指针 \\
+日志 & journal & 先记日志再写数据 \\
+页缓存 & page cache & 磁盘块的内存副本 \\
+DMA & direct memory access & 设备直接写内存 \\
+调度器 & scheduler & 决定下一个跑谁 \\
+vruntime & virtual runtime & CFS 的公平度量 \\
+Jain 指数 & Jain's index & 公平程度的量化 \\
+RCU & read-copy-update & 读不加锁的同步机制 \\
+NUMA & non-uniform memory access & 内存访问距离不均 \\
+eBPF & extended Berkeley packet filter & 内核内可编程探针 \\
+\end{longtable}}

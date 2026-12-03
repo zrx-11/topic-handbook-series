@@ -1,0 +1,454 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{测度大事年表（公元前 250--2026）}\label{tab:chronO}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+-250 & 阿基米德穷竭法求抛物线弓形面积 & 内外夹逼求积的最早系统样本 \\
+1684 & Leibniz 微分记号发表；Newton 流数稿流传 & 微积分成为反导数算法 \\
+1854 & Riemann 就职讲演论三角级数（1867 刊布） & Riemann 可积性判据成型 \\
+1874 & Cantor 证明实数不可数 & 点集成为独立研究对象 \\
+1883 & Cantor 集构造；一般基数概念 & 自相似零测结构样本 \\
+1887 & Peano《几何演算》给出内外面积 & 一般点集面积口径 \\
+1890 & Peano 填满正方形连续曲线 & 连续映射打破维数直观 \\
+1893 & Jordan《分析教程》有限可加容积 & Jordan 内外测度系统化 \\
+1898 & Borel《函数论讲义》明确可列可加 & 测度公理化第一步 \\
+1902 & Lebesgue《积分、长度与面积》 & 值域分层积分构造 \\
+1905 & Lebesgue 讨论可测集族与可测函数 & 可测性语言整理 \\
+1913 & Radon 抽象积分论文 & 积分脱离实数轴 \\
+1917 & Suslin 发现解析集未必 Borel & 描述集合论起步 \\
+1918 & Hausdorff 覆盖维数与测度定义 & 非整数维数的度量基础 \\
+1930 & Nikodym 给出 RN 一般定理 & 密度函数存在性定理化 \\
+1931 & Birkhoff 逐点遍历定理 & 时间平均收敛到条件期望 \\
+1932 & von Neumann 平均遍历定理 & $L^2$ 口径遍历收敛 \\
+1933 & Haar 构造局部紧群不变测度 & 群上平移不变大小 \\
+1933 & Kolmogorov《概率论基础》 & 概率写成规范测度 \\
+1958 & Kolmogorov 引入测度熵 & 遍历理论获得不变量 \\
+1959 & Sinai 完善熵不变量 & 熵口径可计算化 \\
+1975 & Mandelbrot 提出 fractal 术语 & 分形概念进入公共话语 \\
+1982 & 《The Fractal Geometry of Nature》出版 & 分形几何系统化普及 \\
+2003 & Villani 最优传输综合专著 & 传输理论统一表述 \\
+2010s & Wasserstein 距离进入机器学习 & 分布搬运代价成为学习工具 \\
+2026 & 本书截点 & 集中、传输与生成分布三层并存 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、测度与积分教材（必读）}
+\begin{itemize}
+  \item Folland，《Real Analysis: Modern Techniques and Their
+        Applications》——构造、收敛定理与 $L^p$ 空间的标准讲法；
+  \item Rudin，《Real and Complex Analysis》——抽象测度与积分的紧凑
+        叙述，定理口径清楚。
+\end{itemize}
+
+\noindent\textbf{二、构造与反例（必读）}
+\begin{itemize}
+  \item Lebesgue，《Leçons sur l'intégration》——积分构造的原始
+        表述，对照第 6 章历史口径；
+  \item 俄军经典教材那一类实分析教程中的不可测集与病态函数章节——
+        Vitali、Cantor 反例的标准推导。
+\end{itemize}
+
+\noindent\textbf{三、遍历理论与测度代数（选读）}
+\begin{itemize}
+  \item Halmos，《Measure Theory》——抽象测度与符号测度分解的
+        系统手册；
+  \item Walters，《An Introduction to Ergodic Theory》——保测变换、
+        遍历性与熵的入门教材。
+\end{itemize}
+
+\noindent\textbf{四、分形与几何测度（选读）}
+\begin{itemize}
+  \item Falconer，《Fractal Geometry》——Hausdorff 维数、自相似集
+        与覆盖估计；
+  \item Mandelbrot，《The Fractal Geometry of Nature》——分形概念
+        与现象样本，历史阅读价值高于定理价值。
+\end{itemize}
+
+\noindent\textbf{五、最优传输（选读）}
+\begin{itemize}
+  \item Villani，《Optimal Transport: Old and New》——耦合、对偶与
+        几何性质的综合文献；
+  \item Santambrogio，《Optimal Transport for Applied Mathematics》——
+        面向概率与建模的传输距离口径。
+\end{itemize}
+
+\noindent\textbf{六、动手实验（选读/动手）}
+\begin{itemize}
+  \item 用 NumPy 复现附录 F 六个小实验：Cantor 集测度、Dirichlet
+        函数口径对比、Cantor 函数积分、积分交换反例、一维 $W_1$ 与
+        无理旋转遍历平均。
+\end{itemize}
+
+\noindent\textbf{七、概率对照（选读）}
+\begin{itemize}
+  \item 丛书《概率：一部不确定性演化史》——分布族、期望方差、贝叶斯
+        与统计推断归该书；本书只保留“概率是一种测度”的地基关系。
+\end{itemize}
+
+\chapter{从零实现：六个小实验}
+\markboth{附录 F\quad 从零实现：六个小实验}{附录 F\quad 从零实现：六个小实验}
+
+以下代码在装有 NumPy 的 Python 环境可直接跑，用来“看见”正文里的
+概念。数值口径：均匀随机或确定性构造，结果随种子波动在末位。
+
+\noindent\textbf{1. Cantor 集迭代长度与测度}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+# 第 n 步保留 2^n 段，总长 (2/3)^n；极限 Lebesgue 测度为 0
+for n in range(1, 9):
+    total = (2.0 / 3.0) ** n
+    print(f"n={n} 剩余段数={2**n} 总长={total:.6f}")
+print("极限测度 =", 0.0)
+\end{lstlisting}
+
+\noindent\textbf{2. Dirichlet 函数：Lebesgue 与 Riemann 口径对比}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+# 网格上判断有理点不可行；用口径对照：有理点集可数 -> Lebesgue 测度 0
+# Lebesgue 积分 = 1*0 + 0*1 = 0
+# Riemann 口径：每个小区间上振幅为 1，上和=1，下和=0，不可积
+grid = np.linspace(0, 1, 1001)
+# 有理点无法在浮点网格上枚举；此处只打印两套口径结论
+print("Lebesgue 积分 = 0 (有理点集测度为 0)")
+print("Riemann: 上和 = 1, 下和 = 0, 不可积")
+\end{lstlisting}
+
+\noindent\textbf{3. Cantor 函数（阶梯函数）积分数值}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+
+def cantor_function(x, depth=12):
+    # 按三进制展开逐位计算 Cantor 函数值
+    y, power = 0.0, 1.0
+    for _ in range(depth):
+        x *= 3
+        digit = int(x)
+        x -= digit
+        power /= 2
+        if digit == 0:
+            y += 0
+        elif digit == 1:
+            y += power
+            break
+        else:
+            y += power
+    return y
+
+xs = np.linspace(0, 1, 20001)
+ys = np.array([cantor_function(x) for x in xs])
+integral = np.trapz(ys, xs)
+print("Cantor 函数积分数值 =", round(integral, 4), " 解析值 = 0.5")
+\end{lstlisting}
+
+\noindent\textbf{4. 积分交换反例：$f_n=n\mathbf 1_{(0,1/n)}$}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+# 逐点趋于 0，但每个积分 = n * (1/n) = 1
+for n in (10, 100, 1000):
+    integral = n * (1.0 / n)
+    print(f"n={n} 积分={integral:.1f}, 极限函数积分=0")
+print("无单调方向、无第三方可积控制函数，DCT 不适用")
+\end{lstlisting}
+
+\noindent\textbf{5. 一维 $W_1$ 距离：排序配对估算}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+rng = np.random.default_rng(0)
+X = rng.normal(0.0, 1.0, 500)
+Y = rng.normal(1.0, 1.0, 500)
+# 一维最优耦合按排序配对
+w1 = np.mean(np.abs(np.sort(X) - np.sort(Y)))
+print("一维 W1 估计 =", round(w1, 4), " 平移差口径约 1.0")
+\end{lstlisting}
+
+\noindent\textbf{6. 无理旋转的遍历平均}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+rng = np.random.default_rng(1)
+alpha = np.sqrt(2) / 2
+x = rng.uniform()
+vals = []
+for n in range(1, 20001):
+    x = (x + alpha) % 1.0
+    vals.append(x)
+    if n in (100, 1000, 20000):
+        print(f"n={n} 时间平均={np.mean(vals):.4f} 理论均值=0.5")
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termO2}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+外测度 & outer measure & 外包覆盖大小和的下确界 \\
+Borel 集 & Borel set & 开区间生成的 $\sigma$-代数元素 \\
+可测函数 & measurable function & Borel 原像落在可测族内的映射 \\
+简单函数 & simple function & 取有限个可测集指示值的函数 \\
+控制函数 & dominating function & 逐点控制函数列且自身可积的函数 \\
+乘积测度 & product measure & 乘积空间上边长测度相乘的测度 \\
+符号测度 & signed measure & 可取负值的可列可加集合赋值 \\
+全变差 & total variation & 符号测度正负部之和 \\
+绝对连续 & absolute continuity & 零测集口径被另一测度继承 \\
+RN 导数 & Radon--Nikodym derivative & 两测度之间的密度函数 \\
+测度代数 & measure algebra & 模掉零测集后的可测集代数 \\
+保测变换 & measure-preserving map & 逆像保持测度的空间变换 \\
+遍历性 & ergodicity & 不变集只有零测或满测 \\
+混合性 & mixing & 相关性随迭代趋于独立乘积 \\
+Hausdorff 维数 & Hausdorff dimension & Hausdorff 测度临界指数 \\
+最优传输 & optimal transport & 最小化耦合搬运代价的方案 \\
+Wasserstein 距离 & Wasserstein distance & 耦合搬运代价的 $p$ 阶度量 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 证明 $\sigma$-代数对可数交封闭。
+        \textbf{提示}：用 De Morgan 律，$(\bigcap_n A_n)^c=\bigcup_n A_n^c$。
+        \textbf{要点}：补与可数并封闭推出可数交封闭。
+  \item 写出指示函数积分等于集合测度，并说明它是简单函数积分的特例。
+        \textbf{提示}：$\mathbf 1_A$ 取值 $1,0$，对应集合 $A$ 与 $A^c$。
+        \textbf{要点}：$\int\mathbf 1_A\,d\mu=\mu(A)$。
+  \item 验证 Fubini 换序前提：$f$ 可积指 $\int|f|\,d(\mu_1\otimes\mu_2)<\infty$。
+        \textbf{提示}：对照 Tonelli 只要求 $f\ge0$，不带符号抵消问题。
+        \textbf{要点}：带符号函数先过绝对值可积这一关。
+  \item 由 Jordan 分解写出全变差 $|\nu|=\nu^++\nu^-$，并说明净值与
+        全变差的差别。
+        \textbf{提示}：$\nu=\nu^+-\nu^-$，变化总量不抵消。
+        \textbf{要点}：净值相减，全变差相加。
+  \item 推导一维 $W_1$ 的排序配对口径：同分布样本按序配对使平均距离最小。
+        \textbf{提示}：交换论证，交叉配对可被排序配对缩短。
+        \textbf{要点}：一维最优耦合等价于分位数配对。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 区间长度与端点无关}\\
+\textbf{要证什么}：$[a,b]$、$(a,b)$、$[a,b)$ 长度同为 $b-a$。\\
+\textbf{怎么证}：单点长度为零，端点不贡献长度，区间差一个零长点。\\
+\textbf{数值核对}：$[0,1]$ 与 $(0,1)$ 长度均为 $1$。\\
+\textbf{用在正文哪节}：1.1 区间长度与矩形面积。\\
+\textbf{常见错解}：把开区间长度当成 $b-a$ 减去端点宽度。
+
+\noindent\textbf{2. 代数对有限交封闭}\\
+\textbf{要证什么}：$A,B\in\mathcal A\Rightarrow A\cap B\in\mathcal A$。\\
+\textbf{怎么证}：$A\cap B=(A^c\cup B^c)^c$，补与有限并封闭。\\
+\textbf{数值核对}：$A=[0,1]$、$B=[0.5,2]$，交 $[0.5,1]$ 在族内。\\
+\textbf{用在正文哪节}：2.1 集合族：代数与补、并。\\
+\textbf{常见错解}：以为交封闭需要单独公理。
+
+\noindent\textbf{3. $\sigma$-代数对可数交封闭}\\
+\textbf{{要证什么}}：$A_n\in\mathcal F\Rightarrow\bigcap_n A_n\in\mathcal F$。\\
+\textbf{怎么证}：De Morgan 律化为可数并的补。\\
+\textbf{数值核对}：$\{a\}=\bigcap_n(a-1/n,a+1/n)$ 为 Borel 集。\\
+\textbf{用在正文哪节}：2.2 $\sigma$-代数：可数并封闭。\\
+\textbf{常见错解}：只封闭到有限交，忽略可数交。
+
+\noindent\textbf{4. 简单函数积分与表示无关}\\
+\textbf{要证什么}：同一简单函数两种分块表示给出同一积分。\\
+\textbf{怎么证}：细分到公共原子，各原子上取值唯一，加权和合并。\\
+\textbf{数值核对}：$s=2\mathbf 1_A$ 与 $s=\mathbf 1_A+\mathbf 1_A$ 积分相同。\\
+\textbf{用在正文哪节}：3.2 简单函数与简单函数积分。\\
+\textbf{常见错解}：按不同表示算出不同积分值。
+
+\noindent\textbf{5. 非负函数积分的上确界定义}\\
+\textbf{要证什么}：$\int f\,d\mu=\sup\{\int s\,d\mu:0\le s\le f\}$ 良定义。\\
+\textbf{怎么证}：简单函数族上确界存在（广义实数），细分不降低上确界。\\
+\textbf{数值核对}：$f=1$ 在 $\mu(\Omega)=1$ 上积分为 $1$。\\
+\textbf{用在正文哪节}：3.3 一般函数的 Lebesgue 积分。\\
+\textbf{常见错解}：把上确界写成最大简单函数积分。
+
+\noindent\textbf{6. MCT 的单调方向}\\
+\textbf{要证什么}：$0\le f_n\uparrow f\Rightarrow\int f_n\,d\mu\uparrow\int f\,d\mu$。\\
+\textbf{怎么证}：简单函数逼近配合单调列上确界交换。\\
+\textbf{数值核对}：$f_n=\mathbf 1_{[0,1-1/n]}$ 积分趋于 $1$。\\
+\textbf{用在正文哪节}：4.2 单调收敛定理。\\
+\textbf{常见错解}：去掉非负或单调方向仍套 MCT。
+
+\noindent\textbf{7. Fatou 引理的不等式方向}\\
+\textbf{要证什么}：$\int\liminf f_n\,d\mu\le\liminf\int f_n\,d\mu$。\\
+\textbf{怎么证}：对每个 $k$ 取下确界函数，再用 MCT。\\
+\textbf{数值核对}：$f_n=n\mathbf 1_{(0,1/n)}$，左端 $0$，右端 $1$。\\
+\textbf{用在正文哪节}：4.3 Fatou 引理与控制收敛定理。\\
+\textbf{常见错解}：把不等式写成反向或等式。
+
+\noindent\textbf{8. DCT 控制函数必须可积}\\
+\textbf{要证什么}：$|f_n|\le g$ 且 $g$ 可积是换序前提。\\
+\textbf{怎么证}：$|f_n-f|\le2g$，按控制函数截尾后用收敛口径。\\
+\textbf{数值核对}：$\mathbb R$ 上 $g\equiv1$ 不可积，DCT 不适用。\\
+\textbf{用在正文哪节}：4.3 Fatou 引理与控制收敛定理。\\
+\textbf{常见错解}：只要求一致有界，忘记 $g$ 可积。
+
+\noindent\textbf{9. a.e. 相等不改变可测性}\\
+\textbf{要证什么}：$f=g$ a.e.，$g$ 可测则 $f$ 可测（完备空间）。\\
+\textbf{怎么证}：差异集为零测集，完备化后其子集可测。\\
+\textbf{数值核对}：Dirichlet 函数 a.e. 等于零函数。\\
+\textbf{用在正文哪节}：5.2 零测集与几乎处处。\\
+\textbf{常见错解}：不完备空间上直接声称零测子集可测。
+
+\noindent\textbf{10. 乘积矩形测度相乘}\\
+\textbf{要证什么}：$(\mu_1\otimes\mu_2)(A_1\times A_2)=\mu_1(A_1)\mu_2(A_2)$。\\
+\textbf{怎么证}：矩形上定义后经 Carathéodory 扩张唯一。\\
+\textbf{数值核对}：$[0,2]\times[0,3]$ 乘积测度 $6$。\\
+\textbf{用在正文哪节}：6.2 乘积测度。\\
+\textbf{常见错解}：对一般可测集也套边长乘积。
+
+\noindent\textbf{11. Tonelli 不需要可积前提}\\
+\textbf{{要证什么}}：$f\ge0$ 时累次积分可换序，允许值 $+\infty$。\\
+\textbf{怎么证}：非负无正负抵消，单调列逼近后换序。\\
+\textbf{数值核对}：$f(x,y)=e^{-(x+y)}$ 在第一象限累次积分均为 $1$。\\
+\textbf{用在正文哪节}：6.3 Fubini 定理与 Tonelli 引理。\\
+\textbf{常见错解}：对非负函数也先要求绝对值可积。
+
+\noindent\textbf{12. Hahn 分解切空间}\\
+\textbf{要证什么}：存在 $\Omega=P\sqcup N$，$P$ 正集、$N$ 负集。\\
+\textbf{怎么证}：取负测度下确界对应集合，逐次剥离负部。\\
+\textbf{数值核对}：带号密度左右分段，$P,N$ 各居一侧。\\
+\textbf{用在正文哪节}：7.2 Hahn 分解。\\
+\textbf{常见错解}：把 Hahn 分解当成测度拆分。
+
+\noindent\textbf{13. Jordan 正负部唯一}\\
+\textbf{要证什么}：$\nu=\nu^+-\nu^-$ 的正负部与 Hahn 选取无关。\\
+\textbf{怎么证}：正负部由 $\nu$ 在正侧、负侧取值决定，公共零测集可搬动。\\
+\textbf{数值核对}：净值 $0.2$、全变差 $1.0$ 不随分解写法变。\\
+\textbf{用在正文哪节}：7.3 Jordan 分解与全变差。\\
+\textbf{常见错解}：以为正负部随 Hahn 分解不唯一而改变。
+
+\noindent\textbf{14. 绝对连续的零测口径}\\
+\textbf{要证什么}：$\nu\ll\mu\Longleftrightarrow\mu(A)=0\Rightarrow\nu(A)=0$。\\
+\textbf{怎么证}：定义直接陈述；与函数连续无关。\\
+\textbf{数值核对}：密度 $p$ 存在时零 $\mu$-测集必零 $\nu$-测。\\
+\textbf{用在正文哪节}：8.1 测度的绝对连续。\\
+\textbf{常见错解}：读成 $\nu$ 整体小于 $\mu$。
+
+\noindent\textbf{15. RN 导数 a.e. 唯一}\\
+\textbf{要证什么}：两个密度 $f,g$ 满足 $\nu(A)=\int_A f=\int_A g$ 则 $f=g$ a.e.。\\
+\textbf{怎么证}：$\{f>g\}$ 上积分差为零，推出该集零测。\\
+\textbf{数值核对}：密度在零测集上改值不影响任何 $\nu(A)$。\\
+\textbf{用在正文哪节}：8.2 Radon--Nikodym 定理。\\
+\textbf{常见错解}：要求导数逐点处处相等。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. Jordan 内外测度夹逼}\\
+\textbf{要证什么}：$m_*(E)\le m^*(E)$。\\
+\textbf{怎么证}：任一内填和不超过任一外包和，上确界不超过下确界。\\
+\textbf{数值核对}：区间 $[0,1]$ 内外测度均为 $1$。\\
+\textbf{用在正文哪节}：1.2 Jordan 内测度与外测度。\\
+\textbf{常见错解}：把上下确界顺序写反。
+
+\noindent\textbf{2. 有理点集 Jordan 不可测}\\
+\textbf{要证什么}：$m_*(\mathbb Q\cap[0,1])=0$，$m^*=1$。\\
+\textbf{怎么证}：无内点故内填退化；稠密故有限外包必盖满区间。\\
+\textbf{数值核对}：内外测度 $0$ 与 $1$ 不相等。\\
+\textbf{用在正文哪节}：1.4 算例：有理数集的 Jordan 口径。\\
+\textbf{常见错解}：用可数可加直接判 Jordan 测度为零。
+
+\noindent\textbf{3. 单点与可数集零测}\\
+\textbf{要证什么}：单点长度零；可数个零测集并仍零测（Lebesgue 口径）。\\
+\textbf{怎么证}：可列可加，$\sum0=0$。\\
+\textbf{数值核对}：$\mathbb Q\cap[0,1]$ 测度 $0$。\\
+\textbf{用在正文哪节}：5.2 零测集与几乎处处。\\
+\textbf{常见错解}：把可数与零测画等号（Cantor 集反例）。
+
+\noindent\textbf{4. 可测函数原像条件}\\
+\textbf{要证什么}：$f$ 可测当且仅当 $f^{-1}(B)\in\mathcal F$ 对所有 Borel 集。\\
+\textbf{怎么证}：由区间原像封闭推到生成 $\sigma$-代数。\\
+\textbf{数值核对}：连续函数在 Borel 空间自动可测。\\
+\textbf{用在正文哪节}：5.1 可测函数。\\
+\textbf{常见错解}：要求函数连续才算可测。
+
+\noindent\textbf{5. $L^p$ 等价类口径}\\
+\textbf{要证什么}：$L^p$ 中元素是 a.e. 相等函数的等价类。\\
+\textbf{怎么证}：范数在零测集改动下不变，商去等价关系。\\
+\textbf{数值核对}：$f$ 与改了零测点的代表元属同一类。\\
+\textbf{用在正文哪节}：5.3 等价类与 $L^p$ 雏形。\\
+\textbf{常见错解}：把 $L^p$ 当成逐点函数的集合。
+
+\noindent\textbf{6. 换序反例的符号}\\
+\textbf{要证什么}：$f=(x^2-y^2)/(x^2+y^2)^2$ 两累次积分符号相反。\\
+\textbf{怎么证}：分别凑偏导数积分，$|f|$ 不可积。\\
+\textbf{数值核对}：两序结果为 $-\pi/4$ 与 $\pi/4$。\\
+\textbf{用在正文哪节}：6.5 深入：换序失败的反例。\\
+\textbf{常见错解}：忽略 $|f|$ 不可积仍套 Fubini。
+
+\noindent\textbf{7. 全变差是变化总量}\\
+\textbf{要证什么}：$|\nu|(\Omega)=\nu^+(\Omega)+\nu^-(\Omega)$。\\
+\textbf{怎么证}：正负集不交，变化量不抵消地相加。\\
+\textbf{数值核对}：$0.7+0.3=1.0$，净值 $0.4$。\\
+\textbf{用在正文哪节}：7.3 Jordan 分解与全变差。\\
+\textbf{常见错解}：把全变差当成净值绝对值。
+
+\noindent\textbf{8. 非 $\sigma$-有限下 RN 可能失效}\\
+\textbf{要证什么}：去掉 $\sigma$-有限前提，绝对连续测度未必有密度。\\
+\textbf{怎么证}：$[0,1]$ 配计数测度与 Lebesgue 测度，积分是求和无法表连续质量。\\
+\textbf{数值核对}：该例 $\nu\ll\mu$ 平凡成立但无 RN 导数。\\
+\textbf{用在正文哪节}：8.5 深入：$\sigma$-有限条件的边界。\\
+\textbf{常见错解}：把 RN 定理说成无前提一般成立。
+
+\noindent\textbf{9. Vitali 集依赖选择公理}\\
+\textbf{要证什么}：从每个平移等价类选代表元需要 AC。\\
+\textbf{怎么证}：等价类族不可数，代表元选取无构造规则。\\
+\textbf{数值核对}：$V+q$ 可数副本覆盖区间子集。\\
+\textbf{用在正文哪节}：9.1 Vitali 不可测集。\\
+\textbf{常见错解}：把不可测集说成 ZF 下必然存在。
+
+\noindent\textbf{10. Cantor 集不可数且零测}\\
+\textbf{要证什么}：$|C|=|\mathbb R|$ 而 $m(C)=0$。\\
+\textbf{怎么证}：三进制 0/2 小数对应实数；总长 $(2/3)^n\to0$。\\
+\textbf{数值核对}：第 $n$ 步总长 $(2/3)^n$，极限 $0$。\\
+\textbf{用在正文哪节}：9.2 不可数零测集与零测厚集。\\
+\textbf{常见错解}：由零测推出元素很少（可数）。
+
+\noindent\textbf{11. 自相似维数公式}\\
+\textbf{要证什么}：$N$ 份倍率 $r$ 复制满足 $Nr^d=1$，$d=\log N/\log(1/r)$。\\
+\textbf{怎么证}：$d$ 维覆盖尺度下 $N(r)^d=1$，取对数解出。\\
+\textbf{数值核对}：Cantor 集 $d=\log2/\log3\approx0.631$。\\
+\textbf{用在正文哪节}：11.2 分形维数与自相似集。\\
+\textbf{常见错解}：把公式套到非自相似集上不求证。
+
+\noindent\textbf{12. $W_1$ 对偶口径}\\
+\textbf{要证什么}：$W_1(\mu,\nu)=\sup_{\mathrm{Lip}(f)\le1}(\int f\,d\mu-\int f\,d\nu)$。\\
+\textbf{怎么证}：Kantorovich--Rubinstein 对偶，耦合最小化转成 Lipschitz 检验函数上确界。\\
+\textbf{数值核对}：两点 $\{0\}$、$\{1\}$ 之间 $W_1=1$。\\
+\textbf{用在正文哪节}：12.2 Wasserstein 距离与最优传输。\\
+\textbf{常见错解}：把 $W_1$ 当成总变差 sup 集合差。

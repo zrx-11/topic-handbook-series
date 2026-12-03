@@ -1,0 +1,80 @@
+\chapter{1995--2006：数据、算力与游戏}
+\markboth{第 7 章\quad 1995--2006：数据、算力与游戏}{第 7 章\quad 1995--2006：数据、算力与游戏}
+
+这一段的主线是“规模开始起作用”：互联网给数据，GPU 给算力，
+专用系统在棋盘上赢了人类。但“通用”仍然没来。
+
+\section{Deep Blue 1997}
+
+IBM 专用机：约 480 个专用芯片，每秒评估 2 亿个局面，6 局 3.5:2.5 胜 Kasparov。
+
+\begin{equation}
+\text{评估} = \text{子力} + \text{位置} + \text{王安全} + \cdots;\quad
+\text{搜索深度约 6--20 层（含延伸）}.
+\end{equation}
+
+\textbf{它靠的是“算得快 + 手工评估”，不是“学习”}。
+Kasparov 赛后说“它有时像人”——那是评估函数写得像人。
+
+\section{统计 NLP}
+
+IBM 的翻译模型（Model 1--4，1993）把“翻译”写成“对齐概率”；
+
+\begin{equation}
+p(f\mid e)=\sum_a p(f,a\mid e),\qquad p(f,a\mid e)\propto\prod_j t(f_j\mid e_{a_j}).
+\end{equation}
+
+2002 年 BLEU 把“翻译质量”变成可比的数字。\textbf{“评测标准化”推动了整个领域}。
+
+\section{集成学习}
+
+Random Forest 2001（Breiman）：多棵树投票，方差降。
+
+\begin{equation}
+\text{误差} \le \frac{\bar\rho(1-s^2)}{s^2}\quad(\rho\ \text{树间相关，}s\ \text{单树强度}).
+\end{equation}
+
+GBDT 用残差拟合，成为表格数据的默认方法。\textbf{“弱模型 + 集成”在结构化数据上一直赢到现在}。
+
+\section{互联网与数据}
+
+\begin{itemize}
+  \item 网页规模从 1995 年的千万级到 2005 年的百亿级；
+  \item 标注众包（AMT）让“人工标签”可规模化；
+  \item ImageNet（2009）把“图像分类”变成有标准答案的任务。
+\end{itemize}
+
+\textbf{数据从“稀缺”变成“过剩”}——这是下一章深度学习的燃料。
+
+\section{算例：Deep Blue 的搜索账}
+
+$b=35$、深度 6：$35^6\approx1.8\times10^9$ 个叶子。每秒 2 亿局面，约 9 秒/步。
+实战一步 3 分钟，够搜更深。\textbf{“专用硬件 + 剪枝”把不可能变成“刚好够”}。
+
+\section{深入：Deep Blue 赢了，为什么不算“AI 突破”}
+
+三条批评：
+\begin{enumerate}
+  \item \textbf{专用}：换一个游戏就重写，没有迁移；
+  \item \textbf{手工}：评估函数是人写的，不是学的；
+  \item \textbf{不可解释}：赢了，但“为什么这步好”仍是搜索输出。
+\end{enumerate}
+
+\textbf{它证明“算力 + 领域知识能赢人类”，没有证明“机器会思考”}。
+这个区分，在 2016 年 AlphaGo 之后又吵了一遍。
+
+\begin{keypoint}
+\kp{1995--2006 的三条线}专用系统赢游戏、统计方法赢工程、数据规模赢未来。
+三条线的交点，是 2012 年的深度学习。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Deep Blue 的规格}。每秒约 2 亿局面，6 局比分 3.5:2.5，
+第二局 Kasparov 认输后要求重赛被拒。\textbf{“人机大战”的叙事从这一局开始}。
+
+\noindent\textbf{二、IBM 翻译模型}。1993 年 Brown 等的 Model 1--4，用 EM 学对齐。
+\textbf{它是“统计 NLP”的第一块基石}。
+
+\noindent\textbf{三、ImageNet 的规模}。2009 年 CVPR 论文，120 万张图、1000 类，
+靠众包标注。\textbf{它把“图像分类”变成有标准答案的竞赛}。
+

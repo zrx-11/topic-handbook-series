@@ -1,0 +1,111 @@
+\chapter{1985--1989：摊还的数据结构}
+\markboth{第 6 章\quad 1985--1989：摊还的数据结构}{第 6 章\quad 1985--1989：摊还的数据结构}
+
+1980 年代后期，数据结构从“最坏界”转向“摊还界”：单次可以很贵，一串操作平均很便宜。
+splay 树与斐波那契堆是两个标志。
+
+\section{splay：不用平衡因子的平衡树}
+
+每次访问把节点转到根，用 zig--zig/zig-zag 旋转。单次最坏 $O(n)$，但摊还
+
+\begin{equation}
+O(\log n).
+\end{equation}
+
+它的价值不在单点查询，在\textbf{局部性}：刚访问过的元素再访问很快，符合缓存与工作集。
+这是“自适应”数据结构的原型。
+
+\section{斐波那契堆：把 decrease-key 变成 $O(1)$}
+
+二叉堆的 decrease-key 是 $O(\log n)$，Dijkstra 因此 $O(E\log V)$。
+斐波那契堆用惰性合并：
+
+\begin{equation}
+\text{insert}=O(1),\quad \text{decrease-key}=O(1)\ \text{摊还},\quad \text{extract-min}=O(\log n)\ \text{摊还}.
+\end{equation}
+
+Dijkstra 变成 $O(E+V\log V)$。理论上是改进，实测常数太大，工程上仍用二叉堆或配对堆——
+这是“渐进改进不等于实测改进”的又一个例子。
+
+\section{并查集的最终界}
+
+Tarjan（1975）证明路径压缩 + 按秩合并的摊还代价是 $O(\alpha(n))$，且这个界是紧的。
+此后再没有改进空间：并查集问题在 1975 年就关闭了。
+
+\section{1980 年代的遗产}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三个“摊还”结构}
+\label{tab:amortized-ds}
+\begin{tabular}{@{}p{3.0cm}p{3.4cm}p{3.8cm}p{3.8cm}@{}}
+\toprule
+\theadrow
+结构 & 单次最坏 & 摊还 & 典型用途 \\
+\midrule
+splay & $O(n)$ & $O(\log n)$ & 缓存、并查集替代 \\
+斐波那契堆 & $O(n)$ & $O(1)$ 减键 & 理论最短路 \\
+并查集 & $O(n)$ & $O(\alpha(n))$ & Kruskal、连通性 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keypoint}
+\kp{摊还的读法}“摊还 $O(1)$”不保证每一次都快，只保证\textbf{一长串操作的总代价}线性。
+实时系统不能只看摊还，要看单次最坏——这是 1980 年代之后工程界学会的分寸。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：顺序访问 1..7 的摊还}
+
+把 1 到 7 依次插入空的 splay 树并访问：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{顺序插入 1--7 的旋转次数}
+\label{tab:splay-seq}
+\begin{tabular}{@{}p{2.4cm}p{3.6cm}p{3.6cm}@{}}
+\toprule
+\theadrow
+插入 & 单次旋转 & 累计 \\
+\midrule
+1 & 0 & 0 \\
+2 & 1 & 1 \\
+3 & 2 & 3 \\
+4 & 2 & 5 \\
+5 & 2 & 7 \\
+6 & 2 & 9 \\
+7 & 2 & 11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+总 11 次旋转，平均 1.57；最坏单次 2（3 到 7 都是 zig--zig，各 2 次旋转）。对照 AVL 的严格平衡，splay 的“树形”看起来很差（一条链），
+但\textbf{摊还}是 $O(\log n)$：刚访问的元素在根附近，重复访问几乎免费。
+这就是“自适应”的含义：不为最坏形状付代价，为访问模式付代价。
+
+
+\needspace{15\baselineskip}
+\section{深入：斐波那契堆为什么工程不用}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三种优先队列的实测倾向}
+\label{tab:pq-real}
+\begin{tabular}{@{}p{3.4cm}p{4.0cm}p{4.4cm}@{}}
+\toprule
+\theadrow
+结构 & 减键 & 实测 \\
+\midrule
+二叉堆 & $O(\log n)$ & 最常用，缓存友好 \\
+配对堆 & $O(1)$ 摊还 & 部分图库默认 \\
+斐波那契堆 & $O(1)$ 摊还 & 指针多、常数大 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+斐波那契堆每个节点要存父、子、左右兄弟、度数、标记，指针开销是二叉堆的 4--5 倍；
+指针追逐破坏缓存。$n=10^6$ 时二叉堆的 $E\log V$ 反而更快。
+\textbf{渐进改进要赢，必须常数不退化太多}——这是“理论最优不等于工程最优”的标准案例。
+

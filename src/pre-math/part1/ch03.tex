@@ -1,0 +1,84 @@
+\chapter{极限与连续：\texorpdfstring{$\epsilon$-$\delta$}{ε-δ} 之后}
+\markboth{第 3 章\quad 极限与连续：$\epsilon$-$\delta$ 之后}{第 3 章\quad 极限与连续：$\epsilon$-$\delta$ 之后}
+
+微积分发明后的两百年，“无限接近”一直是个含糊的说法。柯西与魏尔斯特拉斯把它写成
+$\epsilon$-$\delta$，分析才从“物理直觉”变成“可检查的证明”。这一章讲这套语言怎么用。
+
+\section{极限与连续}
+
+\begin{equation}
+\lim_{x\to a}f(x)=L\iff\forall\epsilon>0\ \exists\delta>0:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|<\epsilon .
+\end{equation}
+
+连续 = 极限等于函数值。两个等价说法：$\epsilon$-$\delta$ 与“开集的原像开”（拓扑定义）。
+后者在一般空间里更通用，前者在 $\R$ 上更好算。
+
+\section{完备性与紧性}
+
+\begin{itemize}
+  \item \textbf{完备}：每个 Cauchy 序列收敛。$\R$ 完备，$\Q$ 不完备。
+  \item \textbf{紧}：每个开覆盖有有限子覆盖。$\R$ 中“有界闭”等价于紧（Heine--Borel）。
+\end{itemize}
+
+两条定理支撑整个分析：
+
+\begin{equation}
+\text{Bolzano--Weierstrass：有界序列必有收敛子列；}\qquad
+\text{连续函数在紧集上取到最值}.
+\end{equation}
+
+第二条是“最大最小值定理”，它的证明只用紧性——这也是为什么“开区间上的连续函数可能无最值”。
+
+\section{一致连续}
+
+连续是“每点各自有 $\delta$”，一致连续是“全区间共用一个 $\delta$”：
+
+\begin{equation}
+\forall\epsilon>0\ \exists\delta>0\ \forall x,y:\ |x-y|<\delta\Rightarrow|f(x)-f(y)|<\epsilon .
+\end{equation}
+
+$f(x)=x^2$ 在 $[0,1]$ 上一致连续（$\delta=\epsilon/2$ 够用），在 $\R$ 上不一致连续
+（$x$ 与 $x+\delta$ 的差可以任意大）。\textbf{紧集上的连续必一致连续}——Heine 定理。
+
+\section{微积分基本定理}
+
+\begin{equation}
+\frac{d}{dx}\int_a^x f(t)\,dt=f(x),\qquad
+\int_a^b f'(x)\,dx=f(b)-f(a).
+\end{equation}
+
+前者把“面积函数”的导数还原成被积函数，后者把“求导的逆”还原成面积。
+两条合起来，微分与积分互为逆运算——\textbf{这是微积分能成为一门学科的核心事实}。
+
+\section{算例：证明 $x^2$ 在 $[0,1]$ 一致连续}
+
+给定 $\epsilon>0$，取 $\delta=\epsilon/2$。对任意 $x,y\in[0,1]$，$|x+y|\le2$：
+
+\begin{equation}
+|x^2-y^2|=|x-y|\,|x+y|\le2|x-y|<2\delta=\epsilon .
+\end{equation}
+
+$\square$
+
+\textbf{关键}是“$|x+y|$ 有界”，这用了区间有界。换到 $\R$，$|x+y|$ 无界，同一个 $\delta$ 不成立。
+一致连续与否，取决于定义域，不取决于函数式。
+
+\begin{keypoint}
+\kp{$\epsilon$-$\delta$ 的用法}先写“给定 $\epsilon$”，再构造 $\delta$，最后验算。
+三步的顺序不能反：先有 $\epsilon$ 才有 $\delta$，反过来就是“一致连续”的定义了。
+\end{keypoint}
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 用 $\epsilon$-$\delta$ 证明 $f(x)=1/x$ 在 $(0,1)$ 上连续。
+        提示：给定 $a\in(0,1)$，取 $\delta=\min(a/2,a^2\epsilon/2)$。
+  \item 证明 $f(x)=x$ 在 $\R$ 上一致连续。
+        提示：$\delta=\epsilon$ 即可。
+  \item 举一个有界但不收敛的数列。
+        提示：$0,1,0,1,\ldots$；有界只保证有收敛子列。
+  \item 证明 $[0,1]$ 是紧集（用 Heine--Borel）。
+        提示：有界闭；或直接用有限覆盖论证。
+  \item 举一个“可导但导数不连续”的函数。
+        提示：$f(x)=x^2\sin(1/x)$（$x\ne0$），$f(0)=0$。
+\end{enumerate}
+

@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与约束}\label{tab:cardO}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+存在量化 & $\exists x\,P(x)$：存在至少一个满足 $P$ 的个体 \\
+全称量化 & $\forall x\,(C(x)\to D(x))$：凡 $C$ 皆 $D$ \\
+概念断言 & $C(a)$：个体 $a$ 属于概念 $C$ \\
+角色断言 & $R(a,b)$：$a$ 与 $b$ 有角色 $R$ \\
+子类公理 & $C\sqsubseteq D$：$C$ 的实例皆属 $D$ \\
+概念合取 & $C\sqcap D$：同时属于 $C$ 与 $D$ \\
+概念析取 & $C\sqcup D$：属于 $C$ 或 $D$ \\
+存在约束 & $\exists R.C$：经 $R$ 连到某 $C$ 个体 \\
+全称约束 & $\forall R.C$：经 $R$ 所连个体皆属 $C$ \\
+部分关系 & $x\le y$：$x$ 是 $y$ 的部分，传递偏序 \\
+重叠 & $x\circ y\iff\exists z\,(z\le x\land z\le y)$ \\
+数目同一 & $a=b$：数目上为同一对象，区别于性质相似 \\
+必然算子 & $\Box P$：所有可达世界 $P$ 为真 \\
+可能算子 & $\Diamond P\equiv\neg\Box\neg P$ \\
+模型解释 & $C^\mathcal I\subseteq\Delta^\mathcal I$，$R^\mathcal I\subseteq\Delta^\mathcal I\times\Delta^\mathcal I$ \\
+推论关系 & $\Sigma\models\varphi$：满足 $\Sigma$ 的模型皆满足 $\varphi$ \\
+可满足性 & 存在模型使概念/公理集非空成立 \\
+本体四构件 & $\langle\mathcal C,\mathcal R,\mathcal I,\mathcal A\rangle$：类、角色、个体、公理 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 量词式的“有”与谓述式的“是”各承担什么？
+        \textbf{要点}：量词约束变元说至少一例；谓词给出性质或关系。
+  \item 殊相与共相的判准是什么？
+        \textbf{要点}：殊相个别定位不可复现；共相可被多例分享。
+  \item 实在论与唯名论在共相地位上的核心分歧？
+        \textbf{要点}：共相是否在心外为实在。
+  \item 数目同一与性质相似为何不能混同？
+        \textbf{要点}：同一为一不为二；相似可为两个对象共有外观。
+  \item 持续论与阶段论如何解释跨时间持存？
+        \textbf{要点}：前者基底贯穿变化，后者由时间切片构成整体。
+  \item 成员关系与部分关系性质有何不同？
+        \textbf{要点}：$\in$ 不传递，$\le$ 传递。
+  \item 实例化与子类关系各连接哪两类对象？
+        \textbf{要点}：个体--类；类--类。
+  \item 本质属性与偶有属性的分界？
+        \textbf{要点}：失去本质即毁同一；偶有可变而不毁同一。
+  \item 涵义、指称、外延、内涵四层各指什么？
+        \textbf{要点}：表达方式、所指对象、适用集合、定外延条件。
+  \item 描述逻辑三类构件是什么？
+        \textbf{要点}：个体、概念、角色。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 把“有学生通过了考试”写成 FOL 式。
+        \textbf{要点}：$\exists x\,(\mathrm{Student}(x)\land\mathrm{Pass}(x))$。
+  \item 写出“所有鸟都是动物”的全称式。
+        \textbf{要点}：$\forall x\,(\mathrm{Bird}(x)\to\mathrm{Animal}(x))$。
+  \item 用 DL 概念写出“有一个人类父母”。
+        \textbf{要点}：$\exists\mathrm{parent}.\mathrm{Human}$。
+  \item 概念 $C\sqcap D$ 与 $C\sqcup D$ 的实例集合各如何取？
+        \textbf{要点}：交集；并集。
+  \item 分类树 4 层、每层 2 个子类，非叶子类共多少？
+        \textbf{要点}：$1+2+4=7$（第 4 层为叶子时）。
+  \item 某本体类 $32$、对象属性 $18$、实例 $240$，实例与类之比约多少？
+        \textbf{要点}：$240/32=7.5$ 条实例每类。
+  \item 写出 $\Diamond P$ 与 $\Box P$ 的互定义式。
+        \textbf{要点}：$\Diamond P\equiv\neg\Box\neg P$。
+  \item 角色 $R$ 值域约束为 $D$，实例 $R(a,b)$ 推出 $b$ 属何类？
+        \textbf{要点}：$D(b)$。
+  \item 不相交类 $C,D$ 出现共同实例 $a$，推理机给出什么判定？
+        \textbf{要点}：本体不一致，需撤销归类或约束。
+  \item 一元谓词解释为子集，二元谓词解释为什么？
+        \textbf{要点}：论域上的二元关系集合。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 由子类传递证明 $C\sqsubseteq E$：已知 $C\sqsubseteq D$、$D\sqsubseteq E$。
+        \textbf{要点}：任取 $C$ 实例，经 $D$ 归入 $E$。
+  \item 推导重叠关系 $x\circ y$ 的定义，并说明自反部分关系蕴含重叠。
+        \textbf{要点}：共享部分；$x\le y$ 时 $x$ 为共享部分。
+  \item 证明 $C\sqcap D$ 的实例必属 $C$ 与 $D$。
+        \textbf{要点}：交集元素同时满足两概念定义。
+  \item 由可能算子定义推出 $\Box P\equiv\neg\Diamond\neg P$。
+        \textbf{要点}：对 $\Diamond\neg P$ 取否定并双重否定消去。
+  \item 说明域约束如何从 $R(a,b)$ 推出 $a$ 所属类。
+        \textbf{要点}：角色主体属域类，$a$ 为主体故归入该类。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termO}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+本体论 & ontology & 关于存在者、范畴与表示的研究 \\
+存在者 & existent & 被承认为存在的对象 \\
+谓述 & predication & 把性质或关系安到对象上 \\
+约束变元 & bound variable & 量词约束下取值的变元 \\
+本体论承诺 & ontological commitment & 理论所承认存在的对象类别 \\
+殊相 & particular & 个别、定位、不可复现之物 \\
+共相 & universal & 可被多个殊相分享者 \\
+实在论 & realism & 共相在心外为实在的立场 \\
+唯名论 & nominalism & 只有个别事物与名称的立场 \\
+概念论 & conceptualism & 共相作为心灵概念的中介立场 \\
+性质实例 & trope & 个别化的性质，不跨个体同一 \\
+数目同一 & numerical identity & 一而非二的同一关系 \\
+持续论 & endurantism & 基底整体贯穿变化的读法 \\
+阶段论 & perdurantism & 对象由时间切片构成的读法 \\
+分体论 & mereology & 部分与整体关系的形式理论 \\
+依附 & inherence & 性质依附于承载者的关系 \\
+范畴 & category & 最上位的存在类型 \\
+实例 & instance & 类下的具体个体 \\
+自然种类 & natural kind & 按内在结构划出的类 \\
+描述逻辑 & description logic & 面向本体的可判定一阶片段 \\
+\end{longtable}}

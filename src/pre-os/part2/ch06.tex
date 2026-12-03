@@ -1,0 +1,78 @@
+\chapter{1995--2005：服务器与多核}
+\markboth{第 6 章\quad 1995--2005：服务器与多核}{第 6 章\quad 1995--2005：服务器与多核}
+
+主频到顶，多核上场。OS 从“管一个 CPU”变成“管很多 CPU 和一个共享缓存”，
+调度器与锁成为性能中心。
+
+\section{Linux 2.4/2.6 与 SMP}
+
+2.4（2001）引入粗粒度锁；2.6（2003）细化到每 CPU 变量、RCU、抢占式内核。
+
+\begin{equation}
+\text{扩展性}\ \propto\ \frac{1}{\text{锁持有时间}\times\text{竞争概率}}.
+\end{equation}
+
+\textbf{“大内核锁”（BKL）的拆除}是 Linux 进入多核的关键一步。
+
+\section{ext3/ext4 与日志}
+
+ext3（2001）加日志；ext4（2008）加 extents、延迟分配、更大文件系统。
+
+\begin{equation}
+\text{extent}:\ \text{一段连续块}\ \to\ \text{一个描述符}\quad(\text{减少元数据})
+\end{equation}
+
+\textbf{“日志”用写放大换一致性}：一次写要写两遍（日志 + 数据）。
+
+\section{调度器演进}
+
+O(1) 调度器（2.6 早期）：固定优先级数组，$O(1)$ 选下一个。
+CFS（2.6.23，2007）：红黑树 + vruntime，按权重公平。
+
+\begin{equation}
+\text{O(1)}\ \to\ \text{CFS}:\ \text{从“优先级队列”到“虚拟时间排序”}.
+\end{equation}
+
+CFS 的代价：每次唤醒/睡眠要维护红黑树，$O(\log n)$；好处是“公平可解释”。
+
+\section{Windows 2000/XP}
+
+NT 5.0（2000）统一了消费级与服务器级；XP（2001）把 NT 内核带到桌面。
+\textbf{“一个内核、多个 SKU”}——与 Linux 的“一个内核、多个发行版”形成对照。
+
+\section{算例：SMP 的锁竞争}
+
+16 核、每核每秒 10 万次进入临界区、临界区 1 $\mu$s：
+总需求 $16\times10^5\times10^{-6}=1.6$ s/s > 1，饱和。
+\textbf{临界区必须缩到 100 ns 以下，或者改成无锁}——这就是 RCU 的动机。
+
+\section{深入：两种演进模式}
+
+\begin{itemize}
+  \item \textbf{Linux}：增量打补丁，兼容旧行为，社区驱动；
+  \item \textbf{NT}：大版本重写，保持 API 兼容，公司驱动。
+\end{itemize}
+
+\textbf{前者快、后者稳}；前者容易“技术债”，后者容易“断层”。
+2000 年代后，两家都在向对方学。
+
+\begin{keypoint}
+\kp{多核时代的三件事}锁要细、缓存要亲、调度要公平。
+\textbf{三件都做，才有“核多真快”}；缺一件，加核反而慢。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、BKL 的拆除。}大内核锁从 2.6 起逐步拆，2011 年前后基本移除。
+拆的过程持续近十年，\textbf{“多核扩展”不是一次改完，是一块一块改}。
+
+\noindent\textbf{二、ext4 的时间。}2008 年稳定，引入 extent、延迟分配、多块分配。
+延迟分配把“写”推到 flush 前，\textbf{提高合并率，也加大掉电丢数据的窗口}。
+
+\noindent\textbf{三、CFS 的作者。}Ingo Molnar，2007 年进 2.6.23。
+它替换了 O(1) 调度器，\textbf{用“虚拟时间”把“公平”变成可计算量}。
+
+\section{格局判断}
+多核把“锁”变成一等公民。\textbf{调度器从“选谁跑”变成“算公平”}，
+文件系统从“能存”变成“崩了也能恢复”。
+判断一个 2000 年代的 OS，看它拆没拆大锁、有没有日志、调度是否 $O(1)$ 以下。
+

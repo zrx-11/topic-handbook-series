@@ -1,0 +1,16 @@
+{
+  "slug": "pre-combined",
+  "title": "从注意力到 Transformer",
+  "subtitle": "一个注意力算子的十三年，和一个容器的九次改装",
+  "category": "前史六卷",
+  "group": "pre",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 174,
+    "bookmarks": 474,
+    "cjk_chars": 65803
+  },
+  "src_hash": "c86583ace3a225937eb10790c00c36dd331289cae81647ec91d3296e8a858e78"
+}

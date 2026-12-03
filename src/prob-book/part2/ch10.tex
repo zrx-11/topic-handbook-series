@@ -1,0 +1,95 @@
+\chapter{1980s：MCMC 与计算采样}
+\markboth{第 10 章\quad 1980s：MCMC 与计算采样}{第 10 章\quad 1980s：MCMC 与计算采样}
+
+解析算不动的高维分布，可以让一条马尔可夫链去遍历它。MCMC（马尔可夫
+链蒙特卡洛）在 1980 年代随贝叶斯计算复兴成为标准工具：平稳分布即目标
+分布，链上样本近似按目标分布抽样。这一章看采样用途、Metropolis--
+Hastings 与 Gibbs 抽样。代价是：混合慢、自相关高、收敛诊断没有
+充分判据，工程上要跑多条链并检查有效样本量。
+
+\section{马尔可夫链的采样用途}
+
+第 7 章的链用于刻画相依序列；这里反过来用：\textbf{构造一条平稳分布
+恰为目标分布 $\pi$ 的链}，从链上取值当 $\pi$ 的样本。
+
+\begin{equation}
+\pi=\pi P,\qquad X_t\ \text{近似服从 }\pi\ (t\text{ 足够大}).
+\end{equation}
+
+高维积分、归一化常数难求的后验，都可转为链上平均；这是第三次重写
+的核心形态：概率从解析对象变成可执行的采样流程。
+
+\section{Metropolis 与 Hastings 修正}
+
+Metropolis 1953 年为统计物理提出抽样链；Hastings 1970 年推广到一般
+目标分布。Metropolis--Hastings 算法：提议转移 $q(x\to x')$，按接受
+概率
+
+\begin{equation}
+\alpha=\min\!\left(1,\ \frac{\pi(x')q(x'\to x)}{\pi(x)q(x\to x')}\right)
+\end{equation}
+
+决定接受或拒绝。细致平稳条件保证 $\pi$ 为平稳分布。\textbf{只需 $\pi$
+的比值，不必算出归一化常数}，这对贝叶斯后验尤其关键。
+
+\section{Gibbs 抽样与图像模型}
+
+Gibbs 抽样是 MH 的坐标特例：每次只更新一个变量，条件分布抽样，其余
+固定。Geman \& Geman 1984 年在图像复原模型中使用；1990 年前后
+Gelfand--Smith 等工作把它推成贝叶斯统计的常用算法。
+
+\begin{equation}
+x_j^{(t+1)}\sim P(x_j\mid x_{-j}^{(t)}),\quad j=1,\dots,d,
+\quad \text{轮换更新}.
+\end{equation}
+
+\textbf{条件分布易得、联合分布难算}时，Gibbs 把高维抽样拆成一串
+低维条件抽样。
+
+\begin{keypoint}
+\kp{一句话}MCMC 用链的平稳分布作目标分布，MH 靠接受比保证细致平稳，
+Gibbs 逐变量条件更新。\textbf{样本不是独立的，有效样本量要扣除自相关。}
+\end{keypoint}
+
+\section{算例：一条链的自相关与收敛诊断}
+
+设目标为二维正态，链每步更新一个坐标。诊断看三类量：
+
+\begin{itemize}
+  \item \textbf{轨迹图}：各参数随迭代是否稳定在同一水平；
+  \item \textbf{自相关}：滞后 $k$ 的相关随 $k$ 衰减速度，衰减慢则有效
+        样本量小；
+  \item \textbf{多链对比}：不同起点的链收敛到同一分布区间。
+\end{itemize}
+
+有效样本量粗估 $n_{\mathrm{eff}}\approx n/(1+2\sum_k\rho_k)$；
+自相关高时，名义一万步可能只抵几百个独立样本。
+
+\section{深入：计算瓶颈与混合速率}
+
+链的\term{混合速率}由谱间隙决定：间隙小则收敛慢、自相关高。瓶颈出在
+目标分布多峰、参数高度相关、提议分布尺度不当。改进手段包括调提议
+尺度、块更新、重参数化与并行回火；这些都是在改善遍历，而不是改目标
+分布。\textbf{收敛诊断只能排除明显未收敛，不能证明已收敛}，这是
+MCMC 实践的固有不确定性。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、物理学前史。}Metropolis 等 1953 年论文用于多粒子
+系统的状态采样；方法在物理界沿用二十余年才进入统计界。
+
+\noindent\textbf{二、统计学转向。}Hastings 1970 年给出一般化形式；
+1980 年代末至 1990 年代初，贝叶斯后验计算的需求把 MH 与 Gibbs 推成
+统计标准工具，Gelfand--Smith 1990 年的讨论常被视为这一转向的标志。
+
+\noindent\textbf{三、图像模型。}Geman \& Geman 1984 年的网格随机场
+模型与 Gibbs 抽样配套，是空间统计与图像理解早期的概率建模范例。
+
+\section{格局判断}
+
+MCMC 在 1980--1990 年代成为主流，依托两个条件：计算成本下降使长链
+可跑，高维贝叶斯模型出现使解析积分算不动。\textbf{选择采样而非解析}，
+是因为高维后验没有闭式；代价是把不确定性从“算不出积分”换成
+“链是否混合好”，问题性质变了，没有消失。
+
+\needspace{15\baselineskip}

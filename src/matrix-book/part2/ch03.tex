@@ -1,0 +1,83 @@
+\chapter{1750 Euler：行列式与克莱姆法则}
+\markboth{第 3 章\quad 1750 Euler 与行列式}{第 3 章\quad 1750 Euler 与行列式}
+
+18 世纪线性问题开始有了一般记号。行列式先作为“判断方程组有没有唯一解”的判据出现，
+Cramer 法则给出用行列式写解的公式；Euler 同时整理二次型与齐次线性关系。
+这一章看行列式在矩阵诞生之前扮演什么角色。代价：行列式只是标量判据，
+不能代替矩阵本身的结构分析。
+
+\section{行列式概念的形成}
+
+莱布尼茨 1693 年已在线性方程组笔记中写下按位置消去的组合；马克劳林
+（Maclaurin）1740 年代整理二元三元解法；Cramer 1750 年在《代数曲线分析引论》
+中给出一般法则。行列式最初不叫 determinant，而是“分子分母那样的组合式”。
+
+\begin{equation}
+D=\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc.
+\end{equation}
+
+\textbf{行列式被发明是为了回答“系数表能不能唯一解出”}，不是为了研究表本身。
+
+\section{Cramer 法则与记号}
+
+二元方程组 $ax+by=e$，$cx+dy=f$，$D=ad-bc\neq0$ 时
+
+\begin{equation}
+x=\frac{ed-bf}{D},\qquad y=\frac{af-ec}{D}.
+\end{equation}
+
+每个未知数的分子是把对应列换成右端项后的行列式。法则漂亮地给出闭式解，
+但按行列式展开计算量随阶数阶乘增长，只在低阶与理论推导中实用。
+
+\section{Euler 的二次型与齐次线性}
+
+Euler 在整理齐次线性方程组与二次型时，关注变量变换下哪些量保持不变。
+二次型 $ax^2+2bxy+cy^2$ 经变量替换后的系数变换，已经隐含“变量在一组基下
+被映射”的想法；对称结构开始被单独注意。\textbf{这是从方程组走向变换的过渡地带。}
+
+\section{算例：$2\times2$ 行列式与法则}
+
+解 $2x+y=4$，$4x+3y=7$。$D=2\cdot3-1\cdot4=2$；
+
+\begin{equation}
+x=\frac{4\cdot3-1\cdot7}{2}=\frac{5}{2}=2.5,\qquad
+y=\frac{2\cdot7-4\cdot4}{2}=-1.
+\end{equation}
+
+与第 7 章 LU 求解结果一致。$D=2$ 离零不远；若两行接近成比例，$D$ 很小，
+解对右端扰动高度敏感，这正是条件数思想的早期直觉。
+
+\section{深入：行列式是判据，不是对象}
+
+行列式在这一时期有三条局限：
+
+\begin{enumerate}
+  \item \textbf{只给标量}：行列式非零只说明可逆，不给出像、核与正交结构。
+  \item \textbf{计算昂贵}：高阶展开不可用于实际求解。
+  \item \textbf{不区分左右}：行列地位混在一起，列空间与行空间尚未分开。
+\end{enumerate}
+
+\textbf{后世把行列式降为矩阵的一个属性}；判断可逆、估计病态，都改用秩与奇异值。
+
+\begin{keypoint}
+\kp{一句话}行列式先作为可解性判据与写解公式出现；它是矩阵的附属量，
+不是矩阵本身。\textbf{看到行列式小，先想近奇异，再算条件数。}
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Cramer 的年份与著作。}Cramer 法则载于 1750 年
+《Introduction à l'analyse des lignes courbes algébriques》，动机是确定曲线系数。
+
+\noindent\textbf{二、行列式一词的由来。}“determinant”由 Gauss 在二次型语境中使用，
+Sylvester 19 世纪中期固定为线性代数术语；18 世纪文献里名称并不统一。
+
+\noindent\textbf{三、Euler 的位置。}Euler 1748 年《无穷分析引论》整理函数与代数，
+1750 年代讨论齐次线性方程组有非零解的条件；他不是行列式法则的唯一作者。
+
+\section{格局判断}
+
+18 世纪的需求是“写出解、判断有没有解”，行列式恰好满足这个需求。\textbf{选择
+闭式公式而不是消去程序，是因为问题规模小、强调一般表达式}；阶数一上去，
+Cramer 法则就让位给消去法（第 4 章）。
+
+\needspace{15\baselineskip}

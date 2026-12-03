@@ -1,0 +1,134 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式与定义}\label{tab:cardS}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法或定义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法或定义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+测量分解 & 报告值 $=$ 真值 $+$ 系统偏差 $+$ 随机波动 \\
+两类误差 & 随机误差重复取平均可压；系统偏差须校准对照 \\
+检验结构 & $(H\land A)\Rightarrow O$；$\neg O$ 否定联合体 \\
+处理效应 & 处理组结局 $-$ 对照组结局（其他条件可比时） \\
+平均处理效应 & $\mathrm{ATE}=\E[Y(1)-Y(0)]$ \\
+混杂因子 & 同时影响 $D$ 与 $Y$、且不在路径上的 $Z$ \\
+置信区间 & $\hat\theta\pm t_{1-\alpha/2}\,\mathrm{SE}(\hat\theta)$ \\
+标准误 & $\mathrm{SE}=s/\sqrt{n}$（均值差情形另按方差公式） \\
+$p$ 值 & 原假设成立下，观测到当前或更极端结果的概率 \\
+贝叶斯更新 & $P(\theta\mid x)=P(x\mid\theta)P(\theta)/P(x)$ \\
+相关系数 & $\rho\in[-1,1]$，度量共变方向与强度 \\
+可识别性 & 不同参数对应不同观测分布，参数可被数据分辨 \\
+信度 & 重复测量的一致性 \\
+效度 & 是否测到目标构念 \\
+内部效度 & 本研究内部因果推断是否成立 \\
+外部效度 & 结论向其他人群、情境、时间推广的有效性 \\
+证据等级 & 按方法识别因果的能力排序，非结论对错判决 \\
+三层可重复 & 计算可跑、结果可复得、现象可重做 \\
+后门准则 & 控制一组变量切断所有后门路径后再解释关联 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 信度与效度各回答什么问题？为什么信度不是效度？
+  \item 随机误差与系统误差在处理方式上有何不同？
+  \item 什么叫可检验性？特设性假说弱在哪里？
+  \item 为什么反例否定的是“假说加辅助假设”的联合体？
+  \item 随机化主要解决哪一类偏差？它不能消除什么？
+  \item 混杂因子成立的三个条件是什么？
+  \item 反事实框架为什么说个体因果效应不可直接观测？
+  \item 可识别性与估计有什么先后关系？
+  \item $p$ 值不是哪两种概率？读报告要同时看什么？
+  \item 内部效度与外部效度为什么常常互相牵制？
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 随机波动标准差 0.05 克，称 10 次取平均，平均后波动约多少？
+  \item 天平系统偏差 $+0.15$ 克，重复 20 次后均值偏差约多少？
+  \item 均值差 8 分、标准差 15 分，$n=120$ 时标准误约多少？
+  \item 同上数据，95\% 置信区间约为多少？
+  \item $n=30$、标准差 15 分，均值差 6.2 分，标准误约多少？
+  \item 预期均值差 8 分、SD 15 分，定性说明样本量随把握度怎样变。
+  \item 样本 120 例、SE 1.37，$t$ 临界 1.96，区间半宽约多少？
+  \item 相关系数 $0.3$，说明共变强度与方向的直觉。
+  \item 某试验预期脱落率 10\%，目标每组 140 例，应招募约多少例？
+  \item 区间 $[3.5,8.9]$ 分，点估计约多少？区间是否含零？
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 从全期望公式说明为什么重复测量均值的方差按 $1/n$ 下降。
+  \item 写出 $(H\land A)\Rightarrow O$ 在 $\neg O$ 下的逻辑结论，并说明为何不能直接否定 $H$。
+  \item 推导 ATE 的样本估计式，说明两组在期望上可比时它估计什么。
+  \item 推导置信区间半宽与样本量的关系，说明区间随 $n$ 怎样变窄。
+  \item 说明后门路径上控制碰撞变量为何可能打开新的偏倚路径（用路径方向表述）。
+\end{enumerate}}
+
+\medskip
+\noindent\textbf{答案要点。}
+\begin{itemize}
+  \item 计算 1：$0.05/\sqrt{10}\approx0.016$ 克；2：约 $+0.15$ 克；3：$15/\sqrt{120}\approx1.37$；
+  4：$6.2\pm1.96\times1.37\approx[3.5,8.9]$；5：$15/\sqrt{30}\approx2.74$；
+  6：把握度越高所需样本越多；7：约 2.69 分；8：弱正相关；9：约 155 例；10：约 6.2 分，不含零。
+  \item 推导 1：独立重复下 $\Var(\bar X)=\sigma^2/n$；2：否定联合体 $\neg(H\land A)$；
+  3：$\overline{Y}_1-\overline{Y}_0$，估计平均处理效应；4：半宽 $\propto s/\sqrt n$；
+  5：碰撞变量被控制后，否则阻断的路径被打通。
+\end{itemize}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termS}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+系统误差 & systematic error & 方向固定的偏差，重复取平均不掉 \\
+随机误差 & random error & 上下跳动的波动，可经重复压缩 \\
+信度 & reliability & 重复测量的一致性 \\
+效度 & validity & 测到目标构念的程度 \\
+可检验性 & testability & 存在可设想的反例后果 \\
+可证伪性 & falsifiability & 假说敢冒被事实否定的风险 \\
+辅助假设 & auxiliary assumption & 与主假说联用的背景前提 \\
+特设性假说 & ad hoc hypothesis & 只为补洞、不产生新预言 \\
+处理 & treatment & 施加的干预或条件 \\
+对照 & control & 用于比较的参照组或参照条件 \\
+随机化 & randomization & 按概率分配处理与对照 \\
+盲法 & blinding & 遮住分组信息以防期望与记录偏倚 \\
+安慰剂 & placebo & 外观相同的无活性对照 \\
+混杂因子 & confounder & 同时影响处理与结局的共同原因 \\
+反事实 & counterfactual & 未发生的对照状态 \\
+自然实验 & natural experiment & 借外部规则近似随机的分配 \\
+工具变量 & instrumental variable & 只经处理影响结局的工具 \\
+断点回归 & regression discontinuity & 按阈值比较两侧紧邻个体 \\
+双重差分 & difference-in-differences & 两组干预前后变化之差 \\
+置信区间 & confidence interval & 频率口径下的区间估计 \\
+\end{longtable}}

@@ -1,0 +1,129 @@
+\chapter{卷积与滤波}
+\markboth{第 3 章\quad 卷积与滤波}{第 3 章\quad 卷积与滤波}
+
+滤波器是卷积最古老的工程身份：保留某些频率成分、压掉另一些。这一章把核、频率
+响应、波形形状三者连起来看，讲清低通/高通/带通怎么从谱上读，以及相位失真与
+群延迟是什么。代价先讲：滤波压低噪声的同时，也会抹掉同一频率段里的有用细节；
+没有“只去噪不伤人”的核。
+
+\section{频率成分与滤波器}
+
+任意信号可按 Fourier 分解成不同频率的正弦分量。滤波器由核 $h$ 的频率响应
+$H(\omega)=\mathcal F\{h\}$ 刻画：输出谱 $Y=XH$。设计滤波，等价于在频域指定
+$H$ 的形状——哪里通、哪里断、过渡带多宽。
+
+\begin{equation}
+|Y(\omega)|=|X(\omega)|\,|H(\omega)|,\qquad
+\angle Y(\omega)=\angle X(\omega)+\angle H(\omega).
+\end{equation}
+
+幅度改强度，相位改各分量的相对对齐；两者要分开评估。
+
+\section{低通、高通、带通}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三类滤波器的频域形状}
+\label{tab:filter-class}
+\begin{tabular}{@{}p{3.0cm}p{5.2cm}p{5.6cm}@{}}
+\toprule
+\theadrow
+\textbf{类型} & \textbf{通过频段} & \textbf{典型用途}\\
+\midrule
+低通 & $|\omega|<\omega_c$ & 平滑、去高频噪声、抽取前抗混叠 \\
+高通 & $|\omega|>\omega_c$ & 边缘检测、去缓慢漂移与直流 \\
+带通 & $\omega_L<|\omega|<\omega_H$ & 选出某段频带（通信、振动分析） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+理想矩形频率响应对应的核是无限长的 sinc 型；实因果核只能逼近，过渡带与阻带
+衰减由核长与窗型换取。\textbf{核越长，频域越锋利，时域拖尾也越长。}
+
+\section{线性相位与群延迟}
+
+相位响应 $\angle H(\omega)$ 决定各频率分量被平移多少。\textbf{线性相位}指
+$\angle H(\omega)=-t_0\omega$：所有频率分量平移同一个时间 $t_0$，波形不被
+扭曲，只整体延迟。\textbf{群延迟}
+
+\begin{equation}
+\tau_g(\omega)=-\frac{d}{d\omega}\angle H(\omega)
+\end{equation}
+
+是相位对频率的斜率；非线性相位意味着不同频段延迟不同，输出波形发生弥散。
+对称核（偶对称或奇对称）天然带线性相位，这是图像处理偏爱对称核的原因之一。
+
+\section{滤波的时域解释}
+
+频域画形状，时域是滑动加权和：低通核权重向中心集中、相邻位置正相关；差分核
+（中心正、两侧负）压低频、放高频，是边缘检测算子的原型。\textbf{同一个核在
+时域与频域是同一对象的两张照片}：看不懂时域形状时，换谱图看；反之亦然。
+
+\begin{keypoint}
+\kp{一句话}滤波就是用核的频率响应去乘信号谱；先分幅度与相位，再谈通带、
+过渡带与延迟，核的形状是这些设计的时域落地。
+\end{keypoint}
+
+\needspace{15\baselineskip}
+\section{算例：高斯核与差分核对照}
+
+一维高斯核 $h[k]\propto\exp(-k^2/(2\sigma^2))$ 全正、中心最重，频域仍是高斯，
+压低高频，是低通平滑；一阶差分型核 $h=[-1,0,1]$ 中心为零、两侧反号，对缓慢
+变化响应小，对跳变响应大，是高通边缘提取。两者权重和：高斯核权重和为 1，
+直流通过；差分核权重和为 0，直流被压掉。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{两类核的对照}
+\label{tab:gauss-diff}
+\begin{tabular}{@{}p{3.4cm}p{4.8cm}p{4.6cm}@{}}
+\toprule
+\theadrow
+\textbf{性质} & \textbf{高斯平滑核} & \textbf{差分核 $[-1,0,1]$}\\
+\midrule
+频域角色 & 低通 & 高通 \\
+权重符号 & 全正 & 两侧反号 \\
+直流增益 & 1（通过） & 0（压掉） \\
+主要输出 & 局部平均 & 跳变与斜率 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\needspace{15\baselineskip}
+\section{深入：过渡带、阻带衰减与核长的交换}
+
+实际滤波器三条指标互相牵扯：通带波纹（通带内起伏）、阻带衰减（阻带压低多少
+dB）、过渡带宽度（通带到阻带的频率间隔）。核长 $m$ 决定频域分辨力：过渡带越
+窄，需要的核越长；核越长，时域拖尾越重，计算量按 $nm$ 涨。
+
+\textbf{设计取舍}：指标写不清时，先定阻带衰减与过渡带，再由窗法或等波纹方法
+反推核长；反过来，只给“要平滑一点”无法确定核。
+
+\needspace{15\baselineskip}
+\section{三个常见误解}
+
+\noindent\textbf{一、“滤波就是把噪声抹掉”。}滤波按频率分工，不按“有用/无用”
+分工；与信号同频段的噪声抹不掉，同频段细节也会被一起压掉。
+
+\noindent\textbf{二、“相位不重要，幅度够了就行”。}非线性相位使波形弥散，
+边缘与跳变位置错位；只看幅度响应会漏掉这类失真。
+
+\noindent\textbf{三、“核越平滑越好”。}更宽的平滑核抹掉细节也更多；核宽要按
+信号里真正想保留的最小尺度选。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 低通、高通、带通各保留哪个频段？
+        提示：对照 3.2 表的通过频段列。
+  \item 线性相位指什么？群延迟怎么定义？
+        提示：$\angle H=-t_0\omega$；$\tau_g=-d\angle H/d\omega$。
+  \item 差分核 $[-1,0,1]$ 的权重和是多少？直流成分被怎样处理？
+        提示：和为 0，直流增益为 0。
+  \item 为什么对称核常带线性相位？
+        提示：偶/奇对称使相位关于频率呈线性关系。
+  \item 过渡带收窄通常要付出什么代价？
+        提示：核长增加，时域拖尾与计算量上升。
+\end{enumerate}
+
+\needspace{15\baselineskip}

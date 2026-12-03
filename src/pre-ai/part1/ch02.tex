@@ -1,0 +1,101 @@
+\chapter{优化：从梯度到自适应}
+\markboth{第 2 章\quad 优化：从梯度到自适应}{第 2 章\quad 优化：从梯度到自适应}
+
+训练模型就是解一个优化问题。这一章讲四件事：凸与非凸、梯度下降族、动量与自适应、
+二阶方法。它们回答“怎么把损失压下去”。
+
+\section{凸与非凸}
+
+$f$ 凸若 $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$。凸问题的局部极小即全局极小；
+非凸问题有局部极小、鞍点、平台。
+
+\begin{equation}
+\nabla f(x^*)=0\ \text{只是驻点};\quad \text{凸时才是全局最优}.
+\end{equation}
+
+\textbf{深度网络的损失几乎总是非凸}，但实践中“训得动”——这一章的深入节解释为什么。
+
+\section{梯度下降族}
+
+\begin{equation}
+\theta_{k+1}=\theta_k-\eta\nabla L(\theta_k).
+\end{equation}
+
+三个变体：
+\begin{itemize}
+  \item \textbf{全批量}：用整个 $\mathcal D$ 算梯度，稳定但慢；
+  \item \textbf{随机}：用一条样本，快但抖；
+  \item \textbf{小批量}：用 $B$ 条，折中；梯度方差 $\propto 1/B$。
+\end{itemize}
+
+收敛率：凸、$L$-光滑时 $\eta=1/L$，误差按 $1/k$ 降；强凸时按 $(1-\mu/L)^k$ 线性降。
+\textbf{“线性收敛”指误差指数降，不是“线性的速度”}。
+
+\section{动量与自适应}
+
+动量累积历史梯度：
+
+\begin{equation}
+v_{k+1}=\beta v_k+\nabla L(\theta_k),\qquad \theta_{k+1}=\theta_k-\eta v_{k+1}.
+\end{equation}
+
+Adam 再给每个坐标除一个尺度：
+
+\begin{equation}
+m_k=\beta_1m_{k-1}+(1-\beta_1)g_k,\quad
+v_k=\beta_2v_{k-1}+(1-\beta_2)g_k^2,\quad
+\theta_{k+1}=\theta_k-\eta\frac{\hat m_k}{\sqrt{\hat v_k}+\epsilon}.
+\end{equation}
+
+\textbf{Adam 的代价}：它不保证收敛到最优（自适应步长可能过冲）；
+理论上有反例，实践中仍最常用。
+
+\section{二阶与约束}
+
+Newton 步：$\theta_{k+1}=\theta_k-H^{-1}\nabla L$，二次收敛但 $H$ 太大。
+L-BFGS 存 $m$ 步近似，$m=10$ 时内存 $O(mn)$。
+
+约束问题用 Lagrange：$\min f$ s.t. $g_i\le0$ 的 KKT 条件给出“梯度与约束梯度共线”。
+
+\section{算例：二次函数的下降速度}
+
+$f(x)=x^2/2$，$\eta=0.1$：
+
+\begin{equation}
+x_{k+1}=x_k-0.1x_k=0.9x_k\Rightarrow x_k=0.9^k x_0 .
+\end{equation}
+
+$0.9^{50}\approx0.005$：五十步降到千分之五。若 $\eta=1$，一步到 0；
+$\eta=2$，$x_k=(-1)^kx_0$，来回震荡不收敛。\textbf{步长上限是 $2/L$}，不是“越小越好”。
+
+\section{深入：非凸为什么还能训}
+
+四个原因：
+\begin{enumerate}
+  \item \textbf{过参数化}：参数远多于样本，几乎无坏局部极小（理论有大量结果）；
+  \item \textbf{鞍点多于局部极小}：高维随机函数，驻点大概率是鞍点，梯度下降能逃；
+  \item \textbf{损失景观的“平坦”}：好解在宽谷，SGD 噪声偏好宽谷（泛化更好）；
+  \item \textbf{初始化与归一化}：把起点放在“可训区”。
+\end{enumerate}
+
+\textbf{这些是经验规律，不是定理}。能训不等于最优，也不等于泛化好。
+
+\begin{keypoint}
+\kp{优化的三件事}方向（梯度）、步长（$\eta$ 或自适应）、动量（历史）。
+三件都对的算法才稳；深度学习的“玄学”，多半是这三件在小批量噪声下的相互作用。
+\end{keypoint}
+
+\section{五道小练习}
+\begin{enumerate}
+  \item $f$ 的 Lipschitz 常数 $L=10$，梯度下降的步长上限是多少？
+        提示：$2/L=0.2$。
+  \item 动量项 $\beta=0.9$ 时，梯度的“有效平均窗口”大约多少步？
+        提示：$1/(1-\beta)=10$。
+  \item Adam 的偏差修正 $\hat m=m/(1-\beta_1^t)$ 解决什么问题？
+        提示：初期 $m$ 偏小，修正后无偏。
+  \item 判断 $f(x)=x^2$ 与 $f(x)=x^4-3x^2$ 是否凸。
+        提示：二阶导 $2>0$ 凸；$12x^2-6$ 在 $|x|<0.7$ 为负，非凸。
+  \item L-BFGS 存 $m=10$ 步、参数 $n=10^6$，内存约多少？
+        提示：$2mn$ 个数，双精度约 160 MB。
+\end{enumerate}
+

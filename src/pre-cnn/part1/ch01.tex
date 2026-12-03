@@ -1,0 +1,167 @@
+\chapter{记号：先把形状说清楚}
+\markboth{第 1 章\quad 记号：先把形状说清楚}{第 1 章\quad 记号：先把形状说清楚}
+
+卷积网络的论文里，一半的误读不是数学错，是形状错。这一章只做一件事：
+把后面二十章要用的记号钉死，让“这个张量是几维、这个 $k$ 是谁的 $k$”不再靠上下文猜。
+
+\section{为什么先看形状}
+
+一个批量输入记作
+
+\begin{equation}
+X\in\R^{N\times C\times H\times W},
+\end{equation}
+
+四维分别是批大小、通道、高、宽。这个顺序叫 \term{NCHW}，是 PyTorch 的默认；
+TensorFlow 默认是 \term{NHWC}。两种顺序在数学上完全等价，在硬件上不等价——
+后者让通道连续，适合向量化；前者让空间连续，适合直接滑窗。
+同一份论文里的 FLOPs，换个布局就可能差 20\%，因为内存访问模式变了。
+
+卷积核记作
+
+\begin{equation}
+W\in\R^{C_{\text{out}}\times C_{\text{in}}/g\times k_h\times k_w},
+\end{equation}
+
+$g$ 是分组数（$g=1$ 是普通卷积，$g=C_{\text{in}}=C_{\text{out}}$ 是深度卷积）。
+输出
+
+\begin{equation}
+Y\in\R^{N\times C_{\text{out}}\times H_{\text{out}}\times W_{\text{out}}},
+\end{equation}
+
+\begin{equation}
+H_{\text{out}}=\left\lfloor\frac{H+2p-k_h}{s}\right\rfloor+1,
+\end{equation}
+
+$s$ 是步幅，$p$ 是填充。这个式子是全书出现频率最高的一条，值得单独记。
+
+\section{五类记号}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{本书统一的记号}
+\label{tab:notation}
+\begin{tabular}{@{}p{3.9cm}p{6.6cm}p{4.4cm}@{}}
+\toprule
+\theadrow
+记号 & 含义 & 常见误读 \\
+\midrule
+$N,C,H,W$ & 批、通道、高、宽 & 把 $C$ 当成类别数 \\
+$k_h,k_w$ & 核的高宽（奇数居多） & 把 $k$ 当成通道数 \\
+$s,p,g$ & 步幅、填充、分组 & 把 $g$ 当成“组的大小” \\
+$C_{\text{in}}/g$ & 每个卷积核实际看到的输入通道数 & 漏掉这个除号 \\
+$\lfloor\cdot\rfloor$ & 向下取整 & 用四舍五入算输出尺寸 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{逐词读一遍卷积公式}
+
+单通道、单个核、无填充、步幅 1 时，输出在 $(i,j)$ 处的值是
+
+\begin{equation}
+y_{ij}=\sum_{u=0}^{k_h-1}\sum_{v=0}^{k_w-1} w_{uv}\,x_{i+u,\,j+v}.
+\label{eq:conv2d}
+\end{equation}
+
+四个要点：
+
+\begin{enumerate}
+  \item 是\textbf{互相关}，不是数学意义上的卷积。真正的卷积要把核翻转 180°；
+        深度学习框架实现的是式 \eqref{eq:conv2d}，名字沿用了“卷积”。这个差别在推导梯度时会回来
+        （第 3 章）。
+  \item 求和范围是核的尺寸，不是整张图——所以它是\textbf{局部}算子。
+  \item 权重 $w_{uv}$ 在所有空间位置共享——所以它是\textbf{平移等变}的，
+        参数量与图像大小无关。
+  \item 每个输出位置只看到 $k_h\times k_w$ 个输入，所以它的\textbf{感受野}初始只有 $k\times k$。
+\end{enumerate}
+
+\begin{keypoint}
+\kp{一句话}卷积 = 局部加权求和 + 权重共享 + 多通道累加。
+所有“花式卷积”（空洞、可分离、重参数化、大核）改的都是这三件事里的某一件，
+没有一件是换了算子本身。
+\end{keypoint}
+
+\section{六个最容易错的读法}
+
+\begin{enumerate}
+  \item \textbf{把 $C_{\text{in}}/g$ 当成 $C_{\text{in}}$。}分组卷积里每个核只连 $C_{\text{in}}/g$ 个输入通道，
+        参数量因此除以 $g$。漏掉这个除号，MobileNet 的参数会算大 8 倍。
+  \item \textbf{用四舍五入算输出尺寸。}式中的取整是向下取整；除不尽的部分被丢掉，
+        这也是“输入 224、连做五次 stride 2 之后不是 7”这类账目的来源。
+  \item \textbf{把 padding 当成“补零让图变大”。}补零的真正作用是控制输出尺寸与边界效应，
+        副作用是边界处的有效感受野变小、BN 统计被零污染。
+  \item \textbf{把 $1\times1$ 卷积当成“没做事”。}$1\times1$ 卷积是跨通道的线性组合，
+        参数 $C_{\text{out}}C_{\text{in}}$，用来升降维——GoogLeNet 与 ResNet 的瓶颈都靠它。
+  \item \textbf{把 stride 当成“只是省算力”。}stride 是下采样，会改变频率响应，
+        大于 2 的 stride 在缺少低通时会混叠（第 4 章）。
+  \item \textbf{把“卷积核大小”当成“感受野”。}堆叠之后感受野按第 9 章的递推式增长，
+        5 个 $3\times3$ 的感受野是 $11\times11$，不是 $15\times15$。
+\end{enumerate}
+
+
+\needspace{15\baselineskip}
+\section{算例：把一个 VGG 块算到底}
+
+形状公式会用不算会。这一节把一支 $224\times224$ 的输入喂进一个典型 VGG 块，
+逐层记下尺寸与通道，最后核对参数量。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{一个 VGG 块的逐层形状（$k=3$，$p=1$，$s$ 见表）}
+\label{tab:shape-vgg}
+\begin{tabular}{@{}p{3.0cm}p{3.2cm}p{2.2cm}p{2.6cm}p{3.6cm}@{}}
+\toprule
+\theadrow
+层 & 输出 $H\times W$ & 通道 & $s$ & 参数量 \\
+\midrule
+输入 & $224\times224$ & 3 & -- & 0 \\
+conv $3\times3$ & $224\times224$ & 64 & 1 & $3\cdot3\cdot3\cdot64=1728$ \\
+conv $3\times3$ & $224\times224$ & 64 & 1 & $3\cdot3\cdot64\cdot64=36{,}864$ \\
+pool $2\times2$ & $112\times112$ & 64 & 2 & 0 \\
+conv $3\times3$ & $112\times112$ & 128 & 1 & $3\cdot3\cdot64\cdot128=73{,}728$ \\
+conv $3\times3$ & $112\times112$ & 128 & 1 & $3\cdot3\cdot128\cdot128=147{,}456$ \\
+pool $2\times2$ & $56\times56$ & 128 & 2 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+三个核对点：
+
+\begin{enumerate}
+  \item 第一层参数量是 $k^2\cdot C_{\text{in}}\cdot C_{\text{out}}$，不是 $k^2C_{\text{out}}$。
+        漏掉 $C_{\text{in}}$ 是论文复现时最常见的参数对不上。
+  \item 池化层没有参数，但把空间减半；$224\to112\to56$ 两次减半，总 stride 是 4。
+  \item 这一块的总参数 $259{,}776$，约 $0.26$M。VGG-16 的 138M 里，绝大部分在最后的全连接层，
+        不在这些卷积里——这是“卷积省参数”说法的具体含义。
+\end{enumerate}
+
+\begin{keypoint}
+\kp{形状自检三条}（i）每过一次 stride $s$，空间除以 $s$（带 $p$ 时按公式）；
+（ii）通道只由 $C_{\text{out}}$ 决定，与 $k$ 无关；（iii）参数量一定带 $C_{\text{in}}$。
+三条都过，形状就不会错。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{历史注脚：NCHW 是怎么定下来的}
+
+两种布局在数学上等价，在工程上是路径依赖的结果，不是最优解。
+
+\begin{itemize}
+  \item Caffe（2013）用 NCHW，因为它的 BLAS 后端按“通道内连续”组织；
+  \item cuDNN（2014）沿用它，于是 PyTorch 也沿用；
+  \item TensorFlow 选了 NHWC，因为 CPU 上的 Eigen 内核按“像素内通道连续”更快。
+\end{itemize}
+
+地址公式（NCHW）：
+
+\begin{equation}
+\operatorname{addr}(n,c,h,w)=\big((n\cdot C+c)\cdot H+h\big)\cdot W+w .
+\end{equation}
+
+一次 NCHW$\to$NHWC 转置的搬运量是 $2NCHW\cdot4$B。$N=32$、$C=256$、$H=W=56$ 时约
+$2\cdot32\cdot256\cdot56^2\cdot4\approx205$MB——转置一次的代价，往往超过一层卷积的计算时间。
+所以工程上不会“为了布局而转置”，而是让前后层都吃同一种布局。
+

@@ -1,0 +1,120 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式与定义}\label{tab:cardM}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+量词顺序 & $\forall\epsilon\exists\delta$（连续）vs $\exists\delta\forall\epsilon$（常数）\\
+基数 & $|A|=|B|$ 当且仅当存在双射 \\
+Dedekind 分割 & $A\subset\Q$ 下闭、非空、无最大元 \\
+上确界 & $\sup A$：最小上界，完备性保证存在 \\
+$\epsilon$-$\delta$ & $|x-a|<\delta\Rightarrow|f(x)-f(a)|<\epsilon$ \\
+一致连续 & $\delta$ 与 $x$ 无关 \\
+紧性 & 开覆盖有有限子覆盖；$\R$ 中有界闭 \\
+特征值 & $\det(A-\lambda I)=0$ \\
+谱分解 & 实对称 $A=Q\Lambda Q^\top$ \\
+Cauchy--Schwarz & $|\langle x,y\rangle|\le\|x\|\|y\|$ \\
+条件概率 & $\Pr(A\mid B)=\Pr(A\cap B)/\Pr(B)$ \\
+Bayes & $\Pr(A\mid B)=\Pr(B\mid A)\Pr(A)/\Pr(B)$ \\
+方差 & $\Var X=\E X^2-(\E X)^2$ \\
+四种收敛 & a.s. / 依概率 / 依分布 / $L^p$ \\
+二项式 & $(1+x)^n=\sum\binom nk x^k$ \\
+Catalan & $C_n=\binom{2n}{n}/(n+1)$ \\
+欧拉示性数 & $V-E+F=2$ \\
+正多面体 & $1/p+1/q>1/2$，五解 \\
+停机 & 不存在判定机 $H(M,x)$ \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 B\quad 二十五道自测}{附录 B\quad 二十五道自测}
+
+\noindent\textbf{概念（10 题）}
+\begin{enumerate}
+  \item 写出“$f$ 在 $a$ 连续”的 $\epsilon$-$\delta$ 定义，并说明量词顺序为何不能换。
+  \item 单射、满射、双射各举一个 $\R\to\R$ 的例子。
+  \item 为什么 $\Q$ 不完备？举一个 Cauchy 序列不收敛于有理数的例子。
+  \item 紧集与有界闭集在 $\R$ 中等价，在一般度量空间呢？
+  \item 一致连续与连续的区别，用定义写出来。
+  \item 特征值与特征向量的定义；实对称矩阵为何一定可正交对角化？
+  \item 概率三条公理，第三条为何要求“可数”而不是“有限”？
+  \item 依概率收敛与几乎必然收敛的区别，举一个反例。
+  \item 什么是形式系统的可靠性？与完备性有何不同？
+  \item 停机问题不可判定，与“还没找到算法”有何区别？
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}
+  \setcounter{enumi}{10}
+  \item 求 $\det\begin{bmatrix}1&2\\3&4\end{bmatrix}$ 与特征值。
+  \item 计算 $\binom{10}{3}$ 与 $C_4$。
+  \item Fibonacci 的 $F_{10}$，用闭式与递推各算一次。
+  \item $\Pr(A)=0.3$，$\Pr(B)=0.5$，$A,B$ 独立，求 $\Pr(A\cup B)$。
+  \item 掷两枚骰子，和的期望与方差。
+  \item $f(x)=x^3$ 在 $[0,1]$ 上一致连续的 $\delta(\epsilon)$ 怎么取？
+  \item Dedekind 分割表示 $\sqrt3$，写出集合形式。
+  \item 正十二面体的 $V,E,F$ 各是多少？验证 $V-E+F=2$。
+  \item 双曲三角形角亏 $30^\circ$，面积占最大三角形的比例？
+  \item 一个 3-SAT 实例有 10 个变量，朴素枚举要试多少次？
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}
+  \setcounter{enumi}{20}
+  \item 证明 $\sqrt3$ 无理。
+  \item 证明素数有无穷多个（不用 Euclid 的原证，另给一种）。
+  \item 证明 $|\langle x,y\rangle|\le\|x\|\|y\|$。
+  \item 证明“连续函数在紧集上取到最大值”。
+  \item 用对角线证明 $(0,1)$ 不可数。
+\end{enumerate}
+
+\chapter{术语表}
+\markboth{附录 C\quad 术语表}{附录 C\quad 术语表}
+
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{7.9cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termM}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+量词 & quantifier & $\forall,\exists$，顺序决定含义 \\
+基数 & cardinality & 双射意义下的“大小” \\
+可数 & countable & 与 $\N$ 等势 \\
+完备性 & completeness & Cauchy 序列必收敛 \\
+紧性 & compactness & 开覆盖有有限子覆盖 \\
+一致连续 & uniform continuity & $\delta$ 与点无关 \\
+上确界 & supremum & 最小上界 \\
+特征值 & eigenvalue & $Av=\lambda v$ \\
+谱 & spectrum & 特征值全体 \\
+内积 & inner product & 长度与角度的来源 \\
+$\sigma$-代数 & sigma-algebra & 可数并封闭的事件族 \\
+几乎必然 & almost surely & 例外集测度为 0 \\
+生成函数 & generating function & 数列装进幂级数 \\
+双计数 & double counting & 同一量两种数法 \\
+欧拉示性数 & Euler characteristic & $V-E+F$ \\
+亏格 & genus & 洞的数量 \\
+可判定 & decidable & 存在算法判定 \\
+可靠性 & soundness & 可证的都是真的 \\
+\end{longtable}

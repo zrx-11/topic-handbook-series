@@ -1,0 +1,82 @@
+\chapter{1987--1995：统计转向}
+\markboth{第 6 章\quad 1987--1995：统计转向}{第 6 章\quad 1987--1995：统计转向}
+
+寒冬之后，AI 换了一套语言：概率、间隔、泛化界。
+这一章讲三个产品：贝叶斯网、HMM、SVM——它们让“AI”第一次有了可证明的性能保证。
+
+\section{贝叶斯网 1988}
+
+Pearl 的书把“不确定性推理”写成图上的消息传递（第 6 章已讲结构）。
+\textbf{关键转变}：从“规则 + 置信因子”换成“概率 + 条件独立”。
+
+\begin{equation}
+p(x_1,\ldots,x_n)=\prod_ip(x_i\mid\mathrm{pa}(x_i)).
+\end{equation}
+
+它让“诊断”从“专家拍脑袋”变成“可算后验”。
+
+\section{HMM 与语音识别}
+
+1970s 的语音工作，1989 年 Rabiner 综述把它写成标准范式。
+数字识别、连续语音，错误率从 1980 年代的 10\% 降到 1990 年代的 3\% 量级。
+
+\begin{equation}
+p(s_{1:T},o_{1:T})=p(s_1)\prod_{t\ge2}p(s_t\mid s_{t-1})\prod_tp(o_t\mid s_t).
+\end{equation}
+
+\textbf{HMM 是“统计转向”最成功的产品}：它不解释语言，但识别得准。
+
+\section{SVM 1995}
+
+Cortes 与 Vapnik 把“最大间隔”写成二次规划（第 4 章已讲）。
+它的卖点是\textbf{理论保证}：泛化界依赖间隔，不依赖维数。
+
+\begin{equation}
+R\le\hat R+\sqrt{\frac{h(\log(2n/h)+1)-\log(\eta/4)}{n}} .
+\end{equation}
+
+\textbf{“维数灾难”被间隔绕开}——这是 1990 年代最漂亮的数学结果之一。
+
+\section{统计学习的胜利}
+
+三个标志：
+\begin{enumerate}
+  \item 语音、手写识别进入商用；
+  \item 机器学习从“AI 的分支”变成独立学科；
+  \item “概率 + 优化 + 泛化界”成为标准三件套。
+\end{enumerate}
+
+\textbf{代价}：可解释性下降；“为什么这个样本错”不再有规则可查。
+
+\section{算例：HMM 语音的一个数字}
+
+$T=100$ 帧、$K=50$ 状态、每帧 39 维 MFCC：
+前向算法 $T K^2=2.5\times10^5$ 次状态转移，加观测概率 $T K d\approx2\times10^5$。
+\textbf{总计约 45 万次运算/秒级帧}——1990 年代的 DSP 刚好扛得住。
+
+\section{深入：概率与逻辑的路线之争}
+
+\begin{itemize}
+  \item \textbf{逻辑派}：知识是命题，推理是演绎，确定性优先；
+  \item \textbf{概率派}：知识是分布，推理是贝叶斯，不确定性优先。
+\end{itemize}
+
+1990 年代的答案是“概率赢”，因为真实数据有噪声。
+但逻辑没消失：数据库、程序验证、知识图谱仍在用。
+\textbf{“确定性”与“不确定性”不是对错，是适用域}。
+
+\begin{keypoint}
+\kp{统计转向的三件套}概率图（结构）、EM/HMM（推断）、间隔/泛化界（保证）。
+三件合起来，AI 第一次能说“这个错误率有上界”。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Pearl 的书}。1988 年《Probabilistic Reasoning in Intelligent Systems》
+约 550 页，把“信念更新”写成图上的消息传递。\textbf{它让“不确定性”第一次有了算法}。
+
+\noindent\textbf{二、Rabiner 的综述}。1989 年 Proceedings of the IEEE 那篇 HMM 教程，
+被引用数万次。\textbf{一篇教程，定义一个领域的标准写法}。
+
+\noindent\textbf{三、SVM 的发表}。Cortes--Vapnik 1995 年 Machine Learning 论文，
+把最大间隔写成 QP。\textbf{“间隔”成为此后十年的关键词}。
+

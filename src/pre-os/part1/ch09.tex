@@ -1,0 +1,87 @@
+\chapter{性能与可扩展}
+\markboth{第 9 章\quad 性能与可扩展}{第 9 章\quad 性能与可扩展}
+
+多核之后，“更快”不再靠主频，靠“更多核同时干活”。
+这一章讲三个瓶颈：串行比例、锁竞争、内存距离，以及一个工具。
+
+\section{Amdahl 定律}
+
+\begin{equation}
+S(n)=\frac{1}{(1-p)+p/n}.
+\end{equation}
+
+$p=0.95$、$n=16$：$S=16/(1+15\times0.05)=9.14$——\textbf{16 核只快 9 倍}。
+$p=0.99$ 才到 13.9 倍。\textbf{“并行度”由最慢的串行段决定}。
+
+\section{锁竞争与 RCU}
+
+锁竞争的表现：CPU 空转、缓存行来回弹（false sharing）。
+RCU（read-copy-update）：读者不加锁，写者复制—替换—延迟释放。
+
+\begin{equation}
+\text{RCU 读者开销}\ \approx\ 0;\qquad \text{写者开销}\ =\ \text{复制} + \text{宽限等待}.
+\end{equation}
+
+\textbf{RCU 适合“读多写少”}：路由表、配置、文件系统目录项。
+
+\section{NUMA}
+
+多路 CPU 各有本地内存。跨节点访问延迟约 1.5--2 倍。
+
+\begin{equation}
+\text{本地}\ \approx100\ \text{ns};\qquad \text{远端}\ \approx150\text{--}200\ \text{ns}.
+\end{equation}
+
+调度器要“就近分配”，否则“核多反而慢”。
+
+\section{度量工具}
+
+perf（采样）、ftrace（函数跟踪）、eBPF（内核可编程跟踪）。
+三者共同的前提：\textbf{低开销、可在线}。
+
+\section{算例：Amdahl 的反向用法}
+
+若想把 16 核用到 12 倍，需要 $p$ 满足 $16/(1+15(1-p))=12$，解得 $p\approx0.972$。
+\textbf{从 0.95 提到 0.97，只差 2 个百分点，却要多花数倍工程}——
+这就是“扩展性优化”的边际成本。
+
+\section{深入：eBPF 为什么是转折}
+
+传统内核跟踪：改代码、重编译、重启。eBPF：运行时挂载、验证器保证安全。
+
+\begin{equation}
+\text{eBPF}\ =\ \text{内核内可编程} + \text{验证器} + \text{JIT}.
+\end{equation}
+
+\textbf{它把“内核”从“只能读”变成“可以插探针”}——这是 2015 年后
+可观测性、网络加速、安全检测的共同底座。
+
+\begin{keypoint}
+\kp{可扩展的三道墙}串行比例（Amdahl）、共享数据（锁/缓存行）、内存距离（NUMA）。
+\textbf{三道墙都不是“加核”能解决的}，要改结构。
+\end{keypoint}
+
+\section{三个常见误解}
+\noindent\textbf{一、“核越多越快”。}Amdahl 与锁竞争决定上限；
+16 核跑出 6--7 倍是常态，不是异常。
+
+\noindent\textbf{二、“Amdahl 只适用于 CPU”。}它适用于任何“有串行段”的系统：
+I/O、网络、数据库事务都一样。
+
+\noindent\textbf{三、“RCU 适合所有场景”。}RCU 适合“读多写少、读者不能阻塞”；
+写多或要强一致时，它不如锁。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item $p=0.95$、$n=16$，Amdahl 加速比是多少？
+        提示：$1/(0.05+0.95/16)=9.14$。
+  \item RCU 读侧为什么零开销？宽限期在等什么？
+        提示：读不加锁；等所有旧读者离开。
+  \item NUMA 本地 100 ns、远端 180 ns，30\% 跨节点时平均延迟？
+        提示：$0.7\times100+0.3\times180=124$ ns。
+  \item perf、ftrace、eBPF 各适合什么？
+        提示：采样剖析、函数跟踪、可编程内核观测。
+  \item 15 个流完全均分时，Jain 指数是多少？
+        提示：$1/15\approx0.067$。
+\end{enumerate}
+

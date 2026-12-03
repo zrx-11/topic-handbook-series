@@ -1,0 +1,458 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{逻辑大事年表（前 350--2026）}\label{tab:chronL}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+BC 350 & 亚里士多德《工具论》各篇成形 & 三段论与词项分析体系 \\
+BC 280 & Chrysippus 主持斯多葛学园 & 命题层推论规则的早期整理 \\
+1230 & Peter of Spain《论辩大全》成书 & 大学逻辑教材定型 \\
+1320 & Ockham《逻辑大全》成书 & 词项逻辑与推论学说成熟 \\
+1679 & Leibniz 普遍文字手稿与组合术设想 & 推理符号化的早期纲领 \\
+1847 & Boole《逻辑的数学分析》出版 & 类运算代数化轮廓 \\
+1854 & Boole《思维规律的研究》出版 & 布尔代数体系成形 \\
+1879 & Frege《概念文字》出版 & 量词与函数--参数分析形式化 \\
+1884 & Frege《算术基础》出版 & 逻辑主义算术定义雏形 \\
+1901 & Russell 发现集合论悖论 & 自指构造暴露基础矛盾 \\
+1910 & 《数学原理》卷一出版 & 类型分层内重建数学推导 \\
+1915 & Löwenheim 给出可数模型定理 & 一阶模型基数结论开端 \\
+1920 & Skolem 改进勒文海姆定理 & 可数模型与非标准模型线索 \\
+1929 & Gödel 博士论文证一阶完备性 & $\models$ 与 $\vdash$ 对齐 \\
+1931 & Gödel 不完备定理论文发表 & 足够强系统存在不可判定句 \\
+1933 & Tarski 表述真不可定义定理 & 真谓词须在元语言定义 \\
+1936 & Turing 机论文；Church $\lambda$ 演算；Gentzen 一致性证明 & 可计算性刻画与相对一致性 \\
+1959 & Kripke 模态完备性定理发表 & 模态语义的模型基础 \\
+1963 & Kripke 框架语义论文发表 & 公理与框架条件对应定型 \\
+1965 & Robinson 提出归结原理 & 机器反驳搜索的基础规则 \\
+1972 & Prolog 在马赛初步实现 & 逻辑程序设计落地 \\
+1977 & KL-ONE 概念--角色网络提出 & 描述逻辑前驱系统 \\
+1991 & $\mathcal{ALC}$ 可判定性结果发表 & 可判定片段复杂度口径 \\
+2013 & 《HoTT 书》公开；Lean 初版发布 & 类型论新路线与证明助手生态 \\
+2020s & 大模型进入定理证明辅助环节 & 候选步骤生成加检查器核对 \\
+2026 & 本书截点 & 形式化数学与自动证明并行发展 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、形式逻辑教材（必读）}
+\begin{itemize}
+  \item Enderton，《A Mathematical Introduction to Logic》——
+        一阶语法、语义、完备性与不可判定性的标准讲法；
+  \item Gamut，《Logic, Language, and Meaning》——命题、
+        一阶与模态逻辑的分册导引。
+\end{itemize}
+
+\noindent\textbf{二、证明系统与元理论（必读）}
+\begin{itemize}
+  \item Troelstra \& Schwichtenberg，《Basic Proof Theory》——
+        自然演绎、根岑式系统与证明规范化；
+  \item Bell \& Machover，《A Course in Mathematical Logic》——
+        完备性、不可判定性与可计算性的教材口径。
+\end{itemize}
+
+\noindent\textbf{三、逻辑史原典选读（必读）}
+\begin{itemize}
+  \item Aristotle《前分析篇》选段：三段论式与格的原始表述；
+  \item Frege《概念文字》选译：量词与函数--参数分析；
+  \item Gödel 1931 论文英译本选读：编码与不可判定句构造。
+\end{itemize}
+
+\noindent\textbf{四、模态与非经典逻辑（必读）}
+\begin{itemize}
+  \item Blackburn, de Rijke \& Venema，《Modal Logic》——
+        Kripke 语义、框架对应与复杂度标准参考；
+  \item Priest，《An Introduction to Non-Classical Logic》——
+        直觉主义、多值与相关逻辑的对照表式入门。
+\end{itemize}
+
+\noindent\textbf{五、可计算性与逻辑工程（选读）}
+\begin{itemize}
+  \item Sipser，《Introduction to the Theory of Computation》——
+        可判定性、NP 完全与归约口径；
+  \item Kowalski，逻辑程序设计早期论文选段：逻辑与控制
+        的分工。
+\end{itemize}
+
+\noindent\textbf{六、形式化数学（选读/动手）}
+\begin{itemize}
+  \item 《Homotopy Type Theory》公开书稿：univalent 基础
+        与 HoTT 路线；
+  \item Coq、Lean 官方手册与标准库文档，按工具版本阅读；
+  \item 用附录 F 脚本跑通真值表、归结反驳与框架性质检查。
+\end{itemize}
+
+\noindent\textbf{七、逻辑史背景（选读）}
+\begin{itemize}
+  \item Kneale \& Kneale，《The Development of Logic》——
+        从古代到 20 世纪的通史脉络；
+  \item 中世纪逻辑选读：Peter of Spain 与 Ockham 相关
+        篇章的现代译本节选。
+\end{itemize}
+
+\chapter{从零实现：六个小实验}
+\markboth{附录 F\quad 从零实现：六个小实验}{附录 F\quad 从零实现：六个小实验}
+
+以下代码在装有标准库的 Python 3 环境可直接跑，用来“看见”
+真值表、后承、归结、模型判定、框架性质与 Horn 子句搜索。
+
+\noindent\textbf{1. 命题真值表枚举}
+\begin{lstlisting}[style=py]
+# 两变元四行，逐行求值 p -> q
+def imply(p, q):
+    return (not p) or q
+
+for p in (0, 1):
+    for q in (0, 1):
+        print(p, q, imply(p, q))
+# 前真后假一行取值 0，其余为 1
+\end{lstlisting}
+
+\noindent\textbf{2. 语义后承真值表检查}
+\begin{lstlisting}[style=py]
+# 前提 p -> q, p；结论 q。检查前提全真的行结论是否皆真
+from itertools import product
+def entails(premises, conclusion, vars):
+    for bits in product(*[[0, 1]] * len(vars)):
+        env = dict(zip(vars, bits))
+        if all(eval(f, {}, env) for f in premises):
+            if not eval(conclusion, {}, env):
+                return False
+    return True
+
+print(entails(["p or q"], "p", ["p", "q"]))  # 期望 False
+\end{lstlisting}
+
+\noindent\textbf{3. 归结反驳}
+\begin{lstlisting}[style=py]
+# 子句为文字列表；找到互补文字对后合并剩余文字
+def resolve(c1, c2):
+    for lit in c2:
+        if ("not " + lit) in c1:
+            rest1 = [x for x in c1 if x != "not " + lit]
+            rest2 = [x for x in c2 if x != lit]
+            return rest1 + rest2
+    for lit in c1:
+        if ("not " + lit) in c2:
+            rest1 = [x for x in c1 if x != lit]
+            rest2 = [x for x in c2 if x != "not " + lit]
+            return rest1 + rest2
+    return None
+
+clauses = [["not p", "q"], ["p"], ["not q"]]
+new = resolve(resolve(clauses[0], clauses[1]), clauses[2])
+print("empty clause:", new == [])
+\end{lstlisting}
+
+\noindent\textbf{4. 小模型一阶判定}
+\begin{lstlisting}[style=py]
+# 论域 {1,2,3}，R 为二元关系；判定 forall x exists y R(x,y)
+D = [1, 2, 3]
+R = {(1, 2), (2, 3), (3, 1)}
+print(all(any((x, y) in R for y in D) for x in D))  # True
+print(any(all((x, y) in R for x in D) for y in D))  # False
+\end{lstlisting}
+
+\noindent\textbf{5. Kripke 框架性质检查}
+\begin{lstlisting}[style=py]
+# 检查可达关系是否自反、传递
+W = [1, 2, 3]
+R = {(1, 2), (2, 3)}
+reflexive = all((w, w) in R for w in W)
+transitive = all((a, c) in R
+                 for (a, b) in R for (bb, c) in R if b == bb)
+print("reflexive:", reflexive, "transitive:", transitive)
+\end{lstlisting}
+
+\noindent\textbf{6. Horn 子句前向链}
+\begin{lstlisting}[style=py]
+# 事实加规则，前向链推出新事实
+facts = {"socrates", "human"}
+rules = [({"human"}, "mortal")]
+
+changed = True
+while changed:
+    changed = False
+    for body, head in rules:
+        if body <= facts and head not in facts:
+            facts.add(head)
+            changed = True
+print(sorted(facts))
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termL2}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+三段论 & syllogism & 两前提一结论的词项推理形式 \\
+对当方阵 & square of opposition & A/E/I/O 命题间真假关系图式 \\
+不可证明式 & indemonstrable & 斯多葛系统的基础推论规则 \\
+指代 & supposition & 词项在命题中指代对象的方式 \\
+助范畴词 & syncategoremata & 量词、联结等不单独指物的成分 \\
+推论 & consequentia & 前提与结论依赖关系的中世纪分类 \\
+普遍文字 & characteristica universalis & Leibniz 设想的概念符号语言 \\
+概念文字 & Begriffsschrift & Frege 的形式概念语言 \\
+类型论 & type theory & 按层级限制自指的形式系统 \\
+可化归公理 & axiom of reducibility & PM 中压平分支分层的设定 \\
+哥德尔编码 & Gödel numbering & 语法对象编为自然数的方法 \\
+图灵机 & Turing machine & 带子--状态规则的可计算性模型 \\
+$\lambda$ 演算 & $\lambda$-calculus & 函数抽象与应用的形式演算 \\
+Church--Turing 论题 & Church--Turing thesis & 直观可计算与模型可计算对齐 \\
+紧致性 & compactness & 可满足性化约到有限子集的性质 \\
+Kripke 框架 & Kripke frame & 世界集加可达关系的结构 \\
+描述逻辑 & description logic & 一阶可判定片段的本体推理语言 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 由 Barbara 形式说明：所有 $M$ 是 $P$、所有 $S$ 是 $M$，
+        为何推出所有 $S$ 是 $P$。
+        \textbf{提示}：任取 $S$ 对象，经 $M$ 归入 $P$。
+        \textbf{要点}：类包含传递，第一格全称肯定式有效。
+  \item 写出逆分离形式：$p\to q$，$\neg q$，推出何结论。
+        \textbf{提示}：否定后件。
+        \textbf{要点}：$\neg p$，斯多葛第二条不可证明式。
+  \item 说明 T 公理为何在自反框架上有效。
+        \textbf{提示}：当前世界是自身后继。
+        \textbf{要点}：$\Box\varphi$ 含自身，故 $\varphi$ 成立。
+  \item 由紧致性说明：有限子集皆可满足为何推全子集可满足。
+        \textbf{提示}：完备性证明只用有限条前提。
+        \textbf{要点}：若全子集不可满足，有有限矛盾证明。
+  \item 归结反驳中空子句代表什么？
+        \textbf{提示}：互补文字消解到无剩余文字。
+        \textbf{要点}：子句集不一致，反驳成功。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 演绎有效性定义}\\
+\textbf{要证什么}：前提全真而结论假不可能，即有效。\\
+\textbf{怎么证}：遍历解释/赋值，前提真的行结论皆真。\\
+\textbf{数值核对}：两变元四行，前提真的行无结论假者。\\
+\textbf{用在正文哪节}：1.2 形式有效性与非形式有效性。\\
+\textbf{常见错解}：把结论为真当作有效判据。
+
+\noindent\textbf{2. 可靠论证两条标准}\\
+\textbf{要证什么}：可靠 iff 有效且前提全真。\\
+\textbf{怎么证}：有效保证保真，前提全真给出真结论。\\
+\textbf{数值核对}：有效但前提假，归为不可靠。\\
+\textbf{用在正文哪节}：1.3 可靠性：有效加上前提为真。\\
+\textbf{常见错解}：把不可靠等同于结论假。
+
+\noindent\textbf{3. 分离规则的命题形式}\\
+\textbf{要证什么}：$p\to q$、$p$ 推出 $q$。\\
+\textbf{怎么证}：$p$ 真时 $p\to q$ 真要求 $q$ 真。\\
+\textbf{数值核对}：真值表 $p=1,q=1$ 行两侧皆真。\\
+\textbf{用在正文哪节}：2.2 真值表与联结词语义。\\
+\textbf{常见错解}：由 $q$ 真反推 $p$ 真（肯定后件）。
+
+\noindent\textbf{4. 德摩根等价}\\
+\textbf{要证什么}：$\neg(p\land q)\equiv\neg p\lor\neg q$。\\
+\textbf{怎么证}：逐行对照两公式取值。\\
+\textbf{数值核对}：$p=1,q=0$ 两侧皆 $1$。\\
+\textbf{用在正文哪节}：2.4 语义后承与等价。\\
+\textbf{常见错解}：否定只翻一个联结词。
+
+\noindent\textbf{5. 全称句翻译为蕴涵}\\
+\textbf{要证什么}：“凡 $C$ 皆 $D$”译为
+$\forall x\,(C(x)\to D(x))$。\\
+\textbf{怎么证}：全称约束加蕴涵主词--谓词结构。\\
+\textbf{数值核对}：$C$ 外对象不由蕴涵支约束。\\
+\textbf{用在正文哪节}：3.2 量词与约束。\\
+\textbf{常见错解}：写成全称合取式。
+
+\noindent\textbf{6. 一元谓词的模型解释}\\
+\textbf{要证什么}：$P^\mathcal M\subseteq D$。\\
+\textbf{怎么证}：一元谓词解释为满足者子集。\\
+\textbf{数值核对}：$D=\{a,b,c\}$，$P^\mathcal M=\{a,c\}$。\\
+\textbf{用在正文哪节}：3.3 模型、解释与赋值。\\
+\textbf{常见错解}：把一元谓词解释成二元关系。
+
+\noindent\textbf{7. 归结消解互补文字}\\
+\textbf{要证什么}：$C_1\lor L$、$C_2\lor\neg L$ 归结得
+$C_1\lor C_2$。\\
+\textbf{怎么证}：互补文字不可能同真，剩余文字合并。\\
+\textbf{数值核对}：$\{\neg p,q\}$ 与 $\{p\}$ 归结得 $\{q\}$。\\
+\textbf{用在正文哪节}：4.4 归结原理。\\
+\textbf{常见错解}：把归结结果当作前提为假。
+
+\noindent\textbf{8. SAT 枚举规模}\\
+\textbf{要证什么}：$n$ 变元真值表 $2^n$ 行。\\
+\textbf{怎么证}：每变元两值，独立组合。\\
+\textbf{数值核对}：$n=3$ 为 $8$ 行。\\
+\textbf{用在正文哪节}：5.2 SAT 问题与 NP 完全。\\
+\textbf{常见错解}：把行数写成 $2n$。
+
+\noindent\textbf{9. 一阶定理集半可判定}\\
+\textbf{要证什么}：定理可被搜索到证明，非定理未必停机。\\
+\textbf{怎么证}：完备系统枚举证明，定理必有一条。\\
+\textbf{数值核对}：非定理输入可能搜索不终止。\\
+\textbf{用在正文哪节}：5.3 一阶逻辑的不可判定性。\\
+\textbf{常见错解}：把完备听成可判定。
+
+\noindent\textbf{10. T 公理对应自反性}\\
+\textbf{要证什么}：T 有效 iff $R$ 自反。\\
+\textbf{怎么证}：自反时自身为后继；非自反取反例赋值。\\
+\textbf{数值核对}：$w$ 无 $wRw$ 时 $\Box p$ 真而 $p$ 假。\\
+\textbf{用在正文哪节}：6.3 公理系统与框架对应。\\
+\textbf{常见错解}：脱离框架谈公理有效。
+
+\noindent\textbf{11. 直觉主义拒双重否定消去}\\
+\textbf{要证什么}：$\neg\neg p\to p$ 不被直觉主义承认。\\
+\textbf{怎么证}：双重否定证明不提供 $p$ 的直接构造。\\
+\textbf{数值核对}：存在性结论须给实例。\\
+\textbf{用在正文哪节}：7.2 直觉主义逻辑与排中律。\\
+\textbf{常见错解}：把直觉主义当作否认矛盾律。
+
+\noindent\textbf{12. 公式与电路互译}\\
+\textbf{要证什么}：$\land,\lor,\neg$ 对应与或非门。\\
+\textbf{怎么证}：门输出即联结词真值函数。\\
+\textbf{数值核对}：$(p\land q)\lor r$ 为与门接或门。\\
+\textbf{用在正文哪节}：8.1 布尔电路。\\
+\textbf{常见错解}：把电路当作可表示任意可计算函数。
+
+\noindent\textbf{13. Curry--Howard 三对对应}\\
+\textbf{要证什么}：公式--类型、证明--程序、蕴涵--函数类型。\\
+\textbf{怎么证}：引入/消去规则对应抽象/应用。\\
+\textbf{数值核对}：蕴涵消去即函数作用。\\
+\textbf{用在正文哪节}：8.3 Curry--Howard 对应。\\
+\textbf{常见错解}：把任意程序都当作证明。
+
+\noindent\textbf{14. 哥德尔句两侧不可证}\\
+\textbf{要证什么}：$G$ 与 $\neg G$ 在一致系统内皆不可证。\\
+\textbf{怎么证}：证 $G$ 冲突一致性；证 $\neg G$ 推出不一致。\\
+\textbf{数值核对}：标准模型下 $G$ 为真。\\
+\textbf{用在正文哪节}：9.2 哥德尔句与第一不完备定理。\\
+\textbf{常见错解}：说成数学有绝对不可证命题。
+
+\noindent\textbf{15. 真谓词不可定义分层}\\
+\textbf{要证什么}：对象语言内写不出一致真谓词。\\
+\textbf{怎么证}：自指真谓词导出说谎者式矛盾。\\
+\textbf{数值核对}：真概念须在元语言陈述。\\
+\textbf{用在正文哪节}：9.4 Tarski 真不可定义。\\
+\textbf{常见错解}：读成真理不可知。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. Barbara 式有效性}\\
+\textbf{要证什么}：凡 $M$ 是 $P$、凡 $S$ 是 $M$，故凡 $S$ 是 $P$。\\
+\textbf{怎么证}：任取 $S$ 对象，逐层归入 $M$ 与 $P$。\\
+\textbf{数值核对}：哺乳动物--动物--生物链两层成立。\\
+\textbf{用在正文哪节}：1.3 三段论式与格。\\
+\textbf{常见错解}：把中项位置调换仍判有效。
+
+\noindent\textbf{2. 斯多葛逆分离}\\
+\textbf{要证什么}：$p\to q$、$\neg q$ 推出 $\neg p$。\\
+\textbf{怎么证}：若 $p$ 真则 $q$ 真，与 $\neg q$ 冲突。\\
+\textbf{数值核对}：$p=1,q=0$ 行蕴涵不成立。\\
+\textbf{用在正文哪节}：2.2 条件句与不可证明式。\\
+\textbf{常见错解}：与否定前件式混同。
+
+\noindent\textbf{3. 指代歧义消去}\\
+\textbf{要证什么}：同形句按指代对象分开分析。\\
+\textbf{怎么证}：区分人称指代与简单指代。\\
+\textbf{数值核对}：“人在跑”指个体；“人是种”指共相。\\
+\textbf{用在正文哪节}：3.2 指代、助范畴词与命题分析。\\
+\textbf{常见错解}：凭句法相同判定词项同义。
+
+\noindent\textbf{4. 类交与与门对应}\\
+\textbf{要证什么}：$xy$ 类交对应与门输出。\\
+\textbf{怎么证}：两信号皆 1 输出才 1。\\
+\textbf{数值核对}：$x=1,y=0$ 交为空、与门出 0。\\
+\textbf{用在正文哪节}：4.2 布尔代数与《思维规律》。\\
+\textbf{常见错解}：把类并当作排斥或。
+
+\noindent\textbf{5. Frege 函数--参数分析}\\
+\textbf{要证什么}：句子为概念函数作用于对象参数。\\
+\textbf{怎么证}：拆分固定概念与可变参数位置。\\
+\textbf{数值核对}：$P(a)$ 中 $P$ 为函数，$a$ 为参数。\\
+\textbf{用在正文哪节}：5.2 量词、变元与函数--参数分析。\\
+\textbf{常见错解}：把概念当作对象。
+
+\noindent\textbf{6. 类型分层禁止自指}\\
+\textbf{要证什么}：$x\in x$ 在分层语言中不合法。\\
+\textbf{怎么证}：类与元素分属不同类型层级。\\
+\textbf{数值核对}：类型 1 类不能属于类型 1 类。\\
+\textbf{用在正文哪节}：6.1 罗素悖论与类型分层。\\
+\textbf{常见错解}：把分层当作集合成员禁止。
+
+\noindent\textbf{7. 第二定理不能自证一致}\\
+\textbf{要证什么}：一致系统内不可证 $\mathrm{Con}(\mathcal S)$。\\
+\textbf{怎么证}：一致性陈述可表达，定理限制自证。\\
+\textbf{数值核对}：一致性证明须到系统外手段。\\
+\textbf{用在正文哪节}：7.3 第二不完备定理与一致性问题。\\
+\textbf{常见错解}：读成算术本身不一致。
+
+\noindent\textbf{8. 停机问题不可判定}\\
+\textbf{要证什么}：不存在判定任意机器停机的算法。\\
+\textbf{怎么证}：假设判定机构造自指机器导出矛盾。\\
+\textbf{数值核对}：停机集合半可判定，全集不可判定。\\
+\textbf{用在正文哪节}：8.2 图灵机与停机问题。\\
+\textbf{常见错解}：把不可判定说成不可计算。
+
+\noindent\textbf{9. 紧致性有限子集口径}\\
+\textbf{要证什么}：全子集不可满足则有有限不可满足子集。\\
+\textbf{怎么证}：矛盾证明只引用有限条前提。\\
+\textbf{数值核对}：非标准模型由无限不等式集构造。\\
+\textbf{用在正文哪节}：9.2 紧致性与勒文海姆--斯科伦定理。\\
+\textbf{常见错解}：把紧致性听成公式集大小有限。
+
+\noindent\textbf{10. 4 公理对应传递性}\\
+\textbf{要证什么}：$\Box\varphi\to\Box\Box\varphi$ 对应 $R$ 传递。\\
+\textbf{怎么证}：传递时后继的后继仍是后继；反例取缺边。\\
+\textbf{数值核对}：$wRw'$、$w'Rw''$ 须有 $wRw''$。\\
+\textbf{用在正文哪节}：10.3 公理对应框架条件。\\
+\textbf{常见错解}：把传递对应到对称性。
+
+\noindent\textbf{11. Horn 片段搜索限制}\\
+\textbf{要证什么}：Prolog 程序主体限 Horn 子句。\\
+\textbf{怎么证}：规则体为合取目标，头为单结论。\\
+\textbf{数值核对}：任意否定析取不能直接作程序子句。\\
+\textbf{用在正文哪节}：11.2 Prolog 与逻辑程序设计。\\
+\textbf{常见错解}：把 Horn 片段等同于完整一阶。
+
+\noindent\textbf{12. LLM 输出须过检查器}\\
+\textbf{要证什么}：模型建议步骤不自动成为定理。\\
+\textbf{怎么证}：证明项须逐条符合类型规则。\\
+\textbf{数值核对}：检查失败步骤需重写，不计入形式库。\\
+\textbf{用在正文哪节}：12.3 自动定理证明与大模型辅助。\\
+\textbf{常见错解}：把模型输出当已证结论。

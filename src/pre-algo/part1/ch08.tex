@@ -1,0 +1,95 @@
+\chapter{并行与外存：换一个代价模型}
+\markboth{第 8 章\quad 并行与外存：换一个代价模型}{第 8 章\quad 并行与外存：换一个代价模型}
+
+单机 RAM 模型之外，还有两种现实：多核并行、磁盘/SSD 外存。两种都要求换模型，
+否则算出来的“复杂度”与实际延迟无关。
+
+\section{work-span 模型}
+
+$T_1$ 是总工作量（单处理器时间），$T_\infty$ 是关键路径（无限处理器时间）。$p$ 个处理器：
+
+\begin{equation}
+T_p\ge\max\!\left(\frac{T_1}{p},\ T_\infty\right),
+\end{equation}
+
+加速比上限 $T_1/T_\infty$。归并排序并行化：$T_1=O(n\log n)$，$T_\infty=O(\log^2 n)$，
+所以 $p$ 再大也快不过 $O(n\log n/\log^2 n)$ 倍——瓶颈在关键路径，不在核数。
+
+\section{并行前缀和}
+
+Blelloch 扫描：上扫（求局部和）+ 下扫（回填前缀），
+
+\begin{equation}
+\text{work}=O(n),\qquad \text{span}=O(\log n).
+\end{equation}
+
+朴素实现让每个位置扫一遍前缀，work $O(n^2)$；并行版把 work 压回线性，
+代价是 $\log n$ 层同步。它在“并行版快排”“并行归并”里都是基础设施。
+
+\section{外存：数 I/O，不数指令}
+
+理想缓存模型：内存 $M$、块 $B$，一次 I/O 搬一块。归并排序的 I/O 次数
+
+\begin{equation}
+O\!\left(\frac{n}{B}\log_{M/B}\frac{n}{M}\right).
+\end{equation}
+
+$n=10^9$、$B=4096$、$M=10^6$：$n/B=244{,}141$，$\log_{M/B}(n/M)=\log_{244}(1000)\approx1.25$，
+约 $3\times10^5$ 次 I/O——比“$n\log n$ 次比较”少三个数量级，因为每次 I/O 搬了 4096 个元素。
+
+\section{缓存无关}
+
+不知道 $M,B$ 的算法，靠递归分块达到“和最优离线算法同阶”的 I/O。
+FIFO/LRU 的竞争比是常数，所以同一份代码在内存与外存上都能用。
+这是“模型无关”的代价：常数比调优版差，但不用为每台机器重写。
+
+\begin{keypoint}
+\kp{换模型的信号}当 $O(n\log n)$ 的算法在磁盘上跑了 10 小时，问题不在算法，
+在你数错了东西——该数 I/O，不该数比较。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：加速比的上限}
+
+$T_1=1000$、$T_\infty=10$：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{$p$ 个处理器的加速比}
+\label{tab:speedup}
+\begin{tabular}{@{}p{2.2cm}p{3.4cm}p{3.4cm}p{4.2cm}@{}}
+\toprule
+\theadrow
+$p$ & $T_1/p$ & 实际下界 & 加速比 \\
+\midrule
+1 & 1000 & 1000 & 1.0 \\
+4 & 250 & 250 & 4.0 \\
+16 & 62.5 & 62.5 & 16.0 \\
+64 & 15.6 & 15.6 & 64.0 \\
+256 & 3.9 & 10 & 100 \\
+1024 & 0.98 & 10 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$p\le100$ 时是“工作受限”，加速比等于 $p$；$p>100$ 后是“关键路径受限”，
+加速比封顶 $T_1/T_\infty=100$。再多的核只增加空转。
+这就是“并行程序先看 span，再看核数”的原因。
+
+
+\needspace{15\baselineskip}
+\section{深入：Brent 定理补上中间项}
+
+$T_p\ge\max(T_1/p,T_\infty)$ 是下界。上界由 Brent 给出：
+
+\begin{equation}
+T_p\le \frac{T_1-T_\infty}{p}+T_\infty .
+\end{equation}
+
+$p\to\infty$ 时它趋于 $T_\infty$，$p=1$ 时等于 $T_1$。中间段它比 $T_1/p$ 略大，
+差额是关键路径“无法并行”的部分。
+
+\textbf{用法}：判断一个并行算法是否“work 最优”——若 $T_1$ 与串行最优同阶，
+且 $T_p$ 接近下界，就是 work 最优。归并排序的并行版满足；朴素并行快排不满足（$T_1$ 变大）。
+

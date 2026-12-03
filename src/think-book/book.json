@@ -1,0 +1,23 @@
+{
+  "slug": "think-book",
+  "title": "思维",
+  "subtitle": "从三段论，到机器思维之争",
+  "category": "哲学与存在",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "agent-book",
+    "halluc-book",
+    "llm-book",
+    "ontology-book",
+    "sign-book",
+    "tool-book"
+  ],
+  "metrics": {
+    "pages": 76,
+    "bookmarks": 184,
+    "cjk_chars": 33441
+  },
+  "src_hash": "3851371e7b1f268343d20d4e6818679ed1133d27318916bf96925dc158a958d4"
+}

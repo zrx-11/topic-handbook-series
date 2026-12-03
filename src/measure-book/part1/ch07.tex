@@ -1,0 +1,105 @@
+\chapter{符号测度与分解：Hahn 与 Jordan}
+\markboth{第 7 章\quad 符号测度与分解}{第 7 章\quad 符号测度与分解}
+
+测度只取非负值；质量可以带号（电荷、净收支、迁移差）时，需要符号测度。
+这一章把符号测度拆成正负两部分：Hahn 分解拆空间，Jordan 分解拆测度，
+再给出全变差。代价是：分解定理一般要求符号测度不取 $+\infty$ 与
+$-\infty$ 同时，否则正负部相减会出现未定式。
+
+\section{符号测度}
+
+\term{符号测度} $\nu$ 是 $\mathcal F\to[-\infty,\infty]$（或两端有限）
+的映射，空集取零，且两两不交列的并满足可列可加；和式不能是
+$\infty-\infty$。
+
+\begin{equation}
+\nu\!\left(\bigsqcup_{n}A_n\right)=\sum_n\nu(A_n),
+\end{equation}
+
+电荷分布、两群体的数量差都是符号测度的实例。$\nu(A)>0$ 的集合叫
+正集，$\nu(A)<0$ 叫负集。
+
+\section{Hahn 分解}
+
+\term{Hahn 分解定理}：对符号测度 $\nu$，存在可测集 $P,N$，$P\cup N=\Omega$、
+$P\cap N=\varnothing$，使 $P$ 是正集、$N$ 是负集。
+
+\begin{equation}
+\Omega=P\sqcup N,\quad \nu(E)\ge0\ (E\subseteq P),\quad
+\nu(E)\le0\ (E\subseteq N).
+\end{equation}
+
+分解把整个空间切成“只贡献非负”与“只贡献非正”两侧；分解不唯一，
+两侧的公共零测集可在 $P,N$ 之间搬动。
+
+\section{Jordan 分解与全变差}
+
+由 Hahn 分解定义两个非负测度：
+$\nu^+(A)=\nu(A\cap P)$，$\nu^-(A)=-\nu(A\cap N)$，则
+
+\begin{equation}
+\nu=\nu^+-\nu^-,\qquad |\nu|=\nu^++\nu^-,
+\end{equation}
+
+$|\nu|$ 称\term{全变差测度}；$\nu^+$、$\nu^-$ 分别为正部、负部。
+Jordan 分解的正负部唯一，与 Hahn 分解的选取无关。$|\nu|(A)$ 衡量
+集合 $A$ 上符号变化的总量。
+
+\begin{keypoint}
+\kp{一句话}Hahn 分解切空间为正侧与负侧，Jordan 分解把符号测度写成
+两个非负测度之差；全变差 $|\nu|=\nu^++\nu^-$ 是变化总量。
+\textbf{分解要求符号测度不同时取 $\pm\infty$。}
+\end{keypoint}
+
+\section{算例：带号分布的正负拆分}
+
+设区间 $[-1,2]$ 上，$[-1,0]$ 段带正号、$[0,2]$ 段带负号，密度口径
+下 $\nu^+$ 集中在左段、$\nu^-$ 集中在右段。若 $\nu^+([-1,0])=0.6$、
+$\nu^-([0,2])=0.4$，则 $\nu(\Omega)=0.2$，全变差
+$|\nu|(\Omega)=1.0$。
+
+\begin{equation}
+\nu(\Omega)=\nu^+(\Omega)-\nu^-(\Omega)=0.2,\quad
+|\nu|(\Omega)=\nu^+(\Omega)+\nu^-(\Omega)=1.0.
+\end{equation}
+
+净值不等于变化总量：$0.2$ 是抵消后的余额，$1.0$ 是抵消前的总量。
+
+再若正负部各占 $0.5$，净值 $\nu(\Omega)=0$ 而全变差仍为 $1.0$：
+收支恰好抵消的账目，进出总量并不为零。符号测度的分解把“净多少”与
+“流动多少”分开记账，这在迁移平衡、电荷分布中是必要的口径。
+
+\section{深入：有限符号测度与变差范数}
+
+若 $|\nu|(\Omega)<\infty$，称 $\nu$ 为有限符号测度，$|\nu|(\Omega)$ 可
+作为变差范数 $\|\nu\|_{TV}$。它与第 12 章第二部的总变差距离、
+Wasserstein 距离同属“两个分布差多少”的度量家族，但口径不同：全变差
+按集合 sup 差定义，Wasserstein 还要算搬运距离。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“符号测度就是可正可负的普通测度”。}普通测度非负；
+符号测度的分解、全变差概念在非负测度上用不上，两端无穷的情形还要排除。
+
+\noindent\textbf{二、“Hahn 分解与 Jordan 分解是一回事”。}前者切空间，
+后者拆测度；Jordan 正负部唯一，Hahn 的正侧负侧不唯一。
+
+\noindent\textbf{三、“全变差就是净值的绝对值”。}全变差是正负部相加，
+净值是相减；$\nu(\Omega)=0.2$ 时 $|\nu|(\Omega)$ 可以是 $1.0$。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 符号测度与非负测度的第一条差别是什么？
+        提示：取值可以为负，需排除 $\infty-\infty$。
+  \item Hahn 分解把空间切成哪两侧？
+        提示：正集 $P$ 与负集 $N$，不交且并为 $\Omega$。
+  \item Jordan 分解怎么写？
+        提示：$\nu=\nu^+-\nu^-$，正负部都是非负测度。
+  \item 全变差测度 $|\nu|$ 怎么定义？
+        提示：$|\nu|=\nu^++\nu^-$。
+  \item $\nu^+(\Omega)=0.6$、$\nu^-(\Omega)=0.4$，净值与全变差各多少？
+        提示：净值 $0.2$，全变差 $1.0$。
+\end{enumerate}
+
+\needspace{15\baselineskip}

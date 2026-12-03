@@ -1,0 +1,114 @@
+\chapter{特征值与特征向量}
+\markboth{第 3 章\quad 特征值与特征向量}{第 3 章\quad 特征值与特征向量}
+
+特征值回答的是：在哪些方向上，矩阵作用只相当于拉伸，不改变方向。
+这一章讲特征方程、对角化、对称矩阵的特殊地位，以及幂迭代为什么收敛、
+什么时候不收敛。代价：不是所有矩阵都能对角化，复特征值与亏损矩阵必须另作处理。
+
+\section{特征方程}
+
+若非零向量 $v$ 与标量 $\lambda$ 满足
+
+\begin{equation}
+Av=\lambda v,
+\end{equation}
+
+则 $\lambda$ 为特征值，$v$ 为对应特征向量。特征值由特征方程
+
+\begin{equation}
+\det(A-\lambda I)=0
+\end{equation}
+
+确定；$n$ 阶矩阵在复数域上有 $n$ 个特征值（计重数）。
+\textbf{特征方向是矩阵作用下“方向不变”的轴}，其余方向都被混合拉伸与剪切。
+
+\section{可对角化与谱分解}
+
+若 $A$ 有 $n$ 个线性无关特征向量，排成 $X=[v_1\,\cdots\,v_n]$，则
+
+\begin{equation}
+A=X\Lambda X^{-1},\qquad \Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n).
+\end{equation}
+
+幂次随之化简：$A^k=X\Lambda^kX^{-1}$。\textbf{对角化把“矩阵反复作用”拆成
+“逐根拉伸再换回”}，是动力系统、谱聚类与主成分分析的代数基础。
+
+\section{对称矩阵：实特征值与正交对角化}
+
+$A=A^T$ 时，特征值全为实数，且可取一组标准正交特征向量，$Q^TQ=I$：
+
+\begin{equation}
+A=Q\Lambda Q^T.
+\end{equation}
+
+正交基之下没有剪切混叠，这是二次型、最小二乘与统计分解中对称矩阵占优的原因。
+非对称矩阵的特征向量一般不正交，特征值也可能成共轭复对出现。
+
+\section{幂迭代与收敛条件}
+
+从非零 $x_0$ 出发反复归一化：
+
+\begin{equation}
+y_k=Ax_{k-1},\qquad x_k=y_k/\|y_k\|.
+\end{equation}
+
+若模最大特征值唯一且 $|\lambda_1|>|\lambda_2|$，$x_k$ 收敛到主特征向量，
+收敛速度由比值 $|\lambda_2/\lambda_1|$ 决定。
+\textbf{比值越接近 1，收敛越慢}；有重特征值或共轭复根时，朴素幂迭代失效。
+
+\section{算例：一个 $2\times 2$ 矩阵的特征值}
+
+取 $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$。特征方程
+
+\begin{equation}
+\det(A-\lambda I)=(2-\lambda)^2-1=(\lambda-3)(\lambda-1)=0,
+\end{equation}
+
+得 $\lambda_1=3$，$v_1=(1,1)^T/\sqrt2$；$\lambda_2=1$，
+$v_2=(1,-1)^T/\sqrt2$。两向量正交，与对称矩阵结论一致。
+沿 $(1,1)$ 方向拉伸 3 倍，沿 $(1,-1)$ 方向拉伸 1 倍。
+
+\section{深入：亏损矩阵与 Jordan 形}
+
+特征向量个数少于阶数的矩阵称为亏损矩阵，不能对角化，只能化为 Jordan 形：
+
+\begin{equation}
+A=XJX^{-1},\qquad J\text{ 含 Jordan 块}.
+\end{equation}
+
+Jordan 块上同一特征值对应一条特征链，幂次不再是简单逐根放大。
+\textbf{数值计算中接近亏损的矩阵特征向量条件数很差}：特征值本身稳定，
+特征向量对扰动极敏感。第二部第 6 章的特征根史，正是从对称情形逐步推广到一般矩阵。
+
+\begin{keypoint}
+\kp{一句话}特征值是不变方向上的拉伸系数；对称矩阵最好，可对角化次之，
+亏损矩阵只能上 Jordan 形。\textbf{先看是否对称，再谈对角化。}
+\end{keypoint}
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“每个矩阵都有 $n$ 个实特征值”。}实矩阵的特征值可能是共轭复数对，
+非对称矩阵尤其常见；只有对称（更一般地正规）矩阵保证实特征值。
+
+\noindent\textbf{二、“特征向量可以随便归一化再加一个常数”。}特征向量差一个非零倍数仍合法，
+但对应同一特征向量；不同特征值的特征向量线性无关，不能混作一个。
+
+\noindent\textbf{三、“幂迭代总能算出最大特征值”。}主特征值必须模长唯一且分离；
+比值接近 1 时收敛极慢，重根与复根情形需要反幂、QR 迭代等其他手段。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 上三角矩阵的特征值是什么？
+        提示：行列式等于对角元之积。
+  \item $A$ 的特征值为 $2,-1,3$，$A^{-1}$ 的特征值是什么？
+        提示：$Av=\lambda v$ 两边乘 $A^{-1}$。
+  \item 证明对称矩阵不同特征值对应的特征向量正交。
+        提示：比较 $v_i^TAv_j$ 的两种写法。
+  \item $|\lambda_2/\lambda_1|=0.9$，幂迭代每步误差大约缩到几成？
+        提示：误差乘比值，约剩 $90\%$。
+  \item 秩 1 矩阵 $uv^T$ 的非零特征值是什么？
+        提示：$(uv^T)u=u(v^Tu)$。
+\end{enumerate}
+
+\needspace{15\baselineskip}

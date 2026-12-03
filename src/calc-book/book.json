@@ -1,0 +1,16 @@
+{
+  "slug": "calc-book",
+  "title": "微积分",
+  "subtitle": "",
+  "category": "",
+  "group": "new",
+  "chapters": 0,
+  "parts": 0,
+  "deps": [],
+  "metrics": {
+    "pages": 70,
+    "bookmarks": 189,
+    "cjk_chars": 26495
+  },
+  "src_hash": "7c7de577492fc89207b86d085a40df46a9cba3dc9422ded99fcfcb8e7915e2a9"
+}

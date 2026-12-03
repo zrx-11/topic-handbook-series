@@ -1,0 +1,85 @@
+\chapter{线性与结构：从向量到谱}
+\markboth{第 4 章\quad 线性与结构：从向量到谱}{第 4 章\quad 线性与结构：从向量到谱}
+
+线性代数是“结构”的第一个样板：一个集合、两种运算、几条公理，推出一整套定理。
+这一章只讲四件事：基、映射、特征值、内积——它们分别回答“是什么、怎么变、不变什么、怎么量”。
+
+\section{向量空间与基}
+
+$V$ 是域 $F$ 上的向量空间，若它对加法与数乘封闭并满足八条公理。
+\textbf{基}是线性无关且张成 $V$ 的一组向量，任何向量写成唯一的线性组合：
+
+\begin{equation}
+v=\sum_{i=1}^n c_i e_i .
+\end{equation}
+
+维数 = 基的势。$\R^n$ 的维数是 $n$，多项式空间 $\R[x]_{\le n}$ 的维数是 $n+1$——
+\textbf{维数不是“点的个数”，是自由参数的个数}。
+
+\section{线性映射与矩阵}
+
+线性映射 $T:V\to W$ 满足 $T(av+bw)=aT(v)+bT(w)$。给定基，$T$ 写成矩阵：
+
+\begin{equation}
+T(v)_i=\sum_j A_{ij}v_j .
+\end{equation}
+
+复合 = 矩阵乘，逆 = 逆矩阵。\textbf{矩阵不是“数表”，是线性映射在基下的坐标}。
+
+\section{特征值与对角化}
+
+\begin{equation}
+Av=\lambda v,\qquad \det(A-\lambda I)=0 .
+\end{equation}
+
+$n$ 个线性无关的特征向量存在时，$A=PDP^{-1}$。实对称矩阵一定可正交对角化：
+$A=Q\Lambda Q^\top$，$Q$ 正交。\textbf{这条定理是谱理论的起点}，也是 PCA、振动分析、量子力学的共同骨架。
+
+\section{内积与正交}
+
+\begin{equation}
+\langle x,y\rangle=x^\top y,\qquad \|x\|=\sqrt{\langle x,x\rangle}.
+\end{equation}
+
+Cauchy--Schwarz：$|\langle x,y\rangle|\le\|x\|\,\|y\|$。投影：
+
+\begin{equation}
+\operatorname{proj}_u v=\frac{\langle v,u\rangle}{\langle u,u\rangle}u .
+\end{equation}
+
+正交基让所有计算变简单：解方程、最小二乘、傅里叶展开，都是“换一组正交基”。
+
+\section{算例：一个 $2\times2$ 矩阵的谱}
+
+\begin{equation}
+A=\begin{bmatrix}2&1\\1&2\end{bmatrix},\qquad
+\det(A-\lambda I)=(2-\lambda)^2-1=0 .
+\end{equation}
+
+$\lambda=3,1$；特征向量 $(1,1)$ 与 $(1,-1)$。于是
+
+\begin{equation}
+A^k=\frac{3^k+1}{2}\begin{bmatrix}1&0\\0&1\end{bmatrix}+\frac{3^k-1}{2}\begin{bmatrix}0&1\\1&0\end{bmatrix}.
+\end{equation}
+
+\textbf{对角化的用处}：把“反复乘矩阵”变成“分别乘特征值”，$O(n^3)$ 的迭代变成 $O(n)$ 的幂运算。
+
+\begin{keypoint}
+\kp{结构的读法}向量空间回答“能加能数乘的集合长什么样”，线性映射回答“怎么变”，
+特征值回答“什么不变”，内积回答“怎么量长度与角度”。四件事合起来，才是完整的线性代数。
+\end{keypoint}
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 对 $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ 求 $A^{100}$。
+        提示：用 $A=PDP^{-1}$，$D^{100}=\operatorname{diag}(3^{100},1)$。
+  \item 证明 $\operatorname{rank}(A)=\operatorname{rank}(A^\top)$。
+        提示：行秩等于列秩，用初等变换。
+  \item 把 $(1,1,0)$、$(1,0,1)$ 正交化。
+        提示：Gram--Schmidt，第二步减去投影。
+  \item 举一个不可对角化的 $2\times2$ 实矩阵。
+        提示：$\begin{bmatrix}1&1\\0&1\end{bmatrix}$，只有一个特征向量。
+  \item 证明实对称矩阵的特征值都是实数。
+        提示：$Av=\lambda v$，取共轭转置，比较 $v^*Av$。
+\end{enumerate}
+

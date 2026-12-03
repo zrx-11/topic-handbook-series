@@ -1,0 +1,58 @@
+[log] error=0 overfull=0 underfull=2
+[pdf] pages=90 bookmarks=213
+[toc] 章级条目 32 个
+      p  9  第一章  存在与谓述
+      p 12  第二章  共相与殊相
+      p 15  第三章  同一性与持续
+      p 18  第四章  部分与整体
+      p 21  第五章  范畴与类型
+      p 24  第六章  模态与本质
+      p 27  第七章  语言与指称
+      p 30  第八章  逻辑与表示
+      p 33  第九章  本体工程
+      p 36  附录 A  第二部章节反查表
+      p 38  附录 B  公式与定义速查卡
+      p 39  附录 C  二十五道自测
+      p 40  附录 D  术语表
+      p 42  第一章  前苏格拉底与巴门尼德：存在的最早追问
+      p 45  第二章  BC 380：柏拉图理念论
+      p 48  第三章  BC 350：亚里士多德《范畴篇》十范畴
+      p 51  第四章  12–14 世纪：共相之争与唯名论
+      p 54  第五章  17–18 世纪：实体、经验与范畴的主体转向
+      p 57  第六章  19 世纪：辩证范畴与意向性
+      p 60  第七章  20 世纪分析形而上学：Quine、Lewis、Armstrong
+      p 63  第八章  1960s：语义网络与 KL-ONE
+      p 66  第九章  1980s：Cyc 与常识本体
+      p 69  第十章  1990s：WordNet、SUMO、BFO 与上层本体之争
+      p 72  第十一章  2004–2012：OWL、语义网与知识图谱
+      p 75  第十二章  2020s–2026：大模型时代的本体
+      p 78  附录 E  论文与事件年表
+      p 80  附录 F  延伸阅读
+      p 81  附录 G  从零实现：六个小实验
+      p 83  附录 H  第二部术语表
+      p 84  附录 I  五道推导练习
+      p 85  附录 J  推导补遗：十五处
+      p 88  附录 K  推导补遗 II：十二处
+[sections] toc 中节号 106 个
+[OK  ] ch01.tex sections=9 
+[OK  ] ch02.tex sections=9 
+[OK  ] ch03.tex sections=9 
+[OK  ] ch04.tex sections=9 
+[OK  ] ch05.tex sections=9 
+[OK  ] ch06.tex sections=9 
+[OK  ] ch07.tex sections=9 
+[OK  ] ch08.tex sections=9 
+[OK  ] ch09.tex sections=9 
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch10.tex sections=8 
+[OK  ] ch11.tex sections=9 
+[OK  ] ch12.tex sections=8 
+==> PASS

@@ -1,0 +1,95 @@
+\chapter{统计学习：泛化从哪来}
+\markboth{第 3 章\quad 统计学习：泛化从哪来}{第 3 章\quad 统计学习：泛化从哪来}
+
+训练误差低不算本事，测试误差低才算。这一章讲泛化的四个来源：假设类、正则、数据、验证。
+
+\section{ERM 与泛化}
+
+经验风险最小化：
+
+\begin{equation}
+\hat f=\argmin_{f\in\mathcal F}\ \frac1n\sum_{i=1}^nL(f(x_i),y_i).
+\end{equation}
+
+泛化误差 $R(f)=\E[L]$，训练误差 $\hat R_n(f)$。二者差距由\textbf{容量}与\textbf{样本量}控制：
+
+\begin{equation}
+R(\hat f)\le\hat R_n(\hat f)+O\!\left(\sqrt{\frac{\text{容量}}{n}}\right).
+\end{equation}
+
+\textbf{这条界是“方向”，不是“数值”}：常数大，实际常不紧。
+
+\section{偏差-方差}
+
+对平方损失，期望测试误差分解为
+
+\begin{equation}
+\E[(y-\hat f)^2]=\text{偏差}^2+\text{方差}+\text{噪声}.
+\end{equation}
+
+模型越复杂：偏差降、方差升。\textbf{最优点在中间}——这就是“欠拟合/过拟合”的数学形态。
+
+\section{容量：VC 维与 Rademacher}
+
+VC 维：能被假设类\textbf{打散}（shatter）的最大点集大小。
+线性分类器在 $\R^d$ 的 VC 维是 $d+1$；$k$ 近邻的 VC 维无穷（但仍有界可给）。
+
+\begin{equation}
+\text{VCdim}(\text{线性分类器})=d+1 .
+\end{equation}
+
+\textbf{VC 维大不等于一定过拟合}——这是 2010 年代后被反复验证的事（见深入节）。
+
+\section{正则与验证}
+
+\begin{itemize}
+  \item \textbf{L2}：$\lambda\|\theta\|^2$，压向 0，平滑；
+  \item \textbf{L1}：$\lambda\|\theta\|_1$，产生稀疏；
+  \item \textbf{Dropout}：训练时随机置零，近似集成；
+  \item \textbf{早停}：验证误差回升就停。
+\end{itemize}
+
+验证：留出法、$k$ 折、时间序列要用“前向”切分（不能随机打乱）。
+
+\section{算例：多项式拟合的偏差方差}
+
+$n=10$ 个点来自 $y=\sin x+\epsilon$。用 1 次、3 次、9 次多项式拟合：
+
+\begin{itemize}
+  \item 1 次：训练误差 0.12，测试 0.14（欠拟合）；
+  \item 3 次：训练 0.03，测试 0.04（合适）；
+  \item 9 次：训练 0.00，测试 0.35（过拟合，曲线穿过每点）。
+\end{itemize}
+
+\textbf{9 次多项式的训练误差是 0，测试误差是 3 次的九倍}——这是“容量”最直观的例子。
+
+\section{深入：双重下降}
+
+经典理论说“容量大→过拟合”。但 2019 年后大量实验显示：\textbf{参数超过样本数后，测试误差先升后降}。
+
+\begin{equation}
+\text{测试误差}:\ \downarrow\ \text{(欠参数区)}\ \to\ \uparrow\ \text{(插值阈值)}\ \to\ \downarrow\ \text{(过参数区)}.
+\end{equation}
+
+解释（部分）：过参数网络的归纳偏置偏“简单”，SGD 找的解在函数空间里范数小。
+\textbf{“容量”不是一个数，是“容量 + 优化器 + 数据”的联合效应}——经典 VC 框架解释不了。
+
+\begin{keypoint}
+\kp{泛化的四个旋钮}假设类（容量）、正则（约束）、数据（数量与分布）、验证（选择）。
+四个都调，才谈得上“调参”；只调一个，就是把过拟合换个地方。
+\end{keypoint}
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 模型偏差 0.1、方差 0.05、噪声 0.02，期望测试误差是多少？
+        提示：$0.01+0.05+0.02=0.08$。
+  \item 线性分类器在 $\R^{20}$ 的 VC 维是多少？
+        提示：$d+1=21$。
+  \item L1 与 L2 正则各产生什么样的解？为什么 L1 稀疏？
+        提示：L1 的等高线与约束菱形交在顶点。
+  \item 时间序列为什么不能随机划分训练/测试？
+        提示：泄露未来信息。
+  \item 双重下降现象对“模型选择”意味着什么？
+        提示：不能只看“参数量/样本量”的比值。
+\end{enumerate}
+

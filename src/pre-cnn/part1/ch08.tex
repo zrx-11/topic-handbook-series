@@ -1,0 +1,112 @@
+\chapter{工程基础：布局、混合精度与数据管道}
+\markboth{第 8 章\quad 工程基础：布局、混合精度与数据管道}{第 8 章\quad 工程基础：布局、混合精度与数据管道}
+
+数学写完，剩下的是“能不能在卡上跑起来”。这一章讲三件工程事：
+内存布局、数值格式、以及数据怎么喂。
+
+\section{布局：NCHW 与 NHWC}
+
+同一组数，两种排法：
+
+\begin{itemize}
+  \item \textbf{NCHW}：通道维在空间维之前，一个通道的整张图连续。适合直接滑窗与 CPU 实现。
+  \item \textbf{NHWC}：通道连续，一个像素的所有通道挨在一起。适合 Tensor Core 的矩阵乘，
+        因为 GEMM 的内维正好是通道。
+\end{itemize}
+
+现代 GPU 上 NHWC（框架里叫 \texttt{channels\_last}）通常快 10\%--30\%，
+原因是卷积被降成 GEMM 后，内维必须是通道。选错布局不会算错，只会慢。
+
+\section{混合精度}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三种格式的取值范围与精度}
+\label{tab:dtype}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+格式 & 位宽 & 有效精度 & 动态范围 \\
+\midrule
+fp32 & 32 & 24 位尾数（约 7 位十进制） & $\pm3.4\times10^{38}$ \\
+fp16 & 16 & 11 位尾数（约 3 位十进制） & $\pm6.5\times10^{4}$ \\
+bf16 & 16 & 8 位尾数（约 2 位十进制） & $\pm3.4\times10^{38}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+fp16 的坑是\textbf{溢出}：卷积累加很容易超过 $65504$，所以要用 loss scaling（把 loss 乘 $2^{k}$，
+反向后再除回）。bf16 的坑是\textbf{精度}：尾数只有 8 位，累加误差大，需要 fp32 主权重（master weights）。
+两张卡上的同一条卷积，用错格式就是“loss 变 NaN”或“精度掉一个点”。
+
+\section{数据管道}
+
+卷积网络对增强的依赖比 Transformer 强，因为它没有内置的“位置无关”归纳偏置之外的先验。
+常用的三件：
+
+\begin{enumerate}
+  \item \textbf{RandomResizedCrop}：随机尺度 + 随机长宽比裁切再缩放。它模拟“同一物体在不同距离”，
+        是卷积网络尺度不变性的主要来源。
+  \item \textbf{Mixup / CutMix}：把两张图线性混合或贴块。它们让模型学到“部分证据”，
+        但也削弱了“局部纹理”这一卷积先验，属于用数据换正则。
+  \item \textbf{Color jitter / 灰度化}：破坏颜色捷径，逼模型看形状。
+\end{enumerate}
+
+\begin{warnbox}
+\kp{增强不是万能的}增强与归一化的统计耦合：均值方差的估计会随增强分布改变。
+换了增强却没重算 mean/std，精度常掉 0.5--1 个点。这类问题在复现论文时最常见。
+\end{warnbox}
+
+
+\needspace{15\baselineskip}
+\section{算例：一次 fp16 累加会错多少}
+
+fp16 的尾数 11 位（含隐含位），相对分辨率 $2^{-11}\approx4.9\times10^{-4}$。
+累加 $n$ 项时，最坏误差按 $\sqrt n$ 增长（随机舍入），按 $n$ 增长（同向舍入）：
+
+\begin{equation}
+\frac{|\text{err}|}{|s|}\approx
+\begin{cases}
+\sqrt n\cdot2^{-11}, & \text{随机}\\
+n\cdot2^{-11}, & \text{同向}
+\end{cases}
+\end{equation}
+
+$n=4608$（$C=512$、$k=3$）：随机约 $3.3\times10^{-2}$，同向约 $2.25$——后者意味着结果可能完全错。
+所以 fp16 卷积必须用 fp32 累加器，这也是“混合精度”这个词的实际含义：
+\textbf{存储用 fp16，累加用 fp32}。
+
+\textbf{bf16 的取舍}：尾数只有 8 位（$2^{-8}\approx3.9\times10^{-3}$），精度更差，
+但指数范围与 fp32 相同，不会上溢/下溢。它适合“数值范围大、精度要求中等”的场景（如大模型激活），
+不适合小通道的精确累加。
+
+\section{深入：NHWC 为什么在 GPU 上更快}
+
+NCHW 下，一个像素的 $C$ 个通道在内存里相隔 $HW$ 个元素；NHWC 下相邻。
+GPU 的向量化加载一次取 4--8 个连续 float：
+
+\begin{itemize}
+  \item NCHW：同一像素的多通道要跨 $HW$ 步长，无法合并；只能沿 $W$ 方向取，适合滑窗；
+  \item NHWC：同一像素的通道连续，一次取 4 个通道，正好喂给 Tensor Core 的 $4\times4$ 片段。
+\end{itemize}
+
+所以卷积在 GPU 上多把张量转成 NHWC（或 NHWC4）再算；转置本身有成本，
+通常融合进前一层或后一层，避免单独一次全局转置。
+
+
+\needspace{15\baselineskip}
+\section{再深入：数据并行的通信账}
+
+$P$ 张卡数据并行，每步要对梯度做 all-reduce。通信量：
+
+\begin{equation}
+V=2\cdot\frac{P-1}{P}\cdot|\theta|\cdot4\ \text{B}.
+\end{equation}
+
+$|\theta|=25.6$M（ResNet-50）、$P=8$：约 $179$MB/步；$P=64$：约 $205$MB/步。
+按 100GB/s 的互联算，8 卡要 $1.8$ms/步，而一步计算约 $30$ms——通信占比 6\%，可接受。
+$P=1024$ 时通信占比升到 40\% 以上，这就是“大集群先撞通信墙”的算术原因。
+
+\textbf{梯度压缩}（fp16、Top-k 稀疏）能把 $V$ 降 2–100 倍，代价是收敛略慢。
+它适合带宽受限的集群，不适合单机多卡（那里 PCIe/NVLink 足够快）。
+

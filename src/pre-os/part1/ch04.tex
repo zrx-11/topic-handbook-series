@@ -1,0 +1,93 @@
+\chapter{内存与虚拟地址}
+\markboth{第 4 章\quad 内存与虚拟地址}{第 4 章\quad 内存与虚拟地址}
+
+虚拟内存是 OS 最成功的抽象：每个进程都以为自己有一整块连续内存。
+代价是“地址翻译”和“缺页处理”。这一章讲这两笔账。
+
+\section{物理与虚拟}
+
+MMU 把虚拟地址 $\mathrm{VA}$ 翻成物理地址 $\mathrm{PA}$，粒度是页（典型 4 KB）。
+
+\begin{equation}
+\mathrm{VA}=(\text{页号}\ \mathrm{VPN},\ \text{页内偏移});\qquad
+\mathrm{PT}:\ \mathrm{VPN}\mapsto \mathrm{PPN}.
+\end{equation}
+
+好处：隔离（进程 A 看不到 B 的页）、共享（只读页可映射多次）、稀疏（未用地址不占物理页）。
+
+\section{多级页表与 TLB}
+
+48 位地址、4 KB 页 $\Rightarrow$ 36 位页号；4 级页表，每级 9 位：
+
+\begin{equation}
+\text{每级}\ 2^9=512\ \text{项}\times 8\ \text{B}=4\ \text{KB}\ \text{恰好一页}.
+\end{equation}
+
+TLB 缓存最近的翻译。命中 1 周期，未命中要走 4 次内存访问（约 300 ns）。
+
+\textbf{大页（2 MB/1 GB）}减少级数与 TLB 压力，代价是内部碎片。
+
+\section{缺页与换页}
+
+缺页异常：页不在内存 → 从磁盘/SSD 调入 → 更新页表 → 重启指令。
+
+\begin{equation}
+\text{有效访问时间} = (1-p)\,\text{命中时间} + p\,\text{缺页代价}.
+\end{equation}
+
+$p=10^{-4}$、缺页 100 $\mu$s：$0.9999\times100\ \text{ns}+10^{-4}\times100\ \mu\text{s}\approx10.1\ \mu\text{s}$——
+\textbf{千分之一的缺页率，就能把平均访问时间放大一百倍}。
+
+\section{分配器}
+
+伙伴系统（buddy）：按 2 的幂分配，合并相邻空闲块。
+slab：为固定大小对象预分配，减少碎片与初始化。
+
+\textbf{内核分配器的目标是“可预测”}，不是“最快”：中断上下文里不能睡眠。
+
+\section{算例：页表的内存开销}
+
+单进程 48 位地址空间、4 级页表、每级 4 KB：最坏 4 级 $\times$ 512 项 $\times$ 8 B，
+但只有用到的分支才分配。实测一个普通进程页表约几十 KB 到几 MB。
+\textbf{一千个进程 $\times$ 几百 KB = 几百 MB 只用来存页表}——这就是“大页”与“五级页表”的动机。
+
+\section{深入：虚拟内存的代价}
+
+三笔账：
+\begin{enumerate}
+  \item \textbf{翻译}：TLB 未命中走多级页表；
+  \item \textbf{缺页}：$\mu$s 到 ms 级，取决于存储；
+  \item \textbf{碎片}：页内碎片（内部）+ 页框碎片（外部）。
+\end{enumerate}
+
+\textbf{“内存无限”的幻觉，是用“可能变慢”换来的}。实时系统因此常禁用按需换页。
+
+\begin{keypoint}
+\kp{虚拟内存的三件套}页表（映射）、TLB（缓存映射）、缺页处理（补映射）。
+三件都在“地址翻译”这条快路径上，任何一件出问题，整条路径变慢。
+\end{keypoint}
+
+\section{三个常见误解}
+\noindent\textbf{一、“虚拟内存就是磁盘交换”。}交换只是缺页处理的一种；
+虚拟内存的核心是“地址空间抽象”，不是“用磁盘扩容”。
+
+\noindent\textbf{二、“页越小越好”。}页小省内部碎片，但页表变大、TLB 覆盖变小；
+4 KB 是折中，不是最优。
+
+\noindent\textbf{三、“TLB 未命中就多访存一次”。}多级页表要访存 4 次（每级一次）；
+大页的作用就是把 4 次压成 1 次。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 48 位地址、4 KB 页、4 级页表，每级多少项？
+        提示：$2^{48-12-3\times9}=2^{9}=512$。
+  \item 1024 项 TLB、4 KB 页，最多覆盖多大地址空间？
+        提示：$1024\times4\ \mathrm{KB}=4$ MB。
+  \item 缺页率 $10^{-4}$、缺页 100 $\mu$s、命中 100 ns，平均访问时间？
+        提示：$0.9999\times100\ \mathrm{ns}+10^{-4}\times100\ \mu\mathrm{s}\approx10.1\ \mu$s。
+  \item 大页（2 MB）省了什么、费了什么？
+        提示：省页表项与 TLB 覆盖；费内部碎片与回收粒度。
+  \item ASLR 的熵从哪来？为什么它对 Spectre 类攻击帮助有限？
+        提示：栈/堆/库基址随机；但攻击者可反复探测，熵会被耗尽。
+\end{enumerate}
+

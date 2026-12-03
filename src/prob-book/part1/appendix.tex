@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与条件}\label{tab:cardO}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+概率三公理 & $P(A)\ge0$；$P(\Omega)=1$；可列可加 \\
+条件概率 & $P(A\mid B)=P(A\cap B)/P(B)$，$P(B)>0$ \\
+乘法公式 & $P(A\cap B)=P(B)P(A\mid B)$ \\
+全概率公式 & $P(A)=\sum_i P(B_i)P(A\mid B_i)$，$\{B_i\}$ 为划分 \\
+独立性 & $P(A\cap B)=P(A)P(B)$ \\
+期望（离散） & $\E[X]=\sum_k x_k p_k$ \\
+期望（连续） & $\E[X]=\int x f(x)\,dx$ \\
+期望线性性 & $\E[aX+bY]=a\E[X]+b\E[Y]$，不要求独立 \\
+方差 & $\Var(X)=\E[X^2]-(\E X)^2$ \\
+协方差 & $\Cov(X,Y)=\E[(X-\E X)(Y-\E Y)]$ \\
+相关系数 & $\rho=\Cov(X,Y)/\sqrt{\Var X\,\Var Y}\in[-1,1]$ \\
+二项分布 & $\mathrm{Bin}(n,p)$，均值 $np$，方差 $np(1-p)$ \\
+泊松分布 & $\mathrm{Pois}(\lambda)$，均值方差均为 $\lambda$ \\
+正态分布 & $N(\mu,\sigma^2)$，位置 $\mu$，尺度 $\sigma$ \\
+切比雪夫不等式 & $P(|X-\E X|\ge a)\le \Var(X)/a^2$ \\
+弱大数律 & $\bar X_n\xrightarrow{P}\mu$，独立同分布、方差有限 \\
+中心极限定理 & $(\bar X_n-\mu)/(\sigma/\sqrt n)\xrightarrow{d}N(0,1)$ \\
+蒙特卡洛估计 & $\hat I_n=n^{-1}\sum h(X_i)$，方差 $\Var(h)/n$ \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 样本空间与事件的关系是什么？为什么事件是子集而不是结果？
+        \textbf{要点}：结果 $\omega\in\Omega$，事件 $A\subseteq\Omega$。
+  \item 古典概型的等可能前提在什么情况下不成立？
+        \textbf{要点}：偏心装置、加权结果、不对称抽样。
+  \item 条件概率为什么要除以 $P(B)$？
+        \textbf{要点}：在收缩到 $B$ 的空间里重新归一。
+  \item 独立与互斥为什么一般不能同时成立？
+        \textbf{要点}：互斥时交概率为零，一般不等于概率之积。
+  \item 随机变量与普通函数有何异同？
+        \textbf{要点}：都是映射；概率经样本空间转移到取值上。
+  \item 连续分布的密度为什么可以大于 1？
+        \textbf{要点}：概率是密度积分，不是密度本身。
+  \item 期望线性性为什么不要求变量独立？
+        \textbf{要点}：加权平均逐项可加，与变量关系无关。
+  \item 协方差为零能否推出独立？
+        \textbf{要点}：不能，只排除线性关联。
+  \item 大数律与中心极限定理各回答什么问题？
+        \textbf{要点}：平均趋于中心；平均波动趋于正态。
+  \item 贝叶斯更新中先验从哪里来？敏感性为什么要交代？
+        \textbf{要点}：历史数据或专家判断；小样本下先验权重高。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 掷两颗骰子，点数和为 8 的概率？
+        \textbf{要点}：5/36。
+  \item $P(A)=0.6$、$P(B)=0.5$、$P(A\mid B)=0.4$，求 $P(A\cap B)$。
+        \textbf{要点}：$0.2$。
+  \item 袋中 4 红 6 蓝，不放回取两红的概率？
+        \textbf{要点}：$4/10\times3/9=2/15$。
+  \item $\mathrm{Bin}(15,0.4)$ 的均值与方差？
+        \textbf{要点}：$6$；$3.6$。
+  \item $\mathrm{Pois}(4)$ 取 2 的概率？
+        \textbf{要点}：$e^{-4}4^2/2\approx0.1465$。
+  \item $X$ 取 0、1、2 概率 $0.3,0.5,0.2$，求 $\E[X]$ 与 $\E[X^2]$。
+        \textbf{要点}：$0.9$；$1.3$。
+  \item $\Var X=25$，$n=100$ 独立样本，$\bar X$ 的标准差？
+        \textbf{要点}：$5/10=0.5$。
+  \item 频率 $p=0.3$，标准误差不超过 $0.02$，$n$ 至少多少？
+        \textbf{要点}：$\sqrt{0.21/n}\le0.02$，$n\ge525$。
+  \item 两状态链 $a=0.25$、$b=0.75$，求平稳分布。
+        \textbf{要点}：$\pi_0=0.75$，$\pi_1=0.25$。
+  \item 投点 $n=2500$ 估 $\pi$，$\hat q$ 标准差约多少？
+        \textbf{要点}：$\sqrt{0.785\times0.215/2500}\approx0.0082$。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 由条件概率定义推导乘法公式 $P(A\cap B)=P(B)P(A\mid B)$。
+        \textbf{要点}：定义式两边乘 $P(B)$。
+  \item 证明独立变量方差可加：$\Var(X+Y)=\Var X+\Var Y$。
+        \textbf{要点}：展开交叉项，独立使协方差为零。
+  \item 用切比雪夫不等式证明弱大数律（方差有限情形）。
+        \textbf{要点}：$\Var(\bar X)=\Var(X)/n$，界随 $1/n$ 趋于零。
+  \item 推导贝叶斯公式 $P(\theta\mid D)=P(D\mid\theta)P(\theta)/P(D)$。
+        \textbf{要点}：两次写条件概率，分子分母用全概率展开。
+  \item 推导蒙特卡洛估计的方差 $\Var(\hat I_n)=\Var(h(X))/n$。
+        \textbf{要点}：独立样本平均方差为单项方差除以 $n$。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termO}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+样本空间 & sample space & 所有可能结果的集合 \\
+事件 & event & 样本空间的子集 \\
+古典概型 & classical probability & 有限等可能结果下的计数概率 \\
+条件概率 & conditional probability & 已知信息下的归一概率 \\
+全概率公式 & law of total probability & 按划分加权求和 \\
+独立性 & independence & 交概率等于概率之积 \\
+随机变量 & random variable & 结果到实数的映射 \\
+分布律 & probability mass function & 离散取值概率列表 \\
+概率密度 & probability density function & 连续分布的积分密度 \\
+联合分布 & joint distribution & 多变量同时取值的分布 \\
+边缘分布 & marginal distribution & 消去其他变量后的分布 \\
+期望 & expectation & 取值按概率的加权平均 \\
+方差 & variance & 围绕均值的二阶散开 \\
+协方差 & covariance & 两变量共同偏离的二阶度量 \\
+相关系数 & correlation coefficient & 标准化后的线性关联 \\
+矩 & moment & 分布各阶加权平均 \\
+大数律 & law of large numbers & 样本平均趋于总体均值 \\
+中心极限定理 & central limit theorem & 平均波动渐近正态 \\
+平稳分布 & stationary distribution & 经转移不变的分布 \\
+蒙特卡洛 & Monte Carlo & 用随机采样估计期望与积分 \\
+\end{longtable}}

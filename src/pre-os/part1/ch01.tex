@@ -1,0 +1,97 @@
+\chapter{机器与指令}
+\markboth{第 1 章\quad 机器与指令}{第 1 章\quad 机器与指令}
+
+操作系统跑在一条边界上：一边是硬件，一边是程序。这一章讲这条边界上的四件事：
+特权级、中断、内存层次、启动。它们决定了“OS 能管什么、管不了什么”。
+
+\section{特权级}
+
+CPU 至少两级：内核态（ring 0）与用户态（ring 3）。用户态不能执行特权指令
+（改页表、关中断、访问 I/O 端口）。
+
+\begin{equation}
+\text{用户态}\ \xrightarrow{\ \text{syscall/trap}\ }\ \text{内核态}\ \xrightarrow{\ \text{iret}\ }\ \text{用户态}.
+\end{equation}
+
+\textbf{特权级是 OS 的地基}：没有它，任何程序都能改页表，“隔离”无从谈起。
+代价：每次跨越边界要保存现场，系统调用是 $\mu$s 级开销。
+
+\section{中断与异常}
+
+中断是“外部事件打断当前流”，异常是“当前指令出错”。两者都走中断向量表：
+
+\begin{equation}
+\text{中断}\to\text{保存现场}\to\text{查向量}\to\text{处理}\to\text{恢复}\to\text{返回}.
+\end{equation}
+
+三类事件：可屏蔽中断（设备）、不可屏蔽（硬件故障）、异常（缺页、除零、断点）。
+\textbf{OS 的“响应性”几乎全由中断路径决定}——路径越长，延迟越大。
+
+\section{内存层次}
+
+\begin{align}
+&\text{寄存器}\ 0.3\ \mathrm{ns}\ \to\ \text{L1}\ 1\ \mathrm{ns}\ \to\ \text{L2}\ 4\ \mathrm{ns}\ \notag\\
+&\qquad\to\ \text{DRAM}\ 80\ \mathrm{ns}\ \to\ \text{SSD}\ 100\ \mu\mathrm{s}\ \to\ \text{HDD}\ 10\ \mathrm{ms}.
+\end{align}
+
+\textbf{每往下一层，慢一个量级以上}。OS 的大部分设计（缓存、预取、批量 I/O）
+都是在“把访问留在上层”。
+
+\section{启动与固件}
+
+上电 → 固件（BIOS/UEFI）→ bootloader → 内核 → init。
+
+\begin{equation}
+\text{固件}\ \to\ \text{引导扇区/EFI 分区}\ \to\ \text{kernel}\ \to\ \text{用户态第一个进程}.
+\end{equation}
+
+UEFI 取代 BIOS 的两个理由：支持大于 2 TB 的启动盘（GPT）、启动更快（并行初始化）。
+\textbf{启动链的每一环都是攻击面}——安全启动（Secure Boot）就是给这条链加签名校验。
+
+\section{算例：中断的一次“现场保存”}
+
+假设保存 16 个通用寄存器 + 程序计数器 + 状态字，每次 4 字节：约 72 字节。
+在 3 GHz CPU 上，若每次存取 1 周期，理论 24 ns；实际因流水线冲刷与缓存，
+约 1--2 $\mu$s。\textbf{一万次中断/秒就吃掉 1--2\% 的 CPU}——这就是“中断合并”的原因。
+
+\section{深入：为什么特权级不能省}
+
+三种替代方案都失败过：
+\begin{enumerate}
+  \item \textbf{纯软件隔离}（如早期 Windows 3.1）：一个程序崩溃拖垮全系统；
+  \item \textbf{分段隔离}（x86 段寄存器）：粒度粗，难以表达稀疏地址空间；
+  \item \textbf{无隔离}（嵌入式裸机）：实时性好，但没有多任务可靠性。
+\end{enumerate}
+
+\textbf{特权级 + MMU 的组合，是“多任务可靠”的最低配置}。虚拟化（第 7 章）
+本质上是在特权级之上再加一层“虚拟特权级”。
+
+\begin{keypoint}
+\kp{一句话}OS 的全部权力来自三件硬件：特权级（能不能管）、中断（什么时候管）、
+MMU（管哪块）。\textbf{三件缺一件，抽象就立不住}。
+\end{keypoint}
+
+\section{三个常见误解}
+\noindent\textbf{一、“OS 是硬件的一部分”。}固件在 ROM 里，OS 在内核态运行，
+两者边界是“谁负责抽象”：固件只初始化，OS 才提供进程与文件。
+
+\noindent\textbf{二、“系统调用就是函数调用”。}普通函数调用不换特权级；
+系统调用要陷入内核、换栈、保存现场，成本高一个数量级。
+
+\noindent\textbf{三、“中断越少越好”。}轮询省中断，但延迟与 CPU 空转都上升；
+\textbf{取舍取决于事件频率}，不是“越少越好”。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 若去掉特权级，用户程序可直接执行 \texttt{hlt}、改 \texttt{cr3}，会发生什么？
+        提示：隔离的三根支柱是特权级、MMU、中断，缺一即塌。
+  \item 中断与异常各举两例，并说明异常为什么必须“精确”。
+        提示：缺页、除零、非法指令；精确指返回地址确定。
+  \item 一次中断现场 72 B、耗时 1.5 $\mu$s，每秒 1 万次中断占多少 CPU？
+        提示：$10^4\times1.5\ \mu\mathrm{s}=15$ ms，约 1.5\%。
+  \item 为什么开机要先进入保护模式、再开分页？
+        提示：实模式只有 1 MB 寻址，页表要放在可寻址的内存里。
+  \item L1、L2、主存、SSD、机械盘的典型延迟各是多少，差几个数量级？
+        提示：1 ns、4 ns、100 ns、100 $\mu$s、10 ms。
+\end{enumerate}
+

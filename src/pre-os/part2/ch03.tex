@@ -1,0 +1,88 @@
+\chapter{1964--1975：大型机、Multics、Unix}
+\markboth{第 3 章\quad 1964--1975：大型机、Multics、Unix}{第 3 章\quad 1964--1975：大型机、Multics、Unix}
+
+这十一年是三件事的交织：IBM 用 360 统一大型机，Multics 把“现代 OS”画成蓝图，
+Unix 用“减法”把它做成能跑的东西。\textbf{赢的是减法}。
+
+\section{System/360 与 OS/360}
+
+1964 年 IBM 发布 360 系列：同一套指令集、从低端到高端、同一 OS。
+兼容性第一次成为卖点。
+
+\begin{equation}
+\text{一个架构}\ \to\ \text{一个 OS}\ \to\ \text{一个软件生态}.
+\end{equation}
+
+代价：OS/360 的开发严重超支、延期，是软件工程史上著名的“失败的成功”。
+\textbf{它证明“兼容”值钱，也证明“大而全”难管}。
+
+\section{Multics 的失败}
+
+1969 年 Bell 退出，Multics 继续到 1970s 商业化，但从未成为主流。
+失败原因：
+\begin{enumerate}
+  \item 目标过大（公用计算、动态链接、层次文件系统一次全做）；
+  \item 硬件不配合（GE 机器性能不足）；
+  \item 工期与成本失控。
+\end{enumerate}
+
+\textbf{它的“失败”是产品失败，不是思想失败}：分层文件系统、动态链接、保护环，
+后来都被 Unix 与 Windows 继承。
+
+\section{Unix 1969/1973}
+
+Thompson 在 PDP-7 上写 Unics（1969），Ritchie 1973 用 C 重写（第四版）。
+两个决定：\textbf{小}（几千行）、\textbf{可移植}（C 让换机器只要重编译）。
+
+\begin{equation}
+\text{Unix} =\ \text{进程} + \text{文件} + \text{管道} + \text{shell}.
+\end{equation}
+
+\textbf{“一切皆文件”}让设备、管道、终端共用接口；“管道”让小程序组合成大工具。
+
+\section{为什么 Unix 赢}
+
+四条：
+\begin{itemize}
+  \item \textbf{可移植}：C 语言 + 少量汇编，换硬件成本低；
+  \item \textbf{许可宽松}：AT\&T 早期对大学免费，迅速扩散；
+  \item \textbf{设计哲学}：小、组合、文本流；
+  \item \textbf{社区}：BSD 分支、后来的 Linux，都是它的续集。
+\end{itemize}
+
+\section{算例：fork+exec 的成本}
+
+shell 执行一条命令：fork（复制页表，COW）→ exec（换程序映像）→ 等待。
+fork 约几十 $\mu$s，exec 约 ms 级（装映像）。\textbf{“每条命令一个新进程”}
+在 1970 年代可接受，在今天的高频场景（如 CGI）就太贵——这是后来“线程池/协程”的动机。
+
+\section{深入：Multics 与 Unix 的取舍}
+
+\begin{itemize}
+  \item \textbf{Multics}：先设计完整抽象，再实现；安全、功能全，但重；
+  \item \textbf{Unix}：先能跑，再迭代；简单、可用，但功能要“外挂”。
+\end{itemize}
+
+\textbf{“减法赢”不是普适规律}：在安全关键领域（后来的 seL4），
+“先设计再实现”反而赢。\textbf{取舍取决于“错了代价多大”}。
+
+\begin{keypoint}
+\kp{Unix 的三件遗产}进程（隔离）、文件（统一接口）、管道（组合）。
+三件都不是“最先进”，是“最够用”——\textbf{够用比完备更容易扩散}。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、360 的发布日。}1964 年 4 月 7 日，IBM 一次发布 6 个型号、44 种外设。
+“兼容机”这个词从此有了商业含义：同一份软件能跑在从低端到高端的整条线上。
+
+\noindent\textbf{二、UNIX 的名字。}原是 UNICS（Uniplexed Information and Computing Service），
+与 Multics（Multiplexed）相对；后来拼写改成 UNIX，商标归 AT\&T。
+
+\noindent\textbf{三、C 重写的版本。}1973 年第四版用 C 重写内核，
+1974 年 Ritchie 与 Thompson 的论文把它公开。\textbf{“可移植”不是设计目标，是重写的副产品}。
+
+\section{格局判断}
+Unix 赢在减法：进程、文件、管道三件抽象都不最先进，但最够用。\textbf{“够用”比“完备”更容易扩散}。
+但这条规律有边界：安全关键领域（seL4、航空）反过来选“先证明再实现”。
+\textbf{取舍取决于“错了代价多大”}，不是“哪个更优雅”。
+

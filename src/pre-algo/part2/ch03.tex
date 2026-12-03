@@ -1,0 +1,103 @@
+\chapter{1960--1969：分治、排序与摊还}
+\markboth{第 3 章\quad 1960--1969：分治、排序与摊还}{第 3 章\quad 1960--1969：分治、排序与摊还}
+
+1960 年代，算法开始有“教科书形状”：分治、递归式、下界、摊还，四个概念在同一时期成型。
+排序是它们的试验场——因为问题足够简单，能把常数与下界都算清楚。
+
+\section{Hoare 的快排}
+
+1961 年 Hoare 给出划分 + 递归：
+
+\begin{equation}
+T(n)=T(k)+T(n-k-1)+\Theta(n),
+\end{equation}
+
+$k$ 是划分后左段长度。平均 $k\approx n/2$，期望 $\Theta(n\log n)$；最坏 $k=0$，$\Theta(n^2)$。
+三数取中、随机 pivot、三路划分都是后来的修补。
+
+它是\textbf{就地}排序，缓存友好，所以实测常比归并快 1.5--2 倍——尽管理论比较次数更多。
+这是“渐进不决定实测”的最早、最常被引用的例子。
+
+\section{归并、Shell 与下界}
+
+归并排序（von Neumann 1945 的程序）稳定、$O(n\log n)$，代价是额外空间。
+Shell 排序（1959）是插入排序的分组版，复杂度依赖增量序列，最好的已知约 $O(n^{1.3})$。
+
+1960 年代同时确立了比较排序的下界 $\Omega(n\log n)$（判定树论证，见第一部 9.1）。
+上界与下界在 $n\log n$ 处合拢，排序问题从此“关闭”——除非常数或模型。
+
+\section{动态数组与摊还}
+
+变长数组（vector）的扩容策略：容量翻倍。$n$ 次追加的总复制量
+
+\begin{equation}
+1+2+4+\cdots+n<2n,
+\end{equation}
+
+摊还 $O(1)$。若每次只加一个槽，总复制量 $O(n^2)$——这是“扩容策略比扩容本身重要”的教训。
+
+\section{字符串：从朴素到线性}
+
+朴素匹配 $O(nm)$。1970 年前后，Morris、Pratt、Knuth 独立给出利用失配信息的线性算法，
+1977 年发表为 KMP：
+
+\begin{equation}
+O(n+m),
+\end{equation}
+
+关键是前缀函数 $\pi$ 把“已匹配的前缀”复用。它开启了一整条字符串算法线（后缀树、后缀数组、Aho--Corasick）。
+
+\begin{keypoint}
+\kp{1960 年代的遗产}排序的下界、快排的期望、摊还的聚合法、KMP 的线性——
+四件东西都还在每一本教材的第一部分。它们共同的方法论是：\textbf{先把问题简化到能证，再放回工程}。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：$n=8$ 的三种比较数}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{8 个元素的比较次数}
+\label{tab:sort8}
+\begin{tabular}{@{}p{3.8cm}p{4.4cm}p{4.6cm}@{}}
+\toprule
+\theadrow
+算法 & 式子 & 次数 \\
+\midrule
+快排期望 & $2(n+1)H_n-4n$ & 约 17 \\
+快排最坏 & $n(n-1)/2$ & 28 \\
+归并 & $n\log_2 n-n+1$ & 17 \\
+下界 & $\lceil\log_2(n!)\rceil$ & 16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$n=8$ 时快排期望与归并打平（17 次），下界 16。规模小的时候三者贴得很近，
+常数（交换次数、递归开销）开始主导——这也是“小数组切插入排序”的理论依据。
+
+
+\needspace{15\baselineskip}
+\section{深入：快排的工程改良}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{四种改良各治什么}
+\label{tab:quicksort-fix}
+\begin{tabular}{@{}p{3.6cm}p{4.4cm}p{4.4cm}@{}}
+\toprule
+\theadrow
+改良 & 治什么 & 代价 \\
+\midrule
+三数取中 & 有序输入的坏 pivot & 多两次比较 \\
+三路划分 & 大量重复键 & 多一个指针 \\
+introsort & 递归过深退化为堆排序 & 深度计数 \\
+小数组切插入 & 递归开销 & 阈值调参 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+introsort（Musser 1997）是工程标准：快排 + 深度超 $2\log n$ 时切堆排序，
+保证最坏 $O(n\log n)$。它把“期望好、最坏坏”改成“期望好、最坏也不坏”，
+代价是常数略增。\textbf{工程算法的常态：用一点点平均性能换最坏保证。}
+

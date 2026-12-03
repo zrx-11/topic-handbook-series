@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与判据速查卡}
+\markboth{附录 A\quad 公式与判据速查卡}{附录 A\quad 公式与判据速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与判据}\label{tab:cardO}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+数列极限 & $\forall\varepsilon>0,\ \exists N,\ n>N\Rightarrow|x_n-L|<\varepsilon$ \\
+函数极限 & $0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$ \\
+连续 & $\lim_{x\to a}f(x)=f(a)$，邻域不去心 \\
+导数 & $f'(a)=\lim_{h\to0}\dfrac{f(a+h)-f(a)}{h}$ \\
+可微等价 & $f(a+h)=f(a)+f'(a)h+o(h)$ \\
+拉格朗日中值定理 & $f(b)-f(a)=f'(\xi)(b-a)$，$\xi\in(a,b)$ \\
+Taylor 展开 & $f(a+h)=\sum_{k=0}^{n}f^{(k)}(a)h^k/k!+R_n(h)$ \\
+黎曼和 & $S=\sum_i f(\xi_i)\Delta x_i$，$\lambda\to0$ 取极限 \\
+牛顿-莱布尼茨公式 & $\int_a^b f(x)\,\mathrm dx=F(b)-F(a)$，$F'=f$ \\
+分部积分 & $\int u\,\mathrm dv=uv-\int v\,\mathrm du$ \\
+几何级数 & $\sum_{n=0}^{\infty}r^n=1/(1-r)$，$|r|<1$ \\
+比值判据 & $\rho=\lim|a_{n+1}/a_n|$，$\rho<1$ 收敛，$\rho>1$ 发散 \\
+收敛半径 & $R=1/\limsup|c_n|^{1/n}$，端点单独判断 \\
+方向导数 & $D_{\mathbf u}f=\nabla f\cdot\mathbf u$ \\
+多元链式法则 & $\mathrm dz/\mathrm dt=\partial_x f\,x'+\partial_y f\,y'$ \\
+散度 & $\nabla\cdot\mathbf F=\partial_xP+\partial_yQ+\partial_zR$ \\
+旋度 & $\nabla\times\mathbf F$，分量为偏导交叉差 \\
+欧拉法 & $y_{n+1}=y_n+h f(x_n,y_n)$，误差 $O(h)$ \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 数列极限的 $\varepsilon$-$N$ 定义约束哪一段项？
+        \textbf{要点}：$n>N$ 的尾部，前面有限项不影响。
+  \item 函数极限为何用去心邻域？
+        \textbf{要点}：$f(a)$ 是否定义、取值为何不影响极限。
+  \item 连续与极限定义差在哪两处？
+        \textbf{要点}：邻域不去心，右边等于 $f(a)$。
+  \item 可导与连续谁更强？
+        \textbf{要点}：可导必连续，连续不一定可导。
+  \item 线性化里 $o(h)$ 指什么？
+        \textbf{要点}：除以 $h$ 后趋于零的高阶小量。
+  \item 中值定理给出的是 $\xi$ 的位置还是存在性？
+        \textbf{要点}：只保证存在，一般不可显式求出。
+  \item 黎曼可积的上和下和判据是什么？
+        \textbf{要点}：$\sum(M_i-m_i)\Delta x_i\to0$。
+  \item 绝对收敛与条件收敛差别何在？
+        \textbf{要点}：前者绝对值级数收敛，可任意重排。
+  \item 多元可微与偏导存在是什么关系？
+        \textbf{要点}：可微蕴含偏导存在，反之不然。
+  \item 分布导数与普通导数的定义有何不同？
+        \textbf{要点}：分布导数作用在试验函数上，负号移过去。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 验证 $\lim_{x\to1}(2x+3)=5$，$\delta$ 取多少？
+        \textbf{要点}：$\delta=\varepsilon/2$。
+  \item 求 $f(x)=x^3$ 在 $x=2$ 处的导数。
+        \textbf{要点}：$f'(2)=12$。
+  \item 用二阶 Taylor 式估计 $\cos0.2$ 的余项上界。
+        \textbf{要点}：$|R_2|\le0.2^3/6\approx1.33\times10^{-3}$。
+  \item $\int_0^1 x^2\,\mathrm dx$ 的精确值？
+        \textbf{要点}：$1/3$。
+  \item $\int_0^\pi\sin x\,\mathrm dx$ 等于多少？
+        \textbf{要点}：$2$。
+  \item 几何级数 $\sum_{n=0}^{\infty}(1/2)^n$ 的和？
+        \textbf{要点}：$2$。
+  \item 幂级数 $\sum x^n/n$ 的收敛半径？
+        \textbf{要点}：$R=1$。
+  \item $f(x,y)=x^2y+y^3$ 在 $(1,1)$ 处梯度？
+        \textbf{要点}：$(2,4)$。
+  \item 解 $y'=2xy$。
+        \textbf{要点}：$y=Ce^{x^2}$。
+  \item 特征方程 $\lambda^2-3\lambda+2=0$ 的通解？
+        \textbf{要点}：$y=C_1e^x+C_2e^{2x}$。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 证明可导必连续。
+        \textbf{要点}：$f(a+h)-f(a)=h\cdot$差商，令 $h\to0$。
+  \item 由拉格朗日定理证明 $f'>0$ 时 $f$ 递增。
+        \textbf{要点}：两点差等于 $f'(\xi)$ 乘区间长。
+  \item 推导变上限积分 $F(x)=\int_a^x f$ 的导数。
+        \textbf{要点}：积分中值定理估计增量，令 $h\to0$。
+  \item 写出分部积分公式并指出其逆用的求导法则。
+        \textbf{要点}：逆用乘积法则 $(uv)'=u'v+uv'$。
+  \item 推导复合函数 $z=f(x(t),y(t))$ 的链式法则。
+        \textbf{要点}：全微分按偏导网络分层相乘相加。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termO}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+极限 & limit & 任意精度下邻域归宿的量词命题 \\
+连续 & continuity & 极限值等于函数值 \\
+间断 & discontinuity & 连续条件不成立的点 \\
+导数 & derivative & 差商的极限，一阶变化率 \\
+差商 & difference quotient & 区间上平均变化率 \\
+线性化 & linearization & $f(a)+f'(a)h$ 的一阶逼近 \\
+中值定理 & mean value theorem & 区间平均变化率落到某点导数 \\
+Taylor 展开 & Taylor expansion & 按导数阶数排列的局部逼近 \\
+极值 & extremum & 局部最大或最小值点 \\
+凸性 & convexity & 曲线位于切线上方或下方的性质 \\
+定积分 & definite integral & 分割求和在细度趋于零的极限 \\
+黎曼和 & Riemann sum & 分割取样后的加权和 \\
+可积性 & integrability & 上和下和之差趋于零的性质 \\
+原函数 & antiderivative & 导数等于被积函数的函数 \\
+分部积分 & integration by parts & 乘积法则的积分逆运算 \\
+级数 & series & 部分和序列的极限对象 \\
+收敛半径 & radius of convergence & 幂级数绝对收敛的区间半径 \\
+一致收敛 & uniform convergence & 余项对全区间一致趋零 \\
+偏导数 & partial derivative & 固定其余变量的单变量导数 \\
+梯度 & gradient & 偏导组成的最快增长方向向量 \\
+\end{longtable}}

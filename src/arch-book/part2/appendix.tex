@@ -1,0 +1,446 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{架构大事年表（1945--2026）}\label{tab:chronA}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1945 & EDVAC 报告草案 & 存储程序概念成文 \\
+1948 & Manchester Baby 运行程序 & 首台存储程序机器验证 \\
+1949 & EDSAC 投入实用 & 存储程序进入实用阶段 \\
+1964 & System/360 公布 & 指令集成为跨机型契约 \\
+1968 & THE 多道程序系统 & 分层结构的早期实践 \\
+1972 & Parnas 信息隐藏论文 & 模块分解按易变决策判据 \\
+1985 & 部门级 C/S 普及 & 交互与数据两侧拆分 \\
+1991 & CORBA 规范 & 跨平台对象请求代理 \\
+1993 & IBM MQ 系列 & 可靠消息传递产品化 \\
+1994 & GoF《设计模式》出版 & 23 个结构模式获得命名 \\
+1999 & ESB 概念流行 & 集成能力集中成总线 \\
+2000 & SOAP 1.1 与 WSDL & Web 服务契约栈成型 \\
+2003 & Evans《领域驱动设计》 & 限界上下文与领域边界 \\
+2006 & AWS EC2 上线 & 按需租用计算实例 \\
+2007 & 多租户 SaaS 普及 & 一套系统隔离多客户 \\
+2011 & Kafka 开源 & 分布式事件日志底座 \\
+2013 & Docker 发布 & 镜像一致打包与快速启动 \\
+2014 & 微服务文章 / K8s 开源 & 细粒度服务与容器编排 \\
+2015 & 事件驱动架构推广 & 异步事实传播链路 \\
+2020 & RAG 论文发表 & 检索增强生成链路成型 \\
+2021 & 平台工程术语成型 & 内部开发者平台收口通用能力 \\
+2022 & 大模型在线服务化 & 推理部署成为独立组件 \\
+2023 & 模块化单体讨论回潮 & 修正过度拆分 \\
+2024 & AI 评测闭环实践 & 数据回流与版本回归 \\
+2025 & 成本约束进入架构主表 & 单位用量成本核算 \\
+2026 & 本册截点 & 形态按阶段取舍 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、架构通史（必读）}
+\begin{itemize}
+  \item Bass、Clements、Kazman，《Software Architecture in Practice》——结构决策与质量属性的教材式整理；
+  \item Fowler，《Patterns of Enterprise Application Architecture》——企业应用结构模式。
+\end{itemize}
+
+\noindent\textbf{二、模块化与边界（必读）}
+\begin{itemize}
+  \item Parnas，《On the Criteria To Be Used in Decomposing Systems into Modules》（1972）——信息隐藏原始论文；
+  \item Evans，《Domain-Driven Design》——限界上下文与领域语言。
+\end{itemize}
+
+\noindent\textbf{三、服务化与分布式（选读）}
+\begin{itemize}
+  \item Fowler \& Lewis，《Microservices》（2014）——微服务风格的原始表述；
+  \item Newman，《Building Microservices》——服务拆分与运维代价；
+  \item Richardson，《Microservices Patterns》——补偿与最终一致性模式。
+\end{itemize}
+
+\noindent\textbf{四、演化与治理（选读）}
+\begin{itemize}
+  \item Freeman，《Head First Design Patterns》——GoF 模式的入门讲解；
+  \item Brook，《The Mythical Man-Month》——组织与软件规模的经典观察。
+\end{itemize}
+
+\noindent\textbf{五、云与多租户（选读）}
+\begin{itemize}
+  \item 云厂商公开架构文档：多租户隔离、配额与伸缩策略；
+  \item 关于 SaaS 多租户数据模型的工程实践文章。
+\end{itemize}
+
+\noindent\textbf{六、AI 系统架构（选读）}
+\begin{itemize}
+  \item Lewis 等，《Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks》（2020）；
+  \item 大模型推理部署与评测的公开工程博客与技术报告。
+\end{itemize}
+
+\noindent\textbf{七、动手项目（选做）}
+\begin{itemize}
+  \item 给一个小单体画出模块依赖图，统计耦合边并重划一处边界；
+  \item 为一个写接口补幂等键与去重记录，模拟重复请求；
+  \item 对比点对点直连与总线两种接法的连接数；
+  \item 给一段 RAG 链路各组件计时，定位延迟主体；
+  \item 估算两个现存模块的技术债利息，判断是否优先偿还。
+\end{itemize}
+
+\chapter{从零实现：七个小实验}
+\markboth{附录 F\quad 从零实现：七个小实验}{附录 F\quad 从零实现：七个小实验}
+
+以下代码在 Python 3 上可直接跑，用来“看见”正文里的结构概念。
+
+\noindent\textbf{1. 统计模块依赖边（耦合计数）}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+# 依赖表：模块 -> 所依赖的模块
+deps = {
+    "order": ["stock", "account"],
+    "stock": ["db"],
+    "account": ["db"],
+    "notify": ["db"],
+}
+edges = {(a, b) for a, bs in deps.items() for b in bs}
+print("依赖边数:", len(edges))
+for a, b in sorted(edges):
+    print(f"  {a} -> {b}")
+\end{lstlisting}
+
+\noindent\textbf{2. 幂等去重演示}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+seen = set()
+def settle(order_id, amount):
+    if order_id in seen:
+        return "duplicate, ignored"
+    seen.add(order_id)
+    return f"charged {amount}"
+
+print(settle("A-1", 100))
+print(settle("A-1", 100))   # 重复请求，不二次扣款
+\end{lstlisting}
+
+\noindent\textbf{3. 点对点连接数 vs 总线连接数}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+n = 8
+p2p = n * (n - 1) // 2
+bus = n
+print(f"点对点连接数: {p2p}; 总线连接数: {bus}")
+\end{lstlisting}
+
+\noindent\textbf{4. 延迟与吞吐小测}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import time, statistics
+lat = []
+for _ in range(2000):
+    t0 = time.perf_counter()
+    sum(range(500))
+    lat.append(time.perf_counter() - t0)
+lat.sort()
+print("mean us:", statistics.mean(lat) * 1e6)
+print("p99 us:", lat[int(len(lat) * 0.99)] * 1e6)
+print("throughput /s:", int(1 / statistics.mean(lat)))
+\end{lstlisting}
+
+\noindent\textbf{5. 多租户查询隔离校验}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def query(sql, tenant):
+    if f"tenant = {tenant}" not in sql:
+        raise ValueError("缺少租户条件，存在跨租户泄露风险")
+    return "rows"
+
+query("select * from orders where tenant = 7", 7)
+try:
+    query("select * from orders", 7)
+except ValueError as e:
+    print("拦截:", e)
+\end{lstlisting}
+
+\noindent\textbf{6. RAG 链路组件计时}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import time
+def step(name, fn):
+    t0 = time.perf_counter()
+    fn()
+    print(f"{name}: {(time.perf_counter()-t0)*1e3:.2f} ms")
+
+step("向量化", lambda: [0.1] * 64)
+step("检索", lambda: list(range(5)))
+step("生成(模拟)", lambda: sum(range(200000)))
+\end{lstlisting}
+
+\noindent\textbf{7. 技术债利息估算}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def debt_interest(extra_days_per_change, changes_per_year):
+    return extra_days_per_change * changes_per_year
+
+print("年利息(人日):", debt_interest(0.5, 40))
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termA2}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+存储程序 & stored-program concept & 程序与数据同存内存、可读写加载 \\
+指令集架构 & instruction set architecture & 对编程者可见的机器约定 \\
+微程序 & microprogramming & 指令由下层微程序解释执行 \\
+客户端-服务器 & client-server & 交互与数据分置两侧的结构 \\
+三层结构 & three-tier architecture & 表现/业务/数据纵向分层 \\
+设计模式 & design pattern & 反复出现的类关系结构命名 \\
+中间件 & middleware & 承接通信、翻译与调度的层 \\
+企业服务总线 & enterprise service bus & 集中路由与转换的集成总线 \\
+面向服务架构 & service-oriented architecture & 业务能力封装为可复用服务 \\
+Web 服务 & Web service & 以标准协议跨平台调用的服务 \\
+多租户 & multi-tenancy & 一套系统隔离服务多个客户 \\
+资源池 & resource pool & 硬件抽象后统一分配的资源集合 \\
+微服务 & microservice & 按业务能力独立部署的小服务 \\
+容器 & container & 应用与依赖一致打包的运行单元 \\
+领域驱动设计 & domain-driven design & 按领域上下文划分系统边界 \\
+事件驱动 & event-driven & 以事件投递替代直接调用 \\
+检索增强生成 & retrieval-augmented generation & 先检索资料再生成回答 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 推导点对点连接数公式 $n(n-1)/2$，并说明总线接法为何降到 $n$ 条。
+        \textbf{提示}：两两组合计数；总线接法每个系统只连总线一次。
+        \textbf{要点}：$n=8$ 时 28 条降到 8 条；集中点承担路由与转换。
+  \item 推导拆分前后链路延迟：单体进程内 2 ms，每跳网络加 2 ms，四环节三跳。
+        \textbf{提示}：延迟 = 基础 + 跳数 × 每跳开销。
+        \textbf{要点}：$2+3\times2=8$ ms；跳数由服务边界决定。
+  \item 推导幂等条件：重复请求结果与首次相同，需要唯一键与去重记录。
+        \textbf{提示}：动作可能已生效，响应丢失不等于失败。
+        \textbf{要点}：先查键是否存在，存在则返回首次结果。
+  \item 推导多租户隔离的必要条件：查询带租户条件、资源有配额、故障不互扰。
+        \textbf{提示}：共享代码与数据，隔离落在条件、限额与故障域。
+        \textbf{要点}：漏租户条件即泄露；单租户耗尽资源会拖垮全体。
+  \item 推导技术债利息随改动频率放大的关系，并判断偿还是否划算。
+        \textbf{提示}：利息 = 每次额外耗时 × 年改动次数。
+        \textbf{要点}：利息高于偿还成本则还债划算；低频低后果的债可挂着。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 架构四要素分解}\\
+\textbf{要证什么}：架构可拆为组件、连接、约束、决策四类要素。\\
+\textbf{怎么证}：枚举可运行系统的结构成分，归入四类，无遗漏无重叠。\\
+\textbf{数值核对}：无固定数值；四要素对应第 1 章定义式。\\
+\textbf{用在正文哪节}：1.1。\\
+\textbf{常见错解}：把架构等同于框图，漏掉约束与决策。
+
+\noindent\textbf{2. 内聚判断口径}\\
+\textbf{要证什么}：能否一句话说清模块职责，是内聚高低的判据。\\
+\textbf{怎么证}：功能内聚对应单一职责；说不清则内部服务多主题。\\
+\textbf{数值核对}：内聚六级由弱到强，目标为功能内聚。\\
+\textbf{用在正文哪节}：2.1。\\
+\textbf{常见错解}：代码行数少就认为内聚高。
+
+\noindent\textbf{3. 耦合边数下降}\\
+\textbf{要证什么}：重划边界后依赖边数从 12 降到 7。\\
+\textbf{怎么证}：逐条核对模块间依赖，去除控制耦合与公共耦合边。\\
+\textbf{数值核对}：$(12-7)/12\approx41.7\%$。\\
+\textbf{用在正文哪节}：2.5。\\
+\textbf{常见错解}：只看模块数量，不看依赖边类型。
+
+\noindent\textbf{4. 信息隐藏边界}\\
+\textbf{要证什么}：边界应按易变决策划分，而非按当前流程。\\
+\textbf{怎么证}：把预期会变的选型、格式、规则各自隔离进模块。\\
+\textbf{数值核对}：无；对应 Parnas 1972 判据。\\
+\textbf{用在正文哪节}：2.3。\\
+\textbf{常见错解}：把私有字段当成信息隐藏的全部。
+
+\noindent\textbf{5. 分层单向依赖}\\
+\textbf{要证什么}：$L_i$ 只调用 $L_{i-1}$，下层不引用上层概念。\\
+\textbf{怎么证}：沿依赖方向检查，反向引用即破坏分层。\\
+\textbf{数值核对}：三层路径两次层间调用。\\
+\textbf{用在正文哪节}：3.1。\\
+\textbf{常见错解}：偶尔跨层不算破坏规则。
+
+\noindent\textbf{6. 抽象泄漏不可消除}\\
+\textbf{要证什么}：底层约束必然透过抽象表现出来。\\
+\textbf{怎么证}：抽象忽略细节，但性能、限制仍以异常或卡顿漏上。\\
+\textbf{数值核对}：无；泄漏程度随抽象厚度变化。\\
+\textbf{用在正文哪节}：3.3。\\
+\textbf{常见错解}：好抽象可以完全不用了解底层。
+
+\noindent\textbf{7. 幂等等式}\\
+\textbf{要证什么}：$\mathrm{apply}(x)=\mathrm{apply}(\mathrm{apply}(x))$。\\
+\textbf{怎么证}：重复执行不改变结果，依赖唯一键去重。\\
+\textbf{数值核对}：重复请求只生成一笔记录。\\
+\textbf{用在正文哪节}：4.3。\\
+\textbf{常见错解}：把重试当成可靠性本身，忽略幂等。
+
+\noindent\textbf{8. 兼容改动分类}\\
+\textbf{要证什么}：删字段、改类型、改语义属于破坏兼容。\\
+\textbf{怎么证}：检查旧调用方按旧契约能否继续工作。\\
+\textbf{数值核对}：新增可选参数属向后兼容。\\
+\textbf{用在正文哪节}：4.2。\\
+\textbf{常见错解}：加字段在所有情况下都兼容。
+
+\noindent\textbf{9. 延迟与吞吐牵制}\\
+\textbf{要证什么}：加并发提吞吐，排队变长、尾部延迟上升。\\
+\textbf{怎么证}：排队论直觉：请求到达快于服务能力时队列堆积。\\
+\textbf{数值核对}：均值 50 ms、p99 300 ms 为 6 倍长尾。\\
+\textbf{用在正文哪节}：5.1。\\
+\textbf{常见错解}：只报吞吐不报尾部延迟。
+
+\noindent\textbf{10. 冗余成本倍数}\\
+\textbf{要证什么}：$k$ 份副本占用约 $k$ 倍资源，另加一致性协调。\\
+\textbf{怎么证}：副本各自存数据，存储与计算按份计。\\
+\textbf{数值核对}：3 副本约 3 倍资源。\\
+\textbf{用在正文哪节}：5.2。\\
+\textbf{常见错解}：只算冗余收益，不算副本成本。
+
+\noindent\textbf{11. ADR 可逆分级}\\
+\textbf{要证什么}：不可逆决策记全上下文与备选，可逆决策从简。\\
+\textbf{怎么证}：按换方向是否迁移数据、通知外部分类。\\
+\textbf{数值核对}：无；对应决策状态流转。\\
+\textbf{用在正文哪节}：6.3。\\
+\textbf{常见错解}：所有决策都写成正式 ADR。
+
+\noindent\textbf{12. 技术债利息公式}\\
+\textbf{要证什么}：年利息 = 每次额外耗时 × 年改动次数。\\
+\textbf{怎么证}：每次改动多付的理解与联动成本，按频次累计。\\
+\textbf{数值核对}：0.5 人日 × 40 次 = 20 人日。\\
+\textbf{用在正文哪节}：7.6。\\
+\textbf{常见错解}：技术债必须一次还清。
+
+\noindent\textbf{13. 绞杀者切流步数}\\
+\textbf{要证什么}：老系统按功能块逐步切流，每步可回滚。\\
+\textbf{怎么证}：逐功能迁移路由，比对新旧结果后再下线老路径。\\
+\textbf{数值核对}：切换日风险分摊到多个小步。\\
+\textbf{用在正文哪节}：7.3。\\
+\textbf{常见错解}：把绞杀者等同于一次性重写。
+
+\noindent\textbf{14. 治理分级}\\
+\textbf{要证什么}：不可逆跨团队决策走评审，局部可逆决策轻量记录。\\
+\textbf{怎么证}：按影响范围与可逆性分配流程重量。\\
+\textbf{数值核对}：无；治理服务于未来成本。\\
+\textbf{用在正文哪节}：8.3。\\
+\textbf{常见错解}：决策越往上收越稳妥。
+
+\noindent\textbf{15. 康威对应关系}\\
+\textbf{要证什么}：系统模块结构映射团队沟通结构。\\
+\textbf{怎么证}：观察扯皮接口与错位边界的对应关系。\\
+\textbf{数值核对}：无；组织调整需与系统迁移同步。\\
+\textbf{用在正文哪节}：9.1。\\
+\textbf{常见错解}：把定律当成配合差的借口。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. 存储程序切换成本}\\
+\textbf{要证什么}：存储程序把任务切换从小时级降到分钟级。\\
+\textbf{怎么证}：对比重接线时间与程序装入时间。\\
+\textbf{数值核对}：2 小时 vs 约 5 分钟，差两个数量级以上。\\
+\textbf{用在正文哪节}：第二部 1.4。\\
+\textbf{常见错解}：认为存储程序只提高了运算速度。
+
+\noindent\textbf{2. 契约锁定自由度}\\
+\textbf{要证什么}：公开指令集成为长期包袱，只能扩展不能删除。\\
+\textbf{怎么证}：兼容承诺要求新实现接住旧程序，内部手段受限。\\
+\textbf{数值核对}：低档机型用微程序慢速模拟复杂指令。\\
+\textbf{用在正文哪节}：第二部 2.4。\\
+\textbf{常见错解}：以为架构公布后内部可随意改。
+
+\noindent\textbf{3. 总线连接数}\\
+\textbf{要证什么}：8 系统总线接法连接数从 28 降到 8。\\
+\textbf{怎么证}：点对点为组合数，总线为每系统一条。\\
+\textbf{数值核对}：$8\times7/2=28$，总线 8。\\
+\textbf{用在正文哪节}：第二部 6.4。\\
+\textbf{常见错解}：只看连接数下降，忽视总线单点风险。
+
+\noindent\textbf{4. 策略模式成本拐点}\\
+\textbf{要证什么}：模式是否划算取决于变化点数量与增长率。\\
+\textbf{怎么证}：对比间接层成本与隔离多种规则的收益。\\
+\textbf{数值核对}：两种规则时模式偏贵，六种以上时偏划算。\\
+\textbf{用在正文哪节}：第二部 5.4。\\
+\textbf{常见错解}：按模式名录完备性选择结构。
+
+\noindent\textbf{5. SOA 链路跳转延迟}\\
+\textbf{要证什么}：四服务编排链路延迟高于进程内调用。\\
+\textbf{怎么证}：累加序列化、路由、反序列化各跳开销。\\
+\textbf{数值核对}：进程内数毫秒，串起后数十毫秒。\\
+\textbf{用在正文哪节}：第二部 7.4。\\
+\textbf{常见错解}：把服务调用等同于本地函数调用。
+
+\noindent\textbf{6. 多租户隔离条件}\\
+\textbf{要证什么}：共享系统必须在数据、资源、故障三层隔离。\\
+\textbf{怎么证}：逐层检查泄露、耗尽、互扰路径。\\
+\textbf{数值核对}：查询遗漏租户条件即跨租户泄露。\\
+\textbf{用在正文哪节}：第二部 8.5。\\
+\textbf{常见错解}：共用代码就等于共用一切。
+
+\noindent\textbf{7. 微服务跳转延迟}\\
+\textbf{要证什么}：三跳网络使链路从约 2 ms 升到 8--15 ms。\\
+\textbf{怎么证}：基础延迟加跳数乘每跳网络开销。\\
+\textbf{数值核对}：$2+3\times(2\sim4)\approx8\sim14$ ms。\\
+\textbf{用在正文哪节}：第二部 9.4。\\
+\textbf{常见错解}：拆分只带来独立发布，不计网络成本。
+
+\noindent\textbf{8. 事件重复投递幂等}\\
+\textbf{要证什么}：事件至少一次投递下，消费端必须幂等。\\
+\textbf{怎么证}：通道可能重发，消费按业务键去重。\\
+\textbf{数值核对}：重复事件只产生一次副作用。\\
+\textbf{用在正文哪节}：第二部 10.2。\\
+\textbf{常见错解}：认为消息队列保证不重复。
+
+\noindent\textbf{9. 流处理窗口状态}\\
+\textbf{要证什么}：流处理需保存窗口状态以完成聚合关联。\\
+\textbf{怎么证}：逐条到达的数据要跨窗口累积，状态可重建。\\
+\textbf{数值核对}：窗口大小与水位线决定状态规模。\\
+\textbf{用在正文哪节}：第二部 10.3。\\
+\textbf{常见错解}：把流处理当成小批量批处理。
+
+\noindent\textbf{10. RAG 延迟构成}\\
+\textbf{要证什么}：检索占小头，模型生成是延迟主体。\\
+\textbf{怎么证}：分别计时向量化、检索、生成三段。\\
+\textbf{数值核对}：检索个位数 ms，生成数百 ms 到数秒。\\
+\textbf{用在正文哪节}：第二部 11.5。\\
+\textbf{常见错解}：回答质量问题一律归因模型。
+
+\noindent\textbf{11. 平台收口重复劳动}\\
+\textbf{要证什么}：通用部署、环境、监控事项由平台统一承接。\\
+\textbf{怎么证}：识别多团队重复处理的同类事项，沉淀自助接口。\\
+\textbf{数值核对}：平台本身成为需要维护的产品。\\
+\textbf{用在正文哪节}：第二部 11.1。\\
+\textbf{常见错解}：平台化只会增加一层官僚。
+
+\noindent\textbf{12. 单体回潮成本拐点}\\
+\textbf{要证什么}：分布式成本超过独立部署收益时，收回单体更经济。\\
+\textbf{怎么证}：比较运维、网络、一致性成本与独立发布收益。\\
+\textbf{数值核对}：小团队低流量场景拐点偏向模块化单体。\\
+\textbf{用在正文哪节}：第二部 12.2。\\
+\textbf{常见错解}：把回潮理解为否定服务化。

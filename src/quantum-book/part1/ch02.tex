@@ -1,0 +1,90 @@
+\chapter{算符与测量}
+\markboth{第 2 章\quad 算符与测量}{第 2 章\quad 算符与测量}
+
+状态是向量，改变状态的手段是算符，读取结果的手段是测量。这一章讲三件事：
+算符怎么写成矩阵、什么样的算符对应可观测物理量、投影测量按什么规则给出
+概率与塌缩结果。门操作（第 4 章）是一类特殊的酉算符，先把一般算符立住。
+
+\section{线性算符与矩阵}
+
+量子算符是线性映射：$U(a|\psi\rangle+b|\varphi\rangle)=aU|\psi\rangle+bU|\varphi\rangle$。
+在 $|0\rangle,|1\rangle$ 基下，它写成 $2\times2$ 复矩阵。常用的泡利矩阵为
+\begin{equation}
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\end{equation}
+算符乘积对应复合操作；一般来说矩阵乘法不交换，$XY\neq YX$，
+这正是量子门之间顺序重要的代数根源。
+
+\section{厄米算符与谱分解}
+
+可观测物理量由厄米算符表示：$A=A^\dagger$，即矩阵转置共轭等于自身。
+厄米算符有实本征值与正交本征向量，可做谱分解
+\begin{equation}
+A=\sum_j a_j|a_j\rangle\langle a_j|,\qquad a_j\in\R .
+\end{equation}
+本征值是测量可能得到的数值；本征态是测量后可能落入的状态。
+酉算符满足 $U^\dagger U=I$，保内积、保归一化，是“不产生耗散的演化”。
+
+\section{投影测量与波包塌缩}
+
+沿厄米算符 $A$ 的投影测量：测得 $a_j$ 的概率为
+\begin{equation}
+p(a_j)=\langle\psi|\Pi_j|\psi\rangle,\qquad
+\Pi_j=|a_j\rangle\langle a_j|,
+\end{equation}
+测得后状态塌缩到 $\Pi_j|\psi\rangle/\sqrt{p(a_j)}$。
+期望值 $\langle A\rangle=\langle\psi|A|\psi\rangle=\sum_j a_j p(a_j)$。
+\textbf{测量是一个非酉、不可逆的更新}：塌缩本身不能被门操作反向撤销，
+环境与测量仪器的引入把纯演化变成了开放过程（第 5 章）。
+
+\begin{keypoint}
+\kp{一句话}算符是线性映射；可观测是厄米算符，本征值即读数；
+测量按投影概率取值并塌缩。\textbf{酉演化可逆、投影测量不可逆，这两条边界
+贯穿纠错与平台选型。}
+\end{keypoint}
+
+\section{算例：测量概率与期望值}
+
+设 $|\psi\rangle=\frac{1}{\sqrt2}(|0\rangle+|1\rangle)$，沿 $Z$ 基测量。
+$p(0)=|\langle0|\psi\rangle|^2=1/2$，$p(1)=1/2$。
+$Z$ 的期望值 $\langle Z\rangle=0.5\times1+0.5\times(-1)=0$。
+改沿 $X$ 基测量：$|\psi\rangle=|+\rangle$ 本身就是 $X$ 的本征态，
+测得 $+1$ 的概率为 1。\textbf{同一状态，测量轴不同，概率分布完全不同}——
+没有脱离测量基的“本来取值”。
+
+\section{深入：通用测量与 POVM 概览}
+
+投影测量是最基本的一类。更一般的测量用正算符取值测度（POVM）描述：
+一组正算符 $E_j$ 满足 $\sum_j E_j=I$，概率 $p(j)=\langle\psi|E_j|\psi\rangle$，
+不要求 $E_j$ 是投影、也不指定后态。POVM 覆盖了辅助比特联合测量、
+非破坏性读出等情形；本书后续章节只在需要时回到这个一般框架，
+线路模型下的标准计算默认投影测量。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“算符作用就是把态变成经典值”。}算符先作用成新的态向量，
+读数要靠随后的测量；演化与测量是两步，不能合并成“算符直接出结果”。
+
+\noindent\textbf{二、“任意矩阵都能当可观测物理量”。}只有厄米算符对应实本征值的
+物理量；非厄米矩阵一般描述耗散或条件过程，不代表可观测量。
+
+\noindent\textbf{三、“测量可以被同一个线路里的门撤销”。}塌缩不可逆；
+后续门只能在塌缩后的态上继续操作，不能把塌缩前的相位找回来。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 写出 $X|0\rangle$ 与 $X|1\rangle$ 的结果，并说明 $X$ 对应什么经典操作。
+        提示：$X$ 交换两个基矢，即比特翻转。
+  \item 验证 $Z$ 是厄米矩阵：写出 $Z^\dagger$ 并与 $Z$ 比较。
+        提示：对角实矩阵自动厄米。
+  \item 求 $|\psi\rangle=|1\rangle$ 沿 $Z$ 测量的概率分布与期望值。
+        提示：本征态，$p(-1)=1$，期望 $-1$。
+  \item 为什么酉算符保归一化？用 $U^\dagger U=I$ 说明内积不变。
+        提示：$\langle\psi|U^\dagger U|\psi\rangle=\langle\psi|\psi\rangle$。
+  \item POVM 与投影测量的差别在哪两条？
+        提示：$E_j$ 不必是投影，后态可不指定。
+\end{enumerate}
+
+\needspace{15\baselineskip}

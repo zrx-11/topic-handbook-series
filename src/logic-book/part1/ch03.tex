@@ -1,0 +1,133 @@
+\chapter{一阶逻辑}
+\markboth{第 3 章\quad 一阶逻辑}{第 3 章\quad 一阶逻辑}
+
+一阶逻辑在命题之上加入量词、项与谓词，把原子命题内部结构写出来。
+这一章讲词汇与形成规则、模型与解释、一阶后承，并在最后划清
+一阶与二阶的分界。代价是：一旦有量词，真值表式的枚举不再可行，
+语义必须靠模型与赋值来定义。
+
+\section{词汇：常元、变元、项与谓词}
+
+一阶语言由符号表组成：
+
+\begin{itemize}
+  \item \term{个体常元} $a,b,c,\ldots$：指固定个体；
+  \item \term{个体变元} $x,y,z,\ldots$：在论域中取值；
+  \item \term{函项符号} $f,g,\ldots$：由个体生成个体；
+  \item \term{谓词符号} $P,Q,R,\ldots$：表示性质与关系；
+  \item 联结词 $\neg,\land,\lor,\to,\leftrightarrow$ 与量词
+        $\forall,\exists$；
+  \item 标点：括号与逗号。
+\end{itemize}
+
+\term{项}（term）归纳定义：常元与变元是项；若 $t_1,\ldots,t_n$
+是项，$f(t_1,\ldots,t_n)$ 是项。谓词作用在项上得到原子公式，
+如 $P(x)$、$R(a,b)$。
+
+\section{量词与约束}
+
+全称量词 $\forall x$ 读作“对所有 $x$”，存在量词 $\exists x$
+读作“存在 $x$”。量词后面紧跟一个公式，变元在量词之下出现为
+\term{约束出现}，否则为\term{自由出现}。
+
+\begin{align}
+\forall x\,(P(x)\to Q(x)) &: \text{凡 }P\text{ 皆 }Q,\\
+\exists x\,(R(x,a)) &: \text{存在与 }a\text{ 有 }R\text{ 关系者}.
+\end{align}
+
+没有自由变元的公式是\term{句子}（sentence），其真假不依赖
+临时赋值。量词的次序有实质意义：$\forall x\exists y\,R(x,y)$
+与 $\exists y\forall x\,R(x,y)$ 不等价。
+
+\section{模型、解释与赋值}
+
+一个\term{模型}（model）$\mathcal M=\langle D,I\rangle$ 由论域
+$D$ 与解释 $I$ 组成：常元解释为 $D$ 中元素，谓词解释为 $D$ 上
+的关系，函项解释为 $D$ 上的函数。一个\term{赋值} $s$ 给自由
+变元指派 $D$ 中元素。公式在模型与赋值下按归纳定义判定：
+
+\begin{align}
+\mathcal M,s\models P(t) &: \text{项的值落在 }P^\mathcal M\text{ 中},\\
+\mathcal M,s\models\forall x\,\varphi &: \text{每个 }x\text{ 取值皆使 }\varphi\text{ 成立},\\
+\mathcal M,s\models\exists x\,\varphi &: \text{存在某 }x\text{ 取值使 }\varphi\text{ 成立}.
+\end{align}
+
+句子的真假与赋值无关，只由模型决定。
+
+\section{一阶可满足性与后承}
+
+公式集 $\Sigma$ 在模型 $\mathcal M$ 中\term{满足}，记
+$\mathcal M\models\Sigma$；存在模型满足 $\Sigma$ 则 $\Sigma$
+\term{可满足}。\term{一阶语义后承}记 $\Sigma\models\varphi$：
+凡满足 $\Sigma$ 的模型皆满足 $\varphi$。
+
+\begin{equation}
+\Sigma\models\varphi \;\iff\;
+\text{不存在模型使 }\Sigma\text{ 真而 }\varphi\text{ 假}.
+\end{equation}
+
+与命题层不同，一阶公式的解释随论域大小、谓词外延改变；同一
+公式在一个模型里真、在另一个模型里假，是常态。
+
+\section{算例：给定模型判定公式}
+
+设论域 $D=\{1,2,3\}$，常元 $a^\mathcal M=1$，二元关系
+$R^\mathcal M=\{(1,2),(2,3),(3,1)\}$。判定：
+
+\begin{enumerate}
+  \item $\exists x\,R(x,a)$：$R$ 的客体为 $1$ 的对是 $(3,1)$，
+        存在，公式真。
+  \item $\forall x\exists y\,R(x,y)$：每个元素都有出边，真。
+  \item $\exists y\forall x\,R(x,y)$：要求同一客体被所有 $x$
+        连接，$R$ 中无此元素，假。
+\end{enumerate}
+
+第三式与第二式量词次序互换后由真变假，正说明次序不可交换。
+
+\section{深入：一阶与二阶的分界}
+
+\term{二阶逻辑}允许量词作用于谓词与函项变元，如
+$\forall P\,(P(x)\lor\neg P(x))$，可以表达“所有性质”一类
+内容。分界处有两条硬结论：标准语义下二阶逻辑不具备一阶那样
+的完备证明系统，也不满足紧致性；一阶逻辑则有完备、紧致的
+证明系统（第 4、9 章）。表达力与证明性质在这里此消彼长：
+二阶能说更多，却换不到一阶式的全套元性质。
+
+\begin{keypoint}
+\kp{一句话}一阶逻辑以常元、变元、项、谓词和量词写成公式，真假
+由模型（论域加解释）与赋值判定；后承是“所有满足前提的模型
+皆满足结论”；二阶把量词提到谓词层，表达力更强但完备性与
+紧致性不再保持。
+\end{keypoint}
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“谓词就是函数”。}一元谓词解释为论域子集，
+二元谓词解释为二元关系；函项符号才解释为函数。两者在模型里
+是不同类对象，不可互换。
+
+\noindent\textbf{二、“全称句写成合取”。}$\forall x\,(P(x)\to Q(x))$
+用蕴涵；写成 $\forall x\,(P(x)\land Q(x))$ 会要求一切对象同时
+满足两谓词，含义过强。
+
+\noindent\textbf{三、“模型里论域越大公式越真”。}量词随论域取值，
+换论域可能使全称句由真变假；公式真假必须结合给定模型判断，
+不随论域大小单调变化。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 把“所有学生都通过了考试”写成一阶式，指出量词与谓词。
+        提示：$\forall x\,(\mathrm{Student}(x)\to\mathrm{Pass}(x))$。
+  \item 区分自由出现与约束出现：$R(x,a)$ 中 $x$ 处于什么位置？
+        提示：无量词约束时为自由出现。
+  \item 写出“存在某人喜欢所有人”的一阶式。
+        提示：$\exists x\forall y\,\mathrm{Likes}(x,y)$。
+  \item 给定模型 $\{a,b\}$，$P^\mathcal M=\{a\}$，判定
+        $\exists x\,P(x)$ 与 $\forall x\,P(x)$ 的真假。
+        提示：前者真，后者假。
+  \item 说明 $\forall x\exists y\,R(x,y)$ 为何不推出
+        $\exists y\forall x\,R(x,y)$。
+        提示：给一个二元关系作反例，如严格小于。
+\end{enumerate}
+
+\needspace{15\baselineskip}

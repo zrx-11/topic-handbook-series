@@ -1,0 +1,118 @@
+\chapter{递归与求和：把 $T(n)$ 解出来}
+\markboth{第 2 章\quad 递归与求和：把 $T(n)$ 解出来}{第 2 章\quad 递归与求和：把 $T(n)$ 解出来}
+
+分治算法的代价是一个递归式。解它有三种办法：代入猜、画递归树、套主定理。
+三种都要会——主定理套不上的时候，前两种才救场。
+
+\section{递归树：先看形状}
+
+归并排序：
+
+\begin{equation}
+T(n)=2T(n/2)+cn .
+\end{equation}
+
+每层总代价 $cn$，共 $\log_2 n$ 层，叶子 $n$ 个各 $O(1)$：
+
+\begin{equation}
+T(n)=cn\log_2 n+cn=\Theta(n\log n).
+\end{equation}
+
+递归树的用途不是精确解，是\textbf{看出哪一层最贵}。若每层代价递减（如 $T(n)=T(n/2)+n$），
+总和由顶层决定，$O(n)$；若递增（如 $T(n)=2T(n/2)+n^2$），由底层决定，$O(n^2)$；
+若持平，每层乘层数。
+
+\section{主定理}
+
+对 $T(n)=aT(n/b)+f(n)$，$a\ge1$、$b>1$，比较 $f(n)$ 与 $n^{\log_b a}$：
+
+\begin{enumerate}
+  \item $f(n)=O(n^{\log_b a-\epsilon})$：$T=\Theta(n^{\log_b a})$；
+  \item $f(n)=\Theta(n^{\log_b a})$：$T=\Theta(n^{\log_b a}\log n)$；
+  \item $f(n)=\Omega(n^{\log_b a+\epsilon})$ 且 $af(n/b)\le cf(n)$：$T=\Theta(f(n))$。
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{四个常见递归式}
+\label{tab:recurrence}
+\begin{tabular}{@{}p{5.0cm}p{3.2cm}p{3.2cm}p{3.6cm}@{}}
+\toprule
+\theadrow
+递归式 & $n^{\log_b a}$ & 情形 & 解 \\
+\midrule
+$2T(n/2)+n$ & $n$ & 2 & $n\log n$ \\
+$2T(n/2)+n^2$ & $n$ & 3 & $n^2$ \\
+$4T(n/2)+n$ & $n^2$ & 1 & $n^2$ \\
+$2T(n/2)+n/\log n$ & $n$ & 无 & $n\log\log n$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+最后一行是主定理的边界：$n/\log n$ 比 $n$ 小，但不是“多项式小”（差一个 $1/\log n$），
+情形 1 与 3 都不满足。它的解是 $n\log\log n$，要用递归树或代入法。
+
+\section{代入法与常数}
+
+猜 $T(n)\le cn\log n$，代入：
+
+\begin{equation}
+T(n)\le 2c\frac n2\log\frac n2+cn=cn\log n-cn+cn=cn\log n .
+\end{equation}
+
+代入法的技巧是\textbf{把低阶项吸收进常数}：先证 $T(n)\le cn\log n-dn$，再抬到 $cn\log n$。
+直接猜紧界常常卡住，多留一个负项就通了。
+
+\begin{keypoint}
+\kp{常数也要算}归并排序的比较次数约 $n\log_2 n$，移动次数约 $6n\log_2 n$（链表归并与数组归并差很多）。
+渐进相同，实测差 2--3 倍——第二部第 12 章会讲怎么把常数写进评测。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：三棵递归树的逐层账}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三种递归式在 $n=1024$ 时的逐层代价}
+\label{tab:recursion-layers}
+\begin{tabular}{@{}p{3.6cm}p{3.4cm}p{3.4cm}p{3.6cm}@{}}
+\toprule
+\theadrow
+递归式 & 第 $j$ 层代价 & 层数 & 总和 \\
+\midrule
+$2T(n/2)+n$ & $n$ & $\log_2 n=10$ & $10n+n=11n$ \\
+$T(n/2)+n$ & $n/2^j$ & $\log_2 n$ & $<2n$ \\
+$2T(n/2)+n^2$ & $n^2/2^j$ & $\log_2 n$ & $<2n^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+第一行是“每层持平”，总和 = 层数 × 每层；第二行是“几何递减”，总和由顶层决定；
+第三行是“几何递增”，总和由底层决定（这里底层是 $n^2$ 的叶子，仍 $<2n^2$）。
+三行对应主定理的三种情形，也是递归树能给出的全部直觉。
+
+\textbf{核对}：$n=1024$ 时第一行 $11\times1024=11{,}264$；
+直接代公式 $n\log_2 n+n=1024\cdot10+1024=11{,}264$，一致。
+
+
+\needspace{15\baselineskip}
+\section{深入：主定理失效时怎么办}
+
+两个典型失效：
+
+\begin{enumerate}
+  \item $T(n)=2T(n/2)+n/\log n$：$f$ 比 $n$ 小但非多项式小，解是 $n\log\log n$；
+  \item $T(n)=T(n/3)+T(2n/3)+n$：不是 $aT(n/b)$ 形式，主定理套不上。
+\end{enumerate}
+
+第二条用 Akra--Bazzi 方法：猜 $T(n)=\Theta(n)$，代入验证
+
+\begin{equation}
+\frac n3+\frac{2n}3=n,
+\end{equation}
+
+系数和恰好为 1，所以线性解成立。\textbf{系数和 $<1$ 时解是 $n$，$>1$ 时超线性}——
+这是“分治平衡”的定量版本：不平衡的分治（$1/3$ 与 $2/3$）仍是线性的，
+但常数与深度不同。
+

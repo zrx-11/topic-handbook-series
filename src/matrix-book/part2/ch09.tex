@@ -1,0 +1,77 @@
+\chapter{1970s：BLAS 与分层实现}
+\markboth{第 9 章\quad BLAS 与分层实现}{第 9 章\quad BLAS 与分层实现}
+
+算法定型之后，下一个问题是怎么在不同机器上高效复用。这一章看 BLAS 如何把矩阵
+运算分层标准化，以及缓存分块与快速乘法怎样改变矩阵乘的实现。代价：标准接口固定了
+运算粒度，结构信息（稀疏、对称）要靠更高层约定补回来。
+
+\section{调用约定的标准化：BLAS 1}
+
+1979 年 Lawson、Hanson、Kincaid、Krogh 发表 BLAS 1：向量级标准子程序，
+内积、axpy、数乘、范数、旋转等。各机器按同一接口实现，上层程序可移植。
+\textbf{标准化先从最短的向量运算开始}，因为它最容易在不同架构上对齐。
+
+\begin{equation}
+\text{axpy}: y\leftarrow\alpha x+y,\qquad
+\text{dot}: s\leftarrow x^Ty.
+\end{equation}
+
+\section{从向量运算到矩阵运算：BLAS 2/3}
+
+BLAS 2（1984--1988）覆盖矩阵--向量运算；BLAS 3（1990，Dongarra 等）
+覆盖矩阵--矩阵运算。粒度越粗，数据复用比例越高：
+
+\begin{equation}
+\text{BLAS 1: }O(n)\text{ 数据，}O(n)\text{ 运算};\qquad
+\text{BLAS 3: }O(n^2)\text{ 数据，}O(n^3)\text{ 运算}.
+\end{equation}
+
+\textbf{粗粒度运算把数据留在层次快的缓存里反复用}，是高性能线性代数的基本思路。
+
+\section{缓存分块与 Strassen}
+
+缓存按层次组织，整矩阵装不进上层缓存时，矩阵乘按小块分做（blocking），
+每块在缓存内完成。Strassen 1969 年用递归分治把乘法复杂度降到 $O(n^{\log_2 7})$，
+约 $n^{2.807}$；常数大、数值稳定性有代价，工程中只在足够大的矩阵上使用。
+
+\section{算例：矩阵乘的三层循环}
+
+$n\times n$ 矩阵乘 $C\leftarrow AB$ 的朴素三层循环共 $2n^3$ 次乘加。
+$n=1000$ 时约 $2\times10^9$ 次浮点运算；数据量 $3n^2=3\times10^6$ 个数。
+按 BLAS 3 分块后，一块数据在缓存内复用多次，\textbf{运算/数据比提高}，
+带宽不再是唯一瓶颈。
+
+\section{深入：标准化丢掉了什么、保留了什么}
+
+BLAS 标准化在可移植性与性能之间取了平衡：
+
+\begin{enumerate}
+  \item \textbf{保留}：运算语义、参数顺序、精度口径；各厂商可在自家硬件上优化内核。
+  \item \textbf{丢掉}：稀疏结构与矩阵特殊对称性不进入 BLAS 接口，需上层库处理。
+  \item \textbf{限制}：标准粒度固定，新硬件的新型数据路径要等接口扩展。
+\end{enumerate}
+
+\textbf{BLAS 是“语义标准 + 高性能内核”的分层协议}，上层不操心指令，下层不操心语义。
+
+\begin{keypoint}
+\kp{一句话}BLAS 把向量、矩阵--向量、矩阵--矩阵运算分层标准化，缓存分块提升数据复用。
+\textbf{标准化换来可移植，结构信息上移到更高层处理。}
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、BLAS 1 的出处。}1979 年发表于 ACM TOMS，作者 Lawson、Hanson、
+Kincaid、Krogh；子程序命名沿用早期 Fortran 惯例（如 \texttt{ saxpy}）。
+
+\noindent\textbf{二、BLAS 3 的时间。}矩阵--矩阵级 BLAS 由 Dongarra、Duff、
+Hammarling、Sorensen 1990 年发表，与高性能分块实现配套。
+
+\noindent\textbf{三、Strassen 算法。}1969 年提出，7 次递归乘法替代 8 次；
+其数值稳定性弱于朴素乘法，且渐近收益要在大矩阵才盖过常数开销。
+
+\section{格局判断}
+
+1970--1990 年代的需求是程序跨机器移植并利用快速缓存层次，BLAS 分层回应这两点。
+\textbf{选择标准化接口而不是每家私有调用，是为了让科学软件在不同主机间复用}；
+快速乘法只作为大矩阵下的可选路线，不替代标准内核。
+
+\needspace{15\baselineskip}

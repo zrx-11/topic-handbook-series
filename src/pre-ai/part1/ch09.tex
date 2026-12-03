@@ -1,0 +1,86 @@
+\chapter{评测与伦理：怎么算“真的会”}
+\markboth{第 9 章\quad 评测与伦理：怎么算“真的会”}{第 9 章\quad 评测与伦理：怎么算“真的会”}
+
+一个模型在基准上得分高，不等于它“会”。这一章讲评测的四个陷阱与伦理的三个层面。
+
+\section{基准与污染}
+
+基准的生命周期：提出 → 刷榜 → 饱和 → 被污染 → 失效。
+
+\begin{equation}
+\text{污染}:\ \text{测试样本（或近似样本）出现在训练数据里}.
+\end{equation}
+
+检测：$n$-gram 重叠、困惑度异常、成员推断。\textbf{污染不总是作弊}：
+网络爬取的数据里本来就有测试题。
+
+\section{分布偏移与鲁棒性}
+
+四种偏移：协变量（输入变）、标签（先验变）、概念（关系变）、对抗（人为扰动）。
+
+\begin{equation}
+\text{鲁棒性} = \min_{\|\delta\|\le\epsilon}\ \text{准确率}(x+\delta).
+\end{equation}
+
+\textbf{实验室准确率与部署准确率的差，主要来自这里}。
+
+\section{公平与可解释}
+
+公平的三种定义常冲突：
+\begin{itemize}
+  \item 人口均等：各群体正例率相同；
+  \item 机会均等：各群体真阳率相同；
+  \item 校准：各群体预测概率与实际一致。
+\end{itemize}
+
+\textbf{三者不能同时满足}（除退化情形）。选哪个是价值判断，不是技术问题。
+
+可解释：内在（线性、树）、事后（SHAP、LIME）、示例（原型）。
+\textbf{解释不等于因果}：SHAP 给“贡献”，不给“干预效果”。
+
+\section{对齐}
+
+目标：模型行为符合人类意图与价值。三件工具：
+
+\begin{equation}
+\text{RLHF}:\ \max_\pi\ \E_{x\sim\mathcal D,\,y\sim\pi}[r_\phi(x,y)]-\beta\,\mathrm{KL}(\pi\|\pi_{\text{ref}}).
+\end{equation}
+
+加上红队（对抗测试）、宪法式规则（用原则替代标注）、可扩展监督（用弱监督强）。
+
+\textbf{对齐的难点是“意图本身不清楚”}：人类自己常常说不清要什么。
+
+\section{算例：污染的影响}
+
+某基准 1000 题，训练集混入 5% 的题（50 题）。若模型对这 50 题“记住答案”，
+准确率虚高最多 5 个百分点。\textbf{看起来是 82\% 而不是 77\%}——
+榜单排名可能因此换位。
+
+\section{深入：能力评测与对齐评测要分开}
+
+\begin{itemize}
+  \item \textbf{能力}：能不能做（MMLU、HumanEval、GSM8K）；
+  \item \textbf{对齐}：愿不愿做、做得安不安全（TruthfulQA、毒性、越狱测试）。
+\end{itemize}
+
+\textbf{一个模型可以“很能干但不可靠”}。把两者混成一个分数，是评测最常见的错误。
+
+\begin{keypoint}
+\kp{评测的四问}测的什么任务、数据从哪来、有没有污染、分数对应什么行为。
+四问答不清，分数就只是数字。
+\end{keypoint}
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 基准 1000 题，污染 8\%，准确率最多虚高多少？
+        提示：8 个百分点。
+  \item 公平三定义（人口均等、机会均等、校准）能否同时满足？举例。
+        提示：一般不能，除基率相同的退化情形。
+  \item RLHF 的 $\beta$ 变大，策略会怎么变？
+        提示：更贴近参考模型，更保守。
+  \item 能力评测与对齐评测各举两个基准。
+        提示：MMLU/HumanEval vs TruthfulQA/毒性测试。
+  \item 为什么“平均分”掩盖结构？举一个例子。
+        提示：记忆型与推理型科目差异。
+\end{enumerate}
+

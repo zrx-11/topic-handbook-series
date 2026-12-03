@@ -1,0 +1,133 @@
+\chapter{1989--1998：LeNet 与梯度学习}
+\markboth{第 2 章\quad 1989--1998：LeNet 与梯度学习}{第 2 章\quad 1989--1998：LeNet 与梯度学习}
+
+把卷积接上反向传播，是 LeCun 在 1989 年做的。这一步之后，卷积网络从“手工特征的层级”
+变成“可以针对任务优化的函数”。这一章讲它做了什么、为什么在 1998 年赢了，
+以及为什么接下来的十四年它没能继续赢。
+
+\section{1989：卷积 + 反向传播}
+
+核心主张只有一句：\textbf{卷积核的权重可以用梯度学}。由第 3 章的式 \eqref{eq:dw}，
+核梯度就是输入与输出梯度的互相关，所以整个网络可以端到端训练。这一步的后果是：
+
+\begin{itemize}
+  \item 特征不再手工设计，而是由任务决定；
+  \item 权重共享把参数量压到与图像尺寸无关，小数据也能训；
+  \item 同一套核可以在整张图上滑动，天然平移等变。
+\end{itemize}
+
+\section{1998：LeNet-5 的结构}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{LeNet-5 的层序（输入 $32\times32$ 灰度）}
+\label{tab:lenet}
+\begin{tabular}{@{}p{2.6cm}p{4.2cm}p{3.4cm}p{3.6cm}@{}}
+\toprule
+\theadrow
+层 & 操作 & 输出尺寸 & 参数 \\
+\midrule
+C1 & $5\times5$, $1\to6$ & $28\times28\times6$ & 156 \\
+S2 & $2\times2$ 平均池化 & $14\times14\times6$ & 12 \\
+C3 & $5\times5$, $6\to16$ & $10\times10\times16$ & 1516 \\
+S4 & $2\times2$ 平均池化 & $5\times5\times16$ & 32 \\
+C5 & $5\times5$, $16\to120$ & $1\times1\times120$ & 48120 \\
+F6 & 全连接 $120\to84$ & 84 & 10164 \\
+输出 & RBF 单元 & 10 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+总计约 6 万个参数。几个细节今天看很陌生：池化是\textbf{可学习的加权平均}而非 max，
+激活是 tanh 而非 ReLU，输出是 RBF 距离而非 softmax。这些选择在 2012 年都被替换掉了，
+但拓扑（卷积--池化交替、末端全连接）保留了二十年。
+
+\section{为什么它在 1998 年赢了}
+
+三个理由，都不是“模型更强”：
+
+\begin{enumerate}
+  \item \textbf{任务匹配}：手写数字的位移与形变正是卷积先验擅长的；
+  \item \textbf{数据规模}：MNIST 六万张，参数六万，比例合适；
+  \item \textbf{工程落地}：支票识别每天处理数百万张，形成了真实的部署反馈。
+\end{enumerate}
+
+它的错误率降到 0.8\% 左右，把当时的 SVM 与手工特征方案压了下去。
+
+\section{为什么接下来十四年没赢}
+
+\begin{itemize}
+  \item \textbf{数据不够}：自然图像分类的标注集只有几千张，深网直接过拟合；
+  \item \textbf{算力不够}：CPU 上训一个 5 层网络要几周，无法做结构搜索；
+  \item \textbf{优化不够}：sigmoid/tanh 饱和、没有 BN、初始化靠手调，层数一多就训不动；
+  \item \textbf{竞争路线}：2000 年代 SVM + SIFT/HOG 在小数据上更稳，拿到更好的结果。
+\end{itemize}
+
+\begin{keypoint}
+\kp{一条被反复验证的规律}卷积网络不是“更强所以赢”，是“数据、算力、优化三件事同时到位所以赢”。
+1998 年三件事刚好够小规模，2012 年三件事刚好够大规模。中间那十四年，缺的是后两件。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：一张 $32\times32$ 图的前向账}
+
+LeNet-5 的卷积层只有两层，但每层的乘加数可以逐层算出来：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{LeNet-5 的逐层计算（单图）}
+\label{tab:lenet-flops}
+\begin{tabular}{@{}p{3.6cm}p{3.4cm}p{3.0cm}p{4.4cm}@{}}
+\toprule
+\theadrow
+层 & 输出 & 核 & 乘加数 \\
+\midrule
+C1 & $6\times28\times28$ & $5\times5$ & $6\cdot28^2\cdot25=117{,}600$ \\
+S2 & $6\times14\times14$ & $2\times2$ & 0（池化） \\
+C3 & $16\times10\times10$ & $5\times5$ & $16\cdot100\cdot6\cdot25=240{,}000$ \\
+S4 & $16\times5\times5$ & $2\times2$ & 0 \\
+C5 & $120\times1\times1$ & $5\times5$ & $120\cdot16\cdot25=48{,}000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+总计约 $0.41$M 乘加——比今天一个 $3\times3$ 卷积层（2.3GFLOPs）小四个数量级。
+这就是“1998 年能在 CPU 上跑”的原因，也是它“只能做 $32\times32$ 手写数字”的原因。
+
+\section{深入：RBF 输出层为什么被淘汰}
+
+LeNet-5 最后一层不是 softmax，是径向基函数（RBF）：
+
+\begin{equation}
+y_k=\sum_i (x_i-w_{ki})^2 .
+\end{equation}
+
+它把“与模板的距离”当分数，训练目标是最小化正确类距离。两个问题：
+
+\begin{enumerate}
+  \item 距离平方对小位移敏感，数字稍微倾斜就失配；
+  \item 没有概率解释，无法输出置信度。
+\end{enumerate}
+
+换成 softmax + 交叉熵（第一部 5.2 节）之后，梯度形式 $p-y$ 更稳、可校准，
+这是 2012 年 AlexNet 沿用至今的选择。
+
+
+\needspace{15\baselineskip}
+\section{再深入：LeNet 真的上过生产线}
+
+LeNet-5 不是实验室玩具：1990 年代它被用于美国银行的支票手写数字识别，
+读入扫描后的数字图像，输出金额。工程细节：
+
+\begin{itemize}
+  \item 输入归一化到 $32\times32$，数字居中（比 MNIST 的 $28\times28$ 多 2 像素边距，
+        让边缘卷积不丢信息）；
+  \item 输出 10 类，用 RBF 层；
+  \item 推理在 CPU 上，单张约几十毫秒——当时可接受。
+\end{itemize}
+
+\textbf{为什么没有扩散}：三个约束。算力（CPU 训练一次要数周）、数据（标注成本高）、
+以及\textbf{没有 GPU 与大规模数据集}。它证明的是“卷积 + 梯度可行”，不是“卷积能通用”。
+通用性要等 2012 年的数据与算力到位。
+

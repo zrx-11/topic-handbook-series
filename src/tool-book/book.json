@@ -1,0 +1,21 @@
+{
+  "slug": "tool-book",
+  "title": "工具性",
+  "subtitle": "从打磨一块石器，到把决策交给一个会被调用的工具",
+  "category": "科学与方法",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "agent-book",
+    "model-book",
+    "oss-book",
+    "think-book"
+  ],
+  "metrics": {
+    "pages": 87,
+    "bookmarks": 201,
+    "cjk_chars": 40135
+  },
+  "src_hash": "6b1dca4c4bf7a985f697b8a4275ea89fa8c9632b3c050bf56d83b6ee95adc692"
+}

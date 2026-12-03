@@ -1,0 +1,215 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{ink}}
+  {\filright\footnotesize\sffamily\bfseries\color{graytx} 附录\,\thechapter}
+  {0.6ex}
+  {\LARGE\filright}
+  [\vspace{0.5ex}{\color{ink}\titlerule[1.3pt]}]
+
+\chapter{公式速查卡}
+\markboth{附录 A\quad 公式速查卡}{附录 A\quad 公式速查卡}
+
+\section*{A.1\quad 线性代数}
+
+\begin{tabular}{@{}p{6.1cm}p{8.7cm}@{}}
+\toprule
+\theadrow
+矩阵乘（外积和） & $AB=\sum_l a_{:l}b_{l:}$\\
+转置反序 & $(AB)^{\top}=B^{\top}A^{\top}$\\
+正规方程 & $A^{\top}Ax=A^{\top}b$\\
+投影算子 & $P=A(A^{\top}A)^{-1}A^{\top}$，$P^2=P$\\
+低秩分解 & $A=UV$，参数 $mn\to r(m+n)$\\
+矩阵幂 & $\|A^k\|\sim\rho(A)^k$\\
+雅可比链式 & $\frac{\partial z}{\partial x}=\frac{\partial z}{\partial y}\frac{\partial y}{\partial x}$\\
+\bottomrule
+\end{tabular}
+
+\section*{A.2\quad 微积分}
+
+\begin{tabular}{@{}p{6.1cm}p{8.7cm}@{}}
+\toprule
+\theadrow
+方向导数 & $\nabla f^{\top}v$，$\|v\|=1$ 时最大为 $\|\nabla f\|$\\
+一阶泰勒 & $f(x+\delta)=f(x)+\nabla f^{\top}\delta+O(\|\delta\|^2)$\\
+二阶泰勒 & $+\frac12\delta^{\top}H\delta$\\
+梯度下降 & $\theta_{t+1}=\theta_t-\eta\nabla\mathcal{L}$\\
+收敛条件 & $0<\eta<2/\lambda$（一维二次）\\
+\bottomrule
+\end{tabular}
+
+\section*{A.3\quad 概率与信息论}
+
+\begin{tabular}{@{}p{6.1cm}p{8.7cm}@{}}
+\toprule
+\theadrow
+方差可加 & $\mathrm{Var}(\sum_iX_i)=\sum_i\mathrm{Var}(X_i)$（独立）\\
+内积方差 & $\mathrm{Var}(q^{\top}k)=d$（单位方差、独立）\\
+softmax & $p_i=\exp(z_i)/\sum_j\exp(z_j)$\\
+softmax 雅可比 & $J=\mathrm{diag}(p)-pp^{\top}$\\
+熵 & $H(p)=-\sum_ip_i\log p_i\in[0,\log n]$\\
+交叉熵 & $H(p,q)=-\sum_ip_i\log q_i=H(p)+D_{\mathrm{KL}}(p\|q)$\\
+最大似然 & $\max\prod p_\theta\iff\min\sum-\log p_\theta$\\
+\bottomrule
+\end{tabular}
+
+\section*{A.4\quad 计算机与工程}
+
+\begin{tabular}{@{}p{6.1cm}p{8.7cm}@{}}
+\toprule
+\theadrow
+矩阵乘 FLOPs & $2mnk$\\
+一层前向 & $24nd^2+4n^2d$\\
+训练总量 & $C\approx6ND$（乘加计数）\\
+算术强度 & $I=\text{FLOPs}/\text{bytes}$，H100 拐点 295\\
+decode 强度 & $I=1$ FLOP/byte\\
+每参数显存 & $16$ 字节（混合精度）\\
+KV cache & $2\times h\times d_k\times2$ 字节/层/token\\
+\bottomrule
+\end{tabular}
+
+\chapter{二十五道自测题}
+\markboth{附录 B\quad 二十五道自测题}{附录 B\quad 二十五道自测题}
+
+闭卷做。答不上来的题，翻到对应小节。
+\textbf{能过 20 道，主手册可以读得很顺。}
+
+\section*{B.1\quad 记号（1--4）}
+
+\begin{enumerate}
+  \item $\sum_{i=1}^{n}x_i$ 里的 $i$ 求和完还存在吗？
+  \item $x_t$ 表示什么？
+  \item $\odot$ 与矩阵乘的区别是什么？
+  \item $\arg\max_i q^{\top}k_i$ 返回的是数值还是下标？
+\end{enumerate}
+
+\textbf{答案}：
+1. 不存在，$i$ 是哑变量。2. 第 $t$ 个 $x$，不是 $x$ 乘 $t$。
+3. $\odot$ 逐元素、要求同形状；矩阵乘要求列数等于行数。4. 下标。
+
+\section*{B.2\quad 线性代数（5--9）}
+
+\begin{enumerate}
+  \item 写出矩阵乘的“外积之和”形式。
+  \item $A\in\R^{m\times k}$、$B\in\R^{k\times n}$，$AB$ 的形状？
+  \item $(AB)^{\top}$ 等于什么？
+  \item 秩为 $r$ 的 $m\times n$ 矩阵，低秩分解后参数量是多少？
+  \item 谱半径是 0.9 的矩阵，乘 100 次后量级多少？
+\end{enumerate}
+
+\textbf{答案}：
+5. $AB=\sum_{l=1}^{k}a_{:l}b_{l:}$。6. $m\times n$。
+7. $B^{\top}A^{\top}$。8. $r(m+n)$。
+9. $0.9^{100}\approx2.6\times10^{-5}$。
+
+\section*{B.3\quad 微积分（10--13）}
+
+\begin{enumerate}
+  \item 为什么梯度指向上升最快的方向？
+  \item 雅可比矩阵的第 $(i,j)$ 元是什么？
+  \item Hessian 有正有负特征值意味着什么？
+  \item 写出带约束最小二乘的拉格朗日函数。
+\end{enumerate}
+
+\textbf{答案}：
+10. 方向导数 $\nabla f^{\top}v=\|\nabla f\|\cos\theta$，在 $v$ 与梯度同向时最大。
+11. $\partial f_i/\partial x_j$。12. 鞍点。
+13. $\frac12\|S-S_{t-1}\|_F^2+\lambda^{\top}(Sk-v)$。
+
+\section*{B.4\quad 概率（14--18）}
+
+\begin{enumerate}
+  \item 独立随机变量之和的方差等于什么？
+  \item 算 $\mathrm{Var}(q^{\top}k)$，其中 $q,k\in\R^{d}$ 各分量独立、零均值、单位方差。
+  \item softmax 的雅可比矩阵是什么？
+  \item $\mathrm{tr}\,J$ 等于什么？
+  \item 为什么最小化交叉熵等价于最小化 KL？
+\end{enumerate}
+
+\textbf{答案}：
+14. 各方差之和。15. $d$。16. $\mathrm{diag}(p)-pp^{\top}$。
+17. $1-\|p\|_2^2$。18. 因为 $H(p,q)=H(p)+D_{\mathrm{KL}}(p\|q)$，$H(p)$ 与模型无关。
+
+\section*{B.5\quad 优化（19--22）}
+
+\begin{enumerate}
+  \item 一维二次损失下，学习率的收敛上界是什么？
+  \item 为什么要 warmup？
+  \item 动量的有效学习率是多少？
+  \item Adam 里的偏差修正为什么要做？
+\end{enumerate}
+
+\textbf{答案}：
+19. $\eta<2/\lambda$。20. Adam 的二阶矩在开头估计偏小，步长会被放大。
+21. $\eta/(1-\beta)$。22. 因为 $m_0=v_0=0$，前几步的矩估计偏小。
+
+\section*{B.6\quad 计算机与工程（23--25）}
+
+\begin{enumerate}
+  \item $A\in\R^{m\times k}$、$B\in\R^{k\times n}$ 的矩阵乘要多少 FLOPs？
+  \item H100 的算术强度拐点大约是多少？decode 的算术强度是多少？
+  \item 为什么 BF16 不需要 loss scaling 而 FP16 需要？
+\end{enumerate}
+
+\textbf{答案}：
+23. $2mnk$。24. 约 295 FLOP/byte；decode 是 1 FLOP/byte。
+25. BF16 与 FP32 指数位相同、动态范围一致；FP16 指数位只有 5 位，小梯度会下溢。
+
+\chapter{术语表}
+\markboth{附录 C\quad 术语表}{附录 C\quad 术语表}
+
+{\small
+\begin{longtable}{@{}p{4.10cm}p{3.90cm}p{7.41cm}@{}}
+\caption{中英对照}\label{tab:terms-en}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{English} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{English} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+雅可比矩阵 & Jacobian & 一阶偏导排成的矩阵\\
+海森矩阵 & Hessian & 二阶偏导排成的矩阵\\
+谱半径 & spectral radius & 最大绝对特征值\\
+特征值 & eigenvalue & $Av=\lambda v$ 里的 $\lambda$\\
+特征向量 & eigenvector & 只被拉伸、方向不变的向量\\
+投影 & projection & 把向量按到子空间上\\
+低秩 & low-rank & 由少数方向张成\\
+外积 & outer product & 列向量乘行向量，得秩 1 矩阵\\
+内积 & inner product & 两个向量压成一个标量\\
+范数 & norm & 长度\\
+正交矩阵 & orthogonal matrix & $Q^{\top}Q=I$，保长保角\\
+转置 & transpose & 行列互换\\
+满秩 & full rank & 秩等于 $\min(m,n)$\\
+交叉熵 & cross entropy & $-\sum p\log q$\\
+相对熵 & KL divergence & 两个分布的差异（不对称）\\
+熵 & entropy & 分布的不确定性\\
+最大似然 & maximum likelihood & 让数据出现概率最大\\
+混淆矩阵 & confusion matrix & 分类结果的计数表\\
+梯度下降 & gradient descent & 沿负梯度走\\
+随机梯度 & stochastic gradient & 用小批量估计的梯度\\
+动量 & momentum & 梯度的指数加权平均\\
+学习率 & learning rate & 步长\\
+鞍点 & saddle point & 梯度为零但非极值\\
+条件数 & condition number & 最大与最小特征值之比\\
+算术强度 & arithmetic intensity & 每字节搬运对应的运算数\\
+带宽 & bandwidth & 每秒能搬多少字节\\
+显存 & GPU memory & HBM 的容量\\
+缓存 & cache & 快而小的中间存储\\
+浮点 & floating point & 带指数的数值格式\\
+混合精度 & mixed precision & 前向 16 位、主权重 32 位\\
+张量 & tensor & 多维数组\\
+广播 & broadcasting & 形状对齐后自动复制\\
+自动微分 & autograd & 自动算链式法则\\
+反向传播 & backpropagation & 反向模式的自动微分\\
+嵌入 & embedding & 离散 ID $\to$ 稠密向量\\
+分词 & tokenization & 文本切成离散单元\\
+词表 & vocabulary & 所有 token 的集合\\
+\bottomrule
+\end{longtable}
+}

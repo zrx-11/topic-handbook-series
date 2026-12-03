@@ -1,0 +1,456 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{意图编程大事年表（1957--2026）}\label{tab:chronE}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1957 & Fortran 编译系统在 IBM 704 投入使用 & 高级语言编译路线的早期样板 \\
+1950s & 汇编助记符与子程序库普及 & 机器指令之上的第一层抽象复用 \\
+1967 & 程序语义与断言对应的研究发表 & 规约、不变量与正确性验证的起点 \\
+1969 & 早期程序综合研究出现 & 从规约推导程序的路线探索 \\
+1972 & Prolog 一类逻辑程序设计语言形成 & 关系描述加搜索求解的分支 \\
+1976 & MYCIN 诊断专家系统原型公开 & 规则知识库推理的封闭域验证 \\
+1980 & XCON（R1）配置专家系统商用尝试 & 专家系统工程化的早期代表 \\
+1986 & 结构化方法配套的 CASE 工具流行 & 设计模型向样板代码生成的路线 \\
+1980s & 专家系统商业化预期回落 & 知识获取与维护成本暴露 \\
+1992 & 重构方法学在面向对象社群系统化 & 不改变行为的结构调整手法定型 \\
+1990s & IDE 集成编辑、编译与调试回路 & 工程对象模型支撑导航与一致性 \\
+1997 & 上下文敏感补全一类形态出现 & 规则化候选补全进入编辑器 \\
+2001 & IDE 补全普及；模型驱动体系结构标准提出 & 编辑器辅助与模型生成两条线并行 \\
+2000s & 静态分析与 lint 工具链成熟 & 已知缺陷模式的可复现检查 \\
+2005 & Web 框架脚手架生成器普及 & 可再生成样板的工程化约定 \\
+2015 & 神经网络代码模型研究推进 & 统计续写替代规则候选的过渡 \\
+2021 & 代码大模型（CodeX 一类）公开演示 & 函数级片段生成能力进入视野 \\
+2021 & HumanEval 一类代码基准发布 & 隔离函数题的可复现评测口径 \\
+2021 & Copilot 技术预览发布 & 神经补全进入日常编辑器 \\
+2022 & 对话式大模型面向公众开放 & 自然语言成为编程入口 \\
+2022 & Copilot 正式可用 & 行内补全工具链普及 \\
+2023 & AI 结对编程叙事流行 & 人机协作角色的通俗化表述 \\
+2024 & 仓库级 agentic 编码工具出现 & 跨文件改动与命令执行回路成形 \\
+2025 & vibe coding 一词经公开表述流传 & 感觉式工作方式进入公共讨论 \\
+2025 & 规格驱动与生产化三道坎讨论增多 & 验收、维护与责任被重新强调 \\
+2026 & 本册截点：三代入口并存，制度成形中 & 能力环节外扩，责任链位置未变 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、编译与程序语言基础（必读）}
+\begin{itemize}
+  \item 编译原理教材中前端分析、存储分配与代码生成章节——确定性翻译层的结构；
+  \item 程序设计语言演化的通用教材——语言记号如何把意图表达得更接近问题域。
+\end{itemize}
+
+\noindent\textbf{二、程序综合与形式化验证（选读）}
+\begin{itemize}
+  \item Floyd 一类程序语义与断言的原始论文——前置后置条件与不变量的写法来源；
+  \item 程序综合与定理证明综述——可综合域狭窄与形式化成本的经典讨论。
+\end{itemize}
+
+\noindent\textbf{三、CASE 与专家系统史（选读）}
+\begin{itemize}
+  \item 软件工程史著作中结构化方法与 CASE 工具章节——设计模型生成代码的起落；
+  \item 人工智能史中专家系统段落——知识获取瓶颈与封闭域假设的一手叙述。
+\end{itemize}
+
+\noindent\textbf{四、IDE、重构与静态分析（必读）}
+\begin{itemize}
+  \item 重构经典著作——改名、提取函数等行为保持调整的判据；
+  \item 静态分析工具文档——规则库覆盖范围与已知局限的工程口径。
+\end{itemize}
+
+\noindent\textbf{五、代码基准与评测方法（必读）}
+\begin{itemize}
+  \item HumanEval 一类基准的原始论文——题目构造、pass@k 口径与隔离环境设定；
+  \item 仓库级评测方法讨论——开放任务集构造、环境隔离与判分难点。
+\end{itemize}
+
+\noindent\textbf{六、生成式编码工具与风险（选读）}
+\begin{itemize}
+  \item 主要编码工具的公开文档——补全、对话与仓库操作的能力边界与权限约定；
+  \item 代码安全、许可证与供应链风险的公开报告——威胁清单与前置检查做法。
+\end{itemize}
+
+\noindent\textbf{七、动手项目（选做）}
+\begin{itemize}
+  \item 写一个规格条目转验收清单的小工具，把自然语言条目拆成可判定用例；
+  \item 实现上下文预算计数器，按固定项、材料、示例、历史分段统计；
+  \item 写 diff 改动清单统计器，按文件汇总增删行数；
+  \item 搭建依赖评审清单检查器，缺用途、版本或许可栏目的包不予通过；
+  \item 模拟一次回滚流程：记录回滚点、现场样本与复盘条目。
+\end{itemize}
+
+\chapter{从零实现：七个小实验}
+\markboth{附录 F\quad 从零实现：七个小实验}{附录 F\quad 从零实现：七个小实验}
+
+以下代码在普通 Python 环境可直接跑，用来“看见”正文里的概念；结果只作量级
+演示，不构成严格基准。
+
+\noindent\textbf{1. 规格条目转验收清单}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+specs = [
+    "读取当日 CSV；缺文件报错退出",
+    "退款行金额取负；去重键为订单号",
+    "空文件记为 0 条",
+]
+checklist = []
+for s in specs:
+    parts = [p for p in s.split("；") if p.strip()]
+    checklist.extend(parts)
+print("验收条目数:", len(checklist))
+for c in checklist:
+    print("-", c)
+\end{lstlisting}
+
+\noindent\textbf{2. 上下文预算计数器}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+WINDOW = 128_000
+fixed = {"sys": 1200, "tools": 600}
+material = 18_000
+example = 3_000
+history = [2100] * 12
+
+def budget(history):
+    used = sum(fixed.values()) + material + example + sum(history)
+    return used, WINDOW - used
+
+used, headroom = budget(history)
+print("占用:", used, "余量:", headroom)
+\end{lstlisting}
+
+\noindent\textbf{3. diff 改动清单统计}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+changes = {
+    "summary.py": (12, 3),
+    "test_summary.py": (18, 0),
+    "README.md": (4, 1),
+}
+total_add = total_del = 0
+for f, (a, d) in changes.items():
+    total_add += a
+    total_del += d
+    print(f, "+%d/-%d" % (a, d))
+print("净增:", total_add - total_del)
+\end{lstlisting}
+
+\noindent\textbf{4. 测试覆盖口径统计}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+cases = {"normal": 4, "boundary": 3, "exception": 2, "business": 2}
+total = sum(cases.values())
+for kind, n in cases.items():
+    print(kind, n, "占比", round(n / total, 2))
+print("用例总数:", total)
+\end{lstlisting}
+
+\noindent\textbf{5. 回滚点记录器}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+rollback = {"version": "v1.4.2", "config": "snap-0119", "note": "留现场样本"}
+
+def register(version, config, note):
+    rollback.update(version=version, config=config, note=note)
+
+register("v1.4.3", "snapshot-0120", "汇总接口改动前")
+print("回滚点:", rollback["version"], rollback["config"])
+\end{lstlisting}
+
+\noindent\textbf{6. 权限白名单检查}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+ROLES = {
+    "reader": {"tools": {"read", "search"}, "prefixes": ["work/"]},
+    "writer": {"tools": {"read", "search", "write"}, "prefixes": ["work/"]},
+}
+
+def allowed(role, tool, path):
+    spec = ROLES[role]
+    if tool not in spec["tools"]:
+        return False
+    return any(path.startswith(p) for p in spec["prefixes"])
+
+print(allowed("reader", "write", "work/a.py"))
+print(allowed("writer", "write", "work/a.py"))
+\end{lstlisting}
+
+\noindent\textbf{7. 风险过堂清单}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+risks = [
+    ("注入", "输入仅入数值解析", "保留类型校验"),
+    ("幻觉 API", "一处方法名版本不存在", "改为在册接口"),
+    ("供应链", "未新增依赖", "无新增包需评审"),
+]
+for name, found, action in risks:
+    print(f"[{name}] {found} -> {action}")
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termH}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+编译器 & compiler & 把源码确定性翻译为目标码的程序 \\
+程序综合 & program synthesis & 从规约推导满足规约的程序 \\
+定理证明 & theorem proving & 用形式推导验证程序断言成立 \\
+CASE 工具 & CASE tool & 由设计模型生成样板代码的辅助工具 \\
+专家系统 & expert system & 以规则与知识库完成封闭域推理的系统 \\
+重构 & refactoring & 不改变外部行为的代码结构调整 \\
+代码导航 & navigation & 基于符号模型的定义与引用定位 \\
+静态分析 & static analysis & 不运行代码的规则化缺陷检查 \\
+脚手架 & scaffolding & 按模板生成项目初始结构的工具 \\
+神经代码模型 & neural code model & 按代码序列分布预测续写的模型 \\
+行内补全 & inline completion & 编辑器光标处的片段建议 \\
+对话式编程 & conversational programming & 以自然语言多轮迭代生成代码 \\
+代码基准 & code benchmark & 固定题目集上的可复现编程评测 \\
+pass@k & pass@k & 一题 $k$ 个候选至少一个通过的口径 \\
+agentic coding & agentic coding & 具备检索、规划、多步动作的编码形态 \\
+仓库级修改 & repo-level change & 跨文件规划并落地的改动集 \\
+沙箱 & sandbox & 受限目录、命令与网络的受控执行环境 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 由编译映射 $S\to M$ 推导：为什么编译器不承担意图推断。
+        \textbf{提示}：翻译规则事先写死，源码之外的输入不在视野内。
+        \textbf{要点}：意图理解归源码编写者，编译器只做确定性映射。
+  \item 推导程序综合的形式化成本为何前移：规约阶段承担了什么手工工作。
+        \textbf{提示}：前置后置条件、不变量需人写出；推导本身是机械步骤。
+        \textbf{要点}：形式化负担从写代码移到写规约，可综合域受规约质量限制。
+  \item 推导模板生成的可再生成约束：为什么定制逻辑不能直接写进产物。
+        \textbf{提示}：产物由模板与配置重建，手改会被下次生成覆盖。
+        \textbf{要点}：定制走扩展点，模板与配置是唯一源头。
+  \item 推导基准通过率不能折算仓库交付率：两类任务的上下文与验收差在哪里。
+        \textbf{提示}：基准题自包含、样例给定；仓库任务需检索、反推口径、跨文件对齐。
+        \textbf{要点}：未测维度不打分，能力不可外推。
+  \item 推导权限闸门为何必须外置：提示词约束为什么不足以防越界。
+        \textbf{提示}：上下文内容可被夹带影响；权限判断需在环境层独立强制执行。
+        \textbf{要点}：工具层白名单与沙箱兜底，模型侧提示仅作约定。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 意图与规格的层次区分}\\
+\textbf{要证什么}：意图 $I$ 不等同于规格 $S$，规格是意图的可对照化。\\
+\textbf{怎么证}：$I$ 可含歧义与未写边界，$S$ 逐条写成输入—输出—例外约定。\\
+\textbf{数值核对}：初始一句话意图可澄清为 6 条验收条件。\\
+\textbf{用在正文哪节}：1.1。\\
+\textbf{常见错解}：把通顺的愿望当成可执行规格。
+
+\noindent\textbf{2. 验收条件可判定性}\\
+\textbf{要证什么}：不可判定条目无法转写测试与评审对照。\\
+\textbf{怎么证}：判定需可观察输出；无判据则断言对象缺失。\\
+\textbf{数值核对}：6 条条件各对应至少 1 组用例。\\
+\textbf{用在正文哪节}：1.2。\\
+\textbf{常见错解}：用“比较快”“尽量稳妥”充当验收条件。
+
+\noindent\textbf{3. 三类歧义的消解}\\
+\textbf{要证什么}：指代、范围、程度歧义必须主动澄清。\\
+\textbf{怎么证}：生成端按常见分布选解释，未指出的歧义不会自动浮出。\\
+\textbf{数值核对}：范围歧义示例“所有文件”含不含子目录。\\
+\textbf{用在正文哪节}：1.3。\\
+\textbf{常见错解}：以为多轮对话会自然消除全部歧义。
+
+\noindent\textbf{4. 上下文预算构成}\\
+\textbf{要证什么}：固定项、材料、示例、历史之和不超过窗口 $W$。\\
+\textbf{怎么证}：分项求和，余量为 $W$ 减占用。\\
+\textbf{数值核对}：128k 窗口下固定 1.8k、材料 18k、示例 3k、历史 25.2k。\\
+\textbf{用在正文哪节}：2.1。\\
+\textbf{常见错解}：只统计历史长度，漏掉固定项与材料。
+
+\noindent\textbf{5. 检索片段的出处留痕}\\
+\textbf{要证什么}：相关片段必须标注文件与行号来源。\\
+\textbf{怎么证}：审查与回溯需要定位依据，无出处片段无法对照。\\
+\textbf{数值核对}：6 段检索材料各带来源标记。\\
+\textbf{用在正文哪节}：2.2。\\
+\textbf{常见错解}：把示例当现行约定而不标出处。
+
+\noindent\textbf{6. 生成形态与审查口径}\\
+\textbf{要证什么}：整段、补全、diff 三种形态的审查重点不同。\\
+\textbf{怎么证}：按改动集 $\Delta$ 的范围与分散度划分审查对象。\\
+\textbf{数值核对}：diff 形态审查最终清单与逐块改动。\\
+\textbf{用在正文哪节}：3.1。\\
+\textbf{常见错解}：对所有形态用同一种细读强度。
+
+\noindent\textbf{7. 静态检查的能力边界}\\
+\textbf{要证什么}：规则检查拦形式问题，拦不住语义与口径错误。\\
+\textbf{怎么证}：规则匹配已知模式；业务偏差无模式可对。\\
+\textbf{数值核对}：类型与 lint 通过后仍留一条人工口径判断。\\
+\textbf{用在正文哪节}：3.3。\\
+\textbf{常见错解}：把工具通过等同于代码正确。
+
+\noindent\textbf{8. 测试与实现共同误解}\\
+\textbf{要证什么}：同出一端的测试与代码可能共享同一错误假设。\\
+\textbf{怎么证}：测试从实现反推口径，缺独立来源则无法反驳假设。\\
+\textbf{数值核对}：去重口径两边都假设订单不重复。\\
+\textbf{用在正文哪节}：4.5。\\
+\textbf{常见错解}：认为生成测试天然独立于实现。
+
+\noindent\textbf{9. 回归基线记录}\\
+\textbf{要证什么}：改动前后必须记录套件基线再比较。\\
+\textbf{怎么证}：区分新缺陷与旧失败；环境问题不计为代码回归。\\
+\textbf{数值核对}：基线通过 47/失败 2，改动后 45/失败 4。\\
+\textbf{用在正文哪节}：4.3。\\
+\textbf{常见错解}：只看改动后结果，不对照旧基线。
+
+\noindent\textbf{10. 回滚点前置}\\
+\textbf{要证什么}：回滚点 $B$ 必须在部署前可指认。\\
+\textbf{怎么证}：含上个稳定版本、配置快照与可逆方案。\\
+\textbf{数值核对}：定位 6 分钟、回滚 4 分钟的演练口径。\\
+\textbf{用在正文哪节}：5.3。\\
+\textbf{常见错解}：出问题后才临时寻找可退回状态。
+
+\noindent\textbf{11. 工具链权限分层}\\
+\textbf{要证什么}：IDE、CLI、外部工具的动作权限逐级不同。\\
+\textbf{怎么证}：按可见范围、可写性与副作用等级划分。\\
+\textbf{数值核对}：reader 无写工具，路径限前缀。\\
+\textbf{用在正文哪节}：6.3。\\
+\textbf{常见错解}：把提示词约束当成权限强制。
+
+\noindent\textbf{12. 责任不可随生成方式转移}\\
+\textbf{要证什么}：合并后的代码由团队与负责人承担归属。\\
+\textbf{怎么证}：意图澄清、审查与合并决策均由人完成。\\
+\textbf{数值核对}：PR 记录作者、评审人与签认。\\
+\textbf{用在正文哪节}：7.2。\\
+\textbf{常见错解}：以“模型写的”作为免责口径。
+
+\noindent\textbf{13. 风险概率与代价不对称}\\
+\textbf{要证什么}：低概率高代价风险必须前置检查。\\
+\textbf{怎么证}：事后处置沿复盘、修补、通告、法律口径放大。\\
+\textbf{数值核对}：事前清单成本固定可复用。\\
+\textbf{用在正文哪节}：8.6。\\
+\textbf{常见错解}：按发生频率低就放行安全与许可证问题。
+
+\noindent\textbf{14. 场景分档判据}\\
+\textbf{要证什么}：适用口径由数据敏感性、撤回性与故障代价决定。\\
+\textbf{怎么证}：三档分别对应可丢弃、流程内、人写人审。\\
+\textbf{数值核对}：原型、一般功能、资金链路三列对照。\\
+\textbf{用在正文哪节}：9.1。\\
+\textbf{常见错解}：拿原型顺利经验推断生产场景可靠。
+
+\noindent\textbf{15. 原型转生产口径升级}\\
+\textbf{要证什么}：产物寿命变化时门槛清单必须同步升级。\\
+\textbf{怎么证}：撤回性与故障代价改变后，测试、评审、文档、回滚缺位需补。\\
+\textbf{数值核对}：原型草稿不接真实凭据与数据。\\
+\textbf{用在正文哪节}：9.5。\\
+\textbf{常见错解}：先搭原型以后再补规范，忽略补账成本。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. 编译的确定性映射}\\
+\textbf{要证什么}：同一源码每次编译得到同一目标码。\\
+\textbf{怎么证}：翻译规则写死，无采样与推断环节。\\
+\textbf{数值核对}：一条公式展开为若干条机器指令。\\
+\textbf{用在正文哪节}：1.1。\\
+\textbf{常见错解}：把编译器算作生成式工具。
+
+\noindent\textbf{2. 综合的规约前置}\\
+\textbf{要证什么}：综合输出依赖人先写出前置后置条件与不变量。\\
+\textbf{怎么证}：证明目标由规约给出，机器完成分支匹配与结构拼装。\\
+\textbf{数值核对}：示例为列表首个满足条件元素的小程序。\\
+\textbf{用在正文哪节}：2.1。\\
+\textbf{常见错解}：认为综合器能自行补全业务规约。
+
+\noindent\textbf{3. 证明路线的域限制}\\
+\textbf{要证什么}：可证明范围限于可判定的逻辑片段。\\
+\textbf{怎么证}：搜索空间随数据结构与并发膨胀，人工引理不可少。\\
+\textbf{数值核对}：成果多为排序、搜索类算法片段。\\
+\textbf{用在正文哪节}：2.3。\\
+\textbf{常见错解}：把理论可综合等同于工程可交付。
+
+\noindent\textbf{4. CASE 生成的样板属性}\\
+\textbf{要证什么}：CASE 产物是重复结构，业务规则不在图中则不生成。\\
+\textbf{怎么证}：模型表达力决定输出范围，未表达部分留人工补。\\
+\textbf{数值核对}：五表模块生成约数百行骨架。\\
+\textbf{用在正文哪节}：3.1。\\
+\textbf{常见错解}：把设计图覆盖度当成代码完整度。
+
+\noindent\textbf{5. 专家系统的封闭域假设}\\
+\textbf{要证什么}：规则覆盖范围内稳定，范围之外无依据。\\
+\textbf{怎么证}：推理沿规则链进行，未收录条件无法得出结论。\\
+\textbf{数值核对}：MYCIN 限于诊断封闭域。\\
+\textbf{用在正文哪节}：3.2。\\
+\textbf{常见错解}：把封闭域演示外推到开放需求。
+
+\noindent\textbf{6. 重构的引用一致性}\\
+\textbf{要证什么}：改名与提取函数须同步全部引用。\\
+\textbf{怎么证}：依据工程符号模型检索引用点批量替换。\\
+\textbf{数值核对}：一例改名同步 14 处引用。\\
+\textbf{用在正文哪节}：4.2。\\
+\textbf{常见错解}：用文本搜索代替符号引用分析。
+
+\noindent\textbf{7. 规则补全的候选来源}\\
+\textbf{要证什么}：IntelliSense 候选来自静态符号表与语法规则。\\
+\textbf{怎么证}：按作用域可见性与语法位置过滤可枚举符号。\\
+\textbf{数值核对}：敲入前缀给出 3 个候选。\\
+\textbf{用在正文哪节}：4.3。\\
+\textbf{常见错解}：把规则候选当成模型推断。
+
+\noindent\textbf{8. 模板产物可再生成}\\
+\textbf{要证什么}：模板与配置是源头，产物可被覆盖重建。\\
+\textbf{怎么证}：人工改产物会在再生成时被冲掉。\\
+\textbf{数值核对}：CRUD 模块约七成样板、三成定制。\\
+\textbf{用在正文哪节}：5.2。\\
+\textbf{常见错解}：把定制逻辑直接写进生成产物。
+
+\noindent\textbf{9. 神经续写的概率性质}\\
+\textbf{要证什么}：行内建议是上下文分布下的概率续接。\\
+\textbf{怎么证}：模型学习代码常见写法，不持有需求承诺。\\
+\textbf{数值核对}：4 条建议中 2 接受、1 改写、1 忽略。\\
+\textbf{用在正文哪节}：6.2。\\
+\textbf{常见错解}：把续写通顺当成实现正确。
+
+\noindent\textbf{10. 对话回路的反馈依赖}\\
+\textbf{要证什么}：迭代收敛速度取决于回执与材料质量。\\
+\textbf{怎么证}：完整报错与相关代码回灌，减少轮次；信息不足则空转。\\
+\textbf{数值核对}：一例 4 轮对话加 1 次人工集成。\\
+\textbf{用在正文哪节}：7.2。\\
+\textbf{常见错解}：只贴“报错了”期待模型定位。
+
+\noindent\textbf{11. 基准与仓库任务落差}\\
+\textbf{要证什么}：隔离函数题能力不能外推仓库交付率。\\
+\textbf{怎么证}：上下文、验收、范围、环境四维均不同。\\
+\textbf{数值核对}：基准题对应真实任务中一小段函数。\\
+\textbf{用在正文哪节}：8.3。\\
+\textbf{常见错解}：用基准通过率折算工程效率。
+
+\noindent\textbf{12. 操作者阶段的权责转移}\\
+\textbf{要证什么}：工具可写可执行后，审查对象扩到动作轨迹。\\
+\textbf{怎么证}：建议者阶段动作不落盘；操作者阶段改动需回滚撤回。\\
+\textbf{数值核对}：轨迹含改动文件、命令、回执与 diff。\\
+\textbf{用在正文哪节}：9.3。\\
+\textbf{常见错解}：把建议阶段的信任口径套到操作者阶段。

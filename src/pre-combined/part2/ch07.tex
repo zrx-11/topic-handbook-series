@@ -1,0 +1,219 @@
+\chapter{四条横向演化链}
+\markboth{第 7 章\quad 四条横向演化链}{第 7 章\quad 四条横向演化链}
+
+前六章是按时间顺序讲的。这一章换个切法：把九年的改动按“它改的是哪个部件”重新分组，
+看每一条链上发生过什么、为什么停在那、以及下一步可能往哪走。
+这样做的好处是，你会看到\textbf{同一类问题被反复解决了四五次}，
+而每次的解法都比上一次更接近硬件与数学的边界。
+
+\section{位置编码链：从“告诉它第几位”到“让内积自己带距离”}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{位置编码的四代方案}
+\label{tab:pe-chain}
+\begin{tabular}{@{}p{2.6cm}p{1.3cm}p{4.8cm}p{2.6cm}p{2.9cm}@{}}
+\toprule
+\theadrow
+\textbf{方案} & \textbf{年份} & \textbf{机制} & \textbf{优点} & \textbf{缺点}\\
+\midrule
+正弦绝对编码 & 2017 & 固定三角函数，加到词向量 & 无需训练，理论可外推 & 加法与词义纠缠，实际外推差\\
+可学习绝对编码 & 2018 & 每个位置一个可训练向量 & 简单，短文本有效 & 完全不能外推\\
+相对位置偏置 & 2019 & 注意力 logits 加距离桶偏置 & 相对性明确 & 需要预设最大距离\\
+RoPE & 2021 & 旋转查询与键 & 相对性是代数恒等式 & 原始版本外推差\\
+RoPE + 插值 & 2023--24 & 缩放位置索引 / 改基底 / 分段 & 4K 可扩到 128K & 需要继续训练，长程仍衰减\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+这条链的演化逻辑很清楚：\textbf{从“把位置当信息加进去”，变成“把位置当结构建进去”}。
+正弦编码是“额外告诉模型一个数”，RoPE 是“让打分函数天生只依赖距离”。
+后者不需要模型去学减法，所以更省参数、更稳。
+
+它现在的瓶颈是外推。所有插值方法本质上都是在“欺骗”模型：
+让它以为 128K 的位置还在 4K 范围内。这在短距离上有效，在真正的长程检索上仍有衰减。
+下一步可能是“可学习的频率”或“多尺度位置”，但目前没有公认的赢家。
+
+\section{KV 压缩链：一条纯粹的经济学曲线}
+
+\subsection{每 token 要存多少}
+
+用统一口径算一下。设层数 $L$、KV 头数 $n_{kv}$、头维 $d_h$、精度 2 字节，
+每 token 的 cache 是
+
+\begin{equation}
+\text{bytes/token} = 2 \times L \times n_{kv} \times d_h \times 2
+\end{equation}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{同一个“80 层、64 头、头维 128”的模型，四种方案下的 KV cache}
+\label{tab:kv-econ}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+\textbf{方案} & \textbf{$n_{kv}$} & \textbf{每 token} & \textbf{128K 上下文}\\
+\midrule
+MHA & 64 & 2.5 MB & 320 GB\\
+GQA（8 组） & 8 & 0.31 MB & 40 GB\\
+MQA & 1 & 0.04 MB & 5.2 GB\\
+MLA（$d_c=512$） & -- & 0.18 MB & 23 GB\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+这张表解释了两件事。第一，为什么 2023 年之后 GQA 成了默认——它用 8 倍的压缩换了几乎无损的质量。
+第二，为什么 MLA 在 2024 年引起注意——它在 GQA 的基础上又压了 2.5 倍，
+而且不像 MQA 那样牺牲头的独立性。
+
+\subsection{三种压缩哲学}
+
+\begin{enumerate}
+  \item \term{共享}（MQA、GQA）：减少“组数”，每个头仍然完整。
+        简单、无损实现，但压缩比有上限。
+  \item \term{低秩}（MLA）：减少“维度”，用矩阵吸收把上投推迟到计算时。
+        压缩比高，但训练复杂，且对位置信息敏感。
+  \item \term{稀疏}（NSA、DSA）：不减少存储，减少“读取”。
+        适合超长上下文，但实现复杂，且需要模型学会在稀疏下工作。
+\end{enumerate}
+
+三者并不互斥。2026 年的旗舰模型常常同时用：MLA 压维度、稀疏注意力减读取、GQA 做兜底。
+
+\section{归一化与激活链：几个百分点的复利}
+
+\subsection{归一化}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{归一化的演化}
+\label{tab:norm-chain}
+\begin{tabular}{@{}p{2.8cm}p{1.3cm}p{4.0cm}p{5.6cm}@{}}
+\toprule
+\theadrow
+\textbf{方案} & \textbf{年份} & \textbf{位置} & \textbf{解决的问题}\\
+\midrule
+Post-LN + warmup & 2017 & 残差之后 & 深层发散，只能靠 warmup 压住\\
+Pre-LN & 2019--20 & 子层输入 & 残差变恒等通路，训练稳定性质变\\
+RMSNorm & 2019 & 子层输入 & 去掉均值中心化，省算力且不掉点\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+这条链最值得记住的一点是：\textbf{“归一化放在哪”比“用哪种归一化”重要得多}。
+Pre-LN 带来的是训练稳定性的质变，RMSNorm 只是在这个基础上省了一点计算。
+很多论文把两者混在一起讲，实际上量级不同。
+
+\subsection{激活}
+
+ReLU → GELU（BERT 起）→ SwiGLU（PaLM/LLaMA 起）。
+每一次都是为了“更平滑的梯度”或“更好的门控表达”，收益都在 1--3\% 的困惑度量级。
+但因为在 100B 参数上训练一次要几百万美元，这 1--3\% 就值得全行业统一跟进。
+
+\section{注意力算子链：从“全都看”到“该看才看”}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{注意力算子的五代}
+\label{tab:attn-chain}
+\begin{tabular}{@{}p{2.6cm}p{1.3cm}p{5.6cm}p{4.4cm}@{}}
+\toprule
+\theadrow
+\textbf{形态} & \textbf{年份} & \textbf{代表} & \textbf{结局}\\
+\midrule
+全注意力 & 2017 & 原始 Transformer & 仍是精度的基准\\
+固定稀疏 & 2019--20 & Sparse Transformer、Longformer & 多数未落地\\
+近似线性 & 2020 & Reformer、Performer、Linformer & 精度不够，退场\\
+IO 优化 & 2022 & FlashAttention & 成为基础设施\\
+线性/递推 & 2020--24 & Linear Attn、RetNet、Mamba、GDN & 2025 年起进入主干\\
+混合 & 2025--26 & Qwen3-Next、Kimi Linear & 当前主流\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+这条链有一个反复出现的教训：\textbf{理论复杂度不等于实际速度}。
+2020 年那一批稀疏方案失败，不是因为数学错，而是因为 GPU 不喜欢不规则访存。
+FlashAttention 成功，恰恰是因为它不改数学、只改数据搬运。
+
+2025 年的混合架构是这条链的第三个阶段：
+不再试图“用更聪明的稀疏模式省计算”，而是承认“有些层就是该贵，有些层就是该便宜”，
+然后在层级别上做预算分配。
+
+\section{一条隐藏的链：参数都花在哪}
+
+把每一层的参数拆开看：
+
+\begin{equation}
+\underbrace{4d^2}_{\text{注意力（Q,K,V,O）}} \;+\; \underbrace{2d\,d_{ff}}_{\text{FFN}}
+\;\approx\; 4d^2 + 8d^2 = 12d^2
+\end{equation}
+
+FFN 占三分之二。这解释了一个看起来奇怪的现象：\textbf{MoE 只稀疏化 FFN，不动注意力}。
+因为知识主要存在 FFN 里（第 2 章说过，它像一个 key-value 记忆），
+而注意力负责的是“搬运”，不需要那么大的容量。
+
+以 LLaMA-7B 的尺寸算一遍（$d=4096$、32 层、$d_{ff}=11008$、词表 32000）：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{7B 模型的参数去向}
+\label{tab:param-split}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+\textbf{部件} & \textbf{每层} & \textbf{合计} & \textbf{占比}\\
+\midrule
+注意力（$4d^2$） & 67.1M & 2.15B & 32\%\\
+FFN（$3d\,d_{ff}$，SwiGLU） & 135.3M & 4.33B & 64\%\\
+词嵌入（$32000\times4096$） & -- & 0.13B & 2\%\\
+\midrule
+总计 & -- & 6.6B & 100\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{三分之二的参数在 FFN 里}，这是一个可以直接拿来判断架构改动的锚点：
+任何声称“大幅提升容量”的方案，如果不扩大 FFN 或嵌入，就没动到主要的那部分。
+MoE 之所以有效，正是因为它把 64\% 的那一块做成了可稀疏激活的。
+
+\enlargethispage{3\baselineskip}
+同一时期还有一个变化在悄悄发生：\textbf{残差流本身成了设计对象}。
+2026 年的一些模型开始改残差的连接方式（如多头残差、注意力残差），
+把“所有层共享一条总线”改成“多条总线”。
+这条线索还很新，没有定论，但它是少数还没被充分探索的插槽之一。
+
+\section{四条链的共同形状}
+
+把四条链叠在一起看，会发现它们有同一个形状：
+
+\begin{enumerate}
+  \item 先有一个“够用但贵”的方案（全注意力、绝对位置、LayerNorm、4 倍 FFN）；
+  \item 出现一批“更省但精度不够”的尝试（稀疏、线性、MQA）；
+  \item 某一次工程突破（Pre-LN、FlashAttention、MLA 的矩阵吸收）把精度补回来；
+  \item 新方案成为默认，旧方案退到“精度的基准”。
+\end{enumerate}
+
+\textbf{每一次循环的净结果，都是“同样的质量，更低的成本”}。
+这就是为什么九年下来模型能力涨了上千倍，而单次推理的成本涨得慢得多。
+架构史的表面是“新模型不断出现”，底层是一条持续的成本下降曲线。
+
+\subsection{把四条链画成一张表}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{四条链的起点与现状}
+\label{tab:four-chains}
+\begin{tabular}{@{}p{2.3cm}p{3.6cm}p{3.6cm}p{3.6cm}@{}}
+\toprule
+\theadrow
+\textbf{链} & \textbf{2017} & \textbf{2021--2023} & \textbf{2025--2026}\\
+\midrule
+位置 & 正弦绝对编码（加在输入上） & RoPE / ALiBi & 部分维度 RoPE、YaRN 外推\\
+KV & 完整 MHA（$2hd$） & MQA / GQA & MLA（$d_c+d_R$）\\
+归一化 & Post-LN & Pre-LN + RMSNorm & 同上，QK-Norm 普及\\
+算子 & 稠密 $O(n^2)$ & FlashAttention / 稀疏 & 线性层 + 少量全注意力\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+四条链的共同结局是：\textbf{2017 年的原版只在“教科书的默认值”这个意义上还活着}。
+真实部署的模型，四处插槽全部换过。

@@ -1,0 +1,77 @@
+\chapter{20 世纪：算子与谱理论}
+\markboth{第 7 章\quad 算子与谱理论}{第 7 章\quad 算子与谱理论}
+
+进入 20 世纪，矩阵被嵌入无穷维函数空间，成为“算子”的有限维样本。这是第三次重写：
+从有限数组到空间上的作用。这一章讲算子与谱定理、变分刻画，以及有限维矩阵在
+推广中丢掉了什么。代价：无穷维结论不能逐条搬回矩阵，紧性、有界性等条件必须交代。
+
+\section{从矩阵到线性算子}
+
+Hilbert 在积分方程研究中引入无穷维空间上的线性映射；算子 $T$ 把函数映成函数，
+矩阵只是它在有限基下的坐标记录。内积空间、正交系、有界性成为基本语言。
+
+\begin{equation}
+T:\mathcal H\to\mathcal H,\qquad
+\langle Tx,y\rangle=\langle x,T^*y\rangle.
+\end{equation}
+
+\textbf{研究对象从“数表”变成“空间上的作用”}，矩阵是算子在选定基下的切片。
+
+\section{谱定理与紧算子}
+
+有限维对称矩阵的正交对角化推广为谱定理：自伴算子在合适基下由谱（特征值或
+连续谱）表示。紧算子近似有限秩，谱结构接近矩阵；一般有界算子可能只有连续谱，
+没有特征向量。\textbf{“每个算子都有特征值”在无穷维不再成立}。
+
+\section{变分刻画：Rayleigh--Ritz}
+
+对称矩阵最大特征值由 Rayleigh 商的最大值给出：
+
+\begin{equation}
+\lambda_1=\max_{x\neq0}\frac{x^TAx}{x^Tx}.
+\end{equation}
+
+Rayleigh--Ritz 方法在选定子空间上求 Rayleigh 商极值，逼近主特征对。
+变分刻画把特征值问题变成优化问题，是迭代法与有限元离散的理论接口。
+
+\section{算例：最大特征值的变分求法}
+
+$A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$，取 $x=(1,1)^T$，Rayleigh 商
+$\rho=(1\cdot3+1\cdot3)/2=3$；取 $x=(1,-1)^T$，$\rho=1$。
+在所有单位向量上求极值，最大值 3、最小值 1，与特征值一致。
+\textbf{变分求法不需求解特征方程，直接在方向上找极值。}
+
+\section{深入：矩阵被嵌入无穷维后丢了什么}
+
+推广过程中有几条限制不能省略：
+
+\begin{enumerate}
+  \item \textbf{紧性条件}：紧算子才有离散谱；一般算子谱可能连续，矩阵式特征分解失效。
+  \item \textbf{基的存在性}：无穷维正交基与收敛性需要专门证明，不能照搬有限维。
+  \item \textbf{有限秩近似}：实际计算仍回到有限维矩阵，截断误差要单独估计。
+\end{enumerate}
+
+\textbf{算子理论提供语言与判据，落地计算仍在有限矩阵上进行}；两者之间隔着离散化。
+
+\begin{keypoint}
+\kp{一句话}20 世纪把矩阵推广为空间上的算子，谱定理与变分刻画成为通用语言。
+\textbf{无穷维结论带回有限维时，紧性与截断条件不能省。}
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Hilbert 的积分方程。}Hilbert 1906--1909 年在积分方程讲义中
+建立无穷维空间与谱的框架；空间后人为纪念他称 Hilbert 空间。
+
+\noindent\textbf{二、Rayleigh 与 Ritz。}Rayleigh 1873 年在振动问题中用极值求频率；
+Ritz 1909 年把变分逼近系统化，用于力学与偏微分方程离散。
+
+\noindent\textbf{三、Perron--Frobenius。}Perron 1907 年、Frobenius 1912 年
+研究正矩阵与非负矩阵的主特征值，是谱理论在特殊矩阵类上的早期结果。
+
+\section{格局判断}
+
+20 世纪初的数学动力是分析的严格化与积分方程求解，算子语言把矩阵纳入更大框架。
+\textbf{选择无穷维推广，是为了统一处理函数与离散系统}；工程计算仍需要等数值
+线性代数成熟（第 8 章）才能在矩阵上落地。
+
+\needspace{15\baselineskip}

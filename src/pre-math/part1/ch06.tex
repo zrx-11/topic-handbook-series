@@ -1,0 +1,99 @@
+\chapter{离散与组合：数得清才算懂}
+\markboth{第 6 章\quad 离散与组合：数得清才算懂}{第 6 章\quad 离散与组合：数得清才算懂}
+
+组合数学的核心不是公式，是\textbf{把“数”换成“结构”}：同一个量，用两种方式数，
+得到等式；用一个生成函数，把递推换成代数。
+
+\section{两条计数原则}
+
+\begin{itemize}
+  \item \textbf{加法}：互斥情形，总数相加；
+  \item \textbf{乘法}：分步选择，总数相乘。
+\end{itemize}
+
+排列 $P(n,k)=n!/(n-k)!$，组合 $\binom nk=n!/(k!(n-k)!)$。二项式定理：
+
+\begin{equation}
+(1+x)^n=\sum_{k=0}^n\binom nk x^k .
+\end{equation}
+
+\textbf{双计数}：同一个集合用两种方式数，得到恒等式。例如
+
+\begin{equation}
+\sum_{k}\binom nk^2=\binom{2n}{n},
+\end{equation}
+
+左边数“从两堆各取 $k$ 个”，右边数“从 $2n$ 个里取 $n$ 个”。
+
+\section{抽屉原理}
+
+$n+1$ 个物品放进 $n$ 个抽屉，至少一个抽屉有两个。三个层次：
+
+\begin{enumerate}
+  \item 基本型：$n+1\to n$；
+  \item 加强型：至少 $\lceil (n+1)/n\rceil$；
+  \item 无限型：无限多物品进有限抽屉，至少一个抽屉无限多。
+\end{enumerate}
+
+它证明的是“存在”，不告诉你在哪个抽屉——\textbf{存在性证明的典型形态}。
+
+\section{生成函数}
+
+把数列 $a_n$ 装进形式幂级数：
+
+\begin{equation}
+A(x)=\sum_{n\ge0}a_nx^n .
+\end{equation}
+
+递推关系变成函数方程。Fibonacci：
+
+\begin{equation}
+F(x)=\frac{x}{1-x-x^2},\qquad
+F_n=\frac{\varphi^n-\psi^n}{\sqrt5},\quad \varphi=\frac{1+\sqrt5}{2}.
+\end{equation}
+
+\textbf{生成函数的用处}：把“算第 $n$ 项”变成“求闭式”或“读系数”，
+把组合问题变成代数问题。
+
+\section{递推与特征根}
+
+常系数线性递推 $a_n=c_1a_{n-1}+\cdots+c_ka_{n-k}$ 对应特征方程
+
+\begin{equation}
+r^k-c_1r^{k-1}-\cdots-c_k=0 .
+\end{equation}
+
+无重根时 $a_n=\sum_i A_ir_i^n$；有重根时乘 $n^j$。
+Fibonacci 的特征根就是 $\varphi$ 与 $\psi=(1-\sqrt5)/2$，$|\psi|<1$ 所以 $F_n$ 逼近 $\varphi^n/\sqrt5$。
+
+\section{算例：Catalan 数}
+
+$C_n=\frac{1}{n+1}\binom{2n}{n}$ 数“$n$ 对括号的合法匹配”。两种证法：
+
+\begin{enumerate}
+  \item \textbf{递推}：$C_{n+1}=\sum_{i=0}^n C_iC_{n-i}$，生成函数解出 $C(x)=\frac{1-\sqrt{1-4x}}{2x}$；
+  \item \textbf{反射法}：所有路径 $\binom{2n}{n}$，减去越界的 $\binom{2n}{n+1}$，差即 $C_n$。
+\end{enumerate}
+
+两种证法给出同一个数，但\textbf{一个给结构（递归），一个给公式（闭式）}。
+组合数学的乐趣就在这两者之间来回换。
+
+\begin{keypoint}
+\kp{数得清的标准}不是“算出数”，是\textbf{能解释为什么是这个数}：
+双计数给等式，生成函数给闭式，抽屉给存在。三种武器各管一类问题。
+\end{keypoint}
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 十个人围圆桌，有多少种坐法（旋转视为相同）？
+        提示：$(10-1)!=362880$。
+  \item 证明 $\sum_k\binom nk=2^n$。
+        提示：双计数“每个元素选或不选”。
+  \item 解递推 $a_n=2a_{n-1}+1$，$a_0=0$。
+        提示：特征根 2 与 1，$a_n=2^n-1$。
+  \item 求数列 $1,1,1,\ldots$ 的生成函数。
+        提示：$1/(1-x)$。
+  \item 证明 13 个人中至少两人同月生日。
+        提示：抽屉原理，12 个月。
+\end{enumerate}
+

@@ -1,0 +1,122 @@
+\chapter{概率与统计：池化、softmax 与批归一化}
+\markboth{第 5 章\quad 概率与统计：池化、softmax 与批归一化}{第 5 章\quad 概率与统计：池化、softmax 与批归一化}
+
+卷积层是线性的，网络的行为却由三个统计部件决定：池化怎么汇总、softmax 怎么归一、
+BN 用谁的均值方差。这一章把这三件事各自讲清，并指出它们共同的假设。
+
+\section{池化是统计量}
+
+平均池化是局部均值，最大池化是局部极值。两者都不是线性算子，梯度也不同：
+
+\begin{equation}
+\frac{\partial}{\partial x_i}\Big(\frac1{k^2}\sum_j x_j\Big)=\frac1{k^2},
+\qquad
+\frac{\partial}{\partial x_i}\big(\max_j x_j\big)=\mathbb{1}\big[x_i=\max_j x_j\big].
+\end{equation}
+
+平均池化把梯度均分给整个窗口（信息被抹平），最大池化只给“赢家”一条通路（路由）。
+后者在反向时是稀疏的，前者是稠密的——这解释了为什么 max 池化更容易出现“死通道”，
+也解释了为什么现代架构更偏爱 stride 卷积代替池化：它可学习。
+
+\section{softmax 与交叉熵}
+
+给定 logits $z\in\R^{K}$，
+
+\begin{equation}
+p_i=\frac{e^{z_i}}{\sum_j e^{z_j}},\qquad
+L=-\log p_y,\qquad
+\frac{\partial L}{\partial z_i}=p_i-\mathbb{1}[i=y].
+\end{equation}
+
+这个 $p-y$ 的形式在卷积网络里同样成立——无论前面堆了多少卷积、BN、池化，
+只要最后是 softmax 交叉熵，梯度就是“预测减标签”。它是全书最常用的一条。
+
+\section{批归一化的统计假设}
+
+BN 在训练时用当前 batch 的均值方差，在推理时用滑动平均：
+
+\begin{equation}
+\hat x=\frac{x-\mu_B}{\sqrt{\sigma_B^2+\epsilon}},\qquad
+y=\gamma\hat x+\beta .
+\end{equation}
+
+三个必须知道的后果：
+
+\begin{enumerate}
+  \item \textbf{训练与推理不是同一个函数}。batch 统计有噪声，推理用历史平均；
+        二者的差异在小 batch 上尤其明显。
+  \item \textbf{BN 让样本之间产生耦合}。一个样本的梯度依赖同批其他样本，
+        所以 batch 大小会改变优化的噪声结构，不能用“小 batch 多步”简单等价。
+  \item \textbf{BN 可以折进卷积}。推理时 $\gamma,\beta,\mu,\sigma$ 都是常数，
+        可以写成对卷积权重的缩放与偏置，得到零额外开销的等价层（附录 I.6）。
+\end{enumerate}
+
+\begin{warnbox}
+\kp{检测与分割里的坑}训练时 batch 小（每卡 2 张图），BN 的统计极不稳定；
+所以检测框架普遍改用 GroupNorm 或 Frozen BN。这不是“BN 不好”，
+是“BN 的假设（batch 足够大）在小 batch 下不成立”。
+\end{warnbox}
+
+\section{三个部件的共同假设}
+
+池化假设“局部统计足够代表整体”，softmax 假设“各类互斥”，BN 假设“同批同分布”。
+三条假设在自然图像分类上大致成立，在分布偏移、长尾、小 batch 场景下逐条失效。
+第二部里那些“为什么某年某架构改了归一化”的问题，答案多半落在这一节。
+
+
+\needspace{15\baselineskip}
+\section{算例：BN 的一步与池化的梯度}
+
+取一个通道、批大小 $m=4$，激活 $x=(1,2,3,4)$，$\gamma=1$、$\beta=0$、$\epsilon=0$。
+
+\begin{equation}
+\mu=\frac{1+2+3+4}{4}=2.5,\qquad
+\sigma^2=\frac{1.5^2+0.5^2+0.5^2+1.5^2}{4}=1.25,\qquad
+\sigma\approx1.118 .
+\end{equation}
+
+归一化后 $\hat x\approx(-1.342,-0.447,0.447,1.342)$，均值 0、方差 1。
+若上游梯度 $dy=(1,1,1,1)$，则 $d\beta=4$，$d\gamma=\sum dy\cdot\hat x=0$——
+对称的批让 $\gamma$ 的梯度恰好为零，这是“批统计耦合”的一个具体后果。
+
+\textbf{池化}：$2\times2$ max 池化，输入 $\begin{bmatrix}1&3\\2&0\end{bmatrix}$，输出 $3$。
+上游梯度 $1$ 时，只有 $3$ 那个位置收到 $1$，其余三个位置收到 $0$。
+若改成平均池化，四个位置各收到 $0.25$——梯度更均匀，但少了“选中最强”的稀疏性。
+
+\section{深入：label smoothing 改了什么}
+
+设 $K$ 类、平滑系数 $\epsilon$，目标从 one-hot $y$ 改为
+
+\begin{equation}
+y'_k=(1-\epsilon)y_k+\frac{\epsilon}{K}.
+\end{equation}
+
+梯度仍是 $p-y'$，但最优解从 $p=y$ 变为 $p=y'$：
+
+\begin{equation}
+p_k^\ast=(1-\epsilon)y_k+\frac{\epsilon}{K}.
+\end{equation}
+
+所以正确类的概率被压到 $1-\epsilon+\epsilon/K$，其余类各抬到 $\epsilon/K$。
+它降低置信度、提高校准性，代价是 top-1 略降——这是“精度与校准”的取舍，
+不是免费的涨点。
+
+
+\needspace{15\baselineskip}
+\section{再深入：softmax 是一个指数族}
+
+\begin{equation}
+p(y=k\mid z)=\exp(z_k-\log\sum_j e^{z_j})=\exp\big(z_k-A(z)\big).
+\end{equation}
+
+$A(z)=\log\sum_j e^{z_j}$ 是对数配分函数（log-partition）。指数族的性质给出
+
+\begin{equation}
+\nabla_z A(z)=\E_{p}[y]=p,\qquad
+\frac{\partial L}{\partial z}=p-y .
+\end{equation}
+
+这就是“梯度等于预测减标签”的来源——它不是巧合，是 $A$ 的梯度性质。
+\textbf{温度} $T$ 只是把 $z$ 除以 $T$：$p_T=\softmax(z/T)$，梯度变成 $(p_T-y)/T$。
+$T>1$ 时梯度变小、分布更平；$T<1$ 时更尖、梯度更大。知识蒸馏用的就是 $T>1$ 的软标签。
+

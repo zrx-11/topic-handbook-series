@@ -1,0 +1,116 @@
+\chapter{2017--2019：检测与分割}
+\markboth{第 7 章\quad 2017--2019：检测与分割}{第 7 章\quad 2017--2019：检测与分割}
+
+分类只需回答“图里有什么”，检测要回答“在哪里”，分割要回答“每个像素属于谁”。
+后两个任务把卷积网络从“整图特征”推向“多尺度、可对齐、可上采样”。
+
+\section{检测的三代}
+
+\begin{enumerate}
+  \item \textbf{R-CNN}：候选框 + 每个框跑一次 CNN。精度好，速度慢（每图数百次前向）。
+  \item \textbf{Fast R-CNN}：整图只跑一次，候选框在特征图上做 RoI 池化。
+  \item \textbf{Faster R-CNN}：把候选框也交给网络（RPN），端到端训练。
+\end{enumerate}
+
+RoI 池化要把浮点坐标量化成整数格，两次量化带来对齐误差；Mask R-CNN 用双线性插值的
+RoIAlign 消掉它，对小目标提升明显（约 3 个点 AP）。
+
+\section{FPN：多尺度特征金字塔}
+
+深层特征语义强但分辨率低，浅层反之。FPN 把深层上采样后与浅层相加：
+
+\begin{equation}
+P_l=\operatorname{conv}\big(C_l+\operatorname{up}(P_{l+1})\big),
+\end{equation}
+
+得到 $P_2$--$P_5$ 四个尺度，各自接检测头。这一结构后来成了检测的默认骨架，
+因为它同时解决了“小目标”和“多尺度”两个问题。
+
+\section{分割：空洞卷积与 ASPP}
+
+分割要求输出与输入同分辨率，两条路线：
+
+\begin{itemize}
+  \item \textbf{编码--解码}：先下采样再上采样（U-Net），靠转置卷积恢复细节；
+  \item \textbf{空洞卷积}：不下采样，用膨胀率换感受野，保持分辨率（DeepLab）。
+\end{itemize}
+
+DeepLabv3+ 的 ASPP 用 $d=1,6,12,18$ 四路并联再拼接，等价于用多个采样率覆盖频段，
+缓解单一大膨胀率的网格效应（第一部 4.3 节）。
+
+\begin{keypoint}
+\kp{转置卷积不是“反卷积”}它实现的是卷积矩阵的转置，输出尺寸变大但值不是逆。
+棋盘格伪影来自步幅造成的不均匀重叠——用双线性上采样 + $3\times3$ 卷积可以避免，
+这也是 2017 年之后分割头的常见做法。
+\end{keypoint}
+
+\section{检测头的 $1\times1$ 卷积}
+
+分类与回归头通常是 $1\times1$ 卷积：把 $C$ 通道映射到 $4k$（框）与 $nk$（类别）。
+它的 FLOPs 占比很小，但延迟占比不小，因为每层都要读一遍整张特征图——
+这是第 7 章第一部讲的“算术强度”问题在检测里的具体表现。
+
+
+\needspace{15\baselineskip}
+\section{算例：FPN 的四级账}
+
+以 ResNet-50 为骨架、输入 $800\times800$：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{FPN 各级的分辨率与通道}
+\label{tab:fpn-levels}
+\begin{tabular}{@{}p{2.4cm}p{3.6cm}p{2.6cm}p{2.6cm}p{3.0cm}@{}}
+\toprule
+\theadrow
+层 & 来源 & 分辨率 & 通道 & 用途 \\
+\midrule
+$P_2$ & C2 & $200\times200$ & 256 & 小目标 \\
+$P_3$ & C3 & $100\times100$ & 256 & 中目标 \\
+$P_4$ & C4 & $50\times50$ & 256 & 大目标 \\
+$P_5$ & C5 & $25\times25$ & 256 & 超大目标 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+每级都接同一个检测头（$3\times3$ + $1\times1$），所以头是\textbf{共享}的；
+共享让参数量与级数无关，代价是各级的统计差异要靠 FPN 的横向连接抹平。
+
+\section{深入：正负样本怎么分}
+
+检测的损失里，分类项的样本极度不平衡：一张图约 $10^4$ 个候选，正样本只有几十个。
+两种做法：
+
+\begin{enumerate}
+  \item \textbf{两阶段}（Faster R-CNN）：RPN 先筛到 300 个，再按 IoU 0.5 分正负，比例约 1:3；
+  \item \textbf{单阶段}（RetinaNet）：用 focal loss 压制易分负样本，
+        \begin{equation}
+        \mathrm{FL}(p)=-\alpha(1-p)^\gamma\log p,\qquad \gamma=2 .
+        \end{equation}
+\end{enumerate}
+
+focal loss 的作用是把“已经分对的样本”的梯度乘上 $(1-p)^\gamma$：$p=0.9$ 时权重 $0.01$，
+$p=0.5$ 时 $0.25$。\textbf{它不是加权，是让模型只学难样本}——这是单阶段检测能追上两阶段的关键。
+
+
+\needspace{15\baselineskip}
+\section{再深入：YOLO 的单阶段取舍}
+
+YOLO 把检测写成回归：把图分成 $S\times S$ 格，每格预测 $B$ 个框 + 置信度 + 类别。
+
+\begin{equation}
+\text{输出维度}=S\times S\times\big(B\cdot5+K\big).
+\end{equation}
+
+$S=7$、$B=2$、$K=20$ 时是 $7\times7\times30$。一次前向出全部结果，速度比 Faster R-CNN 快一个量级。
+
+代价：
+
+\begin{itemize}
+  \item 每格只能出一个类别（早期版本），密集小目标互相压制；
+  \item 框的定位靠回归，没有 RPN 的候选筛选，召回率偏低；
+  \item 后续版本（v2/v3）用 anchor + 多尺度弥补，但“单阶段 vs 两阶段”的精度差距一直在 1--3 个点。
+\end{itemize}
+
+\textbf{它不是“更好的检测”，是“更快的检测”}——评价口径不同，结论就不能直接比。
+

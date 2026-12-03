@@ -1,0 +1,127 @@
+\chapter{转发与请求头}
+\markboth{第 2 章\quad 转发与请求头}{第 2 章\quad 转发与请求头}
+
+代理把请求交给上游之前，要改写或追加一组请求头。头写错，后端就认错了主机、
+认错了客户端；头不可信，认证与日志就跟着失真。这一章讲四个最常被改写的头，
+以及代理与后端对请求边界理解不一致时出现的请求走私。
+
+\section{Host 头与虚拟主机}
+
+HTTP/1.1 的 \texttt{Host} 头告诉服务器请求的是哪个域名，一台 IP 上可以挂多个
+虚拟主机（vhost）。反向代理转发时必须把原始 \texttt{Host} 带到上游，
+或者按上游约定改写；否则上游按默认站点应答，返回错页面或 404。
+
+\begin{lstlisting}[style=py]
+Host: shop.example.com
+# 代理转发到上游时保留该头；TLS 终止后上游按 HTTP 处理时另需协议头
+\end{lstlisting}
+
+\textbf{故障模式}：代理把 \texttt{Host} 改写成上游内网地址，后端据此生成
+错误的绝对链接；或者不同域名共用上游，靠 \texttt{Host} 区分，改写后串站。
+
+\section{X-Forwarded-For 与 X-Forwarded-Proto}
+
+\texttt{X-Forwarded-For}（XFF）按链追加客户端 IP：每过一跳代理，就把上一跳
+看到的客户端地址追加到末尾。\texttt{X-Forwarded-Proto} 记录原始请求是
+\texttt{http} 还是 \texttt{https}，供终止 TLS 后的上游判断是否生成安全链接。
+
+\begin{lstlisting}[style=py]
+X-Forwarded-For: 203.0.113.7, 10.0.0.5
+X-Forwarded-Proto: https
+\end{lstlisting}
+
+\subsection{XFF 的信任链问题}
+
+XFF 是可被客户端伪造的：请求里自带一个 \texttt{X-Forwarded-For}，代理会把它
+\textbf{追加}而不是覆盖。因此只有「直接连接到可信代理」之后的那一段才可信，
+越靠前的地址越可能是编造的。后端取客户端 IP 时，必须按信任的代理层数从右向左取，
+不能直接取第一个值。
+
+\section{Via 头与转发链}
+
+\texttt{Via} 记录请求经过的代理，格式为协议版本 + 代理标识，每跳追加一项。
+它主要用于排障与环路检测：看到同一代理标识重复出现，说明转发成环。
+与 XFF 不同，\texttt{Via} 记的是「代理自己这一跳」，不记客户端。
+
+\begin{equation}
+\text{环路条件：}\ \text{同一代理标识在 Via 中出现两次}\Rightarrow\text{成环}.
+\end{equation}
+
+\textbf{故障模式}：代理忘记回写 \texttt{Via}，排障时看不到链路；或者把内部
+代理名直接回给公网，暴露拓扑。
+
+\section{请求走私}
+
+请求走私（request smuggling）指代理与后端对「请求到哪里结束」的理解不一致：
+一方按 \texttt{Content-Length} 算边界，另一方按 \texttt{Transfer-Encoding: chunked}
+算边界，多出的字节被后端当成下一个请求解析。常见变体有 CL--TE、TE--CL、
+TE--TE 以及头前后空格、重复头等边界差异。
+
+\begin{itemize}
+  \item \textbf{成因}：入口层与上游都解析 HTTP 消息，但解析规则版本、容忍度不同；
+  \item \textbf{后果}：走私出的请求绕过入口规则，直接打到后端，缓存投毒、
+        会话越权都可能由此起；
+  \item \textbf{缓解}：统一消息解析、拒绝含糊头、入口侧规范化后再转发。
+\end{itemize}
+
+\section{算例：取客户端 IP 的层数账}
+
+信任链上有入口代理、内网代理、后端三层。客户端伪造的 XFF 为：
+
+\begin{lstlisting}[style=py]
+X-Forwarded-For: 198.51.100.1, 203.0.113.7
+# 入口代理追加 10.20.0.1，内网代理追加 10.20.0.9
+# 后端拿到: 198.51.100.1, 203.0.113.7, 10.20.0.1, 10.20.0.9
+\end{lstlisting}
+
+可信代理有两跳，从右向左数两个地址之后的第一个值才是真实客户端：
+即 \texttt{203.0.113.7}；最左的 \texttt{198.51.100.1} 是客户端自填，不可信。
+\textbf{取错层数}：取第一个值会把伪造地址写进日志与限流名单，取太多又会把
+内网代理当成用户。
+
+\section{深入：头是协议的一部分，不是备注}
+
+入口层改头容易出现三类错配：
+
+\begin{enumerate}
+  \item \textbf{改了主机没改协议}：\texttt{Host} 保留公网域名，
+        但 \texttt{X-Forwarded-Proto} 仍是 http，后端生成 http 链接；
+  \item \textbf{追加而不清理}：客户端自带的内部头（如 \texttt{X-Internal-*}）
+        被原样带进内网，等于给了伪造通道；
+  \item \textbf{跳过约定层}：未经过可信代理的请求也按 XFF 取值，信任链断裂。
+\end{enumerate}
+
+入口侧应当在最外层就清洗掉不可信的内部头，再按链追加自己的字段；
+上游只信任来自可信代理网段的头。
+
+\begin{keypoint}
+\kp{一句话}请求头是入口层与后端之间的\textbf{接口约定}：
+主机、客户端、协议、链路四段信息各归各的头；凡是可被客户端预置的头，
+都要先定信任边界再取值。
+\end{keypoint}
+
+\section{三个常见误解}
+\noindent\textbf{一、「XFF 第一个地址就是客户端 IP」。}第一个值可能是客户端
+伪造的；只有可信代理以右的序列才可追溯。
+
+\noindent\textbf{二、「终止 TLS 后上游跑 HTTP 就不用管协议头」。}不带上游约定的
+协议头，后端会误判原始协议，生成错误链接或错判安全策略。
+
+\noindent\textbf{三、「请求走私是后端框架的问题，与入口无关」。}走私恰恰产生在
+入口与上游解析不一致处；入口规范化是主要缓解点之一。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item \texttt{Host} 头在虚拟主机部署里起什么作用？改写不当会串到哪里？
+        提示：按域名分站点，串到默认站点。
+  \item 信任三跳代理时，XFF 有五个地址，应取第几个？
+        提示：从右向左数三个之后的第一个。
+  \item \texttt{Via} 与 \texttt{XFF} 各记录什么？环路检测靠哪一个？
+        提示：Via 记代理，XFF 记客户端；环路看 Via。
+  \item CL--TE 走私的分歧点是什么？举一个边界不一致的头。
+        提示：长度口径不同；重复或带空格的头。
+  \item 客户端自带 \texttt{X-Internal-Admin: 1}，入口应如何处理？
+        提示：最外层清洗不可信内部头。
+\end{enumerate}
+
+\needspace{15\baselineskip}

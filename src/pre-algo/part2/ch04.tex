@@ -1,0 +1,112 @@
+\chapter{1969--1979：难度的边界}
+\markboth{第 4 章\quad 1969--1979：难度的边界}{第 4 章\quad 1969--1979：难度的边界}
+
+这十年发生两次转向：一次是“乘法可以更快”（Strassen），一次是“有些问题可能永远快不了”
+（Cook--Karp）。前者打开代数算法的空间，后者把“难”变成可证明的命题。
+
+\section{Strassen：$n^3$ 不是终点}
+
+1969 年，Strassen 用 7 次乘法算两个 $2\times2$ 块矩阵的乘：
+
+\begin{equation}
+\begin{bmatrix}A&B\\C&D\end{bmatrix}
+\begin{bmatrix}E&F\\G&H\end{bmatrix}
+\end{equation}
+
+朴素 8 次乘法，Strassen 7 次，递归后 $O(n^{\log_2 7})=O(n^{2.807})$。
+此后的改进：$2.376$（Coppersmith--Winograd 1990）、$2.372$（2010s）、$2.371$（2024）。
+理论指数越来越低，常数越来越大——没有人在实际规模上用它们。
+
+\textbf{意义}：它证明“复杂度下界不是自然律”。代数算法的指数可以被改进，
+只要找到更聪明的乘法组合。
+
+\section{Cook--Karp：把“难”定义出来}
+
+Cook（1971）证明 SAT 是 NP 完全的；Karp（1972）列了 21 个问题，证明它们互相归约。
+此后“NP 完全”成了一个可检验的标签：
+
+\begin{enumerate}
+  \item 问题在 NP 里（有多项式证书）；
+  \item 某个已知 NPC 问题多项式归约到它。
+\end{enumerate}
+
+两条都满足，就\textbf{没有已知多项式算法}，而且如果有，P=NP。
+这不是“没人做出来”，是“做出来会推翻整个复杂度层级”。
+
+\section{B-tree：外存的第一课}
+
+Bayer--McCreight（1972）为磁盘设计多路平衡树：每个节点装 $B$ 个键，高度
+
+\begin{equation}
+O(\log_B n),
+\end{equation}
+
+一次 I/O 读一个节点。$n=10^9$、$B=1000$ 时高度 3——三次磁盘读，而二叉搜索树要 30 次。
+这是“换模型”的第一次大规模胜利：同样的查找，外存模型下差一个数量级。
+
+\section{FFT}
+
+Cooley--Tukey（1965）把 $n$ 点 DFT 拆成两个 $n/2$ 点：
+
+\begin{equation}
+T(n)=2T(n/2)+O(n)\ \Rightarrow\ O(n\log n),
+\end{equation}
+
+而朴素 DFT 是 $O(n^2)$。$n=10^6$ 时差约 $5\times10^4$ 倍。
+FFT 让卷积、谱分析、大整数乘法全部重写——它是 20 世纪被引用最多的算法之一。
+
+\begin{keypoint}
+\kp{1970 年代的分岔}Strassen 说“上界可以更低”，Cook--Karp 说“有些上界到不了”。
+两条线此后一直并行：一条找更快的算法，一条证明更快的不存在。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：把 Strassen 的七次乘法算一遍}
+
+取
+
+\begin{equation}
+A=\begin{bmatrix}1&2\\3&4\end{bmatrix},\qquad
+B=\begin{bmatrix}5&6\\7&8\end{bmatrix}.
+\end{equation}
+
+七个乘积：$M_1=65$、$M_2=35$、$M_3=-2$、$M_4=8$、$M_5=24$、$M_6=22$、$M_7=-30$。拼回：
+
+\begin{equation}
+C_{11}=65+8-24-30=19,\quad C_{12}=-2+24=22,
+\end{equation}
+
+\begin{equation}
+C_{21}=35+8=43,\quad C_{22}=65-35-2+22=50 .
+\end{equation}
+
+直接验算 $AB$：$C_{11}=1\cdot5+2\cdot7=19$，$C_{22}=3\cdot6+4\cdot8=50$，一致。
+七次乘法、十八次加减——\textbf{乘法少一次，加减多十次}。在乘法贵的年代（1969）这划算，
+在今天的 CPU 上，加减几乎免费，Strassen 的常数优势要到 $n$ 很大才出现。
+
+
+\needspace{15\baselineskip}
+\section{深入：矩阵乘法的指数竞赛}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{指数往下走的五十年}
+\label{tab:mm-exponent}
+\begin{tabular}{@{}p{3.8cm}p{2.6cm}p{4.2cm}p{3.6cm}@{}}
+\toprule
+\theadrow
+年份 & 指数 & 方法 & 实际可用 \\
+\midrule
+1969 & 2.807 & Strassen & 是 \\
+1990 & 2.376 & Coppersmith--Winograd & 否 \\
+2010s & 2.372 & 群论方法 & 否 \\
+2024 & 2.371 & 进一步改进 & 否 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+指数从 3 降到 2.371，但后三档的常数是“天文级”，只在 $n$ 极大时优于朴素。
+\textbf{这条曲线的意义不是实用，是“代数下界可以被突破”}——
+它反驳了“$n^3$ 是自然律”的直觉。真正在用的仍是 Strassen（中等规模）与朴素（小规模）。
+

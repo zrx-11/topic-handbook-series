@@ -1,0 +1,95 @@
+\chapter{进程与线程}
+\markboth{第 2 章\quad 进程与线程}{第 2 章\quad 进程与线程}
+
+进程是 OS 的第一个抽象：把“一段正在跑的程序”变成一个可管理、可切换、可隔离的对象。
+这一章讲它的四个面：状态、切换、线程、创建。
+
+\section{进程抽象}
+
+一个进程 = 地址空间 + 寄存器上下文 + 打开的文件 + 信号处理 + 身份。
+
+\begin{equation}
+\text{PCB} = \{\ \mathrm{pid},\ \text{state},\ \mathrm{PC},\ \text{regs},\ \mathrm{AS},\ \text{fds},\ \text{signals}\ \}.
+\end{equation}
+
+状态机：新建 → 就绪 → 运行 → 阻塞 → 就绪 → … → 终止。
+\textbf{“阻塞”是 OS 存在的理由}：等待 I/O 时不占 CPU，让别的进程跑。
+
+\section{上下文切换}
+
+切换 = 保存当前寄存器 + 换栈 + 换页表 + 恢复目标寄存器。
+
+\begin{equation}
+\text{直接成本}\ \approx\ \text{保存/恢复}\ 20\text{--}100\ \text{个寄存器};\quad
+\text{间接成本}\ =\ \text{TLB 与缓存失效}.
+\end{equation}
+
+Linux 上实测约 2--5 $\mu$s（含调度器）。\textbf{间接成本常大于直接成本}：
+换页表导致 TLB 冲刷，回来要重新填。
+
+\section{线程}
+
+线程 = 共享地址空间的执行流。三档实现：
+\begin{itemize}
+  \item \textbf{用户态线程}：切换不陷内核，快；但一个阻塞全阻塞；
+  \item \textbf{内核线程}：可并行，切换贵；
+  \item \textbf{混合}（M:N）：$M$ 用户线程映射到 $N$ 内核线程，调度复杂。
+\end{itemize}
+
+\textbf{Linux 的 NPTL} 是 1:1：每个线程一个内核调度实体。
+代价：线程数多时，调度与内存开销线性涨。
+
+\section{fork 与 COW}
+
+\begin{equation}
+\text{fork}:\ \text{复制地址空间（逻辑上）};\qquad
+\text{COW}:\ \text{写时才复制页}.
+\end{equation}
+
+\textbf{COW 让 fork 变便宜}：子进程只复制页表，物理页共享；
+写时触发缺页，再复制一页。代价：缺页处理进入“慢路径”。
+
+\section{算例：上下文切换的账}
+
+假设每进程 1 万次切换/秒、每次 3 $\mu$s：$10^4\times3\ \mu\text{s}=30$ ms/秒，
+即 \textbf{3\% 的 CPU 花在切换上}。若进程数涨到 1000、切换涨到 5 万次/秒，
+就是 15\%——\textbf{“进程越多越慢”不是错觉，是切换税}。
+
+\section{深入：线程为什么比进程便宜}
+
+三个共享：地址空间（不用换页表）、文件描述符表、信号处理。
+所以线程切换省掉“换页表 + TLB 冲刷”这一大块。
+
+\textbf{代价是隔离消失}：一个线程越界写，整个进程崩。
+\textbf{“便宜”与“安全”在这里是同一枚硬币的两面}——这也是后来“进程级隔离回归”
+（容器、微服务）的原因。
+
+\begin{keypoint}
+\kp{进程的三件事}隔离（地址空间）、调度（状态机）、记账（资源用量）。
+线程拿掉第一件换性能，容器拿掉第二件换密度——\textbf{每次取舍都要付账}。
+\end{keypoint}
+
+\section{三个常见误解}
+\noindent\textbf{一、“线程一定比进程快”。}线程省的是地址空间切换；
+若线程间共享数据要加锁，锁竞争可能比进程隔离更贵。
+
+\noindent\textbf{二、“fork 会复制整个内存”。}现代 fork 用 COW，只复制页表；
+写的时候才复制页，\textbf{“复制”是懒的}。
+
+\noindent\textbf{三、“进程越多吞吐越高”。}超过 CPU 数后，切换与缓存抖动吃掉收益；
+上下文切换的成本是“隐形税”。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 线程切换为什么不换 \texttt{cr3}？
+        提示：同一进程的线程共享地址空间，换页表等于白扔 TLB。
+  \item fork 用 COW 之后，父或子第一次写一页要做什么？
+        提示：写保护缺页 $\to$ 复制物理页 $\to$ 改 PTE 为可写。
+  \item 每次切换 3 $\mu$s、每秒 1 万次，CPU 占比多少？
+        提示：$10^4\times3\ \mu\mathrm{s}=30$ ms，约 3\%。
+  \item 进程与线程各共享什么、各独占什么？
+        提示：共享地址空间、文件表；独占栈、寄存器、调度状态。
+  \item 协程切换为什么比线程切换快一个数量级？
+        提示：用户态保存寄存器，不陷入内核、不换栈。
+\end{enumerate}
+

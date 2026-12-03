@@ -1,0 +1,81 @@
+\chapter{2005--2010：虚拟化与云}
+\markboth{第 7 章\quad 2005--2010：虚拟化与云}{第 7 章\quad 2005--2010：虚拟化与云}
+
+一台物理机跑多个 OS：这件事 1960 年代 IBM 就做过（VM/370），
+2000 年代因“服务器利用率太低”重新流行。
+
+\section{三种虚拟化}
+
+\begin{itemize}
+  \item \textbf{全虚拟化}：模拟硬件，guest 不知道自己被虚拟（VMware）；
+  \item \textbf{半虚拟化}：guest 知道，主动配合（Xen）；
+  \item \textbf{硬件辅助}：CPU 提供 VT-x/AMD-V，二级页表（EPT/NPT）。
+\end{itemize}
+
+\begin{equation}
+\text{陷入（trap）}\ \to\ \text{hypervisor 处理}\ \to\ \text{返回};\quad
+\text{开销}\ \propto\ \text{陷入次数}.
+\end{equation}
+
+\section{Xen 2003}
+
+剑桥的 Xen：半虚拟化，guest 用“超级调用”（hypercall）代替特权指令。
+2003 年发布，2004 年 Xen 2.0，AWS 早期用它。
+
+\textbf{半虚拟化的代价}：要改 guest 内核；好处是“少陷入、快”。
+
+\section{KVM 2007}
+
+KVM 把 Linux 内核变成 hypervisor：加载 kvm 模块，guest 就是一个进程。
+
+\begin{equation}
+\text{KVM}\ =\ \text{Linux}\ +\ \text{VT-x}\ +\ \text{QEMU（设备模拟）}.
+\end{equation}
+
+\textbf{“复用 Linux 的调度与内存管理”}——这是 KVM 比 Xen 更易扩散的原因。
+
+\section{云的逻辑}
+
+\begin{equation}
+\text{利用率}\ 15\%\ \to\ 70\%:\ \text{同样的电与机房，四倍算力}.
+\end{equation}
+
+EC2（2006）把“虚拟机”变成“按小时租”。\textbf{云不是新技术，是“虚拟化 + 计费 + 网络”的组合}。
+
+\section{算例：虚拟化的开销}
+
+CPU 陷入约 1--2 $\mu$s；I/O 全模拟更贵（每次端口访问都陷入）。
+硬件辅助把“特权指令”从陷入变成“直接执行 + EPT 翻译”，
+CPU 开销从 20--30\% 降到 5\% 以内（视负载）。\textbf{“硬件辅助”救了虚拟化}。
+
+\section{深入：虚拟化把 OS 变成“多租户调度器”}
+
+三件变化：
+\begin{enumerate}
+  \item \textbf{OS 不再是“唯一主人”}：hypervisor 在它下面；
+  \item \textbf{资源要“记账”}：CPU 份额、内存气球、I/O 配额；
+  \item \textbf{隔离要“跨 OS”}：一个 guest 崩，不能影响别的。
+\end{enumerate}
+
+\textbf{“多租户”是云的真正难点}：不是“能跑多个 OS”，是“能公平地跑、安全地隔离”。
+
+\begin{keypoint}
+\kp{虚拟化的三笔账}陷入（CPU）、EPT（内存）、模拟设备（I/O）。
+\textbf{三笔都靠硬件辅助降下来}——没有 VT-x/EPT，云不会这么便宜。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Xen 的论文。}2003 年 SOSP，Barham 等，
+标题就是《Xen and the Art of Virtualization》。半虚拟化的“超级调用”由此定型。
+
+\noindent\textbf{二、KVM 的出身。}2007 年由 Qumranet（以色列）开发，同年进 Linux 2.6.20。
+它把 hypervisor 做成“一个内核模块”，\textbf{“复用 Linux”是它胜过 Xen 的关键}。
+
+\noindent\textbf{三、EC2 的起点。}2006 年 8 月 beta，最初只有一种实例类型。
+\textbf{“按小时租一台虚拟机”在当时是新奇事，不是“云”的宏大叙事}。
+
+\section{格局判断}
+虚拟化把 OS 变成“多租户调度器”。\textbf{云的成本结构由硬件辅助决定}：
+有 VT-x/EPT，陷入与翻译便宜，才谈得上“按小时租”。
+判断一个云方案，先看它的“陷入次数”和“内存翻译层数”。
+

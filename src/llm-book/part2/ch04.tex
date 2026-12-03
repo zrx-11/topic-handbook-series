@@ -1,0 +1,81 @@
+\chapter{2013--2014：word2vec 与 seq2seq}
+\markboth{第 4 章\quad word2vec 与 seq2seq}{第 4 章\quad word2vec 与 seq2seq}
+
+2013 年前后两条线汇合：词向量用轻量预测训练出可类比的稠密表示，
+编码器--解码器把变长序列压成向量再生成另一条变长序列。前者把嵌入做成独立产物，
+后者把神经网络推到序列转换任务上。这一章讲这两件事，以及注意力第一次进入翻译模型。
+
+\section{word2vec 与分布式向量}
+
+word2vec 两种训练方式：
+\begin{itemize}
+  \item \textbf{CBOW}：用上下文预测中心词；
+  \item \textbf{Skip-gram}：用中心词预测上下文词。
+\end{itemize}
+
+训练副产品是词向量；向量空间出现稳定的类比关系，如“国王--男人 $\approx$ 女王--女人”。
+\textbf{嵌入第一次成为可以单独取出、可视化、迁移的产物}，而不只是网络中间层。
+
+\section{seq2seq 与编码器--解码器}
+
+编码器把源序列压成一个固定向量，解码器从这个向量生成目标序列：
+
+\begin{equation}
+\text{编码：}x_{1:m}\to c,\qquad \text{解码：}c\to y_{1:n}.
+\end{equation}
+
+固定向量是瓶颈：长句信息被压进同一维度，远端内容容易丢失。
+\textbf{seq2seq 证明端到端序列转换可行}，也把“上下文怎么传给解码器”变成核心问题。
+
+\section{注意力机制进入翻译}
+
+Bahdanau 等 2014 年在翻译模型中加入对齐注意力：解码器每一步回看源句各位置，
+按相关度加权，不再只依赖一个固定向量。
+
+\begin{equation}
+\alpha_j=\frac{\exp(s(q,k_j))}{\sum_l\exp(s(q,k_l))},\qquad
+c_t=\sum_j\alpha_j v_j.
+\end{equation}
+
+\textbf{注意力把“记忆”从单一向量扩成对源句的按需检索}；机制内部细节见架构史分册，
+本书只记规模后果：它让长上下文可被利用，也带来 $n^{2}$ 的成本项。
+
+\section{算例：词向量类比}
+
+设向量满足 $e(\text{king})-e(\text{man})\approx e(\text{queen})-e(\text{woman})$，
+类比任务取与左侧差向量最近的词。这类关系在大规模新闻语料上稳定出现，
+但在领域词、罕见词上不稳；向量空间随语料重训整体旋转，跨模型不能直接比坐标。
+
+\section{深入：数据与算力的位置}
+
+这一时期系统的约束排序：
+\begin{enumerate}
+  \item \textbf{数据}：嵌入质量由语料规模与多样性决定，小语种词向量方差大；
+  \item \textbf{算力}：训练仍偏慢，但单个模型规模小，可在工作站完成；
+  \item \textbf{架构}：固定向量瓶颈与窗口限制是主要结构问题。
+\end{enumerate}
+
+\textbf{规模意识尚弱}：调参主要围绕表示质量，参数与数据同时放大的思路还没出现。
+
+\begin{keypoint}
+\kp{一句话}word2vec 让嵌入独立可用，seq2seq 打通端到端序列转换，
+注意力把固定向量瓶颈换成按需回看；成本平方项也由此进入。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、word2vec 出处。}Mikolov 等 2013 年两篇论文提出 CBOW 与 Skip-gram，
+配套工具 word2vec 开放后被广泛复用；类比关系的评测成为标准嵌入测试。
+
+\noindent\textbf{二、seq2seq 出处。}Sutskever、Vinyals \& Le 2014 年发表编码器--解码器长序列学习；
+Bahdanau 等 2014 年同期提出带对齐的注意力翻译模型。
+
+\noindent\textbf{三、固定向量瓶颈。}早期 seq2seq 用最后一个隐状态代表全句，
+长句翻译退化明显；注意力是对这一瓶颈的直接回应，而非锦上添花。
+
+\section{格局判断}
+
+2013--2014 年的背景是\textbf{GPU 训练开始可承担中型网络，公开语料扩大}。
+选择编码器--解码器是因为序列转换需要变长输入输出；固定向量的短板随即暴露，
+注意力成为绕行。此时模型仍以任务内训练为主，“预训练一个大模型再迁移”的范式还没成形。
+
+\needspace{15\baselineskip}

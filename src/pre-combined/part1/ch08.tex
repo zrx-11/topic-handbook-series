@@ -1,0 +1,229 @@
+\chapter{十二个概念的最小充分版}
+\markboth{第 8 章\quad 十二个概念的最小充分版}{第 8 章\quad 十二个概念的最小充分版}
+
+这一章把主手册里反复出现、但从未展开的十二个概念各压缩到一页。
+不是教程，是\textbf{最小可用}：看完能读懂主手册里对应的那一段，就够了。
+
+\section{softmax：从打分到概率}
+
+\begin{equation}
+p_i=\frac{\exp(z_i)}{\sum_j\exp(z_j)},\qquad p_i>0,\ \sum_ip_i=1
+\end{equation}
+
+\textbf{三件事}：平移不变（减最大值防溢出）、梯度是 $\mathrm{diag}(p)-pp^{\top}$（第 4 章）、
+温度控制锐度（$z/T$）。
+
+\textbf{主手册用在哪}：2.2 注意力权重、3.2 采样、9.4 饱和分析。
+
+\section{LayerNorm 与 RMSNorm}
+
+\subsection{LayerNorm}
+
+\begin{equation}
+\mathrm{LN}(x)=\gamma\odot\frac{x-\mu}{\sqrt{\sigma^2+\epsilon}}+\beta
+\end{equation}
+
+$\mu=\frac1d\sum_ix_i$，$\sigma^2=\frac1d\sum_i(x_i-\mu)^2$，$\gamma,\beta\in\R^{d}$ 是可学习缩放与偏移。
+\textbf{关键：它对最后一维（特征维）归一化，每个 token 各自算，与序列长度无关。}
+
+\subsection{RMSNorm}
+
+\begin{equation}
+\mathrm{RMSNorm}(x)=\gamma\odot\frac{x}{\sqrt{\frac1d\sum_ix_i^2+\epsilon}}
+\end{equation}
+
+去掉了减均值、去掉了 $\beta$。省两个参数、少一次求和，效果几乎一样。
+
+\begin{keypoint}
+\kp{为什么去掉均值没有代价}因为后面紧接着一个可学习的线性变换，
+而线性变换本身就能吸收“减均值”这个操作。
+\textbf{减均值是冗余的，减方差不是。}
+\end{keypoint}
+
+\textbf{主手册用在哪}：2.5 归一化、5.1.2 RMSNorm、9.3.2/9.3.4。
+
+\section{残差连接}
+
+\begin{equation}
+x_{l+1}=x_l+F(x_l)
+\end{equation}
+
+\textbf{它做的事}：给梯度一条系数为 1 的直达路径（第 9 章 9.3.1）。
+\textbf{它不做的事}：不增加表达能力——任何残差网络都能写成普通网络，只是更深。
+
+\textbf{主手册用在哪}：2.5、9.3。
+
+\section{交叉熵：一个 token 的损失}
+
+\begin{equation}
+\ell_t=-\log p_\theta(x_t\mid x_{<t})
+\end{equation}
+
+直觉：模型给正确 token 的概率是 $p$，损失就是 $-\log p$。
+$p=0.9$ 时损失 0.105；$p=0.1$ 时 2.30；$p=10^{-6}$ 时 13.8。
+
+\textbf{这条解释了“损失下降 0.05”是什么感觉}：从 $p=0.5$ 到 $p=0.55$，
+或者从 $0.9$ 到 $0.92$。不是“答对率提高了 5 个百分点”，是“每个 token 的概率提高了一点点”。
+
+\textbf{主手册用在哪}：3.1、8.2。
+
+\section{注意力：一句话与一个形状}
+
+\begin{equation}
+\mathrm{Attn}(Q,K,V)=\softmax\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V
+\end{equation}
+
+一句话：\textbf{用查询和键的相似度，给值加权求和}。
+一个形状：$(B,h,T,d_k)\times(B,h,d_k,T)\to(B,h,T,T)\times(B,h,T,d_v)\to(B,h,T,d_v)$。
+
+\textbf{主手册用在哪}：全书。
+
+\section{KV cache：推理时为什么能省}
+
+自回归生成时，第 $t$ 步只需要新的 $q_t$ 与\textbf{全部历史}的 $k_{\le t},v_{\le t}$。
+历史的 $k,v$ 不随新 token 改变，所以可以缓存：
+
+\begin{equation}
+\text{每 token 每层缓存}=2\times h\times d_k\times 2\ \text{字节（bf16）}
+\end{equation}
+
+以 $h=32$、$d_k=128$ 计，是 $2\times32\times128\times2=16$ KB。
+32 层就是 512 KB/token，8K 上下文就是 4 GB——这就是为什么必须压缩（GQA/MLA）。
+
+\textbf{主手册用在哪}：5.3、10.4。
+
+\section{旋转：RoPE 的数学前置}
+
+\subsection{二维旋转}
+
+\begin{equation}
+R(\theta)=\begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix},
+\qquad R(\theta)^{\top}R(\theta)=I
+\end{equation}
+
+\subsection{关键性质}
+
+\begin{equation}
+R(m)^{\top}R(n)=R(n-m)
+\end{equation}
+
+因为旋转矩阵满足 $R(a)R(b)=R(a+b)$，且 $R(a)^{\top}=R(-a)$。
+
+\subsection{所以内积只依赖相对位置}
+
+把 $q$ 放在位置 $m$、$k$ 放在位置 $n$，各转各的角度：
+
+\begin{equation}
+\langle R(m)q,\ R(n)k\rangle
+=q^{\top}R(m)^{\top}R(n)k
+=q^{\top}R(n-m)k
+\end{equation}
+
+\textbf{结果只与 $n-m$ 有关，与绝对位置无关。}
+这就是 RoPE 的全部数学：不是“加了位置信息”，是“把位置变成角度，让内积自动带上相对距离”。
+
+\begin{keypoint}
+\kp{一句话}RoPE 不是一个技巧，它是把“绝对位置”这个概念，用旋转群的性质，\textbf{换成了相对位置}。
+代价是每两维配一对（所以 $d_k$ 必须是偶数），收益是外推时可以按维度分段插值（YaRN）。
+\end{keypoint}
+
+\textbf{主手册用在哪}：5.2 RoPE、5.6.4 YaRN。
+
+\section{低秩：矩阵的“信息量”}
+
+\begin{equation}
+A=UV,\quad A\in\R^{m\times n},\ U\in\R^{m\times r},\ V\in\R^{r\times n}
+\end{equation}
+
+参数 $mn\to r(m+n)$。\textbf{秩就是“这个矩阵最少由几个方向张成”。}
+
+主手册里的三个用法：
+MLA 压缩 KV（$r=d_c$）、线性注意力的状态矩阵（秩随写入增长）、
+LoRA 微调（$W+\Delta W$，$\Delta W$ 低秩）。
+
+\section{门控：乘法而不是加法}
+
+\begin{equation}
+\sigma(x)=\frac{1}{1+e^{-x}}\in(0,1),\qquad
+y=\sigma(g)\odot h
+\end{equation}
+
+\textbf{为什么用乘法}：加法门控只能“加一点”，乘法门控能\textbf{整体关掉}。
+$\sigma(g)\to0$ 时，那条信息被彻底屏蔽。
+
+\textbf{它的梯度}：$\sigma'(x)=\sigma(x)(1-\sigma(x))\le\frac14$，两端饱和。
+这与 softmax 的饱和是同一类问题（第 4 章）。
+
+\textbf{主手册用在哪}：5.1.3 SwiGLU、6.2.2 门控、9.7.1 梯度保留率。
+
+\section{对数坐标：怎么读幂律}
+
+\begin{equation}
+y=c\,x^{-\alpha}
+\quad\Longrightarrow\quad
+\log y=\log c-\alpha\log x
+\end{equation}
+
+在双对数图上是一条直线，\textbf{斜率是 $-\alpha$}。
+读法：横轴跨一个数量级（×10），纵轴降 $10^{\alpha}$ 倍。
+
+$\alpha=0.34$ 时，$10^{0.34}=2.19$——参数翻十倍，损失降到 $1/2.19$。
+这个“跨数量级”的读法比记具体数字有用。
+
+\textbf{主手册用在哪}：4.2 Scaling Law、9.5.2 幂律推导。
+
+\section{复杂度与真实耗时}
+
+\begin{equation}
+O(n^2)\ \text{不等于}\ \text{慢},\qquad O(n)\ \text{不等于}\ \text{快}
+\end{equation}
+
+三件事决定真实耗时：
+
+\begin{enumerate}
+  \item \textbf{常数项}：$O(n^2)$ 的常数是 1，$O(n)$ 的常数是 100，交叉点在 $n=10^4$；
+  \item \textbf{访存模式}：连续访问比跳跃访问快一个数量级；
+  \item \textbf{并行度}：GPU 需要几千个独立线程才能喂饱，递推算法喂不饱。
+\end{enumerate}
+
+\textbf{主手册用在哪}：4.3 稀疏注意力的失败、6.1.3 分块并行。
+
+\section{数值稳定：三个实现细节}
+
+\begin{enumerate}
+  \item \textbf{softmax 减最大值}：$\exp(z_i-\max z)$ 与原式等价，但不会溢出。
+  \item \textbf{加 $\epsilon$}：除以 $\sqrt{\sigma^2+\epsilon}$ 而不是 $\sigma$，
+        否则全零输入会产生 NaN。
+  \item \textbf{对数里加 $\epsilon$}：$\log(p+\epsilon)$ 防止 $\log 0$。
+        这也是标签平滑存在的原因之一。
+\end{enumerate}
+
+\textbf{这三条看着琐碎，但主手册附录 G 的代码里如果漏掉任何一条，
+在长序列或 bf16 下都会 NaN。}
+
+\section{十二个概念的一页总表}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{核心概念与它们在主手册的位置}
+\label{tab:twelve}
+\begin{tabular}{@{}p{3.0cm}p{6.6cm}p{5.4cm}@{}}
+\toprule
+\theadrow
+\textbf{概念} & \textbf{一句话} & \textbf{主手册位置}\\
+\midrule
+softmax & 打分 $\to$ 概率，平移不变 & 2.2、9.4\\
+LayerNorm & 对特征维归一化，与长度无关 & 2.5、5.1.2\\
+RMSNorm & 去均值、去偏移的 LayerNorm & 5.1.2、9.3.4\\
+残差 & 给梯度一条系数为 1 的通路 & 9.3\\
+交叉熵 & $-\log p$，最大似然的直接结果 & 3.1、8.2\\
+注意力 & 用相似度给值加权 & 全书\\
+KV cache & 缓存历史的 $k,v$，避免重算 & 5.3、10.4\\
+旋转 & $R(m)^{\top}R(n)=R(n-m)$ & 5.2\\
+低秩 & $mn\to r(m+n)$ & 5.3.3\\
+门控 & 乘法，能整体关掉 & 5.1.3、9.7.1\\
+对数坐标 & 斜率就是指数 & 4.2、9.5.2\\
+数值稳定 & 减最大值、加 $\epsilon$ & 附录 C\\
+\bottomrule
+\end{tabular}
+\end{table}

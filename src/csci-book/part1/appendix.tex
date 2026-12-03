@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式、格式与复杂度速查}
+\markboth{附录 A\quad 公式、格式与复杂度速查}{附录 A\quad 公式、格式与复杂度速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、离散格式与复杂度口径}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法 / 口径}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法 / 口径}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+一维热传导方程 & $\rho c\,u_t=(k u_x)_x+q$，系数为材料性质 \\
+一阶向前差商 & $(u_{j+1}-u_j)/h$，截断误差 $O(h)$ \\
+一阶中心差商 & $(u_{j+1}-u_{j-1})/(2h)$，误差 $O(h^2)$ \\
+二阶中心差商 & $(u_{j+1}-2u_j+u_{j-1})/h^2$，误差 $O(h^2)$ \\
+有限元展开 & $u_h=\sum_i u_i\varphi_i$，$\varphi_i$ 局部支集分片多项式 \\
+有限体积守恒 & $\frac{d}{dt}\int_{V_i}u\,dx+\sum_{\partial V_i}F\cdot n\,ds=0$ \\
+LU 分解成本 & 稠密约 $\frac{2}{3}n^3$ 次乘加，回代 $O(n^2)$ \\
+Cholesky 成本 & 对称正定约 $\frac{1}{3}n^3$ 次乘加，对称存储 \\
+迭代收敛判据 & 迭代矩阵谱半径 $\rho(B)<1$，速度 $-\log_{10}\rho(B)$ \\
+Krylov 子空间 & $\mathcal K_k(A,r_0)=\operatorname{span}\{r_0,Ar_0,\dots,A^{k-1}r_0\}$ \\
+幂迭代收敛比 & $|\lambda_2/\lambda_1|$，主特征值为重值时方向不保证 \\
+向前 Euler & $y^{n+1}=y^n+\Delta t\,f(t^n,y^n)$，显式一阶 \\
+向后 Euler & $y^{n+1}=y^n+\Delta t\,f(t^{n+1},y^{n+1})$，隐式一阶 \\
+矩阵条件数 & $\kappa(A)=\|A\|\,\|A^{-1}\|$，解相对误差 $\le\kappa(A)$ 乘扰动 \\
+DFT 定义 & $X_k=\sum_{j=0}^{N-1}x_j e^{-2\pi ijk/N}$，直接 $O(N^2)$ \\
+FFT 复杂度 & 分治 $O(N\log N)$，按浮点乘加计，访存另计 \\
+扩散显式步长 & 冯·诺依曼条件 $\Delta t\le h^2/(2c)$，按 $h^2$ 收紧 \\
+对流 CFL 条件 & $\Delta t\le h/|v|$，按 $h$ 一次方收紧 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 模型误差与离散误差有何不同？加密网格消除哪一类？
+        \textbf{要点}：模型误差来自假设；加密只消离散误差。
+  \item 椭圆、抛物、双曲三类方程的信息传播有何差别？
+        \textbf{要点}：全域耦合；单向扩散；特征线有限速度传播。
+  \item 一致性指什么？它是收敛的充分条件吗？
+        \textbf{要点}：离散方程逼近原方程；只是必要条件。
+  \item 条件数是问题性质还是算法性质？能否靠换算法消除？
+        \textbf{要点}：问题固有敏感度；不能消除，只能压向后误差。
+  \item 预处理子改善矩阵的什么性质？
+        \textbf{要点}：谱分布，使特征值聚集以加速迭代。
+  \item 刚性指什么？为什么刚性逼出隐式？
+        \textbf{要点}：快慢模态悬殊；隐式阻尼快模态，可用大步长。
+  \item 有限元弱形式降低了哪一项要求？
+        \textbf{要点}：导数阶数，分部积分转移到检验函数。
+  \item 有限体积为什么天然守恒？
+        \textbf{要点}：控制体上积分守恒律，体面通量平衡。
+  \item 向后误差分析回答什么问题？
+        \textbf{要点}：算出的解是哪个邻近问题的精确解。
+  \item 验证与确认各回答什么问题？
+        \textbf{要点}：方程解对没；模型贴合真问题没；不可互替。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item $[0,1]$ 剖分 $N=20$，Dirichlet 下内部未知量多少个？
+        \textbf{要点}：节点 $21$ 个，内部 $19$ 个。
+  \item 稠密 $n$ 阶 LU 与 Cholesky 浮点量量级各是多少？
+        \textbf{要点}：$\frac{2}{3}n^3$ 与 $\frac{1}{3}n^3$。
+  \item $N=1024$，DFT 直接法与 FFT 乘加次数量级各多少？
+        \textbf{要点}：约 $10^6$ 与 $1.02\times10^4$。
+  \item 扩散方程 $h=0.025$、$c=1$，显式步长上限是多少？
+        \textbf{要点}：$\Delta t\le h^2/2=0.0003125$。
+  \item 矩阵 $A=\operatorname{diag}(-1,-1000)$，显式 Euler 步长上限？
+        \textbf{要点}：由 $-1000$ 控制，$\Delta t\le0.002$。
+  \item 二阶中心差商的截断误差阶是多少？
+        \textbf{要点}：$O(h^2)$。
+  \item 五点格式 $n$ 个节点，每行非零元几个？总数约多少？
+        \textbf{要点}：每行五个；总数约 $5n$。
+  \item 幂迭代主特征值比 $|\lambda_2/\lambda_1|=1/3$，收敛速度如何？
+        \textbf{要点}：按 $1/3$ 速率收敛到主特征方向。
+  \item Hilbert 矩阵 $n=5$ 的 $\kappa_2$ 大致量级？
+        \textbf{要点}：约 $4.8\times10^5$，病态。
+  \item 条件数 $\kappa=10^4$，输入相对扰动 $10^{-8}$，解相对误差界？
+        \textbf{要点}：约 $\kappa\times10^{-8}=10^{-4}$。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 由 Taylor 展开推导一阶向前差商的 $O(h)$ 误差。
+        \textbf{要点}：$u(x+h)=u+hu'+h^2u''/2+\cdots$，余项 $O(h)$。
+  \item 证明中心差商消去 $h$ 一次项，误差升为 $O(h^2)$。
+        \textbf{要点}：两式相减，$h^2$ 项保留，$h$ 项抵消。
+  \item 写出解 $Ax=b$ 的相对误差界，并说明各项来源。
+        \textbf{要点}：$\|x\|$ 误差 $\le\kappa(A)$ 乘 $(\delta A+\delta b)$ 扰动。
+  \item 推导 Krylov 子空间维数不超过 $k$ 的理由。
+        \textbf{要点}：子空间由 $k$ 个向量 $r_0,Ar_0,\dots,A^{k-1}r_0$ 张成。
+  \item 说明扩散显式格式步长为何按 $h^2$ 而非 $h$ 收紧。
+        \textbf{要点}：放大因子展开中扩散项含 $h^{-2}$，稳定条件 $\Delta t/h^2$ 有界。
+\end{enumerate}}
+
+\chapter{第一部术语表}
+\markboth{附录 B\quad 第一部术语表}{附录 B\quad 第一部术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termD}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+模型误差 & model error & 建模假设与简化带来的偏差，加密网格不消除 \\
+定解条件 & boundary and initial conditions & 初值、边界与参数，确定唯一解 \\
+椭圆方程 & elliptic equation & 稳态耦合型，扰动影响全场 \\
+抛物方程 & parabolic equation & 扩散型，信息沿时间单向扩散 \\
+双曲方程 & hyperbolic equation & 波动型，信息沿特征线有限速度传播 \\
+离散化 & discretization & 把连续问题切成有限维代数问题 \\
+有限差分 & finite difference & 用网格点差商近似导数的离散方式 \\
+有限元 & finite element & 分片基函数展开加变分组装的离散方式 \\
+基函数 & basis function & 局部支集分片多项式，张成逼近空间 \\
+有限体积 & finite volume & 控制体积分守恒律的离散方式 \\
+条件数 & condition number & 问题对输入扰动的固有敏感度度量 \\
+截断误差 & truncation error & 离散格式用有限步近似带来的误差 \\
+舍入误差 & round-off error & 浮点表示与每次运算的舍入累积 \\
+一致性 & consistency & 网格步长趋于零时离散方程逼近原方程 \\
+稳定性 & stability & 有限时间内数值解对扰动有一致界 \\
+收敛阶 & convergence order & 误差随网格尺寸下降的幂次 $p$ \\
+刚性 & stiffness & 快慢模态悬殊，显式步长被快模态锁死 \\
+预处理子 & preconditioner & 改造系统谱分布以加速迭代的分解或层次 \\
+共轭梯度 & conjugate gradient & 对称正定系统的 Krylov 迭代法 \\
+不确定度量化 & uncertainty quantification & 估计输入参数不确定度传到输出的分布 \\
+\end{longtable}}

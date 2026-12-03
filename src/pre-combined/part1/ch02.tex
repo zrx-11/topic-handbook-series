@@ -1,0 +1,437 @@
+\chapter{线性代数：矩阵乘法的四种读法}
+\markboth{第 2 章\quad 线性代数}{第 2 章\quad 线性代数}
+
+Transformer 的全部计算，本质上是矩阵乘法加一个逐元素的非线性函数。
+所以这一章是整本手册里最重要的一章：\textbf{只要矩阵乘法看得透，主手册里一半的公式会自己变得显然}。
+
+\section{向量：长度、夹角、内积}
+
+\subsection{内积}
+
+两个向量 $x,y\in\R^{d}$ 的内积是
+
+\begin{equation}
+\langle x,y\rangle=x^{\top}y=\sum_{i=1}^{d}x_iy_i
+\end{equation}
+
+它把两个向量压成一个标量。几何意义是
+
+\begin{equation}
+x^{\top}y=\|x\|\,\|y\|\cos\theta
+\end{equation}
+
+其中 $\theta$ 是夹角。所以内积大意味着两个向量\textbf{方向接近且都不短}。
+注意力打分 $q^{\top}k$ 就是在问：这个查询和这个键像不像。
+
+\begin{keypoint}
+\kp{一个必须建立的直觉}内积只关心“方向 × 长度”，不关心“位置”。
+两个向量各自减去同一个偏移，内积会变；各自转同一个角度，内积不变。
+这就是为什么位置信息必须单独注入，而不能指望内积自己带上它。
+\end{keypoint}
+
+\subsection{范数}
+
+\begin{equation}
+\|x\|_2=\sqrt{\sum_i x_i^2},\qquad
+\|x\|_1=\sum_i|x_i|,\qquad
+\|x\|_{\infty}=\max_i|x_i|
+\end{equation}
+
+矩阵的范数最常用两个：
+
+\begin{itemize}
+  \item \textbf{Frobenius 范数}：$\|A\|_F=\sqrt{\sum_{ij}A_{ij}^2}$，把矩阵当长向量算长度。
+        主手册第 6 章的 $\|S-S_{t-1}\|_F^2$ 用的是它。
+  \item \textbf{谱范数}：$\|A\|_2=\max_{\|x\|=1}\|Ax\|$，即最大拉伸倍数，等于最大奇异值。
+        主手册第 9 章讨论梯度放大用的是它。
+\end{itemize}
+
+\section{矩阵乘法的四种读法}
+
+设 $A\in\R^{m\times k}$，$B\in\R^{k\times n}$，$C=AB\in\R^{m\times n}$。
+同一次乘法有四种看法，每种看法在本书里都有用。
+
+\subsection{读法一：元素级（考试用的那种）}
+
+\begin{equation}
+C_{ij}=\sum_{l=1}^{k}A_{il}B_{lj}
+\end{equation}
+
+第 $i$ 行第 $j$ 列，是 $A$ 的第 $i$ 行与 $B$ 的第 $j$ 列的内积。
+这是最基本的一种，但信息量最少——它只告诉你“怎么算”，不告诉你“这东西是什么”。
+
+\subsection{读法二：列的组合}
+
+\begin{equation}
+C=AB
+\quad\Longrightarrow\quad
+c_{:j}=A\,b_{:j}
+\end{equation}
+
+$C$ 的第 $j$ 列，是 $A$ 的各列按 $b_{:j}$ 的系数加权组合。
+\textbf{这解释了“矩阵乘法是把一个空间里的坐标搬到另一个空间”}：
+$A$ 提供基，$b$ 提供系数。
+
+进一步，整个 $C$ 可以写成 $n$ 个列向量的并列：
+
+\begin{equation}
+C=\big[A b_{:1}\ \big|\ A b_{:2}\ \big|\ \cdots\ \big|\ A b_{:n}\big]
+\end{equation}
+
+\subsection{读法三：外积之和（最重要）}
+
+\begin{equation}
+C=AB=\sum_{l=1}^{k}a_{:l}\,b_{l:}
+\end{equation}
+
+其中 $a_{:l}$ 是 $A$ 的第 $l$ 列（$m\times1$），$b_{l:}$ 是 $B$ 的第 $l$ 行（$1\times n$），
+两者相乘是一个\textbf{秩 1 矩阵}（外积）。
+所以：\textbf{矩阵乘法等于 $k$ 个秩 1 矩阵的和}。
+
+这条读法在主手册里出现三次，每一次都是关键：
+
+\begin{enumerate}
+  \item 线性注意力的状态更新 $S_t=S_{t-1}+v_tk_t^{\top}$，就是\textbf{加一个外积}（第 6 章）。
+  \item delta 规则的 $S_t=S_{t-1}(I-\beta_tk_tk_t^{\top})+\beta_tv_tk_t^{\top}$，
+        那个 $I-\beta k k^{\top}$ 是“单位矩阵减一个外积”（第 6、9 章）。
+  \item 低秩分解 $W\approx UV=\sum_l u_l v_l^{\top}$，MLA 的压缩就是靠它（第 5 章）。
+\end{enumerate}
+
+\begin{keypoint}
+\kp{为什么这条最重要}因为它是\textbf{可解释}的一种读法。
+一个矩阵如果是 $k$ 个外积的和，你就知道它的信息量是 $k$ 个“方向 × 模式”。
+$k$ 小，说明这个矩阵本质上很“薄”，可以压缩——这就是低秩分解的全部动机。
+\end{keypoint}
+
+\subsection{读法四：行的组合}
+
+\begin{equation}
+c_{i:}=a_{i:}B
+\end{equation}
+
+$C$ 的第 $i$ 行，是 $B$ 的各行按 $a_{i:}$ 的系数加权组合。
+注意力的输出 $O=\softmax(QK^{\top})V$ 就是这一读法：
+\textbf{输出的第 $i$ 行是 $V$ 的各行按注意力权重加权求和}。
+
+\section{转置、对称、正交}
+
+\subsection{转置}
+
+$(A^{\top})_{ij}=A_{ji}$。三条规则要熟：
+
+\begin{equation}
+(AB)^{\top}=B^{\top}A^{\top},\qquad
+(A^{\top})^{\top}=A,\qquad
+(A+B)^{\top}=A^{\top}+B^{\top}
+\end{equation}
+
+第一条（反序）是最容易出错的。$QK^{\top}$ 的转置是 $KQ^{\top}$，不是 $QK^{\top}$。
+
+\subsection{对称矩阵}
+
+$A=A^{\top}$。本书里出现两次：
+
+\begin{itemize}
+  \item $A^{\top}A$ 永远对称（因为 $(A^{\top}A)^{\top}=A^{\top}A$），最小二乘的正规方程靠它；
+  \item softmax 的雅可比 $J=\mathrm{diag}(p)-pp^{\top}$ 是对称的（第 9 章），
+        所以它有实特征值、可正交对角化，才能谈“最大特征值”。
+\end{itemize}
+
+\subsection{正交矩阵}
+
+$Q^{\top}Q=I$。它的几何意义是\textbf{保长保角}：$\|Qx\|=\|x\|$，$\langle Qx,Qy\rangle=\langle x,y\rangle$。
+
+RoPE 就是一个正交矩阵（第 5 章）。这解释了两件事：
+
+\begin{enumerate}
+  \item 旋转不改变向量长度，所以 RoPE 不会让某些位置的表示“变大”；
+  \item 旋转保持内积，所以 $q^{\top}k$ 只依赖于相对角度——这就是“内积只依赖相对距离”的根源。
+\end{enumerate}
+
+\section{投影：把一个向量按到子空间上}
+
+\subsection{问题}
+
+给定矩阵 $A\in\R^{m\times n}$（列满秩）与向量 $b\in\R^{m}$，找 $x\in\R^{n}$ 使
+
+\begin{equation}
+\min_x\ \|Ax-b\|_2^2
+\end{equation}
+
+这是最小二乘。它的解 $Ax^*$ 是 $b$ 在 $A$ 的列空间上的\textbf{正交投影}。
+
+\subsection{推导：正规方程}
+
+对 $x$ 求导并令其为零：
+
+\begin{equation}
+\frac{\partial}{\partial x}\|Ax-b\|^2
+=2A^{\top}(Ax-b)=0
+\quad\Longrightarrow\quad
+A^{\top}Ax=A^{\top}b
+\end{equation}
+
+这就是\textbf{正规方程}。若 $A$ 列满秩，$A^{\top}A$ 可逆，解为
+
+\begin{equation}
+x^*=(A^{\top}A)^{-1}A^{\top}b
+\end{equation}
+
+于是投影算子是
+
+\begin{equation}
+P=A(A^{\top}A)^{-1}A^{\top}
+\end{equation}
+
+它满足两个性质，可以直接验算：
+
+\begin{equation}
+P^{\top}=P\ (\text{对称}),\qquad P^2=P\ (\text{幂等})
+\end{equation}
+
+幂等性的直觉：投影两次等于投影一次，因为第二次投影时已经在子空间里了。
+
+\begin{keypoint}
+\kp{这条在主手册哪里用}第 9 章的 delta 规则，本质是“把状态按到 $k_t$ 方向上”：
+$I-\beta k k^{\top}$ 在 $\beta=\frac{1}{\|k\|^2}$ 时恰好是把 $k$ 方向\textbf{消掉}的投影。
+“先擦后写”这句话，代数上就是“先投影掉旧值，再写入新值”。
+\end{keypoint}
+
+\section{秩与低秩}
+
+\subsection{秩是什么}
+
+$\mathrm{rank}(A)$ 是线性无关列（或行）的最大个数。它等于
+
+\begin{equation}
+\mathrm{rank}(A)\le\min(m,n)
+\end{equation}
+
+一个 $m\times n$ 的矩阵，秩最多 $\min(m,n)$。\textbf{秩小，说明这个矩阵“信息量少”}，
+因为它可以由少数几个向量拼出来。
+
+\subsection{低秩分解}
+
+若 $\mathrm{rank}(A)=r$，则存在 $U\in\R^{m\times r}$、$V\in\R^{r\times n}$ 使
+
+\begin{equation}
+A=UV=\sum_{l=1}^{r}u_l v_l^{\top}
+\end{equation}
+
+参数量从 $mn$ 降到 $r(m+n)$。省得多少，取决于 $r$：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{低秩分解能省多少（以 $512\times16384$ 的矩阵为例，原参数 8.39M）}
+\label{tab:lowrank}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+\textbf{秩 $r$} & \textbf{参数} & \textbf{压缩比} & \textbf{相对原矩阵}\\
+\midrule
+8 & 0.135M & 62× & 1.6\%\\
+16 & 0.270M & 31× & 3.2\%\\
+64 & 1.081M & 7.8× & 12.9\%\\
+128 & 2.162M & 3.9× & 25.8\%\\
+512（满秩） & 8.389M & 1× & 100\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+这张表解释了 MLA 的“压缩 57 倍”是怎么来的：它不是把矩阵变稀疏，
+而是把一个“宽而薄”的表示压成一个“窄而密”的潜向量，再用上投影展开。
+
+\begin{warnbox}
+\kp{低秩不是免费的}压缩必然丢信息。$r$ 越小，省得越多、丢得越多。
+MLA 的做法是留一小段不压缩的维度（$d_R=64$）专门放 RoPE，
+因为位置信息对低秩压缩特别敏感——这是一个具体而微妙的工程判断。
+\end{warnbox}
+
+\section{特征值、谱半径、矩阵的幂}
+
+\subsection{定义}
+
+对方阵 $A$，若存在非零向量 $v$ 与标量 $\lambda$ 使
+
+\begin{equation}
+Av=\lambda v
+\end{equation}
+
+则 $\lambda$ 是\textbf{特征值}，$v$ 是对应的\textbf{特征向量}。
+直觉：$A$ 作用在这个方向上只是“拉伸了 $\lambda$ 倍”，方向不变。
+
+\textbf{谱半径}是最大绝对特征值：
+
+\begin{equation}
+\rho(A)=\max_i|\lambda_i(A)|
+\end{equation}
+
+\subsection{为什么矩阵的幂由谱半径决定}
+
+\begin{equation}
+A^k v=\lambda^k v
+\end{equation}
+
+在一个特征方向上，乘 $k$ 次就是\textbf{指数增长或衰减}。
+一般向量可以分解成特征方向的组合，所以长期行为由最大的那个 $|\lambda|$ 主导：
+
+\begin{equation}
+\|A^k\|\ \sim\ \rho(A)^k\quad(k\to\infty)
+\end{equation}
+
+于是三种情形：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{谱半径决定矩阵幂的行为}
+\label{tab:spectral}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+$\rho(A)$ & $A^k$ 的行为 & $k=100$ 时的量级 & \textbf{对应的现象}\\
+\midrule
+$<1$ & 指数衰减 & $0.9^{100}\approx 2.6\times10^{-5}$ & 梯度消失\\
+$=1$ & 有界震荡 & $1$ & 稳定\\
+$>1$ & 指数爆炸 & $1.1^{100}\approx 1.4\times10^{4}$ & 梯度爆炸\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keypoint}
+\kp{这就是第 1 章的病根}循环网络的反向传播是 $\prod_{k=t+1}^{T}\frac{\partial h_k}{\partial h_{k-1}}$，
+一个雅可比矩阵的连乘。每个雅可比的谱半径只要偏离 1 一点点，
+乘 $T-t$ 次就变成上面的两种结局。
+\textbf{LSTM 的加法通道、残差的恒等项，都是在人为地把这个连乘的谱半径锁在 1 附近。}
+\end{keypoint}
+
+\section{雅可比矩阵：把链式法则写成矩阵}
+
+\subsection{定义}
+
+设 $f:\R^{n}\to\R^{m}$。雅可比是 $m\times n$ 的矩阵
+
+\begin{equation}
+J_{ij}=\frac{\partial f_i}{\partial x_j}
+\end{equation}
+
+第 $i$ 行是 $f_i$ 的梯度。它回答的问题是：\textbf{输入的每个分量动一点，输出的每个分量动多少}。
+
+\subsection{链式法则}
+
+若 $y=f(x)$，$z=g(y)$，则
+
+\begin{equation}
+\frac{\partial z}{\partial x}=\underbrace{\frac{\partial z}{\partial y}}_{m\times n}\underbrace{\frac{\partial y}{\partial x}}_{n\times p}
+\end{equation}
+
+\textbf{注意顺序}：靠近输出的雅可比在左边。这和矩阵乘法的顺序一致，也与反向传播的计算顺序一致。
+
+\subsection{为什么它在本书里到处都是}
+
+\begin{itemize}
+  \item 第 1 章：$\partial h_T/\partial h_t=\prod_k J_k$，循环网络的病根。
+  \item 第 9 章：$\prod_l(I+J_l)$，残差为什么能救。
+  \item 第 9 章：softmax 的雅可比 $\mathrm{diag}(p)-pp^{\top}$，梯度为什么消失。
+  \item 第 9 章：LayerNorm 的雅可比，Post-LN 为什么切断恒等路径。
+\end{itemize}
+
+\textbf{看懂这四个式子，需要的就是“雅可比是矩阵、链式法则是矩阵乘”这一句话。}
+
+\section{八个常用恒等式}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{矩阵求导速查}
+\label{tab:deriv}
+\begin{tabular}{@{}p{6.4cm}p{9.0cm}@{}}
+\toprule
+\theadrow
+\textbf{式子} & \textbf{结果}\\
+\midrule
+$\frac{\partial}{\partial x}(a^{\top}x)$ & $a$\\
+$\frac{\partial}{\partial x}(x^{\top}Ax)$ & $(A+A^{\top})x$，$A$ 对称时为 $2Ax$\\
+$\frac{\partial}{\partial x}\|x\|^2$ & $2x$\\
+$\frac{\partial}{\partial x}\|Ax-b\|^2$ & $2A^{\top}(Ax-b)$\\
+$\frac{\partial}{\partial A}\mathrm{tr}(A)$ & $I$\\
+$\frac{\partial}{\partial A}\mathrm{tr}(AB)$ & $B^{\top}$\\
+$\mathrm{tr}(AB)=\mathrm{tr}(BA)$ & 循环性质（同为方阵时）\\
+$\mathrm{tr}(A)=\sum_i\lambda_i(A)$ & 迹等于特征值之和\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+最后两条在主手册第 9 章用到：$\mathrm{tr}\,J=1-\|p\|_2^2$ 这个式子，
+左边是迹、右边是特征值之和的另一种算法，两者相等正是因为迹等于特征值之和。
+
+\section{SVD 与低秩近似：误差界是怎么来的}
+
+主手册谈 MLA 压缩时用了一句“取前 $d_c$ 个主方向，误差是尾部奇异值的平方和”。
+这句话背后是一个 1936 年的定理。本节把它讲完——它是全书唯一一个“最优性可证”的地方。
+
+\subsection{分解}
+
+任意实矩阵 $A\in\R^{m\times n}$ 都可以写成
+
+\begin{equation}
+A=U\Sigma V^{\top},\qquad U^{\top}U=I,\ V^{\top}V=I,
+\end{equation}
+
+$\Sigma$ 是 $m\times n$ 的对角矩阵，对角元 $\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_{\min(m,n)}\ge0$，
+称为\textbf{奇异值}。它与特征值的关系是
+
+\begin{equation}
+\sigma_i(A)=\sqrt{\lambda_i(A^{\top}A)} .
+\end{equation}
+
+三条要记住的性质：秩等于非零奇异值的个数；$\|A\|_F^2=\sum_i\sigma_i^2$（正交变换不改变
+Frobenius 范数）；$\|A\|_2=\sigma_1$，即 2.6 节说的谱半径（对一般矩阵取 $A^{\top}A$ 的开方）。
+
+\subsection{Eckart--Young：截断就是最优}
+
+把前 $k$ 项留下：
+
+\begin{equation}
+A_k=\sum_{i=1}^{k}\sigma_i\,u_iv_i^{\top}.
+\end{equation}
+
+\textbf{定理}：在所有秩不超过 $k$ 的矩阵 $B$ 里，$A_k$ 使 $\|A-B\|_F$ 最小，且最小误差
+
+\begin{equation}
+\|A-A_k\|_F^2=\sum_{i=k+1}^{\min(m,n)}\sigma_i^2 .
+\label{eq:ey}
+\end{equation}
+
+证明的要点只有一句：对任意秩 $k$ 的 $B$，由 $\|A-B\|_F^2=\|A\|_F^2-2\langle A,B\rangle+\|B\|_F^2$
+与 $\langle A,B\rangle\le\sum_{i\le k}\sigma_i\nu_i$（$\nu_i$ 为 $B$ 的奇异值，至多 $k$ 个非零），
+配方即得下界 $\|A\|_F^2-\sum_{i\le k}\sigma_i^2$；取 $B=A_k$ 时等号成立。
+
+\subsection{数值核对}
+
+取一个 $6\times6$ 的矩阵，奇异值设为 $[4,\,2,\,1,\,0.5,\,0.2,\,0.05]$。按式 \eqref{eq:ey} 算截断误差：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{截断秩与误差（$\|A\|_F^2=21.29$）}
+\label{tab:svd}
+\begin{tabular}{@{}p{1.9cm}p{4.3cm}p{4.3cm}p{3.5cm}@{}}
+\toprule
+\theadrow
+截断秩 $k$ & 实测 $\|A-A_k\|_F^2$ & 尾部 $\sum_{i>k}\sigma_i^2$ & 相对误差 \\
+\midrule
+1 & 5.2925 & 5.2925 & 49.9\% \\
+2 & 1.2925 & 1.2925 & 24.6\% \\
+3 & 0.2925 & 0.2925 & 11.7\% \\
+4 & 0.0425 & 0.0425 & 4.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+两列数字逐位相同——这不是巧合，是定理。
+
+\begin{keypoint}
+\kp{但“最优”是对 Frobenius 范数而言}式 \eqref{eq:ey} 保证的是\textbf{矩阵整体}的最优，
+不保证\textbf{下游任务}最优——MLA 真正在乎的是注意力分数的扰动，那个上界还要经
+$\|q\|\cdot\|\Delta k\|$ 再放大一次（主手册附录 K.5）。所以会出现“谱误差很小、任务指标仍掉”：
+\textbf{尾部能量小，但尾部方向恰好是任务需要的}。
+\end{keypoint}
+

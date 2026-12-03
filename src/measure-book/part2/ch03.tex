@@ -1,0 +1,80 @@
+\chapter{1854：Riemann 积分与可积性判据}
+\markboth{第 3 章\quad Riemann 积分}{第 3 章\quad Riemann 积分}
+
+19 世纪分析严格化的第一步，是把积分写成分割、样本点与和式的极限。
+Riemann 给出可积性判据：振幅在细分割下只能在很小的集合上偏大。这一章
+看 Riemann 口径能处理什么、卡在哪里：抖动剧烈的函数不可积，函数列
+极限与积分号常常交换失败。
+
+\section{分割、样本点与 Darboux 和}
+
+区间 $[a,b]$ 作分割 $a=x_0<\cdots<x_n=b$，在每个小区间取样本点
+$\xi_i$，Riemann 和为 $\sum f(\xi_i)\Delta x_i$。Darboux 上和取每段
+上确界、下和取下确界：
+
+\begin{equation}
+S(f,P)=\sum_i M_i\Delta x_i,\qquad
+s(f,P)=\sum_i m_i\Delta x_i.
+\end{equation}
+
+分割加细时上和不增、下和不减；上下和之差趋于零，是可积的等价判据。
+
+\section{Riemann 可积的判据}
+
+$f$ 在 $[a,b]$ 上 Riemann 可积，当且仅当对任意 $\varepsilon>0$，
+存在分割使振幅 $\omega_i=M_i-m_i$ 满足
+$\sum_i\omega_i\Delta x_i<\varepsilon$。连续函数、有有限个间断点的
+有界函数可积；振幅不能被小区间压下去的函数不可积。
+
+\begin{equation}
+f\in R[a,b]\ \Longleftrightarrow\ \sum_i\omega_i\Delta x_i\to0.
+\end{equation}
+
+\section{可积函数类与病态边界}
+
+Dirichlet 函数 $D(x)=1_{\mathbb Q}(x)$ 在任何区间振幅都是 $1$，
+上和恒为 $1$、下和恒为 $0$，Riemann 不可积。Riemann 口径容忍有限
+个间断点，却不容忍在稠密集上抖动的有界函数。
+
+\begin{keypoint}
+\kp{一句话}Riemann 积分按定义域分割取样本值求和；可积要求振幅加权和
+随分割细化趋于零。\textbf{稠集上抖动的函数落在此口径之外，极限换序
+缺乏保证。}
+\end{keypoint}
+
+\section{算例：阈值函数与 Dirichlet 函数对比}
+
+分段阈值函数在 $[0,1]$ 上仅一点跳跃，各段振幅小，Riemann 可积；
+Dirichlet 函数每段振幅 $1$，上和 $1$、下和 $0$，不可积。二者有界
+程度相同，差别在间断点的分布密度。
+
+\begin{equation}
+\text{有限间断：可积};\qquad
+\text{稠集抖动：上和}=1,\ \text{下和}=0,\ \text{不可积}.
+\end{equation}
+
+\section{深入：极限穿过积分号的失败}
+
+Riemann 口径下，连续函数列逐点趋于不连续函数时，积分极限可能不存在
+或不等于极限函数积分。缺乏对“哪些集合测度为零”的语言，无法把失败
+条件写成干净定理；这一缺口直接推动后来 Lebesgue 按值域分层的构造。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、发表年份与陈述年份。}Riemann 1854 年为讲师资格
+提交就职讲演《论函数三角级数展开》，讲稿身后于 1867 年由 Dedekind
+整理发表；可积性判据出自该文。
+
+\noindent\textbf{二、Darboux 表述的后出。}上下和判据的标准形式由
+Darboux 1870 年代整理；Riemann 原文用样本点和与振幅讨论。
+
+\noindent\textbf{三、可积性与连续性不互推。}Riemann 可积函数可以有
+无穷多个间断点（间断点集长度为零即可）；连续也只是可积的充分条件。
+
+\section{格局判断}
+
+Riemann 口径把积分绑在定义域分割上，与 19 世纪“函数逐点取值”的
+主流看法一致；判据清晰，但可积类被振幅分布卡住。失败案例集中暴露后，
+理论方向自然转向：要么放宽可积对象，要么换一种分割维度。
+
+\needspace{15\baselineskip}

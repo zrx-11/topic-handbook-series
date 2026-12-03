@@ -1,0 +1,85 @@
+\chapter{概率图模型与推断}
+\markboth{第 6 章\quad 概率图模型与推断}{第 6 章\quad 概率图模型与推断}
+
+概率图模型把“不确定性”写成一张图：节点是变量，边是依赖。它让“推理”变成“在图上传消息”，
+也让“学习”变成“估参数”。这一章讲三种结构与两种推断。
+
+\section{贝叶斯网}
+
+有向无环图，每个节点给定父节点的条件分布：
+
+\begin{equation}
+p(x_1,\ldots,x_n)=\prod_{i=1}^np(x_i\mid \mathrm{pa}(x_i)).
+\end{equation}
+
+\textbf{图结构编码条件独立}：给定父节点，节点与祖先独立（局部马尔可夫性）。
+$d$-分离给出一般判定：路径被“挡住”则独立。
+
+参数量对比：$n$ 个二值变量的全联合是 $2^n-1$；链式图只要 $O(n)$。
+\textbf{图模型的第一收益是“参数从指数降到线性”}。
+
+\section{HMM 与序列}
+
+隐马尔可夫：状态 $s_t$ 只依赖 $s_{t-1}$，观测 $o_t$ 只依赖 $s_t$。
+
+\begin{equation}
+p(s_{1:T},o_{1:T})=p(s_1)\prod_{t=2}^Tp(s_t\mid s_{t-1})\prod_{t=1}^Tp(o_t\mid s_t).
+\end{equation}
+
+三个算法：
+\begin{itemize}
+  \item \textbf{前向}：$p(o_{1:t})$，$O(TK^2)$；
+  \item \textbf{前向-后向}：后验 $p(s_t\mid o_{1:T})$；
+  \item \textbf{Viterbi}：最可能路径，同样 $O(TK^2)$，动态规划。
+\end{itemize}
+
+\textbf{1970--1990 年代语音识别的主干}，也是“序列建模”的第一个成熟范式。
+
+\section{变分与采样}
+
+精确推断难（配分函数 $\sum$ 或 $\int$ 不可算），两条退路：
+
+\begin{equation}
+\text{变分：}\ \log p(o)\ge\E_q[\log p(s,o)-\log q(s)]\ (\text{ELBO});\qquad
+\text{MCMC：}\ \text{从}\ p(s\mid o)\ \text{采样}.
+\end{equation}
+
+\textbf{变分把推断变成优化}（快、有偏）；\textbf{MCMC 把推断变成采样}（准、慢）。
+2010 年代后 amortized 变分（VAE）把“每次优化”换成“一次网络”，速度换精度。
+
+\section{算例：HMM 的复杂度}
+
+$T=100$ 帧、$K=50$ 状态：前向 $T K^2=2.5\times10^5$ 次乘加；全联合是 $50^{100}$。
+\textbf{从天文数字降到二十五万}——这是“结构先验”的价值：用假设换可行性。
+
+\section{深入：图模型为何退到幕后}
+
+2012 年后，主流从“显式图结构”转向“隐式表示”。原因：
+\begin{enumerate}
+  \item 图结构要人设计，深度网络可以学；
+  \item 变分推断的偏差在生成任务上显眼（模糊）；
+  \item 大规模数据下，端到端训练比“先建模再推断”简单。
+\end{enumerate}
+
+但结构化先验没消失：CRF 层、图神经网络、扩散模型的马尔可夫链，
+都是“图 + 网络”的混合。\textbf{它从台前退到骨架，不是被淘汰}。
+
+\begin{keypoint}
+\kp{图模型的取舍}用结构换参数、换可解释；代价是“结构错了，推断再准也没用”。
+深度模型用参数换结构，代价是“不知道为什么对”。
+\end{keypoint}
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 链式贝叶斯网 $A\to B\to C$，参数量是多少（各变量二值）？
+        提示：$1+2+2=5$。
+  \item HMM $T=3,K=2$，观测 $o_2$ 的后验怎么算？
+        提示：前向 $\times$ 后向。
+  \item Viterbi 与“枚举所有路径”的复杂度差多少？
+        提示：$K^T$ vs $TK^2$。
+  \item ELBO 的两项各是什么含义？
+        提示：重建项 + KL 正则。
+  \item 什么场景下 MCMC 比变分更合适？
+        提示：小数据、需要准确后验、可等。
+\end{enumerate}
+

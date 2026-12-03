@@ -1,0 +1,58 @@
+[log] error=0 overfull=0 underfull=3
+[pdf] pages=91 bookmarks=203
+[toc] 章级条目 32 个
+      p  9  第一章  线性是什么
+      p 12  第二章  线性系统
+      p 15  第三章  线性化
+      p 18  第四章  典型非线性
+      p 21  第五章  稳定性与分岔
+      p 24  第六章  混沌
+      p 27  第七章  孤子与守恒
+      p 30  第八章  非凸优化
+      p 33  第九章  何时可线性化
+      p 36  附录 A  第二部章节反查表
+      p 38  附录 B  公式与定义速查卡
+      p 39  附录 C  二十五道自测
+      p 40  附录 D  术语表
+      p 42  第一章  1687：牛顿与小偏差近似
+      p 45  第二章  18 世纪：Euler 与非线性方程
+      p 48  第三章  19 世纪：Fourier 与线性偏微分
+      p 51  第四章  1885–1890：Poincaré 与三体问题
+      p 54  第五章  1920s：van der Pol 极限环
+      p 57  第六章  1940s–50s：控制论与线性系统理论
+      p 60  第七章  1963：Lorenz 吸引子
+      p 63  第八章  1965：Zabusky–Kruskal 孤子
+      p 66  第九章  1970s：分岔、突变论与非线性科学命名
+      p 69  第十章  1980s：混沌普及（Feigenbaum/Mandelbrot）
+      p 72  第十一章  1990s：非线性动力学与复杂系统
+      p 75  第十二章  2000s–2026：核方法、深度网络与 AI 互借
+      p 78  附录 E  论文与事件年表
+      p 80  附录 F  延伸阅读
+      p 81  附录 G  从零实现：七个小实验
+      p 84  附录 H  第二部术语表
+      p 85  附录 I  五道推导练习
+      p 86  附录 J  推导补遗：十五处
+      p 89  附录 K  推导补遗 II：十二处
+[sections] toc 中节号 96 个
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch10.tex sections=8 
+[OK  ] ch11.tex sections=8 
+[OK  ] ch12.tex sections=8 
+==> PASS

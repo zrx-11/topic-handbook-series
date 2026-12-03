@@ -1,0 +1,93 @@
+\chapter{正确性：不变式、交换与下界}
+\markboth{第 5 章\quad 正确性：不变式、交换与下界}{第 5 章\quad 正确性：不变式、交换与下界}
+
+“跑起来对”不是正确性。正确性要证明：对所有合法输入，算法终止且输出满足规格。
+工具只有三件：循环不变式、交换论证、归纳。反向的工具是下界：证明某类算法不可能更快。
+
+\section{循环不变式三步}
+
+以二分查找为例，不变式：\textbf{若目标存在，它一定在 $[\mathit{lo},\mathit{hi}]$ 内}。
+
+\begin{enumerate}
+  \item \textbf{初始化}：$[\mathit{lo},\mathit{hi}]=[1,n]$ 覆盖全数组；
+  \item \textbf{保持}：与中点比较后，一半被排除，目标仍在剩下的一半；
+  \item \textbf{终止}：$\mathit{lo}>\mathit{hi}$ 时区间为空，目标不存在。
+\end{enumerate}
+
+比较次数 $\lceil\log_2(n+1)\rceil$，因为每次区间长度至少减半：
+
+\begin{equation}
+n\to\lfloor n/2\rfloor\to\cdots\to1,\qquad \text{次数}=\lfloor\log_2 n\rfloor+1 .
+\end{equation}
+
+\section{交换论证}
+
+贪心算法最难证的是“局部最优能拼成全局最优”。交换论证的模板：
+
+\begin{enumerate}
+  \item 取任意最优解 $O$；
+  \item 找到它与贪心解 $G$ 的第一个不同处；
+  \item 把 $O$ 的这一处换成 $G$ 的选择，证明不更差；
+  \item 反复交换，$O$ 变成 $G$，所以 $G$ 也最优。
+\end{enumerate}
+
+区间调度（按结束时间最早）是标准例子：若最优解第一个区间结束得更晚，
+换成最早结束的那个，剩下的空间只会更大，不会更小。
+
+\section{比较排序的下界}
+
+任何只靠比较的排序，其判定树有 $n!$ 个叶子，深度至少
+
+\begin{equation}
+\lceil\log_2(n!)\rceil=n\log_2 n-1.44n+O(\log n).
+\end{equation}
+
+$n=10$：$\log_2(10!)\approx21.79$，至少 22 次比较；$n=1000$：约 8529 次。
+归并排序约 $n\log_2 n-n+1$ 次，已经贴着下界——所以“再优化比较次数”空间很小，
+要更快只能换模型（计数排序、基数排序）。
+
+\begin{keypoint}
+\kp{下界的用法}下界不是“我的算法不够快”的安慰，是\textbf{换模型的许可证}：
+当比较模型的下界卡住时，唯一的路是改变允许的操作（用桶、用位、用字并行）。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：$n=1024$ 的比较次数}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{比较排序的三种数（$n=1024$）}
+\label{tab:comparisons}
+\begin{tabular}{@{}p{4.0cm}p{4.4cm}p{4.6cm}@{}}
+\toprule
+\theadrow
+量 & 式子 & 数值 \\
+\midrule
+下界 & $\lceil\log_2(n!)\rceil$ & 约 $8{,}766$ \\
+归并 & $n\log_2 n-n+1$ & $9{,}217$ \\
+快排期望 & $2(n+1)H_n-4n$ & 约 $11{,}300$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+归并只比下界多 5\%，快排多 29\%。但实测快排常更快——因为归并的移动次数是
+$6n\log_2 n$ 量级，快排只有 $n\log_2 n$ 量级的交换。
+\textbf{比较次数不是全部代价}，这是“渐进相同、常数不同”的最干净例子。
+
+
+\needspace{15\baselineskip}
+\section{深入：对手论证与猜数下界}
+
+猜 $1$ 到 $n$ 的数，每次只能问“是/否”。判定树有 $n$ 个叶子，深度至少 $\lceil\log_2 n\rceil$：
+
+\begin{equation}
+\text{最坏询问次数}=\lceil\log_2 n\rceil .
+\end{equation}
+
+对手论证的写法：无论算法问什么，对手都回答“能保留最多可能性的那一半”，
+于是每轮可能性至少减半。$n=1000$ 时要 10 次；$n=10^6$ 时要 20 次。
+
+\textbf{它不是“二分查找的证明”，是“任何策略都不可能更快”的证明}。
+上界与下界在同一点合拢，问题关闭——这是下界论证最干净的形态。
+

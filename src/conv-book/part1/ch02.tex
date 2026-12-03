@@ -1,0 +1,122 @@
+\chapter{卷积定理：频域里的乘法}
+\markboth{第 2 章\quad 卷积定理：频域里的乘法}{第 2 章\quad 卷积定理：频域里的乘法}
+
+卷积在时域是滑动加权和，在频域变成逐点相乘。这一等价是卷积全部快速算法与滤波
+设计的根据。这一章讲定理的两个方向、成立条件，以及“频域相乘”到底乘的是什么。
+代价先讲：定理把 $O(nm)$ 的求和换成三次变换加一次逐点乘，但变换本身有 $O(n\log n)$
+的常数开销，小信号上未必划算（第 6、9 章算账）。
+
+\section{傅里叶变换回顾}
+
+连续傅里叶变换与逆变换：
+
+\begin{equation}
+X(\omega)=\int_{-\infty}^{+\infty}x(t)e^{-i\omega t}\,dt,\qquad
+x(t)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}X(\omega)e^{i\omega t}\,d\omega .
+\end{equation}
+
+$X(\omega)$ 是 $x(t)$ 在频率 $\omega$ 上的复振幅：模代表该频率成分的强度，
+辐角代表相位。离散情形用 DFT，$N$ 点变换把长度 $N$ 的序列映到 $N$ 个频率点。
+
+\section{卷积定理：时域卷积对应频域相乘}
+
+设 $X=\mathcal F\{x\}$、$H=\mathcal F\{h\}$，则
+
+\begin{equation}
+\mathcal F\{x*h\}=X(\omega)\,H(\omega).
+\end{equation}
+
+推导路线：把卷积定义代入变换，交换积分次序，剩下 $h$ 的傅里叶变换逐点乘到
+$X$ 上。\textbf{频域里 $H(\omega)$ 就是滤波器的频率响应：它在哪个频率放大、
+哪个频率压制，一目了然。}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{时域与频域的对应}
+\label{tab:conv-theorem}
+\begin{tabular}{@{}p{4.2cm}p{5.2cm}p{5.4cm}@{}}
+\toprule
+\theadrow
+\textbf{时域} & \textbf{频域} & \textbf{说明}\\
+\midrule
+卷积 $x*h$ & 乘积 $XH$ & 卷积定理主方向 \\
+乘积 $x\cdot h$ & 卷积 $X\star H$（尺度系数） & 对偶方向 \\
+平移 $x(t-t_0)$ & $e^{-i\omega t_0}X(\omega)$ & 相位线性变化，模不变 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{对偶：时域相乘对应频域卷积}
+
+反方向同样成立：
+
+\begin{equation}
+\mathcal F\{x(t)\,h(t)\}=\frac{1}{2\pi}(X*H)(\omega).
+\end{equation}
+
+截断（乘窗函数）在频域就是与窗谱做卷积，这解释了加窗为什么会把频谱“摊宽”：
+窗越窄，频域主瓣越宽。两个方向合起来，时域局部操作与频域局部操作通过定理互译。
+
+\section{定理成立的条件}
+
+定理不是无条件的：
+
+\begin{enumerate}
+  \item 函数/序列要使两边变换存在（$L^1$ 或 $L^2$ 口径，见 1.5）；
+  \item 离散情形默认\textbf{循环卷积}口径：DFT 把序列当作周期延拓，
+        线性卷积要补零到长度 $n+m-1$ 以上，否则两端混叠；
+  \item 乘积在频域逐点进行，$H$ 的零点会把对应频率成分整段压掉。
+\end{enumerate}
+
+\begin{keypoint}
+\kp{一句话}卷积定理说：时域滑动求和，等价于频域逐点相乘；设计滤波器因此可以
+直接在频率响应上画形状，再反变换成核。
+\end{keypoint}
+
+\needspace{15\baselineskip}
+\section{算例：一次 FFT 卷积的账}
+
+长度 $n=262144$、核长 $m=64$ 的一维卷积，本机（float64，scipy 1.17.1，
+三次中位）实测直接法约 $1.94$ ms、FFT 法约 $16.57$ ms：核短时 $nm\approx1.7\times10^7$
+次乘加在优化过的 C 循环里很快，FFT 三次变换有固定开销。核长 $m=4096$ 时直接法
+约 $88.95$ ms、FFT 法约 $18.23$ ms，FFT 快约 $4.9$ 倍。\textbf{交叉点由核长
+决定，不是信号越长 FFT 一定越快。}完整核长扫描见第 6 章算例。
+
+\needspace{15\baselineskip}
+\section{深入：DFT 口径下的循环与线性}
+
+$N$ 点 DFT 隐含周期延拓。两个长度 $n,m$ 的序列直接做 $N=\max(n,m)$ 点 FFT 卷积，
+得到的是\textbf{循环卷积}：右端绕回左端，两端样本互相污染。线性卷积要求
+$N\ge n+m-1$，补零到这个长度以上，循环口径才与线性口径一致。
+
+\textbf{常见排查}：FFT 卷积结果两端出现周期性条纹，先查补零长度；再查核是否
+被当成周期序列重复使用。时域补零不增加信息，只是把频域采样点排开。
+
+\needspace{15\baselineskip}
+\section{三个常见误解}
+
+\noindent\textbf{一、“频域相乘就是两个谱图对应位置数字相乘”。}相乘是复数相乘，
+包含幅度与相位；只对模相乘、丢掉相位，得到的不是卷积结果。
+
+\noindent\textbf{二、“卷积定理对任何信号都成立”。}变换不存在时定理无从谈起；
+直流、冲激、长拖尾信号要按分布或周期信号口径单独处理。
+
+\noindent\textbf{三、“FFT 卷积一定比直接卷积快”。}上表已给出反例：短核小信号
+上直接法更快，FFT 的固定变换开销占主导。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出卷积定理主方向与对偶方向的公式。
+        提示：$\mathcal F\{x*h\}=XH$；$\mathcal F\{x\cdot h\}\propto X*H$。
+  \item $n=1000$、$m=50$，做线性卷积至少需要多少点 DFT？
+        提示：$N\ge n+m-1=1049$，取 1050 或最近 2 的幂。
+  \item 频率响应 $H(\omega)$ 在 $\omega_0$ 处接近零，卷积输出在该频率上怎样？
+        提示：对应成分被压制。
+  \item 乘窄窗为什么会把频谱摊宽？用对偶方向解释。
+        提示：频域与窗谱卷积，窗谱主瓣宽。
+  \item 平移 $x(t-t_0)$ 的谱模和相位各怎样变？
+        提示：模不变，相位乘 $e^{-i\omega t_0}$。
+\end{enumerate}
+
+\needspace{15\baselineskip}

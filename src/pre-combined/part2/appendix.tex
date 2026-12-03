@@ -1,0 +1,1498 @@
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+\chapter{论文年表}
+\markboth{附录 D\quad 论文年表}{附录 D\quad 论文年表}
+
+这张表只收录\textbf{改变了主流做法}的工作，不是完整清单。
+判断标准是：它提出的东西，在三年后还出现在主流模型里，或者它否定了某个当时的主流做法。
+
+{\small
+\begin{longtable}{@{}p{1.0cm}>{\raggedright\arraybackslash}p{4.55cm}p{3.6cm}p{5.75cm}@{}}
+\caption{2013--2026 关键工作年表}\label{tab:timeline}\\
+\toprule
+\theadrow
+\textbf{年份} & \textbf{工作} & \textbf{主要作者/机构} & \textbf{关键贡献}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年份} & \textbf{工作} & \textbf{主要作者/机构} & \textbf{关键贡献}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+2013 & word2vec & Mikolov 等，Google & 词向量与负采样，序列模型的输入层基础\\
+2014 & seq2seq & Sutskever 等，Google & LSTM 编码器—解码器，条件生成范式\\
+2014 & GRU & Cho 等 & 门控循环单元，LSTM 的简化版\\
+2014 & Bahdanau 注意力 & Bahdanau 等，蒙特利尔大学 & 加性注意力，第一次让解码器回头看向编码器\\
+2015 & Luong 注意力 & Luong 等，斯坦福 & 点积/乘性打分、global 与 local\\
+2015 & ResNet & He 等，MSRA & 残差连接，深层网络的梯度通路\\
+2015 & Highway Network & Srivastava 等 & 门控残差，ResNet 的前身\\
+2016 & GNMT & Wu 等，Google & 8 层 LSTM + 残差 + 强化学习微调\\
+2016 & ByteNet & Kalchbrenner 等，\newline DeepMind & 膨胀卷积做序列映射，非 RNN 路线的早期尝试\\
+2016 & LayerNorm & Ba 等，Google & 层归一化，与 batch 无关\\
+2017 & ConvS2S & Gehring 等，FAIR & 卷积 seq2seq，与 Transformer 同期竞争\\
+2017 & \textbf{Transformer} & Vaswani 等，Google & 自注意力 + 多头 + 位置编码，删掉循环\\
+2018 & ELMo & Peters 等，AI2 & 双向 LSTM 上下文词向量\\
+2018 & ULMFiT & Howard \& Ruder & 预训练 + 微调范式的先声\\
+2018 & GPT-1 & Radford 等，OpenAI & decoder-only + 因果 LM 预训练\\
+2018 & BERT & Devlin 等，Google & 双向掩码语言模型，理解类任务的统治\\
+2019 & GPT-2 & Radford 等，OpenAI & 1.5B，Pre-LN，zero-shot 多任务\\
+2019 & Transformer-XL & Dai 等，CMU/Google & 段级循环 + 相对位置编码\\
+2019 & XLNet & Yang 等，CMU/Google & 排列语言模型 + 双流注意力\\
+2019 & RoBERTa & Liu 等，FAIR & 去掉 NSP、动态掩码，修正 BERT 配方\\
+2019 & ALBERT & Lan 等，Google & 跨层参数共享、嵌入分解\\
+2019 & DistilBERT & Sanh 等，HuggingFace & 知识蒸馏到 6 层\\
+2019 & T5 & Raffel 等，Google & text-to-text 统一框架、span corruption\\
+2019 & ELECTRA & Clark 等，Google & 替换词检测，训练效率提升\\
+2019 & MQA & Shazeer，Google & 多头共享一组 K/V，KV cache 压缩的起点\\
+2019 & Sparse Transformer & Child 等，OpenAI & 固定稀疏模式\\
+2020 & GPT-3 & Brown 等，OpenAI & 175B，in-context learning\\
+2020 & Scaling Laws & Kaplan 等，OpenAI & 损失随规模幂律下降的经验规律\\
+2020 & ViT & Dosovitskiy 等，Google & 图像切 patch，Transformer 进入视觉\\
+2020 & Longformer & Beltagy 等，AI2 & 滑窗 + 全局 token\\
+2020 & BigBird & Zaheer 等，Google & 滑窗 + 全局 + 随机，理论完备\\
+2020 & Reformer & Kitaev 等，Google & LSH 近似注意力\\
+2020 & Linformer & Wang 等，Facebook & K/V 低秩投影\\
+2020 & Performer & Choromanski 等，Google & 核函数近似 softmax\\
+2020 & GShard & Lepikhin 等，Google & MoE 推到万亿参数\\
+2020 & Linear Transformer & Katharopoulos 等，IDIAP & 线性注意力，把 softmax 换成核\\
+2020 & SwiGLU & Shazeer，Google & 门控激活，同参数下更低困惑度\\
+2021 & Switch Transformer & Fedus 等，Google & top-1 路由，简化 MoE\\
+2021 & RoFormer & Su 等，追一科技 & RoPE，旋转位置编码\\
+2021 & ALiBi & Press 等，FAIR & 线性偏置替代位置编码\\
+2021 & CLIP & Radford 等，OpenAI & 图文对比学习，零样本迁移\\
+2021 & Swin Transformer & Liu 等，MSRA & 层次化窗口注意力\\
+2021 & S4 & Gu 等，斯坦福 & 结构化状态空间模型\\
+2022 & Chinchilla & Hoffmann 等，DeepMind & 修正配比：20 token/参数\\
+2022 & PaLM & Chowdhery 等，Google & 540B，并行注意力与前馈\\
+2022 & FlashAttention & Dao 等，斯坦福 & IO 感知的分块注意力\\
+2022 & DiT & Peebles \& Xie，伯克利 & 扩散模型换成 Transformer 主干\\
+2023 & LLaMA & Touvron 等，Meta & RoPE + RMSNorm + SwiGLU 的开源配方\\
+2023 & Llama-2 & Touvron 等，Meta & 70B 用 GQA，长上下文\\
+2023 & GQA & Ainslie 等，Google & 分组查询注意力，主流折中\\
+2023 & Mistral 7B & Mistral AI & 滑窗注意力 + GQA\\
+2023 & Mamba & Gu \& Dao & 选择性状态空间，输入相关的遗忘\\
+2023 & RetNet & Sun 等，MSRA & 保持网络，固定衰减的线性递推\\
+2023 & YaRN & Peng 等 & 分段频率插值，长上下文外推\\
+2023 & Mixtral 8x7B & Mistral AI & 稀疏 MoE 的开源代表作\\
+2024 & DeepSeek-V2 & DeepSeek & MLA，KV cache 压缩 93\%\\
+2024 & DeepSeek-V3 & DeepSeek & 671B/37B，MTP，FP8 训练\\
+2024 & Mamba-2 & Dao \& Gu & SSD，SSM 与注意力的对偶\\
+2024 & Jamba & AI21 & Transformer-Mamba 混合\\
+2024 & Llama 3 & Meta & 128K 词表，15T token 的过训练配方\\
+2024 & Differential Transformer & Ye 等，微软 & 差分注意力，抑制无关上下文\\
+2024 & Gated DeltaNet & Yang 等，MIT/NVIDIA & 门控 + delta 规则，混合架构的线性层\\
+2025 & DeepSeek-R1 & DeepSeek & 推理强化学习（GRPO），非架构但对路线影响大\\
+2025 & NSA & DeepSeek & 原生稀疏注意力，三路分支\\
+2025 & Qwen3-Next & 阿里 & Gated DeltaNet + 门控注意力 3:1\\
+2025 & Kimi Linear & 月之暗面 & KDA + MLA 3:1\\
+2025 & DeepSeek-V3.2 & DeepSeek & DSA，细粒度稀疏选择\\
+2026 & DeepSeek-V4 & DeepSeek & 压缩稀疏注意力，1M 上下文默认\\
+2026 & Qwen3.5 & 阿里 & 3:1 线性/注意力配比的产品化\\
+2026 & Nemotron 3 & NVIDIA & Mamba-Transformer 混合 + 潜在 MoE\\
+2026 & Ling 2.6 & 蚂蚁集团 & 7:1 Lightning Attention + MLA\\
+2026 & 循环深度模型 & Z.ai 等 & 权重共享层重复执行，用时间换深度\\
+\end{longtable}
+}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+按主题分组。带 arXiv 编号的可以直接检索原文。
+
+\section*{奠基（2013--2017）}
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]\raggedright
+  \item Mikolov et al. \emph{Efficient Estimation of Word Representations in Vector Space}. arXiv:1301.3781, 2013.
+  \item Sutskever, Vinyals, Le. \emph{Sequence to Sequence Learning with Neural Networks}. arXiv:1409.3215, 2014.
+  \item Cho et al. \emph{Learning Phrase Representations using RNN Encoder-Decoder}. arXiv:1406.1078, 2014.
+  \item Bahdanau, Cho, Bengio. \emph{Neural Machine Translation by Jointly Learning to Align and Translate}. arXiv:1409.0473, 2014.
+  \item Luong, Pham, Manning. \emph{Effective Approaches to Attention-based Neural Machine Translation}. arXiv:1508.04025, 2015.
+  \item He et al. \emph{Deep Residual Learning for Image Recognition}. arXiv:1512.03385, 2015.
+  \item Vaswani et al. \emph{Attention Is All You Need}. arXiv:1706.03762, 2017.
+  \item Ba, Kiros, Hinton. \emph{Layer Normalization}. arXiv:1607.06450, 2016.
+\end{itemize}
+
+\section*{分化（2018--2019）}
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]\raggedright
+  \item Radford et al. \emph{Improving Language Understanding by Generative Pre-Training}. OpenAI, 2018.
+  \item Devlin et al. \emph{BERT: Pre-training of Deep Bidirectional Transformers}. arXiv:1810.04805, 2018.
+  \item Radford et al. \emph{Language Models are Unsupervised Multitask Learners}. OpenAI, 2019.
+  \item Dai et al. \emph{Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context}. arXiv:1901.02860, 2019.
+  \item Yang et al. \emph{XLNet: Generalized Autoregressive Pretraining}. arXiv:1906.08237, 2019.
+  \item Liu et al. \emph{RoBERTa: A Robustly Optimized BERT Pretraining Approach}. arXiv:1907.11692, 2019.
+  \item Raffel et al. \emph{Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer}. arXiv:1910.10683, 2019.
+  \item Clark et al. \emph{ELECTRA: Pre-training Text Encoders as Discriminators}. arXiv:2003.10555, 2020.
+  \item Shazeer. \emph{Fast Transformer Decoding: One Write-Head is All You Need}. arXiv:1911.02150, 2019.
+\end{itemize}
+
+\section*{规模与效率（2020--2022）}
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]\raggedright
+  \item Brown et al. \emph{Language Models are Few-Shot Learners}. arXiv:2005.14165, 2020.
+  \item Kaplan et al. \emph{Scaling Laws for Neural Language Models}. arXiv:2001.08361, 2020.
+  \item Hoffmann et al. \emph{Training Compute-Optimal Large Language Models}. arXiv:2203.15556, 2022.
+  \item Dosovitskiy et al. \emph{An Image is Worth 16x16 Words}. arXiv:2010.11929, 2020.
+  \item Dao et al. \emph{FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness}. arXiv:2205.14135, 2022.
+  \item Peebles, Xie. \emph{Scalable Diffusion Models with Transformers}. arXiv:2212.09748, 2022.
+  \item Katharopoulos et al. \emph{Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention}. arXiv:2006.16236, 2020.
+  \item Fedus, Zoph, Shazeer. \emph{Switch Transformers}. arXiv:2101.03961, 2021.
+  \item Radford et al. \emph{Learning Transferable Visual Models From Natural Language Supervision}. arXiv:2103.00020, 2021.
+\end{itemize}
+
+\section*{配方与结构（2021--2024）}
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]\raggedright
+  \item Touvron et al. \emph{LLaMA: Open and Efficient Foundation Language Models}. arXiv:2302.13971, 2023.
+  \item Su et al. \emph{RoFormer: Enhanced Transformer with Rotary Position Embedding}. arXiv:2104.09864, 2021.
+  \item Ainslie et al. \emph{GQA: Training Generalized Multi-Query Transformer Models}. arXiv:2305.13245, 2023.
+  \item DeepSeek-AI. \emph{DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model}. arXiv:2405.04434, 2024.
+  \item DeepSeek-AI. \emph{DeepSeek-V3 Technical Report}. arXiv:2412.19437, 2024.
+  \item Gu, Dao. \emph{Mamba: Linear-Time Sequence Modeling with Selective State Spaces}. arXiv:2312.00752, 2023.
+  \item Dao, Gu. \emph{Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality}. arXiv:2405.21060, 2024.
+  \item Yang, Kautz, Hatamizadeh. \emph{Gated Delta Networks: Improving Mamba2 with Delta Rule}. ICLR 2025.
+  \item Peng et al. \emph{YaRN: Efficient Context Window Extension of Large Language Models}. arXiv:2309.00071, 2023.
+  \item Ye et al. \emph{Differential Transformer}. arXiv:2410.05258, 2024.
+\end{itemize}
+
+\section*{2025--2026：混合架构与稀疏}
+这部分多为技术报告与模型卡，正式论文较少，引用时以官方发布为准。
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]\raggedright
+  \item DeepSeek-AI. \emph{Native Sparse Attention}. 2025.
+  \item Qwen Team. \emph{Qwen3-Next 技术报告}. 2025.
+  \item Moonshot AI. \emph{Kimi Linear 技术报告}. 2025.
+  \item DeepSeek-AI. \emph{DeepSeek-V3.2 / V4 技术报告}. 2025--2026.
+  \item 关于线性注意力与混合架构的系统综述：\emph{Challenging Quadratic Attention: A Holistic View on the Rise of Alternative Language Model Architectures}. arXiv:2510.05364, 2025.
+\end{itemize}
+
+\section*{理论与可学习性（对应第 9 章）}
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]\raggedright
+  \item Yun, Chen, Sra, Jadbabaie. \emph{Are Transformers Universal Approximators of Sequence-to-Sequence Functions?} ICLR 2020. arXiv:1912.10077.
+  \item Pérez, Jiang, Silvestri, Chen. \emph{On the Turing Completeness of Modern Neural Network Architectures}. ICLR 2019. arXiv:1901.03429.
+  \item Geva, Schuster, Berant, Levy. \emph{Transformer Feed-Forward Layers Are Key-Value Memories}. EMNLP 2021. arXiv:2012.14945.
+  \item Xiong et al. \emph{On Layer Normalization in the Transformer Architecture}. ICML 2020. arXiv:2002.04745.
+  \item Santurkar et al. \emph{How Does Batch Normalization Help Optimization?} NeurIPS 2018. arXiv:1805.11604.
+  \item von Oswald et al. \emph{Transformers Learn In-Context by Gradient Descent}. ICML 2023. arXiv:2212.07677.
+  \item Xie et al. \emph{An Explanation of In-context Learning as Implicit Bayesian Inference}. arXiv:2111.02080, 2021.
+  \item Belkin et al. \emph{Reconciling Modern Machine Learning Practice and the Classical Bias-Variance Trade-off}. PNAS 2019. arXiv:1812.11118.
+  \item Nakkiran et al. \emph{Deep Double Descent: Where Bigger Models and More Data Hurt}. JSTAT 2021. arXiv:1912.02292.
+  \item Bartlett, Long, Lugosi, Tsigler. \emph{Benign Overfitting in Linear Regression}. PNAS 2020. arXiv:1906.11300.
+\end{itemize}
+
+\section*{如果想动手复现}
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]\raggedright
+  \item Andrej Karpathy 的 \emph{nanoGPT} 与 \emph{minGPT}：从零训练一个小 GPT，代码量很小。
+  \item HuggingFace \emph{transformers} 的实现源码：看 \texttt{modeling\_llama.py}，能看清 RoPE、GQA、RMSNorm 的真实写法。
+  \item \emph{flash-attn} 官方仓库：看 Triton 或 CUDA 实现里的 online softmax。
+  \item \emph{fla}（flash-linear-attention）仓库：Gated DeltaNet、RetNet 等线性层的统一实现。
+\end{itemize}
+
+\section*{关于时间与数字的说明}
+
+本文档写于 2026 年 11 月。2013--2024 部分的年份、参数量、超参数取自原始论文；
+2025--2026 部分依赖公开技术报告与模型卡。闭源实验室的架构并不公开，
+文中标注"据公开披露"的段落属于间接信息，若有出入，以原文为准。
+
+需要说明的是，这不是一篇综述论文。同期工作被大量省略，
+取舍标准写在附录 D 开头：只看那些三年后还在主流模型里的东西。
+因此像 Performer、Reformer 这类曾经热闹但未落地的方案，只在第 4 章作为教训出现，
+没有单独展开。
+
+\chapter{从零实现一个 mini Transformer}
+\markboth{附录 F\quad 从零实现一个 mini Transformer}{附录 F\quad 从零实现一个 mini Transformer}
+
+这一节给一份可以直接跑的最小实现。它包含 2026 年主流的四处插槽
+（Pre-LN + RMSNorm、RoPE、GQA、SwiGLU），但不含 MoE 与线性层。
+代码约 90 行，单卡即可训练，用来验证前面各章的说法。
+
+\section*{C.1\quad 组件}
+
+\begin{lstlisting}[style=py]
+import math, torch, torch.nn as nn, torch.nn.functional as F
+
+class RMSNorm(nn.Module):
+    def __init__(self, d, eps=1e-6):
+        super().__init__()
+        self.w = nn.Parameter(torch.ones(d)); self.eps = eps
+    def forward(self, x):
+        return self.w * x / torch.sqrt(x.pow(2).mean(-1, keepdim=True) + self.eps)
+
+def apply_rope(x, offset=0):
+    # x: (B, H, T, Dh); rotate each pair of channels by pos * theta_i
+    B, H, T, Dh = x.shape
+    half = Dh // 2
+    i = torch.arange(half, device=x.device, dtype=torch.float32)
+    inv = 10000.0 ** (-2.0 * i / Dh)                  # theta_i = 10000^(-2i/d)
+    pos = torch.arange(offset, offset + T, device=x.device, dtype=torch.float32)
+    ang = pos[:, None] * inv[None, :]                 # (T, half)
+    cos, sin = ang.cos()[None, None], ang.sin()[None, None]
+    x1, x2 = x[..., :half], x[..., half:]
+    return torch.cat([x1 * cos - x2 * sin, x1 * sin + x2 * cos], dim=-1)
+
+class GQAttention(nn.Module):
+    def __init__(self, d, n_head, n_kv):
+        super().__init__()
+        self.h, self.kv = n_head, n_kv
+        self.dh = d // n_head
+        self.wq = nn.Linear(d, n_head * self.dh, bias=False)
+        self.wk = nn.Linear(d, n_kv  * self.dh, bias=False)
+        self.wv = nn.Linear(d, n_kv  * self.dh, bias=False)
+        self.wo = nn.Linear(n_head * self.dh, d, bias=False)
+    def forward(self, x, cache=None):
+        B, T, _ = x.shape
+        q = self.wq(x).view(B, T, self.h,  self.dh).transpose(1, 2)
+        k = self.wk(x).view(B, T, self.kv, self.dh).transpose(1, 2)
+        v = self.wv(x).view(B, T, self.kv, self.dh).transpose(1, 2)
+        offset = 0 if cache is None else cache[0].shape[2]
+        q, k = apply_rope(q, offset), apply_rope(k, offset)
+        if cache is not None:                       # append to KV cache
+            k = torch.cat([cache[0], k], dim=2)
+            v = torch.cat([cache[1], v], dim=2)
+        # repeat KV heads so each query head sees its group
+        k = k.repeat_interleave(self.h // self.kv, dim=1)
+        v = v.repeat_interleave(self.h // self.kv, dim=1)
+        Tq, Tk = q.shape[2], k.shape[2]
+        mask = torch.full((Tq, Tk), float("-inf"), device=x.device).triu(1 + Tk - Tq)
+        att = (q @ k.transpose(-2, -1)) / math.sqrt(self.dh) + mask
+        out = (att.softmax(-1) @ v).transpose(1, 2).reshape(B, T, -1)
+        return self.wo(out), (k, v)
+
+class SwiGLU(nn.Module):
+    def __init__(self, d, mult=4):
+        super().__init__()
+        hid = int(d * mult * 2 / 3)                 # keep FLOPs equal to 4x FFN
+        self.w1 = nn.Linear(d, hid, bias=False)
+        self.w3 = nn.Linear(d, hid, bias=False)
+        self.w2 = nn.Linear(hid, d, bias=False)
+    def forward(self, x):
+        return self.w2(F.silu(self.w1(x)) * self.w3(x))
+
+class Block(nn.Module):
+    def __init__(self, d, h, kv):
+        super().__init__()
+        self.n1, self.n2 = RMSNorm(d), RMSNorm(d)
+        self.attn, self.ffn = GQAttention(d, h, kv), SwiGLU(d)
+    def forward(self, x, cache=None):
+        y, cache = self.attn(self.n1(x), cache)     # pre-norm
+        x = x + y
+        return x + self.ffn(self.n2(x)), cache
+
+class MiniGPT(nn.Module):
+    def __init__(self, vocab=32000, d=512, n_layer=8, n_head=8, n_kv=2):
+        super().__init__()
+        self.emb = nn.Embedding(vocab, d)
+        self.blocks = nn.ModuleList([Block(d, n_head, n_kv) for _ in range(n_layer)])
+        self.norm = RMSNorm(d)
+        self.head = nn.Linear(d, vocab, bias=False)
+        self.head.weight = self.emb.weight          # weight tying
+    def forward(self, idx, caches=None):
+        x = self.emb(idx)
+        new = []
+        for i, blk in enumerate(self.blocks):
+            x, c = blk(x, None if caches is None else caches[i])
+            new.append(c)
+        return self.head(self.norm(x)), new
+\end{lstlisting}
+
+\section*{C.2\quad 用它验证几件事}
+
+\begin{enumerate}
+  \item \textbf{参数账}。\texttt{MiniGPT()} 默认配置约 41M 参数：每层 $12d^2=3.1$M，
+        8 层 25M，嵌入 $32000\times512=16.4$M（与输出层共享）。这与第 2 章的 $12d^2$ 对得上。
+  \item \textbf{RoPE 的相对性}。把同一段文本整体平移一个位置再跑一遍，
+        注意力分数应当只随相对距离变化；可以做数值验证。
+  \item \textbf{GQA 的显存}。把 \texttt{n\_kv} 从 8 改成 2，\texttt{caches} 的字节数会降到四分之一。
+  \item \textbf{因果性}。改动第 $t$ 个 token 的输入，前 $t-1$ 个位置的输出不应变化。
+\end{enumerate}
+
+\section*{C.3\quad 训练一行}
+
+\begin{lstlisting}[style=py]
+model = MiniGPT().cuda()
+opt = torch.optim.AdamW(model.parameters(), lr=3e-4, betas=(0.9, 0.95), weight_decay=0.1)
+for step, (x, y) in enumerate(loader):          # x, y: (B, T) token ids
+    logits, _ = model(x)
+    loss = F.cross_entropy(logits.view(-1, logits.size(-1)), y.view(-1))
+    opt.zero_grad(); loss.backward(); opt.step()
+\end{lstlisting}
+
+这份实现刻意省掉了 FlashAttention、混合精度、梯度累积——
+它们的加入不改变任何一行数学，只改变这些运算在硬件上的排布，
+也就是第 10 章讲的那些事。
+\chapter{术语与符号}
+\markboth{附录 G\quad 术语与符号}{附录 G\quad 术语与符号}
+
+这份表只收本书反复出现的词。一句话解释是给“读到这里卡住”用的，
+不是严格定义。
+
+{\small
+\begin{longtable}{@{}p{3.8cm}p{2.7cm}p{8.6cm}@{}}
+\caption{术语速查}\label{tab:terms}\\
+\toprule
+\theadrow
+\textbf{术语} & \textbf{中文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{术语} & \textbf{中文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Attention & 注意力 & 用查询与键的相似度给值加权求和；本质是软寻址\\
+Self-attention & 自注意力 & Q、K、V 都来自同一序列\\
+Cross-attention & 交叉注意力 & Q 来自解码器，K/V 来自编码器或外部记忆\\
+Causal mask & 因果掩码 & 上三角屏蔽未来位置，保证自回归性\\
+Multi-head & 多头 & 把宽度切成 $h$ 份，各自做注意力再拼接\\
+MHA & 多头注意力 & 每个头一套独立 K/V\\
+MQA & 多查询注意力 & 所有头共享一套 K/V\\
+GQA & 分组查询注意力 & 每 $G$ 个头共享一套 K/V，主流折中\\
+MLA & 多头潜在注意力 & 把 KV 压到低维潜向量，用矩阵吸收免展开\\
+KV cache & 键值缓存 & 解码时缓存历史 K/V，避免重复计算\\
+RoPE & 旋转位置编码 & 用旋转矩阵把相对位置写进内积\\
+ALiBi & 线性偏置 & 按距离给注意力 logits 加线性惩罚\\
+YaRN & — & 按波长分段插值 + 温度修正的长上下文外推\\
+Pre-LN / Post-LN & 前置/后置归一化 & LayerNorm 放在子层前还是后，决定训练稳定性\\
+RMSNorm & 均方根归一化 & 去掉均值中心化，只按 RMS 缩放\\
+SwiGLU & 门控线性单元 & 两个投影相乘再过 SiLU，同参数下更好\\
+MoE & 混合专家 & FFN 拆成多个专家，每 token 只激活少数\\
+Top-k routing & top-k 路由 & 按打分选前 k 个专家\\
+Capacity factor & 容量因子 & 每个专家能接收的 token 上限系数\\
+Aux loss & 辅助损失 & 惩罚专家负载不均的正则项\\
+SSM & 状态空间模型 & 用线性递推维护固定大小状态的序列模型\\
+SSD & 状态空间对偶 & 同一算子训练用矩阵乘、推理用递推\\
+Delta rule & Delta 规则 & 先擦除旧键方向再写入新值\\
+Chunkwise & 分块并行 & 块内矩阵乘、块间传状态的训练方式\\
+Prefill & 预填充 & 处理整段 prompt，算力受限\\
+Decode & 解码 & 逐 token 生成，带宽受限\\
+TTFT / TPOT & 首 token 延迟 / 每 token 时间 & 两个最常用的推理指标\\
+Arithmetic intensity & 算术强度 & 每字节搬运对应的浮点运算数\\
+Scaling law & 缩放律 & 损失随参数与数据量变化的拟合式\\
+Chinchilla-optimal & Chinchilla 最优 & 约 20 token/参数的训练配比\\
+Over-training & 过训练 & 故意用远超最优比例的数据训练，换推理成本\\
+In-context learning & 上下文学习 & 不改权重、只靠 prompt 里的示例完成任务\\
+Emergence & 涌现 & 某些能力在小模型上没有、过某规模突然出现\\
+FlashAttention & — & IO 感知的分块注意力，不改变数学只改访存\\
+Online softmax & 在线 softmax & 分块计算时用运行最大值重新缩放\\
+Speculative decoding & 投机解码 & 小模型草拟、大模型并行验证\\
+P/D disaggregation & 预填充解码分离 & 把两阶段放到不同机器，避免互相排队\\
+LoRA & 低秩适配 & 用低秩增量微调，大幅减少可训练参数\\
+DPO & 直接偏好优化 & 跳过奖励模型，直接用偏好数据优化策略\\
+\end{longtable}
+}
+
+\section*{D.1\quad 符号}
+
+\begin{tabular}{@{}p{2.5cm}p{12.2cm}@{}}
+\toprule
+\theadrow
+\textbf{符号} & \textbf{含义}\\
+\midrule
+$n$ / $T$ & 序列长度\\
+$d$ / $d_{model}$ & 模型宽度（残差流维度）\\
+$h$ & 注意力头数\\
+$d_k$ / $d_{head}$ & 每个头的维度，通常 $d/h$\\
+$d_{ff}$ & FFN 中间维度，经典取 $4d$\\
+$L$ & 层数\\
+$N$ & 参数量\\
+$D$ & 训练 token 数\\
+$C$ & 训练总 FLOPs，约 $6ND$\\
+$G$ & GQA 的 KV 组数\\
+$d_c$ / $d_R$ & MLA 的压缩维度 / 不压缩的 RoPE 维度\\
+\bottomrule
+\end{tabular}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+这一节把第 9 章的五个关键结论写成练习。每题给“要证什么”和“答案要点”，
+不写完整过程——完整过程在第 9 章正文里，这里只留骨架，方便自测。
+
+\section*{E.1\quad 方差与 $\sqrt{d_k}$}
+
+\textbf{题目}：设 $q,k\in\R^{d_k}$，各分量独立同分布，均值 0、方差 1。
+证明 $\mathrm{Var}(q^{\top}k)=d_k$，并说明 $d_k=128$ 时不做缩放的 logits 标准差是多少。
+
+\textbf{答案要点}：
+\begin{equation}
+\mathrm{Var}\Big(\sum_{i=1}^{d_k}q_ik_i\Big)=\sum_{i=1}^{d_k}\mathrm{Var}(q_ik_i)
+=\sum_{i=1}^{d_k}\mathrm{E}[q_i^2]\mathrm{E}[k_i^2]=d_k
+\end{equation}
+（交叉项因独立而期望为 0。）$d_k=128$ 时标准差 $\approx 11.3$。
+在这个尺度上 softmax 已经饱和，最大分量接近 1，梯度接近 0。
+这就是除以 $\sqrt{d_k}$ 的理由。
+
+\section*{E.2\quad softmax 雅可比的三个性质}
+
+\textbf{题目}：记 $p=\softmax(z)$，$J=\partial p/\partial z$。证明：
+(1) $J=\mathrm{diag}(p)-pp^{\top}$；(2) $J\mathbf{1}=0$；(3) $p$ 均匀时 $\lambda_{\max}(J)=1/d$。
+
+\textbf{答案要点}：
+(1) 逐分量写 $\partial p_i/\partial z_j=p_i(\delta_{ij}-p_j)$，排成矩阵即得。
+(2) 行和 $\sum_j p_i(\delta_{ij}-p_j)=p_i-p_i\sum_jp_j=0$。
+所以 $J$ 有一个零特征值，秩 $\le d-1$——softmax 的输出被约束在单纯形上，自由度本来就少一个。
+(3) $p$ 均匀时 $J=\frac1dI-\frac{1}{d^2}\mathbf{1}\mathbf{1}^{\top}$。
+对与 $\mathbf{1}$ 正交的向量作用得 $\frac1d$，对 $\mathbf{1}$ 作用得 $0$。故 $\lambda_{\max}=1/d$。
+推论：$p\to$ one-hot 时 $J\to0$，梯度消失。
+
+\section*{E.3\quad 残差梯度与 Post-LN}
+
+\textbf{题目}：写出 $L$ 层残差网络的整体雅可比，说明恒等项为何不随 $L$ 衰减；
+再说明 Post-LN 如何破坏这一项。
+
+\textbf{答案要点}：
+\begin{equation}
+\frac{\partial x_L}{\partial x_0}=\prod_{l=0}^{L-1}(I+J_l)
+=I+\sum_lJ_l+\sum_{l<l'}J_lJ_{l'}+\cdots
+\end{equation}
+共 $2^L$ 条通路，恒等项系数恒为 1。
+Post-LN 把 $\mathrm{LN}$ 的雅可比乘在 $(I+J_l)$ 之前：
+\begin{equation}
+\frac{\partial \mathrm{LN}(u)}{\partial u}
+=\frac{1}{\sigma(u)}\left(I-\frac{\mathbf{1}\mathbf{1}^{\top}}{d}-\frac{\hat u\hat u^{\top}}{d}\right)
+\end{equation}
+括号内是秩 $d-2$ 的投影算子，恒等方向被投影掉，梯度失去直达路径。
+这就是 Post-LN 需要 4000 步 warmup、Pre-LN 只需几百步的原因。
+
+\section*{E.4\quad 一层线性注意力 = 一步梯度下降}
+
+\textbf{题目}：给定样本对 $(x_i,y_i)_{i=1}^n$ 与查询 $x_q$，
+构造一个无 softmax 的线性注意力层，使其输出等于线性回归从 $w=0$ 出发的一步梯度下降预测值。
+
+\textbf{答案要点}：取 $k_i=x_i$，$q=x_q$，$v_i=y_i$，打分 $\alpha_{q,i}=\eta x_q^{\top}x_i$，则
+\begin{equation}
+o_q=\sum_i\alpha_{q,i}v_i=\eta x_q^{\top}\sum_i y_ix_i
+=x_q^{\top}\underbrace{\Big(\eta\sum_iy_ix_i\Big)}_{w^{(1)}}
+\end{equation}
+而 $w^{(1)}=w^{(0)}-\eta\nabla_w\frac12\sum_i(w^{\top}x_i-y_i)^2\big|_{w=0}=\eta\sum_iy_ix_i$。两者一致。
+要点在于：\textbf{值承载标签，键与查询承载特征}，注意力权重恰好是内积形式的核。
+
+\section*{E.5\quad 幂律谱导出幂律损失}
+
+\textbf{题目}：设 Hessian 特征值 $\lambda_i\propto i^{-1/\alpha}$，初始误差在各方向均匀。
+证明梯度流下损失 $L(t)\propto t^{-(1-\alpha)}$。
+
+\textbf{答案要点}：
+\begin{equation}
+L(t)=\frac12\sum_i\lambda_iu_i(0)^2e^{-2\lambda_it}
+\propto\int_0^{\infty}i^{-1/\alpha}e^{-2ti^{-1/\alpha}}\mathrm{d}i
+\end{equation}
+换元 $y=i^{-1/\alpha}$（$i=y^{-\alpha}$，$\mathrm{d}i=-\alpha y^{-\alpha-1}\mathrm{d}y$）：
+\begin{equation}
+L(t)\propto\alpha\int_0^{\infty}y^{-\alpha}e^{-2ty}\mathrm{d}y
+=\alpha\,\Gamma(1-\alpha)(2t)^{\alpha-1}
+\end{equation}
+故 $L(t)\propto t^{\alpha-1}$。
+要点：\textbf{没有单一尺度}才会产生幂律；若谱是 $\delta$ 函数，损失是指数衰减。
+这也是 scaling law 曲线“光滑、无平台”的原因。
+
+\chapter{推导补遗：十五处跳过的步骤}
+\markboth{附录 I\quad 推导补遗：十五处跳过的步骤}{附录 I\quad 推导补遗：十五处跳过的步骤}
+
+正文为了保持节奏，把十几处推导压成了一句话：“可以证明”“不难算出”“大约”。
+这个附录把它们补完。读法不必从头到尾——正文里遇到没有写到底的地方，回这里按编号找。
+每条的结构一致：要证什么、怎么证、结果能不能手算核对、以及它在正文哪里被用到。
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.82cm}p{7.35cm}p{5.9cm}@{}}
+\toprule
+\theadrow
+\textbf{编号} & \textbf{要证的事} & \textbf{用在} \\
+\midrule
+I.1 & 点积的方差是 $d\sigma^4$，所以分母得是 $\sqrt{d_k}$ & 2.2 节 \\
+I.2 & 正弦位置编码对平移是线性变换，内积只依赖距离 & 2.4、5.2 节 \\
+I.3 & 注意力反向传播的四个梯度式 & 9.3 节 \\
+I.4 & LayerNorm 的闭式梯度 & 2.5 节 \\
+I.5 & softmax 的温度、熵、梯度三者的定量关系 & 9.4 节 \\
+I.6 & Adam 的步长上界与尺度不变性 & 2.6 节 \\
+I.7 & 宽度变了，学习率该怎么跟着变 & 2.6、10.5 节 \\
+I.8 & Chinchilla 最优点的解析解 & 4.2 节 \\
+I.9 & KV cache 的字节数与 decode 的算术强度 & 5.3、10.3 节 \\
+I.10 & FlashAttention 的分块递推是恒等变换 & 4.4 节 \\
+I.11 & FlashAttention 的 IO 复杂度 $O(T^2d^2/M)$ & 4.4 节 \\
+I.12 & RoPE 的内积只依赖相对距离 & 5.2 节 \\
+I.13 & 交叉熵对 logits 的梯度是 $p-y$；标签平滑改了什么 & 3.1、4.2 节 \\
+I.14 & RMSNorm 与 LayerNorm 的差在哪 & 5.1 节 \\
+I.15 & 状态空间的零阶保持离散化与 $\bar B\approx\Delta B$ & 5.5 节 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{I.1\quad 点积的方差，与 $\sqrt{d_k}$ 的分母}
+
+正文说“除以 $\sqrt{d_k}$ 是为了让 logits 的尺度不随维度漂移”。这句话可以算完。
+
+设 $q,k\in\R^{d}$，各分量独立同分布，均值 0、方差 $\sigma^2$。
+
+\begin{equation}
+\E[q\cdot k]=\sum_{i=1}^{d}\E[q_i]\E[k_i]=0,
+\qquad
+\Var(q\cdot k)=\sum_{i=1}^{d}\Var(q_ik_i)=d\,\sigma^4 .
+\label{eq:F-var}
+\end{equation}
+
+第二步用了独立性：两个零均值独立变量的乘积，方差等于各自二阶矩的乘积，即 $\sigma^2\cdot\sigma^2=\sigma^4$。
+于是标准差是 $\sigma^2\sqrt{d}$。取 $\sigma=1$、$d=64$，标准差就是 8；$d=512$ 时是 22.6。
+
+这个数落在 softmax 上意味着什么，接着算。设一行有 $n$ 个 logits，近似服从 $\mathcal{N}(0,\sigma^4 d)$，
+则该行最大值的期望约为
+
+\begin{equation}
+\E\!\left[\max_i s_i\right]\;\approx\;\sigma^2\sqrt{2d\ln n}.
+\end{equation}
+
+取 $n=1000$、$d=64$、$\sigma=1$：最大 logit 的期望约 $\sqrt{2\cdot64\cdot6.9}\approx29.7$，
+这个尺度已经让分布明显集中（附录 I.5 的表里 $\sigma=8$ 一行即对应此情形：$p_{\max}\approx0.71$、熵只剩 0.9 nats）。
+$d=512$ 时标准差 22.6，softmax 基本退化成 one-hot，雅可比随之塌掉。
+\textbf{梯度消失的根源不在 softmax 本身，而在喂给它的 logits 尺度。}
+
+除以 $\sqrt{d_k}$ 之后，$\Var(q\cdot k/\dk)=\sigma^4$ 与 $d$ 无关，最大值的期望回到 $\sigma^2\sqrt{2\ln n}\approx3.7$。
+
+\begin{keypoint}
+\kp{一个常被说错的推论}缩放不“防止梯度消失”，它只是把 softmax 的\emph{温度}固定在一个与维度无关的值上。
+真正决定是否饱和的是 $q,k$ 自身的方差 $\sigma^2$——这也是为什么归一化层与初始化尺度会一起影响训练稳定性。
+另一面也要说清：softmax 对整体平移不变（$s\mapsto s+c\mathbf{1}$ 不改变输出），所以只有\emph{相对}差值携带信息，
+缩放改变的是信噪比，不是信息量。
+\end{keypoint}
+
+\section*{I.2\quad 正弦位置编码：对平移是线性变换}
+
+编码定义为
+
+\begin{equation}
+\mathrm{PE}(p,2i)=\sin\!\left(\frac{p}{10000^{2i/d}}\right),\qquad
+\mathrm{PE}(p,2i+1)=\cos\!\left(\frac{p}{10000^{2i/d}}\right),
+\end{equation}
+
+记 $\omega_i=10000^{-2i/d}$。要证：存在一个只依赖位移 $k$ 的矩阵 $M_k$，使 $\mathrm{PE}(p+k)=M_k\,\mathrm{PE}(p)$。
+
+对每一对维度用和角公式：
+
+\begin{equation}
+\begin{aligned}
+\sin\big(\omega_i(p+k)\big)&=\sin(\omega_ip)\cos(\omega_ik)+\cos(\omega_ip)\sin(\omega_ik),\\
+\cos\big(\omega_i(p+k)\big)&=\cos(\omega_ip)\cos(\omega_ik)-\sin(\omega_ip)\sin(\omega_ik).
+\end{aligned}
+\end{equation}
+
+写成矩阵：
+
+\begin{equation}
+\begin{pmatrix}\sin(\omega_i(p+k))\\ \cos(\omega_i(p+k))\end{pmatrix}
+=
+\underbrace{\begin{pmatrix}\cos(\omega_ik) & \sin(\omega_ik)\\ -\sin(\omega_ik) & \cos(\omega_ik)\end{pmatrix}}_{R(\omega_ik)}
+\begin{pmatrix}\sin(\omega_ip)\\ \cos(\omega_ip)\end{pmatrix}.
+\end{equation}
+
+$M_k$ 就是这些 $2\times2$ 旋转块拼成的分块对角矩阵，它是正交矩阵。
+
+于是任意两个位置的编码内积：
+
+\begin{equation}
+\mathrm{PE}(p)^{\top}\mathrm{PE}(p+k)
+=\mathrm{PE}(p)^{\top}M_k\,\mathrm{PE}(p)
+=\sum_{i=0}^{d/2-1}\cos(\omega_i k),
+\label{eq:F-pe-inner}
+\end{equation}
+
+因为每个旋转块作用在单位向量 $(\sin,\cos)$ 上，二次型恰好取到该块的迹 $\cos(\omega_ik)$。\textbf{结果只依赖 $k$，与 $p$ 无关。}
+
+\begin{warnbox}
+\kp{为什么这件事到 2021 年才被用起来}正弦编码早在 2017 年就具备“内积只依赖相对距离”的性质，
+但它是以\emph{加法}进入输入的：$x+\mathrm{PE}$。加法之后再过一层线性映射，这个性质就被打散了。
+RoPE（I.12）做的事不是发明新编码，而是把这个旋转\emph{乘到} $q,k$ 上，让性质穿过点积保留下来。
+同一个数学事实，换了插入位置，价值完全不同——这是全书“插槽”论最干净的一个例证。
+\end{warnbox}
+
+数值核对：$d=8$、$i=0$ 时 $\omega_0=1$，$k=1$ 贡献 $\cos 1=0.540$；$i=1$ 时 $\omega_1=10000^{-0.25}=0.1$，
+贡献 $\cos 0.1=0.995$。四项相加约 $3.53$，而 $k=10$ 时第一项 $\cos 10=-0.839$，总和降到 $0.70$——
+高频维度负责分辨近距离，低频维度负责分辨远距离，这就是“多尺度”的具体含义。
+
+\section*{I.3\quad 注意力的反向传播}
+
+设 $S=QK^{\top}/\dk\in\R^{T\times T}$，$A=\softmax_{\text{row}}(S)$，$O=AV$，$L$ 为标量损失。
+记 $\mathrm{d}A=\partial L/\partial A$、$\mathrm{d}O=\partial L/\partial O$，均与 $A,O$ 同形。
+
+先对 $O=AV$ 求：
+
+\begin{equation}
+\mathrm{d}V=A^{\top}\mathrm{d}O,\qquad \mathrm{d}A=\mathrm{d}O\,V^{\top}.
+\end{equation}
+
+再穿 softmax。对单行 $p=\softmax(s)$，雅可比是 $\mathrm{diag}(p)-pp^{\top}$，故
+
+\begin{equation}
+\mathrm{d}s=\big(\mathrm{diag}(p)-pp^{\top}\big)\mathrm{d}p
+=p\odot\Big(\mathrm{d}p-(p^{\top}\mathrm{d}p)\,\mathbf{1}\Big),
+\label{eq:F-softmax-back}
+\end{equation}
+
+其中 $\odot$ 是逐元素乘。$\mathrm{d}p-(p^{\top}\mathrm{d}p)\mathbf{1}$ 的含义是：\textbf{先把梯度减去它在概率向量上的投影}，
+再按概率加权。所有行拼起来就是
+
+\begin{equation}
+\mathrm{d}S_{ij}=A_{ij}\Big(\mathrm{d}A_{ij}-\sum_{k}\mathrm{d}A_{ik}A_{ik}\Big).
+\end{equation}
+
+最后穿 $S=QK^{\top}/\dk$：
+
+\begin{equation}
+\mathrm{d}Q=\frac{1}{\dk}\mathrm{d}S\,K,\qquad
+\mathrm{d}K=\frac{1}{\dk}\mathrm{d}S^{\top}Q .
+\label{eq:F-attn-grad}
+\end{equation}
+
+成本核对：正向是 $QK^{\top}$ 与 $AV$ 两次 $T^2d$ 矩阵乘，即 $4T^2d$ FLOPs；
+反向要算 $\mathrm{d}V,\mathrm{d}A,\mathrm{d}S,\mathrm{d}Q,\mathrm{d}K$，共约 $10T^2d$，
+加上 softmax 本身的逐元素开销，经验倍率是正向的 4--5 倍。
+这就是为什么 FlashAttention 的论文要把反向也重写一遍，而不是只优化正向。
+
+\begin{keypoint}
+\kp{一个结构性的事实}$\mathrm{d}Q$ 与 $\mathrm{d}K$ 里都出现 $\mathrm{d}S$，而 $\mathrm{d}S$ 需要整张 $T\times T$ 矩阵。
+注意力的显存峰值不在参数上，在这张矩阵上：$T=8192$、32 头、fp16，单层就是 $32\cdot8192^2\cdot2\approx4.3$ GB。
+分块（I.10）之所以关键，是因为它让这张矩阵\emph{从不完整存在}。
+\end{keypoint}
+
+\section*{I.4\quad LayerNorm 的闭式梯度}
+
+设 $x\in\R^{d}$，$\mu=\frac{1}{d}\sum_i x_i$，$\sigma^2=\frac{1}{d}\sum_i(x_i-\mu)^2+\epsilon$，
+$\hat x=(x-\mu)/\sigma$，$y=\gamma\odot\hat x+\beta$。给定 $\mathrm{d}y$，求 $\mathrm{d}x$。
+
+先穿 $\gamma$：$\mathrm{d}\hat x=\gamma\odot \mathrm{d}y$。再穿标准化，这一步的雅可比是
+
+\begin{equation}
+\frac{\partial \hat x_j}{\partial x_i}
+=\frac{1}{\sigma}\left(\delta_{ij}-\frac{1}{d}\right)
+-\frac{\hat x_j\hat x_i}{d\,\sigma}.
+\end{equation}
+
+把它作用在 $\mathrm{d}\hat x$ 上并整理，得到常用的闭式：
+
+\begin{equation}
+\mathrm{d}x=\frac{1}{\sigma}\left[\mathrm{d}\hat x-\overline{\mathrm{d}\hat x}-\hat x\odot\overline{\left(\hat x\odot\mathrm{d}\hat x\right)}\right],
+\label{eq:F-ln-grad}
+\end{equation}
+
+其中上划线表示对 $d$ 个分量取平均。三项各有含义：第一项是直通，第二项减去“整体平移”的分量
+（因为 $\hat x$ 对 $x$ 的平移不变），第三项减去“整体缩放”的分量（因为 $\hat x$ 对 $x$ 的缩放不变）。
+
+手算核对：取 $d=2$、$x=(1,3)$、$\epsilon=0$，则 $\mu=2$、$\sigma=1$、$\hat x=(-1,1)$。
+设 $\mathrm{d}y=(1,1)$（$\gamma=1$）。直接代入：$\overline{\mathrm{d}\hat x}=1$，
+$\hat x\odot\mathrm{d}\hat x=(-1,1)$，其均值 0。于是
+$\mathrm{d}x=\big[(1,1)-(1,1)-(0,0)\big]=(0,0)$。
+符合直觉：两个点的 $\mathrm{d}y$ 相同，等价于把整层输出整体平移，而归一化把平移吃掉了，梯度必须为 0。
+
+\begin{keypoint}
+\kp{Pre-LN 为什么稳}式 \eqref{eq:F-ln-grad} 说明归一化的梯度里有 $1/\sigma$。$\sigma$ 太小（输入几乎共线）时梯度会被放大，
+这也是 $\epsilon$ 存在的理由。Pre-LN 把归一化放在残差分支入口，主通路上的梯度不经过这个 $1/\sigma$，
+所以深堆时不炸；Post-LN 让主通路每一层都过一遍，只能靠 warmup 压住前几千步。
+\end{keypoint}
+
+\section*{I.5\quad 温度、熵与梯度}
+
+单行 logits $s\in\R^{n}$，$p_i=\softmax(s/\tau)_i$。三个量都由 $\tau$ 控制。
+
+\textbf{(1) 熵随温度单调增。}记 $u_i=s_i/\tau$，则 $p_i=e^{u_i}/\sum_j e^{u_j}$，且
+
+\begin{equation}
+\frac{\partial H}{\partial \tau}
+=\frac{\partial H}{\partial u}\cdot\frac{\partial u}{\partial \tau}
+=-\frac{1}{\tau^2}\sum_i p_i\Big(\ln p_i+\ln Z-u_i\Big)\cdot u_i .
+\end{equation}
+
+化简后可得 $\partial H/\partial\tau=\Var(u)/\tau\ge 0$：\textbf{温度越高，分布越平，熵越大}。
+$\tau\to 0$ 时 $H\to 0$（确定性），$\tau\to\infty$ 时 $H\to\ln n$（均匀）。
+
+\textbf{(2) 梯度随温度反比放大。}
+
+\begin{equation}
+\frac{\partial p}{\partial s}=\frac{1}{\tau}\Big(\mathrm{diag}(p)-pp^{\top}\Big).
+\end{equation}
+
+$\tau<1$ 时不仅分布更尖，雅可比的非对角项也更小——两个效应叠加，梯度消失得更彻底。
+
+\textbf{(3) 饱和的判据要用 logits 的尺度，不是温度本身。}令 $\sigma$ 为 logits 的标准差
+（缩放 $s/\tau$ 等价于把 $\sigma$ 乘以 $1/\tau$，所以“调温度”和“调维度”在数学上是同一个旋钮）。
+$n=1000$ 时，$\sigma$ 从 1 增到 16 的实测变化如下。
+
+\begin{table}[htbp]
+\centering
+\caption{logits 尺度对三个量的影响（$n=1000$，每种 $\sigma$ 取 400 次平均）}
+\label{tab:F-temp}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+$\sigma$（$=1/\tau$） & 最大概率 & 熵（nats） & 雅可比谱半径 $\max_i p_i(1-p_i)$ \\
+\midrule
+1 & 0.017 & 6.41 & 0.017 \\
+2 & 0.104 & 5.02 & 0.087 \\
+4 & 0.400 & 2.44 & 0.193 \\
+8 & 0.713 & 0.91 & 0.150 \\
+16 & 0.860 & 0.38 & 0.088 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表 \ref{tab:F-temp} 说明两件事。第一，\textbf{熵随尺度单调下降}：$\sigma$ 从 1 到 16，
+熵从 6.41 掉到 0.38，信息量少了 94\%。第二，\textbf{雅可比谱半径不是单调的}——
+它在 $\sigma\approx4$ 处达到峰值 0.193，之后下降。原因很简单：$p_i(1-p_i)$ 在 $p_i=0.5$ 时最大，
+两端都趋于 0。所谓“饱和导致梯度消失”，发生在 $p_{\max}\to1$ 的深区（$\sigma\gg\ln n$）；
+而在中等尺度上，梯度其实更\emph{大}。
+
+\begin{keypoint}
+\kp{这条曲线解释了训练里的两个阶段}早期 logits 尺度小、熵高、梯度小，模型在“学排序”；
+中期尺度涨到 4 附近，雅可比最大，学习效率最高；后期继续涨，进入饱和，梯度回落，
+此时靠残差与归一化维持通路（第 9 章）。所以监控 logits 的范数比盯着 loss 更有诊断价值。
+\end{keypoint}
+
+\section*{I.6\quad Adam 的步长上界与尺度不变性}
+
+更新式：
+
+\begin{equation}
+m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\qquad
+v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2,
+\end{equation}
+
+偏差修正 $\hat m_t=m_t/(1-\beta_1^t)$、$\hat v_t=v_t/(1-\beta_2^t)$，更新为
+$\theta_{t+1}=\theta_t-\eta\,\hat m_t/(\sqrt{\hat v_t}+\epsilon)$。
+
+\textbf{(1) 无偏性。}若梯度平稳，$\E[m_t]=(1-\beta_1^t)\E[g]$，除以 $1-\beta_1^t$ 即无偏；
+$v_t$ 同理，$\E[v_t]=(1-\beta_2^t)\E[g^2]$。修正项在 $t$ 很小时接近 $1-\beta$，这正是前几步需要它的原因。
+
+\textbf{(2) 步长上界。}梯度恒定时 $\hat m=g$、$\hat v=g^2$，单步位移
+
+\begin{equation}
+|\Delta\theta|=\eta\,\frac{|g|}{|g|+\epsilon}\;\le\;\eta .
+\end{equation}
+
+一般情形由柯西—施瓦茨给出同样的界。记 $a_k=\frac{(1-\beta_1)\beta_1^{t-k}}{1-\beta_1^t}$、
+$b_k=\frac{(1-\beta_2)\beta_2^{t-k}}{1-\beta_2^t}$，则
+
+\begin{equation}
+\frac{\hat m_t^2}{\hat v_t}
+=\frac{\big(\sum_k a_kg_k\big)^2}{\sum_k b_kg_k^2}
+\le\sum_k\frac{a_k^2}{b_k}
+=\frac{(1-\beta_1)^2}{(1-\beta_2)}\cdot\frac{1-\beta_2^t}{(1-\beta_1^t)^2}\sum_k\beta_1^{2(t-k)}\beta_2^{-(t-k)} .
+\end{equation}
+
+当 $\beta_1^2\le\beta_2$（默认 $0.9^2=0.81\le0.999$）时，$\beta_1^2/\beta_2\le1$，几何级数求和不超过 $1/(1-\beta_1^2/\beta_2)$，
+再与前面的系数合并后不超过 1。于是 $|\Delta\theta|\le\eta$ 对任意梯度历史成立。
+
+\begin{keypoint}
+\kp{这条界改变了什么}SGD 的步长正比于梯度大小：梯度爆炸就直接把参数炸飞，梯度消失就原地不动。
+Adam 的步长近似\emph{恒定}为 $\eta$：方向由一阶矩决定，尺度被二阶矩归一。
+好处是Transformer 里那些量级差三个数量级的梯度（嵌入层与输出层）能用同一个学习率；
+代价是它失去了“梯度小就少走”的保护，所以对噪声与坏批次更敏感——这也是梯度裁剪仍然必要的原因。
+\end{keypoint}
+
+\textbf{(3) 尺度不变性。}若把损失整体乘 $c$，梯度变为 $cg$，则 $m\to cm$、$v\to c^2v$，
+比值 $\hat m/\sqrt{\hat v}$ 不变。\textbf{Adam 对损失的缩放完全免疫}，SGD 不免疫。
+这条性质解释了一个常见现象：换用不同的 loss 归约方式（mean 与 sum），Adam 的结果几乎不变，SGD 会崩。
+
+\section*{I.7\quad 宽度变了，学习率怎么变}
+
+设某线性层权重按 $w\sim\mathcal{N}(0,1/n)$ 初始化（$n$ 为扇入），这是保持前向方差的标准做法。
+于是单个元素的典型量级
+
+\begin{equation}
+|w|\sim\frac{1}{\sqrt{n}} .
+\end{equation}
+
+Adam 每一步的位移约为 $\eta$（I.6），于是\textbf{相对更新}
+
+\begin{equation}
+\frac{|\Delta w|}{|w|}\;\approx\;\frac{\eta}{1/\sqrt{n}}\;=\;\eta\sqrt{n}.
+\end{equation}
+
+要让“相对更新”与宽度无关，必须令 $\eta\propto 1/\sqrt{n}$。这就是宽度缩放（$\mu$P）里最常见的那条规则。
+
+反过来看另一件事：如果沿用 $\eta$ 不变而把宽度放大 4 倍，相对更新放大 2 倍——
+训练会变得“更激进”，表现为 loss 前期下降更快，然后在几百步后开始震荡。
+很多“大模型训练不稳”的报告，根子在这里，而不是在数据上。
+
+（SGD 的对应结论不同：SGD 的位移正比于梯度，而梯度方差 $\propto1/n$，所以 $\eta\propto n$ 才保持相对更新不变。
+两个优化器的缩放规则相反，混用会直接训崩。）
+
+\section*{I.8\quad Chinchilla 最优点的解析解}
+
+拟合式
+
+\begin{equation}
+L(N,D)=E+\frac{A}{N^{\alpha}}+\frac{B}{D^{\beta}},\qquad C=6ND .
+\end{equation}
+
+把约束代入，得到只含 $N$ 的函数：
+
+\begin{equation}
+L(N)=E+A N^{-\alpha}+B\left(\frac{C}{6N}\right)^{-\beta}.
+\end{equation}
+
+求导并令其为零：
+
+\begin{equation}
+\frac{\mathrm{d}L}{\mathrm{d}N}=-\alpha A N^{-\alpha-1}+\beta B\left(\frac{C}{6}\right)^{-\beta}N^{\beta-1}=0
+\;\Longrightarrow\;
+\alpha A N^{-\alpha}=\beta B D^{-\beta}.
+\label{eq:F-chinchilla}
+\end{equation}
+
+解出
+
+\begin{equation}
+N^{\star}\propto C^{\frac{\beta}{\alpha+\beta}},\qquad
+D^{\star}\propto C^{\frac{\alpha}{\alpha+\beta}} .
+\end{equation}
+
+代入 $\alpha=0.34$、$\beta=0.28$：指数分别是 $0.452$ 与 $0.548$。
+也就是说\textbf{算力每增 10 倍，参数只增 $10^{0.452}\approx2.8$ 倍，数据增 $10^{0.548}\approx3.5$ 倍}——
+数据增长得比参数快，这正是“20 token/参数”这个经验值的来源。
+
+再看每个参数配多少 token：由式 \eqref{eq:F-chinchilla} 可得
+
+\begin{equation}
+\frac{D^{\star}}{N^{\star}}=\left(\frac{\beta B}{\alpha A}\right)^{1/\beta}N^{\star\frac{\alpha}{\beta}-1}
+\;\propto\;C^{\frac{\alpha-\beta}{\alpha+\beta}} .
+\end{equation}
+
+$\alpha>\beta$ 时指数为正（$0.097$），所以\textbf{模型越大，每个参数配的 token 越多}。
+这与“大模型需要更多数据”的直觉一致，也解释了为什么 2023 年之后各家都在扩数据而不是只扩参数。
+
+\begin{keypoint}
+\kp{这条拟合的边界}三项式假设“参数不足”和“数据不足”两种瓶颈可以相加且互不干扰，
+真实训练里二者耦合（数据少时大模型更快过拟合，表现为有效 $D$ 变小）。
+所以 $N^\star,D^\star$ 是坐标，不是保证；用它做预算分配可以，用它预测具体 loss 会偏乐观。
+\end{keypoint}
+
+\section*{I.9\quad KV cache 的字节数与 decode 的算术强度}
+
+每层每个 token 要存 K 和 V 各一份，形状 $n_{kv}\times d_{head}$。设每个数占 $b$ 字节（fp16 为 2），则
+
+\begin{equation}
+M_{\text{cache}}=2\,L\,T\,n_{kv}\,d_{head}\,b .
+\end{equation}
+
+多头情形 $n_{kv}=h$、$d_{head}=d/h$，乘积 $n_{kv}d_{head}=d$，于是 $M=2LTdb$，与头数无关——
+\textbf{分头不增加 cache} 这件事常被误解。分组情形 $n_{kv}=h/G$，cache 直接缩小 $G$ 倍：
+
+\begin{equation}
+M_{\text{GQA}}=\frac{2LTdb}{G}.
+\end{equation}
+
+数值：$L=80$、$T=32768$、$d=8192$、$b=2$，MHA 需要 $2\cdot80\cdot32768\cdot8192\cdot2\approx8.6\times10^{10}$ 字节，即 86 GB；
+GQA 取 $G=8$ 降到 10.7 GB。这就是 70B 级模型能在单机八卡上跑长上下文的原因——
+不是算力够了，是\textbf{显存够了}。
+
+再看 decode 的算术强度。生成一个 token、一层注意力，需要读 $2Tn_{kv}d_{head}$ 个元素，
+做 $4Td$ 次浮点运算（$QK^{\top}$ 与 $AV$ 各 $2Td$）。于是
+
+\begin{equation}
+\text{强度}=\frac{4Td}{2Tn_{kv}d_{head}\,b}
+=\frac{2}{b}\cdot\frac{d}{n_{kv}d_{head}} .
+\end{equation}
+
+MHA 时 $n_{kv}d_{head}=d$，强度 $=2/b$：fp16 下是 \textbf{1 FLOP/字节}。
+对照 H100：fp16 稠密算力约 990 TFLOP/s，显存带宽 3.35 TB/s，机器平衡点约 295 FLOP/字节。
+差 300 倍。按带宽算，实际能跑出的算力是 $3.35\times10^{12}\cdot1\approx3.3$ TFLOP/s，
+\textbf{不到峰值的 0.4\%}。
+
+\begin{keypoint}
+\kp{这解释了三个现象}(1) decode 阶段的 batch 越大越划算，因为权重读取被摊薄，但 KV 读取不被摊薄，
+所以 batch 增大到某个点后收益消失（第 10 章的表）；(2) 投机解码有效，因为它一次前向验证多个 token，
+把“读一遍权重”摊到多个 token 上；(3) Prefill 与 decode 必须拆开调度，前者是算力密集，后者是带宽密集。
+\end{keypoint}
+
+\section*{I.10\quad FlashAttention 的分块递推是恒等变换}
+
+朴素实现要把整行 softmax 算完才能乘 $V$，这要求 $T\times T$ 矩阵同时存在。
+分块版本维护三个量：当前最大值 $m$、当前分母 $\ell$、当前累加器 $\mathrm{acc}$，逐块更新：
+
+\begin{equation}
+\begin{aligned}
+m_i&=\max\big(m_{i-1},\ \max_{j\in\text{block}} s_j\big),\\
+\ell_i&=e^{m_{i-1}-m_i}\,\ell_{i-1}+\sum_{j\in\text{block}}e^{s_j-m_i},\\
+\mathrm{acc}_i&=e^{m_{i-1}-m_i}\,\mathrm{acc}_{i-1}+\sum_{j\in\text{block}}e^{s_j-m_i}\,v_j .
+\end{aligned}
+\label{eq:F-flash}
+\end{equation}
+
+要证：$\mathrm{acc}_i/\ell_i$ 等于“对前 $i$ 块所有位置做精确 softmax 后的加权和”。
+
+归纳。$i=1$ 时 $\ell_1=\sum_j e^{s_j-m_1}$、$\mathrm{acc}_1=\sum_j e^{s_j-m_1}v_j$，
+比值就是 softmax 加权和。设 $i-1$ 成立，即 $\mathrm{acc}_{i-1}=\ell_{i-1}\sum_{j\le i-1}p_jv_j$，其中 $p$ 是相对 $m_{i-1}$ 的未归一化权重。
+第 $i$ 步把旧累加器整体乘以 $e^{m_{i-1}-m_i}$，等于把所有旧权重从“相对 $m_{i-1}$”改写成“相对 $m_i$”：
+$e^{s_j-m_{i-1}}\cdot e^{m_{i-1}-m_i}=e^{s_j-m_i}$。新块同样以 $m_i$ 为基准。于是
+
+\begin{equation}
+\mathrm{acc}_i=\sum_{j\le i}e^{s_j-m_i}v_j,\qquad
+\ell_i=\sum_{j\le i}e^{s_j-m_i},
+\end{equation}
+
+比值仍是精确 softmax。证毕。
+
+\begin{keypoint}
+\kp{“不动数学”的确切含义}式 \eqref{eq:F-flash} 里没有任何近似：没有低秩、没有采样、没有截断。
+它改的只是\emph{求和顺序}与\emph{缩放基准}，结果与朴素实现逐位相等（浮点舍入顺序不同，误差在 1e-6 量级）。
+所以 FlashAttention 是\emph{实现}，不是\emph{模型}——这一点决定了它可以无条件替换，而稀疏注意力不能。
+\end{keypoint}
+
+顺带解释数值稳定：所有指数都减去当前最大值，故 $e^{s_j-m_i}\le1$，不会溢出；
+$\ell$ 始终为正，除法安全。这也是为什么它不需要额外加 $\epsilon$ 之外的保护。
+
+\section*{I.11\quad FlashAttention 的 IO 复杂度}
+
+设 SRAM 容量 $M$（元素数），$Q,K,V\in\R^{T\times d}$。
+分块后，一次外循环处理 $B_r$ 行查询，需要把整个 $K,V$（$2Td$ 个元素）读一遍。
+外循环次数 $T/B_r$，故总 HBM 读取量
+
+\begin{equation}
+\mathrm{IO}\approx\frac{T}{B_r}\cdot 2Td .
+\end{equation}
+
+取 $B_r\approx M/d$（一块查询加上一块 K/V 恰好填满 SRAM），得
+
+\begin{equation}
+\mathrm{IO}=O\!\left(\frac{T^2d^2}{M}\right).
+\end{equation}
+
+对照朴素实现：$T\times T$ 的分数矩阵要写回 HBM 再读回，单层流量 $O(T^2)$，且常数很大（$b$ 字节每元素）。
+$T=8192$、$d=128$、$M=10^5$ 元素时，分块版每层读取约 $1.1\times10^{7}$ 个元素；
+朴素版光是把 $T^2=6.7\times10^{7}$ 个分数的矩阵写回再读回，就是 $1.3\times10^{8}$ 个元素的流量——
+量级接近，但朴素版还多了一次 softmax 的往返。这就是实测 2--4 倍差距的来源：
+\textbf{渐进复杂度没变（仍是 $O(T^2d)$ 计算），变的是常数与峰值显存。}
+
+\section*{I.12\quad RoPE 的内积只依赖相对距离}
+
+取一对二维分量，位置 $m$ 的旋转矩阵 $R_m=\begin{pmatrix}\cos m\theta&-\sin m\theta\\ \sin m\theta&\cos m\theta\end{pmatrix}$。
+旋转矩阵正交，$R_m^{\top}=R_{-m}$，且同轴旋转可交换：$R_mR_n=R_{m+n}$。
+
+对 $q,k\in\R^{2}$，位置 $m,n$ 上做旋转后求内积：
+
+\begin{equation}
+\langle R_mq,\ R_nk\rangle
+=q^{\top}R_m^{\top}R_nk
+=q^{\top}R_{n-m}k .
+\end{equation}
+
+\textbf{只剩 $n-m$。}展开到分量：
+
+\begin{equation}
+=q_1k_1\cos\big((n-m)\theta\big)+q_1k_2\sin\big((n-m)\theta\big)
+-q_2k_1\sin\big((n-m)\theta\big)+q_2k_2\cos\big((n-m)\theta\big).
+\end{equation}
+
+多维情形是各二维块的直和，结论不变：内积是相对位移的函数，且 $\|R_mq\|=\|q\|$（不改变范数，
+故不影响 I.1 的方差论证）。
+
+\begin{warnbox}
+\kp{它没有解决的问题}相对性只在\emph{内积}里成立，注意力分数仍然随绝对位置变化——
+因为 $q,k$ 本身是从含位置的表示里算出来的。长度外推失败的原因也不在这里：
+训练时见过的 $|n-m|$ 最大是 $T_{\text{train}}$，超过之后 $\cos((n-m)\theta_i)$ 进入训练分布外的相位，
+分数分布整体偏移。YaRN 的分段缩放（5.7 节）改的是 $\theta_i$ 的取值，不是这条性质。
+\end{warnbox}
+
+\section*{I.13\quad 交叉熵的梯度，与标签平滑改了什么}
+
+设 $p=\softmax(z)$，目标 $y$ 是 one-hot，$L=-\sum_i y_i\ln p_i$。两步链式：
+
+\begin{equation}
+\frac{\partial L}{\partial p_i}=-\frac{y_i}{p_i},\qquad
+\frac{\partial p_i}{\partial z_j}=p_i(\delta_{ij}-p_j).
+\end{equation}
+
+相乘并对 $i$ 求和：
+
+\begin{equation}
+\frac{\partial L}{\partial z_j}
+=-\sum_i\frac{y_i}{p_i}p_i(\delta_{ij}-p_j)
+=-y_j+p_j\sum_i y_i
+=p_j-y_j .
+\label{eq:F-ce-grad}
+\end{equation}
+
+用到了 $\sum_i y_i=1$。这个结果干净得不像话，原因是 $\ln$ 与 $\exp$ 互为逆运算。
+数值上它的范围固定在 $(-1,1)$，\textbf{与 logits 尺度无关}——这是交叉熵比 MSE 更适合分类的根本原因：
+MSE 穿 softmax 会得到 $(p-y)\,p(1-p)$，饱和时 $p(1-p)\to0$，梯度二次消失。
+
+标签平滑把目标改成 $y'=(1-\epsilon)y+\epsilon/K$（$K$ 为类别数），梯度变成
+
+\begin{equation}
+\frac{\partial L}{\partial z}=p-y'=(1-\epsilon)(p-y)+\epsilon\left(p-\frac{1}{K}\mathbf{1}\right).
+\end{equation}
+
+第二项是“把概率往均匀分布拉”的力，大小正比于 $p$ 与均匀分布的偏离。
+它抑制的是\emph{过度自信}，不是\emph{错误}：当 $p$ 已经接近 $y$ 时，第一项趋于 0，第二项仍在把 $p$ 往下压，
+于是最优解不再是 one-hot，而是 $p^\star=(1-\epsilon)y+\epsilon/K$。
+
+\begin{keypoint}
+\kp{与温度的区别}标签平滑改\emph{目标}，温度缩放改\emph{输入尺度}（$z/\tau$）。
+前者让模型学会“留一点余量”，后者只是把同一组排序压平。校准（calibration）问题通常用后者诊断、
+用前者缓解，两者不能互相替代。
+\end{keypoint}
+
+\section*{I.14\quad RMSNorm 与 LayerNorm 差在哪}
+
+记 $\mu=\frac1d\sum x_i$、$\sigma^2=\frac1d\sum(x_i-\mu)^2$、$\mathrm{rms}^2=\frac1d\sum x_i^2$。恒有
+
+\begin{equation}
+\mathrm{rms}^2=\sigma^2+\mu^2 .
+\end{equation}
+
+两者的输出（取 $\gamma=1$、忽略 $\epsilon$）：
+
+\begin{equation}
+\LN(x)=\frac{x-\mu}{\sigma},\qquad
+\RMSNorm(x)=\frac{x}{\mathrm{rms}} .
+\end{equation}
+
+把第一式代入第二式：
+
+\begin{equation}
+\RMSNorm(x)=\frac{\sigma}{\mathrm{rms}}\,\LN(x)+\frac{\mu}{\mathrm{rms}}\mathbf{1},
+\qquad \frac{\sigma}{\mathrm{rms}}=\frac{1}{\sqrt{1+\mu^2/\sigma^2}}\le1 .
+\end{equation}
+
+所以 \textbf{RMSNorm 等于“LayerNorm 按一个小于 1 的增益缩放，再加一个常数平移”}。
+
+三条可直接用的结论：
+
+\begin{enumerate}
+  \item \textbf{平移不变性}：LN 对 $x\mapsto x+c\mathbf{1}$ 完全不变，RMSNorm 会变（$\mu$ 变了，$\mathrm{rms}$ 也变）。
+        这就是为什么 RMSNorm 通常配无 bias 的线性层——那个常数平移总得有人吸收。
+  \item \textbf{缩放不变性}：两者都对 $x\mapsto cx$ 不变（$\sigma$ 与 $\mathrm{rms}$ 同比缩放）。
+  \item \textbf{增益衰减}：输入均值偏离越大，RMSNorm 相对 LN 的增益越小。
+        在无 bias、激活近零均值的结构里 $\mu\approx0$，两者数值几乎一致，这才允许互换。
+\end{enumerate}
+
+计算上 RMSNorm 省掉一次求均值与一次减法，且不需要 $\sigma$ 的 batched reduction 结构，
+更容易与前后的矩阵乘融合成一个 kernel。省的是访存与同步，不是 FLOPs——
+在带宽受限的 decode 阶段（I.9），这一项收益是实打实的。
+
+\section*{I.15\quad 状态空间的零阶保持离散化}
+
+连续系统 $\dot x(t)=Ax(t)+Bu(t)$。在一个步长 $\Delta$ 内假定 $u$ 恒定（零阶保持），
+则解为
+
+\begin{equation}
+x(t+\Delta)=e^{\Delta A}x(t)+\int_0^{\Delta}e^{(\Delta-s)A}B\,u\;\mathrm{d}s .
+\end{equation}
+
+右端第二项里 $u$ 是常数，可提出：
+
+\begin{equation}
+\int_0^{\Delta}e^{(\Delta-s)A}\,\mathrm{d}s=\left(I-e^{\Delta A}\right)A^{-1}
+= \Delta\left(I+\tfrac{\Delta A}{2!}+\cdots\right).
+\end{equation}
+
+于是离散参数
+
+\begin{equation}
+\bar A=e^{\Delta A},\qquad
+\bar B=\left(e^{\Delta A}-I\right)A^{-1}B .
+\label{eq:F-zoh}
+\end{equation}
+
+对对角（每通道独立）情形，逐元素化简：
+
+\begin{equation}
+\bar a_i=e^{\Delta a_i},\qquad
+\bar b_i=\frac{e^{\Delta a_i}-1}{a_i}\,b_i\;\approx\;\Delta b_i\quad(\Delta a_i\ll1).
+\end{equation}
+
+两条直觉：$\Delta$ 越大，$\bar a$ 越接近 1（衰减越慢、记忆越长）；$\Delta$ 越小，系统越接近恒等映射，
+输入几乎原样写进状态。\textbf{$\Delta$ 就是“记忆长度”的旋钮}，这是 Mamba 让 $\Delta$ 依赖输入的原因：
+不同 token 该记多久，本来就该由内容决定。
+
+\begin{keypoint}
+\kp{为什么选择性破坏了卷积}若 $A,B,C,\Delta$ 都是常数，递推可展开成卷积，
+用 FFT 一次算完（训练可并行）。一旦 $\Delta,B,C$ 依赖输入，系统变成时变，
+核随位置改变，卷积形式不再成立——只能退回 scan。
+Mamba 的硬件感知 scan 与分块并行（5.5 节）是在补这个代价。
+\end{keypoint}
+
+\section*{收束：十五条推导的共同形状}
+
+把这十五件事排在一起，会发现它们几乎都在做同一件事：\textbf{把一个“看起来是设计选择”的量，还原成一个可计算的比值}。
+
+\begin{itemize}
+  \item I.1 把“除以 $\sqrt{d_k}$”还原成“让方差与维度解耦”；
+  \item I.6/I.7 把“学习率怎么设”还原成“相对更新幅度”；
+  \item I.9 把“decode 慢”还原成“算术强度 1 FLOP/字节”；
+  \item I.11 把“FlashAttention 快”还原成“IO 常数”；
+  \item I.14 把“能不能换归一化”还原成“均值偏移的增益衰减”。
+\end{itemize}
+
+这份文档反复说的一句话在这里得到第二次确认：\textbf{架构演化史里绝大多数“新结构”，本质是某个比值被重新分配}。
+记住比值，比记住结构有用——结构会过时，比值不会。
+
+\chapter{推导补遗 II：十二处再往下挖}
+\markboth{附录 J\quad 推导补遗 II：十二处再往下挖}{附录 J\quad 推导补遗 II：十二处再往下挖}
+
+附录 I 补的是“正文跳过的一步”。这个附录补的是“再往下挖一层”：那些结论已经被引用，
+但背后的机制还没说透的地方。编号继续，用法相同——按需查，不必顺序读。
+
+\section*{J.1\quad 单层注意力只能做凸组合}
+
+设 $A=\softmax(QK^{\top}/\dk)$ 为行随机矩阵，$O=AV$。$O$ 的第 $t$ 行是
+
+\begin{equation}
+o_t=\sum_{j=1}^{T}a_{tj}\,v_j,\qquad a_{tj}\ge0,\ \sum_j a_{tj}=1 .
+\end{equation}
+
+这是 $V$ 各行向量的\textbf{凸组合}。三条直接推论：
+
+\begin{enumerate}
+  \item $\operatorname{rank}(O)\le\operatorname{rank}(V)\le\min(T,d_{\text{head}})$——
+        注意力不增加秩；
+  \item $o_t$ 永远落在 $V$ 行张成的子空间里，\textbf{不会产生新方向}；
+  \item 若所有行的 $a_t$ 相同，则 $O$ 的所有行相同，秩为 1（rank collapse）。
+\end{enumerate}
+
+\begin{keypoint}
+\kp{这解释了 FFN 为什么不可省}注意力只做“重新加权已有信息”，它把表示约束在 $V$ 的凸包里。
+要引入训练数据里的新模式，必须靠 FFN 的非线性映射与残差的加法。
+这也是为什么“纯注意力堆叠”会退化：\textbf{没有 FFN 的层，秩只降不升}。
+\end{keypoint}
+
+顺带解释多头：单头的输出秩最多 $d_{\text{head}}$，$h$ 个头拼起来最多 $h\,d_{\text{head}}=d$。
+头数不是越多越好——当 $d_{\text{head}}<8$ 时，每个头的表达容量已经很小，增益被抵消。
+
+\section*{J.2\quad Pre-LN 与 Post-LN 的梯度尺度}
+
+两种排列：
+
+\begin{equation}
+\text{Post-LN:}\quad h_{l+1}=\LN\big(h_l+F(h_l)\big),\qquad
+\text{Pre-LN:}\quad h_{l+1}=h_l+F\big(\LN(h_l)\big).
+\end{equation}
+
+\textbf{Pre-LN 的梯度通路是恒等的。}对 $h_L$ 求 $h_l$ 的偏导：
+
+\begin{equation}
+\frac{\partial h_L}{\partial h_l}=\prod_{k=l}^{L-1}\left(I+\frac{\partial F_k}{\partial h_k}\right).
+\end{equation}
+
+这个乘积在初始化时接近 $I$ 加上小量，\textbf{谱半径不会随深度指数衰减}。
+
+\textbf{Post-LN 每层都要穿过一次归一化的雅可比。}用附录 I.4 的结果，
+$\partial\LN/\partial h$ 的最大奇异值约为 $1/\sigma_l$，而残差流 $h_l$ 的方差随层数线性增长
+（见 J.3），即 $\sigma_l\propto\sqrt{l}$。于是
+
+\begin{equation}
+\left\|\frac{\partial h_L}{\partial h_l}\right\|\ \sim\ \prod_{k=l}^{L-1}\frac{c}{\sqrt{k}}\ \sim\ \frac{c^{\,L-l}}{\sqrt{(L-1)!/\,(l-1)!}} .
+\end{equation}
+
+对固定的 $l$、增长的 $L$，这个量按 $L^{-(L-l)/2}$ 量级下降——\textbf{层数越深，靠前的层收到的梯度越小}。
+这不是严格定理（用了“雅可比谱半径 $\approx1/\sigma$”这个近似），但它准确解释了 2019 年之前
+“超过 12 层就训不动”的经验，以及 warmup 为什么能救：warmup 把早期更新压小，
+让各层方差先长起来，再放开学习率。
+
+\section*{J.3\quad 残差的 $1/\sqrt{N}$ 缩放}
+
+设残差流 $x_0$ 的各分量方差为 $\sigma^2$，每个子层输出 $F_l$ 的方差为 $v$、且与 $x$ 独立。
+$L$ 层之后
+
+\begin{equation}
+\Var(x_L)=\sigma^2+L\,v .
+\end{equation}
+
+若希望输出方差与深度无关，令 $v=\sigma^2/L$，即把子层输出缩放 $1/\sqrt{L}$。
+GPT-2 用的是 $1/\sqrt{2N}$（$N$ 为层数而非子层数），因为每层有两个残差分支（注意力与 FFN）：
+
+\begin{equation}
+\Var(x_L)=\sigma^2+2N\cdot\frac{\sigma^2}{2N}=\sigma^2\ \text{（恒定）}.
+\end{equation}
+
+\begin{warnbox}
+\kp{它防的是什么}防的不是梯度消失，而是\textbf{残差流范数随深度膨胀}。
+范数一大，LayerNorm 的输入偏离单位尺度，$\epsilon$ 的相对作用变小，数值与优化都会变脆。
+2020 年之后的大型模型几乎都用了某种形式的深度缩放，只是写法不同。
+\end{warnbox}
+
+\section*{J.4\quad 容量因子与丢 token 的概率}
+
+设专家数 $E$、token 数 $T$，路由近似均匀，则每个专家分到的 token 数
+
+\begin{equation}
+X\sim\mathrm{Binomial}\left(T,\frac1E\right),\qquad
+\E[X]=\frac{T}{E},\quad \Var(X)=\frac{T}{E}\left(1-\frac1E\right).
+\end{equation}
+
+容量 $C=\lceil c\,T/E\rceil$，超过 $C$ 的 token 被丢弃。用正态近似，丢 token 的期望
+
+\begin{equation}
+\E\big[(X-C)^+\big]\approx\sigma\big[\varphi(z)-z\,(1-\Phi(z))\big],
+\qquad z=\frac{C-\E[X]}{\sigma},
+\end{equation}
+
+其中 $\varphi,\Phi$ 是标准正态的密度与分布函数。
+
+代入 $T=8192$、$E=64$：$\E[X]=128$、$\sigma=\sqrt{8192\cdot\frac{1}{64}\cdot\frac{63}{64}}\approx11.2$。
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{容量因子与丢 token 比例（$T=8192$，$E=64$，正态近似）}
+\label{tab:g-cap}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+容量因子 & $C$ & $z$ & 期望丢弃比例 \\
+\midrule
+1.00 & 128 & 0.00 & 约 3.5\% \\
+1.10 & 141 & 1.16 & 约 0.7\% \\
+1.25 & 160 & 2.86 & 小于 0.05\% \\
+2.00 & 256 & 11.4 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{$c=1$ 时就已经丢 3.5\% 的 token}——这是 Switch Transformer 论文里“容量因子要调到 1.25”的算术原因。
+丢 token 的代价不是这 3.5\% 的计算，而是梯度里少了一批样本，长尾能力会悄悄退化。
+
+\section*{J.5\quad MLA 的低秩压缩误差}
+
+把每层的 $K,V$ 拼成矩阵 $M\in\R^{T\times 2d}$。MLA 不存 $M$，而存低秩潜变量
+
+\begin{equation}
+c_t=M_t\,W,\qquad W\in\R^{2d\times d_c},\ d_c\ll 2d,
+\end{equation}
+
+恢复时用 $W^{\top}$。由 Eckart--Young 定理，在所有秩 $d_c$ 的近似里，取前 $d_c$ 个主方向
+（SVD 的前 $d_c$ 个奇异向量）使 Frobenius 误差最小，且最小误差是
+
+\begin{equation}
+\|M-MWW^{\top}\|_F^2=\sum_{i>d_c}\sigma_i^2 .
+\end{equation}
+
+这个误差如何传到注意力分数：设 $k$ 的重建误差为 $\Delta k$，则
+
+\begin{equation}
+|q^{\top}(k+\Delta k)-q^{\top}k|\le\|q\|\,\|\Delta k\|\le\|q\|\sqrt{\sum_{i>d_c}\sigma_i^2}.
+\end{equation}
+
+\textbf{误差上界由谱的尾部决定，而不是由压缩比决定。}这就是 MLA 敢把 $2d$ 压到 $d/4$ 左右的原因：
+KV 矩阵的谱衰减很快（相邻 token 的 key 高度相关），尾部能量小。
+反过来，如果任务需要精确记住罕见 token（检索、代码变量名），尾部能量大，压缩就会掉点。
+
+\section*{J.6\quad 局部窗口的感受野}
+
+窗口宽 $w$（含自身）的单层注意力，每个 token 能看见左右各 $(w-1)/2$ 个位置。
+$L$ 层堆叠后，感受野像卷积一样线性扩张：
+
+\begin{equation}
+\text{单侧覆盖距离}\approx\frac{L(w-1)}{2},\qquad
+\text{覆盖全长 }T\text{ 需要 }L\approx\frac{2T}{w}.
+\end{equation}
+
+$w=1024$、$T=32768$ 时需要 $L\approx64$ 层——远超实际深度。
+这就是 Longformer 必须加 \textbf{global token} 的原因：全局 token 让任意两点在 2 层内相遇
+（局部 → 全局 → 局部），把直径从 $O(T/w)$ 降到 $O(1)$。
+
+\begin{keypoint}
+\kp{稀疏注意力的两条路}要么加少数全局节点（Longformer、BigBird），
+要么让“连谁”由内容决定（NSA、DSA）。前者便宜但全局节点成为信息瓶颈，
+后者贵但不受模式限制。这条分叉在 2025 年之后基本倒向后者。
+\end{keypoint}
+
+\section*{J.7\quad 线性注意力的分块并行形式}
+
+递推写法 $S_t=S_{t-1}+k_tv_t^{\top}$、$o_t=q_t^{\top}S_t$ 无法并行。按块（长度 $B$）展开：
+记块 $i$ 的 $Q_i,K_i,V_i$，块间状态 $S_i$ 为“截至第 $i$ 块”的累积
+
+\begin{equation}
+S_i=S_{i-1}+K_i^{\top}V_i .
+\end{equation}
+
+块内输出拆成两部分：
+
+\begin{equation}
+O_i=\underbrace{Q_iS_{i-1}}_{\text{跨块}}+
+\underbrace{\big(Q_iK_i^{\top}\odot M\big)V_i}_{\text{块内，}M\text{ 为因果掩码}} .
+\end{equation}
+
+第一部分是 $B\times d_c$ 的矩阵乘（把历史状态一次读完），第二部分是块内 $B\times B$ 的精确注意力。
+两者都可以用矩阵乘实现，于是训练时可以\textbf{块间串行、块内并行}。
+
+代价：块大小 $B$ 越大，块内二次项 $B^2$ 越贵；$B$ 越小，状态更新的串行次数越多。
+实际取值（如 64--256）就是这个权衡的结果。
+
+\section*{J.8\quad 状态空间的卷积核}
+
+递推 $x_t=\bar Ax_{t-1}+\bar Bu_t$ 展开：
+
+\begin{equation}
+x_t=\sum_{i=0}^{t}\bar A^{\,t-i}\bar B\,u_i,\qquad y_t=Cx_t=\sum_{i=0}^{t}\big(C\bar A^{\,i}\bar B\big)u_{t-i} .
+\end{equation}
+
+于是 $y=k*u$，核
+
+\begin{equation}
+k_i=C\bar A^{\,i}\bar B,\qquad i=0,1,2,\dots
+\end{equation}
+
+\begin{keypoint}
+\kp{这条式子决定了 Mamba 的取舍}若 $A,B,C$ 与输入无关，核固定，可用 FFT 一次算完整条序列（训练极快）；
+一旦它们随输入变化（选择性），核逐位置不同，卷积形式失效，只能 scan。
+Mamba 的全部工程努力（硬件感知 scan、分块）都是在补这个代价。
+\end{keypoint}
+
+\section*{J.9\quad DPO 的损失与梯度}
+
+Bradley--Terry 模型：给定奖励 $r$，偏好概率
+
+\begin{equation}
+p(y_w\succ y_l)=\sigma\big(r_w-r_l\big).
+\end{equation}
+
+DPO 用策略与参考策略的对数比当隐式奖励：
+
+\begin{equation}
+r(x,y)=\beta\log\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)} .
+\end{equation}
+
+代入负对数似然，得到
+
+\begin{equation}
+\mathcal{L}_{\mathrm{DPO}}=-\log\sigma\Big(\beta\big[\log\tfrac{\pi_w}{\pi_{\text{ref},w}}-\log\tfrac{\pi_l}{\pi_{\text{ref},l}}\big]\Big).
+\end{equation}
+
+求梯度（$\pi_{\text{ref}}$ 与 $\theta$ 无关，求导时是常数）：
+
+\begin{equation}
+\nabla_\theta\mathcal{L}
+=-\sigma\big(r_l-r_w\big)\cdot\beta\Big(\nabla\log\pi_w-\nabla\log\pi_l\Big).
+\end{equation}
+
+\textbf{读法}：权重 $\sigma(r_l-r_w)$ 是“当前偏好错得有多离谱”——已经分对的样本梯度接近 0，
+分错的样本梯度大。这就是 DPO 不需要显式奖励模型的全部原因：奖励被吸收进了对数比里。
+
+\section*{J.10\quad 蒸馏里的 $T^2$ 因子}
+
+温度 $T$ 下 $p_T=\softmax(z_s/T)$、$q_T=\softmax(z_t/T)$，损失 $\mathcal{L}=T^2\,\mathrm{KL}(p_T\|q_T)$。
+对学生的 logits 求导，先算不带 $T^2$ 的部分：
+
+\begin{equation}
+\frac{\partial\,\mathrm{KL}}{\partial z_s}=\frac1T\big(q_T-p_T\big).
+\end{equation}
+
+乘以 $T^2$：
+
+\begin{equation}
+\frac{\partial\mathcal{L}}{\partial z_s}=T\big(q_T-p_T\big).
+\end{equation}
+
+\begin{keypoint}
+\kp{为什么必须有这个 $T^2$}温度升高会让 $q_T-p_T$ 缩小 $1/T$（分布变平，差变小）。
+若损失不乘 $T^2$，软目标的梯度会随 $T$ 一起变小，蒸馏就变成“学不动”。
+乘 $T^2$ 后梯度回到 $T(q_T-p_T)$ 的量级，与 $T=1$ 时可比——\textbf{温度只改变信息量，不改变学习率}。
+\end{keypoint}
+
+\section*{J.11\quad int8 量化的误差界}
+
+对称、逐张量（per-tensor）量化：
+
+\begin{equation}
+s=\frac{\max|x|}{127},\qquad \hat x=\mathrm{round}\!\left(\frac{x}{s}\right)s,
+\end{equation}
+
+于是逐元素误差
+
+\begin{equation}
+|\hat x-x|\le\frac{s}{2}=\frac{\max|x|}{254}.
+\end{equation}
+
+\textbf{误差由整张量的最大值决定}，与小值无关：若某通道的最大值只有全局最大值的 $1/10$，
+该通道的有效位数就少了约 3.3 位（$\log_2 10$）。
+
+逐通道（per-channel）把 $s_c=\max|x_c|/127$ 分开算，误差界变成 $\max_c|x_c|/254$，
+把“共用一把尺子”的损失补回来。这就是权重量化几乎总用 per-channel、而激活用 per-tensor 的原因：
+激活的分布随 token 变化，统计难做；权重的分布是固定的。
+
+\section*{J.12\quad 注意力的熵与秩坍塌}
+
+一行的注意力熵 $H(a_t)=-\sum_j a_{tj}\log a_{tj}\le\log T$。熵低表示“看得少而准”，
+熵高表示“平均看待”。两种极端都有问题：熵过低退化成硬检索（梯度稀疏），
+熵过高退化成平均池化（信息被抹平）。
+
+更结构性的一条：若各行的注意力分布趋于同一个 $\bar a$，则
+
+\begin{equation}
+O\to\mathbf{1}\,\bar a^{\top}V,
+\end{equation}
+
+这是秩 1 矩阵——\textbf{所有 token 的表示被拉平}（rank collapse）。深层 Transformer 里确实观察到
+注意力行间余弦相似度随层数上升（尤其在无残差或弱残差的结构里）。
+
+三条缓解手段，各自对应一个机制：
+
+\begin{enumerate}
+  \item \textbf{残差}：$x+O$ 保留原始方向，秩不会只由 $O$ 决定；
+  \item \textbf{多头}：不同头学到不同的 $\bar a$，拼接后秩上限是 $h$；
+  \item \textbf{FFN}：非线性重新扩张秩（J.1 的推论）。
+\end{enumerate}
+
+\begin{keypoint}
+\kp{把附录 I 与 J 连起来读}F 讲“一步怎么算”，G 讲“这一步为什么只能这样”。
+两条线合起来的结论是同一句：\textbf{Transformer 的表达能力不是无限的，它被三件事同时卡住}——
+注意力的凸组合性、归一化的尺度、以及深度的梯度传播。
+所有成功的架构改动，都是在给这三处松绑，而不是换一个更花哨的算子。
+\end{keypoint}
+
+\clearpage
+\section*{J.13\quad 收束：三处约束与各自的松绑代价}
+
+把附录 J 的十二条并成一张表。左列是约束，中列是松绑手段，右列是代价——
+这张表可以直接当作读新论文时的检查单：\textbf{一篇论文若声称改了架构，先看它松的是哪一处、
+付的是什么代价}。
+
+\begin{center}
+\small
+{\bfseries 表 J.2\quad 三处结构性约束、松绑手段与代价}\par\vspace{4pt}
+\begin{tabular}{@{}p{3.95cm}p{4.15cm}p{6.1cm}@{}}
+\toprule
+\theadrow
+约束 & 松绑手段 & 代价 \\
+\midrule
+注意力是凸组合，不产生新方向 & FFN、残差、多头 &
+参数与显存；FFN 占参数的三分之二 \\
+\addlinespace[3pt]
+归一化把尺度钉死，深了梯度传不动 & Pre-LN、深度缩放、更好的初始化 &
+范数随深度增长，须逐层重新校准 \\
+\addlinespace[3pt]
+二次复杂度把序列长度钉死在几千 & 稀疏、线性、状态空间、压缩 KV &
+稀疏牺牲精确回忆，scan 牺牲并行，低秩牺牲罕见 token \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+三条约束不是并列的：第二条是训练问题，第一、三条是表达问题。
+训练问题可以在不改模型的情况下用配方解决（warmup、缩放、初始化），
+表达问题只能改结构——所以 2017 年之后\textbf{结构上的真改动，几乎都落在第一条与第三条上}，
+第二条更多是“怎么把它训起来”。
+
+\begin{keypoint}
+\kp{全书的落点}从 Bahdanau 的加性注意力到 2026 年的混合架构，被改的从来不是“注意力”这个操作本身，
+而是\textbf{它和谁搭档、在什么尺度上算、以及谁来承担长程记忆}。
+理解这三条约束，就能把二十多篇论文读成同一件事的二十多种设法。
+\end{keypoint}
+
+\vspace{12pt}
+\section*{后记}
+
+写这份手册时定了三条规矩，列在这里，方便你判断哪些话能信到什么程度。
+
+\begin{enumerate}
+  \item \textbf{数字要给口径。}倍率、显存、FLOPs 都写明在什么配置下算的（多数按 A100 80\,GB、bf16 估算）；
+        引用论文原值时，标明是论文自报还是复算。
+  \item \textbf{推导要能对数。}附录 I、F 里能抽查的式子都抽过一遍：注意力饱和的判据来自 $400$ 次采样实测，
+        不是拍的阈值；KV cache 第一版 $69$\,GB 漏乘了层数，重算后是 $86$\,GB。
+  \item \textbf{失败写得比成功细。}第十一章每个案例都按“动机、做法、结果、留下了什么”四段写，篇幅不短于成功案例。
+        成功靠数字说服，失败靠“为什么必然失败”说服——后者更难伪造。
+\end{enumerate}

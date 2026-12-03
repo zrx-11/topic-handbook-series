@@ -1,0 +1,100 @@
+\chapter{评测：怎么判断一个系统真的强}
+\markboth{第 12 章\quad 评测：怎么判断一个系统真的强}{第 12 章\quad 评测：怎么判断一个系统真的强}
+
+前十一章讲“AI 怎么变”，这一章讲“怎么验收”。四种手段各有盲区，
+合起来才能给出一个诚实的判断。
+
+\section{基准的演化}
+
+\begin{longtable}{@{}p{3.4cm}p{2.6cm}p{9.2cm}@{}}
+\caption{主要基准与饱和周期}\label{tab:benchA}\\
+\toprule
+\theadrow
+\textbf{基准} & \textbf{起点} & \textbf{状态}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{基准} & \textbf{起点} & \textbf{状态}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+ImageNet & 2009 & top-5 错误率从 26\% 降到 2\% 以下，已饱和 \\
+GLUE/SuperGLUE & 2018 & 已饱和，接近人类上限 \\
+MMLU & 2020 & 57 科、约 1.6 万题；前沿模型 85--90\%，接近饱和 \\
+GSM8K & 2021 & 小学数学应用题；已饱和 \\
+HumanEval & 2021 & 代码；前沿模型 90\% 上下 \\
+MATH & 2021 & 竞赛数学；前沿 90\% 上下 \\
+HLE & 2025 & 专家级跨学科；前沿模型个位数到二十几 \\
+FrontierMath & 2024 & 研究级数学；前沿模型个位数 \\
+\bottomrule
+\end{longtable}
+
+\textbf{规律}：基准的生命周期约 3--5 年，从“难”到“饱和”到“被污染”。
+
+\section{污染与刷榜}
+
+三种污染：
+\begin{enumerate}
+  \item \textbf{直接重叠}：测试题在训练集里；
+  \item \textbf{近似重叠}：改写、翻译、同源；
+  \item \textbf{调参污染}：用测试集选模型（“在测试集上早停”）。
+\end{enumerate}
+
+检测：$n$-gram、嵌入相似、成员推断。\textbf{三种都有盲区}，
+最可靠的是“出新题”——这也是 HLE、FrontierMath 的做法。
+
+\section{能力与对齐要分开}
+
+\begin{itemize}
+  \item \textbf{能力}：MMLU、MATH、HumanEval、SWE-bench；
+  \item \textbf{对齐}：TruthfulQA（真实性）、毒性测试、越狱鲁棒性；
+  \item \textbf{代理}：真实任务完成率、工具调用正确率、长程一致性。
+\end{itemize}
+
+\textbf{一个模型可以“很能干但不可靠”}。把两者混成一个分数，是最常见的错误。
+
+\section{未解问题（2026 年状态）}
+
+\begin{enumerate}
+  \item \textbf{常识与物理}：知道“杯子掉地上会碎”，不一定推得出“碎片往哪飞”；
+  \item \textbf{长程规划}：十步以上任务，错误累积；
+  \item \textbf{样本效率}：人看几张就会，模型要几千张；
+  \item \textbf{可解释}：注意力图不等于原因；
+  \item \textbf{安全}：越狱、数据投毒、代理误操作；
+  \item \textbf{AGI 定义}：没有公认标准，导致“是否到了”永远吵不清。
+\end{enumerate}
+
+\section{算例：MMLU 的分数与含义}
+
+MMLU 约 1.6 万题、57 科。若某模型 86\%，人类专家平均 89.8\%（论文报告）。
+差距 3.8 个百分点，看似小，但\textbf{分布不同}：模型在“记忆型”科目强、
+在“推理型”科目弱。\textbf{平均分掩盖了结构}。
+
+\section{深入：四种手段的组合}
+
+\begin{enumerate}
+  \item \textbf{基准}：给可比数字，但会饱和、会污染；
+  \item \textbf{人类盲评}：给真实偏好，但成本高、有偏；
+  \item \textbf{真实任务}：给部署信号，但难复现；
+  \item \textbf{对抗测试}：给边界，但不给平均能力。
+\end{enumerate}
+
+\textbf{缺一项，判断就要降级}。这是 2020 年代后评测的基本纪律。
+
+\begin{keypoint}
+\kp{格局判断}评测正从“刷分”转向“任务 + 对抗 + 人类”三合一。
+截至 2026 年，还没有一个基准能同时给出“能力、可靠性、安全性”三张成绩单。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、MMLU 的构成}。2020 年论文，57 科、约 1.6 万题，
+覆盖 STEM、人文、社科。\textbf{“通识”第一次被量化}。
+
+\noindent\textbf{二、HLE 的定位}。2025 年“Humanity's Last Exam”，专家出题、答案保密，
+前沿模型得分个位数到二十几。\textbf{它的名字是营销，方法是防污染}。
+
+\noindent\textbf{三、FrontierMath}。2024 年 11 月，研究级题目、答案保密、
+由数学家出题。\textbf{它测“研究级解题”，样本少、风格偏，是已知局限}。
+

@@ -1,0 +1,16 @@
+{
+  "slug": "pre-cnn",
+  "title": "卷积神经网络",
+  "subtitle": "从手工特征到卷积核，再到注意力接管",
+  "category": "前史六卷",
+  "group": "pre",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 91,
+    "bookmarks": 168,
+    "cjk_chars": 23267
+  },
+  "src_hash": "24454d9c8b9a1175668477bf474679a1824e13b2fdbb828467fce71486c11314"
+}

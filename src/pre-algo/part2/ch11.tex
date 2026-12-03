@@ -1,0 +1,85 @@
+\chapter{2022--2026：自动发现与新的邻居}
+\markboth{第 11 章\quad 2022--2026：自动发现与新的邻居}{第 11 章\quad 2022--2026：自动发现与新的邻居}
+
+这五年最受关注的变化不是“又一个人工算法”，是\textbf{算法自己被搜出来}：
+AlphaTensor、AlphaDev、FunSearch 把“设计算法”变成搜索问题。
+同时，量子与 GPU 两种新硬件把代价模型再次改写。
+
+\section{AlphaTensor：搜矩阵乘法}
+
+2022 年，DeepMind 把矩阵乘法写成张量分解，用强化学习搜“怎么用更少的乘法”：
+
+\begin{itemize}
+  \item $4\times4$ 矩阵在模算术下 47 次乘法（Strassen 是 49）；
+  \item 搜出的方案对人类可读性差，但在特定规模上确实更少。
+\end{itemize}
+
+它没有推翻 Strassen 的渐进指数，只在\textbf{具体规模与具体域}上改进。
+\textbf{读法}：这是“搜索补人类直觉的缝”，不是“机器取代算法理论”。
+
+\section{AlphaDev：指令级的排序}
+
+2023 年，AlphaDev 把排序写成汇编级程序搜索，找到 3、4、5 元素的最短序列，
+并替换进 LLVM 的排序库。收益是短序列排序的常数，不是渐进。
+
+同一年的 FunSearch 用“程序 + 评估器”搜出 cap set 的新构造与装箱启发式。
+三者共同的方法论：\textbf{把目标写成可评估的分数，让搜索去试人类没想到的组合}。
+
+\section{量子：换一个代价模型}
+
+Shor（1994）把整数分解做到多项式时间（量子），Grover（1996）把无序搜索做到 $O(\sqrt n)$。
+量子算法的代价口径不同：数\textbf{量子门}与\textbf{相干时间}，不数比较。
+
+到 2026 年，量子优势仍集中在特定问题上；通用加速没有出现。
+把它写进书里，是为了说明“模型一变，下界与最优都重写”，不是为了预言。
+
+\section{GPU 与端侧}
+
+GPU 把“并行”从 CPU 的几十核推到几千核：排序走基数排序 + 分块，
+图遍历走前沿推进，卷积走 im2col/隐式 GEMM。
+代价口径变成“带宽 + 占用率”，不是“比较次数”。
+
+\begin{keypoint}
+\kp{2026 年的格局}人工设计的算法仍在渐进层面主导；自动搜索在\textbf{常数与具体规模}上补缝；
+量子与 GPU 各自改写代价模型。三者不是替代关系，是分层。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：47 与 49 差多少}
+
+$4\times4$ 矩阵乘法：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{两种方案的乘法数}
+\label{tab:alphatensor}
+\begin{tabular}{@{}p{4.2cm}p{3.6cm}p{4.6cm}@{}}
+\toprule
+\theadrow
+方案 & 乘法数 & 相对 \\
+\midrule
+Strassen（两层） & 49 & 1.000 \\
+AlphaTensor（模算术） & 47 & 0.959 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+省 4\%。在 $n=4096$ 的实际矩阵上，这个常数会被递归层级放大，但也会被加法与内存开销吃掉。
+\textbf{它的意义不在 4\%，在“搜索能找到人类没想到的分解”}——这是方法论的变化，不是性能的胜利。
+
+
+\needspace{15\baselineskip}
+\section{深入：GPU 上为什么是基数排序}
+
+比较排序在 GPU 上做不好：分支发散、每线程的比较无法合并。
+基数排序按位分桶，天然并行：
+
+\begin{equation}
+\text{每趟 }O(n)\text{，}b\text{ 位要 }\lceil b/r\rceil\text{ 趟}.
+\end{equation}
+
+32 位键、每趟 8 位：4 趟，每趟一次前缀和（第 8.2 节）+ 一次散射。
+总 $O(4n)$，实测比 GPU 快排快 3--5 倍。\textbf{不是“基数排序更好”，是“它在 SIMT 上更整齐”}——
+代价模型换到 GPU，最优算法也换。
+

@@ -1,0 +1,91 @@
+\chapter{1940--1970：概率公理化与泛函}
+\markboth{第 8 章\quad 1940--1970：概率公理化与泛函}{第 8 章\quad 1940--1970：概率公理化与泛函}
+
+概率从“赌博的算法”变成“测度论的一章”，用了大约两百年；
+从测度论变成“可计算、可应用的学科”，用了三十年。这一章讲这两步。
+
+\section{Kolmogorov 1933}
+
+《概率论基础》给出三条公理（第 5 章已列）。关键创新是\textbf{把事件域写成 $\sigma$-代数}：
+
+\begin{equation}
+\mathcal F\ \text{对可数并、补封闭};\qquad \Pr:\mathcal F\to[0,1]\ \text{可数可加}.
+\end{equation}
+
+为什么必须“可数”：连续分布要在无穷多个点上分配概率，
+有限可加不够用。\textbf{公理化的真正内容，是把“可数”写进定义}。
+
+\section{大数定律与中心极限}
+
+Kolmogorov 用测度论证强大数定律：独立同分布、$\E|X|<\infty$ 时
+
+\begin{equation}
+\frac1n\sum_{i=1}^nX_i\to\E X\quad\text{a.s.}
+\end{equation}
+
+中心极限：独立同分布、方差有限时
+
+\begin{equation}
+\frac{\sum X_i-n\mu}{\sigma\sqrt n}\xrightarrow{d}N(0,1).
+\end{equation}
+
+\textbf{两条定理的“几乎必然”与“依分布”是不同强度}——这是第 5 章四种收敛的实际用途。
+
+\section{泛函分析与 von Neumann}
+
+von Neumann 1932《量子力学的数学基础》把量子态写成 Hilbert 空间向量，
+可观测量写成自伴算子：
+
+\begin{equation}
+A=A^*,\qquad \text{谱测度}\ E_\lambda,\qquad \langle\psi,A\psi\rangle=\int\lambda\,d\langle\psi,E_\lambda\psi\rangle .
+\end{equation}
+
+\textbf{这一步把物理理论写成数学结构}，也把“谱定理”从矩阵推广到无穷维。
+泛函分析自此成为独立学科：Banach 空间、Hilbert 空间、算子代数。
+
+\section{博弈论与计算机}
+
+von Neumann 1928 极小极大定理，1944 与 Morgenstern 合著《博弈论与经济行为》；
+1945 EDVAC 报告给出存储程序结构。
+
+\begin{equation}
+\max_{\sigma}\min_{\tau}u(\sigma,\tau)=\min_{\tau}\max_{\sigma}u(\sigma,\tau)\quad(\text{零和情形}).
+\end{equation}
+
+\textbf{同一个人，三个学科}：算子、博弈、计算机。共同点是“把问题写成结构，再在结构里找不变量”。
+
+\section{算例：中心极限的一个数值核对}
+
+掷 100 枚均匀硬币，$X_i\in\{0,1\}$，$\mu=0.5$，$\sigma^2=0.25$。
+和的标准化：
+
+\begin{equation}
+\frac{S-50}{5}\approx N(0,1),\qquad \Pr[45\le S\le55]\approx\Pr[-1\le Z\le1]\approx0.683 .
+\end{equation}
+
+精确值用二项分布算是 $0.728$。\textbf{误差 4.5 个百分点}：$n=100$ 时正态近似已经可用，
+但不精确。这就是“定理说收敛，工程要问收敛多快”的区别。
+
+\section{深入：公理化的收益}
+
+公理化让概率论能问三个以前问不了的问题：
+
+\begin{enumerate}
+  \item \textbf{收敛的强度}：a.s.、依概率、依分布，各有定理；
+  \item \textbf{条件期望}：$\E[X\mid\mathcal G]$ 是随机变量，不是数；
+  \item \textbf{无穷维对象}：随机过程、布朗运动，需要可数可加。
+\end{enumerate}
+
+没有测度论，这些问题只能靠直觉；有了测度论，它们变成可证明的定理。
+\textbf{代价是“不可测集”}——它存在，但构造不出来（第 5.7 节）。
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Kolmogorov 的书}。1933 年德文版《概率论基础》约 60 页，
+用测度论重写概率。\textbf{六十页，把赌博术变成数学分支}。
+
+\noindent\textbf{二、von Neumann 的书}。1932 年《量子力学的数学基础》给出“态—算子—谱”的框架。
+他把 Hilbert 空间、自伴算子、投影测量写成一套。\textbf{物理理论的数学化，至此有了标准范式}。
+
+\noindent\textbf{三、EDVAC 报告}。1945 年 6 月《关于 EDVAC 的报告草案》给出存储程序结构：
+指令与数据同存、顺序执行。\textbf{今天所有通用计算机仍是这个结构}。
+

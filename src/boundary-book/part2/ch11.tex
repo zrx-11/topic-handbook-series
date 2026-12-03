@@ -1,0 +1,121 @@
+\chapter{2010s 容器与 namespace}
+\markboth{第 11 章\quad 容器与 namespace}{第 11 章\quad 容器与 namespace}
+
+虚拟机在硬件层切边界，容器在共享内核上切软件边界：各容器看到独立的
+文件视图、进程视图与网络视图，但共用同一个内核。2010 年代 Docker 等
+工具把 namespace、cgroup 等机制打包成可复用的单元形态。本章讲容器
+边界切在哪、约束什么、牺牲什么；内核调度与存储实现归《操作系统》卷。
+
+\section{容器：在共享内核上切软件边界}
+
+容器不模拟一套硬件，而是在同一内核上隔离用户空间：
+
+\begin{itemize}
+  \item \textbf{共享内核}：所有容器运行在宿主内核之上；
+  \item \textbf{独立视图}：每个容器看到自己的文件系统、进程与网络标识；
+  \item \textbf{轻量单元}：启停接近进程速度，不带整套客户操作系统。
+\end{itemize}
+
+容器边界是第 9.2 节文件视图隔离的扩展：从只切文件视图，扩到进程、
+网络、主机名等多组视图。边界位置在软件层，不在硬件层。
+
+\section{namespace：命名空间视图的隔离}
+
+Linux namespace 把各类全局资源分成独立视图：
+
+\begin{enumerate}
+  \item \textbf{mount namespace}：文件系统挂载视图；
+  \item \textbf{PID namespace}：进程编号视图，容器内只见自己的进程；
+  \item \textbf{network namespace}：独立网卡、地址与路由表；
+  \item \textbf{user namespace}：用户与权限标识视图；
+  \item \textbf{其他}：主机名、IPC 等视图同样可分命名空间。
+\end{enumerate}
+
+每个 namespace 是一条视图边界：容器内看到的编号与名称被限制在本组内。
+这是第 1.3 节身份标记在计算环境中的落地：对象在不同命名空间里有不同
+标识。
+
+\section{cgroup：资源配额的边界}
+
+视图之外，容器还要约束能用多少资源：
+
+\begin{itemize}
+  \item \textbf{配额对象}：CPU、内存、磁盘 I/O 等；
+  \item \textbf{约束方式}：按组设置用量上限与分配比例；
+  \item \textbf{作用}：防止一个容器占满宿主资源影响其他容器。
+\end{itemize}
+
+cgroup 是第 4.2 节带宽与吞吐在资源层的对应：边界上设容量上限，超限
+排队或受限。namespace 管“看到什么”，cgroup 管“能用多少”，两组机制
+合起来构成容器边界。
+
+\section{容器边界保护了什么、牺牲了什么}
+
+容器方案的成对取舍：
+
+\begin{enumerate}
+  \item \textbf{保护}：视图与资源互相隔离，应用按独立单元部署与搬迁；
+  \item \textbf{牺牲}：共享内核意味着隔离强度低于虚拟机，内核缺陷可跨容器；
+  \item \textbf{成本}：镜像分层、运行时与编排仍有开销，但低于整套虚拟机冗余。
+\end{enumerate}
+
+容器用更轻的边界换更快启停与更少冗余，代价是隔离强度下降。
+\textbf{选容器还是虚拟机，是在隔离强度与运行开销之间选位置}（第 10.4 节），
+不存在一边占优的方案。
+
+\begin{keypoint}
+\kp{一句话}容器在共享内核上切软件边界：namespace 隔离各类命名视图，
+cgroup 约束资源配额；容器轻量、启停快，代价是共享内核带来的隔离强度
+上限，穿透面仍在内核与配置上。
+\end{keypoint}
+
+\section{算例：一组容器的资源配额}
+
+一台宿主上运行四个应用容器，配额安排：
+
+\begin{itemize}
+  \item \textbf{视图隔离}：各容器独立文件系统与网络地址，互不见对方进程；
+  \item \textbf{CPU 配额}：按应用负载分配 CPU 上限，高负载容器不占满整机；
+  \item \textbf{内存上限}：各容器设内存限额，超限按规则受限；
+  \item \textbf{共享部分}：同一内核、宿主文件与部分系统资源；
+  \item \textbf{残余风险}：内核漏洞或配置遗漏可形成跨容器路径。
+\end{itemize}
+
+配额按负载分配，余量留给突发。\textbf{容器边界的松紧体现在配额松紧与
+视图范围上}，与第 8.6 节渗透性调整一致。
+
+\section{深入：容器与虚拟机的边界差别}
+
+两类边界在四个维度上对照：
+
+\begin{enumerate}
+  \item \textbf{边界位置}：虚拟机在硬件层，容器在用户空间软件层；
+  \item \textbf{共享内容}：虚拟机各自带客户系统，容器共享宿主内核；
+  \item \textbf{隔离强度}：虚拟机更强，容器受共享内核限制；
+  \item \textbf{启停与冗余}：容器更快、镜像更小，虚拟机更重、自带系统。
+\end{enumerate}
+
+差别不是新旧替代，而是边界切在不同层。实际部署常把两者组合：
+虚拟机先做硬件层隔离，容器在其内做应用单元切分，形成嵌套边界。
+
+\section{史料注：三处细节}
+\noindent\textbf{一、namespace 的合并过程。}Linux 各 namespace 机制在
+2000 年代逐步进入内核，挂载、PID、网络等命名空间分多次合并；不是一次
+成型的单一功能。
+
+\noindent\textbf{二、cgroup 的来源。}cgroup 机制 2007 年前后进入 Linux
+内核，用于按组统计与约束资源用量；它与 namespace 配合构成容器的两组
+边界装置。
+
+\noindent\textbf{三、Docker 与容器普及。}Docker 2013 年前后发布，把
+namespace 与 cgroup 打包成标准化镜像与运行流程；容器作为部署单元由此
+普及，容器一词也从泛指受限环境变为特指该形态。
+
+\section{格局判断}
+
+容器在 2010 年代成形，条件是服务化部署扩大：需要快速复制、搬迁应用单元，
+虚拟机整套系统的冗余成为负担。共享内核是当时的折中：隔离强度让位于
+轻量与速度。内核共享带来的穿透面没有被消除，而是留到第 12 章机密计算
+与更强隔离机制中继续处理。
+
+\needspace{15\baselineskip}

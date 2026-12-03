@@ -1,0 +1,20 @@
+{
+  "slug": "method-book",
+  "title": "方法论",
+  "subtitle": "从三段论与归纳，到一套可复现的研究流程",
+  "category": "科学与方法",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "ontology-book",
+    "science-book",
+    "vibe-book"
+  ],
+  "metrics": {
+    "pages": 73,
+    "bookmarks": 180,
+    "cjk_chars": 35767
+  },
+  "src_hash": "efb1e5b17d2db2a32d76e78e67a849d9f3b468dcdf5911e6027fdf00ad1f6033"
+}

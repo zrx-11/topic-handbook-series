@@ -1,0 +1,23 @@
+{
+  "slug": "ontology-book",
+  "title": "本体论",
+  "subtitle": "从追问什么存在，到把世界切成可计算的类",
+  "category": "哲学与存在",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "being-book",
+    "logic-book",
+    "meta-book",
+    "method-book",
+    "sign-book",
+    "think-book"
+  ],
+  "metrics": {
+    "pages": 78,
+    "bookmarks": 190,
+    "cjk_chars": 32539
+  },
+  "src_hash": "a86e72ff53cc99fe0b4422455594f4e32e04f36998d685c4d5f127a488f1b032"
+}

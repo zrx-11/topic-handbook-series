@@ -1,0 +1,261 @@
+\chapter{计算机基础：算力、内存、浮点}
+\markboth{第 6 章\quad 计算机基础}{第 6 章\quad 计算机基础}
+
+主手册第 10 章整章在算账：多少 FLOPs、多少带宽、多少显存。
+这一章补上算账需要的度量衡。没有这些单位，“省算力”三个字就没有意义。
+
+\section{复杂度记号}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三个记号}
+\label{tab:bigO}
+\begin{tabular}{@{}p{2.0cm}p{5.0cm}p{8.0cm}@{}}
+\toprule
+\theadrow
+\textbf{记号} & \textbf{含义} & \textbf{本书里的例子}\\
+\midrule
+$O(f)$ & 增长不超过 $f$ 的常数倍 & 注意力是 $O(n^2d)$\\
+$\Theta(f)$ & 增长与 $f$ 同阶（上下都卡住） & 矩阵乘是 $\Theta(mnk)$\\
+$\Omega(f)$ & 增长至少是 $f$ 的常数倍 & 下界证明用\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+要强调一点：\textbf{复杂度不是速度}。
+$O(n^2)$ 的算法在 $n=100$ 时可能比 $O(n\log n)$ 快得多，
+因为常数项和访存模式决定实际耗时。主手册第 4 章那批稀疏注意力方案集体失败，
+根因就是“复杂度好看，访存难看”。
+
+\section{怎么数 FLOPs}
+
+\subsection{矩阵乘}
+
+$C=AB$，$A\in\R^{m\times k}$，$B\in\R^{k\times n}$。
+输出 $m\times n$ 个元素，每个元素是 $k$ 次乘加：
+
+\begin{equation}
+\text{FLOPs}=2mnk
+\end{equation}
+
+\textbf{系数 2 别丢}：一次乘法算 1 次，一次加法算 1 次，所以是 $2k$ 而不是 $k$。
+这个 2 就是主手册第 2 章“每参数每 token 前向约 2 次浮点运算”的来源。
+
+\subsection{一层 Transformer}
+
+设序列长 $n$、宽度 $d$、头数 $h$、$d_k=d/h$、$d_{ff}=4d$。逐项算：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{一层 Transformer 的前向计算}
+\label{tab:flops-layer}
+\begin{tabular}{@{}p{3.89cm}p{3.11cm}p{4.09cm}p{3.89cm}@{}}
+\toprule
+\theadrow
+\textbf{步骤} & \textbf{形状} & \textbf{FLOPs} & \textbf{说明}\\
+\midrule
+$Q,K,V$ 投影 & $n\times d$ 乘 $d\times d$×3 & $6nd^2$ & 每个投影 $2nd^2$\\
+$QK^{\top}$ & $n\times d_k$ 乘 $d_k\times n$ & $2n^2d_k\times h=2n^2d$ & 每个头 $2n^2d_k$\\
+softmax & $n\times n$ 逐元素 & $\approx5n^2$ & exp、求和、除法\\
+$\cdot\,V$ & $n\times n$ 乘 $n\times d_v$ & $2n^2d$ & 同上，按头算\\
+输出投影 & $n\times d$ 乘 $d\times d$ & $2nd^2$ & \\
+FFN 两层 & $n\times d$ 乘 $d\times4d$，再 $4d\times d$ & $16nd^2$ & 每层 $8nd^2$\\
+\midrule
+合计 & & $24nd^2+4n^2d+5n^2$ & 通常写成 $24nd^2+4n^2d$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{为什么是 $C\approx6ND$}
+
+把上式对每层求和、乘以层数 $L$：
+
+\begin{equation}
+C_{\text{前向}}\approx L\cdot nd(24d+4n)=24ND\quad(\text{忽略 }n^2\text{ 项})
+\end{equation}
+
+其中 $N=L\cdot12d^2$ 是参数量，$D$ 是 token 数。
+所以\textbf{每 token 前向约 $24d^2$ FLOPs，而每层参数是 $12d^2$}，比值正好 2。
+
+反向传播约是前向的两倍（要算梯度、要算对输入的导数），所以
+
+\begin{equation}
+C_{\text{总}}=C_{\text{前向}}+C_{\text{反向}}\approx 24ND+48ND=72ND
+\end{equation}
+
+等一下，这与常说的 $6ND$ 不符。原因是\textbf{单位约定不同}：
+如果把“一次乘加”算 1 次（而不是 2 次），那么前向是 $2ND$、反向是 $4ND$、合计 $6ND$。
+业界说 $C\approx6ND$ 用的是\textbf{乘加计数}，本手册上面那张表用的是\textbf{浮点运算计数}。
+两者差 2 倍，别混。
+
+\begin{keypoint}
+\kp{记住这个换算}$C\approx6ND$ 的 6 = 前向 2 + 反向 4，\textbf{以乘加为单位}。
+如果以 FLOPs 为单位，就是 $12ND$。
+看到 $6ND$ 与 $12ND$ 的差异，先问对方用的是哪个口径。
+\end{keypoint}
+
+\section{内存层级}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{典型 GPU 的存储层级（以 H100 为例）}
+\label{tab:memory}
+\begin{tabular}{@{}p{3.31cm}p{4.09cm}p{3.31cm}p{4.28cm}@{}}
+\toprule
+\theadrow
+\textbf{层级} & \textbf{容量} & \textbf{带宽} & \textbf{谁在用}\\
+\midrule
+寄存器 & 数百 KB/SM & 极高 & 单线程的临时量\\
+共享内存 / SRAM & 228 KB/SM & 约 30 TB/s & 分块计算的工作区\\
+HBM（显存） & 80 GB & 3.35 TB/s & 权重、激活、KV cache\\
+主机内存 & 数百 GB & 约 100 GB/s & 数据加载、卸载\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+关键比例：\textbf{SRAM 比 HBM 快一个数量级，但小三个数量级}。
+所有“分块”“重计算”类的优化，本质上都是在问：
+能不能把反复用到的数据放进 SRAM，而不是每次都去 HBM 取。
+
+\section{算术强度与 roofline}
+
+\subsection{定义}
+
+\begin{equation}
+I=\frac{\text{FLOPs}}{\text{bytes moved}}
+\end{equation}
+
+单位是 FLOP/byte。它刻画“搬一个字节能干多少活”。
+
+\subsection{拐点}
+
+硬件的拐点是峰值算力除以峰值带宽：
+
+\begin{equation}
+I_{\text{ridge}}=\frac{989\ \text{TFLOPS}}{3.35\ \text{TB/s}}\approx295\ \text{FLOP/byte}
+\end{equation}
+
+于是两个区间：
+
+\begin{itemize}
+  \item $I>295$：\textbf{算力受限}。GPU 的计算单元满载，优化方向是“少算一点”。
+  \item $I<295$：\textbf{带宽受限}。GPU 在等数据，优化方向是“少搬一点”。
+\end{itemize}
+
+\subsection{两个极端例子}
+
+\textbf{矩阵乘}（$m=n=k=4096$）：$2\times4096^3$ FLOPs，搬运约 $3\times4096^2\times2$ 字节。
+$I\approx\frac{1.4\times10^{11}}{1.0\times10^{8}}\approx1365$，远高于 295——算力受限。
+
+\textbf{decode 时的矩阵—向量乘}：每生成一个 token，要把全部权重读一遍，做 $2N$ 次运算、搬 $2N$ 字节。
+
+\begin{equation}
+I_{\text{decode}}=\frac{2N}{2N}=1\ \text{FLOP/byte}
+\end{equation}
+
+离 295 差了近 300 倍。\textbf{这就是主手册第 10 章的核心结论：
+decode 是纯粹的带宽问题，算力再强也没用。}
+
+\begin{keypoint}
+\kp{这条为什么重要}它直接解释了 MoE 的经济学：
+MoE 让每个 token 只读一部分权重，所以 decode 的带宽消耗按\textbf{激活参数}算，不是总参数。
+显存里要装下全部，但搬运只搬激活的那部分。\textbf{用显存容量换带宽。}
+\end{keypoint}
+
+\section{浮点格式}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{三种浮点格式}
+\label{tab:float}
+\begin{tabular}{@{}p{2.32cm}p{1.74cm}p{1.74cm}p{1.74cm}p{3.29cm}p{3.29cm}@{}}
+\toprule
+\theadrow
+\textbf{格式} & \textbf{总位} & \textbf{符号} & \textbf{指数} & \textbf{尾数} & \textbf{动态范围}\\
+\midrule
+FP32 & 32 & 1 & 8 & 23 & 约 $10^{\pm38}$\\
+FP16 & 16 & 1 & 5 & 10 & 约 $6\times10^{-5}$ 到 $6\times10^{4}$\\
+BF16 & 16 & 1 & 8 & 7 & 约 $10^{\pm38}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{为什么 bf16 更省心}
+
+FP32 与 BF16 的\textbf{指数位相同}，所以动态范围一样，只是尾数精度低。
+这意味着：FP32 能表示的数，BF16 都能表示（只是没那么准）。
+所以混合精度训练时，用 BF16 不需要 loss scaling。
+
+FP16 只有 5 位指数，动态范围窄。梯度很小的时候（$<6\times10^{-5}$）会直接下溢成 0。
+所以用 FP16 必须做 loss scaling：先把损失乘一个大数，反向传完再除回来。
+
+\subsection{混合精度的实际做法}
+
+\begin{itemize}
+  \item 前向、反向：BF16 / FP16（快、省显存）；
+  \item 权重主副本、优化器状态：FP32（保精度）；
+  \item 累加：FP32（矩阵乘的中间累加用高精度，否则误差累积）。
+\end{itemize}
+
+这就是主手册第 4 章“每参数 16 字节”的来历：
+$2$（权重）$+2$（梯度）$+12$（FP32 主权重 + 两个矩估计）$=16$。
+
+\section{并行计算的四件事}
+
+\subsection{四种通信原语}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{集合通信}
+\label{tab:collective}
+\begin{tabular}{@{}p{2.8cm}p{5.6cm}p{6.4cm}@{}}
+\toprule
+\theadrow
+\textbf{原语} & \textbf{做什么} & \textbf{在训练里的用途}\\
+\midrule
+all-reduce & 所有卡求和后，每卡得到同一份结果 & 数据并行的梯度同步\\
+all-gather & 每卡拿到全部片段 & ZeRO-3 前向时凑出完整权重\\
+reduce-scatter & 求和后按卡切分 & ZeRO 的梯度同步\\
+all-to-all & 每卡给每卡发不同数据 & 专家并行（token 路由到别的卡）\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{并行的三种切法}
+
+\begin{itemize}
+  \item \textbf{数据并行}：每卡一份完整模型，喂不同数据。通信量正比于参数量。
+  \item \textbf{张量并行}：一层内部切开。通信量正比于激活量，最频繁，必须留在同一节点。
+  \item \textbf{流水并行}：层与层之间切开。通信量小，但有“气泡”——
+        前面的卡在等后面的卡。
+\end{itemize}
+
+主手册第 10 章讲“并行策略写进了模型形状”，指的就是：
+张量并行要求头数能被卡数整除，所以头数总是 8 的倍数；
+流水并行要求层数能分段，所以层数常是 32、48、61、80 这种数。
+
+\subsection{矩阵分块：为什么能加速}
+
+大矩阵乘不是一次算完的，而是切成小块：
+
+\begin{equation}
+C_{ij}=\sum_l A_{il}B_{lj}
+\end{equation}
+
+每个小块都能塞进 SRAM，算完立刻用掉，不用写回 HBM。
+这就是“分块”提高效率的原理，也是 FlashAttention 的直接灵感来源：
+\textbf{把同样的思路用在注意力矩阵上}。
+
+\section{GPU 的执行模型（够用版）}
+
+\begin{itemize}
+  \item \textbf{线程}：最小执行单位，一次做一个标量运算。
+  \item \textbf{warp}：32 个线程绑在一起，必须执行同一条指令。
+        这解释了为什么“分支”在 GPU 上很贵——两个分支都要走一遍。
+  \item \textbf{SM}：几十个 warp 的调度单位。H100 有 132 个 SM。
+  \item \textbf{occupancy}：SM 里同时活跃的 warp 比例。太低，计算单元空转；太高，寄存器不够用。
+\end{itemize}
+
+对本书来说，知道“warp 是 32 线程的束、分支很贵、访存比计算慢两个数量级”这三条就够了。
+第 9 章的“算术强度”和第 10 章的“带宽受限”都建立在最后一条上。
+

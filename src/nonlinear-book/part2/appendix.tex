@@ -1,0 +1,499 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{线性与非线性大事年表（1687--2026）}\label{tab:chronO}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1687 & Newton《自然哲学的数学原理》出版 & 质点—力—二阶方程框架确立 \\
+1740s & Euler 把力学改写为分析形式 & 常微分方程标准表述起步 \\
+1765 & Euler 刚体运动方程系统成书 & 二次耦合非线性方程组早期代表 \\
+1807 & Fourier 提交热传导论文 & 三角级数处理连续场的开端 \\
+1822 & Fourier《热的解析理论》出版 & 线性 PDE 模态叠加方法定型 \\
+1830s & 摄动级数长时程收敛性受到质疑 & 非线性近似的可靠性问题露头 \\
+1885 & 瑞典国王 Oscar II 悬赏三体问题 & 不可积问题进入正式研究议程 \\
+1890 & Poincaré 获奖论文修订发表 & 同宿交错与定性动力学起点 \\
+1892--99 & Poincaré《天体力学新方法》三卷 & 相空间几何方法系统化 \\
+1926 & van der Pol 发表自持振荡方程 & 极限环进入电路与动力学研究 \\
+1932 & Nyquist 反馈稳定判据发表 & 频域稳定性判断工程化 \\
+1948 & Wiener《控制论》出版 & 反馈成为跨系统一般概念 \\
+1960 & Kalman 提出能控性与能观性 & 状态空间理论成形 \\
+1963 & Lorenz《确定性非周期流》发表 & 低阶模型初值敏感的数值实证 \\
+1965 & Zabusky--Kruskal KdV 数值实验 & 孤子碰撞复原现象被命名 \\
+1967 & Gardner--Greene--Kruskal--Miura 反散射变换 & KdV 可积性严格化 \\
+1972 & Thom《结构稳定性与形态发生》出版 & 突变论与初等突变分类 \\
+1975 & Kuramoto 耦合振子模型；Mandelbrot 分形著作 & 同步模型与分形几何起步 \\
+1978 & Feigenbaum 倍周期普适常数发表 & 混沌定量普适性确立 \\
+1980 & Mandelbrot 集计算机图像出现 & 分形结构可视化 \\
+1981 & Takens 嵌入定理发表 & 时间序列重构相空间的依据 \\
+1987 & Gleick《Chaos》出版 & 混沌进入公众阅读视野 \\
+1990s & 实验混沌与时间序列方法普及 & 动力学从模型走向实测数据 \\
+2012 & AlexNet 在 ImageNet 取得突破 & 深层非线性堆叠成为工程主线 \\
+2018 前后 & 神经 ODE 与训练动力学研究发表 & 非线性动力学回流 AI 建模 \\
+2026 & 本书截点 & 非凸优化与分布外失效仍未闭合 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、非线性动力学教材（必读）}
+\begin{itemize}
+  \item Strogatz，《Nonlinear Dynamics and Chaos》——平衡点、
+        分岔、极限环、混沌的标准入门讲法；
+  \item Guckenheimer \& Holmes，《Nonlinear Oscillations,
+        Dynamical Systems, and Bifurcations of Vector Fields》——
+        分岔与定性动力系统的系统参考。
+\end{itemize}
+
+\noindent\textbf{二、混沌与吸引子（必读）}
+\begin{itemize}
+  \item Lorenz 1963 年《Deterministic Nonperiodic Flow》原文——
+        三阶方程组与吸引子的一手表述；
+  \item Parker \& Chua，《Practical Numerical Algorithms for
+        Chaotic Systems》——指数估计与吸引子数值方法对照。
+\end{itemize}
+
+\noindent\textbf{三、分岔与突变（必读）}
+\begin{itemize}
+  \item Wiggins，《Introduction to Applied Nonlinear Dynamical
+        Systems and Chaos》——范式分岔、流形与稳定性分析；
+  \item Thom，《Structural Stability and Morphogenesis》——
+        突变论分类的原始表述与适用语境。
+\end{itemize}
+
+\noindent\textbf{四、孤子与可积系统（选读）}
+\begin{itemize}
+  \item Drazin \& Johnson，《Solitons: An Introduction》——
+        孤波解、碰撞与可积性入门；
+  \item Gardner、Greene、Kruskal、Miura 1967 年反散射变换
+        论文——KdV 线性化谱方法的一手材料。
+\end{itemize}
+
+\noindent\textbf{五、优化与训练动态（选读）}
+\begin{itemize}
+  \item 非凸优化综述教材——局部极小、鞍点与逃逸策略的
+        标准口径；
+  \item 2018 年前后损失景观、神经 ODE 与训练动力学公开
+        论文——动力学视角进入机器学习的一手材料。
+\end{itemize}
+
+\noindent\textbf{六、历史与科普（选读）}
+\begin{itemize}
+  \item Gleick，《Chaos: Making a New Science》——混沌普及
+        叙事史，注意区分科普表述与定量口径；
+  \item 天体力学定性史相关著作——Poincaré 前后不可积问题
+        的历史脉络。
+\end{itemize}
+
+\noindent\textbf{七、动手（选读/动手）}
+\begin{itemize}
+  \item 用附录 F 脚本复算 Lorenz 轨迹分离、Logistic 分岔
+        指数、van der Pol 极限环与双势阱梯度下降；
+  \item 改变饱和阈值与耦合强度，对照描述函数与同步
+        临界的参数区间。
+\end{itemize}
+
+\chapter{从零实现：七个小实验}
+\markboth{附录 F\quad 从零实现：七个小实验}{附录 F\quad 从零实现：七个小实验}
+
+以下脚本使用 Python 3 与 NumPy、SciPy，可直接运行；
+用来复现正文里的线性检验、稳定性判断与非线性现象。
+
+\noindent\textbf{1. 叠加与齐次性检验}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+def check_linear(f, xs, a=2.0):
+    x1, x2 = xs
+    add = np.isclose(f(x1 + x2), f(x1) + f(x2))
+    hom = np.isclose(f(a * x1), a * f(x1))
+    return bool(add), bool(hom)
+
+g = lambda x: 4.0 * x
+h = lambda x: 2.0 * x + 3.0
+print("g=4x  :", check_linear(g, (1.0, 2.0)))
+print("h=2x+3:", check_linear(h, (1.0, 2.0)))
+\end{lstlisting}
+
+\noindent\textbf{2. 雅可比特征值与平衡点稳定性}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+omega0, zeta = 2.0, 0.2
+A = np.array([[0.0, 1.0],
+              [-omega0**2, -2 * zeta * omega0]])
+eig = np.linalg.eigvals(A)
+print("eigenvalues:", np.round(eig, 4))
+print("stable:", bool(np.all(eig.real < 0)))
+
+mu = 1.0
+for xstar in (np.sqrt(mu), -np.sqrt(mu)):
+    J = -2 * xstar
+    print(f"x*={xstar:.3f}  J={J:.3f}  stable={J < 0}")
+\end{lstlisting}
+
+\noindent\textbf{3. Lorenz 轨迹分离与李雅普诺夫指数粗估}
+\begin{lstlisting}[style=py]
+import numpy as np
+from scipy.integrate import solve_ivp
+
+sigma, rho, beta = 10.0, 28.0, 8 / 3
+
+def lorenz(t, s):
+    x, y, z = s
+    return [sigma * (y - x), x * (rho - z) - y, x * y - beta * z]
+
+s0 = [1.0, 1.0, 1.0]
+sol = solve_ivp(lorenz, (0, 50), s0, dense_output=True,
+                rtol=1e-9, atol=1e-11)
+s1 = sol.sol(50.0)
+s2 = s1 + np.array([1e-8, 0.0, 0.0])
+
+T, exponents = 5.0, []
+for k in range(10):
+    a, b = k * T, (k + 1) * T
+    r1 = solve_ivp(lorenz, (a, b), s1, rtol=1e-9, atol=1e-11).y[:, -1]
+    r2 = solve_ivp(lorenz, (a, b), s2, rtol=1e-9, atol=1e-11).y[:, -1]
+    d0 = np.linalg.norm(s2 - s1)
+    d1 = np.linalg.norm(r2 - r1)
+    exponents.append(np.log(d1 / d0) / T)
+    s1, s2 = r1, r1 + (r2 - r1) * d0 / d1
+
+print("rough max Lyapunov:", round(float(np.mean(exponents)), 3))
+\end{lstlisting}
+
+\noindent\textbf{4. Logistic 映射分岔与李雅普诺夫指数}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+def lyap(r, n=4000, burn=1000):
+    x, lam = 0.3, 0.0
+    for i in range(n):
+        x = r * x * (1 - x)
+        if i >= burn:
+            lam += np.log(abs(r * (1 - 2 * x)))
+    return lam / (n - burn)
+
+for r in (2.8, 3.1, 3.5, 4.0):
+    print(f"r={r}  lambda~{lyap(r):.3f}")
+\end{lstlisting}
+
+\noindent\textbf{5. van der Pol 极限环积分}
+\begin{lstlisting}[style=py]
+import numpy as np
+from scipy.integrate import solve_ivp
+
+def vdp(t, s, mu):
+    x, y = s
+    return [y, mu * (1 - x * x) * y - x]
+
+for mu in (0.1, 2.0):
+    sol = solve_ivp(vdp, (0, 60), [1.0, 0.0], args=(mu,),
+                    rtol=1e-8, atol=1e-10, dense_output=True)
+    tail = sol.sol(np.linspace(40, 60, 200))
+    print(f"mu={mu}  x range=[{tail[0].min():.2f}, {tail[0].max():.2f}]")
+\end{lstlisting}
+
+\noindent\textbf{6. 饱和描述函数数值计算}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+def sat_df(A, a=1.0):
+    if A <= a:
+        return 1.0
+    q = a / A
+    return 2 / np.pi * (np.arcsin(q) + q * np.sqrt(1 - q * q))
+
+for A in (0.5, 2.0, 5.0):
+    print(f"A={A}  N(A)={sat_df(A):.3f}")
+\end{lstlisting}
+
+\noindent\textbf{7. 双势阱梯度下降与落井}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+def f(x):
+    return 0.25 * x**4 - 0.5 * x**2
+
+def grad(x):
+    return x**3 - x
+
+for x0 in (0.5, -0.5):
+    x, eta = x0, 0.1
+    for _ in range(200):
+        x -= eta * grad(x)
+    print(f"x0={x0:+.1f}  ->  x={x:+.3f}  f={f(x):.3f}")
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termO2}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+二体问题 & two-body problem & 两质点引力相互作用，可积并有解析轨道 \\
+摄动 & perturbation & 参考轨道之外的小附加作用，按展开逐项计入 \\
+常微分方程 & ordinary differential equation & 含未知函数导数的常参量方程 \\
+可积系统 & integrable system & 守恒量充分、可显式或谱方法求解的系统 \\
+相平面 & phase plane & 二维状态变量张成、绘制向量场与轨道的平面 \\
+同宿交错 & homoclinic tangle & 稳定与不稳定流形横截相交形成的折叠结构 \\
+自持振荡 & self-sustained oscillation & 内部反馈维持、无外部周期驱动的周期行为 \\
+弛豫振荡 & relaxation oscillation & 大参数下慢积累快跳变的极限环波形 \\
+反馈 & feedback & 输出测回输入端参与驱动的回路结构 \\
+Nyquist 判据 & Nyquist criterion & 由开环频率响应轨迹判断闭环稳定性的方法 \\
+能控性 & controllability & 输入能否把状态驱动到目标的矩阵秩条件 \\
+反散射变换 & inverse scattering transform & 把可积非线性方程化为线性谱问题的方法 \\
+分形维数 & fractal dimension & 刻画自相似几何填充程度的非整数维数 \\
+普适常数 & universal scaling constant & 一类单峰映射倍周期序列共享的缩放比值 \\
+同步 & synchronization & 耦合振子相位锁定、形成同步簇的转变 \\
+核方法 & kernel method & 以核函数隐式计算高维内积的线性学习方法 \\
+涌现 & emergence & 整体行为不等于单元行为之和的现象描述 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 由齐次性推出线性映射满足 $f(0)=0$。
+        \textbf{提示}：取标量 $a=0$，$f(0\cdot x)=0\cdot f(x)$。
+        \textbf{要点}：$f(0)=0$；不满足该式的映射是仿射而非线性。
+  \item 由状态空间方程推出传递函数 $G(s)=C(sI-A)^{-1}B+D$。
+        \textbf{提示}：零状态下拉氏变换 $sX=AX+BU$，解出 $X$ 代入 $Y=CX+DU$。
+        \textbf{要点}：$X=(sI-A)^{-1}BU$，$Y=[C(sI-A)^{-1}B+D]U$。
+  \item 说明混沌系统确定性为何不等于长期可预测。
+        \textbf{提示}：轨迹由方程唯一决定，但正李雅普诺夫指数放大初值误差。
+        \textbf{要点}：可预测步数受 $\lambda$ 与初始精度约束；长期轨迹不可复现。
+  \item 解释孤子碰撞后形状复原的结构原因。
+        \textbf{提示}：可积系统守恒量充分，演化约束在不变量确定的轨道上。
+        \textbf{要点}：碰撞只产生位置相移，参数由守恒量与谱数据保持。
+  \item 说明核方法为何能在不显式写出映射时做高维线性学习。
+        \textbf{提示}：核函数给出特征空间内积，不显式写出 $\phi$。
+        \textbf{要点}：线性算法所需内积由核函数给出，$\phi$ 形式可不展开。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 线性映射保持零向量}\\
+\textbf{要证什么}：线性映射满足 $f(0)=0$。\\
+\textbf{怎么证}：由齐次性 $f(0\cdot x)=0\cdot f(x)=0$。\\
+\textbf{数值核对}：$f(x)=4x$ 有 $f(0)=0$；$f(x)=2x+3$ 有 $f(0)=3$。\\
+\textbf{用在正文哪节}：1.1 可加性与齐次性。\\
+\textbf{常见错解}：把带偏置的仿射映射当成线性映射。
+
+\noindent\textbf{2. 可加与齐次等价于线性}\\
+\textbf{要证什么}：两条条件同时成立等价于 $f(ax_1+bx_2)=af(x_1)+bf(x_2)$。\\
+\textbf{怎么证}：可加性拆 $x_1+x_2$，齐次性提出标量 $a,b$。\\
+\textbf{数值核对}：$g(x)=4x$ 两条均过；$h(x)=|x|$ 齐次性不过。\\
+\textbf{用在正文哪节}：1.1 可加性与齐次性。\\
+\textbf{常见错解}：只检验一条条件就调用叠加原理。
+
+\noindent\textbf{3. 传递函数由状态空间导出}\\
+\textbf{要证什么}：$G(s)=C(sI-A)^{-1}B+D$。\\
+\textbf{怎么证}：零状态拉氏变换 $sX=AX+BU$，解 $X=(sI-A)^{-1}BU$，代入 $Y=CX+DU$。\\
+\textbf{数值核对}：$D=0$ 时直通项为零；$A$ 特征值即极点。\\
+\textbf{用在正文哪节}：2.3 频域：传递函数与模态。\\
+\textbf{常见错解}：把直接馈通项 $D$ 漏掉或并入 $B$。
+
+\noindent\textbf{4. 冲激响应卷积关系}\\
+\textbf{要证什么}：LTI 系统输出为 $h$ 与 $u$ 的卷积。\\
+\textbf{怎么证}：输入分解为冲激加权和，线性时不变下各冲激响应平移叠加。\\
+\textbf{数值核对}：因果系统 $h(t)=0$（$t<0$），积分限从 0 到 $t$。\\
+\textbf{用在正文哪节}：2.2 冲激响应与卷积关系。\\
+\textbf{常见错解}：把时变系统也套用卷积关系。
+
+\noindent\textbf{5. 一阶泰勒余项量级}\\
+\textbf{要证什么}：截断一阶后余项为 $O(\delta x^2)$。\\
+\textbf{怎么证}：泰勒二阶项 $\tfrac12\delta x^{\mathsf T}H\delta x$，范数平方量级。\\
+\textbf{数值核对}：$f=x^2$、$x_0=1$，$\delta x=0.1$ 余项 $0.01$。\\
+\textbf{用在正文哪节}：3.3 高阶项与余项估计。\\
+\textbf{常见错解}：把相对误差量级写成 $O(\delta x^2)$。
+
+\noindent\textbf{6. 小信号增量方程}\\
+\textbf{要证什么}：平衡点附近 $\dot{\delta x}=J\delta x$。\\
+\textbf{怎么证}：$x=x^*+\delta x$ 展开，$f(x^*)=0$，截去二阶项。\\
+\textbf{数值核对}：$\dot x=\mu-x^2$ 在 $x^*=1$ 处 $J=-2$。\\
+\textbf{用在正文哪节}：3.2 工作点与小信号增量。\\
+\textbf{常见错解}：保留原偏置项却忘记减去平衡点。
+
+\noindent\textbf{7. 饱和描述函数基波口径}\\
+\textbf{要证什么}：$A\ge u_s$ 时 $N(A)=\tfrac{2}{\pi}[\arcsin(u_s/A)+(u_s/A)\sqrt{1-(u_s/A)^2}]$。\\
+\textbf{怎么证}：正弦输入下输出按对称区间积分，取基波傅里叶系数。\\
+\textbf{数值核对}：$A=2$、$u_s=1$，$N\approx0.61$。\\
+\textbf{用在正文哪节}：4.3 描述函数与谐波平衡直觉。\\
+\textbf{常见错解}：把基波增益当成全波形增益。
+
+\noindent\textbf{8. 雅可比判局域稳定}\\
+\textbf{要证什么}：$J$ 特征值全负实部时平衡点渐近稳定。\\
+\textbf{怎么证}：线性化邻域内扰动按 $e^{Jt}$ 演化，特征值实部决定衰减。\\
+\textbf{数值核对}：二阶振子 $\zeta=0.2$、$\omega_0=2$，实部 $-0.4$。\\
+\textbf{用在正文哪节}：5.1 平衡点与雅可比矩阵。\\
+\textbf{常见错解}：把局域稳定写成全局稳定。
+
+\noindent\textbf{9. 鞍结范式平衡点数目}\\
+\textbf{要证什么}：$\dot x=\mu-x^2$ 在 $\mu<0$ 无实平衡点，$\mu>0$ 有两个。\\
+\textbf{怎么证}：解方程 $x^2=\mu$，实根存在条件为 $\mu\ge0$。\\
+\textbf{数值核对}：$\mu=1$ 根 $\pm1$；$f'(1)=-2$ 稳定，$f'(-1)=2$ 不稳定。\\
+\textbf{用在正文哪节}：5.2 鞍结分岔与跨临界分岔。\\
+\textbf{常见错解}：把两个平衡点的稳定性标反。
+
+\noindent\textbf{10. 霍普夫分岔复特征值穿越}\\
+\textbf{要证什么}：共轭对 $s=\sigma\pm i\omega$ 随 $\sigma$ 由负变正生出极限环。\\
+\textbf{怎么证}：平衡点失稳后，非线性项平衡小幅度增长形成孤立周期轨道。\\
+\textbf{数值核对}：超临界情形环稳定；亚临界情形环不稳定。\\
+\textbf{用在正文哪节}：5.3 霍普夫分岔与极限环萌芽。\\
+\textbf{常见错解}：只看穿越方向就断言环稳定。
+
+\noindent\textbf{11. 李雅普诺夫指数定义}\\
+\textbf{要证什么}：$\lambda=\lim_{t\to\infty}\frac1t\ln\|\delta x(t)\|/\|\delta x(0)\|$。\\
+\textbf{怎么证}：指数分离律 $\|\delta x\|\approx\|\delta x_0\|e^{\lambda t}$，取对数长时间平均。\\
+\textbf{数值核对}：Logistic 映射 $r=4$ 时 $\lambda\approx\ln2\approx0.693$。\\
+\textbf{用在正文哪节}：6.2 李雅普诺夫指数与发散率。\\
+\textbf{常见错解}：用短时段局部发散率代替长时间平均指数。
+
+\noindent\textbf{12. 可预测步数估计}\\
+\textbf{要证什么}：$n_{\mathrm{pred}}\approx\lambda^{-1}\ln(\varepsilon_{\max}/\varepsilon_0)$。\\
+\textbf{怎么证}：令 $\varepsilon_0 e^{\lambda n}=\varepsilon_{\max}$，取对数解出 $n$。\\
+\textbf{数值核对}：$\lambda=0.23$、误差放宽十倍，$n\approx10$ 步量级。\\
+\textbf{用在正文哪节}：6.2 李雅普诺夫指数与发散率。\\
+\textbf{常见错解}：把可预测窗口写成与指数无关的固定步数。
+
+\noindent\textbf{13. KdV 孤波幅度速度关系}\\
+\textbf{要证什么}：单孤波幅度 $2\kappa^2$、速度 $4\kappa^2$。\\
+\textbf{怎么证}：代入 $\operatorname{sech}^2$ 行波解，匹配方程对流与色散项。\\
+\textbf{数值核对}：$\kappa=1$ 幅度 2、速度 4；$\kappa=0.5$ 幅度 0.5、速度 1。\\
+\textbf{用在正文哪节}：7.1 KdV 方程与水波。\\
+\textbf{常见错解}：把范式系数直接当成物理尺寸。
+
+\noindent\textbf{14. 双势阱临界点分类}\\
+\textbf{要证什么}：$f=\tfrac14x^4-\tfrac12x^2$ 中 $0$ 为极大，$\pm1$ 为极小。\\
+\textbf{怎么证}：$f'=x(x^2-1)$，$f''=3x^2-1$，逐点判号。\\
+\textbf{数值核对}：$f''(0)=-1<0$；$f''(\pm1)=2>0$，$f(\pm1)=-1/4$。\\
+\textbf{用在正文哪节}：8.1 局部极小与全局极小。\\
+\textbf{常见错解}：导数为零即判为局部极小。
+
+\noindent\textbf{15. 余项界约束适用域}\\
+\textbf{要证什么}：给定允许误差 $\varepsilon$，增量满足 $\tfrac12 M\|\delta x\|^2\le\varepsilon$。\\
+\textbf{怎么证}：二阶余项界反解增量上界；$M$ 取邻域 Hessian 范数上界。\\
+\textbf{数值核对}：$M=2$、$\varepsilon=0.01$，$|\delta x|\le0.1$。\\
+\textbf{用在正文哪节}：9.1 误差界与工作点漂移。\\
+\textbf{常见错解}：在未估计 $M$ 的情况下给出适用区间。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. 二体守恒量与显式解}\\
+\textbf{要证什么}：二体系统能量、角动量守恒足以降阶求显式轨道。\\
+\textbf{怎么证}：守恒量减少自由度，径向方程化为可积一元问题。\\
+\textbf{数值核对}：开普勒椭圆由半长轴与偏心率参数化。\\
+\textbf{用在正文哪节}：1.3 可解对象与遗留的三体问题。\\
+\textbf{常见错解}：把二体可积推广到一般多体。
+
+\noindent\textbf{2. 参考轨道偏差线性化}\\
+\textbf{要证什么}：真实轨道 $r=r_0+\delta r$ 满足线性时变偏差方程。\\
+\textbf{怎么证}：引力项在 $r_0$ 处展开，保留 $\delta r$ 一阶项。\\
+\textbf{数值核对}：地球轨道偏心率约 $0.0167$，偏差为小量。\\
+\textbf{用在正文哪节}：1.2 小偏差与线性化天文学。\\
+\textbf{常见错解}：把偏差方程当成原始引力方程。
+
+\noindent\textbf{3. 热方程模态衰减率}\\
+\textbf{要证什么}：$\sin(kx)$ 模态按 $e^{-k^2t}$ 衰减。\\
+\textbf{怎么证}：分离变量代入 $u_t=u_{xx}$，时间因子满足 $\dot a=-k^2a$。\\
+\textbf{数值核对}：$k=3$ 衰减率 $9$，高频快于低频。\\
+\textbf{用在正文哪节}：3.1 热传导方程与三角级数。\\
+\textbf{常见错解}：在含对流项方程中直接套用模态独立演化。
+
+\noindent\textbf{4. 同宿交错的折叠结构}\\
+\textbf{要证什么}：稳定与不稳定流形横截相交在迭代下产生无穷交点。\\
+\textbf{怎么证}：交点的原像与像仍在两流形上，横截性保持折叠。\\
+\textbf{数值核对}：结构由几何论证给出，数值图像 20 世纪后半叶才画出。\\
+\textbf{用在正文哪节}：4.3 同宿交错与混沌前身。\\
+\textbf{常见错解}：把同宿交错等同于混沌吸引子图像。
+
+\noindent\textbf{5. van der Pol 极限环幅度平衡}\\
+\textbf{要证什么}：小幅度负阻尼注入能量，大幅度正阻尼耗散，环幅度自平衡。\\
+\textbf{怎么证}：阻尼项 $-\mu(1-x^2)\dot x$ 在 $|x|<1$ 与 $|x|>1$ 符号相反。\\
+\textbf{数值核对}：$\mu$ 小近正弦，$\mu$ 大呈弛豫波形。\\
+\textbf{用在正文哪节}：5.2 极限环的实验与方程。\\
+\textbf{常见错解}：把环幅度说成由初始能量连续决定。
+
+\noindent\textbf{6. Nyquist 临界包围口径}\\
+\textbf{要证什么}：闭环稳定性由开环轨迹对临界点 $-1$ 的包围判断。\\
+\textbf{怎么证}：特征方程 $1+G(s)=0$ 对应 $G(s)=-1$，绕点数与右半平面极点对照。\\
+\textbf{数值核对}：相位裕度、增益裕度为线性模型内相对量。\\
+\textbf{用在正文哪节}：6.1 反馈与稳定性判据。\\
+\textbf{常见错解}：把线性裕度外推为模型外鲁棒性。
+
+\noindent\textbf{7. Lorenz 截断模型口径}\\
+\textbf{要证什么}：三阶方程是连续对流方程的模态截断版本。\\
+\textbf{怎么证}：场投影到有限维基函数，高阶模态作为余项略去。\\
+\textbf{数值核对}：经典参数 $\sigma=10$、$r=28$、$b=8/3$。\\
+\textbf{用在正文哪节}：7.1 大气模型的截断。\\
+\textbf{常见错解}：把低阶模型轨迹当成真实大气逐点预报。
+
+\noindent\textbf{8. 孤波碰撞相移}\\
+\textbf{要证什么}：孤波碰撞后参数复原，仅留位置相移。\\
+\textbf{怎么证}：可积系统守恒量固定各孤波参数，碰撞改变相对相位。\\
+\textbf{数值核对}：快孤波穿越慢孤波后速度幅度不变。\\
+\textbf{用在正文哪节}：8.2 数值碰撞与孤波再现。\\
+\textbf{常见错解}：把相移说成孤波幅度改变。
+
+\noindent\textbf{9. 叉形分岔对称破缺}\\
+\textbf{要证什么}：$\dot x=\mu x-x^3$ 在 $\mu>0$ 生出两个对称稳定解。\\
+\textbf{怎么证}：平衡点 $0,\pm\sqrt{\mu}$，$f''$ 或线性化判稳定性交换。\\
+\textbf{数值核对}：$\mu>0$ 时零解失稳，$\pm\sqrt{\mu}$ 稳定。\\
+\textbf{用在正文哪节}：9.1 分岔理论系统化。\\
+\textbf{常见错解}：把叉形分岔与鞍结分岔的平衡点数目变化混淆。
+
+\noindent\textbf{10. Feigenbaum 比值收敛}\\
+\textbf{要证什么}：倍周期分岔点间距比趋于 $\delta\approx4.6692$。\\
+\textbf{怎么证}：单峰映射重正化群收缩到不动点，间距按普适因子缩放。\\
+\textbf{数值核对}：$\alpha\approx2.5029$ 为振幅缩放因子。\\
+\textbf{用在正文哪节}：10.1 倍周期普适常数。\\
+\textbf{常见错解}：把普适常数套用到非单峰高维系统。
+
+\noindent\textbf{11. Kuramoto 临界耦合}\\
+\textbf{要证什么}：同步簇出现的临界耦合 $K_c=2/[\pi g(0)]$。\\
+\textbf{怎么证}：平均场自洽方程在同步序参数从零开启处线性化求解。\\
+\textbf{数值核对}：$K<K_c$ 序参数近零；$K>K_c$ 同步簇生长。\\
+\textbf{用在正文哪节}：11.2 耦合振子与同步。\\
+\textbf{常见错解}：把全连接临界值套到稀疏时延网络。
+
+\noindent\textbf{12. 核方法隐式映射内积}\\
+\textbf{要证什么}：核函数等于特征空间内积 $K(x,x')=\langle\phi(x),\phi(x')\rangle$。\\
+\textbf{怎么证}：线性算法只依赖内积，替换为核函数即可不显式写出 $\phi$。\\
+\textbf{数值核对}：多项式核对应有限次乘积特征，高斯核对应无穷维空间。\\
+\textbf{用在正文哪节}：12.1 核方法：非线性映射进线性空间。\\
+\textbf{常见错解}：以为核方法必须显式构造高维特征向量。

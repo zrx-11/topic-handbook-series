@@ -1,0 +1,85 @@
+\chapter{记号与语言：把话说得没有歧义}
+\markboth{第 1 章\quad 记号与语言：把话说得没有歧义}{第 1 章\quad 记号与语言：把话说得没有歧义}
+
+数学的第一件事不是算，是\textbf{把话说清楚}。同一句话，量词顺序换一下，意思就全变；
+同一个“显然”，两个人可以理解成相反的东西。这一章把后面二十章要用的语言钉死。
+
+\section{量词的顺序}
+
+\begin{equation}
+\forall\epsilon>0\ \exists\delta>0:\ |x-a|<\delta\Rightarrow|f(x)-f(a)|<\epsilon
+\end{equation}
+
+说的是“$f$ 在 $a$ 连续”。把两个量词换位：
+
+\begin{equation}
+\exists\delta>0\ \forall\epsilon>0:\ |x-a|<\delta\Rightarrow|f(x)-f(a)|<\epsilon
+\end{equation}
+
+说的是“$f$ 在 $a$ 附近是常数”（取 $\epsilon$ 任意小即可看出）。\textbf{顺序不是修辞，是内容}。
+第 3 章会用同一个对比区分“连续”与“一致连续”。
+
+\section{集合与映射}
+
+$f:X\to Y$ 的三档：
+
+\begin{itemize}
+  \item \textbf{单射}：$f(x_1)=f(x_2)\Rightarrow x_1=x_2$；
+  \item \textbf{满射}：$\forall y\in Y\ \exists x\in X:\ f(x)=y$；
+  \item \textbf{双射}：既单又满，存在逆映射。
+\end{itemize}
+
+\textbf{基数}：$|A|=|B|$ 当且仅当存在双射。有限集比大小靠数，无限集比大小靠双射——
+这是 Cantor 的起点，也是“可数”的定义：
+
+\begin{equation}
+A\ \text{可数}\iff A\ \text{有限或与}\ \N\ \text{等势}.
+\end{equation}
+
+\section{证明的三种骨架}
+
+\begin{enumerate}
+  \item \textbf{直接证明}：从假设推到结论。最常用，也最容易漏中间步。
+  \item \textbf{反证}：假设结论不成立，推出矛盾。适合“不存在”“无理”这类否定命题。
+  \item \textbf{归纳}：验证基础情形，假设 $n$ 成立推 $n+1$。适合“对所有自然数”的命题。
+\end{enumerate}
+
+三种骨架之外还有构造法、对角线法、抽屉原理。它们不是“技巧”，是\textbf{把问题换成可计数形式}的方法。
+
+\section{五个常见病}
+
+\begin{enumerate}
+  \item \textbf{量词错位}：把 $\forall\exists$ 写成 $\exists\forall$，结论从“连续”变成“常数”。
+  \item \textbf{循环论证}：用结论证结论，常见于“因为 $A$，所以 $A$”。
+  \item \textbf{滥用“显然”}：跳过的恰恰是唯一需要证的一步。
+  \item \textbf{反例不足}：举三个例子就说“对所有 $n$ 成立”，$n=4$ 可能就错。
+  \item \textbf{混淆充分必要}：“$A\Rightarrow B$”与“$B\Rightarrow A$”是两件事。
+\end{enumerate}
+
+\section{算例：$\sqrt2$ 不是有理数}
+
+假设 $\sqrt2=p/q$，$p,q$ 互素。平方得 $p^2=2q^2$，所以 $p$ 是偶数，$p=2r$。
+代入得 $4r^2=2q^2$，即 $q^2=2r^2$，所以 $q$ 也是偶数——与互素矛盾。$\square$
+
+这个证明只用了三件事：整数平方的奇偶性、互素的定义、反证法。
+\textbf{它是“反证法”的标准模板}：假设存在，推出结构矛盾，否定存在。
+
+\begin{keypoint}
+\kp{一句话}数学的语言只有三层：对象（集合、数、函数）、关系（$\in,\le,\to$）、
+量词（$\forall,\exists$）。把这三层写清楚，剩下的才是计算。
+\end{keypoint}
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 写出“存在唯一”的符号定义，并用它重写“每个非零实数有唯一的倒数”。
+        提示：$\exists!x\,P(x)$ 拆成“存在”与“唯一”两句。
+  \item 证明 $f(x)=x^3$ 在 $\R$ 上单射。
+        提示：$x_1^3=x_2^3\Rightarrow(x_1-x_2)(x_1^2+x_1x_2+x_2^2)=0$，第二因子恒正。
+  \item 用反证证明 $\sqrt5$ 无理。
+        提示：仿 $\sqrt2$，注意 $5\mid p^2\Rightarrow5\mid p$ 需要 $5$ 是素数。
+  \item 举一个“连续但不一致连续”的例子，并说明差在哪里。
+        提示：$f(x)=x^2$ 在 $\R$ 上；差在 $\delta$ 不能与点无关。
+  \item 用量词否定“对每个 $x$ 存在 $y$ 使 $x<y$”，并判断否定后的命题真假。
+        提示：否定是“存在 $x$ 使对所有 $y$，$x\ge y$”，在 $\R$ 上假。
+\end{enumerate}
+

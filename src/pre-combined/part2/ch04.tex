@@ -1,0 +1,415 @@
+\chapter{2020--2022：规模与效率的两条战线}
+\markboth{第 4 章\quad 2020--2022：规模与效率的两条战线}{第 4 章\quad 2020--2022：规模与效率的两条战线}
+
+2020 年之后，Transformer 的故事分成两条线。一条线把它堆得越来越大，
+直到发现“大”本身会带来新能力；另一条线发现它太贵，开始想办法让同样的计算更便宜。
+两条线在 2022 年交汇：一条是 Chinchilla 的配方修正，一条是 FlashAttention 的显存优化。
+这一章讲这两条线，以及它们各自的失败与成功。
+
+\section{GPT-3：规模本身就是方法}
+
+\subsection{一个刻意朴素的模型}
+
+2020 年 5 月，GPT-3 把 GPT-2 的架构原样放大到 175B：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{GPT 系列的规模变化}
+\label{tab:gpt-scale}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+\textbf{项目} & \textbf{GPT-1（2018）} & \textbf{GPT-2（2019）} & \textbf{GPT-3（2020）}\\
+\midrule
+层数 & 12 & 48 & 96\\
+$d_{model}$ & 768 & 1600 & 12288\\
+注意力头 & 12 & 25 & 96\\
+参数量 & 117M & 1.5B & 175B\\
+训练数据 & BooksCorpus & WebText & 混合语料 + 网页\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+架构上几乎没有新东西。它用的还是第 2 章那个块，位置编码是可学习的，
+注意力是标准多头。唯一的“创新”是规模，以及随之而来的一种使用方式。
+
+\subsection{in-context learning}
+
+GPT-3 论文真正重要的发现不是它的 benchmark 分数，而是一种新的使用范式：
+\textbf{不更新任何权重，只在提示里给几个例子，模型就能完成任务}。
+
+\begin{enumerate}
+  \item \term{zero-shot}：只给任务描述，如“Translate English to French: ...”。
+  \item \term{one-shot}：给一个示例对。
+  \item \term{few-shot}：给十几个示例对，拼在提示里。
+\end{enumerate}
+
+这件事在方法论上是断裂性的。此前所有模型都需要针对任务微调；
+现在任务信息可以完全放在输入里，模型权重是“通用能力”的载体。
+这也解释了为什么 decoder-only 最终胜出——只有它的接口天然支持“给一段前缀，让它续写”。
+
+关于 in-context learning 的机制，后来有两条解释路径：一条认为前向传播中的注意力
+实现了某种隐式的梯度下降；另一条认为模型只是在做“模式匹配与复制”。
+两条都有证据，也都不能完全解释，至今仍是开放问题。
+
+\subsection{关于“涌现”的一个警告}
+
+GPT-3 之后流行一种说法：能力会在某个规模上“突然涌现”。
+2023 年有研究指出，很多所谓的涌现是因为\textbf{评价指标本身不连续}——
+比如准确率在完全答对才算对时，曲线是阶跃的；换成 token 级对数似然，曲线其实是平滑的。
+这不是说规模没有意义，而是说“涌现”这个词里混了测量方式的假象。
+读后续文献时，这个提醒值得记着。
+
+\section{Scaling Law：先算错，再算对}
+
+\subsection{Kaplan 的原始配方}
+
+2020 年 Kaplan 等人拟合出一个经验规律：测试损失随参数量、数据量、计算量呈幂律下降。
+
+\begin{equation}
+L(N,D) \approx \left(\frac{N_c}{N}\right)^{\alpha_N} + \left(\frac{D_c}{D}\right)^{\alpha_D} + L_\infty
+\end{equation}
+
+在固定计算预算 $C \approx 6ND$（前向加反向约每参数每 token 6 次浮点运算）下，
+他们的结论是\textbf{优先增大模型，数据可以少一些}。这个结论指导了 GPT-3 的配置：
+175B 参数只配了约 300B token。
+
+\subsection{Chinchilla 的修正}
+
+2022 年 DeepMind 用 400 多个模型做了系统实验，结论相反：
+\textbf{参数量和数据量应该同比例增长}，最优配比约为每个参数 20 个 token。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{同一计算预算下的两种配方（Chinchilla 论文的核心对比）}
+\label{tab:chinchilla}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+\textbf{配方} & \textbf{参数量} & \textbf{训练 token} & \textbf{最终损失}\\
+\midrule
+GPT-3 式（大模型、少数据） & 175B & 300B & 较高\\
+Chinchilla 式（小模型、多数据） & 70B & 1.4T & 更低\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Chinchilla 70B 用 1.4T token 训练，在几乎所有评测上超过了 280B 的 Gopher。
+这个结果的含义是：\textbf{之前几年大家都在错误的方向上堆参数}。
+
+\subsection{但配方又被推翻了第三次}
+
+Chinchilla 之后，业界并没有按 20 token/param 执行，反而越训越多。
+原因是\textbf{训练成本是一次性的，推理成本是永久的}。
+一个 8B 模型如果训 15T token（约 1875 token/param，是 Chinchilla 的 90 倍），
+它的推理成本远低于 70B 模型，而质量可以追上。
+
+Llama 3 8B 用的就是 15T token。这在 Chinchilla 的框架下是“严重过训练”，
+但在部署经济学下是最优的。\textbf{所谓 scaling law，从来不是一条定律，
+而是一个关于“你把钱花在训练还是推理”的决策模型。}
+
+\subsection{那条曲线到底长什么样}
+
+scaling law 不是一句口号，是可以写出来的拟合式。Chinchilla 给出的形式是
+
+\begin{equation}
+L(N,D) = E + \frac{A}{N^{\alpha}} + \frac{B}{D^{\beta}}
+\end{equation}
+
+代入的系数约为 $E=1.69$、$A=406.4$、$B=410.7$，$\alpha=0.34$、$\beta=0.28$。
+$E$ 是不可约损失（数据本身的熵），后两项是“模型不够大”和“数据不够多”的惩罚。
+
+两个指数几乎相等，是 Chinchilla 结论的数学根源：\textbf{在 $N$ 和 $D$ 上加倍的边际收益差不多}，
+所以最优策略是让它们同步增长，而不是只堆一边。
+
+\begin{warnbox}
+\kp{这类公式的适用边界}它拟合的是\textbf{某一族模型在同一数据分布上的损失}，
+不能跨架构比较，也不能预测下游任务能力。后来的实践反复证明：
+loss 降 0.05 在这些曲线上是“显著”，在具体任务上可能什么都没发生。
+
+
+
+把 scaling law 当作资源分配工具，不要当作能力预测工具。
+\end{warnbox}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.42cm,y=1.18cm,font=\scriptsize]
+  \draw[->,ink,thick] (0,0) -- (7.4,0) node[below right,yshift=-1pt]{$\log N$（参数量）};
+  \draw[->,ink,thick] (0,0) -- (0,5.1) node[above left,rotate=90,yshift=-1pt]{$\log L$（损失）};
+  \draw[rust,very thick] plot[smooth] coordinates
+    {(0.45,4.5) (1.7,3.8) (2.9,3.25) (4.1,2.82) (5.3,2.5) (6.5,2.28)};
+  \node[rust,right,font=\scriptsize] at (6.55,2.28) {固定 $D$};
+  \draw[ink,thick,dashed] plot[smooth] coordinates
+    {(0.45,4.42) (1.7,3.95) (2.9,3.6) (4.1,3.38) (5.3,3.24) (6.5,3.16)};
+  \node[ink,right,font=\scriptsize] at (6.55,3.16) {固定 $D$ 太小};
+  \fill[rust] (3.9,2.95) circle (1.8pt);
+  \node[rust,font=\scriptsize] (chin) at (2.5,2.25) {Chinchilla 最优点};
+  \draw[->,rust!70,thin] (chin.east) -- (3.82,2.9);
+  \node[ink!70,font=\scriptsize,align=left] at (1.5,1.5) {斜率 $\approx-0.34$\\（双对数坐标）};
+\end{tikzpicture}
+\caption{scaling law 的定性形状。实线是“数据足够时，参数越多损失越低”；
+虚线是“数据不足时，参数再多也会饱和”。最优策略是让两条线同时下降。}
+\label{fig:scaling}
+\end{figure}
+
+\subsection{第三次修正之后，还有第四次吗}
+
+2023 年之后出现的修正，方向已经不是“怎么分配参数与数据”，而是“\textbf{怎么让每一项更省}”：
+
+\begin{itemize}
+  \item \textbf{数据质量权重}。同样 1T token，经过筛选和去重之后的有效量可能相当于 3T。
+        这让 $D$ 这一项不再是原始计数。
+  \item \textbf{MoE 的 scaling}。稀疏模型的“参数量”与“计算量”分开了，
+        原来那条 $L(N,D)$ 曲线要改成 $L(N_{\text{active}}, N_{\text{total}}, D)$。
+  \item \textbf{后训练算力}。2024 年之后，RLHF/RL 阶段的算力占比从个位数涨到 20\%--40\%，
+        推理侧的 test-time compute 又单独构成一条曲线。
+\end{itemize}
+
+所以更准确的表述是：\textbf{scaling law 是四条曲线}——预训练、数据、稀疏激活、后训练，
+各自有不同的指数，需要各自拟合。把它们混成一条“越大越好”的口号，是 2023 年最常见的误读。
+
+\section{稀疏注意力：一场集体性的失败}
+
+2020 年前后，几乎所有人都在试图把 $O(n^2)$ 降下来。这一批工作有个共同点：
+\textbf{理论复杂度很漂亮，实测速度没提升，或者精度掉太多}。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{2020 年前后主要稀疏/近似注意力方案}
+\label{tab:sparse-attn}
+\begin{tabular}{@{}p{2.5cm}p{5.4cm}p{6.4cm}@{}}
+\toprule
+\theadrow
+\textbf{方案} & \textbf{机制} & \textbf{为什么没有成为主流}\\
+\midrule
+Sparse Transformer & 固定跨步 + 局部窗口 & 模式写死，跨任务迁移差\\
+Longformer & 滑窗 + 少量全局 token & 窗口仍要逐层堆叠，长程信息衰减\\
+BigBird & 滑窗 + 全局 + 随机 & 理论完备（图灵等价），实测加速有限\\
+Reformer & LSH 哈希分桶近似 & 哈希不稳定，精度损失明显\\
+Linformer & 把 $K,V$ 低秩投影到 $k$ 维 & $k$ 必须随长度增长，否则失真\\
+Performer & 核函数近似 softmax & 近似误差在长序列上累积\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{失败的真正原因：访存不是算术}
+
+这些方案都在追求“更少的浮点运算”，但 GPU 的瓶颈往往不在算力，而在\textbf{显存带宽}。
+一个不规则稀疏模式意味着每次取数都要跳着访问，缓存命中率极低，
+实际耗时可能比稠密矩阵乘还长。复杂度是渐进记号，速度是硬件事实，两者经常背离。
+
+这个教训后来被反复引用：\textbf{在 Transformer 的效率问题上，
+“减少运算量”通常不如“改善访存模式”有效}。FlashAttention 就是这条教训的正面案例。
+
+\section{FlashAttention：不动数学，只动内存}
+
+\subsection{IO 复杂度}
+
+2022 年 Dao 等人提出一个视角：注意力的瓶颈是 HBM（高带宽显存）与 SRAM（片上缓存）之间的读写。
+标准实现会\textbf{把 $n\times n$ 的注意力矩阵完整写回 HBM}，再读出来做 softmax，再写回，再读出来乘 $V$。
+序列长度 8192 时，这个矩阵是 64M 个元素，单是搬运就吃掉了大部分时间。
+
+FlashAttention 的做法是\textbf{分块}：把 $Q$ 切成若干块，每块只和所有 $K,V$ 块在 SRAM 里算，
+算完立刻累加，不把中间矩阵写回 HBM。显存占用从 $O(n^2)$ 降到 $O(n)$。
+
+\subsection{难点：softmax 需要全局信息}
+
+softmax 的分母是对整行求和，而分块计算时你只看得到一块。
+朴素做法是等所有块算完再归一化，那就必须存下整个矩阵——又回到原点。
+
+解法是\term{在线 softmax}（online softmax）。维护两个运行量：当前最大值 $m$ 与当前指数和 $\ell$。
+来一个新块时：
+
+\begin{align}
+m' &= \max(m,\ m_{\text{block}})\\
+\ell' &= e^{m-m'}\,\ell + \sum_{j\in\text{block}} e^{x_j-m'}\\
+O' &= \frac{e^{m-m'}\,\ell\,O + \sum_{j\in\text{block}} e^{x_j-m'}\,V_j}{\ell'}
+\end{align}
+
+每来一块就按新的最大值\textbf{重新缩放}已有结果。数学上与一次性算完全等价，
+但任何时刻只需要保存一个 $d$ 维的输出向量和两个标量。
+这是一个纯代数技巧，却带来了 2--4 倍的实际加速和数量级的显存节省。
+
+\begin{keypoint}
+\kp{为什么这件事重要}FlashAttention 之后，“注意力能不能再快一点”这个问题的性质变了：
+从“设计一个更省的稀疏模式”变成“在同样的数学下把访存做到极致”。
+它是 2023 年之后所有长上下文模型能落地的前提之一。
+\end{keypoint}
+
+\subsection{重计算：反向传播时再算一遍}
+
+分块省下了显存，但带来一个新问题：反向传播需要注意力矩阵的中间值，
+而 FlashAttention 根本没存它。
+
+解法是\textbf{重计算}（recomputation）：前向只保留 $Q,K,V$ 和每块的 $(m,\ell)$，
+反向时把每个块重新算一遍，得到需要的中间量。
+多花的算力约相当于一次前向，折算到整个训练约增加 30\% 的 FLOPs，
+但省下的 HBM 读写远多于这点算力——实测仍然是净加速。
+
+\begin{equation}
+\text{显存}: O(n^2)\ \longrightarrow\ O(n),\qquad
+\text{算力}: +O(n^2d)\ \text{（一次额外前向）}
+\end{equation}
+
+这个取舍后来成了长上下文训练的通用做法。同一时期，梯度检查点
+（gradient checkpointing）也基于同样的逻辑：用算力换显存，把激活值从 $O(L)$ 降到 $O(\sqrt{L})$。
+
+\section{把同一副骨架搬出文本}
+
+2020--2022 年另一件大事是：人们发现这个块不挑模态。
+
+\subsection{ViT：图片是 patch 序列}
+
+2020 年 10 月，ViT 把一张 $224\times224$ 的图切成 $16\times16$ 的 patch，
+每个 patch 拉平成一个向量（$16\times16\times3=768$ 维），当作一个 token，一共 196 个。
+加一个可学习的 \texttt{[CLS]} token，过标准的 Transformer 编码器，取 \texttt{[CLS]} 的输出做分类。
+
+这个做法在中小数据集上打不过卷积网络，因为\textbf{它没有卷积的归纳偏置}：
+平移等变性、局部性都要从数据里学。但在 JFT-300M 这种规模上，ViT 超过了最好的 CNN。
+结论是：归纳偏置在数据少时是优势，在数据多时是约束。
+
+\subsection{CLIP：用对比学习对齐两种模态}
+
+2021 年 CLIP 用双塔结构：图像塔（ViT 或 ResNet）与文本塔（Transformer），
+各自编码后做归一化，然后在一个 batch 内做对比学习——
+配对的图文相似度要高，非配对的要低。训练数据是 4 亿对网页图文。
+
+CLIP 的意义不在架构，而在“零样本迁移”：训练完之后，给一张图和一堆文本描述，
+选相似度最高的那个，就能做没见过的分类任务。它也是后来所有文生图模型的文本编码器。
+
+\subsection{DiT：扩散模型也换成了 Transformer}
+
+2022 年 12 月，DiT 把扩散模型的 U-Net 主干换成了 Transformer。
+关键改动是条件注入方式：把时间步和类别标签编码成向量，通过 adaLN-Zero
+（自适应 LayerNorm，门控初始化为零）注入每个块。
+
+这个工作在 2022 年不算显眼，但它是 2023--2024 年 SD3、Flux 等模型的主干——
+\textbf{生成图像的架构，最终和生成语言的架构变成了同一个}。
+
+adaLN-Zero 的形式值得写出来，因为它是“条件注入”这件事的标准答案：
+
+\begin{equation}
+x' = x + \alpha_1\,\mathrm{Attn}\big(\gamma_1\odot\mathrm{LN}(x)\big),\qquad
+y = x' + \alpha_2\,\mathrm{MLP}\big(\gamma_2\odot\mathrm{LN}(x')\big)
+\end{equation}
+
+$\gamma_1,\gamma_2,\alpha_1,\alpha_2$ 都由条件向量 $c$（时间步 + 类别）经一个线性层生成。
+关键在于 $\alpha$ \textbf{初始化为零}：训练开始时整个块是恒等映射，
+条件信号从零开始逐渐“打开”。这与 ResNet 的零初始化残差是同一个技巧，
+在深堆叠的扩散骨干上决定了能不能训起来。
+
+\section{MoE 的第一次回归}
+
+\subsection{稀疏激活}
+
+2020 年 GShard、2021 年 Switch Transformer 把 Mixture-of-Experts 接进 Transformer 的 FFN 层。
+思路是：把一个大 FFN 拆成 $E$ 个专家，每个 token 只路由到其中 $k$ 个。
+
+\begin{equation}
+y = \sum_{i=1}^{E} g_i(x)\, \mathrm{FFN}_i(x),\qquad
+g(x)=\softmax\!\left(\mathrm{TopK}\!\left(xW_g\right)\right)
+\end{equation}
+
+Switch 用 top-1 路由，把参数量推到 1.6T，而每个 token 只激活一小部分。
+计算量（FLOPs）与稠密模型相当，但\textbf{知识容量}（参数量）大了一个数量级。
+
+\subsection{代价：负载均衡}
+
+问题立刻出现：路由会塌缩——大部分 token 挤到少数几个专家，其余专家收不到梯度。
+解法是加一个辅助损失，惩罚“专家使用率”的方差：
+
+\begin{equation}
+\mathcal{L}_{\text{aux}} = \alpha \cdot E \cdot \sum_{i=1}^{E} f_i \cdot P_i
+\end{equation}
+
+其中 $f_i$ 是分给专家 $i$ 的 token 比例，$P_i$ 是路由概率均值。
+这个损失是 MoE 训练的标准配置，后来 DeepSeekMoE 又做了细化（见第 5 章）。
+
+MoE 在 2021 年没有立刻成为主流，原因有两个：训练不稳定、以及分布式训练时
+专家要跨设备通信，工程复杂度高。它要等到 2023--2024 年才真正回到中心。
+
+\section{训练工程：模型之外的四个杠杆}
+
+这一章讲的是架构，但 2020--2022 年真正把模型推到可训练规模的，是四个与架构无关的杠杆。
+它们不进论文的主图，却决定了同样一个架构能训到 10B 还是 100B。
+
+\subsection{混合精度}
+
+fp32 训练每参数要 4 字节存权重、4 字节存梯度、12 字节存优化器状态（fp32 主权重 + 两个矩估计），
+合计 16 字节。175B 参数就是 2.8TB，单卡 80GB 需要 35 张才能勉强放下，还没算激活值。
+
+混合精度把前向反向的计算与存储压到 16 位，主权重与优化器状态仍是 fp32：
+
+\begin{equation}
+\text{每参数显存}:\ 2\,(\text{权重}) + 2\,(\text{梯度}) + 12\,(\text{优化器}) = 16\ \text{字节}
+\end{equation}
+
+fp16 的问题是动态范围窄，梯度小的值会下溢，需要 loss scaling；
+bf16 与 fp32 同指数位、只少尾数位，几乎不需要缩放，是 2022 年之后的事实标准。
+
+\subsection{ZeRO：把三样东西切开}
+
+ZeRO 分三个阶段，分别把优化器状态、梯度、参数切到各卡上：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{ZeRO 三个阶段（$N_d$ 为数据并行度）}
+\label{tab:zero}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\theadrow
+\textbf{阶段} & \textbf{切什么} & \textbf{每卡显存}\\
+\midrule
+ZeRO-1 & 优化器状态 & $2+2+12/N_d$\\
+ZeRO-2 & + 梯度 & $2+2/N_d+12/N_d$\\
+ZeRO-3 & + 参数 & $16/N_d$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ZeRO-3 让“模型多大”与“单卡显存多大”解耦，代价是每层前向都要一次 all-gather，
+通信量随层数线性增长。
+
+\subsection{三维并行}
+
+规模化训练实际用的是三种并行的组合，因为它们切的是不同的维度：
+
+\begin{itemize}
+  \item \textbf{张量并行（TP）}：把一层的矩阵按列/行切开，切在层内，通信最频繁，必须放在同一节点内（NVLink）。
+  \item \textbf{流水并行（PP）}：把层按段分到不同卡，切在层间，通信少但有“气泡”——
+        前面的卡在等后面的卡算完。气泡比例约 $(p-1)/m$，$p$ 为段数、$m$ 为累积的 micro-batch 数。
+  \item \textbf{数据并行（DP）}：每卡一份完整模型、不同数据，梯度 all-reduce。
+\end{itemize}
+
+一张典型的千卡集群配置是 TP=8（节点内）、PP=8--16、DP=剩余，
+再叠加 ZeRO-1 把优化器状态也切开。
+
+\subsection{重计算与激活}
+
+激活值才是真正的大头：一层注意力的激活约 $n\cdot d$ 级别，几十层堆起来可以到 TB 量级。
+梯度检查点只保留每 $\sqrt{L}$ 层的激活，其余反向时重算，
+把激活显存从 $O(L)$ 降到 $O(\sqrt{L})$，代价是多一次前向。
+
+\begin{keypoint}
+\kp{这四个杠杆的共同点}它们都不改模型，只改“同样的计算怎么摆在硬件上”。
+2019 年之后，架构论文与工程报告的分野越来越明显：
+前者回答“这个块长什么样”，后者回答“这个块怎么在 1000 张卡上跑起来”。
+两者缺一，规模都上不去。
+\end{keypoint}
+
+\section{这一章的账}
+
+把 2020--2022 放在一起看，它解决的和没解决的很清楚。
+
+\enlargethispage{3\baselineskip}
+\textbf{解决了：}
+规模确实带来能力（GPT-3）；配方该怎么配（Chinchilla）；
+注意力怎么在硬件上跑快（FlashAttention）；这个块怎么搬到图像（ViT、DiT）。
+
+\textbf{没解决：}
+注意力的二次成本依然存在，FlashAttention 只是把常数压下去，没有改变渐进复杂度；
+MoE 的工程复杂度还没有被驯服；
+长上下文（超过 8K）在 2022 年仍然是实验室里的东西。
+
+下一章的 2023--2024 年，主题从“能不能做大”变成“能不能做便宜、做稳、做长”。

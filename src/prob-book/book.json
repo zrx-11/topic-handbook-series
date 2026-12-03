@@ -1,0 +1,22 @@
+{
+  "slug": "prob-book",
+  "title": "概率",
+  "subtitle": "从赌桌上的分注，到测度公理，再到机器上的采样",
+  "category": "数学与形式",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "halluc-book",
+    "index-book",
+    "info-book",
+    "measure-book",
+    "model-book"
+  ],
+  "metrics": {
+    "pages": 67,
+    "bookmarks": 180,
+    "cjk_chars": 25140
+  },
+  "src_hash": "972e9967c23496cb1ad570563c36913621242c3d8e5f28afbf7f588206c643ab"
+}

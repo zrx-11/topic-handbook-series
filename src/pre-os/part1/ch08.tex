@@ -1,0 +1,88 @@
+\chapter{隔离与安全}
+\markboth{第 8 章\quad 隔离与安全}{第 8 章\quad 隔离与安全}
+
+OS 的安全目标只有一句：\textbf{让一个程序不能动另一个程序的东西}。
+这一章讲四层隔离与一种“隔离失效”的现代形态。
+
+\section{权限模型}
+
+传统 Unix：UID/GID + 文件权限位（rwx）。超级用户 uid 0 绕过一切。
+
+\begin{equation}
+\text{权限检查}:\ \text{uid}\to\text{属主/属组/其他}\to\text{rwx 位}.
+\end{equation}
+
+能力（capability）模型把 root 拆成几十项（CAP\_NET\_BIND\_SERVICE 等），
+\textbf{“最小权限”从“换用户”变成“给单项能力”}。
+
+\section{地址空间隔离}
+
+每个进程独立页表；内核页在用户态不可访问（或只读）。
+ASLR 随机化基址，提高利用难度。
+
+\begin{equation}
+\text{隔离强度}\ \propto\ \text{页表项的控制权}.
+\end{equation}
+
+\section{侧信道}
+
+Spectre/Meltdown（2018）：推测执行留下缓存痕迹，绕过权限检查读内核内存。
+
+\begin{equation}
+\text{攻击}\ =\ \text{推测执行} + \text{缓存计时} + \text{权限检查旁路}.
+\end{equation}
+
+缓解：KPTI（内核页表隔离）、微码、关掉部分预测。代价：系统调用变贵，
+部分负载 5--30\% 性能损失。
+
+\section{沙箱}
+
+seccomp：限制可用系统调用；namespace：隔离视图；cgroup：限制资源。
+三者合起来就是“容器”的安全底座（第 8 章第二部）。
+
+\section{算例：Spectre 的计时}
+
+缓存命中约 4 周期、未命中约 200 周期。攻击者用 $\mathrm{rdtsc}$ 测两者差值，
+\textbf{几十周期的差就足以泄露 1 比特}。\textbf{“隔离”在微架构层并不彻底}。
+
+\section{深入：隔离的代价}
+
+四笔账：
+\begin{enumerate}
+  \item \textbf{系统调用}：每次跨越边界，$\mu$s 级；
+  \item \textbf{页表切换}：TLB 冲刷；
+  \item \textbf{侧信道补丁}：KPTI 让 syscall 成本翻倍；
+  \item \textbf{沙箱}：额外检查与规则维护。
+\end{enumerate}
+
+\textbf{“越安全越慢”不是借口，是结构}。容器与虚拟机的取舍（第 8 章）就是这笔账的两种算法。
+
+\begin{keypoint}
+\kp{隔离的四层}用户/组（身份）、页表（地址）、能力（权限）、沙箱（系统调用）。
+\textbf{越往下越硬，越往上越灵活}；漏一层，整条链就打折。
+\end{keypoint}
+
+\section{三个常见误解}
+\noindent\textbf{一、“root 无所不能”。}能力（capability）可以拆分 root 的权力；
+容器里的 root 常常只是“受限 root”。
+
+\noindent\textbf{二、“ASLR 能挡所有攻击”。}它提高爆破成本，
+但信息泄露 + 反复探测可以绕过；\textbf{它是“概率防御”}。
+
+\noindent\textbf{三、“沙箱等于虚拟机”。}沙箱共享内核（seccomp/namespace），
+虚拟机有独立内核；\textbf{隔离强度差一个层级}。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item UID 与 capability 的区别？为什么后者更细？
+        提示：UID 是“谁”，capability 是“能做什么”；后者可最小授权。
+  \item ASLR 常见熵有多少位？暴力爆破大概要多少次？
+        提示：28--32 位；百万到十亿次量级。
+  \item Spectre 中“4 周期 vs 200 周期”指什么？
+        提示：缓存命中与未命中的时间差，侧信道靠它区分。
+  \item seccomp、namespace、cgroup 各挡什么？
+        提示：挡系统调用、挡视图、挡用量。
+  \item KPTI 为什么会有 5\%--30\% 的开销？
+        提示：每次进出内核切页表 + TLB 失效，系统调用密集时最痛。
+\end{enumerate}
+

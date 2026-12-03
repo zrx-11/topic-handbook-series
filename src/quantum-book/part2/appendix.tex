@@ -1,0 +1,414 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{量子计算大事年表（1935--2026）}\label{tab:chronQ}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1935 & EPR 论文提出完备性质疑 & 局域性与实在性成为命题 \\
+1935 & Bohr 同题回应 & 测量语境下的实在性解释 \\
+1952 & Bohm 以自旋单态重述 EPR & 争论落到离散可实验形式 \\
+1964 & Bell 不等式定理发表 & 局域隐变量给出数值约束 \\
+1969 & CHSH 不等式提出 & 便于实验的关联组合形式 \\
+1972 & Freedman--Clauser 实验 & 首批 Bell 不等式违反证据 \\
+1982 & Feynman《用计算机模拟物理学》 & 提议量子硬件模拟量子体系 \\
+1982 & Aspect 团队时序改进实验 & 压窄局域性漏洞 \\
+1985 & Deutsch 量子图灵机模型 & 通用量子计算理论化 \\
+1992 & Deutsch--Jozsa 算法 & 首个查询优势范例 \\
+1994 & Shor 分解算法于 STOC 报告 & 公钥密码问题上的多项式优势 \\
+1995 & Cirac--Zoller 离子阱门方案 & 离子阱路线理论起点 \\
+1995 & 离子阱受控门实验演示 & 囚禁离子纠缠操控落地 \\
+1996 & Grover 无序搜索算法 & 平方加速且下界紧 \\
+1999 & 超导电荷比特实验演示 & 人工原子路线起步 \\
+2001 & KLM 线性光学计算方案 & 光量子通用计算可行性论证 \\
+2007 & Transmon 架构提出 & 降低电荷噪声敏感度 \\
+2010 & 玻色采样方案提出 & 光量子专用采样任务 \\
+2011 & D-Wave One 商用退火机 & 专用量子硬件进入市场 \\
+2014 & D-Wave 合作测试论文发表 & 加速争议进入同口径对照 \\
+2015 & 无漏洞 Bell 实验完成 & 局域实在模型被实验排除 \\
+2019 & Sycamore 随机线路采样 & 阶段性量子优越性演示 \\
+2020 & 光量子玻色采样演示 & 采样规模指标公开记录 \\
+2023 & 表面码逻辑比特纠错报告 & 码距增大、逻辑错误率下降 \\
+2024 & 首批后量子标准定稿 & 公钥迁移标准落地 \\
+2026 & 本书截点 & 只记公开状态，不做预言 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、通用教材（必读）}
+\begin{itemize}
+  \item Nielsen \& Chuang，《Quantum Computation and Quantum Information》——
+        线路模型、算法与纠错的标准教材；
+  \item Yanofsky \& Mannucci，《Quantum Computing for Computer Scientists》——
+        从计算视角入门，数学负担较轻。
+\end{itemize}
+
+\noindent\textbf{二、概念与历史（必读）}
+\begin{itemize}
+  \item Bell，《Speakable and Unspeakable in Quantum Mechanics》——
+        不等式原始论文与论述汇编；
+  \item Feynman，《Simulating Physics with Computers》（1982）——
+        模拟提议的原始文本。
+\end{itemize}
+
+\noindent\textbf{三、算法与复杂度（选读）}
+\begin{itemize}
+  \item Shor，多项式时间分解与离散对数原始论文（1995/1996）；
+  \item Grover，幅度放大原始论文（1996）；
+  \item 复杂度类综述中 BQP 与 PSPACE、NP 的包含关系一节。
+\end{itemize}
+
+\noindent\textbf{四、离子阱与超导平台（选读）}
+\begin{itemize}
+  \item Cirac \& Zoller，离子阱受控门方案（1995）；
+  \item Koch 等，Transmon 架构论文（2007）；
+  \item Wineland 团队离子阱操控综述。
+\end{itemize}
+
+\noindent\textbf{五、纠错与容错（选读）}
+\begin{itemize}
+  \item 表面码与稳定子码标准章节；
+  \item 2023 年 Google Quantum AI 逻辑比特纠错报告（Nature）。
+\end{itemize}
+
+\noindent\textbf{六、争议与评测（选读）}
+\begin{itemize}
+  \item D-Wave 合作测试系列论文，注意基线与时间口径；
+  \item 随机线路采样与经典模拟反制的对照论文。
+\end{itemize}
+
+\noindent\textbf{七、动手项目（选做）}
+\begin{itemize}
+  \item 用 NumPy 实现 $m\le 12$ 比特态向量模拟器，跑 Hadamard 与 CNOT；
+  \item 实现 Grover 幅度放大，在 $N=8$ 上观察命中概率振荡；
+  \item 用密度矩阵算 2 比特偏迹，验证 Bell 态局部为混态；
+  \item 整理一组公开处理器的保真度指标，标注样本与口径。
+\end{itemize}
+
+\chapter{从零实现：七个小实验}
+\markboth{附录 F\quad 从零实现：七个小实验}{附录 F\quad 从零实现：七个小实验}
+
+以下代码用 NumPy 做线性代数与复数矩阵模拟，在普通 Python 环境可直接跑，
+用来“看见”正文里的概念。不连接任何真实量子硬件。
+
+\noindent\textbf{1. 构造单比特态并算 Born 概率}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+psi = np.array([1/np.sqrt(2), 1j/np.sqrt(2)])
+probs = np.abs(psi)**2
+print("norm:", np.vdot(psi, psi))   # 应接近 1
+print("probs:", probs, "sum:", probs.sum())
+\end{lstlisting}
+
+\noindent\textbf{2. 态矢与布洛赫球坐标换算}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+def bloch(psi):
+    a, b = psi
+    x = 2*np.real(a.conj()*b)
+    y = 2*np.imag(a.conj()*b)
+    z = np.abs(a)**2 - np.abs(b)**2
+    return np.array([x, y, z])
+psi = np.array([1/np.sqrt(2), 1/np.sqrt(2)])
+print("r:", bloch(psi), "len:", np.linalg.norm(bloch(psi)))
+\end{lstlisting}
+
+\noindent\textbf{3. 单比特门矩阵作用}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+H = np.array([[1,1],[1,-1]])/np.sqrt(2)
+X = np.array([[0,1],[1,0]])
+Z = np.array([[1,0],[0,-1]])
+v0 = np.array([1,0])
+print("H|0> =", H @ v0)
+print("X|0> =", X @ v0)
+print("Z|0> =", Z @ v0)
+\end{lstlisting}
+
+\noindent\textbf{4. 制备 Bell 态并核对关联}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+I2 = np.eye(2)
+H = np.array([[1,1],[1,-1]])/np.sqrt(2)
+CNOT = np.array([[1,0,0,0],[0,1,0,0],[0,0,0,1],[0,0,1,0]])
+init = np.kron(H @ np.array([1,0]), np.array([1,0]))
+bell = CNOT @ init
+print("bell:", bell)
+print("prob:", np.abs(bell)**2)
+\end{lstlisting}
+
+\noindent\textbf{5. 张量积规模与内存估算}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+def state_bytes(m, bytes_per_complex=16):
+    return 2**m * bytes_per_complex
+for m in (10, 12, 16, 20, 30):
+    print(m, "qubits ->", state_bytes(m)/1e6, "MB (vector)")
+\end{lstlisting}
+
+\noindent\textbf{6. Grover 幅度放大小模拟（$N=8$）}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+N = 8
+target = 3
+v = np.ones(N)/np.sqrt(N)
+mark = np.diag([-1 if i == target else 1 for i in range(N)])
+diff = 2*np.ones((N,N))/N - np.eye(N)
+for k in range(4):
+    v = diff @ mark @ v
+    print("round", k, "hit prob:", abs(v[target])**2)
+\end{lstlisting}
+
+\noindent\textbf{7. 密度矩阵与偏迹}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+# Bell 态 |00>+|11>
+bell = np.array([1,0,0,1])/np.sqrt(2)
+rho = np.outer(bell, bell.conj())
+# 对子系统 B 求偏迹：按 2x2 块求和对角元
+rho_A = np.array([[rho[0,0]+rho[1,1], rho[0,2]+rho[1,3]],
+                  [rho[2,0]+rho[3,1], rho[2,2]+rho[3,3]]])
+print("rho_A:\n", rho_A)
+print("tr rho_A^2:", np.trace(rho_A @ rho_A))  # <1，混态
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termQ2}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+EPR 佯谬 & EPR paradox & 关联、完备性与局域性的论证 \\
+Bell 不等式 & Bell inequality & 局域隐变量的数值约束 \\
+CHSH & CHSH inequality & 可实验的关联组合形式 \\
+量子图灵机 & quantum Turing machine & 酉演化加测量的计算模型 \\
+量子傅里叶变换 & QFT & 叠加态上的离散傅里叶变换 \\
+周期查找 & period finding & Shor 算法的核心子过程 \\
+幅度放大 & amplitude amplification & Grover 迭代的放大机制 \\
+离子阱 & ion trap & 电场囚禁离子做比特的平台 \\
+里德堡态 & Rydberg state & 中性原子耦合所用高激发态 \\
+超导比特 & superconducting qubit & 约瑟夫森结人工原子 \\
+Transmon & transmon qubit & 电荷噪声不敏感的超导架构 \\
+光量子比特 & photonic qubit & 偏振/路径/时间箱编码 \\
+线性光学计算 & linear optical QC & KLM 方案下的测量辅助门 \\
+量子退火 & quantum annealing & 走向基态的专用优化模型 \\
+随机线路采样 & random circuit sampling & 优越性演示的基准任务 \\
+表面码 & surface code & 二维拓扑稳定子纠错码 \\
+逻辑比特 & logical qubit & 由物理比特编码纠错后的比特 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 从归一化条件推导：整体相位 $e^{i\theta}$ 不改变任何测量概率。
+        \textbf{提示}：概率取模方，相位因子模为 1。
+        \textbf{要点}：$|e^{i\theta}\alpha|^2=|\alpha|^2$，相位只在干涉项出现。
+  \item 推导酉算符保内积：$\langle U\varphi|U\psi\rangle=\langle\varphi|\psi\rangle$。
+        \textbf{提示}：用 $\langle U\varphi|=\langle\varphi|U^\dagger$ 与 $U^\dagger U=I$。
+        \textbf{要点}：内积不变，归一化与态距离保持。
+  \item 推导码距 $d=2t+1$ 可纠正 $t$ 个错误。
+        \textbf{提示}：两个受扰码字距离不小于 $d$，落入互不相交的纠错球。
+        \textbf{要点}：球半径 $t$，球心间距 $2t+1$ 才不相交。
+  \item 推导 Grover 迭代次数为 $\pi\sqrt N/4$ 量级。
+        \textbf{提示}：目标幅角按轮次线性增长，满幅对应 $\pi/2$。
+        \textbf{要点}：步数随 $\sqrt N$，不是随 $N$；过头概率回落。
+  \item 推导退火模型与门模型为何不能直接比加速比。
+        \textbf{提示}：资源计数对象不同：退火看演化与采样，门模型看门数与深度。
+        \textbf{要点}：模型、基线、任务口径固定后，数字才可比。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+\noindent\textbf{1. 归一化条件}
+\textbf{要证什么}：可观测概率之和为 1。\textbf{怎么证}：Born 法则下
+$p(0)+p(1)=|\alpha|^2+|\beta|^2$，令其等于 1。\textbf{数值核对}：
+$\alpha=3/5,\beta=4/5$，概率 0.36+0.64=1。\textbf{用在正文哪节}：1.2。
+\textbf{常见错解}：把振幅直接当概率相加。
+
+\noindent\textbf{2. 整体相位不可观测}
+\textbf{要证什么}：$e^{i\theta}|\psi\rangle$ 与 $|\psi\rangle$ 测量分布相同。
+\textbf{怎么证}：模方中 $|e^{i\theta}|^2=1$。\textbf{数值核对}：$\theta=\pi/3$，
+两概率差为 0。\textbf{用在正文哪节}：1.2。\textbf{常见错解}：认为全局相位
+会改变读数。
+
+\noindent\textbf{3. 内积与重叠概率}
+\textbf{要证什么}：$|\langle\varphi|\psi\rangle|^2$ 是投影到 $|\varphi\rangle$ 的概率。
+\textbf{怎么证}：展开内积模方，对照 Born 法则。\textbf{数值核对}：
+$|+\rangle$ 在 $|0\rangle$ 上概率 1/2。\textbf{用在正文哪节}：1.2。
+\textbf{常见错解}：取内积本身而不是模方。
+
+\noindent\textbf{4. 酉算符保内积}
+\textbf{要证什么}：$\langle U\varphi|U\psi\rangle=\langle\varphi|\psi\rangle$。
+\textbf{怎么证}：代入 $U^\dagger U=I$。\textbf{数值核对}：任意两态作用前后
+内积不变。\textbf{用在正文哪节}：2.1。\textbf{常见错解}：把酉算符当成
+可耗散演化。
+
+\noindent\textbf{5. 厄米本征值为实}
+\textbf{要证什么}：$A=A^\dagger$ 的本征值满足 $\lambda=\lambda^*$。
+\textbf{怎么证}：左乘本征态对偶，比较 $\langle\psi|A|\psi\rangle$ 与其共轭。
+\textbf{数值核对}：$Z$ 本征值 $\pm1$ 为实。\textbf{用在正文哪节}：2.2。
+\textbf{常见错解}：认为非厄米矩阵也能表示可观测量。
+
+\noindent\textbf{6. 张量积维度}
+\textbf{要证什么}：$m$ 比特空间维度为 $2^m$。\textbf{怎么证}：单维 2，
+张量积维度相乘。\textbf{数值核对}：$m=10$ 维度 1024。\textbf{用在正文哪节}：8.1。
+\textbf{常见错解}：按 $2m$ 或 $m^2$ 估规模。
+
+\noindent\textbf{7. 密度矩阵迹为 1}
+\textbf{要证什么}：$\operatorname{tr}\rho=1$。\textbf{怎么证}：
+$\rho=\sum p_j|\psi_j\rangle\langle\psi_j|$，迹为 $\sum p_j=1$。
+\textbf{数值核对}：任一归一化系综迹为 1。\textbf{用在正文哪节}：8.2。
+\textbf{常见错解}：忘记系综概率归一。
+
+\noindent\textbf{8. 纯态混态判据}
+\textbf{要证什么}：纯态 $\operatorname{tr}\rho^2=1$，混态小于 1。
+\textbf{怎么证}：谱分解后 $\operatorname{tr}\rho^2=\sum\lambda_j^2$，
+纯态只有一个非零元。\textbf{数值核对}：最大混态 $I/2$，迹方 1/2。
+\textbf{用在正文哪节}：8.2。\textbf{常见错解}：把混态等同于纠缠态。
+
+\noindent\textbf{9. Schmidt 秩判纠缠}
+\textbf{要证什么}：秩 1 为乘积态，秩大于 1 为纠缠。
+\textbf{怎么证}：秩 1 分解即外积；秩大于 1 不能写成单乘积。
+\textbf{数值核对}：Bell 态 Schmidt 系数 $1/\sqrt2,1/\sqrt2$，秩 2。
+\textbf{用在正文哪节}：3.2。\textbf{常见错解}：用局部是否混态直接定义纠缠，
+忽略系综来源。
+
+\noindent\textbf{10. CNOT 生成 Bell 态}
+\textbf{要证什么}：$H\otimes I$ 后接 CNOT 把 $|00\rangle$ 变成 $|\Phi^+\rangle$。
+\textbf{怎么证}：按矩阵顺序作用，逐项核对振幅。\textbf{数值核对}：
+输出 $(1,0,0,1)/\sqrt2$。\textbf{用在正文哪节}：4.2。\textbf{常见错解}：
+认为单比特哈德玛门即可造纠缠。
+
+\noindent\textbf{11. 码距与纠错位数}
+\textbf{要证什么}：$d=2t+1$ 的码可纠 $t$ 个错误。\textbf{怎么证}：
+纠错球半径 $t$，球心间距 $d$，不相交方可区分。\textbf{数值核对}：$d=3$ 纠 1 位，
+$d=5$ 纠 2 位。\textbf{用在正文哪节}：6.4。\textbf{常见错解}：把 $d$ 直接
+当作可纠位数。
+
+\noindent\textbf{12. $T_2$ 与 $T_1$ 的关系}
+\textbf{要证什么}：去相位时间受弛豫限制，$T_2$ 不独立于 $T_1$。
+\textbf{怎么证}：$T_2$ 由 $T_1$ 衰减与纯去相位共同贡献。
+\textbf{数值核对}：通常 $T_2\le 2T_1$ 量级。\textbf{用在正文哪节}：5.2。
+\textbf{常见错解}：认为 $T_1$ 长则 $T_2$ 必然长。
+
+\noindent\textbf{13. Grover 步数量级}
+\textbf{要证什么}：迭代次数 $O(\sqrt N)$。\textbf{怎么证}：幅度角每轮
+增量恒定，满幅角度 $\pi/2$。\textbf{数值核对}：$N=2^{24}$，步数 $2^{12}$ 量级。
+\textbf{用在正文哪节}：6.2。\textbf{常见错解}：把平方加速说成指数加速。
+
+\noindent\textbf{14. BQP 包含 P}
+\textbf{要证什么}：经典多项式可解问题都在 BQP 内。\textbf{怎么证}：
+经典线路可编译为酉门序列，误差有界。\textbf{数值核对}：已知包含关系
+$P\subseteq$ BQP。\textbf{用在正文哪节}：7.2。\textbf{常见错解}：
+声称 BQP 包含 NP。
+
+\noindent\textbf{15. 线路成功概率折算}
+\textbf{要证什么}：独立错误率 $e$ 的 $L$ 门线路成功概率约 $(1-e)^L$。
+\textbf{怎么证}：逐门成功概率相乘。\textbf{数值核对}：$e=10^{-3},L=100$，
+约 0.905。\textbf{用在正文哪节}：9.4。\textbf{常见错解}：忽略错误相关性，
+把粗略乘积当精确值。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. EPR 条件关联}
+\textbf{要证什么}：最大纠缠态下，甲测得 0 则乙必为 0。\textbf{怎么证}：
+条件概率 $p(b|a)=|\langle b,a|\Phi^+\rangle|^2/p(a)$。\textbf{数值核对}：
+$p(0|0)=1$，$p(1|0)=0$。\textbf{用在正文哪节}：1.3。\textbf{常见错解}：
+把关联解释为事先约定的经典取值。
+
+\noindent\textbf{2. CHSH 经典上界}
+\textbf{要证什么}：局域隐变量下 $|S|\le2$。\textbf{怎么证}：端点取值 $\pm1$，
+对设置分组代数求和。\textbf{数值核对}：所有 $E\in[-1,1]$ 时界为 2。
+\textbf{用在正文哪节}：2.2。\textbf{常见错解}：把代数界与量子界混用。
+
+\noindent\textbf{3. CHSH 量子上界}
+\textbf{要证什么}：量子最优 $|S|=2\sqrt2$。\textbf{怎么证}：最大纠缠态配合
+最优测量轴，计算关联函数组合。\textbf{数值核对}：$2\sqrt2\approx2.828$。
+\textbf{用在正文哪节}：2.2。\textbf{常见错解}：认为量子可任意超过 2。
+
+\noindent\textbf{4. 经典模拟指数规模}
+\textbf{要证什么}：完整存 $m$ 比特向量需 $\Theta(2^m)$ 复数。
+\textbf{怎么证}：维度 $2^m$，每振幅一个复数。\textbf{数值核对}：$m=30$
+约 $10^9$ 复数。\textbf{用在正文哪节}：3.1。\textbf{常见错解}：把向量
+规模膨胀当成必然的指数加速。
+
+\noindent\textbf{5. Deutsch 一次查询判定}
+\textbf{要证什么}：量子线路一次黑盒查询区分常量与平衡。\textbf{怎么证}：
+叠加输入加干涉变换，测量输出对应类别。\textbf{数值核对}：经典最坏两次，
+量子查询一次。\textbf{用在正文哪节}：4.2。\textbf{常见错解}：把查询次数
+优势说成端到端时间优势。
+
+\noindent\textbf{6. Shor 周期归约}
+\textbf{要证什么}：分解 $N$ 可归约为求 $a^x\bmod N$ 的周期。
+\textbf{怎么证}：周期 $r$ 偶时由 $\gcd(a^{r/2}\pm1,N)$ 得因子。
+\textbf{数值核对}：$N=15,a=7,r=4$，因子 3、5。\textbf{用在正文哪节}：5.1。
+\textbf{常见错解}：认为 Shor 直接枚举因数。
+
+\noindent\textbf{7. Grover 紧下界}
+\textbf{要证什么}：无序搜索量子至少需 $\Omega(\sqrt N)$ 查询。
+\textbf{怎么证}：黑盒查询复杂度下界论证。\textbf{数值核对}：与上界
+$O(\sqrt N)$ 匹配。\textbf{用在正文哪节}：6.3。\textbf{常见错解}：
+声称存在更优的对数级量子搜索。
+
+\noindent\textbf{8. 离子阱振动总线}
+\textbf{要证什么}：两离子可借集体运动模式耦合。\textbf{怎么证}：激光把
+内部态耦合到共享振动谱，再传到另一离子。\textbf{数值核对}：门保真度
+前沿报告 99\% 以上。\textbf{用在正文哪节}：7.2。\textbf{常见错解}：
+把离子间耦合当成直接电场作用。
+
+\noindent\textbf{9. 超导门速与相干窗口}
+\textbf{要证什么}：可用深度由 $T_2/\tau_g$ 量级约束。\textbf{怎么证}：
+总时长 $D\tau_g$ 须短于相干时间。\textbf{数值核对}：$T_2=100\ \mu s$、
+$\tau_g=20\ \mathrm{ns}$，门时位约 5000。\textbf{用在正文哪节}：8.4。
+\textbf{常见错解}：把门时长与相干时间直接相减比较。
+
+\noindent\textbf{10. 光子损失存活概率}
+\textbf{要证什么}：逐元件损失 $\eta$ 下存活概率 $(1-\eta)^k$。
+\textbf{怎么证}：独立损失连乘。\textbf{数值核对}：$\eta=1\%,k=50$，
+约 0.605。\textbf{用在正文哪节}：9.4。\textbf{常见错解}：把损失与退相干
+错误模型等同处理。
+
+\noindent\textbf{11. 退火与门模型不可混比}
+\textbf{要证什么}：专用退火机与通用门机的加速比不可直接换算。
+\textbf{怎么证}：资源对象、任务编码与基线口径不同。\textbf{数值核对}：
+无统一换算系数。\textbf{用在正文哪节}：10.1。\textbf{常见错解}：
+用退火问题规模佐证通用机能力。
+
+\noindent\textbf{12. 逻辑错误率码距外推}
+\textbf{要证什么}：$p_L\propto A\lambda^d$，$\lambda<1$ 时码距增大错误率下降。
+\textbf{怎么证}：按错误随码距指数衰减拟合。\textbf{数值核对}：小码距
+三点斜率稳定才可外推。\textbf{用在正文哪节}：12.2。\textbf{常见错解}：
+把小数据集外推到远超观测码距的区间。

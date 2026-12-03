@@ -1,0 +1,86 @@
+\chapter{1858 Cayley：矩阵作为代数对象}
+\markboth{第 5 章\quad 1858 Cayley}{第 5 章\quad 1858 Cayley}
+
+1858 年，矩阵第一次被当作独立的代数对象来研究：有加法、乘法、单位元、逆元，
+满足一套自己的规则。这是四次重写中的第二次——从方程组里的系数表，变成变换的坐标表示。
+代价：脱离具体题目之后，要专门研究乘法规则何时成立，交换律与除法不能照搬数的经验。
+
+\section{Sylvester 命名与 Cayley 回忆录}
+
+Sylvester 1850 年借用拉丁语“matrix（母体）”称呼矩形数组；Cayley 1858 年
+在《矩阵理论回忆录》中系统定义矩阵运算。同一时期 Grassmann、Hamiltion 的
+代数工作提供了“不满足交换律的代数”这一背景。
+
+\begin{equation}
+A=(a_{ij})_{m\times n},\qquad
+A+B=(a_{ij}+b_{ij}),\qquad
+(AB)_{ij}=\sum_k a_{ik}b_{kj}.
+\end{equation}
+
+\textbf{矩阵从此不再依附某道方程组}，可以脱离具体 $b$ 单独讨论。
+
+\section{矩阵乘法与代数规则}
+
+Cayley 明确了乘法的维度规则、结合律、分配律；同时指出乘法一般不可交换：
+
+\begin{equation}
+(AB)C=A(BC),\qquad A(B+C)=AB+AC,\qquad AB\neq BA.
+\end{equation}
+
+乘法对应映射复合（第 1 章），所以结合律在精确算术下成立；不可交换来自复合次序。
+矩阵幂次、多项式随之定义，Cayley--Hamilton 定理在回忆录中给出陈述。
+
+\section{转置、逆与方阵代数}
+
+方阵被当作一代数系统：单位阵 $I$、零阵、逆阵 $A^{-1}$、转置 $A^T$。
+可逆性由行列式非零刻画（第 3 章）。\textbf{代数对象的好处是可以不涉及几何图像
+直接推导规则}；代价是方阵之外（长方阵）的逆只能推广为伪逆，留待 SVD 时代。
+
+\section{算例：$2\times2$ 乘法与伴随}
+
+取 $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$，
+$B=\begin{pmatrix}5&6\\7&8\end{pmatrix}$：
+
+\begin{equation}
+AB=\begin{pmatrix}1\cdot5+2\cdot7&1\cdot6+2\cdot8\\
+3\cdot5+4\cdot7&3\cdot6+4\cdot8\end{pmatrix}
+=\begin{pmatrix}19&22\\43&50\end{pmatrix}.
+\end{equation}
+
+交换次序：$BA=\begin{pmatrix}23&34\\31&46\end{pmatrix}\neq AB$。
+$A$ 的行列式 $4-6=-2$，可逆；伴随矩阵为 $\begin{pmatrix}4&-2\\-3&1\end{pmatrix}$。
+
+\section{深入：这一步丢掉了几何直观吗}
+
+把矩阵从题目中抽出，换来了一般理论，也带来两点变化：
+
+\begin{enumerate}
+  \item \textbf{几何图像被推迟}：代数规则先成立，主轴、拉伸等几何解释要到第 6、7 章才补齐。
+  \item \textbf{非交换需要重新学}：数的直觉（交换、消去律）不能直接搬到矩阵，$AB=AC$ 推不出 $B=C$。
+\end{enumerate}
+
+\textbf{Cayley 的选择是先立代数框架，再回填几何}；这一路径决定了线性代数教材
+常先讲运算规则，后讲空间图像。
+
+\begin{keypoint}
+\kp{一句话}1858 年矩阵成为代数对象：可加、可乘、有单位与逆，结合律成立、交换律一般不成立。
+\textbf{对象独立出来，规则就得单独研究。}
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、“matrix”的出处。}Sylvester 1850 年在论文中用 matrix 指
+由阵列生成行列式的“母体”；术语后经 Cayley 的工作固定为阵列本身。
+
+\noindent\textbf{二、Cayley--Hamilton 定理。}1858 年回忆录中 Cayley 对 $2\times2$
+情形直接验证，一般情形的证明由 Frobenius 1878 年给出。
+
+\noindent\textbf{三、哈密顿四元数的背景。}Hamilton 1843 年四元数乘法不可交换，
+为“非交换代数”提供了先例；矩阵代数是同一思路在线性阵列上的落地。
+
+\section{格局判断}
+
+19 世纪中期的数学风气是整理一般代数结构，Cayley 把阵列纳入这套框架。
+\textbf{选择“先定义运算规则”，是为了让矩阵脱离具体题目进入一般推导}；
+几何解释与无穷维推广分别在后面几十年补上。
+
+\needspace{15\baselineskip}

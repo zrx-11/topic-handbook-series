@@ -1,0 +1,519 @@
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{算法年表}
+\markboth{附录 D\quad 算法年表}{附录 D\quad 算法年表}
+
+这张表只收录改变了主流做法的工作，不是完整清单。判断标准是：
+它提出的东西在二十年后还出现在教材或工程里，或者它否定了某个当时的主流做法。
+
+{\small
+\begin{longtable}{@{}p{1.0cm}>{\raggedright\arraybackslash}p{4.0cm}p{3.2cm}p{5.4cm}@{}}
+\caption{公元前 300--2026 关键工作年表}\label{tab:timeline-algo}\\
+\toprule
+\theadrow
+年份 & 工作 & 人物/机构 & 关键贡献\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+年份 & 工作 & 人物/机构 & 关键贡献\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+前 300 & 《几何原本》辗转相除 & Euclid & 第一个有名有姓的算法 \\
+前 240 & 埃拉托斯特尼筛法 & Eratosthenes & 筛法，$O(n\log\log n)$ \\
+约 1 世纪 & 《九章算术》方程术 & 中国算家 & 高斯消元的前身 \\
+820 & 《代数学》 & al-Khwarizmi & “算法”一词的来源 \\
+1805 & 高斯插值/FFT 前身 & Gauss & 三角插值的快速计算 \\
+1844 & 拉梅定理 & Lamé & 欧几里得步数上界 \\
+1936 & 可计算数与停机问题 & Turing & 计算模型与不可判定 \\
+1945 & 归并排序程序 & von Neumann & 第一个存储程序排序 \\
+1947 & 单纯形法 & Dantzig & 线性规划的工业算法 \\
+1952 & Huffman 编码 & Huffman & 最优前缀码 \\
+1956 & 最大流/最小生成树 & Ford--Fulkerson, Kruskal & 增广路、贪心 MST \\
+1957 & Prim 算法 & Prim & 稠密图 MST \\
+1958 & Bellman--Ford & Bellman, Ford & 负权最短路 \\
+1959 & Dijkstra、Shell 排序 & Dijkstra, Shell & 非负最短路、分组插入 \\
+1961 & 快速排序 & Hoare & 分治划分、就地排序 \\
+1965 & FFT、复杂度层级 & Cooley--Tukey, Hartmanis--Stearns & $n\log n$、时间层级 \\
+1969 & Strassen 乘法 & Strassen & $O(n^{2.807})$ \\
+1971 & Cook 定理、Schönhage--Strassen & Cook 等 & NP 完全、整数乘法 \\
+1972 & Karp 21 问、Klee--Minty、B-tree & Karp, Klee--Minty, Bayer--McCreight & NPC 清单、指数反例、外存 \\
+1972 & Edmonds--Karp & Edmonds, Karp & 最短增广路 \\
+1973 & 后缀树 & Weiner & 字符串结构 \\
+1975 & 并查集 $O(\alpha)$ & Tarjan & 摊还分析 \\
+1976 & Christofides、Rabin 素性 & Christofides, Rabin & 1.5-近似、随机测试 \\
+1977 & KMP、Solovay--Strassen & Knuth 等 & 线性匹配、随机素性 \\
+1984 & JL 降维 & Johnson, Lindenstrauss & 随机投影保距 \\
+1985 & splay、列表更新竞争比 & Sleator--Tarjan & 摊还、在线 \\
+1987 & 斐波那契堆 & Fredman--Tarjan & $O(1)$ 减键 \\
+1990 & 并行扫描 & Blelloch & work/span \\
+1992 & PCP 定理 & Arora 等 & 近似硬度 \\
+1994 & Shor 算法 & Shor & 量子整数分解 \\
+1996 & Grover 搜索 & Grover & 量子 $\sqrt n$ 搜索 \\
+1998 & PageRank & Brin--Page & 幂迭代排序 \\
+1999 & 缓存无关算法 & Frigo 等 & 不知 $M,B$ 的最优 I/O \\
+2002 & AKS 素性测试 & Agrawal, Kayal,\newline Saxena & 确定多项式素性 \\
+2004 & Count-Min、MapReduce & Cormode, Muthukrishnan,\newline Dean, Ghemawat & 流频次、两阶段模型 \\
+2006 & 差分隐私 & Dwork & 隐私预算 \\
+2018 & 学习增强算法 & Lykouris--Vassilvitskii & 竞争比 + 预测误差 \\
+2019 & 整数乘法 $O(n\log n)$ & Harvey--van der Hoeven & 上界贴住下界 \\
+2022 & AlphaTensor & DeepMind & 搜索矩阵乘法 \\
+2023 & AlphaDev、FunSearch & DeepMind & 指令级排序、程序搜索 \\
+2026 & 混合代价模型 & 多家 & GPU/端侧/量子并行 \\
+\bottomrule
+\end{longtable}}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+按主题分组，每组三到五篇。标“必读”的是改变过主流做法的那几篇。
+
+\section*{E.1\quad 前史与可计算性}
+\begin{itemize}
+  \item Euclid, \emph{Elements}, Book VII. 必读（辗转相除）。
+  \item Turing, \emph{On computable numbers}, 1936. 必读。
+  \item Knuth, \emph{The Art of Computer Programming}, Vol. 1--3.
+\end{itemize}
+
+\section*{E.2\quad 复杂度与难度}
+\begin{itemize}
+  \item Cook, \emph{The complexity of theorem-proving procedures}, 1971. 必读。
+  \item Karp, \emph{Reducibility among combinatorial problems}, 1972. 必读。
+  \item Arora \& Barak, \emph{Computational Complexity: A Modern Approach}, 2009.
+\end{itemize}
+
+\section*{E.3\quad 近似、随机与在线}
+\begin{itemize}
+  \item Christofides, \emph{Worst-case analysis of a new heuristic for the TSP}, 1976.
+  \item Rabin, \emph{Probabilistic algorithm for testing primality}, 1976.
+  \item Sleator \& Tarjan, \emph{Amortized efficiency of list update and paging rules}, 1985.
+  \item Williamson \& Shmoys, \emph{The Design of Approximation Algorithms}, 2011.
+\end{itemize}
+
+\section*{E.4\quad 数据结构与摊还}
+\begin{itemize}
+  \item Tarjan, \emph{Efficiency of a good but not linear set union algorithm}, 1975. 必读。
+  \item Fredman \& Tarjan, \emph{Fibonacci heaps and their uses}, 1987.
+  \item Okasaki, \emph{Purely Functional Data Structures}, 1998.
+\end{itemize}
+
+\section*{E.5\quad 并行与外存}
+\begin{itemize}
+  \item Blelloch, \emph{Prefix sums and their applications}, 1990.
+  \item Frigo et al., \emph{Cache-oblivious algorithms}, 1999. 必读。
+  \item JáJá, \emph{An Introduction to Parallel Algorithms}, 1992.
+\end{itemize}
+
+\section*{E.6\quad 现代}
+\begin{itemize}
+  \item Cormode \& Muthukrishnan, \emph{An improved data stream summary}, 2004.
+  \item Harvey \& van der Hoeven, \emph{Integer multiplication in $O(n\log n)$}, 2019. 必读。
+  \item Lykouris \& Vassilvitskii, \emph{Competitive caching with machine-learned predictions}, 2018.
+  \item Fawzi et al., \emph{Discovering faster matrix multiplication algorithms}, 2022.
+\end{itemize}
+
+\chapter{从零实现：并查集、堆与 Dijkstra}
+\markboth{附录 F\quad 从零实现}{附录 F\quad 从零实现}
+
+只用 Python，三段代码。目的是让第 3、4 章的每个下标对上，不做性能优化。
+
+\section*{F.1\quad 并查集}
+
+\begin{lstlisting}[style=py]
+class DSU:
+    def __init__(self, n):
+        self.p = list(range(n))
+        self.r = [0]*n
+    def find(self, x):
+        while self.p[x] != x:
+            self.p[x] = self.p[self.p[x]]  # path halving
+            x = self.p[x]
+        return x
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra == rb: return False
+        if self.r[ra] < self.r[rb]: ra, rb = rb, ra
+        self.p[rb] = ra
+        if self.r[ra] == self.r[rb]: self.r[ra] += 1
+        return True
+\end{lstlisting}
+
+\texttt{path halving} 是路径压缩的轻量版：每次把节点指向祖父，摊还仍是 $O(\alpha(n))$。
+
+\section*{F.2\quad 二叉堆}
+
+\begin{lstlisting}[style=py]
+import heapq
+# heapq is a min-heap: push/pop are O(log n), heapify is O(n)
+
+def dijkstra(n, adj, src):
+    INF = float('inf')
+    dist = [INF]*n
+    dist[src] = 0
+    pq = [(0, src)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d != dist[u]:
+            continue
+        for v, w in adj[u]:
+            nd = d + w
+            if nd < dist[v]:
+                dist[v] = nd
+                heapq.heappush(pq, (nd, v))
+    return dist
+\end{lstlisting}
+
+\texttt{if d != dist[u]: continue} 是“懒惰删除”：堆里可能有旧条目，弹出时跳过。
+
+\section*{F.3\quad 快排与三路划分}
+
+\begin{lstlisting}[style=py]
+def quicksort(a, lo, hi):
+    while lo < hi:
+        if hi - lo < 16:
+            a[lo:hi+1] = sorted(a[lo:hi+1])
+            return
+        pivot = a[(lo+hi)//2]
+        lt, i, gt = lo, lo, hi
+        while i <= gt:
+            if a[i] < pivot:
+                a[lt], a[i] = a[i], a[lt]; lt += 1; i += 1
+            elif a[i] > pivot:
+                a[gt], a[i] = a[i], a[gt]; gt -= 1
+            else:
+                i += 1
+        quicksort(a, lo, lt-1)
+        lo = gt+1
+\end{lstlisting}
+
+三处值得对照正文：
+
+\begin{enumerate}
+  \item 三路划分把等于 pivot 的元素一次归位，重复键多时避免退化；
+  \item 小数组切到插入排序（这里的 \texttt{sorted} 是示意），是常数优化；
+  \item 尾递归改循环（\texttt{lo = gt+1}），把递归深度压到 $O(\log n)$。
+\end{enumerate}
+
+\chapter{术语与符号}
+\markboth{附录 G\quad 术语与符号}{附录 G\quad 术语与符号}
+
+\begin{longtable}{@{}p{4.2cm}p{3.4cm}p{7.4cm}@{}}
+\caption{第二部术语}\label{tab:glossary2-algo}\\
+\toprule
+\theadrow
+中文 & English & 一句话 \\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+中文 & English & 一句话 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+竞争比 & competitive ratio & 在线/离线最优之比 \\
+近似比 & approximation ratio & 算法/最优之上界 \\
+整数间隙 & integrality gap & LP 与整数最优之比 \\
+证书 & certificate & 可多项式验证的解 \\
+归约 & reduction & 保答案的多项式变换 \\
+摊还 & amortized & 一串操作的平均 \\
+关键路径 & span & 无限处理器下的时间 \\
+工作 & work & 单处理器总时间 \\
+I/O 复杂度 & I/O complexity & 块搬运次数 \\
+缓存无关 & cache-oblivious & 不知 $M,B$ 的最优阶 \\
+势函数 & potential function & 摊还分析的工具 \\
+敏感度 & sensitivity & 一条记录改变输出的幅度 \\
+隐私预算 & privacy budget & 差分隐私的 $\epsilon$ \\
+预测误差 & prediction error & 学习增强的 $\eta$ \\
+自动算法发现 & algorithm discovery & 搜索替代手工设计 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+五道题，覆盖第 2、3、6、7、8 章的核心。答案在附录 H 与 J 里。
+
+\begin{enumerate}
+  \item 证明 $T(n)=2T(n/2)+n$ 的解是 $\Theta(n\log n)$（用递归树与代入各一次）。
+  \item 证明建堆的下滤总代价是 $O(n)$。
+  \item 推导开放寻址失败查找的期望探测数 $1/(1-\alpha)$。
+  \item 证明极大匹配给出顶点覆盖的 2-近似。
+  \item 推导外存归并排序的 I/O 次数 $O((n/B)\log_{M/B}(n/M))$。
+\end{enumerate}
+
+\chapter{推导补遗：十五处跳过的步骤}
+\markboth{附录 I\quad 推导补遗：十五处跳过的步骤}{附录 I\quad 推导补遗：十五处跳过的步骤}
+
+正文为了节奏，把十几处推导压成了一句“可以证明”。这个附录把它们写到底，
+每条都给出“要证什么、怎么证、数值核对、用在正文哪节”。
+
+\section*{I.1\quad 欧几里得的步数}
+
+要证：$\gcd(a,b)$ 的步数 $O(\log\min(a,b))$。
+
+设 $a>b$，写 $a=qb+r$。若 $b\le a/2$，下一步的较小数 $r<b\le a/2$；
+若 $b>a/2$，则 $q=1$，$r=a-b<a/2$。两种情形都让“较小数”在\textbf{两步内减半}，
+所以步数 $\le2\log_2\min(a,b)$。最坏是相邻斐波那契数，比值逼近 $\varphi=1.618$，
+步数 $\approx\log_\varphi(\min)$。
+
+\section*{I.2\quad 筛法的 $n\log\log n$}
+
+要证：埃氏筛的划除次数 $O(n\log\log n)$。
+
+每个素数 $p$ 划掉 $\le n/p$ 个数，总代价
+
+\begin{equation}
+\sum_{p\le n}\frac np=n\sum_{p\le n}\frac1p=n\ln\ln n+O(n),
+\end{equation}
+
+用了梅滕斯定理 $\sum_{p\le n}1/p=\ln\ln n+O(1)$。\textbf{核对}：$n=10^6$，
+$\ln\ln n=\ln13.8\approx2.62$，划除约 $2.6\times10^6$ 次。
+
+\section*{I.3\quad 主定理情形 1 的骨架}
+
+$f(n)=O(n^{\log_b a-\epsilon})$。递归树第 $j$ 层有 $a^j$ 个节点，每个代价
+$f(n/b^j)\le c(n/b^j)^{\log_b a-\epsilon}$。层总和
+
+\begin{equation}
+a^j f(n/b^j)\le c\,n^{\log_b a-\epsilon}\Big(\frac{a}{b^{\log_b a-\epsilon}}\Big)^j
+=c\,n^{\log_b a-\epsilon}\,(b^{\epsilon})^j,
+\end{equation}
+
+公比 $b^{\epsilon}>1$，几何级数由底层（叶子）支配，叶子 $a^{\log_b n}=n^{\log_b a}$。
+
+\section*{I.4\quad 建堆为什么是 $O(n)$}
+
+高度 $h$ 的节点至多 $n/2^{h+1}$ 个，下滤代价 $O(h)$：
+
+\begin{equation}
+\sum_{h\ge0}\frac{n}{2^{h+1}}h=\frac n2\sum_{h\ge0}\frac{h}{2^h}=n.
+\end{equation}
+
+用了 $\sum h/2^h=2$。\textbf{核对}：$n=1024$ 时上界约 1024 次交换，
+而上滤建堆最坏约 $1024\log_2 1024=10{,}240$ 次。
+
+\section*{I.5\quad 开放寻址的失败查找}
+
+负载因子 $\alpha=n/m$。第 $k$ 次探测仍被占用的概率 $\alpha^k$，所以期望探测数
+
+\begin{equation}
+\E[K]=\sum_{k\ge1}\Pr[K\ge k]=\sum_{k\ge1}\alpha^{k-1}=\frac1{1-\alpha}.
+\end{equation}
+
+$\alpha=0.5$ 给 2，$\alpha=0.9$ 给 10。\textbf{成功查找}是另一条式子：
+$\frac1\alpha\ln\frac1{1-\alpha}$，$\alpha=0.5$ 给 1.39。
+
+\section*{I.6\quad $\alpha(n)$ 从哪来}
+
+路径压缩 + 按秩合并的摊还代价满足递归
+
+\begin{equation}
+\alpha(n)=\min\{k:\ A_k(1)\ge n\},\qquad A_{k+1}(m)=A_k^{(m+1)}(1),
+\end{equation}
+
+即阿克曼函数的反函数。它增长极慢：$A_4(1)$ 已经是一个塔式数，
+所以 $\alpha(n)\le4$ 对一切可写出的 $n$ 成立。
+
+\section*{I.7\quad BFS 的 $O(V+E)$}
+
+每个顶点入队一次、出队一次，$O(V)$；每条无向边在两端各被枚举一次，$O(E)$。
+合计 $O(V+E)$。若用邻接矩阵，枚举邻居是 $O(V)$ 每次，总计 $O(V^2)$。
+
+\section*{I.8\quad 快排的期望比较数}
+
+$n$ 个元素，任意一对 $i<j$ 被比较，当且仅当二者中较早被选为 pivot 的那个是
+区间 $[i,j]$ 内第一个被选的。概率 $2/(j-i+1)$。于是
+
+\begin{equation}
+\E[C_n]=\sum_{i<j}\frac2{j-i+1}=2\sum_{k=2}^{n}\frac{n-k+1}{k}=2(n+1)H_n-4n.
+\end{equation}
+
+近似 $2n\ln n$。\textbf{核对}：$n=100$，$2\cdot101\cdot5.187-400\approx647$，
+而 $2n\ln n\approx921$——近似式在 $n=100$ 偏大，$n=10^4$ 才贴合。
+
+\section*{I.9\quad Chernoff 界的推导}
+
+对任意 $t>0$，用 Markov 不等式：
+
+\begin{equation}
+\Pr[X\ge(1+\delta)\mu]=\Pr[e^{tX}\ge e^{t(1+\delta)\mu}]
+\le e^{-t(1+\delta)\mu}\,\E[e^{tX}].
+\end{equation}
+
+独立和的矩母函数 $\E[e^{tX}]\le\exp(\mu(e^t-1))$（$X_i\in[0,1]$）。
+取 $t=\ln(1+\delta)$ 并化简，得 $\exp(-\mu\delta^2/3)$（$0<\delta<1$）。
+
+\section*{I.10\quad 集合覆盖的 $H_n$}
+
+设贪心第 $i$ 步覆盖 $c_i$ 个新元素，剩余 $r_i$ 个。最优解至多用 $OPT$ 个集合覆盖剩余，
+所以最大的集合至少覆盖 $r_i/OPT$ 个，$c_i\ge r_i/OPT$。第 $i$ 个元素按
+“被覆盖时剩余数”计费，得到 $\sum_{i}1/r_i\le H_n$，总集合数 $\le OPT\cdot H_n$。
+
+\section*{I.11\quad 顶点覆盖的 2-近似}
+
+取极大匹配 $M$（不能再加边）。$A$ = $M$ 的所有端点，$|A|=2|M|$。
+任何顶点覆盖必须覆盖 $M$ 的每条边，而 $M$ 的边两两不共享端点，
+所以至少要 $|M|$ 个顶点：$OPT\ge|M|$。于是
+
+\begin{equation}
+|A|=2|M|\le2\,OPT.
+\end{equation}
+
+$K_3$：$M$ 一条边，$A=2$，$OPT=2$，比值 1；$K_4$ 的完全匹配 $|M|=2$，$A=4$，$OPT=2$，比值 2（紧）。
+
+\section*{I.12\quad work-span 的两个下界}
+
+$T_p\ge T_1/p$：$p$ 个处理器总共只有 $pT_p$ 的工作容量。
+$T_p\ge T_\infty$：关键路径上的操作必须串行，任何处理器数都压不下去。
+
+\section*{I.13\quad 外存归并的 I/O}
+
+$M/B$ 路归并：每趟把 $n$ 个元素读一遍写一遍，$2n/B$ 次 I/O；
+趟数 $\log_{M/B}(n/M)$（从 $M$ 大小的初始段归并到 $n$）。
+
+\begin{equation}
+\text{I/O}=O\!\left(\frac nB\log_{M/B}\frac nM\right).
+\end{equation}
+
+\section*{I.14\quad $\log(n!)$ 的积分}
+
+\begin{equation}
+\ln(n!)=\sum_{i=1}^n\ln i\ \ge\ \int_1^n\ln x\,dx=n\ln n-n+1.
+\end{equation}
+
+换底：$\log_2(n!)\ge n\log_2 n-1.4427n$。上界用 $\sum\ln i\le\int_1^{n+1}\ln x\,dx$，
+同阶。
+
+\section*{I.15\quad SAT 到 3SAT 的规模}
+
+长度 $k>3$ 的子句 $(l_1\lor\cdots\lor l_k)$ 引入 $k-3$ 个新变量 $y_1,\dots$，写成
+
+\begin{equation}
+(l_1\lor l_2\lor y_1)\land(\bar y_1\lor l_3\lor y_2)\land\cdots\land(\bar y_{k-3}\lor l_{k-1}\lor l_k).
+\end{equation}
+
+子句数从 1 变 $k-2$，变量增 $k-3$。总规模 $O(n+m)$，归约线性。
+
+\chapter{推导补遗 II：十二处再往下挖}
+\markboth{附录 J\quad 推导补遗 II：十二处再往下挖}{附录 J\quad 推导补遗 II：十二处再往下挖}
+
+附录 H 补“跳过的一步”，这个附录补“再往下的一层”：机制、数量级与代价。
+
+\section*{J.1\quad 势能法的形式}
+
+定义势 $\Phi(D)\ge0$，第 $i$ 次操作的摊还代价
+
+\begin{equation}
+\hat c_i=c_i+\Phi(D_i)-\Phi(D_{i-1}).
+\end{equation}
+
+求和望远镜：$\sum\hat c_i=\sum c_i+\Phi(D_n)-\Phi(D_0)\ge\sum c_i$。
+所以摊还上界就是真实上界加一个非负的势差。
+
+\section*{J.2\quad 斐波那契堆的势}
+
+$\Phi=\text{树数}+2\cdot\text{标记数}$。插入：树数 +1，摊还 $O(1)$；
+extract-min：把最小树的孩子全部摊开，树数最多 $O(\log n)$，摊还 $O(\log n)$；
+decrease-key 切断后最多留下一个标记，摊还 $O(1)$。
+
+\section*{J.3\quad splay 的访问引理}
+
+势 $\Phi=\sum_v\log_2(\text{size}(v))$。一次访问把节点转到根，势能上升
+$O(\log n)$，而旋转的实际代价被势能抵消，得到访问引理：一串 $m$ 次访问总代价
+$O(m\log n)$。这是“不用平衡因子也能平衡”的证明核心。
+
+\section*{J.4\quad 全域哈希的构造}
+
+取素数 $p>m$，$a\in[1,p-1]$、$b\in[0,p-1]$：
+
+\begin{equation}
+h_{a,b}(x)=\big((ax+b)\bmod p\big)\bmod m .
+\end{equation}
+
+对 $x\ne y$，$ax+b$ 与 $ay+b$ 在模 $p$ 下不同且均匀，落到同一桶的概率 $\le1/m$。
+这就是“全域”的来源：随机选 $a,b$，任意一对冲突概率都被压到 $1/m$。
+
+\section*{J.5\quad Count-Min 的误差}
+
+每个计数器 $\hat c_t=\sum_x f_x\,[h_t(x)=t]$，期望 $f_x+\epsilon N/2$ 量级。
+用 Markov 与 $d$ 行取最小：
+
+\begin{equation}
+\Pr[\hat f_x>f_x+\epsilon N]\le\delta,
+\end{equation}
+
+宽度 $e/\epsilon$、深度 $\ln(1/\delta)$。误差是\textbf{单边}的：只会高估，不会低估。
+
+\section*{J.6\quad JL 的证明骨架}
+
+随机矩阵 $A\in\R^{k\times n}$，元素独立 $N(0,1/k)$。则
+
+\begin{equation}
+\E\|Ax\|^2=\|x\|^2,\qquad
+\Pr\big[\,|\|Ax\|^2-\|x\|^2|>\epsilon\|x\|^2\,\big]\le2e^{-k\epsilon^2/4}.
+\end{equation}
+
+取 $k=O(\epsilon^{-2}\log n)$，对 $\binom n2$ 对做 union bound，得到全部保距。
+
+\section*{J.7\quad 拉普拉斯机制的敏感度}
+
+计数查询的敏感度 $\Delta f=1$（一条记录最多改变 1）。机制 $M(D)=f(D)+\mathrm{Lap}(\Delta f/\epsilon)$，
+对相邻 $D,D'$：
+
+\begin{equation}
+\frac{\Pr[M(D)=y]}{\Pr[M(D')=y]}\le e^{\epsilon}.
+\end{equation}
+
+$\epsilon$ 越小噪声越大；$\epsilon=1$、$\Delta f=1$ 时噪声尺度为 1。
+
+\section*{J.8\quad 滑雪租赁的竞争比}
+
+经典滑雪租赁竞争比 2（买 vs 租的平衡）。学习增强版：预测租赁时长 $\hat y$，
+误差 $\eta=|\hat y-y|/y$。策略“按预测买/租”给出
+
+\begin{equation}
+\text{竞争比}\le1+O(\eta),
+\end{equation}
+
+且 $\eta$ 大时退回 2。证明靠把“预测错”的损失逐段计入。
+
+\section*{J.9\quad Karatsuba 的递归}
+
+把 $n$ 位乘法拆成三个 $n/2$ 位乘法：
+
+\begin{equation}
+T(n)=3T(n/2)+O(n)\ \Rightarrow\ T(n)=O(n^{\log_2 3})=O(n^{1.585}).
+\end{equation}
+
+关键在于 $(a+b)(c+d)=ac+bd+(ad+bc)$，用一次乘法换出交叉项。
+
+\section*{J.10\quad Strassen 的七个乘积}
+
+\begin{align}
+M_1&=(A+D)(E+H), & M_2&=(C+D)E, & M_3&=A(F-H),\\
+M_4&=D(G-E), & M_5&=(A+B)H, & M_6&=(C-A)(E+F),\\
+M_7&=(B-D)(G+H). & &
+\end{align}
+
+结果 $C_{11}=M_1+M_4-M_5+M_7$，$C_{12}=M_3+M_5$，$C_{21}=M_2+M_4$，
+$C_{22}=M_1-M_2+M_3+M_6$。七次乘法，十八次加减。
+
+\section*{J.11\quad Max-3SAT 的 $7/8$ 从哪来}
+
+随机赋值下，每个三元子句被满足的概率 $7/8$（只有全假才不满足）。所以期望满足比 $7/8$。
+PCP 定理把“近似到 $7/8+\epsilon$”变成 NP 难：不存在多项式算法保证超过 $7/8+\epsilon$。
+这就是“近似硬度”的标准形式。
+
+\section*{J.12\quad 列表更新竞争比的下界}
+
+构造交替访问：每次都访问最久未用的元素，move-to-front 每次付 $n$，
+而离线最优把该元素放前面，每次付 $1$。比值趋近 2，所以竞争比不能低于 2——
+move-to-front 的 2 是紧的。

@@ -1,0 +1,471 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{计算科学大事年表（1805--2026）}\label{tab:chronE}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1805 & Gauss 用分治分解做轨道插值 & FFT 递归分解的数学先例 \\
+1910 & Richardson 着手数值天气预报手算 & 差分与松弛进入大气方程 \\
+1922 & Richardson《数值过程天气预报》出版 & 记录人力与问题规模的差距 \\
+1935 & Southwell 手工松弛法系统化 & 迭代思想在结构力学成型 \\
+1943 & Courant 分片线性变分解边值问题 & 有限元思想的数学前身 \\
+1945 & von Neumann 起草 EDVAC 报告初稿 & 存储程序概念正式表述 \\
+1946 & ENIAC 在宾夕法尼亚公开 & 电子管进入数值计算 \\
+1948 & Manchester Baby 运行存储程序程序 & 存储程序机器落地样本 \\
+1949 & EDSAC 完成并投入运行 & 早期存储程序实用机器 \\
+1950 & Lanczos 特征值迭代论文；人工粘性提出 & Krylov 递推与流体耗散补救 \\
+1952 & Curtis 与 Hirschfelder 识别刚性现象 & 快慢模态悬殊问题进入视野 \\
+1956 & Turner、Clough 等提出结构单元 & 有限元工程实现起步 \\
+1957 & Fortran I 发布 & 公式翻译脱离汇编编程 \\
+1960 & Clough 使用“有限元”术语 & 方法命名与结构分析成型 \\
+1961 & Francis 提出 QR 算法 & 全谱特征值算法系统化 \\
+1963 & Dahlquist 发表 A-稳定性论文 & 多步法稳定性理论与阶数屏障 \\
+1965 & Cooley 与 Tukey 发表快速 DFT & $O(N\log N)$ 变换成型 \\
+1971 & Gear 发展 BDF 刚性求解方法 & 隐式多级递推成为刚性标准解法 \\
+1976 & Cray-1 向量机交付 & 向量流水线进入科学计算 \\
+1977 & Brandt 系统提出多重网格 & 椭圆问题近线性收敛求解 \\
+1983 & 超立方体分布存储并行机出现 & 节点并行与消息传递成型 \\
+1991 & 稀疏直接法与预处理子工程化 & 大规模 PDE 求解器组合定型 \\
+2007 & NVIDIA 发布 CUDA & GPU 面向通用计算编程 \\
+2008 & Roadrunner 首台千万亿次机器 & PF 级 LINPACK 口径交付 \\
+2022 & Frontier 首台 exascale 机器上线 & 百亿亿次异构系统交付 \\
+2026 & 本书截点 & 异构并行与混合精度持续演进 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、数值分析教材（必读）}
+\begin{itemize}
+  \item 李庆扬、王能超、易大义，《数值分析》——误差、插值、数值积分与线性方程组的
+        标准中文讲法；
+  \item Stoer 与 Bulirsch，《Introduction to Numerical Analysis》——误差估计与算法
+        口径清楚的德语系教材。
+\end{itemize}
+
+\noindent\textbf{二、数值线性代数（必读）}
+\begin{itemize}
+  \item Golub 与 Van Loan，《Matrix Computations》——分解、迭代与稀疏方法的综合手册；
+  \item Trefethen 与 Bau，《Numerical Linear Algebra》——Krylov 子空间与稳定性的
+        紧凑入门讲法。
+\end{itemize}
+
+\noindent\textbf{三、偏微分方程数值解（必读）}
+\begin{itemize}
+  \item Morton 与 Mayers，《Numerical Solution of Partial Differential Equations》——
+        差分、稳定性与流体格式的入门脉络；
+  \item Quarteroni、Valli 等的 PDE 数值教材——有限元与有限体积的系统对照。
+\end{itemize}
+
+\noindent\textbf{四、有限元（选读）}
+\begin{itemize}
+  \item Zienkiewicz 等的有限元教材——从结构力学向多物理场扩散的工程脉络；
+  \item Braess，《Finite Elements》——变分基础、单元类型与锁死问题的理论口径。
+\end{itemize}
+
+\noindent\textbf{五、并行与高性能计算（选读/动手）}
+\begin{itemize}
+  \item 并行算法与域分解教材——粒度划分、负载均衡与通信口径；
+  \item Top500 榜单与系统公开文档——按 LINPACK 口径核对机器规模、架构与能效比。
+\end{itemize}
+
+\noindent\textbf{六、快速变换（选读）}
+\begin{itemize}
+  \item Van Loan，《Computational Frameworks for the Fast Fourier Transform》——
+        FFT 分治结构与复数运算框架；
+  \item 正弦、余弦与 Walsh 变换文献——结构化分解在不同基上的推广。
+\end{itemize}
+
+\noindent\textbf{七、丛书对照（选读）}
+\begin{itemize}
+  \item 丛书《算法：一部代价演化史》——复杂度类与数据结构归该书；本书只在求解器内部
+        当刻度用。
+  \item 丛书《矩阵：一部结构演化史》——矩阵结构与分解的理论对象归该书；本书把矩阵当
+        解方程工具。
+\end{itemize}
+
+\chapter{从零实现：六个小实验}
+\markboth{附录 F\quad 从零实现：六个小实验}{附录 F\quad 从零实现：六个小实验}
+
+以下代码在装有 NumPy 的 Python 环境可直接跑，用来“看见”正文里的概念。数值口径：
+确定性构造，结果随机器精度在末位波动。
+
+\noindent\textbf{1. 一维热传导显式格式}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+# 区间 [0,1]，两端 Dirichlet 为 0，初值 sin(pi x)，c=1
+N = 40
+h = 1.0 / N
+dt = h**2 / 2.5          # 满足 dt <= h^2/2
+x = np.linspace(0, 1, N + 1)
+u = np.sin(np.pi * x)
+u[0] = u[-1] = 0.0
+
+for _ in range(200):
+    lap = (u[2:] - 2 * u[1:-1] + u[:-2]) / h**2
+    u[1:-1] += dt * lap
+
+exact = np.exp(-np.pi**2 * 200 * dt) * np.sin(np.pi * x)
+print("显式格式最大误差 =", round(np.max(np.abs(u - exact)), 6))
+\end{lstlisting}
+
+\noindent\textbf{2. Jacobi 迭代解三对角系统}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+# n 个内部节点的三对角系统，对角 4，次对角 -1，右端 1
+n = 39
+A = np.diag(4 * np.ones(n)) - np.diag(np.ones(n - 1), 1) \
+    - np.diag(np.ones(n - 1), -1)
+b = np.ones(n)
+x = np.zeros(n)
+
+for k in range(5000):
+    x_new = np.zeros(n)
+    for i in range(n):
+        s = b[i]
+        if i > 0:
+            s -= A[i, i - 1] * x[i - 1]
+        if i < n - 1:
+            s -= A[i, i + 1] * x[i + 1]
+        x_new[i] = s / A[i, i]
+    if np.max(np.abs(x_new - x)) < 1e-8:
+        break
+    x = x_new
+print("Jacobi 迭代步数 =", k, " 首分量 =", round(x[0], 4))
+\end{lstlisting}
+
+\noindent\textbf{3. 幂迭代求最大模特征值}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+A = np.array([[2.0, 1.0], [1.0, 2.0]])
+v = np.array([1.0, 0.0])
+
+for _ in range(50):
+    w = A @ v
+    v = w / np.linalg.norm(w)
+
+lam = v @ A @ v / (v @ v)
+print("主特征值 =", round(lam, 6), " 特征方向 =", np.round(v, 4))
+\end{lstlisting}
+
+\noindent\textbf{4. 复合 Simpson 求积}
+\begin{lstlisting}[style=py]
+# 纯 Python 实现复合 Simpson，求 int_0^1 x^2 dx = 1/3
+def simpson(f, a, b, m):
+    # m 为偶数段数
+    h = (b - a) / m
+    s = f(a) + f(b)
+    for i in range(1, m):
+        x = a + i * h
+        s += (4 if i % 2 else 2) * f(x)
+    return s * h / 3
+
+val = simpson(lambda t: t * t, 0.0, 1.0, 10)
+print("Simpson 积分 =", round(val, 6), " 解析值 =", 1 / 3)
+\end{lstlisting}
+
+\noindent\textbf{5. 稀疏 CSR 矩阵--向量乘法}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+# 三对角矩阵存为 CSR：data, indices, indptr
+data = np.array([-1, 2, -1, -1, 2, -1, -1, 2], dtype=float)
+indices = np.array([0, 0, 1, 1, 1, 2, 2, 2])
+indptr = np.array([0, 2, 5, 8])
+x = np.array([1.0, 2.0, 3.0])
+y = np.zeros(len(indptr) - 1)
+
+for i in range(len(y)):
+    y[i] = data[indptr[i]:indptr[i + 1]] @ x[indices[indptr[i]:indptr[i + 1]]]
+print("CSR 乘法结果 =", y)
+\end{lstlisting}
+
+\noindent\textbf{6. 刚性系统的显式步长约束演示}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+# 对角系统 y' = diag(-1, -1000) y，显式 Euler 稳定要求 |1 + lam*dt| <= 1
+for lam in (-1.0, -1000.0):
+    dt_max = 2.0 / abs(lam)
+    print(f"lambda={lam:>7}: 显式步长上限 dt <= {dt_max}")
+
+# 隐式向后 Euler 对两模态均阻尼，步长由慢模态与截断误差定
+print("隐式格式不受快模态 1000 倍步长限制")
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termH}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+松弛法 & relaxation method & 手工逐点调残差的迭代前身 \\
+存储程序 & stored-program & 指令与数据同存存储器、按地址取指 \\
+定点数 & fixed-point number & 小数点位置固定、数值范围受限的数制 \\
+Lanczos 递推 & Lanczos recurrence & 短三项关系三对角化大型对称矩阵 \\
+Householder 反射 & Householder reflection & 保范正交反射，用于稳定三角化 \\
+人工粘性 & artificial viscosity & 激波附近加数值耗散抑制振荡 \\
+公式翻译 & formula translation & 高层语句翻成机器码的早期编译概念 \\
+快速傅里叶变换 & fast Fourier transform & 分治把 DFT 降到 $O(N\log N)$ \\
+A-稳定性 & A-stability & 对所有负实部特征值放大因子不越单位圆 \\
+后向差分公式 & backward differentiation formula & 刚性问题的隐式多级递推方法 \\
+向量化 & vectorization & 同一操作施加到数组元素的流水线并行 \\
+稀疏直接法 & sparse direct method & 只存非零元的消元与因子分解 \\
+多重网格 & multigrid & 粗细网格校正消除多尺度误差的预处理 \\
+GPGPU & general-purpose GPU & 图形器件承担通用并行计算 \\
+混合精度 & mixed precision & 不同精度分层承担计算与校正 \\
+百亿亿次 & exascale & 每秒 $10^{18}$ 次量级的计算规模口径 \\
+迭代精化 & iterative refinement & 低精度求解后以高精度残差反复校正 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 推导一阶向前差商的截断误差阶。
+        \textbf{提示}：Taylor 展开 $u(x+h)$，余项保留 $h$ 一次项。
+        \textbf{要点}：$(u(x+h)-u(x))/h=u'+O(h)$。
+  \item 证明中心差商的一阶项抵消，误差为 $O(h^2)$。
+        \textbf{提示}：展开 $u(x+h)$ 与 $u(x-h)$ 后相减。
+        \textbf{要点}：$h$ 项抵消，$h^2$ 项保留。
+  \item 写出 LU 分解的存在前提，并说明选主元的作用。
+        \textbf{提示}：前 $k$ 阶主子式非零；主元过小放大舍入。
+        \textbf{要点}：部分选主元交换行抑制增长因子。
+  \item 由扩散方程放大因子推导显式步长按 $h^2$ 收紧。
+        \textbf{提示}：扩散项含 $h^{-2}$，稳定条件要求 $\Delta t/h^2$ 有界。
+        \textbf{要点}：$\Delta t\le h^2/(2c)$。
+  \item 说明混合精度迭代为何要按条件数分层分配精度。
+        \textbf{提示}：有效位须分辨扰动；条件数大的环节低精度会丢解。
+        \textbf{要点}：低精度放非关键环节，高精度保留校正与病态量。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 向前差商的一阶误差}\\
+\textbf{要证什么}：$(u(x+h)-u(x))/h=u'(x)+O(h)$。\\
+\textbf{怎么证}：Taylor 展开到 $h^2$ 项，除以 $h$，余项为 $O(h)$。\\
+\textbf{数值核对}：$u=x^2$，$x=1$，$h=0.1$，差商 $2.1$，真值 $2$，误差 $0.1=O(h)$。\\
+\textbf{用在正文哪节}：2.2 有限差分与差商。\\
+\textbf{常见错解}：把向前差商的阶写成 $O(h^2)$。
+
+\noindent\textbf{2. 中心差商的二阶误差}\\
+\textbf{要证什么}：$(u(x+h)-u(x-h))/(2h)=u'(x)+O(h^2)$。\\
+\textbf{怎么证}：两式 Taylor 展开相减，$h$ 项抵消，保留 $h^2$ 项。\\
+\textbf{数值核对}：$u=x^2$，$x=1$，$h=0.1$，中心差商恰为 $2$，误差 $0$。\\
+\textbf{用在正文哪节}：2.2 有限差分与差商。\\
+\textbf{常见错解}：以为中心差商只消去偶数阶项。
+
+\noindent\textbf{3. 二阶差商的误差阶}\\
+\textbf{要证什么}：$(u_{j+1}-2u_j+u_{j-1})/h^2=u''(x)+O(h^2)$。\\
+\textbf{怎么证}：展开左右邻点，$h^2$ 项合并，$h^4$ 项为余项。\\
+\textbf{数值核对}：$u=x^2$，二阶差商恰为 $2$，与 $u''=2$ 一致。\\
+\textbf{用在正文哪节}：2.2 有限差分与差商。\\
+\textbf{常见错解}：把二阶差商误差写成 $O(h)$。
+
+\noindent\textbf{4. LU 分解的存在条件}\\
+\textbf{要证什么}：前 $k$ 阶主子式非零时 $A=LU$ 存在。\\
+\textbf{怎么证}：归纳消元，每步主元等于主子式之比；非零则可继续。\\
+\textbf{数值核对}：三对角对角占优矩阵主子式均正，LU 可分解。\\
+\textbf{用在正文哪节}：3.2 Gauss 消元与 LU。\\
+\textbf{常见错解}：以为任意非奇异矩阵都可不选主元分解。
+
+\noindent\textbf{5. Cholesky 的正定条件}\\
+\textbf{要证什么}：对称正定矩阵可作 $A=LL^\top$。\\
+\textbf{怎么证}：正定主子式为正，逐列开方构造 $L$，平方根内非负。\\
+\textbf{数值核对}：$A=\operatorname{diag}(4,9)$，$L=\operatorname{diag}(2,3)$。\\
+\textbf{用在正文哪节}：3.3 Cholesky 与对称正定。\\
+\textbf{常见错解}：把半正定矩阵也直接套 Cholesky。
+
+\noindent\textbf{6. 迭代收敛的谱半径条件}\\
+\textbf{要证什么}：$x^{(k+1)}=Bx^{(k)}+c$ 收敛当且仅当 $\rho(B)<1$。\\
+\textbf{怎么证}：误差 $e^{(k)}=B^k e^{(0)}$，幂趋于零 iff 谱半径小于一。\\
+\textbf{数值核对}：$B=0.5I$，误差每步减半，趋于零。\\
+\textbf{用在正文哪节}：4.1 迭代格式与收敛判据。\\
+\textbf{常见错解}：用 $\|B\|_2<1$ 代替充要条件。
+
+\noindent\textbf{7. Jacobi 分裂的结构}\\
+\textbf{要证什么}：Jacobi 迭代由 $A=D-(D-A)$ 分裂得到。\\
+\textbf{怎么证}：对角部分 $D$ 作隐式项，其余放右端，分量显式更新。\\
+\textbf{数值核对}：对角占优三对角系统 Jacobi 收敛。\\
+\textbf{用在正文哪节}：4.2 古典迭代与松弛。\\
+\textbf{常见错解}：把 Jacobi 写成即时代入的 Gauss--Seidel。
+
+\noindent\textbf{8. 幂迭代的收敛比}\\
+\textbf{要证什么}：主特征方向按 $|\lambda_2/\lambda_1|$ 收敛。\\
+\textbf{怎么证}：按特征向量展开，次主分量每步乘该比值。\\
+\textbf{数值核对}：$A=\operatorname{diag}(3,1)$，比值 $1/3$，方向逐档逼近。\\
+\textbf{用在正文哪节}：5.2 幂迭代与逆迭代。\\
+\textbf{常见错解}：重特征值时仍保证收敛到唯一方向。
+
+\noindent\textbf{9. 对称矩阵特征值为实数}\\
+\textbf{要证什么}：$A=A^\top$ 时特征值全为实数。\\
+\textbf{怎么证}：特征方程取共轭，利用对称性分离实虚部，虚部系数为零。\\
+\textbf{数值核对}：对称三对角阵特征值均为实。\\
+\textbf{用在正文哪节}：5.4 对称系统与奇异值。\\
+\textbf{常见错解}：把对称与正定混为一谈。
+
+\noindent\textbf{10. 向后 Euler 的隐式结构}\\
+\textbf{{要证什么}}：$y^{n+1}=y^n+\Delta t f(t^{n+1},y^{n+1})$ 隐式。\\
+\textbf{怎么证}：右端含未知 $y^{n+1}$，需解代数方程；线性化后迭代求解。\\
+\textbf{数值核对}：$\dot y=-y$，向后 Euler 增长因子 $1/(1+\Delta t)$，恒小于一。\\
+\textbf{用在正文哪节}：6.3 隐式格式与求解。\\
+\textbf{常见错解}：把向后 Euler 当成显式格式。
+
+\noindent\textbf{11. 扩散步长的 $h^2$ 约束}\\
+\textbf{要证什么}：显式扩散格式 $\Delta t\le h^2/(2c)$。\\
+\textbf{怎么证}：模态放大因子 $|1-4c\Delta t\sin^2(\theta/2)/h^2|\le1$，取最严模态。\\
+\textbf{数值核对}：$h=0.025$，$c=1$，上限 $0.0003125$。\\
+\textbf{用在正文哪节}：7.2 冯·诺依曼分析。\\
+\textbf{常见错解}：把扩散约束写成按 $h$ 一次方。
+
+\noindent\textbf{12. 条件数放大误差界}\\
+\textbf{要证什么}：解相对误差 $\le\kappa(A)$ 乘输入相对扰动。\\
+\textbf{怎么证}：由 $A^{-1}$ 范数估计扰动传播，合并矩阵与右端扰动。\\
+\textbf{数值核对}：$\kappa=10^4$，扰动 $10^{-8}$，误差界约 $10^{-4}$。\\
+\textbf{用在正文哪节}：8.2 条件数与敏感度。\\
+\textbf{常见错解}：把条件数当成算法缺陷。
+
+\noindent\textbf{13. 抵消发生在减法}\\
+\textbf{要证什么}：相近大数相减损失有效位，乘法相对损失小。\\
+\textbf{怎么证}：减法对齐指数后尾数高位相消，结果有效位少于操作数。\\
+\textbf{数值核对}：$1.0001-1.0000=0.0001$，四位有效位降到一位量级。\\
+\textbf{用在正文哪节}：8.3 浮点算术与抵消。\\
+\textbf{常见错解}：把精度损失归到乘法。
+
+\noindent\textbf{14. 弱形式的分部积分}\\
+\textbf{要证什么}：二阶导数可转移到检验函数上。\\
+\textbf{怎么证}：Green 公式分部积分，边界项按边界条件消去，导数降一阶。\\
+\textbf{数值核对}：Poisson 弱形式只含 $u_h$ 与检验函数的一阶梯度。\\
+\textbf{用在正文哪节}：2.3 有限元与基函数。\\
+\textbf{常见错解}：在弱形式里仍要求整体二阶可导。
+
+\noindent\textbf{15. 有限体积的通量平衡}\\
+\textbf{要证什么}：控制体内总量变化等于界面净流入。\\
+\textbf{怎么证}：守恒律在控制体积分，散度定理转为体面通量积分。\\
+\textbf{数值核对}：无源项时各控制体通量平衡，总量守恒。\\
+\textbf{用在正文哪节}：2.4 有限体积与守恒格式。\\
+\textbf{常见错解}：用点值差分替代通量平衡而破坏守恒。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. Richardson 手算规模估算}\\
+\textbf{要证什么}：早期手算规模受人力与时卡死。\\
+\textbf{怎么证}：按节点数、每步算术量与单人速度估算总工时，对照可投入人力。\\
+\textbf{数值核对}：Richardson 估计一个天气时段需约六万四千计算员。\\
+\textbf{用在正文哪节}：1.1 手算时代的计算组织。\\
+\textbf{常见错解}：把人力估算当成机器性能对比。
+
+\noindent\textbf{2. 存储程序改变执行方式}\\
+\textbf{要证什么}：指令可读写后，换题不必重接线。\\
+\textbf{怎么证}：程序存于存储器，按地址取指；改存储器内容即改程序。\\
+\textbf{数值核对}：早期机器换题从接线改为加载程序。\\
+\textbf{用在正文哪节}：2.2 存储程序概念。\\
+\textbf{常见错解}：把存储程序等同于多指令并行。
+
+\noindent\textbf{3. Householder 反射保范数}\\
+\textbf{要证什么}：$H=I-2vv^\top/(v^\top v)$ 保持欧氏范数。\\
+\textbf{怎么证}：$H^\top H=I$，且 $H$ 正交，故 $\|Hx\|=\|x\|$。\\
+\textbf{数值核对}：反射前后向量长度不变。\\
+\textbf{用在正文哪节}：3.2 Householder 反射与正交三角化。\\
+\textbf{常见错解}：把反射当成非正交消元。
+
+\noindent\textbf{4. 人工粘性抑制振荡机理}\\
+\textbf{要证什么}：间断附近加耗散项压低数值振荡。\\
+\textbf{怎么证}：粘性项正比二阶导数，抹平高频振荡波前波后交替。\\
+\textbf{数值核对}：无粘性时界面交替正负振荡，加粘性后宽度占几个网格。\\
+\textbf{用在正文哪节}：4.3 网格、人工粘性与边界处理。\\
+\textbf{常见错解}：把人工粘性写成方程本身的物理项。
+
+\noindent\textbf{5. Fortran 优化对标汇编}\\
+\textbf{要证什么}：高层语句可生成不慢于手写汇编的代码。\\
+\textbf{怎么证}：编译器做常数合并、强度削弱与寄存器分配，消除地址管理开销。\\
+\textbf{数值核对}：1957 年测试中生成代码达汇编同级性能。\\
+\textbf{用在正文哪节}：5.2 Fortran 设计与编译。\\
+\textbf{常见错解}：认为高层语言必然损失数值性能。
+
+\noindent\textbf{6. FFT 的 $N\log N$ 层数}\\
+\textbf{要证什么}：递归分解共 $\log_2 N$ 层，每层 $O(N)$。\\
+\textbf{怎么证}：每步把长度对半分，分到单点需 $\log_2 N$ 层；每层组合工作量 $O(N)$。\\
+\textbf{数值核对}：$N=1024$，$10$ 层，总乘加约 $10N$。\\
+\textbf{用在正文哪节}：6.2 Cooley--Tukey 递归分解。\\
+\textbf{常见错解}：把 $N\log N$ 写成 $N^2$ 或 $N\log^2 N$。
+
+\noindent\textbf{7. A-稳定的二阶屏障}\\
+\textbf{要证什么}：A-稳定线性多步法阶数不超过二。\\
+\textbf{怎么证}： Dahlquist 稳定性理论对多步法阶数与稳定域施加约束，高阶与无条件稳定不可兼得。\\
+\textbf{数值核对}：梯形法二阶 A-稳定；三阶以上多步法不满足 A-稳定。\\
+\textbf{用在正文哪节}：7.2 线性多步法与 A-稳定性。\\
+\textbf{常见错解}：以为高阶格式都可做到无条件稳定。
+
+\noindent\textbf{8. BDF 隐式阻尼快模态}\\
+\textbf{要证什么}：隐式 BDF 对快模态阻尼充分，可用大步长。\\
+\textbf{怎么证}：试验方程放大因子对大负实部模值趋零，不产生振荡增长。\\
+\textbf{数值核对}：$\lambda=-1000$，隐式步长不受 $0.002$ 限制。\\
+\textbf{用在正文哪节}：7.3 隐式方法在刚性问题上的地位。\\
+\textbf{常见错解}：把隐式优势归结为单步更便宜。
+
+\noindent\textbf{9. 单元刚度的局部性}\\
+\textbf{要证什么}：$P_1$ 单元刚度只依赖单元形状。\\
+\textbf{怎么证}：线性基梯度为常数，积分化为面积乘梯度内积，与位置无关。\\
+\textbf{数值核对}：等面积三角形单元刚度矩阵相同。\\
+\textbf{用在正文哪节}：8.2 单元剖分与刚度矩阵组装。\\
+\textbf{常见错解}：以为单元刚度随整体坐标平移而变。
+
+\noindent\textbf{10. Amdahl 串行段上限}\\
+\textbf{要证什么}：固定规模下加速比受串行比例限制。\\
+\textbf{怎么证}：设串行比例 $s$，加速比上界 $1/(s+(1-s)/p)$，$p\to\infty$ 趋 $1/s$。\\
+\textbf{数值核对}：$s=0.1$，无限核加速比上界 $10$。\\
+\textbf{用在正文哪节}：9.4 性能测量与 Amdahl 口径。\\
+\textbf{常见错解}：认为核数翻倍时间必然减半。
+
+\noindent\textbf{11. 五点格式非零元计数}\\
+\textbf{要证什么}：$n$ 节点每行五个非零元，总数约 $5n$。\\
+\textbf{怎么证}：中心与上下左右邻点共五个，边界邻点略少，主体按五计。\\
+\textbf{数值核对}：二维均匀网格 CSR 非零元近线性于节点数。\\
+\textbf{用在正文哪节}：10.1 稀疏存储格式。\\
+\textbf{常见错解}：按稠密 $n^2$ 估计稀疏存储。
+
+\noindent\textbf{12. 混合精度误差分层}\\
+\textbf{要证什么}：低精度环节误差须经高精度校正回到可控界。\\
+\textbf{怎么证}：低精度有效位须分辨扰动；残差在高精度累积，迭代精化修正主解。\\
+\textbf{数值核对}：中等条件数系统 fp32 主体加 fp64 残差，向后误差可控。\\
+\textbf{用在正文哪节}：12.2 混合精度算法的发展。\\
+\textbf{常见错解}：在病态环节也直接使用低精度。

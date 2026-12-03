@@ -1,0 +1,120 @@
+\chapter{微积分：卷积的导数长什么样}
+\markboth{第 3 章\quad 微积分：卷积的导数长什么样}{第 3 章\quad 微积分：卷积的导数长什么样}
+
+反向传播要回答两个问题：给定输出梯度，核的梯度是什么、输入的梯度是什么。
+两个答案都是卷积，只是其中一个要把核翻转过来。
+
+\section{对核的梯度是互相关}
+
+设损失 $L$，输出梯度 $G=\partial L/\partial Y$，$G_{ij}$ 与 $Y$ 同形。由式 \eqref{eq:conv2d} 逐项求偏导：
+
+\begin{equation}
+\frac{\partial L}{\partial w_{uv}}=\sum_{i,j}G_{ij}\,X_{i+u,\,j+v}.
+\label{eq:dw}
+\end{equation}
+
+右边正好是“用 $G$ 当输入、用 $X$ 当核”的互相关。写成矩阵形式（第 2 章的 $\Phi$）：
+
+\begin{equation}
+\frac{\partial L}{\partial W}=G_{\text{flat}}\,\Phi,\qquad
+\frac{\partial L}{\partial W}\in\R^{C_{\text{out}}\times k_hk_wC_{\text{in}}}.
+\end{equation}
+
+\textbf{一个反直觉的结论}：核的梯度不依赖核本身，只依赖输入与输出梯度。
+所以“梯度消失”不会表现为“核的梯度算不出来”，而是表现为梯度数值过小。
+
+\section{对输入的梯度要把核翻转}
+
+\begin{equation}
+\frac{\partial L}{\partial X_{ab}}=\sum_{u,v}G_{a-u,\,b-v}\,w_{uv}
+=\big(G * \operatorname{rot180}(W)\big)_{ab},
+\end{equation}
+
+其中 $*$ 是\textbf{全卷积}（full convolution）：输出尺寸比输入大 $k-1$，
+因为每个输入像素都被核的每个位置“看到”过。工程实现要先对 $G$ 补 $k-1$ 的零，
+再与翻转后的核做互相关。
+
+\begin{keypoint}
+\kp{一句话记法}前向是互相关（不翻），反向对输入要翻。
+写成公式：$\dfrac{\partial L}{\partial X}=\operatorname{conv}_{\text{full}}\!\big(G,\operatorname{rot180}(W)\big)$。
+框架里的 \texttt{conv\_transpose} 就是这一步，所以“转置卷积”这个名字是准确的：
+它实现的是卷积矩阵的转置，不是“卷积的逆”。
+\end{keypoint}
+
+\section{步幅与填充的梯度}
+
+\textbf{步幅。}前向每隔 $s$ 个位置取一个输出，反向就只有这些位置收到梯度：
+
+\begin{equation}
+\frac{\partial L}{\partial X_{ab}}\neq 0\ \Longleftrightarrow\ (a,b)\equiv(u,v)\pmod{s}\ \text{对某个输出位置成立}.
+\end{equation}
+
+所以 stride 卷积的反向是“稀疏”的：$1/s^2$ 的像素有梯度，其余为零。这不是 bug，
+是下采样的必然——被丢掉的像素本来就没有参与前向。
+
+\textbf{填充。}补的零不参与参数更新，它们的梯度直接丢弃；但边界像素的梯度会偏小，
+因为边界像素被核覆盖的次数少于内部像素。这就是“边界效应”在梯度层面的表现。
+
+\section{链式：把非线性插进来}
+
+一层典型的顺序是 conv → BN → ReLU。反向时按相反顺序乘局部雅可比：
+
+\begin{equation}
+\frac{\partial L}{\partial Y_{\text{conv}}}
+=J_{\text{ReLU}}\,\big(J_{\text{BN}}\,\delta\big),\qquad
+J_{\text{ReLU}}=\operatorname{diag}\big(\mathbb{1}[Y_{\text{conv}}>0]\big).
+\end{equation}
+
+BN 的雅可比不是对角的（均值与方差把样本耦在一起），它的闭式解在附录 I.4；
+这里只需记住一点：\textbf{BN 让单个样本的梯度依赖同批的其他样本}，
+所以 batch 大小会改变梯度的噪声结构。
+
+
+\needspace{15\baselineskip}
+\section{算例：手算一次 $dW$ 与 $dX$}
+
+输入 $2\times2$、核 $2\times2$、valid 卷积，输出 $1\times1$：
+
+\begin{equation}
+X=\begin{bmatrix}1&2\\3&4\end{bmatrix},\quad
+W=\begin{bmatrix}1&0\\0&1\end{bmatrix},\quad
+Y=1\cdot1+2\cdot0+3\cdot0+4\cdot1=5 .
+\end{equation}
+
+设上游梯度 $\partial L/\partial Y=1$。对核：
+
+\begin{equation}
+\frac{\partial L}{\partial W}=\begin{bmatrix}1&2\\3&4\end{bmatrix}=X,
+\end{equation}
+
+即“核的梯度等于输入”。对输入：
+
+\begin{equation}
+\frac{\partial L}{\partial X}=\begin{bmatrix}1&0\\0&1\end{bmatrix}=W,
+\end{equation}
+
+即“输入的梯度等于核”。两个结论在小例子里是恒等式，在大网络里靠旋转与填充推广：
+$dX$ 是“全卷积 + rot180($W$)”。
+
+\textbf{加 stride 再看}：$s=2$、$k=2$、$p=0$，$4\times4$ 输入只输出 $2\times2$，
+$dX$ 的奇数行奇数列全为零——这就是“步幅造成稀疏梯度”，第一部分第 3.3 节的那句话，
+在这里可以数出来：16 个位置里只有 4 个非零。
+
+
+\needspace{15\baselineskip}
+\section{再深入：反向模式 AD 为什么只要一次前向}
+
+设 $f:\R^N\to\R$。求全部 $N$ 个偏导，三种做法：
+
+\begin{itemize}
+  \item 有限差分：每个参数扰动一次，$2N$ 次前向；
+  \item 前向模式 AD：一次前向传播一个方向，$N$ 次前向；
+  \item 反向模式 AD：一次前向 + 一次反向，复杂度约 $2$ 次前向。
+\end{itemize}
+
+卷积网络的 $N$ 是百万到十亿级，所以只能用反向模式。代价是\textbf{必须保存中间激活}——
+这就是第一部第 7.8 节（激活与重算）存在的原因：省显存就得重算，重算就是再付一次前向。
+
+\textbf{一个具体数字}：ResNet-50 有 25.6M 参数。有限差分要 $5\times10^7$ 次前向，
+按每次 4 GFLOPs 算，约 $2\times10^{17}$ FLOPs——比训练本身贵 $10^7$ 倍。
+

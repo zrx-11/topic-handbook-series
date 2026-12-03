@@ -1,0 +1,20 @@
+{
+  "slug": "being-book",
+  "title": "存在",
+  "subtitle": "为什么有东西，而不是什么都没有",
+  "category": "哲学与存在",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "meta-book",
+    "ontology-book",
+    "sign-book"
+  ],
+  "metrics": {
+    "pages": 66,
+    "bookmarks": 190,
+    "cjk_chars": 32963
+  },
+  "src_hash": "69112d7fbf06d60b46c7993a8e45685baa6fad9af428a2cfc645c45fb1934880"
+}

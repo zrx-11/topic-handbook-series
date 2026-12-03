@@ -1,0 +1,135 @@
+\chapter{2015：批归一化与残差网络}
+\markboth{第 5 章\quad 2015：批归一化与残差网络}{第 5 章\quad 2015：批归一化与残差网络}
+
+2015 年发生了两件事，合起来把“能训练多深”从 20 层推到 100 层以上：
+批归一化让每层的输入尺度稳定，残差连接给梯度一条恒等通路。
+这一年之后，卷积网络的骨架基本定型。
+
+\section{批归一化}
+
+BN 把每个通道的激活归一化到零均值单位方差，再学一个仿射变换：
+
+\begin{equation}
+\hat x=\frac{x-\mu_B}{\sqrt{\sigma_B^2+\epsilon}},\qquad y=\gamma\hat x+\beta .
+\end{equation}
+
+论文给出的动机是“内部协变量偏移”，这个说法后来被质疑（2018 年的实验显示 BN 的效果主要来自
+损失面平滑，而不是分布稳定）。但效果是确定的：
+
+\begin{itemize}
+  \item 允许更大的学习率（10 倍以上）；
+  \item 对初始化不敏感；
+  \item 有轻微正则效果（批统计的噪声）。
+\end{itemize}
+
+代价也确定：训练与推理不是同一个函数（第 5 章第一部 5.3 节），小 batch 下统计不稳，
+以及无法在流式推理中精确复现。
+
+\section{退化问题：深了反而更差}
+
+ResNet 的出发点是训练误差曲线，不是测试误差：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{退化问题的原始观察（CIFAR-10，34 层 vs 18 层）}
+\label{tab:degradation}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\theadrow
+模型 & 训练误差 & 测试误差 \\
+\midrule
+18 层普通网络 & 低 & 低 \\
+34 层普通网络 & \textbf{更高} & \textbf{更高} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+这不是过拟合（训练误差也高），是\textbf{优化}没找到解。而 34 层网络明明包含 18 层网络
+（多出的层做恒等映射即可），说明问题在“学不出恒等映射”，不在容量。
+
+\section{残差：把恒等映射变成默认}
+
+\begin{equation}
+y=\mathcal F(x,\{W_i\})+x .
+\end{equation}
+
+若最优映射接近恒等，网络只需把 $\mathcal F$ 压到 0——比“用非线性层拟合恒等”容易得多。
+反向时，
+
+\begin{equation}
+\frac{\partial y}{\partial x}=I+\frac{\partial\mathcal F}{\partial x},
+\end{equation}
+
+即使 $\partial\mathcal F/\partial x$ 很小，梯度仍有一条 $I$ 的通路。这就是“高速路”的直观解释。
+
+\section{bottleneck 与 152 层}
+
+ResNet-50 把残差块改成 $1\times1\to3\times3\to1\times1$：
+
+\begin{equation}
+C\to C/4\to C/4\to C,
+\end{equation}
+
+计算量约为原来的 $1/4$，深度可以继续加。ResNet-152 在 ImageNet 上 top-5 3.57\%，
+拿下 ILSVRC 2015。
+
+\begin{keypoint}
+\kp{三种解释，都成立}（i）梯度高速路：$I$ 项保证梯度不衰减；
+（ii）集成视角：$2^{L}$ 条路径的隐式集成；（iii）损失面：残差让损失面更平滑，更容易优化。
+三种解释各自能解释一部分现象，没有一种能解释全部——这也是“为什么残差有效”至今仍被讨论的原因。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：ResNet-50 的一个 bottleneck}
+
+输入 $56\times56\times256$，bottleneck 是 $1\times1$($64$)–$3\times3$($64$)–$1\times1$($256$)：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{一个 bottleneck 的乘加}
+\label{tab:bottleneck}
+\begin{tabular}{@{}p{3.2cm}p{4.2cm}p{4.6cm}p{3.0cm}@{}}
+\toprule
+\theadrow
+层 & 输出 & 乘加 & 占比 \\
+\midrule
+$1\times1$, 256→64 & $56^2\times64$ & $56^2\cdot256\cdot64=51.4$M & 6\% \\
+$3\times3$, 64→64 & $56^2\times64$ & $56^2\cdot64\cdot64\cdot9=115.6$M & 13\% \\
+$1\times1$, 64→256 & $56^2\times256$ & $56^2\cdot64\cdot256=205.5$M & 23\% \\
+合计 & & $372.5$M & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+对照：同样输入、$3\times3$ 单层 256→256 要 $56^2\cdot256\cdot256\cdot9=1.85$G，是 bottleneck 的 5 倍。
+\textbf{残差块把算力压到 1/5，深度才能从 34 加到 152。}
+
+\section{深入：pre-activation 与 post-activation}
+
+原始 ResNet 的顺序是 conv–BN–ReLU–conv–BN–加法–ReLU（post-activation）。
+2016 年的 pre-activation 版把 BN–ReLU 挪到卷积之前：
+
+\begin{equation}
+x_{l+1}=x_l+\mathcal F(\mathrm{BN\text{-}ReLU}(x_l)).
+\end{equation}
+
+好处是\textbf{恒等通路完全干净}：加法之后不再接 ReLU，梯度可以无损回传。
+代价是推理时多一次 BN，且最后一层要单独处理。这个改动让 1000 层网络可训，
+也是后来 Transformer 的 pre-LN 结构的先声。
+
+
+\needspace{15\baselineskip}
+\section{再深入：shortcut 的三种形态}
+
+维度不匹配时，恒等通路要改造：
+
+\begin{enumerate}
+  \item \textbf{零填充}：多出的通道补零，无参数，但破坏了“恒等”的干净性；
+  \item \textbf{$1\times1$ 投影}：$W_s x$，有参数，能学；
+  \item \textbf{ResNet-D}：下采样放在 $1\times1$ 之前，避免 stride 2 的 $1\times1$ 丢信息。
+\end{enumerate}
+
+三者精度差约 0.3--0.5 个点。ResNet 原文用零填充（省参数），后来的实现多用投影（更好训）。
+这是一个典型的“论文写法与工程写法不一致”的例子。
+

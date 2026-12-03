@@ -1,0 +1,112 @@
+\chapter{时间推进与显隐格式}
+\markboth{第 6 章\quad 时间推进与显隐格式}{第 6 章\quad 时间推进与显隐格式}
+
+含时间的方程要一步步往前走：从 $t^n$ 的状态推到 $t^{n+1}$。这一章讲显式与隐式格式、
+Runge--Kutta 与线方法。代价先讲：显式每步便宜但受稳定性步长限制，隐式步长可放宽却
+每步要解代数方程；刚性问题被迫用隐式，不是偏好问题而是稳定要求。步长同时受截断
+误差与稳定性双重约束，两者口径不同。
+
+\section{初值问题与时间步进}
+
+常微分方程组 $\dot y=f(t,y)$，$y(0)=y_0$，按时间步 $\Delta t$ 推进。记 $t^n=n\Delta t$，
+$y^n\approx y(t^n)$。时间离散与空间离散可以分开设计：先在空间半离散，得到常微分
+方程组，再用时间格式推进。\textbf{时间步 $\Delta t$ 与空间步 $h$ 是两个独立参数}，
+分别对应时间截断误差与空间截断误差，不能混为一个网格尺寸。
+
+\section{显式格式：Euler 与 Runge--Kutta}
+
+向前 Euler 是显式一阶格式：
+
+\begin{equation}
+y^{n+1}=y^n+\Delta t\,f(t^n,y^n).
+\end{equation}
+
+局部截断误差 $O(\Delta t^2)$，全局 $O(\Delta t)$。显式格式右端只含旧时刻量，无需
+解方程。Runge--Kutta 用多级内部采样提高阶数；四阶经典 RK 每步四次求值，全局
+$O(\Delta t^4)$。\textbf{显式的瓶颈是稳定性}：对刚性或高扩散问题，允许步长被稳定性
+条件压得很小（第 7 章），与精度要求无关。
+
+\section{隐式格式与线性化求解}
+
+向后 Euler 是隐式一阶格式：
+
+\begin{equation}
+y^{n+1}=y^n+\Delta t\,f(t^{n+1},y^{n+1}).
+\end{equation}
+
+右端含未知的 $y^{n+1}$，每步要解非线性（或线性）代数方程。非线性情形用 Newton 类
+迭代线性化，每步内再做几次求解。隐式单步成本高，但稳定性好、步长不受快速模态严格
+限制；\textbf{代价是每步的代数求解与迭代开销}，刚性系统上总成本常低于被迫取极小步长
+的显式。
+
+\section{空间半离散与线方法}
+
+线方法（method of lines）先在空间离散 PDE，把 $u(t,x_j)$ 变成关于时间的常微分方程组
+$\dot u_j=L_h u_j$，再交给时间格式推进。空间算子 $L_h$ 与时间格式 $S_{\Delta t}$
+分开调试。\textbf{半离散系统的谱决定时间格式的稳定性约束}：$L_h$ 特征值实部越负、
+模越大，显式允许的 $\Delta t$ 越小。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{显式与隐式格式对照}
+\label{tab:csci-p1-06-exim}
+\begin{tabular}{@{}p{2.4cm}p{3.7cm}p{3.9cm}p{3.7cm}@{}}
+\toprule
+\theadrow
+\textbf{类型} & \textbf{单步成本} & \textbf{稳定性} & \textbf{典型约束} \\
+\midrule
+显式 Euler/RK & 只求值，不解方程 & 受稳定条件限制 & 步长被快模态压小 \\
+隐式 Euler/BDF & 每步解代数方程 & 好，大步长可行 & 非线性迭代与求解开销 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keypoint}
+\kp{一句话}时间推进把 PDE 沿 $\Delta t$ 一步步走；显式便宜但受稳定性步长限制，隐式
+大步长但每步要解方程，刚性问题选隐式是稳定要求而非偏好。
+\end{keypoint}
+
+\needspace{15\baselineskip}
+\section{算例：显式 Euler 解一维常微分方程}
+
+取 $\dot y=-2y$，$y(0)=1$，解析解 $y=e^{-2t}$。显式 Euler 取 $\Delta t=0.1$，
+$y^{n+1}=(1-2\Delta t)y^n=0.8\,y^n$，$t=1$（10 步）得 $0.8^{10}\approx0.107$，
+解析值 $e^{-2}\approx0.135$，误差约 $0.028$。口径：$\Delta t=0.1$，一阶全局误差；
+若 $\Delta t>0.5$，增长因子 $1-2\Delta t$ 绝对值大于 1，数值解发散，与精度无关。
+
+\needspace{15\baselineskip}
+\section{深入：步长选取与局部截断误差}
+
+局部截断误差是单步把真值代入格式后的残差；全局误差是多步累积。阶数高不代表大步长
+可用：高阶 RK 仍受稳定性约束。变步长方法按局部误差估计自动调整 $\Delta t$，但要保证
+插值与输出时刻对齐。\textbf{步长决策要同时报两本账}：截断误差要求 $\Delta t$ 多小，
+稳定性要求 $\Delta t$ 多大上限，取两者交集。
+
+\needspace{15\baselineskip}
+\section{三个常见误解}
+
+\noindent\textbf{一、“格式阶数越高越好”。}高阶格式精度高，但单步求值次数多、稳定性
+区间未必更宽；刚性问题上高阶显式仍被步长卡死。
+
+\noindent\textbf{二、“隐式就是慢，能不用就不用”。}隐式单步贵，但大步长减少总步数；
+刚性问题上隐式的总成本通常更低，且避免显式发散。
+
+\noindent\textbf{三、“空间网格细了，时间步自然跟着细”。}$\Delta t$ 由时间格式稳定性
+与时间截断误差定，与 $h$ 通过 CFL 类条件耦合，但不是简单的同步加密关系。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出向前 Euler 与向后 Euler 格式，指出哪个含未知 $y^{n+1}$。
+        提示：前者显式，后者隐式。
+  \item 四阶 RK 每步几次求值？全局误差阶是多少？
+        提示：四次；$O(\Delta t^4)$。
+  \item 显式格式在刚性问题上的主要瓶颈是什么？
+        提示：稳定条件把步长压到很小，与精度无关。
+  \item 线方法分哪两步？空间算子谱怎样影响时间格式？
+        提示：先空间半离散得 ODE 组，再时间推进；谱模大则步长受限。
+  \item 步长选取要同时满足哪两本账？
+        提示：截断误差下限与稳定性上限，取交集。
+\end{enumerate}
+
+\needspace{15\baselineskip}

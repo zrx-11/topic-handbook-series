@@ -1,0 +1,78 @@
+\chapter{1965：Cooley--Tukey FFT 与快速卷积}
+\markboth{第 6 章\quad 1965：Cooley--Tukey FFT 与快速卷积}{第 6 章\quad 1965：Cooley--Tukey FFT 与快速卷积}
+
+1965 年 Cooley 与 Tukey 发表快速傅里叶变换算法，把 DFT 从 $O(N^2)$ 降到
+$O(N\log N)$，频域相乘路线第一次成为性能上可行的卷积方案。这一章讲论文背景、
+分治结构，以及 FFT 怎样改变卷积的实现格局。代价先讲：FFT 优势随核长与信号规模
+增长，短核小信号上直接法仍可能更快（第一部第 9 章已给本机实测）。
+
+\section{1965 年论文与计算背景}
+
+Cooley--Tukey 算法的直接动因是长序列谱分析与数字滤波的计算压力：直接 DFT 是
+$N^2$ 次复数乘加，$N$ 稍大就不可承受。1965 年论文《An Algorithm for the
+Machine Calculation of Complex Fourier Series》给出分治递推；其后数年各类
+基-2、基-4、素因子变体铺开，FFT 成为信号处理的标准工具。\textbf{需要注意：
+同类分治思想在 Gauss 手稿中已有雏形，但现代可执行算法与普及由 1965 年工作完成。}
+
+\section{分治与复杂度}
+
+把 $N$ 点 DFT 按奇偶下标拆成两个 $N/2$ 点 DFT，再用旋转因子合并：
+
+\begin{equation}
+T(N)=2T(N/2)+O(N)\quad\Longrightarrow\quad T(N)=O(N\log N).
+\end{equation}
+
+相较直接 DFT 的 $\Theta(N^2)$，$N=2^{18}$ 时工作量从约 $6.9\times10^{10}$
+量级降到约 $4.8\times10^6$ 量级（对数口径，未计常数）。
+
+\section{FFT 对卷积路线的改变}
+
+由卷积定理，长核、大信号卷积改走“补零--两次 FFT--频域相乘--逆 FFT”路线
+（第一部第 6 章）。图像处理、地震勘探、通信滤波中大量大核卷积因此变得可算；
+overlap-add / overlap-save 分段方法把长流处理拆成固定规模 FFT。\textbf{改变的
+是可行性与规模上限，不是卷积定义本身}；核短、数据装得进缓存时，直接滑动求和
+仍有局部性优势。
+
+\begin{keypoint}
+\kp{一句话}FFT 把频域相乘从等价写法变成可计算路线；$O(N\log N)$ 换 $O(N^2)$，
+大核大信号受益最大，短核场景另有常数与局部性账本。
+\end{keypoint}
+
+\needspace{15\baselineskip}
+\section{算例：本机实测的交叉区间}
+
+本机（float64，scipy 1.17.1，三次中位）一维 $n=2^{18}$：核长 $m=1024$ 时
+直接法 $18.07$ ms、FFT 法 $18.20$ ms，接近交叉；$m=4096$ 时直接法
+$88.95$ ms、FFT 法 $18.23$ ms，FFT 快约 $4.9$ 倍。$n=2^{20}$、$m=64$
+时直接 $13.75$ ms、FFT $109.91$ ms，短核上直接法领先。\textbf{交叉点随库
+实现、精度与硬件移动，表中是此机此版本区间，不是通用常数。}
+
+\needspace{15\baselineskip}
+\section{深入：精度与常数账}
+
+FFT 路线的代价不只渐近：三次变换的复数乘加累积舍入，长序列误差按 $O(\log N)$
+量级增长；复数存储约为实信号 4 倍；补零到整齐长度有固定开销。核谱可复用时
+$H$ 只算一次，FFT 优势进一步放大；核随位置变化则每次重算。\textbf{选路线先
+报规模、核长与精度，再比较两条账本。}
+
+\needspace{15\baselineskip}
+\section{史料注：三处细节}
+
+\noindent\textbf{一、论文合作背景。}Cooley（IBM）与 Tukey（普林斯顿/贝尔实验室
+渊源）的合作与二战后频谱分析、地震监测的计算需求有关；论文 1965 年发表于
+\emph{Mathematics of Computation}。
+
+\noindent\textbf{二、Gauss 前驱。}Gauss 1805 年前后在小行星轨道计算手稿中
+已有类似分治插值思路，但未发表传播；现代 FFT 的普及以 1965 年论文为节点。
+
+\noindent\textbf{三、早期实现口径。}1960 年代末到 70 年代初的 FFT 程序多按
+基-2 定点实现，长度取 2 的幂；实数 FFT 利用共轭对称省一半运算。
+
+\section{格局判断}
+
+FFT 被采用，是因为大谱分析与大核卷积的直接算法已撞到机器规模上限；分治把
+瓶颈从 $N^2$ 降下来，恰好匹配当时计算机的存储与速度。\textbf{它没有改变卷积
+的数学定义，只改变了“什么规模算得起”}；后续图像处理与深度学习里的卷积实现，
+仍在直接法、FFT 法与结构化核之间按代价账本选择。
+
+\needspace{15\baselineskip}

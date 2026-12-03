@@ -1,0 +1,86 @@
+\chapter{前史：1945--1955}
+\markboth{第 1 章\quad 前史：1945--1955}{第 1 章\quad 前史：1945--1955}
+
+第一批计算机没有“操作系统”。操作员插线、拨开关、读纸带，
+一台机器一次只跑一个程序。这一章讲“为什么必须有个东西来管”。
+
+\section{ENIAC 与操作员}
+
+ENIAC（1945）用插线板编程：改一个任务要重接几百根线，耗时数小时到数天。
+
+\begin{equation}
+\text{机器时间}\ \gg\ \text{计算时间}:\quad \text{配置}\ 2\ \text{小时，计算}\ 2\ \text{秒}.
+\end{equation}
+
+\textbf{“机器比人贵”是这一时期的基本事实}——也是批处理的经济动机。
+
+\section{作业控制与 GM-NAA I/O}
+
+1956 年 General Motors 与 North American Aviation 的 GM-NAA I/O
+常被称为第一个操作系统：它把“读下一张卡、跑、输出”自动化。
+
+\begin{equation}
+\text{监控程序}:\ \text{读作业}\to\text{装入}\to\text{运行}\to\text{收尾}\to\text{读下一个}.
+\end{equation}
+
+\textbf{它只做一件事：让机器不要等人}。没有进程、没有内存保护、没有文件系统。
+
+\section{批处理的逻辑}
+
+把作业排成队，连续跑，减少“人机切换”的空转。
+
+\begin{equation}
+\text{吞吐}\ \uparrow\quad\text{延迟}\ \uparrow\quad\text{交互}\ =\ 0 .
+\end{equation}
+
+SPOOLing（同时外围联机操作）：把输入输出先落到磁带/磁盘，主机不必等慢速设备。
+\textbf{“用磁盘换等待”}——这个思路一直用到今天的 I/O 调度。
+
+\section{为什么 OS 从批处理开始}
+
+三个条件同时成立：
+\begin{enumerate}
+  \item 机器极贵（每小时数百美元，1950 年代）；
+  \item 任务排队（科学计算、 payroll）；
+  \item 没有交互需求（用户提交后等结果）。
+\end{enumerate}
+
+\textbf{不是“技术选择了批处理”，是“经济选择了批处理”}。
+
+\section{算例：ENIAC 的时间账}
+
+配置 2 小时、计算 2 秒：机器利用率 $2/(7200+2)\approx0.03\%$。
+批处理把 100 个作业连续跑，配置一次，利用率升到 50\% 以上。
+\textbf{同一台机器，效率差三个数量级}——这就是“OS 的第一笔收益”。
+
+\section{深入：批处理留下了什么}
+
+三件遗产：
+\begin{itemize}
+  \item \textbf{作业控制语言}（JCL）：把“跑什么、用什么资源”写成卡片；
+  \item \textbf{监控程序}：常驻内存，管装入与收尾；
+  \item \textbf{排队思想}：先来先服务，后来变成 FCFS 调度。
+\end{itemize}
+
+\textbf{批处理没有“交互”，所以没有“进程”}——进程概念要等分时（第 2 章）。
+
+\begin{keypoint}
+\kp{一句话}OS 的起点不是“抽象”，是“别让人等机器”。
+\textbf{“谁贵，就优化谁”}——这条逻辑此后每一次都重演。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、ENIAC 的公布时间。}ENIAC 1946 年 2 月才公开，1945 年底已用于弹道计算。
+“第一台电子计算机”的说法有争议，ABC、Z3 都在它之前，但 ENIAC 是第一台“通用可编程”的。
+
+\noindent\textbf{二、GM-NAA I/O 的归属。}1956 年由 General Motors 与 North American Aviation 合作，
+运行在 IBM 704 上。它常被称为“第一个操作系统”，但更准确是“第一个批处理监控程序”。
+
+\noindent\textbf{三、SPOOL 的全称。}Simultaneous Peripheral Operations On-Line，
+原意是“外围设备同时在线”，做法是先把输入输出落到磁带，主机不必等慢速设备。
+
+\section{格局判断}
+1950 年代的“OS”只解决一件事：别让机器空转。\textbf{它不是抽象，是排班表}。
+判断依据是三条同时成立：机器极贵、任务排队、没有交互。
+任何一条不成立（如后来的个人机、手机），OS 的形态就会换一套。
+

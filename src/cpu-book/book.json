@@ -1,0 +1,21 @@
+{
+  "slug": "cpu-book",
+  "title": "处理器",
+  "subtitle": "从插线的电子管机器，到封装里的加速器",
+  "category": "计算与机器",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "computer-book",
+    "lang-book",
+    "matrix-book",
+    "proxy-book"
+  ],
+  "metrics": {
+    "pages": 73,
+    "bookmarks": 189,
+    "cjk_chars": 29692
+  },
+  "src_hash": "f7fee7c06fce7a9b2d0f423b5f689ecc6e75828973d663e5bb6d4bbb2d0b35e9"
+}

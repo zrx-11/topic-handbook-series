@@ -1,0 +1,20 @@
+{
+  "slug": "vibe-book",
+  "title": "Vibe Coding",
+  "subtitle": "从编译器把源码翻成机器码，到只管说想要什么",
+  "category": "智能与技术社会",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "agent-book",
+    "lang-book",
+    "method-book"
+  ],
+  "metrics": {
+    "pages": 83,
+    "bookmarks": 180,
+    "cjk_chars": 42182
+  },
+  "src_hash": "01cfd5b88dd41ec78759af8ae1925b25f8ffc7f5afea504a9308f5bdeb014d4c"
+}

@@ -1,0 +1,97 @@
+\chapter{文件与存储}
+\markboth{第 5 章\quad 文件与存储}{第 5 章\quad 文件与存储}
+
+文件系统把“块设备”变成“有名字、有结构、可共享的对象”。
+这一章讲四件事：inode、目录、日志、闪存。
+
+\section{文件抽象与 inode}
+
+文件 = 元数据（inode）+ 数据块。inode 存权限、大小、时间、块指针。
+
+经典指针结构：12 个直接 + 1 个单间接 + 1 个双间接 + 1 个三间接。
+
+\begin{equation}
+\text{最大文件} = \left(12+256+256^2+256^3\right)\times4\ \text{KB}\approx64\ \text{GB}\quad(4\ \text{KB 块，256 指针/块}).
+\end{equation}
+
+\textbf{“名字”与“数据”分离}是 Unix 的关键设计：硬链接只是多个名字指向同一 inode。
+
+\section{目录与路径}
+
+目录 = “名字 → inode 号”的表。路径解析逐级查目录，每级一次磁盘/缓存访问。
+
+\begin{equation}
+\text{/a/b/c}\ \Rightarrow\ \text{inode(/)}\to\text{a}\to\text{b}\to\text{c}.
+\end{equation}
+
+dentry 缓存（dcache）把最近解析结果留住。\textbf{路径解析是元数据密集操作}，
+文件多、目录深时，dcache 命中率决定性能。
+
+\section{日志与一致性}
+
+崩溃可能留下“半写”状态。日志（journaling）：先写日志，再写数据。
+
+\begin{equation}
+\text{事务}:\ \text{begin}\to\text{写日志}\to\text{commit}\to\text{写数据}\to\text{清理}.
+\end{equation}
+
+三种模式：data（数据也记日志，最安全最慢）、ordered（默认，元数据记日志、数据先写）、
+writeback（只记元数据，最快最不安全）。
+
+\section{闪存与 FTL}
+
+NAND 闪存的约束：按页读写（4--16 KB）、按块擦除（数百页）、每块擦写次数有限（TLC 约千次）。
+
+\begin{equation}
+\text{FTL}:\ \text{逻辑块}\to\text{物理块};\qquad \text{磨损均衡}:\ \text{写分散到全盘}.
+\end{equation}
+
+\textbf{“删除”不是清零，是标记无效}；垃圾回收（GC）在后台搬有效页。
+\textbf{SSD 的随机写放大，来自 GC 与 FTL 的搬移}。
+
+\section{算例：inode 的间接块账}
+
+4 KB 块、256 个指针/块。双间接覆盖 $256^2\times4\ \text{KB}=256$ MB；
+三间接覆盖 64 GB。\textbf{“小文件用直接块、大文件用间接块”}——
+一个结构同时照顾两种访问模式。
+
+\section{深入：POSIX 语义的代价}
+
+三件常被忽视的成本：
+\begin{enumerate}
+  \item \textbf{fsync}：一次刷盘 ms 级，数据库的“提交延迟”多半花在这；
+  \item \textbf{rename 原子性}：靠目录项原子替换，跨文件系统不保证；
+  \item \textbf{硬链接与删除}：引用计数，最后一个 close 才真正释放。
+\end{enumerate}
+
+\textbf{“文件系统语义”不是免费的正确性}：每一条保证，都要在某个路径上付代价。
+
+\begin{keypoint}
+\kp{文件系统的三件事}命名（目录）、定位（inode/块映射）、持久（日志/刷盘）。
+三件都在“元数据”上做文章——\textbf{文件系统的性能，八成是元数据性能}。
+\end{keypoint}
+
+\section{三个常见误解}
+\noindent\textbf{一、“inode 就是文件名”。}inode 是元数据与块指针，
+名字在目录项里；\textbf{一个 inode 可以有多个名字}（硬链接）。
+
+\noindent\textbf{二、“开了日志就不会丢数据”。}writeback 模式只保证元数据；
+数据可能还没落盘，\textbf{“一致性”与“持久性”是两件事}。
+
+\noindent\textbf{三、“SSD 不需要 FTL”。}NAND 要擦除块、要磨损均衡、要垃圾回收；
+FTL 是 SSD 的“隐形文件系统”。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 12 个直接块 + 一/二/三级间接，4 KB 块、4 B 指针，最大文件多大？
+        提示：$12+1024+1024^2+1024^3$ 块，约 4 TB（按 4 KB 计）。
+  \item 日志的 writeback、ordered、journal 三模式各保证什么？
+        提示：只保证元数据；元数据先于数据；数据也进日志。
+  \item 目录项与 inode 分离有什么好处？
+        提示：硬链接、改名不影响 inode，目录只是“名字到号”的映射。
+  \item FTL 的写放大从哪里来？
+        提示：擦除块大、更新要搬页、垃圾回收再搬一次。
+  \item 硬链接与软链接的区别？各在什么场景用？
+        提示：同一 inode 多名字 vs 指向路径的小文件；删原文件后软链接失效。
+\end{enumerate}
+

@@ -1,0 +1,104 @@
+\chapter{2023--2026：竞争、混合与端侧}
+\markboth{第 11 章\quad 2023--2026：竞争、混合与端侧}{第 11 章\quad 2023--2026：竞争、混合与端侧}
+
+2020 年之后，“卷积是否会被取代”成了一个周期性话题。到 2026 年，答案既不是“是”也不是“否”，
+而是\textbf{分工}：云端大模型以注意力为主，端侧与稠密预测仍以卷积为主，中间地带是混合。
+
+\section{注意力为什么在大数据上占优}
+
+卷积的归纳偏置是“局部 + 平移等变”，这是硬约束；注意力没有这个约束，可以学出任意长程依赖。
+代价是样本效率：小数据上注意力学不过卷积，大数据上则反过来。
+
+\begin{equation}
+\text{卷积：}\ \text{误差}\propto N^{-1/2}\ \text{（先验强，斜率平）};\qquad
+\text{注意力：}\ \text{误差}\propto N^{-1}\ \text{（先验弱，斜率陡）}.
+\end{equation}
+
+两条线的交叉点随数据规模移动，这就是 ViT 论文那张图的含义，也是 2021 年之后大模型转向注意力的原因。
+
+\section{混合架构}
+
+\begin{enumerate}
+  \item \textbf{MobileViT}：卷积做局部特征、轻量注意力做全局，交替堆叠；
+        在端侧以卷积为主，注意力只占少数层。
+  \item \textbf{CoAtNet}：卷积 stem + 注意力主干，强调“先局部后全局”。
+  \item \textbf{ConvNeXt 系}：仍然纯卷积，但在检测与分割上继续赢——因为稠密预测需要高分辨率特征，
+        注意力的二次复杂度在这里代价太高。
+\end{enumerate}
+
+\section{状态空间模型的邻居}
+
+VMamba 把一维选择性扫描扩展到二维（四个方向的扫描），并在每个 block 前保留一个 depthwise 卷积：
+局部卷积负责纹理，扫描负责长程。这类结构在 2024--2026 年的高效主干里出现得越来越多。
+
+\section{端侧：卷积的最后一块地盘}
+
+手机与摄像头的约束是延迟、功耗、内存，而不是 top-1：
+
+\begin{itemize}
+  \item int8 量化对卷积友好（权重分布稳定、per-channel 即可），对注意力的 softmax 不友好；
+  \item NPU 的算子库对 $3\times3$、depthwise 有专门内核，对动态形状支持差；
+  \item 卷积的固定计算图可以静态调度，注意力需要动态的 KV cache。
+\end{itemize}
+
+\begin{keypoint}
+\kp{2026 年的格局}云端训练与推理：注意力 + MoE 为主；端侧与实时视觉：卷积为主；
+中间地带：卷积 + 少量注意力/扫描的混合。所谓“卷积已死”只在“云端通用主干”这一个场景里部分成立，
+在稠密预测与端侧，它没有竞争对手。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：MobileViT 的层怎么分}
+
+MobileViT 的一个 stage：先 $3\times3$ depthwise 卷积做局部，再把 $2\times2$ 个 patch
+展平成序列做注意力。以 $1024$ 通道、$14\times14$ 特征为例：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{一个 stage 的计算分配}
+\label{tab:mobilevit}
+\begin{tabular}{@{}p{3.8cm}p{3.4cm}p{3.4cm}p{3.2cm}@{}}
+\toprule
+\theadrow
+部件 & 算子 & 复杂度 & 占比 \\
+\midrule
+局部 & $3\times3$ depthwise & $O(HWCk^2)$ & 约 15\% \\
+全局 & 注意力（98 token） & $O(n^2d)$ & 约 60\% \\
+融合 & $1\times1$ & $O(HWC^2)$ & 约 25\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+token 数只有 98（$14^2/2$），注意力的二次项才可控——这是“端侧也能用一点注意力”的前提：
+\textbf{先把分辨率降下来，再做全局}。
+
+\section{深入：显存的两笔账}
+
+同一层，卷积与注意力的显存结构不同：
+
+\begin{itemize}
+  \item 卷积：激活 $HWC$，权重 $k^2C^2$；推理时权重常驻，激活可复用；
+  \item 注意力：Q/K/V 三份 $n d$，注意力矩阵 $n^2$（$n=196$ 时 38K 元素），
+        KV cache 随序列长度线性增长。
+\end{itemize}
+
+所以在\textbf{长序列、流式}场景，注意力的显存是瓶颈；在\textbf{高分辨率、稠密预测}场景，
+卷积的激活是瓶颈。两者不是“谁更强”，是“谁的瓶颈先到”。
+
+
+\needspace{15\baselineskip}
+\section{再深入：卷积 stem 比 patchify 更稳}
+
+ViT 用 $16\times16$ patchify（一个 stride 16 的线性投影）。Hybrid ViT 换成
+“$4$ 个 $3\times3$、stride 2 的卷积 + $1\times1$ 投影”：
+
+\begin{itemize}
+  \item 参数量：patchify $16^2\cdot3\cdot d$，卷积 stem 约 $4\times9\times C^2$，同量级；
+  \item 稳定性：卷积 stem 有局部先验，小数据上收敛更快；
+  \item 代价：多两层，延迟略高。
+\end{itemize}
+
+在 ImageNet-1k 上，卷积 stem 比 patchify 高 1--2 个点；在 22k 预训练后差距缩小到 0.3 以内。
+\textbf{数据越少，先验越值钱}——这是第 11.1 节那条缩放线的具体体现。
+

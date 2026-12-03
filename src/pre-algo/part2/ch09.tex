@@ -1,0 +1,89 @@
+\chapter{2010--2019：亚线性与整数乘法}
+\markboth{第 9 章\quad 2010--2019：亚线性与整数乘法}{第 9 章\quad 2010--2019：亚线性与整数乘法}
+
+这十年两个方向的突破都不在“更快的排序”上：一个是\textbf{不读全量}（性质测试、图遍历），
+一个是\textbf{把乘法压到下界}（整数乘法 $O(n\log n)$）。
+
+\section{性质测试：读 $o(n)$ 也能判}
+
+性质测试给定一个对象与一个性质，允许“远离”与“接近”两种答案：
+
+\begin{equation}
+\text{若满足性质，接受；若距满足差 }\epsilon\text{，拒绝}.
+\end{equation}
+
+很多性质只需 $O(\sqrt n)$ 次查询（如单调性、群同态）。它的意义是：
+\textbf{判定可以比读完整个输入更便宜}，代价是概率与“距离”的定义。
+
+\section{整数乘法：2019 年到达 $O(n\log n)$}
+
+Schönhage--Strassen（1971）的 $O(n\log n\log\log n)$ 保持了 38 年。
+Harvey--van der Hoeven（2019）用多维 FFT 去掉 $\log\log n$：
+
+\begin{equation}
+O(n\log n),
+\end{equation}
+
+并且这个界与已知下界 $\Omega(n)$ 之间只剩一个 $\log n$。
+\textbf{意义}：整数乘法是少数“上界几乎贴住下界”的问题，后续空间很小。
+
+\section{大规模图：方向优化}
+
+2012 年前后，Beamer 等提出方向优化（direction-optimizing）BFS：
+在稠密层用 push、稀疏层用 pull，切换点按边数估计。
+
+\begin{equation}
+\text{每层代价}=\min\big(\text{out-degree 总和},\ \text{in-degree 总和}\big).
+\end{equation}
+
+在 Graph500 上比传统 BFS 快 2--3 倍。它不是新算法，是\textbf{同一算法的两种遍历方向}，
+按图的结构动态选。
+
+\section{压缩图与外存}
+
+大图装不下内存：压缩邻接表（差分编码、WebGraph 格式）把每边压到几位；
+外存图计算按“以顶点为中心”分块，减少随机 I/O。这一支的代价口径是字节与 I/O，
+不是比较次数。
+
+\begin{keypoint}
+\kp{这十年的共同点}三个方向都在“少读”：少读输入（性质测试）、
+少读乘法表（FFT 结构）、少读边（方向切换）。\textbf{数据规模的增长，逼着算法从“读全”转向“采样与结构”}。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：$n=10^6$ 的两种乘法}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{竖式与 FFT 乘法的量级}
+\label{tab:mult-compare}
+\begin{tabular}{@{}p{3.4cm}p{4.2cm}p{4.2cm}@{}}
+\toprule
+\theadrow
+方法 & 操作数 & 相对时间 \\
+\midrule
+竖式 & $n^2=10^{12}$ & 1 \\
+Karatsuba & $n^{1.585}\approx1.4\times10^9$ & $1/700$ \\
+FFT & $n\log n\approx2\times10^7$ & $1/50{,}000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$10^6$ 位的乘法，竖式要 $10^{12}$ 次基本乘，FFT 约 $2\times10^7$。
+但 FFT 的常数大（位运算、进位处理），实际拐点在数千位——\textbf{渐进的胜利要在足够大的 $n$ 才兑现}。
+这也是“为什么教材讲 FFT，工程还在用小规模竖式”的原因。
+
+
+\needspace{15\baselineskip}
+\section{深入：性质测试的三种查询模型}
+
+\begin{enumerate}
+  \item \textbf{成员查询}：只能问“$x$ 在不在”，适合函数性质；
+  \item \textbf{采样查询}：给随机点，适合分布性质；
+  \item \textbf{流查询}：只能一遍扫过，适合图与集合。
+\end{enumerate}
+
+同一性质在不同模型下的查询复杂度可以差多项式。例如单调性在成员查询下 $O(\sqrt n)$，
+在流模型下要 $\Omega(n)$。\textbf{“亚线性”必须先说模型}，否则“$o(n)$”没有意义。
+

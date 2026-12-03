@@ -1,0 +1,90 @@
+\chapter{表示：符号、向量与注意力}
+\markboth{第 8 章\quad 表示：符号、向量与注意力}{第 8 章\quad 表示：符号、向量与注意力}
+
+AI 的历史有一半是“怎么表示知识”的历史：写成逻辑式、写成向量、写成注意力权重。
+三种表示各有代价，这一章讲它们的形态与交替。
+
+\section{符号表示}
+
+一阶逻辑：项、谓词、量词。知识库 = 一组句子，推理 = 归结（resolution）。
+
+\begin{equation}
+\forall x\,(\text{Man}(x)\Rightarrow\text{Mortal}(x)),\quad \text{Man(Socrates)}\ \Rightarrow\ \text{Mortal(Socrates)}.
+\end{equation}
+
+优点：精确、可解释、可组合。缺点：\textbf{常识写不完}（Cyc 项目四十年，仍未覆盖日常）；
+且对噪声无容忍。
+
+\section{分布式表示}
+
+词向量：把词映射到 $\R^d$，语义相近则距离近。
+
+\begin{equation}
+\text{skip-gram}:\ \max\sum_{t}\sum_{j\in\pm c}\log p(w_{t+j}\mid w_t),\quad
+p(w_o\mid w_i)=\softmax(v_o^\top u_i).
+\end{equation}
+
+类比：$v_{\text{king}}-v_{\text{man}}+v_{\text{woman}}\approx v_{\text{queen}}$。
+\textbf{它同时编码语义与偏差}（性别、种族刻板），这是“向量表示”的代价。
+
+\section{注意力}
+
+2014 年 Bahdanau 给编码器—解码器加注意力：
+
+\begin{equation}
+\alpha_{ti}=\frac{\exp(e_{ti})}{\sum_j\exp(e_{tj})},\qquad
+c_t=\sum_i\alpha_{ti}h_i .
+\end{equation}
+
+2017 年 self-attention 去掉循环，$QK^\top/\sqrt d$ 后 softmax。
+\textbf{注意力的意义}：把“表示”从“固定向量”变成“按查询动态组合”——
+同一个输入，不同任务取不同部分。
+
+\section{表示学习的目标}
+
+三个 desiderata：
+\begin{itemize}
+  \item \textbf{解耦}：一个维度管一个因素（$\beta$-VAE 尝试）；
+  \item \textbf{等变}：输入变换，表示按已知规则变换（CNN 的平移等变）；
+  \item \textbf{可控}：潜空间可插值、可编辑。
+\end{itemize}
+
+\textbf{“好表示”没有统一定义}，只有“对某任务好用”。这是表示学习最尴尬也最真实的地方。
+
+\section{算例：词向量的偏差}
+
+用 2013 年词向量算 $v_{\text{doctor}}-v_{\text{man}}+v_{\text{woman}}$，最近邻常是
+“nurse”而非“doctor”——\textbf{类比结构正确，内容带着训练语料的偏见}。
+\textbf{向量不撒谎，它只反映数据}。
+
+\section{深入：三次交替}
+
+\begin{enumerate}
+  \item 1950--1980：符号主导（逻辑、规则、专家系统）；
+  \item 1986--2000：连接主义回潮（分布式表示、反向传播）；
+  \item 2000--2015：统计 + 核 + 图模型；
+  \item 2015 后：端到端表示学习（注意力、预训练）。
+\end{enumerate}
+
+每次交替的触发点都是“\textbf{旧表示解不了新任务}”：符号解不了感知，
+核解不了规模，RNN 解不了长程依赖。\textbf{表示是瓶颈，不是算法}。
+
+\begin{keypoint}
+\kp{表示的取舍}符号给“精确与可解释”，向量给“相似与泛化”，注意力给“动态组合”。
+三种都不是“更先进”，是“对不同的任务更合适”。
+\end{keypoint}
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 用一阶逻辑写“所有人都会死，苏格拉底是人”。
+        提示：$\forall x(\text{Man}(x)\to\text{Mortal}(x))$。
+  \item 词向量类比 $v_{\text{Paris}}-v_{\text{France}}+v_{\text{Italy}}$ 最近邻应是什么？
+        提示：Rome。
+  \item 注意力权重 $\alpha_{ti}$ 满足什么约束？为什么？
+        提示：非负且和为 1（softmax）。
+  \item “平移等变”与“平移不变”的区别？
+        提示：输出随输入平移 vs 输出不变。
+  \item 符号表示与向量表示各在什么任务上更强？
+        提示：精确推理 vs 感知与相似。
+\end{enumerate}
+

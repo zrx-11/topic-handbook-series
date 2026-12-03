@@ -1,0 +1,23 @@
+{
+  "slug": "boundary-book",
+  "title": "边界",
+  "subtitle": "从一次「切开」，到进程、租户与模型之间的接口",
+  "category": "计算与机器",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "agent-book",
+    "arch-book",
+    "oss-book",
+    "proxy-book",
+    "sys-book",
+    "tri-book"
+  ],
+  "metrics": {
+    "pages": 88,
+    "bookmarks": 201,
+    "cjk_chars": 38326
+  },
+  "src_hash": "71b9396f202e1d2ddce774703a77b171a1dbaefb2f2eb06441fa0a785c9b3f96"
+}

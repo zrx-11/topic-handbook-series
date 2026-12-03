@@ -1,0 +1,146 @@
+\chapter{记号与代价：先把“多快”说清楚}
+\markboth{第 1 章\quad 记号与代价：先把“多快”说清楚}{第 1 章\quad 记号与代价：先把“多快”说清楚}
+
+算法书里一半的争论不是对错，是口径。$O(n\log n)$ 说的是哪个模型、最坏还是期望、
+常数算不算——不写清楚，两个人都对，也都无法比较。这一章把后面二十章要用的口径钉死。
+
+\section{为什么先定模型}
+
+默认用 \term{字随机存取机}（word RAM）：每步做一次常数规模的字运算或一次内存访问，
+字长 $w=\Theta(\log n)$。三条默认：
+
+\begin{enumerate}
+  \item 算术、比较、数组下标都是 $O(1)$（数值不超出一个字）；
+  \item 空间按字计，不按位计；
+  \item 不建模缓存与外存——那是第 8 章的事。
+\end{enumerate}
+
+换成\textbf{位复杂度}模型，两个 $n$ 位整数相乘不是 $O(1)$，而是 $O(n\log n)$（2021 年之后的下界匹配算法）。
+大整数、密码、精确算术的论文都按位算；图算法、排序默认按字算。混着比，结论一定错。
+
+\section{渐进记号三件套}
+
+\begin{equation}
+f(n)=O(g)\iff\exists c,n_0:\ \forall n\ge n_0,\ f(n)\le c\,g(n),
+\end{equation}
+
+\begin{equation}
+f(n)=\Theta(g)\iff f=O(g)\ \text{且}\ f=\Omega(g),\qquad
+f(n)=\Omega(g)\iff g=O(f).
+\end{equation}
+
+$O$ 只是上界。说“快排最坏 $O(n^2)$”没错，但信息量低；说“快排期望 $\Theta(n\log n)$、
+最坏 $\Theta(n^2)$”才是完整口径。论文里只给 $O$ 不给下界，通常意味着作者没证下界，或者不想说。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{本书统一的记号}
+\label{tab:notation-algo}
+\begin{tabular}{@{}p{3.6cm}p{6.2cm}p{4.8cm}@{}}
+\toprule
+\theadrow
+记号 & 含义 & 常见误读 \\
+\midrule
+$n$ & 输入规模（元素数或位数，写明） & 把数值大小当规模 \\
+$T(n)$ & 最坏或期望时间，写明哪个 & 默认成期望 \\
+$S(n)$ & 空间（含递归栈） & 只算数组不算栈 \\
+$\alpha(n)$ & 反阿克曼函数，$\le4$（$n\le2^{65536}$） & 当成常数 1 \\
+$H_n$ & 调和数 $\ln n+\gamma+o(1)$ & 当成 $\log n$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{最坏、期望、摊还}
+
+三种口径回答三个问题：
+
+\begin{itemize}
+  \item \textbf{最坏}：任何输入的上界，适合实时系统；
+  \item \textbf{期望}：对输入分布或算法内部随机取样平均，适合随机化算法；
+  \item \textbf{摊还}：一串操作的总代价除以操作数，适合数据结构。
+\end{itemize}
+
+\textbf{摊还不是平均}。二进制计数器从 0 数到 $n$：第 $i$ 位每 $2^i$ 次翻转一次，
+总翻转
+
+\begin{equation}
+\sum_{i\ge0}\frac{n}{2^i}<2n,
+\end{equation}
+
+单次摊还 $O(1)$，但某一次可以是 $O(\log n)$。聚合法、记账法、势能法给出同一个界，
+势能法最适合“插入/删除交替”的结构。
+
+\section{五个易错}
+
+\begin{enumerate}
+  \item \textbf{把数值当规模}：试除法判 $N$ 是否素数，$O(\sqrt N)$ 是\textbf{伪多项式}——
+        输入长度是 $\log N$，所以它是指数级。
+  \item \textbf{只给上界}：$O(n^2)$ 的算法也可能实际是 $\Theta(n)$，但你没证。
+  \item \textbf{忽略 I/O}：内存里 $O(n)$ 的扫描，在外存是 $O(n/B)$ 次 I/O，差三个数量级。
+  \item \textbf{平均 $\neq$ 期望}：平均依赖输入分布，期望依赖算法掷骰子；前者可以被 worst-case 输入打破。
+  \item \textbf{忽略位复杂度}：大整数乘法、精确线性代数，字模型会给出错误的数量级。
+\end{enumerate}
+
+\begin{keypoint}
+\kp{一句话}任何“更快”都要带四个标签：模型、规模、最坏/期望、常数是否计入。
+缺一个，就不是可比较的命题。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：把复杂度换成秒}
+
+理论上的 $O$ 换算成秒，只需要一个假设：每秒 $10^9$ 次基本操作。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{$n=10^6$ 时几种复杂度的实际时间}
+\label{tab:complexity-seconds}
+\begin{tabular}{@{}p{4.0cm}p{4.6cm}p{5.4cm}@{}}
+\toprule
+\theadrow
+复杂度 & 操作数 & 时间（$10^9$/s） \\
+\midrule
+$n$ & $10^6$ & 1 毫秒 \\
+$n\log_2 n$ & $2.0\times10^7$ & 20 毫秒 \\
+$n^2$ & $10^{12}$ & 约 17 分钟 \\
+$n^3$ & $10^{18}$ & 约 31 年 \\
+$2^n$ & $10^{301{,}030}$ & 不可写 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+这张表的用法不是背数字，是判断“该换算法还是换机器”。
+$n^2$ 到 $n\log n$ 是算法问题；$n\log n$ 内部差 2 倍是常数问题。
+把两者混为一谈，就会在错误的层面花预算。
+
+\textbf{一个反例}：$n=10^6$ 的 $n^2$ 算法跑 17 分钟，换快 10 倍的机器是 1.7 分钟；
+换成 $n\log n$ 算法是 20 毫秒。\textbf{换算法比换机器快三个数量级}——这是这门课的第一条经验。
+
+
+\needspace{15\baselineskip}
+\section{深入：位复杂度与字复杂度差多少}
+
+字模型默认两个 $n$ 位整数相乘是 $O(1)$。位模型里它是 $O(n\log n)$（2019 年的上界）：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{两种模型下的同一操作}
+\label{tab:bit-vs-word}
+\begin{tabular}{@{}p{3.8cm}p{4.2cm}p{4.6cm}@{}}
+\toprule
+\theadrow
+操作 & 字模型 & 位模型 \\
+\midrule
+比较两个 $n$ 位数 & $O(1)$ & $O(n)$ \\
+相加 & $O(1)$ & $O(n)$ \\
+相乘 & $O(1)$ & $O(n\log n)$ \\
+排序 $n$ 个数 & $O(n\log n)$ & $O(n^2\log n)$（比较各位） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+差多少取决于 $n$：$n=64$ 时差 64 倍，$n=10^6$ 时差 $10^6$ 倍。
+密码学、计算几何、精确线性代数都必须用位模型；图算法、普通排序用字模型。
+\textbf{同一篇论文里混用两种模型，是最隐蔽的口径错误。}
+

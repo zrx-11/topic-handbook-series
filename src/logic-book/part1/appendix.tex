@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与复杂度口径}\label{tab:cardL}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+论证 & 前提集 $\Sigma$ 加结论 $\psi$，记作 $\varphi_1,\ldots,\varphi_n\therefore\psi$ \\
+演绎有效 & 不可能前提全真而结论假；满足 $\Sigma$ 的解释皆满足 $\psi$ \\
+可靠论证 & 形式有效且全部前提为真；结论必为真 \\
+语义后承 & $\Sigma\models\psi$：满足 $\Sigma$ 的模型/赋值皆满足 $\psi$ \\
+演绎后承 & $\Sigma\vdash\psi$：存在按规则写出的推导 \\
+系统可靠性 & $\Sigma\vdash\psi\Rightarrow\Sigma\models\psi$：可证皆后承 \\
+系统完备性 & $\Sigma\models\psi\Rightarrow\Sigma\vdash\psi$：后承皆可证 \\
+否定 & $\neg p$：翻转真值 \\
+合取 / 析取 & $p\land q$ 两边皆真；$p\lor q$ 两边皆假才假 \\
+实质蕴涵 & $p\to q$：前真后假才为假；$p\to q\equiv\neg p\lor q$ \\
+重言式 & 全部赋值下为真；矛盾式全部赋值下为假 \\
+全称量化 & $\forall x\,(P(x)\to Q(x))$：凡 $P$ 皆 $Q$ \\
+存在量化 & $\exists x\,R(x,a)$：存在与 $a$ 有 $R$ 关系者 \\
+模型 & $\mathcal M=\langle D,I\rangle$：论域加解释；赋值 $s$ 指派变元 \\
+必然 / 可能 & $\Box\varphi$ 看全部后继；$\Diamond\varphi\equiv\neg\Box\neg\varphi$ \\
+框架对应 & T 自反、4 传递、B 对称、5 欧性 \\
+SAT & 合取范式可满足性；NP 完全；$n$ 变元枚举 $2^n$ 行 \\
+复杂度口径 & 命题可判定；基本模态与 $\mathcal{ALC}$ 为 PSPACE 完全；完整一阶不可判定 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 形式有效性由什么决定？
+        \textbf{要点}：前提--结论的形式关联，不依赖内容词具体所指。
+  \item 可靠论证的两条标准是什么？
+        \textbf{要点}：形式有效，且前提全部为真。
+  \item 语义后承与演绎后承各自由什么定义？
+        \textbf{要点}：前者看解释/赋值，后者看证明构造。
+  \item 联结词完备集指什么？
+        \textbf{要点}：任何真值函数都可由其中联结词写出。
+  \item 一阶模型由哪两部分组成？
+        \textbf{要点}：论域 $D$ 与解释 $I$。
+  \item 自由出现与约束出现如何区分？
+        \textbf{要点}：是否在量词约束之下。
+  \item 归结证明采用什么反驳路线？
+        \textbf{要点}：加结论否定，归结至空子句。
+  \item 可判定与半可判定的分界？
+        \textbf{要点}：yes/no 是否都有算法停机。
+  \item 直觉主义拒斥哪两条经典规律？
+        \textbf{要点}：排中律与双重否定消去。
+  \item Curry--Howard 对应的三对概念？
+        \textbf{要点}：公式--类型、证明--程序、蕴涵--函数类型。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 三变元真值表有多少行？
+        \textbf{要点}：$2^3=8$ 行。
+  \item 写出 $p\to q$ 的否定等价式。
+        \textbf{要点}：$\neg(p\to q)\equiv p\land\neg q$。
+  \item 把“所有鸟是动物”写成一阶式。
+        \textbf{要点}：$\forall x\,(\mathrm{Bird}(x)\to\mathrm{Animal}(x))$。
+  \item 给定 $D=\{1,2\}$，$P^\mathcal M=\{1\}$，判定 $\exists xP(x)$。
+        \textbf{要点}：真。
+  \item 判定 $\forall xP(x)$ 在上述模型的真假。
+        \textbf{要点}：$2\notin P^\mathcal M$，假。
+  \item 写出 $\Diamond p$ 与 $\Box p$ 的对偶式。
+        \textbf{要点}：$\Diamond p\equiv\neg\Box\neg p$。
+  \item T 公理对应什么框架性质？
+        \textbf{要点}：可达关系自反。
+  \item SAT 中 $n$ 变元的枚举规模？
+        \textbf{要点}：$2^n$ 组赋值。
+  \item 三值下 $p=\tfrac12$ 时 $p\lor\neg p$ 取什么值？
+        \textbf{要点}：第三值，不取 $1$。
+  \item 公式 $(p\land q)\lor r$ 翻译为何种门电路组合？
+        \textbf{要点}：与门输出接或门一入，$r$ 接另一入。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 由 $p\to q$ 与 $p$ 证 $q$，指出规则名称。
+        \textbf{要点}：蕴涵消去（分离规则）。
+  \item 证明 $p\to q\equiv\neg p\lor q$。
+        \textbf{要点}：逐行对照真值表。
+  \item 由归结规则消去互补文字，写出两子句归结结果。
+        \textbf{要点}：$C_1\lor L$、$C_2\lor\neg L$ 归结得 $C_1\lor C_2$。
+  \item 说明 $\forall x\exists yR(x,y)$ 不推出 $\exists y\forall xR(x,y)$。
+        \textbf{要点}：给严格小于关系作反例。
+  \item 解释哥德尔句 $G$ 为何两侧不可证。
+        \textbf{要点}：证 $G$ 与一致性冲突；证 $\neg G$ 推出不一致。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termL}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+论证 & argument & 前提加结论的推理单元 \\
+前提 & premise & 支持结论的语句 \\
+演绎有效 & deductively valid & 前提真则结论不能假 \\
+可靠论证 & sound argument & 有效且前提全真 \\
+语义后承 & logical consequence & 满足前提的解释皆满足结论 \\
+演绎后承 & derivability & 存在按规则写出的证明 \\
+命题逻辑 & propositional logic & 联结词组合原子命题的逻辑层 \\
+赋值 & valuation & 给变元指派真假 \\
+重言式 & tautology & 全部赋值下为真的公式 \\
+一阶逻辑 & first-order logic & 含量词、项与谓词的量化逻辑 \\
+模型 & model & 论域加解释，判定句子真假 \\
+约束变元 & bound variable & 量词约束下取值的变元 \\
+证明系统 & proof system & 公理加推理规则的推导装置 \\
+自然演绎 & natural deduction & 按联结词配引入/消去规则 \\
+希尔伯特系统 & Hilbert system & 公理模式加分离规则 \\
+归结 & resolution & 子句集上消解互补文字的反驳规则 \\
+可判定性 & decidability & 存在 yes/no 皆停机的算法 \\
+NP 完全 & NP-complete & NP 中最难且互相归约的问题类 \\
+模态逻辑 & modal logic & 含必然/可能算子的扩张逻辑 \\
+Kripke 框架 & Kripke frame & 世界集加可达关系 \\
+\end{longtable}}

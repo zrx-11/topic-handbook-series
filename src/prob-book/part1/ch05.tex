@@ -1,0 +1,100 @@
+\chapter{大数律与中心极限定理}
+\markboth{第 5 章\quad 大数律与中心极限定理}{第 5 章\quad 大数律与中心极限定理}
+
+样本平均为什么能估计总体均值？抽样误差为什么近似钟形？这一章给出两条
+极限定理：大数律回答“平均收敛到哪”，中心极限定理回答“波动长成什么样”。
+代价是：两条定理都有前提（独立、矩存在），前提失效时结论不保证。
+
+\section{弱大数律}
+
+设 $X_1,\dots,X_n$ 独立同分布，$\E X_i=\mu$，方差有限，则样本平均
+
+\begin{equation}
+\bar X_n=\frac1n\sum_{i=1}^n X_i
+\end{equation}
+
+依概率收敛到 $\mu$：对任意 $\varepsilon>0$，
+
+\begin{equation}
+P(|\bar X_n-\mu|\ge \varepsilon)\to 0\qquad(n\to\infty).
+\end{equation}
+
+\textbf{证明工具是切比雪夫不等式}：$\Var(\bar X_n)=\Var(X)/n$，界随 $1/n$
+收缩。弱大数律只保证“大概率靠近”，不保证每一次都靠近。
+
+\section{强大数律与收敛模式}
+
+\term{依概率收敛}之外还有几乎必然收敛（以概率 1 收敛）。\term{强大数律}
+在独立同分布、一阶矩存在时给出 $\bar X_n\to\mu$ 几乎必然。两种收敛模式
+强弱不同：弱律便于证明，强律描述长期路径。
+
+\begin{equation}
+\bar X_n\ \xrightarrow{a.s.}\ \mu\quad\Longrightarrow\quad
+\bar X_n\ \xrightarrow{P}\ \mu,
+\end{equation}
+
+反向一般不成立。
+
+\section{中心极限定理}
+
+独立同分布、方差有限时，标准化后的样本平均渐近正态：
+
+\begin{equation}
+\frac{\bar X_n-\mu}{\sigma/\sqrt n}\ \xrightarrow{d}\ N(0,1).
+\end{equation}
+
+\textbf{总体可以是任意分布}，只要方差有限；$n$ 足够大时平均的波动近似
+钟形，这是正态分布在统计推断中反复出现的根据。尾部精度与收敛速度依赖
+分布形态。
+
+\begin{keypoint}
+\kp{一句话}大数律说“平均趋于真值”，中心极限定理说“平均的波动趋于正态”；
+\textbf{前者管位置，后者管形状，两者都以独立和有限矩为前提。}
+\end{keypoint}
+
+\section{算例：抛硬币频率逼近的模拟}
+
+硬币正面概率 $p=0.5$，$n$ 次中正面频率 $\hat p_n$。由大数律 $\hat p_n\to0.5$；
+由 CLT，$\hat p_n$ 近似 $N(0.5,\,0.25/n)$。
+
+\begin{equation}
+\sigma_{\hat p}=\sqrt{\frac{p(1-p)}{n}},\qquad
+n=100\ \text{时}\ \sigma=0.05,\quad n=10000\ \text{时}\ \sigma=0.005.
+\end{equation}
+
+样本量放大 100 倍，标准误差只缩小 10 倍——\textbf{精度按 $\sqrt n$ 付费}，
+不是按 $n$ 线性改善。
+
+\section{深入：定理的前提与失效}
+
+独立同分布可放宽为独立、期望可加；方差有限是 CLT 的硬前提。厚尾分布
+（二阶矩不存在）下样本平均不按 $\sqrt n$ 收敛，甚至不收敛到总体均值；
+样本不独立（如相邻天气、时间序列相关）时，平均的方差要计入相关项，
+$\sigma^2/n$ 的公式不再成立。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“大数律保证连出反面后下次更可能正面”。}独立试验
+没有记忆；大数律讲长期平均，不补偿局部偏差，赌徒谬误不成立。
+
+\noindent\textbf{二、“样本大了分布就变成正态”。}正态逼近的是样本平均
+（和），不是原始变量；总体分布形状不因样本量增大而改变。
+
+\noindent\textbf{三、“CLT 对任意数据都适用”。}相关数据、厚尾数据、有限
+矩不满足的数据上，CLT 的标准化不收敛到 $N(0,1)$。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 骰子点数期望 $3.5$，独立掷 100 次，样本平均的期望与标准差？
+        提示：期望 $3.5$；标准差 $\sqrt{35/12}/10\approx0.171$。
+  \item $\Var(X)=16$，$n=64$ 独立样本，$\bar X$ 的标准差？
+        提示：$4/8=0.5$。
+  \item 频率估计 $p=0.2$，要使标准误差不超过 $0.01$，$n$ 至少多少？
+        提示：$\sqrt{0.16/n}\le0.01$，$n\ge1600$。
+  \item 依概率收敛与几乎必然收敛哪个强？强在哪？
+        提示：几乎必然更强，要求路径以概率 1 收敛。
+  \item 为什么厚尾数据上样本平均可能被单个极端值拖走？
+        提示：二阶矩不存在，$\sqrt n$ 归一化失效。
+\end{enumerate}
+
+\needspace{15\baselineskip}

@@ -1,0 +1,510 @@
+\chapter{2023--2024：配方收敛}
+\markboth{第 5 章\quad 2023--2024：配方收敛}{第 5 章\quad 2023--2024：配方收敛}
+
+2023 年之后，行业不再争论“用什么架构”，而是争论“用什么配方”。
+一套由 LLaMA 开源并普及的默认配置——RoPE + RMSNorm + SwiGLU + Pre-LN + 因果 decoder——
+成了几乎所有模型的起点。这一章拆解这套配方的每个零件，然后讲两个真正的结构性创新：
+KV cache 的压缩（MLA）与线性递推的另一条路（Mamba）。
+
+\section{LLaMA 配方：把散落的改进固化}
+
+\subsection{一张对照表}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{LLaMA 相对 2017 原版的改动}
+\label{tab:llama-recipe}
+\begin{tabular}{@{}p{3.2cm}p{4.2cm}p{6.6cm}@{}}
+\toprule
+\theadrow
+\textbf{部件} & \textbf{2017 原版} & \textbf{LLaMA 及之后的默认}\\
+\midrule
+归一化位置 & Post-LN & Pre-LN\\
+归一化函数 & LayerNorm & RMSNorm\\
+激活函数 & ReLU & SwiGLU\\
+位置编码 & 正弦绝对编码 & RoPE（旋转相对编码）\\
+注意力 & MHA & GQA（大模型）/ MHA（小模型）\\
+偏置项 & 全部保留 & 去掉所有 bias\\
+$d_{ff}$ & $4d_{model}$ & $\tfrac{8}{3}d_{model}$（补偿 SwiGLU 的第三个矩阵）\\
+词表 & 32K BPE & 32K（Llama 3 扩到 128K）\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RMSNorm}
+
+\begin{equation}
+\RMSNorm(x) = \frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^{d}x_i^2 + \epsilon}}\odot \gamma
+\end{equation}
+
+相比 LayerNorm，它去掉了均值中心化，只除以均方根。理由有两条：
+一是省一点计算和一次归约；二是实验上并不掉点，甚至更稳。
+在一个 70B 模型要跑几十万步的训练里，这种“省一点”会被放大成可观的成本差。
+
+\subsection{SwiGLU}
+
+\begin{equation}
+\FFN(x) = \left(\mathrm{Swish}(xW_1)\odot xW_3\right)W_2,\qquad
+\mathrm{Swish}(z)=z\,\sigma(z)
+\end{equation}
+
+门控线性单元最早来自门控卷积网络，Noam Shazeer 在 2020 年的一篇短文里系统比较了各种变体，
+结论是 SwiGLU 在同等参数量下困惑度最低。它需要三个矩阵而不是两个，
+所以 $d_{ff}$ 从 $4d$ 缩到 $\tfrac{8}{3}d$，保持总参数量不变。
+
+这个改动的性质是纯粹的“精修”：不为解决任何结构性瓶颈，只为一两个百分点的质量。
+但它在 2023 年之后成了标配，说明在大模型时代，几个百分点的稳定收益也值得全行业跟进。
+
+\section{RoPE：把位置变成旋转}
+
+\subsection{为什么绝对编码不够}
+
+正弦编码与可学习编码都是“加到词向量上”的绝对位置信号。
+模型要从“这个位置是第 37 位”和“那个位置是第 42 位”里推出“它们相距 5”，
+这个减法关系必须靠网络自己学。而且一旦训练长度是 512，第 1000 位就是没见过的输入。
+
+RoPE（Rotary Position Embedding，2021 年提出，2023 年被 LLaMA 带火）换了一个思路：
+\textbf{不改变词向量，而是旋转查询和键}。
+
+\subsection{构造}
+
+把 $d$ 维向量按相邻两维分成 $d/2$ 对，第 $i$ 对的旋转角速度是
+
+\begin{equation}
+\theta_i = 10000^{-2i/d},\qquad i=0,1,\dots,\tfrac{d}{2}-1
+\end{equation}
+
+位置 $m$ 处的查询 $q$ 与键 $k$ 分别旋转 $m\theta_i$ 与 $n\theta_i$。
+旋转矩阵按 2x2 分块对角排列，第 $i$ 块是
+
+\begin{equation}
+R^{(i)}_{\theta,m} =
+\begin{bmatrix}
+\cos m\theta_i & -\sin m\theta_i\\
+\sin m\theta_i & \cos m\theta_i
+\end{bmatrix}
+\end{equation}
+
+\begin{equation}
+q_m = R_{\theta,m}\,W_Q x_m,\qquad k_n = R_{\theta,n}\,W_K x_n
+\end{equation}
+
+\subsection{核心性质：内积只依赖相对距离}
+
+\begin{equation}
+q_m^{\top}k_n = \left(R_{\theta,m}W_Qx_m\right)^{\top}\left(R_{\theta,n}W_Kx_n\right)
+= x_m^{\top}W_Q^{\top}\,R_{\theta,n-m}\,W_Kx_n
+\end{equation}
+
+中间用到了 $R_{\theta,m}^{\top}R_{\theta,n}=R_{\theta,n-m}$——旋转矩阵的转置等于反向旋转，
+两个旋转复合等于角度相减。结果里只剩 $n-m$。
+
+\textbf{这就是 RoPE 的全部价值：相对位置不是学出来的近似，而是代数恒等式。}
+注意力打分天然只关心“相距多远”，不关心“绝对在哪”。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\begin{scope}
+  \draw[graytx,line width=0.4pt,-{Stealth[length=1.4mm]}] (0,0)--(3.25,0);
+  \node[font=\scriptsize,anchor=west] at (3.3,0) {参考方向};
+  \draw[graytx,line width=0.4pt,-{Stealth[length=1.4mm]}] (0,0)--(0,2.85);
+  \draw[ink,line width=1.2pt,-{Stealth[length=2.2mm]}] (0,0)--(2.3,1.65);
+  \node[font=\scriptsize,anchor=south west] at (2.32,1.65) {位置 $m$};
+  \draw[rust,line width=0.6pt] (1.0,0) arc (0:35.6:1.0);
+  \node[font=\scriptsize,rust] at (1.18,0.38) {$m\theta$};
+  \node[font=\scriptsize,anchor=north,align=center] at (1.62,-0.32) {角度随位置\\线性累加};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+  \draw[graytx,line width=0.4pt,-{Stealth[length=1.4mm]}] (0,0)--(4.3,0);
+  \node[font=\scriptsize,anchor=west] at (4.35,0) {位置};
+  \draw[graytx,line width=0.25pt] (0,-1.15)--(0,1.2);
+  \draw[ink,line width=1.0pt,domain=0:4,samples=110] plot (\x,{0.85*sin(deg(2.0*\x))});
+  \draw[rust,line width=0.85pt,domain=0:4,samples=180] plot (\x,{0.42*sin(deg(6.2*\x))});
+  \node[font=\scriptsize,ink,anchor=south west] at (0.55,0.9) {低频维：周期长};
+  \node[font=\scriptsize,rust,anchor=north west] at (0.55,-0.85) {高频维：周期短};
+\end{scope}
+\end{tikzpicture}
+\caption{RoPE 的几何意义。左：位置 $m$ 把查询向量旋转 $m\theta$，转角随位置线性累加。
+右：$d/2$ 对维度各有一个频率，低频维周期长、负责长程，高频维周期短、负责相邻位置。}
+\label{fig:rope}
+\end{figure}
+
+\subsection{外推：RoPE 留下的新问题}
+
+RoPE 解决了相对性，但没解决外推。训练长度 4096 的模型，看到第 8000 位时，
+角度 $m\theta_i$ 已经转过很多圈，模型没见过这种相位组合，性能会崩。
+
+三代解法：
+
+\begin{enumerate}
+  \item \term{位置插值（PI）}：把位置索引按比例压缩，$m \to m \cdot L_{\text{train}}/L_{\text{target}}$，
+        让所有角度落在训练范围内。代价是高频率维被挤压，局部分辨率下降。
+  \item \term{NTK-aware 插值}：不整体缩放，而是改变基底 $10000 \to 10000\cdot s$，
+        让低频维少缩、高频维多缩，保持局部分辨率。
+  \item \term{YaRN}：分段处理——高频维不插值、低频维插值，再对注意力 logits 加一个温度系数，
+        补偿分布变化。这是目前最常用的方案之一。
+\end{enumerate}
+
+这三代方案的共同点是：\textbf{不改模型结构，只改位置索引的映射}。
+这也是 2024 年之后长上下文能力能靠“微调几亿 token”就拿到的主要原因。
+
+\section{KV cache 的三次压缩}
+
+\subsection{推理时的真实瓶颈}
+
+自回归生成时，每生成一个 token，都要把所有历史 token 的键和值重新算一遍——这显然浪费。
+所以实际实现会把已算过的 $K,V$ 缓存起来，称为 \term{KV cache}。
+
+它的体积是
+
+\begin{equation}
+\text{cache bytes} = 2 \times n_{\text{layer}} \times n_{kv} \times d_{head} \times n_{\text{ctx}} \times \text{batch} \times \text{bytes}
+\end{equation}
+
+以 LLaMA-2 70B 的规模为例（80 层、64 头、头维 128）：若用完整 MHA，
+每 token 要存 2.6 MB，4K 上下文就是 10.7 GB；换成 GQA（8 组）后降到 1.34 GB。
+批量 32 条序列时，前者是 342 GB——比模型权重还大。
+\textbf{长上下文的第一道门槛不是算力，是显存。}
+
+\subsection{MHA → MQA → GQA}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.9, transform shape,
+  qh/.style={draw=ink!60,fill=ink!15,minimum width=4mm,minimum height=2.4mm,inner sep=0pt},
+  kvh/.style={draw=rust!80,fill=rust!28,minimum width=4mm,minimum height=2.4mm,inner sep=0pt},
+  lab/.style={font=\scriptsize\sffamily\bfseries,anchor=east}
+]
+% MHA
+\node[lab] at (-0.75,0.55) {MHA};
+\foreach \i in {0,...,5}{
+  \node[qh] (q1\i) at (\i*0.62,0.55) {};
+  \node[kvh] (k1\i) at (\i*0.62,-0.15) {};
+  \draw[graytx,line width=0.25pt] (q1\i)--(k1\i);
+}
+\node[font=\scriptsize,anchor=west] at (3.95,0.55) {每头一组，cache 乘 $h$};
+% MQA
+\node[lab] at (-0.75,-1.35) {MQA};
+\foreach \i in {0,...,5}{
+  \node[qh] (q2\i) at (\i*0.62,-1.35) {};
+  \draw[graytx,line width=0.25pt] (q2\i)--(1.55,-2.05);
+}
+\node[kvh] (k2) at (1.55,-2.05) {};
+\node[font=\scriptsize,anchor=west] at (3.95,-1.35) {全部共享一组；质量下降};
+% GQA
+\node[lab] at (-0.75,-3.25) {GQA};
+\foreach \i in {0,...,5}{
+  \node[qh] (q3\i) at (\i*0.62,-3.25) {};
+}
+\node[kvh] (k3a) at (0.31,-3.95) {};
+\node[kvh] (k3b) at (2.48,-3.95) {};
+\foreach \i in {0,1,2}{\draw[graytx,line width=0.25pt] (q3\i)--(k3a);}
+\foreach \i in {3,4,5}{\draw[graytx,line width=0.25pt] (q3\i)--(k3b);}
+\node[font=\scriptsize,anchor=west] at (3.95,-3.25) {分组共享；主流折中};
+% MLA
+\node[lab] at (-0.75,-5.15) {MLA};
+\foreach \i in {0,...,5}{
+  \node[qh] (q4\i) at (\i*0.62,-5.15) {};
+  \draw[graytx,line width=0.25pt] (q4\i)--(1.55,-5.78);
+}
+\node[draw=ink,fill=white,minimum width=13mm,minimum height=3.2mm,inner sep=0pt,font=\tiny] (lat) at (1.55,-5.85) {$c_t\in\R^{d_c}$};
+\node[font=\scriptsize,anchor=west] at (3.95,-5.15) {压成潜向量；矩阵吸收};
+\end{tikzpicture}
+\caption{四种 KV 共享方式。蓝色是查询头，赭色是键值头。
+每一次演进都在减少“每个 token 要存几组 K/V”，代价是头的独立性下降。}
+\label{fig:kv}
+\end{figure}
+
+\term{MQA}（2019 年提出，当时无人问津）让所有查询头共享一组 $K,V$，cache 缩小 $h$ 倍。
+代价是质量下降，因为所有头被迫看同一组键值。
+\term{GQA}（2023 年）折中：把头分成 $G$ 组，组内共享。LLaMA-2 70B 用 $G=8$，
+cache 缩小 8 倍，质量几乎不掉。这是 2023 年之后大模型的事实标准。
+
+\subsection{MLA：把 KV 压到潜空间}
+
+2024 年 5 月，DeepSeek-V2 提出 Multi-head Latent Attention，思路比“共享”更激进：
+\textbf{不共享头，而是把键值压缩到一个低维潜向量，推理时再上投}。
+
+\begin{align}
+c_t^{KV} &= W_{DKV}\,h_t \in \R^{d_c} &&\text{（压缩到 } d_c\ll h d_{head}\text{）}\\
+k_t^{C} &= W_{UK}\,c_t^{KV},\qquad v_t^{C} = W_{UV}\,c_t^{KV} &&\text{（上投回多头）}
+\end{align}
+
+朴素实现需要在推理时把 $c_t$ 上投成完整的 $K,V$，cache 没省。
+关键在于\textbf{矩阵吸收}。看注意力打分：
+
+\begin{equation}
+q_{t,i}^{\top}k_{s,i}^{C}
+= \left(W_{Q,i}h_t\right)^{\top}W_{UK,i}\,c_s^{KV}
+= h_t^{\top}\left(W_{Q,i}^{\top}W_{UK,i}\right)c_s^{KV}
+\end{equation}
+
+$W_{Q,i}^{\top}W_{UK,i}$ 是一个可以在推理前预先算好的矩阵。
+也就是说，\textbf{查询侧直接与压缩后的 $c_s$ 做内积}，不需要把 $c_s$ 展开成完整键。
+同理，$W_{UV}$ 可以吸收进输出投影 $W_O$。于是缓存里只留 $c_t^{KV}$（$d_c$ 维），
+每个头都不需要独立的 K/V。
+
+DeepSeek-V2 的 $d_c=512$，相比 128 个头的完整 K/V（$128\times128=16384$ 维），
+压缩了 32 倍；官方报告 KV cache 减少 93.3\%，吞吐提升 5.76 倍
+\footnote{DeepSeek-V2 技术报告，2024 年 5 月。}。
+
+\begin{warnbox}
+\kp{代价}MLA 不是无损的：低秩压缩会损失一部分表达能力，而且训练时上投/下投的梯度路径更复杂。
+DeepSeek 的解法是额外保留一小段\textbf{不压缩的 RoPE 维度}（$d_R=64$），
+因为位置信息对低秩压缩特别敏感——这一细节是 MLA 能真正训好的关键。
+\end{warnbox}
+
+\subsection{MLA 的显存账，算一遍}
+
+把“压缩”换算成字节，才知道它到底省在哪。以 DeepSeek-V2 的形状为例：
+$d_c=512$，不压缩的 RoPE 段 $d_R=64$，每层每 token 要缓存
+$c_t^{KV}$ 与 $k_t^{R}$ 共 576 个半精度数，约 1.1KB。61 层合计约 70KB/token。
+
+同规模的 MHA 是什么量级？128 个头、头维 128，则每层每 token 的 $K,V$ 是
+$2\times128\times128=32768$ 个数，约 64KB，61 层就是 4MB。
+差了约 57 倍。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{每 token、每层的 KV 维度（同规模假设：$h=128$，$d_{head}=128$）}
+\label{tab:mla-dims}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\theadrow
+\textbf{方案} & \textbf{每层缓存的数} & \textbf{相对 MHA} & \textbf{质量代价}\\
+\midrule
+MHA & $2hd_{head}=32768$ & 1 & 无\\
+MQA & $2d_{head}=256$ & 1/128 & 明显\\
+GQA（8 组） & $2\times8\times128=2048$ & 1/16 & 很小\\
+MLA & $d_c+d_R=576$ & 约 1/57 & 很小\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+MLA 能比 GQA 压得更狠而质量不掉，靠的是\textbf{低秩}而不是\textbf{共享}：
+GQA 的 8 组仍然是“完整维度的一组”，MLA 的 576 维是一个压缩表示，
+上投矩阵吸收了进打分与输出投影里。两者省的是同一笔钱，但机制不同。
+
+\section{现代 MoE：细粒度与共享专家}
+
+\subsection{DeepSeekMoE 的两个改动}
+
+传统 MoE（如 Switch）把 FFN 切成 $N$ 个大专家，token 选 1 个。问题是：
+每个专家学到的知识很杂，而且路由一旦出错就损失很大。
+
+DeepSeekMoE 做了两件事：
+
+\begin{enumerate}
+  \item \term{细粒度专家}：把 FFN 切得更细（如 256 个），每个 token 激活其中 $k$ 个（如 8 个）。
+        组合空间从 $N$ 变成 $\binom{N}{k}$，表达能力大幅提升，而激活参数量不变。
+  \item \term{共享专家}：留 1--2 个专家对所有 token 始终激活，负责通用知识，
+        让路由专家专心学“差异化”的部分，减少冗余。
+\end{enumerate}
+
+DeepSeek-V3 的配置是：671B 总参数、37B 激活参数、256 个路由专家、每 token 激活 8 个 + 1 个共享专家。
+
+\subsection{负载均衡的第三种解法}
+
+第 4 章说的辅助损失有一个副作用：它直接优化“使用率均匀”，
+会干扰语言建模的主目标，而且系数很难调。
+
+DeepSeek-V3 改用一个\textbf{无辅助损失}的方案：给每个专家维护一个偏置项 $b_i$，
+只加在路由打分上（不影响门控值），每步根据负载情况微调：
+
+\begin{equation}
+g_i(x) = \begin{cases}
+s_i(x), & s_i(x)+b_i \in \mathrm{TopK}\\
+0, & \text{否则}
+\end{cases}
+\qquad
+b_i \leftarrow b_i + \gamma\,\operatorname{sign}\!\left(\text{目标负载}_i - \text{实际负载}_i\right)
+\end{equation}
+
+过载的专家偏置下调，空闲的上调，直到负载自然均衡。
+这是一个很“工程”的解法，但它把“均衡”从损失函数里拿出来，变成了一个控制回路。
+
+\subsection{容量因子与“丢 token”的老问题}
+
+传统 MoE 有一个工程细节很少被提起：\textbf{每个专家能接多少 token 是有上限的}。
+上限由容量因子（capacity factor）决定：
+
+\begin{equation}
+\text{每专家容量} = \text{容量因子}\times\frac{\text{本 batch token 数}}{\text{专家数}}
+\end{equation}
+
+GShard 用 1.25。超出的 token 被\textbf{直接丢弃}——它的计算走残差直通，
+等于这一层对它没做任何事。容量因子小则丢得多，大则显存浪费。
+
+DeepSeek-V3 改成 \term{dropless}：不设硬上限，靠前面的偏置控制回路保证均衡，
+再配合\textbf{专家并行}把单个专家的负载摊到多张卡上。
+代价是通信量上升，收益是没有 token 被静默丢掉。
+
+\begin{keypoint}
+\kp{一个容易被忽略的账}MoE 的训练稳定性，很大程度取决于“路由是否可微、负载是否可控”。
+2017 年那套“加个辅助损失”的做法，在 256 个专家的规模上已经不够用了：
+辅助损失的梯度会与主任务打架。V3 的无损失方案本质上是把它换成了一个\emph{反馈控制}，
+不是优化问题。
+\end{keypoint}
+
+\subsection{MoE 到底省什么}
+
+要讲清楚：MoE 省的是\textbf{每个 token 的计算量}，不省\textbf{显存}。
+671B 参数的模型，推理时仍然要把 671B 权重放进显存（或做专家并行分片），
+只是每个 token 只走 37B 的路径。所以 MoE 的收益是“用同样的算力换更大的知识容量”，
+代价是“显存占用与通信复杂度”。
+
+\section{Mamba：另一条路的正面挑战}
+
+\subsection{状态空间模型}
+
+S4（2021 年）用连续时间的线性系统来建模序列：
+
+\begin{align}
+h'(t) &= A\,h(t) + B\,x(t)\\
+y(t) &= C\,h(t)
+\end{align}
+
+离散化后（$A$ 用零阶保持或双线性变换）：
+
+\begin{equation}
+h_t = \bar{A}\,h_{t-1} + \bar{B}\,x_t,\qquad \bar{A}=\exp(\Delta A)
+\end{equation}
+
+这是一个线性递推。它的两个好处是：训练时可以写成卷积（并行），
+推理时是常数内存（不需要 cache 全部历史）。但它有一个致命缺陷：
+$A,B,C$ 与输入无关，模型无法根据内容决定“记住什么、忘记什么”。
+
+\subsection{Mamba 的选择性}
+
+2023 年 12 月，Mamba 让 $\Delta, B, C$ 都成为输入的函数：
+
+\begin{equation}
+\Delta_t = \operatorname{softplus}\!\left(W_\Delta x_t\right),\quad
+B_t = W_B x_t,\quad C_t = W_C x_t
+\end{equation}
+
+于是 $\bar{A}_t = \exp(\Delta_t A)$ 也随输入变化——模型可以\textbf{根据当前 token 决定遗忘速度}。
+这是 SSM 第一次具备“内容感知”的能力。
+
+代价是卷积形式不能再用（参数随时间变），只能用并行扫描（scan）。
+Mamba 的工程贡献之一是 hardware-aware 的 scan 实现，把中间状态放在 SRAM 里，
+避免写回 HBM。这和 FlashAttention 是同一类思路。
+
+\subsection{离散化：从连续系统到递推}
+
+“离散化”这一步值得展开，因为它决定了 SSM 与注意力的对偶关系能不能成立。
+给定连续参数 $(A,B)$ 与步长 $\Delta$，零阶保持（ZOH）给出
+
+\begin{equation}
+\bar{A}=\exp(\Delta A),\qquad
+\bar{B}=\left(\exp(\Delta A)-I\right)A^{-1}B\,\Delta
+\end{equation}
+
+当 $A$ 取对角（每个通道一个标量衰减率）时，$\exp$ 逐元素算，$A^{-1}$ 也是逐元素倒数，
+这一步几乎不花钱。Mamba 正是把 $A$ 限制成对角，才让“参数随输入变化”变得可行。
+
+双线性变换 $\bar{A}=(I-\tfrac{\Delta A}{2})^{-1}(I+\tfrac{\Delta A}{2})$ 精度更高，
+但对角情形下 ZOH 已经够用，而且更容易并行。
+
+\subsection{SSD：同一个算子的两副面孔}
+
+Mamba-2 的核心观察是：当 $A$ 退化为每头一个标量 $a_t$ 时，递推
+
+\begin{equation}
+h_t = a_t\,h_{t-1} + b_t\,x_t,\qquad y_t = c_t^{\top}h_t
+\end{equation}
+
+可以展开成
+
+\begin{equation}
+y_t = \sum_{s\le t}\Big(c_t^{\top}\prod_{i=s+1}^{t}a_i\,b_s\Big)x_s
+= \sum_{s\le t} M_{ts}\,x_s
+\end{equation}
+
+$M$ 是一个\textbf{下三角、半可分}（semiseparable）矩阵。于是：
+
+\begin{itemize}
+  \item \textbf{训练}：把 $M$ 分块算出，整段用矩阵乘——充分利用张量核，$O(n^2)$ 但常数极小；
+  \item \textbf{推理}：逐 token 递推，状态恒定为 $O(1)$，不需要 cache。
+\end{itemize}
+
+\begin{keypoint}
+\kp{这才是线性注意力真正的卖点}不是“复杂度从 $O(n^2)$ 降到 $O(n)$”——
+训练时它仍然是 $O(n^2)$ 的矩阵乘。真正的卖点是\textbf{训练与推理用两套完全不同的算法，
+而数学上等价}。注意力做不到这一点：训练和推理都必须老老实实算 $QK^{\top}$。
+2025 年之后的混合架构，本质上是把“哪些层允许这种双面性”当成一个新的设计维度。
+\end{keypoint}
+
+\subsection{为什么它仍然不能取代注意力}
+
+Mamba 在语言建模上可以打平同尺寸的 Transformer，但在\textbf{精确检索}上明显吃亏。
+原因很直接：它的“记忆”是一个固定大小的状态矩阵（$d_{state}\times d_{model}$），
+无论历史多长，能无损保存的信息量是恒定的。
+而注意力的“记忆”是整个 KV cache，可以精确回看任意位置。
+
+有一个合成任务叫 MQAR（multi-query associative recall），专门测这个能力：
+给一串键值对，然后问其中某个键对应的值。Transformer 能做，
+纯 SSM 在序列变长时会稳定失败。\textbf{这不是训练不够，是容量不够。}
+这个结论直接决定了 2025 年之后的架构选择：不是“用 SSM 取代注意力”，
+而是“在大部分层用 SSM/线性注意力，在少数层保留注意力”。
+
+\section{长上下文：从 4K 到 1M}
+
+2023--2024 年，上下文长度从 2K 涨到 128K，个别模型到 1M。这条路靠四件事叠加：
+
+\begin{enumerate}
+  \item \textbf{位置外推}（PI / NTK / YaRN），解决“没见过的位置”；
+  \item \textbf{KV 压缩}（GQA / MLA），解决“cache 放不下”；
+  \item \textbf{序列并行}（Ring Attention），把长序列切到多张卡上，环状传递 KV；
+  \item \textbf{长数据继续预训练}，让模型真正学会用长上下文，而不只是能装下。
+\end{enumerate}
+
+最后一条最容易被忽略。一个模型“能接收 128K 输入”和“能在 128K 里找到中间那个关键句”
+是两件事。2024 年的大量评测（如 RULER、大海捞针）显示，
+很多宣称 128K 的模型，实际有效长度只有宣称的一半甚至三分之一。
+
+\subsection{YaRN：把频率分三段处理}
+
+位置外推的方案里，YaRN（2023 年 10 月）是公式最完整的一个，也是后来被广泛采用的基础。
+它的出发点是：\textbf{不同频率的维度，对“扩展”的耐受度不一样}。
+
+把每个维度的原始波长记为 $\lambda_i$，训练长度记为 $L_{\text{train}}$，
+扩展比 $s=L_{\text{target}}/L_{\text{train}}$。定义比值 $r_i=L_{\text{train}}/\lambda_i$，
+再按 $r_i$ 分三段处理：
+
+\begin{equation}
+\gamma_i=\begin{cases}
+0, & r_i<\alpha \quad(\text{高频：波长很短，保持原样})\\
+1, & r_i>\beta \quad(\text{低频：完全按 } s \text{ 拉伸})\\
+\dfrac{r_i-\alpha}{\beta-\alpha}, & \text{中间：线性过渡}
+\end{cases}
+\qquad
+\frac{1}{\lambda_i'}=\frac{\gamma_i}{\lambda_i}+\frac{1-\gamma_i}{s\,\lambda_i}
+\end{equation}
+
+直觉是：高频维负责“相邻几个词”的分辨，插值会把它们糊掉，所以不动；
+低频维负责“整段距离”，必须拉伸才能覆盖新长度；中间维平滑过渡，避免突变。
+YaRN 论文取 $\alpha=1$、$\beta=32$。
+
+还有一步常被漏掉：插值后所有维度都变“平”了，注意力分布会变得过于尖锐。
+YaRN 用一个温度因子补偿：
+
+\begin{equation}
+\text{logits}\ \leftarrow\ \text{logits}\Big/\Big(0.1\ln s+1\Big)
+\end{equation}
+
+\begin{warnbox}
+\kp{外推不等于会用}上述所有方法解决的都是“位置编号超出训练范围”这一个问题。
+模型能否在 128K 里找到第 30K 个位置的那句话，取决于训练数据里有没有这种长度的依赖关系。
+2024 年的 RULER 评测把这个差距量化了：宣称 128K 的模型，有效长度常在 32K--64K 之间。
+\end{warnbox}
+
+\section{这一章之后，注意力还是主角吗}
+
+到 2024 年底，格局是这样的：注意力的\textbf{地位}没有动摇，但它的\textbf{占比}开始下降。
+MLA 把 KV 压到了极致，MoE 把 FFN 稀疏化，Mamba 证明了线性递推可以打平质量。
+三条线都在指向同一个问题：\textbf{是不是每一层都需要全注意力？}
+
+2025 年的答案是否定的。

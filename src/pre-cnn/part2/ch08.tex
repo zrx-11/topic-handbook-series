@@ -1,0 +1,117 @@
+\chapter{2019--2020：NAS 与 EfficientNet}
+\markboth{第 8 章\quad 2019--2020：NAS 与 EfficientNet}{第 8 章\quad 2019--2020：NAS 与 EfficientNet}
+
+手工设计的边际收益在 2018 年明显下降。于是两件事同时发生：
+把结构交给搜索（NAS），把缩放交给公式（EfficientNet）。
+
+\section{NAS 的三代}
+
+\begin{enumerate}
+  \item \textbf{强化学习搜索}（NASNet，2017）：控制器采样结构，训练后回传精度。
+        代价是数千 GPU 日，搜出来的 cell 堆叠后确实强。
+  \item \textbf{权重共享}（ENAS，2018）：所有候选共享一份权重，把成本降到一天。
+  \item \textbf{可微搜索}（DARTS，2019）：把“选哪条边”松弛成连续权重，用梯度下降搜。
+        代价是显存与“离散化落差”。
+\end{enumerate}
+
+搜出来的结论其实很朴素：可分离卷积 + 残差 + 合适的 $k$。也就是说，
+\textbf{NAS 花掉几千 GPU 日，验证了手工设计的直觉}。
+
+\section{EfficientNet：复合缩放}
+
+三条轴——深度 $d$、宽度 $w$、分辨率 $r$——各自的收益都会饱和，所以要同调：
+
+\begin{equation}
+d=\alpha^{\phi},\qquad w=\beta^{\phi},\qquad r=\gamma^{\phi},\qquad
+\text{s.t.}\ \alpha\beta^2\gamma\approx2 .
+\end{equation}
+
+约束 $\alpha\beta^2\gamma\approx2$ 的含义：FLOPs 大致按 $(\alpha\beta^2\gamma)^{\phi}=2^{\phi}$ 增长，
+所以每涨一档，计算翻倍。B0 到 B7 就是这样一路放大的。
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{EfficientNet 家族的缩放（ImageNet top-1）}
+\label{tab:effnet}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\theadrow
+模型 & $\phi$ & 分辨率 & 参数量 & top-1 \\
+\midrule
+B0 & 0 & 224 & 5.3M & 77.1 \\
+B3 & 2 & 300 & 12M & 81.6 \\
+B5 & 4 & 456 & 30M & 83.6 \\
+B7 & 6 & 600 & 66M & 84.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+数字是论文自报（单 crop、无额外数据时略低）。争议有三条：搜索成本没有计入、
+在大数据预训练下优势缩小、以及“复合缩放”更像经验拟合而非定理。
+
+\begin{keypoint}
+\kp{缩放的真实规律}宽度与深度的收益都递减，分辨率提升对 FLOPs 最贵但对小目标最有效。
+复合缩放的价值不是那个 $2$，是\textbf{把三条轴放在同一预算下比较}。
+这也是第 12 章评测协议要强调的：不同预算下的比较没有意义。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：$\phi=0$ 到 $6$ 的缩放表}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{复合缩放的具体取值（$\alpha=1.2$、$\beta=1.1$、$\gamma=1.15$）}
+\label{tab:phi-table}
+\begin{tabular}{@{}p{2.4cm}p{2.6cm}p{2.6cm}p{3.0cm}p{3.2cm}@{}}
+\toprule
+\theadrow
+$\phi$ & 深度倍率 & 宽度倍率 & 分辨率 & 相对 FLOPs \\
+\midrule
+0 & 1.0 & 1.0 & 224 & 1.0 \\
+1 & 1.2 & 1.1 & 240 & 2.0 \\
+2 & 1.4 & 1.2 & 260 & 4.0 \\
+4 & 2.1 & 1.5 & 300 & 16 \\
+6 & 3.0 & 1.8 & 344 & 64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+每涨一档，FLOPs 翻倍（因为 $\alpha\beta^2\gamma\approx1.2\cdot1.21\cdot1.15\approx1.67$，
+再加分辨率的平方项，接近 2）。这就是“同样的架构，按预算挑档位”的做法。
+
+\section{深入：DARTS 的离散化落差}
+
+搜索时每条边是混合算子：
+
+\begin{equation}
+\bar o(x)=\sum_{i}\frac{\exp(\alpha_i)}{\sum_j\exp(\alpha_j)}\,o_i(x),
+\end{equation}
+
+训练结束后保留 $\arg\max\alpha_i$。训练时是\textbf{加权平均}，推理时是\textbf{单选}，
+两者不一致——这叫离散化落差（discretization gap）。后果：
+
+\begin{enumerate}
+  \item 搜出的结构在验证集上常常不如“搜的时候”的混合模型；
+  \item 权重共享让所有候选互相干扰，搜索出的 cell 倾向于“参数少、易训”而非“最好”。
+\end{enumerate}
+
+所以 NAS 的实用价值更多在“发现人类没想到的组合”，而不是“替代人的设计”。
+
+
+\needspace{15\baselineskip}
+\section{再深入：Noisy Student 与伪标签}
+
+EfficientNet 的 88.4\% 不是纯监督得到的，是 Noisy Student：
+
+\begin{enumerate}
+  \item 用 ImageNet 训练一个 teacher；
+  \item teacher 给 \textbf{JFT-300M}（3 亿张未标注图）打伪标签；
+  \item student 在“标注 + 伪标签”上训练，并加噪声（dropout、RandAugment、随机深度）。
+\end{enumerate}
+
+关键在“student 要比 teacher 更强”：容量更大 + 噪声更强，逼它学到更鲁棒的特征。
+代价是 3 亿张图的推理与存储——这不是“架构的胜利”，是“数据 + 半监督的胜利”。
+
+\textbf{读法}：看到 88\% 级别的数字，先问“用了多少数据”，再问“架构是什么”。
+

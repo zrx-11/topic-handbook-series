@@ -1,0 +1,128 @@
+\chapter{证明系统}
+\markboth{第 4 章\quad 证明系统}{第 4 章\quad 证明系统}
+
+语义后承 $\models$ 说“解释上必然成立”，证明后承 $\vdash$ 说“按
+规则可以推出”。这一章看三类典型证明系统：自然演绎、希尔伯特
+公理系统、归结。它们刻画同一后承关系，写法与适用场景不同；
+代价是：证明系统内部不直接判断真假，只检查规则是否被遵守。
+
+\section{证明系统与推导关系}
+
+一个\term{证明系统}由两部分组成：一批公理或公理模式，以及若干
+推理规则。从前提集 $\Sigma$ 到结论 $\psi$ 的\term{推导}是一棵
+按规则生长出来的公式树，叶子是前提或公理，根是结论。
+$\Sigma\vdash\psi$ 即存在这样的推导。
+
+\begin{equation}
+\text{推导} \;:\; \text{前提/公理} \;\xrightarrow{\text{规则}}\; \cdots \;\xrightarrow{\text{规则}}\; \psi .
+\end{equation}
+
+规则只看公式形式，不引用模型内容；一个系统是否可靠、完备，是
+对系统与语义之间关系的元判断，第 1.4 节已给出方向。
+
+\section{自然演绎}
+
+\term{自然演绎}（natural deduction）按联结词成对配置引入规则
+与消去规则。以蕴涵为例：
+
+\begin{align}
+[\varphi]\ \vdots\ \psi \over \varphi\to\psi &\quad (\to\text{引入}),\\
+\varphi\to\psi,\ \varphi \over \psi &\quad (\to\text{消去}).
+\end{align}
+
+引入规则 discharges 假设（撤除方形括号标记的前提），消去规则
+把联结词拆开。自然演绎贴近日常推理顺序，假设可以临时引入再
+撤除；代价是假设管理与证明结构需要在树中显式标出。
+
+\section{希尔伯特公理系统}
+
+\term{希尔伯特系统}以少量公理模式加一条分离规则为核心：
+
+\begin{equation}
+\varphi\to(\psi\to\varphi),\qquad
+(\varphi\to(\psi\to\chi))\to((\varphi\to\psi)\to(\varphi\to\chi)),
+\qquad
+\varphi,\ \varphi\to\psi \vdash \psi .
+\end{equation}
+
+公理模式代入公式即可用，规则集中在分离一条。希尔伯特系统
+证明写起来长、嵌套深，但公理与规则分得干净，便于做元理论
+研究；自然演绎证明短而直观，但系统元性质论证要先翻译成
+等价形式。
+
+\section{归结原理}
+
+\term{归结}（resolution）面向机器：先把公式化成子句（文字的
+析取），再用一条归结规则消解互补文字。设子句
+$C_1\lor L$ 与 $C_2\lor\neg L$，归结得 $C_1\lor C_2$。
+证明采用反驳路线：要证 $\Sigma\vdash\psi$，把 $\Sigma$ 与
+$\neg\psi$ 化成子句集，反复归结，若推出空子句则反驳成功。
+
+\begin{equation}
+C_1\lor L,\quad C_2\lor\neg L \;\longmapsto\; C_1\lor C_2 .
+\end{equation}
+
+归结只保留一条规则，配合合一算法处理量词，是自动定理证明
+与 Prolog 的基础（第 8、11 章）。
+
+\begin{keypoint}
+\kp{一句话}证明系统用公理与规则定义 $\vdash$；自然演绎按联结词
+配引入/消去规则，贴近推理顺序；希尔伯特系统公理多、规则少，
+便于元理论；归结把证明化为子句集上的反驳搜索，面向机器执行。
+\end{keypoint}
+
+\section{算例：同一论证的三种证明}
+
+论证：$p\to q$，$p$，证 $q$。
+
+\begin{itemize}
+  \item \textbf{自然演绎}：$p\to q$ 与 $p$ 经 $\to$ 消去得 $q$，
+        一步完成。
+  \item \textbf{希尔伯特}：先由公理模式与分离规则逐步导出
+        蕴涵链，再两次分离得到 $q$；推导更长，步骤均可核对。
+  \item \textbf{归结}：子句 $\{\neg p,q\}$ 与 $\{p\}$ 归结得
+        $\{q\}$；若证 $q$，反驳时加入 $\{\neg q\}$，与
+        $\{q\}$ 归结得空子句。
+\end{itemize}
+
+三条路线结论相同，规则依据不同；这正说明证明系统是后承关系
+的不同写法。
+
+\section{深入：系统之间的等价与变换}
+
+可靠且完备的系统之间互相等价：$\Sigma\vdash_1\psi$ 当且仅当
+$\Sigma\models\psi$，也当且仅当 $\Sigma\vdash_2\psi$。自然
+演绎与希尔伯特系统可互相翻译：一边的推导展开成另一边的证明，
+翻译可能显著改变长度。选择哪套系统，取决于人读还是机器算：
+人读偏好自然演绎，元理论偏好希尔伯特，机器搜索偏好归结。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“证明就是找到一个说得通的理由”。}形式
+证明只按规则生长，每一步必须引用可核对的公理或规则；“说得通”
+属于非形式论证，不进入 $\vdash$。
+
+\noindent\textbf{二、“公理是被证明为真的命题”。}公理是系统
+内不再推导的起点，其真假在系统外由语义或约定给出；系统内
+不对公理本身作证明。
+
+\noindent\textbf{三、“归结出空子句说明前提为假”。}空子句表示
+加入 $\neg\psi$ 后的子句集不一致；原前提集是否一致要单独
+检查，不能由反驳成功直接断定。
+
+\section{五道小练习}
+\begin{enumerate}
+  \item 写出蕴涵引入规则的直观读法。
+        提示：假设 $\varphi$ 推出 $\psi$，撤除假设得 $\varphi\to\psi$。
+  \item 希尔伯特系统与自然演绎各靠什么控制推导长度？
+        提示：前者靠公理模式展开，后者靠规则成对收缩。
+  \item 把 $\{p\lor q,\ \neg p\}$ 与 $\{\neg q\}$ 归结，看是否
+        得空子句。提示：先归结前两子句得 $\{q\}$，再与 $\{\neg q\}$
+        消解。
+  \item 说明反驳路线为什么先加结论的否定。
+        提示：要证结论，先假设其反，推出矛盾即反驳成功。
+  \item 两个可靠完备的系统为何互相等价？
+        提示：两边都与语义后承 $\models$ 对齐。
+\end{enumerate}
+
+\needspace{15\baselineskip}

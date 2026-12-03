@@ -1,0 +1,58 @@
+[log] error=0 overfull=0 underfull=4
+[pdf] pages=87 bookmarks=203
+[toc] 章级条目 32 个
+      p 10  第一章  长度与面积：Jordan 口径下的大小
+      p 13  第二章  σ-代数与可测集：为什么需要可数并
+      p 16  第三章  测度与积分：Lebesgue 口径的构造
+      p 19  第四章  收敛定理：极限何时穿过积分号
+      p 22  第五章  可测函数与几乎处处：零测集上的等价
+      p 25  第六章  乘积测度与 Fubini：换序的代价
+      p 28  第七章  符号测度与分解：Hahn 与 Jordan
+      p 31  第八章  Radon–Nikodym 与密度：条件期望的前身
+      p 34  第九章  病态例子：不可测集与两个悖论
+      p 37  附录 A  第二部章节反查表
+      p 39  附录 B  公式与定义速查卡
+      p 40  附录 C  二十五道自测
+      p 41  附录 D  术语表
+      p 43  第一章  公元前 250：阿基米德穷竭法与逼近求面积
+      p 46  第二章  17 世纪：微积分与没有地基的无穷小
+      p 49  第三章  1854：Riemann 积分与可积性判据
+      p 52  第四章  1870–1880 年代：Cantor 集合论、Peano 面积与病态函数
+      p 54  第五章  1898：Borel 与测度公理化尝试
+      p 57  第六章  1902：Lebesgue 积分与分割值域的转向
+      p 59  第七章  1904–1910：σ-代数、可测性与描述集合论
+      p 61  第八章  1913–1930：Radon–Nikodym、抽象测度与 Haar 测度
+      p 64  第九章  1933：Kolmogorov——概率作为测度
+      p 66  第十章  1950–1960 年代：测度代数与遍历理论
+      p 69  第十一章  1970–1980 年代：Hausdorff 测度、分形与维数
+      p 72  第十二章  1990–2026：测度集中、最优传输与学习中的测度
+      p 75  附录 E  论文与事件年表
+      p 77  附录 F  延伸阅读
+      p 78  附录 G  从零实现：六个小实验
+      p 80  附录 H  第二部术语表
+      p 81  附录 I  五道推导练习
+      p 82  附录 J  推导补遗：十五处
+      p 85  附录 K  推导补遗 II：十二处
+[sections] toc 中节号 96 个
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch01.tex sections=8 
+[OK  ] ch02.tex sections=8 
+[OK  ] ch03.tex sections=8 
+[OK  ] ch04.tex sections=8 
+[OK  ] ch05.tex sections=8 
+[OK  ] ch06.tex sections=8 
+[OK  ] ch07.tex sections=8 
+[OK  ] ch08.tex sections=8 
+[OK  ] ch09.tex sections=8 
+[OK  ] ch10.tex sections=8 
+[OK  ] ch11.tex sections=8 
+[OK  ] ch12.tex sections=8 
+==> PASS

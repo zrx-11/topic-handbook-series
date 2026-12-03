@@ -1,0 +1,125 @@
+\chapter{优化：为什么深卷积网络训得动}
+\markboth{第 6 章\quad 优化：为什么深卷积网络训得动}{第 6 章\quad 优化：为什么深卷积网络训得动}
+
+卷积网络在 2012 年之前就存在，却直到 2012 年才赢。差别不在结构，在“能不能训起来”。
+这一章讲三件事：初始化、学习率、以及深度的病。
+
+\section{三种更新规则的差别}
+
+\begin{equation}
+\text{SGD:}\ \theta\leftarrow\theta-\eta g,\qquad
+\text{动量:}\ v\leftarrow\beta v+g,\ \theta\leftarrow\theta-\eta v,
+\end{equation}
+
+\begin{equation}
+\text{Adam:}\ m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\quad
+v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\quad
+\theta\leftarrow\theta-\eta\,\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}.
+\end{equation}
+
+Adam 的分量级自适应让它在稀疏梯度（如 embedding、depthwise）上明显更稳；
+代价是泛化有时不如调好的 SGD+动量。卷积网络的经典配方（ResNet 时代）是 SGD + 动量 0.9 +
+weight decay，这个组合在 2015--2019 年几乎垄断了 ImageNet 榜单。
+
+\section{初始化：方差要守住}
+
+若 $y=\sum_{i=1}^{n}w_ix_i$，$w_i$ 独立、$x_i$ 独立且均值 0，则
+
+\begin{equation}
+\Var(y)=n\,\Var(w)\,\Var(x).
+\end{equation}
+
+要让 $\Var(y)=\Var(x)$，必须 $\Var(w)=1/n$。ReLU 把一半输入置零，等效 $n$ 减半，
+所以 He 初始化取
+
+\begin{equation}
+\Var(w)=\frac{2}{n_{\text{in}}},
+\end{equation}
+
+Xavier 初始化取 $\Var(w)=2/(n_{\text{in}}+n_{\text{out}})$，适合 tanh/sigmoid。
+用错初始化的后果不是“慢”，而是\textbf{逐层放大或衰减}：20 层之后差几个数量级。
+
+\section{学习率与 batch}
+
+线性缩放规则：batch 扩大 $m$ 倍，学习率扩大 $m$ 倍（在 SGD 下近似等价）。
+大 batch 需要 warmup，因为初期梯度方差大、BN 统计未稳定；
+不加 warmup 的大 batch 训练常在前几百步发散。
+
+\begin{keypoint}
+\kp{为什么 2015 年之后突然能训很深}三件事同时到位：He 初始化（方差守住）、
+BN（每层重新归一，梯度不再随深度指数衰减）、残差（给梯度一条恒等通路）。
+三者缺一，18 层以上就开始难训；三者齐备，100 层也能收敛。
+\end{keypoint}
+
+\section{深度的病与解药}
+
+$L$ 层的梯度是雅可比连乘：
+
+\begin{equation}
+\frac{\partial L}{\partial h_1}=\prod_{l=1}^{L-1}J_l\,,
+\end{equation}
+
+若每层谱半径略小于 1，乘积按指数衰减；略大于 1，则爆炸。
+BN 把每层输入的尺度钉住（谱半径≈1），残差把乘积变成 $\prod(I+J_l)$ 的和式展开，
+两者分别从“尺度”和“通路”两侧缓解这个问题。第 9 章会给出更定量的版本。
+
+
+\needspace{15\baselineskip}
+\section{算例：He 初始化与一步 SGD}
+
+一个 $3\times3$、$C_{\text{in}}=64$ 的卷积层，$n=3\cdot3\cdot64=576$。
+He 初始化要求
+
+\begin{equation}
+\Var(w)=\frac{2}{n}=\frac{2}{576}\approx0.00347,\qquad
+\sigma_w\approx0.0589 .
+\end{equation}
+
+若误用 Xavier（$1/n$），$\sigma_w\approx0.0417$，每层输出方差约差 $\sqrt2$ 倍；
+20 层之后差 $2^{10}\approx1024$ 倍——这就是“初始化错一点，深了就不能训”的数量级。
+
+\textbf{一步 SGD}：设某权重 $w=0.1$、梯度 $g=0.02$、学习率 $\eta=0.01$，
+
+\begin{equation}
+w\leftarrow w-\eta g=0.1-0.0002=0.0998 .
+\end{equation}
+
+动量版：$v\leftarrow0.9v+g$，首步 $v=0.02$，更新 $0.0002$；
+十步后 $v\approx0.02/(1-0.9)=0.2$，更新变成 $0.002$，是纯 SGD 的 10 倍。
+\textbf{动量把“稳定梯度”放大成 $1/(1-\beta)$ 倍}，这是它加速的直接原因。
+
+\section{深入：Adam 的偏差修正从哪来}
+
+一阶矩估计 $m_t=(1-\beta_1)\sum_{i\le t}\beta_1^{t-i}g_i$。取期望：
+
+\begin{equation}
+\E[m_t]=(1-\beta_1)\sum_{i\le t}\beta_1^{t-i}\E[g]=\E[g]\,(1-\beta_1^t).
+\end{equation}
+
+所以 $m_t$ 是真实梯度的 $(1-\beta_1^t)$ 倍，初期严重偏小。修正就是除以它：
+
+\begin{equation}
+\hat m_t=\frac{m_t}{1-\beta_1^t}.
+\end{equation}
+
+$\beta_1=0.9$、$t=1$ 时 $1-0.9=0.1$，修正把首步放大约 10 倍；
+$t=100$ 时因子约 $0.99997$，修正几乎不起作用。二阶矩同理，指数是 $\beta_2$。
+
+
+\needspace{15\baselineskip}
+\section{再深入：动量是一种预条件}
+
+把梯度下降写成 $w_{t+1}=w_t-\eta g_t$。在二次型 $L=\frac12w^\top Hw$ 上，
+收敛速度由 $H$ 的条件数 $\kappa=\lambda_{\max}/\lambda_{\min}$ 决定。
+动量累积把有效步长变成
+
+\begin{equation}
+\eta_{\text{eff}}=\frac{\eta}{1-\beta}\quad(\text{稳态}),
+\end{equation}
+
+对不同曲率方向的放大不同，等价于一个对角预条件子。所以动量既加速平坦方向，
+又抑制震荡方向——这也是它比“调大学习率”更稳的原因。
+
+\textbf{数字}：$\beta=0.9$ 时 $\eta_{\text{eff}}=10\eta$；$\beta=0.99$ 时 100 倍。
+后者在噪声大的小 batch 上会放大梯度噪声，所以大动量要配大 batch。
+

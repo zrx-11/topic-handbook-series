@@ -1,0 +1,22 @@
+{
+  "slug": "agent-book",
+  "title": "智能体",
+  "subtitle": "从符号推理机，到把模型包进工具、状态与循环的编排层",
+  "category": "智能与技术社会",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "boundary-book",
+    "sys-book",
+    "think-book",
+    "tool-book",
+    "vibe-book"
+  ],
+  "metrics": {
+    "pages": 89,
+    "bookmarks": 189,
+    "cjk_chars": 40562
+  },
+  "src_hash": "0cfeef7dbfd88ac5974b6986cb8d1b05c824b55414966804cd568eb1232fa839"
+}

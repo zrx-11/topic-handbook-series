@@ -1,0 +1,84 @@
+\chapter{1807--1822：Fourier 热传导与三角叠加}
+\markboth{第 2 章\quad 1807--1822：Fourier 热传导与三角叠加}{第 2 章\quad 1807--1822：Fourier 热传导与三角叠加}
+
+Fourier 把任意函数拆成正弦与余弦的叠加，频域视角由此打开。这一章讲热传导方程
+的解法、1807 年论文的争议与 1822 年《热的解析理论》出版，以及三角分解怎样成为
+后来卷积定理的另一半。代价先讲：三角级数的收敛性在当时无法严格证明，Fourier
+的路线先靠物理直观站住，严格基础要等到十九世纪后期。
+
+\section{热传导方程与 Fourier 级数}
+
+热在杆中的扩散由方程
+
+\begin{equation}
+\frac{\partial u}{\partial t}=a^2\frac{\partial^2 u}{\partial x^2}
+\end{equation}
+
+描述。Fourier 主张：温度分布可展开为三角级数
+
+\begin{equation}
+u(x)=\frac{a_0}{2}+\sum_{k=1}^{\infty}\bigl(a_k\cos kx+b_k\sin kx\bigr),
+\end{equation}
+
+系数由正交积分（内积）算出。\textbf{“按正交分量分解”正是相关/内积的早期形态}：
+每个系数是函数与对应正弦基的匹配程度。
+
+\section{争议与 1822 出版}
+
+1807 年 Fourier 向科学院提交论文，评审中拉格朗日等人质疑三角级数对一般函数
+的适用性，论文未正式发表。1822 年《热的解析理论》（\emph{Théorie analytique
+de la chaleur}）出版，系统铺开这一方法。此后 Dirichlet、Riemann 等人逐步
+补上收敛性与可积性的严格口径。
+
+\section{频域视角的起点}
+
+三角分解把函数从“时间/空间位置读数”翻译成“各频率分量强度与相位”。
+卷积定理（第一部第 2 章）的两半——时域卷积与频域相乘——都要等这套分解成为
+标准语言：没有频率谱，就谈不上在频域逐点乘响应。
+
+\begin{keypoint}
+\kp{一句话}Fourier 给出按正弦基分解函数的路线；频域、谱、分量匹配这些概念由此
+进入数学，为卷积定理与滤波设计铺好语言。
+\end{keypoint}
+
+\needspace{15\baselineskip}
+\section{算例：方波的三角逼近}
+
+一个方波可展成奇次正弦级数：
+
+\begin{equation}
+u(x)=\frac{4}{\pi}\left(\sin x+\frac{\sin 3x}{3}+\frac{\sin 5x}{5}+\cdots\right).
+\end{equation}
+
+取前 1 项是粗锯齿，前 3 项接近平顶，项数增加后边缘出现 Gibbs 振荡（跳变处
+不收敛到单点值）。系数按内积算出，分量按频率排开——这是“频域组织信号”的
+最早算例。
+
+\needspace{15\baselineskip}
+\section{深入：正交基与内积}
+
+正弦、余弦在一个周期上两两正交：$\int_0^{2\pi}\cos kx\,\cos lx\,dx=0$（$k\ne l$）。
+正交使各分量系数互不干扰，分解可逐项读取。这与第 5 章互相关“滑动内积找匹配”
+是同一代数结构：\textbf{系数 $a_k$ 就是信号与第 $k$ 个基函数的相关}。
+
+\needspace{15\baselineskip}
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1807 年论文。}Fourier 在 1807 年 12 月向法兰西科学院提交
+热传导论文，评审委员含 Laplace、Lagrange、Monge 等人；因一般性与收敛性质疑
+未获刊印。
+
+\noindent\textbf{二、1822 年著作。}《热的解析理论》1822 年出版，三角级数方法
+以完整体系出现，书中处理了杆、环与立体中的热分布。
+
+\noindent\textbf{三、严格化滞后。}Dirichlet 1829 年给出一类函数的收敛证明；
+Riemann 1854 年论文把积分与级数理论推向现代口径。Fourier 的物理先于分析严格性
+约半个世纪。
+
+\section{格局判断}
+
+Fourier 路线在当时是“把复杂函数往简单基上拆”的策略，驱动力是热扩散问题的
+可解性，而不是后来的信号处理需求。\textbf{争议集中在适用范围，不在计算路线}；
+把三角级数变成可快速计算的工具，要等 1965 年 FFT（第二部第 6 章）。
+
+\needspace{15\baselineskip}

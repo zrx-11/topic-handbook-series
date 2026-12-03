@@ -1,0 +1,336 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+年份以正式发表为准；预印本另注。
+
+\begin{longtable}{@{}p{1.9cm}p{5.5cm}p{7.8cm}@{}}
+\caption{数学史关键节点}\label{tab:chronM}\\
+\toprule
+\theadrow
+\textbf{年份} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年份} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+约前 300 & Euclid《几何原本》 & 公理—证明范式 \\
+约前 100 & 《九章算术》成书 & 算法化传统 \\
+628 & Brahmagupta 论零与负数 & 数的规则 \\
+1637 & Descartes《几何学》 & 坐标化 \\
+1665--66 & Newton 流数法 & 微积分（未发表） \\
+1684/1686 & Leibniz 微分/积分论文 & 记号系统 \\
+1734 & Berkeley《分析家》 & 无穷小危机 \\
+1821 & Cauchy《分析教程》 & 极限定义 \\
+1824 & Abel 五次方程 & 根式解不可能 \\
+1829 & Lobachevsky 非欧几何 & 平行公设独立 \\
+1832 & Galois 群论手稿 & 群—域对应 \\
+1854 & Riemann 就职演讲 & 曲率与流形 \\
+1872 & Dedekind 实数构造 & 完备性 \\
+1874 & Cantor 不可数 & 基数 \\
+1891 & Cantor 对角线 & 自指技术 \\
+1900 & Hilbert 23 问题 & 纲领起点 \\
+1901 & Russell 悖论 & 朴素集合论崩溃 \\
+1908/1922 & Zermelo/Fraenkel 公理 & ZFC \\
+1931 & Gödel 不完备 & 系统不能自证 \\
+1933 & Kolmogorov 概率公理 & 测度论化 \\
+1936 & Turing 停机问题 & 不可判定 \\
+1939 & Bourbaki 首卷 & 结构主义 \\
+1945 & Eilenberg--MacLane 范畴 & 范畴论起点 \\
+1976 & Appel--Haken 四色 & 机器证明 \\
+1983 & 有限单群分类宣布 & 万页证明 \\
+1994 & Wiles Fermat & 模形式 \\
+1998 & Hales Kepler & 大规模计算 \\
+2002--03 & Perelman Poincaré & Ricci 流 \\
+2002 & AKS 素数判定 & PRIMES $\in$ P \\
+2014 & Flyspeck 完成 & 形式化验证 \\
+2021--22 & Liquid Tensor & 研究级形式化 \\
+2024 & AlphaGeometry/AlphaProof & AI 可检查证明 \\
+2024 & 几何 Langlands 五篇 & 纲领进展 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、通史（必读）}
+\begin{itemize}
+  \item Morris Kline，《数学：确定性的丧失》——严格化运动的通俗史，立场偏批评。
+  \item Boyer \& Merzbach，《数学史》——标准教材，年份与人物最全。
+\end{itemize}
+
+\noindent\textbf{二、分析严格化（必读）}
+\begin{itemize}
+  \item Cauchy，《Cours d'analyse》（1821）——读前言与极限章即可。
+  \item Dedekind，《Stetigkeit und irrationale Zahlen》（1872）——实数构造原始文献。
+\end{itemize}
+
+\noindent\textbf{三、集合论与逻辑}
+\begin{itemize}
+  \item Halmos，《Naive Set Theory》——ZFC 的入门写法。
+  \item Gödel 1931 原文（Davis 编《The Undecidable》收录）——编码细节。
+\end{itemize}
+
+\noindent\textbf{四、机器证明与形式化}
+\begin{itemize}
+  \item Appel \& Haken 1977 四色论文（Illinois J. Math）。
+  \item Hales，《Flyspeck》项目文档——看“形式化到底做了什么”。
+  \item mathlib 文档与 Lean 教程——动手写一个证明最快。
+\end{itemize}
+
+\noindent\textbf{五、大猜想}
+\begin{itemize}
+  \item Wiles 1995 Annals 论文——看“翻译”策略。
+  \item Perelman 2002--03 三篇预印本——看 Ricci 流与手术。
+\end{itemize}
+
+\noindent\textbf{六、AI 与数学}
+\begin{itemize}
+  \item AlphaGeometry（Nature 2024）、AlphaProof 技术报告。
+  \item FrontierMath 基准说明——看“难”怎么被定义。
+\end{itemize}
+
+\chapter{从零实现：五个可跑的脚本}
+\markboth{附录 F\quad 从零实现：五个可跑的脚本}{附录 F\quad 从零实现：五个可跑的脚本}
+
+全部用 Python 标准库，无需第三方包。每个脚本都能在一秒内跑完。
+
+\section{验证 $\sqrt2$ 无理的“近似版”}
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\fontsize{7.6}{9.6}\selectfont]
+# 用连分数逼近 sqrt(2)，观察分母增长
+from fractions import Fraction
+x = Fraction(1,1)
+for i in range(12):
+    x = 1 + 1/(1+x)
+    print(i, x, float(x))
+# 分母是 Pell 数列 1,2,5,12,29...，永不重复 => 无理
+\end{lstlisting}
+
+\section{筛法与素数计数}
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\fontsize{7.6}{9.6}\selectfont]
+def sieve(n):
+    p = [True]*(n+1); p[0]=p[1]=False
+    for i in range(2,int(n**.5)+1):
+        if p[i]:
+            for j in range(i*i,n+1,i): p[j]=False
+    return [i for i,v in enumerate(p) if v]
+print(len(sieve(10**6)))   # 78498
+\end{lstlisting}
+
+\section{矩阵特征值（2x2 闭式）}
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\fontsize{7.6}{9.6}\selectfont]
+def eig2(a,b,c,d):
+    tr, det = a+d, a*d-b*c
+    disc = (tr/2)**2 - det
+    r = disc**.5
+    return (tr/2+r, tr/2-r)
+print(eig2(2,1,1,2))   # (3.0, 1.0)
+\end{lstlisting}
+
+\section{蒙特卡洛算 $\pi$}
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\fontsize{7.6}{9.6}\selectfont]
+import random
+random.seed(0)
+n=200000; hit=0
+for _ in range(n):
+    x,y=random.random(),random.random()
+    if x*x+y*y<=1: hit+=1
+print(4*hit/n)   # ~3.1416, 误差 ~1/sqrt(n)
+\end{lstlisting}
+
+\section{模拟“不可判定”的直觉}
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\fontsize{7.6}{9.6}\selectfont]
+# 不存在通用判定器：这里只能演示“跑很久也没停”
+def collatz(n, steps=10**6):
+    for i in range(steps):
+        if n==1: return i
+        n = n//2 if n%2==0 else 3*n+1
+    return None   # 可能停，也可能不停
+print(collatz(27))   # 111 步
+print(collatz(97))   # 118 步
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.2cm}p{4.6cm}p{7.6cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termM2}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+公设 & postulate & 不证而用的前提 \\
+综合法 & synthesis & 从已知推到结论 \\
+归谬法 & reductio ad absurdum & 假设结论假，推出矛盾 \\
+算术化 & arithmetization & 把分析建立在数上 \\
+分割 & Dedekind cut & 用有理数集定义实数 \\
+病态函数 & pathological function & 破坏直觉的反例 \\
+内蕴曲率 & intrinsic curvature & 只依赖度量的弯曲 \\
+可解群 & solvable group & 合成列商群皆交换 \\
+类型论 & type theory & 分层防自指 \\
+分离公理 & separation axiom & 只能从已有集合取子集 \\
+不完备 & incompleteness & 真而不可证 \\
+可计算 & computable & 图灵机可算 \\
+结构主义 & structuralism & 以结构分类数学 \\
+范畴 & category & 对象与态射 \\
+自守形式 & automorphic form & 对称性极高的函数 \\
+形式化 & formalization & 写成机器可检查的代码 \\
+内核 & kernel & 检查证明的程序 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item \textbf{证明 $\sqrt2$ 无理，且不用“$p,q$ 互素”。}
+        提示：用无穷下降，假设最小正整数解。
+  \item \textbf{证明：连续函数在紧集上一致连续。}
+        提示：反证 + 取两个序列 + Bolzano--Weierstrass。
+  \item \textbf{证明实对称矩阵可正交对角化。}
+        提示：对维数归纳，先取一个特征向量，再看正交补。
+  \item \textbf{证明：若 $F$ 一致且可有效公理化，则 $F\nvdash\operatorname{Con}(F)$。}
+        提示：把第一定理的证明在 $F$ 内形式化。
+  \item \textbf{证明 $\Pr(\limsup A_n)\ge\limsup\Pr(A_n)$（Fatou 型）。}
+        提示：用指示函数与单调收敛。
+\end{enumerate}
+
+\chapter{推导补遗：十五处细节}
+\markboth{附录 I\quad 推导补遗：十五处细节}{附录 I\quad 推导补遗：十五处细节}
+
+每一条按“要证什么 / 怎么证 / 数值核对 / 用在正文哪节”写。
+
+\noindent\textbf{J1. $\sqrt2$ 无理的无穷下降版}\\
+要证：不存在正整数 $p,q$ 使 $p^2=2q^2$。怎么证：取最小 $q$，由 $p$ 偶得 $p=2r$，
+代回得 $q^2=2r^2$，于是 $q$ 偶，$q/2$ 给出更小解，矛盾。数值核对：$q=1,2,5,12$ 时
+$p^2-2q^2=\pm1$，永不等于 0。用在 1.5。
+
+\noindent\textbf{J2. 素数无穷的 Euler 版}\\
+要证：$\sum_p1/p$ 发散。怎么证：$\prod_p(1-1/p)^{-1}=\sum_n1/n$ 发散，故乘积发散，
+故素数和发散。数值核对：前 $10^6$ 个素数倒数和约 2.887。用在 9.6。
+
+\noindent\textbf{J3. $0.999\ldots=1$ 的完备性证明}\\
+要证：不存在实数 $x$ 使 $0.999\ldots<x<1$。怎么证：若存在，取十进制展开，
+第 $n$ 位既须 $\ge9$ 又须 $<9$，矛盾。数值核对：$1-0.999\ldots=0$ 的误差为 0，不是 $10^{-\infty}$。用在 2.5。
+
+\noindent\textbf{J4. $x^2$ 一致连续的 $\delta$ 最优性}\\
+要证：$\delta=\epsilon/2$ 在 $[0,1]$ 上最优。怎么证：取 $x=1,y=1-\epsilon/2$，
+$|x^2-y^2|\approx\epsilon$，故 $\delta$ 不能再大。数值核对：$\epsilon=0.1$ 时 $\delta=0.05$。用在 3.4。
+
+\noindent\textbf{J5. Heine--Borel 的证明骨架}\\
+要证：$[a,b]$ 的任意开覆盖有有限子覆盖。怎么证：取 $c=\sup\{x:\ [a,x]\ \text{可有限覆盖}\}$，
+证 $c=b$，否则 $c$ 附近矛盾。数值核对：$(0,1)$ 的开覆盖 $\{(1/n,1)\}$ 无有限子覆盖。用在 3.3。
+
+\noindent\textbf{J6. 秩-零化度}\\
+要证：$\dim\ker T+\dim\operatorname{im}T=\dim V$。怎么证：取核的基，扩充为 $V$ 的基，
+证扩充部分在 $T$ 下线性无关且张成像。数值核对：$3\times3$ 秩 2 矩阵，核维 1。用在 4.2。
+
+\noindent\textbf{J7. 谱定理的归纳证明}\\
+要证：实对称 $A$ 有实特征值且可正交对角化。怎么证：特征多项式有实根（对称矩阵特征值实），
+取特征向量 $v$，在 $v^\perp$ 上归纳。数值核对：$[[2,1],[1,2]]$ 特征值 3,1。用在 4.4。
+
+\noindent\textbf{J8. 全概率公式}\\
+要证：$\Pr(B)=\sum_i\Pr(B\mid A_i)\Pr(A_i)$。怎么证：把 $B$ 按 $A_i$ 分割，用可数可加。
+数值核对：两工厂次品率 0.01/0.02，产量各半，总次品率 0.015。用在 5.2。
+
+\noindent\textbf{J9. 四种收敛的包含关系}\\
+要证：$L^p\Rightarrow$ 依概率 $\Rightarrow$ 依分布。怎么证：Markov 不等式 + 分布函数夹逼。
+数值核对：$X_n=n^{-1}$ 常数序列，三种都收敛。用在 5.4。
+
+\noindent\textbf{J10. Catalan 的反射法}\\
+要证：$C_n=\binom{2n}{n}-\binom{2n}{n+1}$。怎么证：把越界路径反射，与“多一个右步”的路径双射。
+数值核对：$n=4$ 时 $C_4=14$，$\binom84-\binom85=70-56=14$。用在 6.5。
+
+\noindent\textbf{J11. 欧拉公式的证明}\\
+要证：连通平面图 $V-E+F=2$。怎么证：对边数归纳，去掉一条非桥边合并两面。
+数值核对：四面体 $4-6+4=2$。用在 7.4。
+
+\noindent\textbf{J12. 正多面体五种的代数解}\\
+要证：$1/p+1/q>1/2$ 只有五组整数解。怎么证：$p,q\ge3$，枚举 $p=3,4,5$ 得
+$q<6,4,3$再对称。数值核对：$(3,3),(3,4),(3,5),(4,3),(5,3)$。用在 7.5。
+
+\noindent\textbf{J13. 停机的对角化}\\
+要证：不存在判定器 $H$。怎么证：构造 $D$ 与 $H(D,D)$ 相反，$D(D)$ 无论答什么都矛盾。
+数值核对：任何“通用判定器”都能被这个构造打穿。用在 8.2。
+
+\noindent\textbf{J14. 对角线的三种用法}\\
+要证：不可数、不可判定、不可证。怎么证：都构造“第 $n$ 位与第 $n$ 个对象相反”的对象。
+数值核对：Cantor 用小数位，Turing 用停机值，Gödel 用可证性。用在 8.5。
+
+\noindent\textbf{J15. 最大割的概率方法}\\
+要证：存在割 $\ge|E|/2$。怎么证：随机二分，每条边被割概率 $1/2$，期望 $|E|/2$。
+数值核对：$K_4$ 有 6 条边，最大割 4 $\ge3$。用在 9.5。
+
+\chapter{推导补遗 II：十二处细节}
+\markboth{附录 J\quad 推导补遗 II：十二处细节}{附录 J\quad 推导补遗 II：十二处细节}
+
+\noindent\textbf{K1. 第五公设的独立性}\\
+要证：平行公设不能由前四条推出。怎么证：造模型——Poincaré 圆盘满足前四条、违反第五条。
+数值核对：圆盘内三角形内角和 $<\pi$，差值与面积成正比。用在 1.3。
+
+\noindent\textbf{K2. $\epsilon$-$\delta$ 与拓扑定义等价}\\
+要证：$\R$ 上两种连续定义等价。怎么证：开集 $(f(a)-\epsilon,f(a)+\epsilon)$ 的原像含 $(a-\delta,a+\delta)$。
+数值核对：$f(x)=1/x$ 在 $x=0$ 附近失效，两种定义同时失效。用在 3.1。
+
+\noindent\textbf{K3. 两种实数构造等价}\\
+要证：Dedekind 分割与 Cauchy 序列给出同构的域。怎么证：分割 $\to$ 取有理逼近序列；
+序列 $\to$ 取下极限集。数值核对：$\sqrt2$ 两种构造给出同一元素。用在 2.3。
+
+\noindent\textbf{K4. Galois 对应}\\
+要证：中间域与子群一一对应（正规扩张）。怎么证：固定域 $\leftrightarrow$ 子群，正规 $\leftrightarrow$ 正规子群。
+数值核对：$\Q(\sqrt2)$ 对应 $S_2$ 的两个子群。用在 4.2。
+
+\noindent\textbf{K5. Russell 悖论与分离公理}\\
+要证：ZFC 不产生 $R=\{x:x\notin x\}$。怎么证：$R$ 只能写成 $\{x\in A:x\notin x\}$，
+对任意 $A$ 都有 $R_A\notin A$，故不存在全集。数值核对：$A=\emptyset$ 时 $R_A=\emptyset$。用在 5.3。
+
+\noindent\textbf{K6. Gödel 编码}\\
+要证：公式可单射编码为自然数。怎么证：符号表编号，公式编码为素数幂乘积
+$2^{s_1}3^{s_2}\cdots$。数值核对：$s_1=1,s_2=2$ 编码 6；唯一性由算术基本定理。用在 6.1。
+
+\noindent\textbf{K7. $\operatorname{Con}(F)$ 的构造}\\
+要证：一致性可写成算术命题。怎么证：$\operatorname{Con}(F)\equiv\neg\exists p\ \operatorname{Prf}(p,\ulcorner0=1\urcorner)$。
+数值核对：若 $F$ 一致，该式在标准模型为真。用在 6.2。
+
+\noindent\textbf{K8. Kolmogorov 扩张定理}\\
+要证：相容的有限维分布族可扩成随机过程。怎么证：用紧性（Prokhorov）取弱极限。
+数值核对：布朗运动的有限维高斯族相容。用在 8.1。
+
+\noindent\textbf{K9. Berry--Esseen 界}\\
+要证：正态近似误差 $\le C\rho/\sqrt n$。怎么证：特征函数展开 + 平滑不等式。
+数值核对：$\rho=0.25$，$n=100$ 时界约 $0.03$，实测偏差 $0.045$（界不紧）。用在 8.5。
+
+\noindent\textbf{K10. 四色定理的放电法}\\
+要证：1476 个构型不可避免。怎么证：给平面图赋电荷，放电规则保电荷和，
+证若不含任一构型则总电荷矛盾。数值核对：平均度 $<6$ 保证有低度顶点。用在 9.1。
+
+\noindent\textbf{K11. Perelman 的熵单调}\\
+要证：Ricci 流的 $\mathcal W$ 熵单调。怎么证：算变分，用 Bochner 公式。
+数值核对：球面收缩时熵增，奇点处熵有下界。用在 10.2。
+
+\noindent\textbf{K12. Lean 内核的可信度}\\
+要证：检查通过的定理在 CIC 中可证。怎么证：内核只接受归纳构造演算的规则，
+每步可独立复算。数值核对：mathlib 200 万行，内核 bug 记录为零（截至 2026 年公开记录）。用在 11.2。

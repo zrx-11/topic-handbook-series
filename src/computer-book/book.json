@@ -1,0 +1,20 @@
+{
+  "slug": "computer-book",
+  "title": "计算机",
+  "subtitle": "从占满房间的一台机器，到桌面、机房与机柜",
+  "category": "计算与机器",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "cpu-book",
+    "logic-book",
+    "sys-book"
+  ],
+  "metrics": {
+    "pages": 73,
+    "bookmarks": 189,
+    "cjk_chars": 35496
+  },
+  "src_hash": "2520277e216866fc74ed071200eee80976e0e960d66128bb22011e0e8b9d1add"
+}

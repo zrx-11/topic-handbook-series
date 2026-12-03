@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与复杂度口径}\label{tab:cardC}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法/口径}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法/口径}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+流水线周期数 & $n$ 条无冒险指令：$5+(n-1)=n+4$ 周期 \\
+数据冒险阻塞 & $\max(0,\ \text{依赖距离}-\text{转发距离})$ 拍 \\
+饱和计数器 & 两位四态：00/01/10/11，按命中/误预测迁移 \\
+误预测摊销 & $f_b\cdot t_{\mathrm{flush}}$，$f_b$ 分支频率 \\
+动态功耗 & $P=\alpha C V^2 f$ \\
+功耗倍率 & $P_2/P_1=(V_2/V_1)^2(f_2/f_1)$ \\
+平均访存时间 & $t_{\mathrm{avg}}=h\,t_{\mathrm{hit}}+(1-h)\,t_{\mathrm{miss}}$ \\
+多级缓存 & $t=\!h_1t_1+(1-h_1)[h_2t_2+(1-h_2)t_{\mathrm{DRAM}}]$ \\
+向量通道数 & $w=$ 向量位宽 / 元素宽度 \\
+向量利用率 & $u=$ 有效通道 / 向量宽度 \\
+向量吞吐 & $u\cdot w\cdot f\cdot$ 发射率 \\
+Amdahl 加速比 & $S(n)=1/((1-p)+p/n)$，$p$ 串行比例 \\
+NUMA 远端延迟 & $t_{\mathrm{remote}}=t_{\mathrm{local}}+t_{\mathrm{interconnect}}$ \\
+带宽利用率上界 & $\text{算力需求带宽}/\text{实际带宽}$ \\
+MESI 状态 & M 改 / E 独占 / S 共享 / I 无效 \\
+写策略 & 写直达 / 写回；写分配 / 绕写 \\
+相联度 & 直接映射 / 组相联 / 全相联 \\
+ILP/TLP/DLP & 指令间 / 线程间 / 数据同构三类并行 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item ISA 规定了哪三类约定？与汇编语言是什么关系？
+        \textbf{要点}：二进制编码、操作行为、寄存器/栈约定；汇编是文本表示。
+  \item 流水线提高的是延迟还是吞吐？单条指令延迟为何不变短？
+        \textbf{要点}：吞吐；各段仍依次经过，延迟等于段数。
+  \item 结构冒险、数据冒险、控制冒险各由什么引起？
+        \textbf{要点}：部件争用、结果未就绪、分支目标未定。
+  \item 寄存器重命名消除哪两类假依赖？消不掉哪类？
+        \textbf{要点}：WAR、WAW；RAW 真依赖保留。
+  \item 为什么 ROB 必须按序提交？
+        \textbf{要点}：对外状态与顺序执行一致，保证异常与回滚可定位。
+  \item 时间局部性与空间局部性各指什么？缓存行利用哪一条？
+        \textbf{要点}：近期再用；邻近再用；空间局部性。
+  \item 写回与写直达各省什么、付什么？
+        \textbf{要点}：写回省总线流量、记脏位；写直达状态简单、带宽压力大。
+  \item SIMD 与多核在并行层次上有何不同？
+        \textbf{要点}：单线程数据并行 vs 多线程独立执行。
+  \item 动态功耗公式中，为什么提频率常要抬电压？
+        \textbf{要点}：时序裕量要求；功耗随 $V^2 f$ 放大。
+  \item 内存墙的根源是哪两条曲线不一致？
+        \textbf{要点}：计算吞吐与主存带宽/延迟的改善速率。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 五级流水线 50 条指令无冒险，总周期多少？
+        \textbf{要点}：$5+49=54$。
+  \item 误预测 8 周期、分支率 10\%，每指令摊销多少周期？
+        \textbf{要点}：$0.10\times8=0.8$。
+  \item $V$ 从 1.0 升到 1.15、$f$ 从 3.0 到 3.3 GHz，功耗倍率？
+        \textbf{要点}：$1.15^2\times1.1\approx1.46$。
+  \item L1 命中 1 ns、未命中 90 ns、命中率 0.96，平均时间？
+        \textbf{要点}：$0.96+0.04\times90=4.56$ ns。
+  \item 128 位向量、32 位元素，通道数多少？256 位呢？
+        \textbf{要点}：4；8。
+  \item 数组长 100、宽度 8，向量指令条数与掩码余数？
+        \textbf{要点}：13 条；余 4 通道。
+  \item 串行比例 $p=0.85$，4 核 Amdahl 加速比？
+        \textbf{要点}：$1/(0.15+0.85/4)\approx2.35$。
+  \item 本地 80 ns、远端 +55 ns，NUMA 延迟比？
+        \textbf{要点}：$135/80\approx1.69$。
+  \item 算力 100 GFLOPS、每 FLOP 2.5 B、带宽 100 GB/s，利用率上界？
+        \textbf{要点}：$100/250=0.40$。
+  \item 64 B 行、8 KB 直接映射缓存，槽位数与索引位数？
+        \textbf{要点}：128 槽；索引 7 位。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 推导无冒险流水线吞吐 $n/(n+4)$，并说明 $n\to\infty$ 的极限。
+        \textbf{要点}：首条 5 周期，此后每周期一条；极限 1 指令/周期。
+  \item 由动态功耗公式推导电压平方依赖，说明频率收益为何被放大。
+        \textbf{要点}：固定工艺下 $P\propto V^2 f$，电压项平方。
+  \item 推导多级缓存平均访问时间，并分析 $h_1$ 的敏感度。
+        \textbf{要点}：全期望展开；未命中项乘 $(1-h_1)$。
+  \item 推导向量利用率公式，列出压低 $u$ 的三类因素。
+        \textbf{要点}：余数、分叉、不连续访存。
+  \item 推导 Amdahl 极限 $n\to\infty$ 时 $S\to1/(1-p)$。
+        \textbf{要点}：$p/n\to0$，串行段决定上限。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termC}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+指令集架构 & ISA (instruction set architecture) & 硬件与软件的二进制合同 \\
+操作码 & opcode & 指令中指定操作的字段 \\
+寻址方式 & addressing mode & 操作数所在位置的取法 \\
+流水线 & pipeline & 指令分段重叠执行 \\
+冒险 & hazard & 阻碍流水线继续推进的冲突 \\
+转发 & forwarding/bypassing & 结果不经写回直接接回输入 \\
+分支预测 & branch prediction & 猜分支目标与方向 \\
+重排序缓冲 & reorder buffer (ROB) & 按序提交与回滚的队列 \\
+寄存器重命名 & register renaming & 架构寄存器映射到物理寄存器 \\
+保留站 & reservation station & 等操作数就绪的指令队列 \\
+缓存行 & cache line & 空间局部性的批量提货单位 \\
+组相联 & set-associative & 组内多路可选的缓存组织 \\
+写回 & write-back & 改缓存，替换时脏写回 \\
+缓存一致性 & cache coherence & 多核副本不写脏的协议 \\
+MESI & MESI protocol & 改/独占/共享/无效四态 \\
+SIMD & single instruction, multiple data & 一条指令带一组通道 \\
+向量宽度 & vector width & 单条向量指令的通道位宽 \\
+线程级并行 & TLP & 多线程各占一核 \\
+功耗包络 & power envelope & 散热与供电框住的功耗上限 \\
+NUMA & non-uniform memory access & 内存访问距离不均的多节点结构 \\
+\end{longtable}}

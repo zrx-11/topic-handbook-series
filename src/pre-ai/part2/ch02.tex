@@ -1,0 +1,83 @@
+\chapter{1956--1965：黄金年代}
+\markboth{第 2 章\quad 1956--1965：黄金年代}{第 2 章\quad 1956--1965：黄金年代}
+
+这十年，AI 从“一个词”变成“一个领域”：有程序、有硬件、有经费、有乐观的预测。
+两种路线也在这十年分叉：符号（LT、GPS）与连接（感知机）。
+
+\section{Logic Theorist 1956}
+
+Newell、Simon、Shaw 的程序，证明《数学原理》前 52 个定理中的 38 个。
+方法：启发式搜索 + 目标分解，不是穷举。
+
+\begin{equation}
+\text{证明} = \text{在“定理—子目标”图上找路径}.
+\end{equation}
+
+\textbf{意义}：第一次“机器做数学”。其中一条证明比原书更短，Simon 写信给 Russell，
+Russell 回“很高兴，希望 Whitehead 和我早知道”。
+
+\section{GPS 1957}
+
+“通用问题求解器”：手段—目的分析。
+
+\begin{equation}
+\text{差} = \text{目标} - \text{当前};\quad \text{选算子减小差}.
+\end{equation}
+
+它把“解题”写成“缩小差异”的循环。\textbf{这是“规划”的原型}，也是后来所有
+“目标分解”方法的祖先。
+
+\section{感知机 1958}
+
+Rosenblatt 的规则 + Mark I 硬件（400 个光电单元）：
+
+\begin{equation}
+w\leftarrow w+\eta\,y_ix_i\quad(\text{错分时}),\qquad \text{收敛界}\ (2R/\gamma)^2 .
+\end{equation}
+
+\textbf{当时的宣传}：“能学任何东西”。\textbf{实际的局限}：单层、线性可分。
+
+\section{Samuel 跳棋 1959}
+
+程序自己跟自己下，用评估函数与搜索。“machine learning”一词在此文出现。
+
+\begin{equation}
+\text{评估} = w_1(\text{子力})+w_2(\text{机动性})+\cdots
+\end{equation}
+
+权重靠对弈调整。\textbf{它是“自我对弈 + 评估学习”的最早实例}，
+四十年后的 AlphaZero 是同一思路的放大版。
+
+\section{算例：LT 的一次证明}
+
+目标：从 $A\Rightarrow B$、$B\Rightarrow C$ 推出 $A\Rightarrow C$。
+LT 的做法：把目标拆成子目标，用假言三段论直接匹配，两步完成。
+\textbf{人写证明是“想”，LT 是“在子目标图上找匹配”}——差别在搜索，不在逻辑。
+
+\section{深入：两条路线的第一次分叉}
+
+\begin{itemize}
+  \item \textbf{符号派}：知识写成符号，推理用搜索。优势：可解释、可组合；
+        劣势：感知与常识难写。
+  \item \textbf{连接派}：知识存在权重里，学习靠调整。优势：从数据学；
+        劣势：不可解释、单层受限。
+\end{itemize}
+
+1969 年的《Perceptrons》把连接派打到低谷（第 3 章），符号派独大二十年。
+\textbf{但分叉不是“谁对”，是“谁先遇到自己的天花板”}。
+
+\begin{keypoint}
+\kp{黄金年代的两个承诺}“机器能推理”（LT/GPS）与“机器能学习”（感知机/Samuel）。
+两个承诺都实现了，但都只在玩具规模上。\textbf{规模，是下一个十年的债}。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、Dartmouth 的实际规模}。1956 年暑期研讨约十余人参加、持续两个月，
+提案里的“十人”是理想。\textbf{“AI”这个词在提案里出现，在会上被接受}。
+
+\noindent\textbf{二、LT 的战绩}。Logic Theorist 证明《数学原理》前 52 题中的 38 题，
+其中一题证明比原书短。\textbf{“短”比“多”更能说明启发式的价值}。
+
+\noindent\textbf{三、Mark I 感知机}。1958 年 Rosenblatt 的硬件有 400 个光电单元、
+可调权重由电位器实现。\textbf{“能学”在当时是物理装置，不是代码}。
+

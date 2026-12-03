@@ -1,0 +1,20 @@
+{
+  "slug": "quantum-book",
+  "title": "量子计算",
+  "subtitle": "从关联佯谬，到逻辑比特与有限边界",
+  "category": "科学与方法",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "info-book",
+    "logic-book",
+    "matrix-book"
+  ],
+  "metrics": {
+    "pages": 65,
+    "bookmarks": 191,
+    "cjk_chars": 28799
+  },
+  "src_hash": "dbb5204c5d5db98489a27857780175032d941b5f3ef101d5a30b7d492eafa08f"
+}

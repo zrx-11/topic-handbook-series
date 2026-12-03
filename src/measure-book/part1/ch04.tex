@@ -1,0 +1,110 @@
+\chapter{收敛定理：极限何时穿过积分号}
+\markboth{第 4 章\quad 收敛定理}{第 4 章\quad 收敛定理}
+
+积分号与极限能不能交换，是分析里最常被追问的问题。这一章给三条工具：
+单调收敛定理、Fatou 引理、控制收敛定理，各自的前提是什么，去掉前提会
+出现什么反例。代价是：三条定理都不是无条件成立的，收敛方式与控制函数
+必须交代清楚。
+
+\section{逐点收敛与积分交换的问题}
+
+设 $f_n\to f$ 逐点（或几乎处处）成立。问
+$\int f_n\,d\mu\to\int f\,d\mu$ 是否成立。一般答案是否定的：函数列可以
+在趋近零的同时把质量搬到越来越窄的集合上，积分值不变而极限函数积分为
+零。
+
+\begin{equation}
+f_n(x)\to f(x)\ \text{逐点}\quad\nRightarrow\quad
+\int f_n\,d\mu\to\int f\,d\mu.
+\end{equation}
+
+先区分收敛口径：逐点、几乎处处、依测度、$L^1$；不同口径下可用的
+定理不同。
+
+\section{单调收敛定理}
+
+\term{单调收敛定理}（MCT）：若非负可测函数列 $0\le f_1\le f_2\le\cdots$
+逐点收敛到 $f$，则
+
+\begin{equation}
+\int f_n\,d\mu\uparrow\int f\,d\mu.
+\end{equation}
+
+方向单调是关键前提：函数列逐次不减、非负，极限与积分即可交换。定理
+允许右端为 $+\infty$。
+
+\section{Fatou 引理与控制收敛定理}
+
+\term{Fatou 引理}：对非负可测函数列，
+$\int\liminf_n f_n\,d\mu\le\liminf_n\int f_n\,d\mu$，不等式方向由
+下控制，不需要单调。
+
+\term{控制收敛定理}（DCT）：若 $f_n\to f$ a.e.，且存在可积函数
+$g\ge0$ 使 $|f_n|\le g$ a.e. 对所有 $n$ 成立，则 $f$ 可积且
+
+\begin{equation}
+\lim_{n\to\infty}\int f_n\,d\mu=\int f\,d\mu.
+\end{equation}
+
+$g$ 叫\term{控制函数}；控制函数本身必须可积，单靠 $|f_n|$ 一致有界
+不够（测度无限时常数界不可积）。
+
+\begin{keypoint}
+\kp{一句话}MCT 靠单调非负，Fatou 给下半界，DCT 靠可积控制函数；
+三者前提不同，不能互相替代。\textbf{无单调、无控制时，积分交换可能失败。}
+\end{keypoint}
+
+\section{算例：三条极限路径的对比}
+
+取 $f_n=n\,\mathbf 1_{(0,1/n)}$。$f_n\to0$ 逐点，但
+$\int f_n\,dx=1$，$\int 0\,dx=0$，交换失败：函数列不单调不减方向
+之外的约束，也没有可积控制函数。
+
+\begin{equation}
+f_n=n\mathbf 1_{(0,1/n)},\quad \int f_n\,dx=1,\quad
+f_n\to0,\quad \int 0\,dx=0.
+\end{equation}
+
+对照：$g_n=\mathbf 1_{[0,1]}(1-x^n)$ 单调不减趋于 $1$，MCT 给出
+$\int g_n\,dx\to1$；若 $|f_n|\le h$、$h$ 可积，DCT 直接交换。
+
+再取 $h_n(x)=n^{-1/2}\mathbf 1_{(0,1/n)}$。$h_n\to0$ 逐点，积分
+$n^{-1/2}\cdot n\cdot(1/n)=n^{-1/2}\to0$，极限与积分交换成立；
+控制函数可取 $h(x)=1$，在 $[0,1]$ 上可积，DCT 适用。两个反例之间的
+差别在于峰值宽度与高度的乘积是否随 $n$ 趋于零：乘积守恒则积分守恒，
+乘积趋于零则积分趋于零。
+
+\section{深入：去掉条件会怎样}
+
+去掉非负与单调：函数列上下抖动，Fatou 只能保下半不等式，上界可能丢失。
+去掉可积控制：$f_n=n\mathbf 1_{(0,1/n)}$ 没有可积控制函数，DCT 不适用。
+在无限测度空间，$f_n=\mathbf 1_{[n,n+1]}$ 逐点趋于零，每个积分都是 $1$，
+常数界 $1$ 在 $\mathbb R$ 上不可积。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、“一致收敛就一定能换序”。}一致收敛在有限测度加
+一致界时可用；无限测度下一致有界仍可能失败，控制函数可积才是硬条件。
+
+\noindent\textbf{二、“Fatou 引理是等式”。}它是不等式，且只对非负列；
+等号一般不成立，反例即上条 $f_n=n\mathbf 1_{(0,1/n)}$。
+
+\noindent\textbf{三、“DCT 的控制函数只要比每个 $f_n$ 大”。}还要求 $g$
+本身可积；$|f_n|\le1$ 但 $\mu(\Omega)=\infty$ 时 $g\equiv1$ 不可积。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item MCT 的两条前提是什么？
+        提示：非负；函数列逐次单调不减。
+  \item Fatou 引理的不等式方向怎么写？
+        提示：$\int\liminf f_n\le\liminf\int f_n$。
+  \item DCT 中控制函数需要满足哪两条？
+        提示：$|f_n|\le g$ a.e.；$g$ 可积。
+  \item $f_n=n\mathbf 1_{(0,1/n)}$ 的积分为什么是 $1$？
+        提示：高 $n$ 乘宽 $1/n$，矩形面积为 $1$。
+  \item $\mathbb R$ 上 $f_n=\mathbf 1_{[n,n+1]}$ 为什么 DCT 不适用？
+        提示：控制函数 $1$ 在无限测度上不可积。
+\end{enumerate}
+
+\needspace{15\baselineskip}

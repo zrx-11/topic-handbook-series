@@ -1,0 +1,20 @@
+{
+  "slug": "proxy-book",
+  "title": "反向代理",
+  "subtitle": "从一台转发机，到贴着每个请求的入口层",
+  "category": "计算与机器",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "boundary-book",
+    "cpu-book",
+    "info-book"
+  ],
+  "metrics": {
+    "pages": 73,
+    "bookmarks": 191,
+    "cjk_chars": 31969
+  },
+  "src_hash": "00aa97af7d93c3469f4964129442a58aa9bb6582a838cedca8c47532ba4d2c05"
+}

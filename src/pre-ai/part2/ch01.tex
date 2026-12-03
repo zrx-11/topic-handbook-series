@@ -1,0 +1,89 @@
+\chapter{前史：1943--1955}
+\markboth{第 1 章\quad 前史：1943--1955}{第 1 章\quad 前史：1943--1955}
+
+AI 的正式生日是 1956 年，但三块地基在之前就铺好：\textbf{神经元能算逻辑}（1943）、
+\textbf{连接可以加强}（1949）、\textbf{机器可以“模仿”}（1950）。这一章讲这三块。
+
+\section{McCulloch--Pitts 1943}
+
+一个阈值单元：
+
+\begin{equation}
+y=1\ \text{若}\ \sum_iw_ix_i\ge\theta,\quad \text{否则}\ 0 .
+\end{equation}
+
+取合适的权重，它能实现 AND、OR、NOT：
+
+\begin{equation}
+\text{AND}:\ w=(1,1),\theta=2;\qquad \text{OR}:\ w=(1,1),\theta=1;\qquad \text{NOT}:\ w=-1,\theta=0 .
+\end{equation}
+
+\textbf{意义}：把“神经活动”写成逻辑运算，证明“网络可以计算”。
+\textbf{局限}：权重是手工设的，不学习；也没有“多层怎么训”的方法。
+
+\section{Hebb 1949}
+
+“一起放电的神经元，连接会加强”：
+
+\begin{equation}
+\Delta w_{ij}=\eta\,x_ix_j .
+\end{equation}
+
+\textbf{它是第一个“学习规则”}，但有个致命问题：权重只增不减，会饱和。
+Hebb 规则不能单独训多层网络——这个缺陷要等 1986 年的反向传播才补上。
+
+\section{Turing 1950 与 Shannon 1950}
+
+Turing 在《Mind》提出“模仿游戏”：人通过文字对话，能否分辨对面是人还是机器。
+
+\begin{equation}
+\text{通过} \iff \text{判别者分辨不出}.
+\end{equation}
+
+同年 Shannon 发表《Programming a Computer for Playing Chess》：
+把下棋写成“评估函数 + 搜索”，这是符号 AI 的第一个完整方案。
+
+\textbf{两篇的意义不同}：Turing 定义“怎么算会”，Shannon 定义“怎么做到”。
+此后七十年，AI 一直在回答这两个问题。
+
+\section{Dartmouth 1955 提案}
+
+1955 年 McCarthy、Minsky、Rochester、Shannon 写提案，1956 年办暑期研讨会。
+提案里第一次出现 “artificial intelligence” 这个词，并给出核心猜想：
+
+\begin{equation}
+\text{学习的每个方面，原则上都可被精确描述，以致机器可以模拟}.
+\end{equation}
+
+\textbf{这句话是此后所有“通用 AI”叙事的源头}，也是后来反复被质疑的那句。
+
+\section{算例：M-P 单元的手算}
+
+$x=(1,0)$，$w=(1,1)$，$\theta=1$：$\sum w_ix_i=1\ge1$，输出 1（OR）。
+$x=(1,1)$，同权重：$2\ge1$，输出 1。若要 AND，$\theta=2$：$x=(1,0)$ 时 $1<2$，输出 0。
+\textbf{同一组权重，改阈值就换逻辑门}——这是“可编程”的雏形。
+
+\section{深入：1943 年的“神经元”不是神经元}
+
+M-P 单元是\textbf{逻辑门}，不是生物神经元的忠实模型：没有时间动态、没有抑制性连接、
+没有可塑性。它的价值是“证明网络能算”，不是“解释大脑”。
+
+\textbf{历史误读}：后来很多人把“人工神经网络”当成“大脑模拟”。
+实际上从 1943 年起，它就是“计算模型”，只是借了神经系统的词汇。
+
+\begin{keypoint}
+\kp{三块地基}逻辑（M-P）、学习（Hebb）、目标（Turing）。
+三块都不完整：不能学、不能训多层、不能评测。\textbf{1956 年后的二十年，就是补这三块}。
+\end{keypoint}
+
+\section{史料注：三处细节}
+\noindent\textbf{一、论文与作者}。1943 年那篇《A Logical Calculus of the Ideas Immanent in
+Nervous Activity》发表在《Bulletin of Mathematical Biophysics》，作者是神经生理学家
+McCulloch 与逻辑学家 Pitts。\textbf{它是“生理学 + 逻辑学”的合写}，不是工程论文。
+
+\noindent\textbf{二、Hebb 的书}。1949 年《The Organization of Behavior》是心理学著作，
+核心是“联结主义”的心理学表述。\textbf{它没有数学证明，只有观察与推论}。
+
+\noindent\textbf{三、Turing 的原文}。1950 年《Mind》那篇开篇就说“我打算考虑一个问题：
+机器能思考吗”，然后把它换成“模仿游戏”。\textbf{换问题，是这篇论文最重要的动作}。
+

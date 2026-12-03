@@ -1,0 +1,147 @@
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{公式与定义速查卡}
+\markboth{附录 A\quad 公式与定义速查卡}{附录 A\quad 公式与定义速查卡}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式与定义}\label{tab:cardA}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+感知幻觉 & 无相应外部刺激时出现类似感知的体验内容 \\
+错觉 & 有刺激在场，知觉对刺激做了错误组织 \\
+认知误信 & 采信强度与证据强度不匹配的判断状态 \\
+生成幻觉 & 输出与可核验证据脱节，分事实性错误与忠实性错误 \\
+条件概率 & $p(w\mid c)$：给定上下文 $c$ 下候选 $w$ 的衔接概率 \\
+温度调整 & $p_T(w)\propto\exp(\log p(w)/T)$，$T$ 控制分布尖锐度 \\
+长尾边界 & 低频条目留下的参数约束弱，回答稳定性随覆盖下降 \\
+时效缺口 & 语料截止后变化的内容，参数中无可约束记录 \\
+冲突知识 & 同一对象新旧或多来源说法并存，参数未按时间排序 \\
+过度自信 & 组平均置信 $c_g$ 高于组正确率 $a_g$ \\
+置信脱钩 & 置信高低与对错几乎不相关，不能用置信挑答案 \\
+校准曲线 & 按置信分箱，横轴平均置信、纵轴正确率，理想贴对角线 \\
+Brier 分数 & $\mathrm{BS}=\frac1n\sum_i(p_i-y_i)^2$，越接近 0 越好 \\
+事实性 & 陈述与可核验世界知识是否相符 \\
+忠实性 & 陈述与给定材料是否相符，有无添加材料外结论 \\
+一致性 & 重复采样与前后段落之间答案是否稳定 \\
+幻觉率 & 判定为幻觉条目数 / 参评条目数，须带数据集、模型、判定口径 \\
+接地 & 输出锚定到可核验外部来源，而非只靠参数规律 \\
+\end{longtable}
+
+\chapter{二十五道自测}
+\markboth{附录 A\quad 二十五道自测}{附录 A\quad 二十五道自测}
+
+{\small\noindent\textbf{概念（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \item 感知幻觉与错觉的分界是什么？
+        \textbf{要点}：前者缺外部对应物，后者有刺激在场、解释出错。
+  \item 生成幻觉的两类错误各对什么负责？
+        \textbf{要点}：事实性对世界知识；忠实性对给定材料。
+  \item 条件概率 $p(w\mid c)$ 回答什么、不回答什么？
+        \textbf{要点}：衔接可能性；不回答命题真假。
+  \item 参数记忆与事实表的差别是什么？
+        \textbf{要点}：压缩共现规律；可逐条寻址的条目存档。
+  \item 长尾、时效、冲突知识各是哪一类边界？
+        \textbf{要点}：频次不足；时间截止；多说法并存未排序。
+  \item 置信的两层来源是什么？
+        \textbf{要点}：内部分数；语言上的确定姿态。
+  \item 过度自信与脱钩有什么差别？
+        \textbf{要点}：同向偏高 vs 置信与对错不相关。
+  \item 事实性、忠实性、一致性各测什么？
+        \textbf{要点}：世界知识；材料符合；重复与前后稳定。
+  \item 幻觉率三件套是哪三件？
+        \textbf{要点}：数据集、模型、判定口径。
+  \item 自动化偏见与流畅性错觉各指什么？
+        \textbf{要点}：采纳系统建议；把好读当可信。
+\end{enumerate}
+
+\noindent\textbf{计算（10 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{10}
+  \item 候选分布 $p=(0.55,0.30,0.15)$，错误候选合计概率多少？
+        \textbf{要点}：$0.30+0.15=0.45$。
+  \item 100 题中 12 题判定不符，演示口径幻觉率多少？
+        \textbf{要点}：$12/100=12\%$（须连同口径引用）。
+  \item 信心 0.9 组两题对一题，过度自信多少个百分点量级？
+        \textbf{要点}：$90\%-50\%=40$ 个百分点。
+  \item Brier 两项 $(0.9,1)$、$(0.6,0)$，平方偏差各多少？
+        \textbf{要点}：$0.01$ 与 $0.36$。
+  \item 温度公式中 $T$ 升高，低概率候选概率怎样变化？
+        \textbf{要点}：被抬高，分布摊平。
+  \item 核采样阈值 $p$ 收窄时，进入采样的候选怎样变化？
+        \textbf{要点}：只留头部候选，长尾被砍。
+  \item 检索为空时模型仍给确定结论，计入哪类失效？
+        \textbf{要点}：检索不到下的参数补全。
+  \item 引用真实文献但内容无关，计入哪类错误？
+        \textbf{要点}：引用幻觉（出处与结论脱钩）。
+  \item 材料本身有误但被忠实复述，两类性质如何记？
+        \textbf{要点}：忠实性通过，事实性仍可能错误。
+  \item 过度自信 $c_g-a_g=0.12$，方向是偏高还是偏低？
+        \textbf{要点}：偏高（过度自信方向）。
+\end{enumerate}
+
+\noindent\textbf{推导（5 题）}
+\begin{enumerate}[itemsep=1pt,topsep=3pt,parsep=0pt]
+  \setcounter{enumi}{20}
+  \item 说明幻觉率分母按题目与按句子为何不可比。
+        \textbf{要点}：条目粒度不同，同一批错误计数不同。
+  \item 推导温度调整为何使低 $T$ 压向峰值。
+        \textbf{要点}：$\log p$ 除以小 $T$，比值差距被放大，softmax 趋尖。
+  \item 说明校准曲线为何理想情形贴对角线。
+        \textbf{要点}：各信心组平均置信等于正确率，$c_g=a_g$。
+  \item 解释 RAG 怎样把错误从参数编造转移到检索与阅读环节。
+        \textbf{要点}：证据来自外部片段，失效点转为召回、误读与引用。
+  \item 说明标识为何只解决来源问题、不担保内容正确。
+        \textbf{要点}：标识记录产出方式；事实核验是独立环节。
+\end{enumerate}}
+
+\chapter{术语表}
+\markboth{附录 B\quad 术语表}{附录 B\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{第一部术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+感知幻觉 & perceptual hallucination & 无外部刺激时出现类感知体验 \\
+错觉 & illusion & 有刺激在场却错误组织知觉 \\
+认知误信 & belief misalignment & 采信强度与证据强度不匹配 \\
+生成幻觉 & machine hallucination & 模型输出与可核验证据脱节 \\
+事实性 & factuality & 陈述与世界知识是否相符 \\
+忠实性 & faithfulness & 陈述与给定材料是否相符 \\
+一致性 & consistency & 重复采样与前后表述是否稳定 \\
+条件概率 & conditional probability & 给定上下文下候选的衔接概率 \\
+模式补全 & pattern completion & 按既有搭配规律续接下文 \\
+长尾边界 & long-tail boundary & 低频条目参数约束弱、回答不稳 \\
+时效缺口 & currency gap & 语料截止后变化内容无参数记录 \\
+冲突知识 & conflicting knowledge & 多版本说法并存且未排序 \\
+置信 & confidence & 内部分数或表达上的确定姿态 \\
+过度自信 & overconfidence & 置信高于实际正确率 \\
+置信脱钩 & confidence decoupling & 置信高低与对错不相关 \\
+校准 & calibration & 置信与正确率对齐的程度 \\
+接地 & grounding & 输出锚定到外部可核验来源 \\
+引用幻觉 & citation hallucination & 出处不支持结论或出处被编造 \\
+自动化偏见 & automation bias & 倾向采纳自动化系统的建议 \\
+流畅性错觉 & fluency illusion & 把加工流畅误当真实可信 \\
+\end{longtable}}

@@ -1,0 +1,74 @@
+\chapter{\texorpdfstring{1904--1910：$\sigma$-代数、可测性与描述集合论}{1904--1910：σ-代数、可测性与描述集合论}}
+\markboth{第 7 章\quad σ-代数与描述集合论}{第 7 章\quad σ-代数与描述集合论}
+
+Lebesgue 积分落地后，语言需要再抽象一层：可测集族写成 $\sigma$-代数，
+可测函数写成原像保持可测性的映射。这一时期 Cantor 点集论与新积分
+汇合，生出描述集合论：给 Borel 集分层，追问哪些集合可以用可数运算
+构造出来。
+
+\section{\texorpdfstring{$\sigma$-代数语言的成型}{σ-代数语言的成型}}
+
+1904--1910 年间，可测集族的封闭规则被整理为 $\sigma$-代数公理：全集、
+补、可数并封闭。Frisé、Young 等人的集合论表述与 Lebesgue 的可测集
+概念合流，测度空间 $(\Omega,\mathcal F,\mu)$ 成为标准写法。
+
+\begin{equation}
+\Omega\in\mathcal F,\quad A\in\mathcal F\Rightarrow A^c\in\mathcal F,\quad
+A_n\in\mathcal F\Rightarrow\bigcup_n A_n\in\mathcal F.
+\end{equation}
+
+\section{可测函数与可测映射}
+
+可测函数定义为 Borel 集原像落在 $\mathcal F$ 中的映射；连续函数自动
+可测，可测函数经运算与极限保持可测。函数不再绑定实数轴取值，抽象空间
+之间的可测映射有了统一口径。
+
+\section{描述集合论：Borel 层与解析集}
+
+Lebesgue 1905 年文章区分 Borel 集的构造层次；Hausdorff、Suslin 等人
+随后建立描述集合论：从开集出发经可数交并得到 Borel 分层，Suslin
+发现解析集（Borel 集的连续像）可比 Borel 集更宽。可构造集合的边界
+成为独立课题。
+
+\begin{keypoint}
+\kp{一句话}$\sigma$-代数把集类规则公理化，可测映射把函数概念抽象到一般
+空间；描述集合论追问集合由哪些可数运算构造、边界在哪里。
+\textbf{这套语言为抽象测度与概率空间铺平道路。}
+\end{keypoint}
+
+\section{算例：函数可测性的逐层验证}
+
+$f$ 可测只需对区间原像验证；$f=g$ a.e. 不改变可测性。指示函数
+$\mathbf 1_A$ 可测当且仅当 $A\in\mathcal F$；简单函数可测等价于各
+取值集可测。
+
+\begin{equation}
+\mathbf 1_A\ \text{可测}\ \Longleftrightarrow\ A\in\mathcal F.
+\end{equation}
+
+\section{深入：不可测 Borel 层之外的集合}
+
+Borel 层与解析集之内都有明确构造；层之外仍有集合，其中一部分在 ZFC
+下不可测（第 9 章第一部）。描述集合论区分“可构造层级”与“全体子集”，
+测度只在前一层及完备化上严格建立。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、术语定型。}$\sigma$-代数（$\sigma$-algebra）一词
+在 1920 年代von Neumann 等人的教材中固定；1904--1910 年文本多称
+“可测集族”或“Borel 域”。
+
+\noindent\textbf{二、Suslin 解析集。}Suslin 1917 年指出解析集未必
+Borel；Lebesgue 此前一篇文章中的相关判断由此被修正，描述集合论成为
+独立分支。
+
+\noindent\textbf{三、Hausdorff 教材。}Hausdorff《集合论基础》1914 年
+出版，把点集拓扑与可测集语言连成体系，是这一时期的综合文本。
+
+\section{格局判断}
+
+语言抽象在积分机器之后：先有可测集与可测函数的实际用法，再把规则抽成
+公理。描述集合论则是往回追问——哪些对象真的能被构造，防止测度理论
+建立在含混的“所有子集”上。
+
+\needspace{15\baselineskip}

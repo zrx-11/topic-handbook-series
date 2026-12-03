@@ -1,0 +1,99 @@
+\chapter{1959--1963：Kripke 可能世界语义与模态逻辑}
+\markboth{第 10 章\quad Kripke 语义与模态逻辑}{第 10 章\quad Kripke 语义与模态逻辑}
+
+模态逻辑在 20 世纪前半叶有公理系统而缺清晰语义；Kripke
+在 1959--1963 年以可能世界与可达关系给出模型，公理与框架
+性质由此互相对应。本章看早期困境、框架与满足定义、公理
+对应结论。代价是：框架语义是形式结构，把“世界”读作
+形而上学实在是另一层立场选择。
+
+\section{模态逻辑的早期困境}
+
+20 世纪初 Lewis 提出严格蕴涵，区分必然推出与实质蕴涵；
+Carnap 等尝试状态描述语义。困境在于：多套模态公理系统
+并存（S1--S5 等），哪套对应什么直观缺乏统一解释，有效
+性判定缺少模型依据。模态算子如何在形式语义中取值，
+悬而未决。
+
+\begin{equation}
+\text{公理系统} \;\longleftrightarrow\; ? \;\longleftrightarrow\; \text{直观读法}.
+\end{equation}
+
+缺的一环是明确的满足定义：$\Box\varphi$ 在什么结构上、
+按什么条件为真。
+
+\section{Kripke 框架与满足定义}
+
+\term{Kripke 框架} $\langle W,R\rangle$：$W$ 为世界集，
+$R$ 为可达关系；模型加赋值 $V$。满足条件：
+
+\begin{align}
+M,w\models\Box\varphi &: \text{每个 }R\text{ 可达 }w'\text{ 皆满足 }\varphi,\\
+M,w\models\Diamond\varphi &: \text{存在可达 }w'\text{ 满足 }\varphi.
+\end{align}
+
+命题联结词在单个世界内按经典真值求值；模态算子跨过
+可达关系看其它世界。框架不定赋值，模型在框架上再加 $V$；
+公理在框架类上有效，与在单个模型上成立分开判定。
+
+\section{公理对应框架条件}
+
+Kripke 语义给出后，常用公理与图性质一一对应：
+
+\begin{align}
+\text{T } \Box\varphi\to\varphi &\leftrightarrow R\text{ 自反},\\
+\text{4 } \Box\varphi\to\Box\Box\varphi &\leftrightarrow R\text{ 传递},\\
+\text{B } \varphi\to\Box\Diamond\varphi &\leftrightarrow R\text{ 对称},\\
+\text{5 } \Diamond\varphi\to\Box\Diamond\varphi &\leftrightarrow R\text{ 欧性}.
+\end{align}
+
+对应定理分两侧证：框架满足性质则公理有效；公理有效则
+框架满足性质。模态系统因此可按框架类分类，S4 对应
+自反传递框架，S5 对应自反对称欧性框架。
+
+\begin{keypoint}
+\kp{一句话}Kripke 以世界集与可达关系定义模态满足：$\Box$
+看全部后继，$\Diamond$ 看一个后继；T/4/B/5 公理分别对应
+自反、传递、对称、欧性；框架类与模态系统由此互相对应。
+\end{keypoint}
+
+\section{算例：验证 T 公理对应自反性}
+
+设 $R$ 自反。任取世界 $w$ 与模型，若 $w\models\Box\varphi$，
+则所有后继满足 $\varphi$；$w$ 自身是后继，故 $w\models\varphi$，
+T 有效。反方向：若 $R$ 不自反，有 $w$ 无 $wRw$；赋值使
+$p$ 在 $w$ 假、在 $w$ 的其它后继真，则 $w\models\Box p$
+而 $w\not\models p$，T 失效。两侧合起来给出对应结论。
+
+\section{深入：语义之后的模态扩张}
+
+Kripke 语义之后，模态逻辑向多个方向扩张：时态逻辑取
+时间方向关系，道义逻辑取规范可达，认知逻辑取知识可达；
+动态逻辑把程序动作作为关系标号。模态公式经标准翻译嵌入
+一阶受监护片段，基本模态可判定（第一部第 6 章）。扩张
+系统的框架条件、复杂度与完备性需逐条验证，不能默认
+继承基础系统结论。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、论文年份。}Kripke 1959 年发表模态逻辑
+完备性定理（Journal of Symbolic Logic），1963 年
+《Semantical Considerations on Modal Logic》给出框架语义
+标准表述；当时作者为研究生阶段学者。
+
+\noindent\textbf{二、前驱工作。}Prior 时态逻辑、Hintikka
+认知模型与 Carnap 状态描述均为前驱；Kripke 的整合在于
+可达关系与框架--模型分层。
+
+\noindent\textbf{三、术语口径。}“可能世界”在语义中是形式
+结构元素；Lewis 式模态实在论把世界当作具体对象，属
+形而上学立场，不影响框架定义本身。
+
+\section{格局判断}
+
+公理系统积累到一定数量后，需要统一语义解释来比较强弱；
+关系结构提供了把公理翻译成图性质的工具。模态逻辑由此
+从哲学分支变为可做框架分类与复杂度分析的形式系统；
+其后扩张方向（时态、认知、动态）都复用同一框架范式。
+
+\needspace{15\baselineskip}

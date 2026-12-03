@@ -1,0 +1,84 @@
+\chapter{1990--1999：并行、外存与硬度}
+\markboth{第 7 章\quad 1990--1999：并行、外存与硬度}{第 7 章\quad 1990--1999：并行、外存与硬度}
+
+1990 年代，单机模型之外的两个现实（多处理器、磁盘）进入算法理论；
+同时，近似算法的“硬度”被 PCP 定理钉死。三条线都在这十年成型。
+
+\section{并行：work-span 与扫描}
+
+Blelloch（1990）把前缀和做成两趟扫描：
+
+\begin{equation}
+\text{work}=O(n),\qquad \text{span}=O(\log n),
+\end{equation}
+
+并证明这是 work 最优的。work-span 模型从此成为并行算法的标准口径：
+不看核数，看总工作量与关键路径。
+
+\section{外存与缓存无关}
+
+Frigo 等（1999）提出缓存无关算法：不知道 $M,B$，靠递归分块达到最优 I/O 阶。
+它把“为每台机器调块大小”变成“写一次，处处可用”。代价是常数略差。
+
+\section{PCP：近似也有下界}
+
+PCP 定理（1992）说：每个 NP 证明都可以改写成“读常数个位置就能高概率验证”的形式。
+推论是近似 hardness：
+
+\begin{equation}
+\text{Max-3SAT 连 } \frac78+\epsilon \text{ 都 NP 难}.
+\end{equation}
+
+这条线之后，近似算法的论文必须写“在什么假设下不可改进”。
+没有 hardness 的近似比，只是上界，不是最优性证据。
+
+\section{k-server 与在线几何}
+
+1990 年代在线算法从“列表更新”扩展到“度量空间”：k-server 问题、
+metrical task systems，竞争比从 $O(k)$ 一路压到常数（部分情形）。
+在线与几何的交汇，后来长成了“在线学习”的一支。
+
+\begin{keypoint}
+\kp{1990 年代的方法论}三个领域都在做同一件事：\textbf{把“实际约束”写进模型}。
+并行写进 work-span，外存写进 $M/B$，近似写进 hardness。模型一变，旧下界就失效。
+\end{keypoint}
+
+
+\needspace{15\baselineskip}
+\section{算例：外存 I/O 随规模的变化}
+
+固定 $B=4096$、$M=10^6$：
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{外存归并的 I/O 次数（量级）}
+\label{tab:em-io}
+\begin{tabular}{@{}p{3.0cm}p{3.6cm}p{3.6cm}p{4.0cm}@{}}
+\toprule
+\theadrow
+$n$ & $n/B$ & 趟数 & I/O \\
+\midrule
+$10^6$ & 244 & 0 & 244（全在内存） \\
+$10^8$ & $2.4\times10^4$ & 2 & $4.9\times10^4$ \\
+$10^{10}$ & $2.4\times10^6$ & 4 & $9.8\times10^6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$n=10^{10}$ 时 I/O 约 $10^7$ 次，每次 4KB，共 40GB 搬运；而同规模的内存排序要做
+$10^{11}$ 次比较。\textbf{I/O 次数与比较次数差四个数量级}——这是外存算法必须单独建模的原因。
+
+
+\needspace{15\baselineskip}
+\section{深入：并行排序的两条路}
+
+\begin{itemize}
+  \item \textbf{并行归并}：分半、递归、归并。work $O(n\log n)$，span $O(\log^2 n)$。
+        适合共享内存、递归深度可控。
+  \item \textbf{样本排序}（sample sort）：取 $p$ 个样点分成 $p$ 桶，各处理器排一桶。
+        work $O(n\log n)$，span $O(\log n)$，但桶大小不均时要二次分配。
+\end{itemize}
+
+前者理论干净，后者工程常用（GPU/分布式）。选择取决于“同步成本”与“负载均衡”，
+不是渐进——两条路渐进相同。
+

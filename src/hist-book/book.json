@@ -1,0 +1,20 @@
+{
+  "slug": "hist-book",
+  "title": "历史",
+  "subtitle": "从神意编年，到档案考证、长时段与数字检索",
+  "category": "智能与技术社会",
+  "group": "main",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [
+    "meta-book",
+    "science-book",
+    "tri-book"
+  ],
+  "metrics": {
+    "pages": 72,
+    "bookmarks": 180,
+    "cjk_chars": 37050
+  },
+  "src_hash": "d326a7da41bc0902baae34b7a8ec1be3026b7c031385686bdf0e06983b2d28f3"
+}

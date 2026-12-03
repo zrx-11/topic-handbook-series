@@ -1,0 +1,459 @@
+\appendix
+\setcounter{chapter}{3}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IID\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+\chapter{论文与事件年表}
+\markboth{附录 D\quad 论文与事件年表}{附录 D\quad 论文与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{矩阵大事年表（古代--2026）}\label{tab:chronO}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+约前 1800 & 巴比伦泥板混合分配问题 & 线性方程组的算术雏形 \\
+约前 100 & 《九章算术》方程章 & 直除消去的筹式程序 \\
+1545 & Cardano《大术》出版 & 三次、四次求根公式公开 \\
+1572 & Bombelli 整理复数运算 & 负数开方进入计算 \\
+1750 & Cramer 法则发表 & 行列式写解的闭式公式 \\
+1771 & Vandermonde 行列式研究 & 行列式作为独立组合式 \\
+1805 & Legendre 发表最小二乘 & 超定方程的折衷准则 \\
+1809 & Gauss《天体运动理论》 & 最小二乘与误差分布 \\
+1822 & Gauss 宣读平差方法 & 消去与平差系统化 \\
+1850 & Sylvester 命名 matrix & 阵列获得术语 \\
+1858 & Cayley 矩阵理论回忆录 & 矩阵成为代数对象 \\
+1870 & Jordan 特征根与标准形 & 一般矩阵的谱结构 \\
+1873 & Beltrami 双正交分解 & SVD 的几何前身 \\
+1874 & Jordan 独立得到分解 & 左右正交基分解 \\
+1889 & Sylvester 双线性型化简 & 实矩阵对角拉伸 \\
+1906 & Hilbert 谱理论框架 & 矩阵推广为算子 \\
+1909 & Ritz 变分逼近 & Rayleigh--Ritz 方法成型 \\
+1950 & Lanczos 三对角化 & 稀疏对称迭代路线 \\
+1951 & Householder 反射变换 & 正交化工具定型 \\
+1952 & Hestenes--Stiefel 共轭梯度 & 稀疏迭代法起点 \\
+1961 & Francis 提出 QR 算法 & 特征值迭代计算 \\
+1965 & Golub--Kahan SVD 路线 & SVD 可机器计算 \\
+1979 & BLAS 1 向量级标准 & 调用约定标准化 \\
+1992 & LAPACK 发布 & 稠密线性代数标准库 \\
+2017 & Volta Tensor Core & 矩阵乘成为硬件指令 \\
+2026 & 本手册截点 & 混合精度、稀疏张量与编译融合 \\
+\end{longtable}
+
+\chapter{延伸阅读}
+\markboth{附录 E\quad 延伸阅读}{附录 E\quad 延伸阅读}
+
+\noindent\textbf{一、线性代数教材（必读）}
+\begin{itemize}
+  \item Strang，《Introduction to Linear Algebra》——空间、子空间与几何图像清楚；
+  \item Meyer，《Matrix Analysis and Applied Linear Algebra》——分解与应用并重。
+\end{itemize}
+
+\noindent\textbf{二、矩阵分析（必读）}
+\begin{itemize}
+  \item Horn \& Johnson，《Matrix Analysis》——特征值、范数与不等式的参考书；
+  \item Golub \& Van Loan，《Matrix Computations》——数值算法的标准手册。
+\end{itemize}
+
+\noindent\textbf{三、数值线性代数（必读）}
+\begin{itemize}
+  \item Trefethen \& Bau，《Numerical Linear Algebra》——稳定性与算法选择；
+  \item Demmel，《Applied Numerical Linear Algebra》——稠密与稀疏算法综述。
+\end{itemize}
+
+\noindent\textbf{四、稀疏与迭代（选读）}
+\begin{itemize}
+  \item Saad，《Iterative Methods for Sparse Linear Systems》——Krylov 方法；
+  \item George \& Liu，《Computer Solution of Large Sparse Positive Definite Systems》——填充与排序。
+\end{itemize}
+
+\noindent\textbf{五、低秩、张量与历史（选读）}
+\begin{itemize}
+  \item Halko, Martinsson \& Tropp，随机结构低秩逼近综述（2011）；
+  \item Gantmacher，《The Theory of Matrices》——矩阵理论史与经典结论；
+  \item 各类矩阵史论文，对照本书第二部各章史料注阅读。
+\end{itemize}
+
+\noindent\textbf{六、硬件与性能（选读）}
+\begin{itemize}
+  \item BLAS 与 LAPACK 官方文档：接口约定与例程分类；
+  \item 各代加速器公开架构文档：Tensor Core 数据路径与精度规格。
+\end{itemize}
+
+\noindent\textbf{七、动手项目（选做）}
+\begin{itemize}
+  \item 用 NumPy 对照手写 LU、QR、SVD，观察残差与条件数；
+  \item 构造近共线矩阵，比较正态方程与 QR 最小二乘的误差；
+  \item 实现 CSR 格式并完成一次稀疏矩阵--向量乘；
+  \item 对随机低秩矩阵做截断 SVD，画奇异值谱与残差曲线；
+  \item 对比 FP16/FP32/FP64 下同一内积的舍入差异。
+\end{itemize}
+
+\chapter{从零实现：七个小实验}
+\markboth{附录 F\quad 从零实现：七个小实验}{附录 F\quad 从零实现：七个小实验}
+
+以下代码在装有 NumPy 的 Python 环境可直接跑，用来“看见”正文里的概念。
+
+\noindent\textbf{1. LU 分解与求解对照}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+from scipy.linalg import lu  # 若无 scipy，可用 numpy 手算消元对照
+
+A = np.array([[2., 1.], [4., 3.]])
+b = np.array([4., 7.])
+P, L, U = lu(A)
+y = np.linalg.solve(L, P @ b)
+x = np.linalg.solve(U, y)
+print("L=", L, "U=", U, "x=", x)
+print("residual=", A @ x - b)
+\end{lstlisting}
+
+\noindent\textbf{2. QR 分解对照}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+A = np.array([[1., 2.], [3., 4.], [5., 6.]])
+Q, R = np.linalg.qr(A)
+print("Q^T Q =", np.round(Q.T @ Q, 10))
+print("residual=", np.round(A - Q @ R, 10))
+\end{lstlisting}
+
+\noindent\textbf{3. SVD 与低秩逼近}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+rng = np.random.default_rng(0)
+U, _ = np.linalg.qr(rng.normal(size=(50, 50)))
+V, _ = np.linalg.qr(rng.normal(size=(40, 40)))
+s = np.array([10., 5., 2., 1., 0.1] + [0.01] * 35)
+A = U[:, :40] @ np.diag(s) @ V.T
+u, sva, vt = np.linalg.svd(A, full_matrices=False)
+for k in (1, 2, 3, 5):
+    Ak = u[:, :k] @ np.diag(sva[:k]) @ vt[:k]
+    print(k, "rank approx err=", np.linalg.norm(A - Ak, 2))
+\end{lstlisting}
+
+\noindent\textbf{4. 条件数与病态观察}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+for n in (3, 4, 5):
+    H = np.array([[1. / (i + j + 1) for j in range(n)] for i in range(n)])
+    print(n, "kappa2=", np.linalg.cond(H))
+\end{lstlisting}
+
+\noindent\textbf{5. 投影与残差正交}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+a = np.array([1., 1.])
+b = np.array([1., 2.])
+p = (a @ b) / (a @ a) * a
+r = b - p
+print("projection=", p, "residual=", r, "orth=", a @ r)
+\end{lstlisting}
+
+\noindent\textbf{6. 手写 CSR 稀疏矩阵--向量乘}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+# 三点对角：行 i 的非零为 (i-1, i, i+1)
+n = 10
+rows, cols, vals = [], [], []
+for i in range(n):
+    for j in (i - 1, i, i + 1):
+        if 0 <= j < n:
+            rows.append(i); cols.append(j)
+            vals.append(2.0 if j == i else -1.0)
+rows = np.array(rows); cols = np.array(cols); vals = np.array(vals)
+ptr = np.zeros(n + 1, dtype=int)
+for r in rows:
+    ptr[r + 1] += 1
+ptr = np.cumsum(ptr)
+
+def csr_mv(x):
+    y = np.zeros(n)
+    for i in range(n):
+        y[i] = vals[ptr[i]:ptr[i+1]] @ x[cols[ptr[i]:ptr[i+1]]]
+    return y
+
+x = np.ones(n)
+print("sparse matvec=", csr_mv(x))
+\end{lstlisting}
+
+\noindent\textbf{7. 混合精度内积误差对照}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\small]
+import numpy as np
+n = 1000
+rng = np.random.default_rng(1)
+a = rng.normal(size=n)
+b = rng.normal(size=n)
+dot64 = np.dot(a.astype(np.float64), b.astype(np.float64))
+dot32 = np.dot(a.astype(np.float32), b.astype(np.float32))
+dot16 = np.dot(a.astype(np.float16), b.astype(np.float16))
+print("fp64=", dot64, "fp32=", dot32, "fp16=", dot16)
+print("rel fp32=", abs(dot32 - dot64) / abs(dot64))
+print("rel fp16=", abs(dot16 - dot64) / abs(dot64))
+\end{lstlisting}
+
+\chapter{第二部术语表}
+\markboth{附录 G\quad 第二部术语表}{附录 G\quad 第二部术语表}
+
+\begin{longtable}{@{}p{3.0cm}p{4.2cm}p{8.1cm}@{}}
+\caption{第二部术语中英对照}\label{tab:termO2}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+消去法 & elimination & 逐列消元再回代 \\
+行列式 & determinant & 可解性的标量判据 \\
+Cramer 法则 & Cramer's rule & 行列式写解的闭式公式 \\
+最小二乘 & least squares & 极小化残差平方和 \\
+矩阵代数 & matrix algebra & 矩阵运算规则系统 \\
+特征根 & characteristic root & 变换不变方向上的系数 \\
+双正交分解 & biorthogonal decomposition & 左右两组正交基的分解 \\
+算子 & operator & 空间上的线性作用 \\
+谱定理 & spectral theorem & 自伴算子的对角刻画 \\
+向后误差 & backward error & 解作为邻近问题精确解 \\
+Householder 反射 & Householder reflection & 保长度的正交反射 \\
+Krylov 子空间 & Krylov subspace & $\{b,Ab,A^2b,\dots\}$ \\
+BLAS & basic linear algebra subprograms & 分层线性运算标准 \\
+LAPACK & linear algebra package & 模块化稠密算法库 \\
+低秩逼近 & low-rank approximation & 少数方向近似整张表 \\
+张量 & tensor & 高阶多维数组 \\
+Tensor Core & tensor core & 片上矩阵乘单元 \\
+\end{longtable}
+
+\chapter{五道推导练习}
+\markboth{附录 H\quad 五道推导练习}{附录 H\quad 五道推导练习}
+
+\begin{enumerate}
+  \item 由 $Ax=b$ 与右端扰动 $\delta b$ 推导解扰动满足 $\delta x=A^{-1}\delta b$，
+        并给出相对误差放大不等式。
+        \textbf{提示}：两式相减，取范数并配 $\|b\|\le\|A\|\|x\|$。
+        \textbf{要点}：$\|\delta x\|/\|x\|\le\kappa(A)\|\delta b\|/\|b\|$。
+  \item 推导最小二乘正态方程 $A^TAx=A^Tb$。
+        \textbf{提示}：对 $\|Ax-b\|_2^2$ 关于 $x$ 求梯度并置零。
+        \textbf{要点}：梯度 $2A^T(Ax-b)=0$。
+  \item 证明投影残差与投影方向正交。
+        \textbf{提示}：计算内积 $\langle a,b-p\rangle$。
+        \textbf{要点}：$p=\frac{a^Tb}{a^Ta}a$，残差内积为零。
+  \item 推导 BLAS 3 矩阵乘的运算/数据比为 $O(n)$。
+        \textbf{提示}：运算 $2n^3$，数据 $3n^2$。
+        \textbf{要点}：比值 $2n/3$，块内复用是高性能来源。
+  \item 说明 FP16 内积为何用 FP32 累加，推导单次乘积的相对舍入量级。
+        \textbf{提示}：FP16 尾数 10 位，累加需更宽尾数防中间溢出。
+        \textbf{要点}：输入相对舍入约 $10^{-3}$，累加误差受 FP32 约束。
+\end{enumerate}
+
+\chapter{推导补遗：十五处}
+\markboth{附录 I\quad 推导补遗：十五处}{附录 I\quad 推导补遗：十五处}
+
+每处五段：要证什么、怎么证、数值核对、用在正文哪节、常见错解。
+
+\noindent\textbf{1. 矩阵乘法维度匹配}\\
+\textbf{要证什么}：$A$ 为 $m\times p$、$B$ 为 $p\times n$ 时 $AB$ 为 $m\times n$。\\
+\textbf{怎么证}：复合映射 $\R^n\to\R^p\to\R^m$，求和指标 $k$ 遍历中间维。\\
+\textbf{数值核对}：$3\times5$ 乘 $5\times2$ 得 $3\times2$；$BA$ 维度不匹配。\\
+\textbf{用在正文哪节}：1.3 复合与乘法。\\
+\textbf{常见错解}：以为对应元素相乘即可，忽略中间维衔接。
+
+\noindent\textbf{2. 秩-零度定理}\\
+\textbf{要证什么}：$\operatorname{rank}A+\dim N(A)=n$。\\
+\textbf{怎么证}：行空间基与零空间基拼成 $\R^n$ 的一组基。\\
+\textbf{数值核对}：$6\times9$、秩 4，零空间 5 维。\\
+\textbf{用在正文哪节}：2.4 秩-零度定理。\\
+\textbf{常见错解}：把零空间维数写成 $m-\operatorname{rank}A$。
+
+\noindent\textbf{3. 对称矩阵特征值为实}\\
+\textbf{要证什么}：$A=A^T$ 时所有特征值为实数。\\
+\textbf{怎么证}：对 $Av=\lambda v$ 取共轭转置比较，利用实对称推 $\lambda=\bar\lambda$。\\
+\textbf{数值核对}：$[[2,1],[1,2]]$ 特征值 3、1，均为实数。\\
+\textbf{用在正文哪节}：3.3 对称矩阵正交对角化。\\
+\textbf{常见错解}：把对称结论套到一般实矩阵上。
+
+\noindent\textbf{4. SVD 与 $A^TA$ 的特征值}\\
+\textbf{要证什么}：$A^TA$ 的特征值为 $\sigma_i^2$，特征向量为 $V$ 的列。\\
+\textbf{怎么证}：代入 $A=U\Sigma V^T$，$A^TA=V\Sigma^2V^T$。\\
+\textbf{数值核对}：$A=\operatorname{diag}(3,2)$，$A^TA=\operatorname{diag}(9,4)$。\\
+\textbf{用在正文哪节}：4.5 深入：SVD 与特征分解的关系。\\
+\textbf{常见错解}：直接对 $A$ 求特征值当作奇异值。
+
+\noindent\textbf{5. Eckart--Young 最优低秩逼近}\\
+\textbf{要证什么}：秩不超过 $r$ 的逼近中，截断 SVD 的 2-范数残差最小，等于 $\sigma_{r+1}$。\\
+\textbf{怎么证}：变分刻画 + 奇异值由大到小排序。\\
+\textbf{数值核对}：$\sigma_1=5.46$、$\sigma_2=0.366$，秩 1 残差约 0.366。\\
+\textbf{用在正文哪节}：4.3 低秩逼近 Eckart--Young。\\
+\textbf{常见错解}：以为截断在任意损失函数下都最优。
+
+\noindent\textbf{6. 条件数误差放大}\\
+\textbf{要证什么}：$\|\delta x\|/\|x\|\le\kappa(A)\|\delta b\|/\|b\|$。\\
+\textbf{怎么证}：$\delta x=A^{-1}\delta b$，取范数并配 $\|b\|\le\|A\|\|x\|$。\\
+\textbf{数值核对}：$\kappa=10^4$、$\delta b/b=10^{-8}$，上界 $10^{-4}$。\\
+\textbf{用在正文哪节}：5.1 扰动与误差放大。\\
+\textbf{常见错解}：把残差小当作解误差小。
+
+\noindent\textbf{7. 2-范数条件数等于奇异值比}\\
+\textbf{要证什么}：$\kappa_2(A)=\sigma_{\max}/\sigma_{\min}$。\\
+\textbf{怎么证}：$\|A\|_2=\sigma_{\max}$，$\|A^{-1}\|_2=1/\sigma_{\min}$。\\
+\textbf{数值核对}：$\sigma_{\max}=100$、$\sigma_{\min}=0.01$，$\kappa_2=10^4$。\\
+\textbf{用在正文哪节}：5.2 条件数定义与估计。\\
+\textbf{常见错解}：用行列式大小代替条件数。
+
+\noindent\textbf{8. 投影残差正交}\\
+\textbf{要证什么}：$b-p$ 与投影方向 $a$ 正交。\\
+\textbf{怎么证}：代入 $p=(a^Tb/a^Ta)a$，算内积为零。\\
+\textbf{数值核对}：$b=(1,2)$、$a=(1,1)$，残差 $(-0.5,0.5)$，内积 0。\\
+\textbf{用在正文哪节}：8.3 内积、正交与投影。\\
+\textbf{常见错解}：把投影当成垂直分量丢弃，不检验正交。
+
+\noindent\textbf{9. LU 前代回代顺序}\\
+\textbf{要证什么}：$PA=LU$ 后解 $Ly=Pb$ 再解 $Ux=y$。\\
+\textbf{怎么证}：代入分解式，$LUx=Pb$，令 $y=Ux$。\\
+\textbf{数值核对}：$L=[[1,0],[2,1]]$、$U=[[2,1],[0,1]]$，解 $x=2.5,y=-1$。\\
+\textbf{用在正文哪节}：7.1 LU 分解与高斯消去。\\
+\textbf{常见错解}：先回代后前代，顺序颠倒。
+
+\noindent\textbf{10. Cholesky 存在条件}\\
+\textbf{要证什么}：对称正定矩阵存在 $A=LL^T$。\\
+\textbf{怎么证}：正定主子式为正，逐列开方递推。\\
+\textbf{数值核对}：中途出现负平方数即说明非正定。\\
+\textbf{用在正文哪节}：7.3 Cholesky 与对称正定。\\
+\textbf{常见错解}：对半正定或非对称矩阵强行 Cholesky。
+
+\noindent\textbf{11. 机器精度界}\\
+\textbf{要证什么}：双精度相对舍入不超过 $\varepsilon_{\mathrm{mach}}\approx2.22\times10^{-16}$ 量级。\\
+\textbf{怎么证}：53 位尾数，相邻可表数间隔为 $2^{-52}$。\\
+\textbf{数值核对}：$1+2^{-52}>1$，$1+2^{-53}=1$。\\
+\textbf{用在正文哪节}：9.1 浮点表示与舍入。\\
+\textbf{常见错解}：把机器精度当作总误差上界。
+
+\noindent\textbf{12. 浮点结合律失效}\\
+\textbf{要证什么}：浮点下 $(a+b)+c\neq a+(b+c)$ 可发生。\\
+\textbf{怎么证}：构造大小悬殊加数，使小项在一侧被舍入。\\
+\textbf{数值核对}：$a=10^{16}$、$b=-10^{16}$、$c=1$，两式分别得 1 与 0。\\
+\textbf{用在正文哪节}：9.3 结合律与浮点次序。\\
+\textbf{常见错解}：认为括号位置不影响浮点结果。
+
+\noindent\textbf{13. 范数等价上界}\\
+\textbf{要证什么}：$\|x\|_1\le\sqrt n\,\|x\|_2$。\\
+\textbf{怎么证}：Cauchy--Schwarz 用于向量 $(|x_i|)$ 与全 1 向量。\\
+\textbf{数值核对}：各分量相等时取等；$n=4$ 时长方比为 2。\\
+\textbf{用在正文哪节}：8.5 深入：范数等价与常数。\\
+\textbf{常见错解}：跨范数直接比较误差数值。
+
+\noindent\textbf{14. CG 收缩率}\\
+\textbf{要证什么}：误差按 $2(\sqrt\kappa-1)/(\sqrt\kappa+1)$ 收缩。\\
+\textbf{怎么证}：Chebyshev 多项式在特征值区间上的极值估计。\\
+\textbf{数值核对}：$\kappa=100$ 比值约 0.818；$\kappa=10^4$ 约 0.980。\\
+\textbf{用在正文哪节}：5.5 深入：条件数与迭代法收敛。\\
+\textbf{常见错解}：以为迭代步数只与阶数有关。
+
+\noindent\textbf{15. 正交矩阵条件数为 1}\\
+\textbf{要证什么}：$\kappa_2(Q)=1$。\\
+\textbf{怎么证}：$Q^TQ=I$，$\|Q\|_2=\|Q^{-1}\|_2=1$。\\
+\textbf{数值核对}：旋转矩阵各奇异值均为 1。\\
+\textbf{用在正文哪节}：5.2 条件数定义与估计。\\
+\textbf{常见错解}：把正交与单位矩阵混为一谈。
+
+\chapter{推导补遗 II：十二处}
+\markboth{附录 J\quad 推导补遗 II：十二处}{附录 J\quad 推导补遗 II：十二处}
+
+\noindent\textbf{1. 二元 Cramer 法则}\\
+\textbf{要证什么}：$D=ad-bc\neq0$ 时 $x=(ed-bf)/D$，$y=(af-ec)/D$。\\
+\textbf{怎么证}：消元法解二元方程组，分子按行列式写出。\\
+\textbf{数值核对}：$2x+y=4$、$4x+3y=7$，$D=2$，$x=2.5$、$y=-1$。\\
+\textbf{用在正文哪节}：3.4 算例：$2\times2$ 行列式与法则。\\
+\textbf{常见错解}：分子行列式换错列。
+
+\noindent\textbf{2. 正态方程推导}\\
+\textbf{要证什么}：最小二乘解满足 $A^TAx=A^Tb$。\\
+\textbf{怎么证}：残差平方和对 $x$ 求梯度，置零。\\
+\textbf{数值核对}：三点拟合 $A^TA=[[3,6],[6,14]]$，$A^Tb=[5,11]$。\\
+\textbf{用在正文哪节}：4.2 最小二乘与正态方程。\\
+\textbf{常见错解}：忽略 $A^TA$ 条件数平方。
+
+\noindent\textbf{3. 最小二乘的投影几何}\\
+\textbf{要证什么}：最小二乘解是 $b$ 在列空间上的投影。\\
+\textbf{怎么证}：残差与列空间正交，即 $A^T(b-Ax)=0$。\\
+\textbf{数值核对}：投影 $p=(1.5,1.5)$，残差 $(-0.5,0.5)$ 与列方向正交。\\
+\textbf{用在正文哪节}：4.2 最小二乘与正态方程。\\
+\textbf{常见错解}：把残差最小当成逐点误差为零。
+
+\noindent\textbf{4. 行列式非零与可逆}\\
+\textbf{要证什么}：方阵可逆当且仅当行列式非零。\\
+\textbf{怎么证}：行列式为列乘积体积；非零说明列满秩。\\
+\textbf{数值核对}：$D=2\neq0$ 可逆；两行成比例时 $D=0$。\\
+\textbf{用在正文哪节}：3.1 行列式概念的形成。\\
+\textbf{常见错解}：用行列式大小判断条件数好坏。
+
+\noindent\textbf{5. 矩阵乘法不可交换}\\
+\textbf{要证什么}：一般 $AB\neq BA$。\\
+\textbf{怎么证}：复合次序不同；举 $2\times2$ 反例。\\
+\textbf{数值核对}：$AB=[[19,22],[43,50]]$，$BA=[[23,34],[31,46]]$。\\
+\textbf{用在正文哪节}：5.2 矩阵乘法与代数规则。\\
+\textbf{常见错解}：由 $AB=AC$ 消去 $A$ 得 $B=C$。
+
+\noindent\textbf{6. 对称矩阵主轴正交}\\
+\textbf{要证什么}：不同特征值的特征向量可取为标准正交。\\
+\textbf{怎么证}：比较 $v_i^TAv_j$ 两种写法，利用对称。\\
+\textbf{数值核对}：$(1,1)/\sqrt2$ 与 $(1,-1)/\sqrt2$ 内积为零。\\
+\textbf{用在正文哪节}：6.4 算例：$2\times2$ 对称矩阵的主轴。\\
+\textbf{常见错解}：认为一般矩阵特征向量也正交。
+
+\noindent\textbf{7. Rayleigh 商极值刻画}\\
+\textbf{要证什么}：$\lambda_1=\max_{x\neq0}x^TAx/x^Tx$。\\
+\textbf{怎么证}：在正交特征基下展开，商为加权平均。\\
+\textbf{数值核对}：$A=[[2,1],[1,2]]$，最大值 3，最小值 1。\\
+\textbf{用在正文哪节}：7.3 变分刻画 Rayleigh--Ritz。\\
+\textbf{常见错解}：把 Rayleigh 商当成特征方程求解。
+
+\noindent\textbf{8. Householder 反射保长度}\\
+\textbf{要证什么}：反射阵 $H=I-2vv^T/(v^Tv)$ 正交，$\|Hx\|=\|x\|$。\\
+\textbf{怎么证}：验证 $H^TH=I$。\\
+\textbf{数值核对}：$a=(2,1)$，$\|a\|=\sqrt5$，反射后长度不变。\\
+\textbf{用在正文哪节}：8.4 算例：Householder 反射一步。\\
+\textbf{常见错解}：把反射当成缩放变换。
+
+\noindent\textbf{9. QR 迭代的谱不变性}\\
+\textbf{要证什么}：$A_1=RQ$ 与 $A$ 相似，特征值不变。\\
+\textbf{怎么证}：$A=QR$，$RQ=Q^{-1}AQ$。\\
+\textbf{数值核对}：迭代中特征值保持 3 与 1，矩阵趋向上三角。\\
+\textbf{用在正文哪节}：8.2 Householder、Lanczos 与 QR 算法。\\
+\textbf{常见错解}：以为 QR 迭代改变特征值。
+
+\noindent\textbf{10. BLAS 3 运算数据比}\\
+\textbf{要证什么}：矩阵乘运算 $O(n^3)$、数据 $O(n^2)$，比值 $O(n)$。\\
+\textbf{怎么证}：$2n^3$ 次乘加，$3n^2$ 个数读写。\\
+\textbf{数值核对}：$n=1000$，运算约 $2\times10^9$，数据约 $3\times10^6$。\\
+\textbf{用在正文哪节}：9.4 算例：矩阵乘的三层循环。\\
+\textbf{常见错解}：把带宽瓶颈当成计算瓶颈。
+
+\noindent\textbf{11. 稀疏乘向量复杂度}\\
+\textbf{要证什么}：稀疏矩阵--向量乘工作量为 $O(\operatorname{nnz})$。\\
+\textbf{怎么证}：每个非零元参与一次乘加。\\
+\textbf{数值核对}：三维网格 $1.25\times10^5$ 节点，非零约 $8.75\times10^5$。\\
+\textbf{用在正文哪节}：10.4 算例：稀疏刚度矩阵的规模账。\\
+\textbf{常见错解}：按 $n^2$ 估计稀疏乘法成本。
+
+\noindent\textbf{12. 混合精度内积误差界}\\
+\textbf{要证什么}：低精度输入舍入按相对量级进入结果，累加受高精度约束。\\
+\textbf{怎么证}：逐乘积相对舍入，累加误差按 FP32 界估计。\\
+\textbf{数值核对}：FP16 相对舍入约 $10^{-3}$，FP32 约 $1.2\times10^{-7}$。\\
+\textbf{用在正文哪节}：12.4 算例：一次混合精度 matmul 的误差账。\\
+\textbf{常见错解}：以为高精度累加能修复低精度输入损失。
