@@ -16,7 +16,7 @@
 | 7 | make vault | 0 | 星云库不存在，沿用已提交索引 2952 条（口径项，见下） |
 | 8 | make consistency | 0 | 抽样 6 册页数/书签/字数全一致（75/78/67/70/75/83 页） |
 | 9 | make deploy-dry | 0 | PDF 校验 72/72；交付物齐 |
-| — | make release --dry-run | 0 | 资产 2 个：`handbook-pdf-94.zip`（73 成员，72,000,000 字节）、`handbook-latex-src-72.zip`（3105 成员）；无合集 PDF |
+| — | make release --dry-run | 0 | 资产 2 个：`handbook-pdf-94.zip`（73 成员，73,952,291 字节）、`handbook-latex-src-72.zip`（3105 成员）；无合集 PDF |
 
 九步退出码全 0，根目录 `index.html` 与 `catalog/` 未被覆盖（仍为上一版 63 册），
 符合「dry-run 全绿后由人确认」的约束。
