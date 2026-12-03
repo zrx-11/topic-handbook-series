@@ -11,9 +11,9 @@
 \chapter{术语表}
 \markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
 
-{\renewcommand{\arraystretch}{1.03}
-\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
-\caption{术语中英对照}\label{tab:termA}\\
+{\renewcommand{\arraystretch}{1.03}\tabcolsep=4pt\tabfont
+\begin{longtable}{@{}p{2.9cm}p{4.5cm}p{8.0cm}@{}}
+\caption{术语中英对照（92 条）}\label{tab:termA}\\
 \toprule
 \theadrow
 \textbf{中文} & \textbf{英文} & \textbf{一句话}\\
@@ -26,9 +26,113 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+热力学系统 & thermodynamic system & 被人为划定出来作为研究对象的那一部分物质。\\
+环境 & surroundings & 系统之外、与系统有相互作用的一切。\\
+孤立系统 & isolated system & 与环境既不交换物质也不交换能量的系统。\\
+封闭系统 & closed system & 与环境不交换物质、但可以交换能量的系统。\\
+开放系统 & open system & 与环境物质与能量都可交换的系统。\\
+平衡态 & state of equilibrium & 无外界影响下宏观性质长时间不变、热学力学物质三方面平衡的状态。\\
+稳态 & steady state & 宏观性质恒定但内部有持续流通过的非平衡状态。\\
+状态变量 & state variable & 可测量、用来刻画系统状态的宏观量，如温度压强体积组成。\\
+状态函数 & state function & 取值只由当前状态决定、与到达路径无关的量。\\
+强度量 & intensive quantity & 不随系统物质总量加倍而改变的量，如温度压强浓度。\\
+广延量 & extensive quantity & 随系统物质总量线性加倍的量，如体积焓熵自由能。\\
+摩尔量 & molar quantity & 广延量除以物质的量得到的强度量，如摩尔体积。\\
+局部平衡假设 & local equilibrium assumption & 体系整体非平衡时，每一小块仍近似处于平衡态的处理前提。\\
+偏摩尔量 & partial molar quantity & 恒温恒压其余组分不变下，某广延量对组分物质的量的偏导数。\\
+化学势 & chemical potential & 偏摩尔吉布斯自由能，$\mu_i=(\partial G/\partial n_i)_{T,p,n_{j\neq i}}$。\\
+活度 & activity & 修正后的有效组成，理想极限下等于实际摩尔分数。\\
+活度系数 & activity coefficient & 活度与实际组成之比，衡量偏离理想混合的程度。\\
+逸度 & fugacity & 气相经过修正的分压，低压极限下趋于实际分压。\\
+标准态 & standard state & 标定化学势与活度所选定的参考状态，溶剂溶质气体各有约定。\\
+反应进度 & extent of reaction & 按计量方程度量的反应进行量，$n_i=n_i^{(0)}+\nu_i\xi$。\\
+反应吉布斯自由能 & reaction Gibbs energy & 恒温恒压下自由能对反应进度的偏导数，其正负决定反应方向。\\
+反应商 & reaction quotient & 产物活度幂之积比反应物活度幂之积的瞬时比值。\\
+平衡常数 & equilibrium constant & 反应商在平衡状态的取值，$K=e^{-\Delta_{\mathrm r}G^\circ/RT}$。\\
+勒夏特列原理 & Le Chatelier's principle & 平衡受改变时向削弱该改变的方向移动的概括性原理。\\
+拉乌尔定律 & Raoult's law & 理想溶液中溶剂蒸气压等于纯溶剂蒸气压乘溶剂摩尔分数。\\
+亨利定律 & Henry's law & 稀溶液中挥发性溶质分压与其摩尔分数成正比的经验关系。\\
+依数性 & colligative property & 只依赖溶质粒子数目、不依赖粒子种类的一组溶液性质。\\
+沸点升高 & boiling point elevation & 稀溶液沸点高于纯溶剂，$\Delta T_b=K_b m$。\\
+凝固点降低 & freezing point depression & 稀溶液凝固点低于纯溶剂，$\Delta T_f=K_f m$。\\
+渗透压 & osmotic pressure & 半透膜两侧化学势不等时阻止溶剂净渗透所需的额外压强。\\
+相律 & phase rule & 平衡体系自由度与相数组分数的关系，$F=C-P+2$。\\
+相图 & phase diagram & 以温度压强等坐标标出各相存在区域的图。\\
+相 & phase & 体系中物理性质与组成均匀一致的部分。\\
+自由度 & degrees of freedom & 可独立改变而不破坏平衡相数的强度变量个数。\\
+分解压 & dissociation pressure & 多相分解反应中平衡气体组分的分压。\\
+氧化 & oxidation & 物质失去电子的过程。\\
+还原 & reduction & 物质得到电子的过程。\\
+半反应 & half-reaction & 氧化或还原单独写成的电极反应式。\\
+原电池 & galvanic cell & 把氧化还原拆到两电极、电子经外电路流动的装置。\\
+电极 & electrode & 发生半反应、与电解质接触的导体。\\
+盐桥 & salt bridge & 连通两电解质、维持电中性并隔开反应的桥接部分。\\
+标准氢电极 & standard hydrogen electrode & 规定标准电极电势为零的参照电极。\\
+标准电极电势 & standard electrode potential & 标准态下电极相对于标准氢电极的电势。\\
+标准电动势 & standard electromotive force & 正负极标准电极电势之差，$E^\circ=E^\circ_+-E^\circ_-$。\\
+法拉第常数 & Faraday constant & 每摩尔电子所带电量，约 $96485\ \mathrm{C\,mol^{-1}}$。\\
+Nernst 方程 & Nernst equation & 非标准态下电动势随活度修正的方程，$E=E^\circ-(RT/zF)\ln Q$。\\
+液接电势 & liquid junction potential & 两种电解质接触界面由离子扩散速率不等造成的电势差。\\
+反应速率 & reaction rate & 按计量系数归一化的组分浓度随时间变化率。\\
+速率方程 & rate law & 速率与浓度之间的经验关系，$v=k c_{\mathrm A}^{\alpha}c_{\mathrm B}^{\beta}$。\\
+速率常数 & rate constant & 速率方程中的比例系数，随温度与催化剂变化。\\
+反应级数 & reaction order & 速率方程中各浓度项的幂次，总包级数为幂次之和。\\
+一级反应 & first-order reaction & 速率正比于单一反应物浓度的反应，指数衰减。\\
+二级反应 & second-order reaction & 对一种反应物二级或对两种各一级的反应。\\
+零级反应 & zero-order reaction & 速率与浓度无关、浓度线性下降的反应。\\
+半衰期 & half-life & 反应物浓度降到初值一半所需的时间。\\
+Arrhenius 方程 & Arrhenius equation & 速率常数随温度变化的指数关系，$k=A e^{-E_a/RT}$。\\
+活化能 & activation energy & 反应越过路径上高能区段所需的最低能垒，由速率温度敏感性反推。\\
+指前因子 & pre-exponential factor & Arrhenius 方程中的 $A$，含碰撞频率与取向贡献。\\
+碰撞理论 & collision theory & 从分子碰撞概率与动能条件解释双分子反应速率的模型。\\
+方位因子 & steric factor & 折减碰撞取向不当的有效碰撞比例的因子。\\
+Boltzmann 因子 & Boltzmann factor & 高能状态所占概率按 $e^{-E/RT}$ 衰减的因子。\\
+过渡态 & transition state & 反应物到产物路径上势能面鞍点附近的构型。\\
+活化络合物 & activated complex & 过渡态处短暂形成、沿反应坐标自发分解的构型。\\
+活化自由能 & activation Gibbs energy & 活化络合物与反应物的自由能之差，$\Delta G^\ddagger$。\\
+活化焓 & activation enthalpy & 过渡态与反应物之间的焓差，活化自由能的组成部分。\\
+活化熵 & activation entropy & 过渡态与反应物之间的熵差，对速率有反向贡献。\\
+波函数 & wave function & 描述分子量子态的函数，模方给出概率密度。\\
+能级 & energy level & 束缚态可取的分立能量值。\\
+分子轨道 & molecular orbital & 由原子轨道组合而成、电子在分子中占据的轨道。\\
+势能面 & potential energy surface & 电子能量随核坐标变化构成的曲面。\\
+鞍点 & saddle point & 势能面上沿反应坐标为极大、垂直方向为极小的点。\\
+Born–Oppenheimer 近似 & Born–Oppenheimer approximation & 先固定核构型解电子运动、再把电子能量作为核势能的核近似。\\
+约化质量 & reduced mass & 双原子体系等效质量，$\mu_r=m_1m_2/(m_1+m_2)$。\\
+力常数 & force constant & 势能抛物线曲率对应的键刚性参数，单位 $\mathrm{N\,m^{-1}}$。\\
+光谱 & spectrum & 分子对不同频率辐射的吸收或发射记录。\\
+选律 & selection rule & 量子态之间允许跃迁的条件，由跃迁矩是否为零决定。\\
+跃迁 & transition & 分子在两个能级之间吸收或放出光子的过程。\\
+波数 & wavenumber & 每厘米所含波的数目，红外谱图常用单位 $\mathrm{cm^{-1}}$。\\
+红外 & infrared & 对应振动能级差的辐射波段。\\
+微波 & microwave & 对应转动能级差的辐射波段。\\
+紫外可见 & ultraviolet-visible & 对应电子能级差的辐射波段。\\
+同位素位移 & isotope shift & 同位素取代改变约化质量引起的谱线位置移动。\\
+非谐性 & anharmonicity & 真实势能曲线偏离谐振子抛物线的性质。\\
+扩散控制 & diffusion control & 反应速率受反应物扩散传质限制的情形。\\
+机理 & mechanism & 反应分步进行的路径与中间步骤。\\
+中间体 & intermediate & 反应过程中生成、又继续反应的有势阱寿命的物种。\\
+催化剂 & catalyst & 改变反应路径与速率、自身不被净消耗的物质。\\
+平衡位置 & equilibrium position & 自由能曲线最低点对应的平衡组成。\\
+标准反应自由能 & standard reaction Gibbs energy & 各组分处于标准态时的反应自由能。\\
+标准化学势 & standard chemical potential & 标准态下组分的化学势。\\
+偏导 & partial derivative & 其余变量固定时函数对单一变量的变化率。\\
+全微分 & total differential & 状态函数微小改变的完整微分形式。\\
+混合自由能 & free energy of mixing & 反应物与产物共存混合带来的自由能贡献。\\
+理想气体 & ideal gas & 分子间无作用、分子本身体积可略的气体模型。\\
+理想溶液 & ideal solution & 各组分均服从拉乌尔定律的溶液模型。\\
+稀溶液 & dilute solution & 溶质含量很低、溶剂端与溶质端分别趋近两条定律的溶液。\\
+摩尔分数 & mole fraction & 某组分物质的量占体系总物质的量的比例。\\
+质量摩尔浓度 & molality & 每千克溶剂中溶质的物质的量。\\
+浓度 & concentration & 单位体积溶液中溶质的物质的量。\\
+蒸气压 & vapor pressure & 液相与气相平衡时液体上方该组分的分压。\\
+饱和蒸气压 & saturation vapor pressure & 纯物质在指定温度下的平衡蒸气压。\\
+溶剂 & solvent & 溶液中含量较多、溶解其他组分的组分。\\
+溶质 & solute & 被溶剂溶解的组分。\\
+电解质 & electrolyte & 溶于溶剂后解离出离子、可导电的物质。\\
+离子 & ion & 带电荷的原子或原子团。\\
+反应焓变 & reaction enthalpy change & 反应初末态之间的焓差，描述热效应。\\
+扩散 & diffusion & 物质由高浓度区向低浓度区的自发传输。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +153,28 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+化学势（液相） & $\mu_i=\mu_i^\circ+RT\ln a_i$。\\
+化学势（气相逸度） & $\mu_i=\mu_i^\circ+RT\ln(f_i/p^\circ)$。\\
+反应等温式 & $\Delta_{\mathrm r}G=\Delta_{\mathrm r}G^\circ+RT\ln Q$。\\
+平衡常数 & $K=e^{-\Delta_{\mathrm r}G^\circ/RT}$。\\
+相律 & $F=C-P+2$。\\
+拉乌尔定律 & $p_{\mathrm A}=x_{\mathrm A}p_{\mathrm A}^*$。\\
+亨利定律 & $p_{\mathrm B}=k_x x_{\mathrm B}$。\\
+沸点升高 & $\Delta T_b=K_b m$。\\
+凝固点降低 & $\Delta T_f=K_f m$。\\
+渗透压 & $\Pi=cRT$。\\
+标准自由能与电动势 & $\Delta_{\mathrm r}G^\circ=-zFE^\circ$。\\
+Nernst 方程 & $E=E^\circ-\dfrac{RT}{zF}\ln Q$。\\
+Nernst 方程（298 K 常用对数） & $E=E^\circ-\dfrac{0.05916}{z}\lg Q$。\\
+一级反应积分式 & $c_{\mathrm A}=c_{\mathrm A,0}e^{-kt}$。\\
+一级半衰期 & $t_{1/2}=\ln 2/k$。\\
+二级反应积分式 & $1/c_{\mathrm A}-1/c_{\mathrm A,0}=kt$。\\
+Arrhenius 方程 & $k=A e^{-E_a/RT}$。\\
+两温度求活化能 & $\ln(k_2/k_1)=\dfrac{E_a}{R}\left(\dfrac{1}{T_1}-\dfrac{1}{T_2}\right)$。\\
+Eyring 方程 & $k=\dfrac{k_BT}{h}e^{-\Delta G^\ddagger/RT}$。\\
+活化自由能反解 & $\Delta G^\ddagger=-RT\ln\dfrac{kh}{k_BT}$。\\
+振动频率 & $\nu=\dfrac{1}{2\pi}\sqrt{k/\mu_r}$。\\
+约化质量 & $\mu_r=m_1m_2/(m_1+m_2)$。\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +182,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表（1850–1935）}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,8 +195,29 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1850 & Wilhelmy 研究蔗糖水解的速率随时间变化 & 早期定量测量化学反应速率的工作。\\
+1863 & Guldberg 与 Waage 提出质量作用定律 & 反应速率与反应物质量（浓度）相关的经验表述。\\
+1876 & Gibbs 发表《论非均相物质的平衡》 & 化学势与相律的理论基础由此建立。\\
+1884 & van't Hoff 出版《化学动力学研究》 & 给出平衡常数与温度关系及化学亲和势表述。\\
+1884 & Le Chatelier 提出平衡移动原理 & 概括温度压强浓度改变对平衡位置的影响。\\
+1886 & van't Hoff 建立稀溶液渗透压与气体定律的类比 & 溶液依数性获得热力学对应。\\
+1887 & Arrhenius 提出电解质电离学说 & 解释电解质溶液电导与依数性偏大现象。\\
+1888 & Ostwald 提出弱电解质稀释律 & 解离度随稀释变化的经验关系。\\
+1889 & Arrhenius 给出反应速率的温度指数方程 & 活化能概念进入动力学定量描述。\\
+1889 & Nernst 提出电极电势方程 & 电化学平衡与浓度关系得以定量。\\
+1891 & Nernst 提出分配定律 & 溶质在两相间分配的平衡关系。\\
+1897 & Ostwald 界定催化作用与催化剂 & 催化不改变平衡、只改变速率的分工明确。\\
+1901 & Gibbs 相律在化学教学与实验中定型 & 多相体系变量计数成为标准工具。\\
+1906 & Nernst 提出热定理 & 低温下反应自由能与焓趋近，第三定律雏形。\\
+1913 & Bohr 提出原子电子能级模型 & 分立能级与光谱频率对应获得早期解释。\\
+1916 & Langmuir 提出单分子层吸附等温式 & 表面覆盖度与压强关系定量化。\\
+1926 & Schrödinger 建立波动方程 & 量子化学有了求解分子态的基本方程。\\
+1927 & Born 与 Oppenheimer 提出核近似 & 电子运动与核运动得以分离处理。\\
+1927 & Heitler 与 London 用量子力学处理氢分子 & 化学键获得最早的量子解释。\\
+1928 & Debye 与 Hückel 提出电解质活度系数极限定律 & 离子间静电作用对活度的影响定量化。\\
+1931 & 势能面概念在反应速率研究中成形 & 反应路径与鞍点成为理论图像。\\
+1935 & Eyring 发表过渡态理论 & 速率常数与活化自由能建立统计力学联系。\\
+1920s & 红外光谱广泛用于分子结构判定 & 振动频率与力常数、键型对应逐步定型。\\
 \end{longtable}
 
 % @appendix D
@@ -81,24 +226,24 @@
 
 % 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 「宏观性质不变的体系就是平衡态」：稳态也有恒定性质，但内部有持续流通过，平衡态还要求无外界维持与净传输。
+  \item 「功和热是状态函数」：功热只在过程中出现，同一段初末态不同路径的功热可以不同，状态量只有能量改变。
+  \item 「知道温度压强就知道多组分体系状态」：组成不同的两瓶溶液可同温同压，化学势与反应方向仍不同。
+  \item 「化学势是物质储存的化学能」：化学势是自由能对物质的量的偏导数，是边际增量，不是固定内能储量。
+  \item 「活度就是浓度换名」：活度隔了活度系数，$a_i=\gamma_i x_i$，真实溶液中两者可差出可观比例。
+  \item 「溶质总从浓度高的相流向浓度低的相」：方向由化学势差决定，浓度梯度与化学势梯度并不同向。
+  \item 「反应停止时反应物耗尽」：平衡是正逆速率相等的动态状态，混合物中反应物与产物共存。
+  \item 「平衡常数由初始浓度决定」：$K$ 由标准自由能经指数映射得到，只随温度与标准态改变。
+  \item 「催化剂提高平衡转化率」：催化剂同等加速正逆反应，只缩短到达平衡的时间，不移动平衡位置。
+  \item 「依数性取决于溶质种类」：依数性比较粒子数目，同浓度不同非电解质给出相近的凝固点降低。
+  \item 「亨利常数就是纯溶质蒸气压」：$k_x$ 是无限稀释附近的比例常数，一般不等于纯溶质饱和蒸气压。
+  \item 「相律告诉我们平衡长什么样」：相律只计数自由度，具体相界与相比例要由相图或化学势计算给出。
+  \item 「电极电势可以单独测出来」：单电极构不成回路，测得的永远是两极电势之差，表内数值是相对基准。
+  \item 「电动势越大反应放热越多」：电动势对应自由能，放热量由焓变描述，二者经熵变相联系。
+  \item 「Nernst 方程代入浓度就行」：方程中是活度，浓溶液与电解质溶液必须做活度修正。
+  \item 「反应级数从计量式就能写出来」：级数由实验拟合得到，与计量系数没有一一对应关系。
+  \item 「半衰期都与初始浓度无关」：只有一级反应如此，二级、零级半衰期都随初浓度变化。
+  \item 「速率快说明平衡偏向产物」：快慢看速率常数，远近看平衡常数，两套量不能互相推断。
+  \item 「活化能就是反应放热」：活化能垒在路径上方，反应焓变在初末态之间，前者控速后者描述热效应。
+  \item 「键越强振动频率越低」：频率正比于力常数平方根，键越刚性频率越高，质量增大才使频率降低。
 \end{enumerate}

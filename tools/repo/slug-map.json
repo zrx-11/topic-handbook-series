@@ -691,5 +691,47 @@
     "slug": "mechanics-book",
     "file": "mechanics-book.pdf",
     "group": "new"
+  },
+  {
+    "order": "94",
+    "name": "热力学与统计物理",
+    "slug": "thermo-book",
+    "file": "thermo-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "95",
+    "name": "电动力学",
+    "slug": "electro-book",
+    "file": "electro-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "96",
+    "name": "光学",
+    "slug": "optics-book",
+    "file": "optics-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "97",
+    "name": "有机化学",
+    "slug": "orgchem-book",
+    "file": "orgchem-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "98",
+    "name": "物理化学",
+    "slug": "physchem-book",
+    "file": "physchem-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "99",
+    "name": "细胞生物学",
+    "slug": "cellbio-book",
+    "file": "cellbio-book.pdf",
+    "group": "new"
   }
 ]

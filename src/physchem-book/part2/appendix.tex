@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,17 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、平衡常数由标准自由能估算。}输入：标准反应自由能 $\Delta_{\mathrm r}G^\circ$ 与温度 $T$。做法：$K=e^{-\Delta_{\mathrm r}G^\circ/RT}$，再由 $Q$ 与 $K$ 比较判方向。边界：标准态须与活度定义配套；气体按分压标定，溶液按相应浓度基准。代价：只给平衡位置，不提供到达平衡的时间。
+
+\noindent\textbf{二、活化能由两温度速率常数估算。}输入：$T_1,T_2$ 与对应 $k_1,k_2$。做法：$\ln(k_2/k_1)=E_a/R(1/T_1-1/T_2)$，多点则作 $\ln k$ 对 $1/T$ 直线取斜率。边界：活化能在该温区近似为常数；机理切换会使直线弯折。代价：表观活化能是多步骤加权结果，不等同单一键能。
+
+\noindent\textbf{三、Nernst 电动势估算。}输入：标准电极电势、转移电子数 $z$ 与反应商 $Q$。做法：$E=E^\circ-(RT/zF)\ln Q$，$298\ \mathrm{K}$ 用 $0.05916/z\lg Q$。边界：电极处于开路可逆状态，输入用活度；有显著电流时另计极化过电位。代价：液接电势不在方程内，作为误差项登记。
+
+\noindent\textbf{四、一级动力学半衰期与浓度预测。}输入：速率常数 $k$ 与初始浓度。做法：$c_{\mathrm A}=c_{\mathrm A,0}e^{-kt}$，$t_{1/2}=\ln2/k$。边界：反应按一级处理且无副反应；级数须由浓度时间数据拟合确认。代价：只描述总包浓度变化，不暴露反应中间体。
+
+\noindent\textbf{五、振动频率与力常数换算。}输入：双原子约化质量 $\mu_r$ 与实测振动波数。做法：$\nu=\tilde\nu c$，再由 $k=\mu_r(2\pi\nu)^2$ 反推力常数。边界：谐振子近似，低振动量子数区段；高振动能级须加非谐修正。代价：频率换算给键强次序，不直接给键能。
+
+\noindent\textbf{六、Langmuir 覆盖度估算。}输入：吸附平衡常数 $K$ 与分压 $p$。做法：$\theta=Kp/(1+Kp)$，双分子反应速率正比于两覆盖度之积。边界：均匀吸附位、单层吸附、忽略吸附质相互作用；竞争吸附须联立平衡。代价：模型不描述表面重构与位点不均一。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +47,18 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+气体常数 & $R=8.314\ \mathrm{J\,mol^{-1}\,K^{-1}}$ & 理想气体与热力学关系通用常数，部一第 1 章。\\
+法拉第常数 & $F\approx 96485\ \mathrm{C\,mol^{-1}}$ & 每摩尔电子所带电量，部一第 5 章。\\
+Boltzmann 常数 & $k_B=1.381\times10^{-23}\ \mathrm{J\,K^{-1}}$ & 统计力学能量温度换算，部二第 10 章。\\
+Planck 常数 & $h=6.626\times10^{-34}\ \mathrm{J\,s}$ & 量子化能量与频率换算，部二第 10 章。\\
+室温热电势 & $RT/F\approx 0.02569\ \mathrm{V}$ & $298\ \mathrm{K}$ 下 Nernst 方程常数，部一第 5 章。\\
+室温对数电势 & $2.303RT/F\approx 0.05916\ \mathrm{V}$ & $298\ \mathrm{K}$ 常用对数形式系数。\\
+水凝固点降低常数 & $K_f=1.86\ \mathrm{K\,kg\,mol^{-1}}$ & 水作溶剂的稀溶液常数，部一第 4 章。\\
+水沸点升高常数 & $K_b=0.512\ \mathrm{K\,kg\,mol^{-1}}$ & 水作溶剂的稀溶液常数，部一第 4 章。\\
+标准压力 & $p^\circ=100\ \mathrm{kPa}$ & 气体标准态标定压强。\\
+室温 & $T=298.15\ \mathrm{K}$ & 常温热力学与电化学估算常用温度。\\
+一级速率常数单位 & $\mathrm{s^{-1}}$ & 由速率方程量纲确定，部一第 6 章。\\
+二级速率常数单位 & $\mathrm{L\,mol^{-1}\,s^{-1}}$ & 双分子二级反应量纲，部一第 6 章。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +79,45 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1850 & Wilhelmy 蔗糖水解速率测量 & 早期定量跟踪反应浓度随时间变化的动力学工作。\\
+1863 & Guldberg–Waage 质量作用定律 & 反应速率与反应物浓度建立经验联系。\\
+1875–1878 & Gibbs 非均相平衡理论 & 化学势与相律奠定热力学平衡基础。\\
+1884 & van't Hoff 化学动力学研究 & 平衡常数温度关系与亲和势表述成形。\\
+1887 & Arrhenius 电离学说 & 电解质部分解离解释电导与依数性偏差。\\
+1888 & Ostwald 稀释律 & 质量作用用于弱电解质解离平衡。\\
+1889 & Arrhenius 速率方程；Nernst 电极方程 & 活化能指数关系与电化学平衡定量。\\
+1897 & Ostwald 催化定义 & 催化剂不改平衡、只改速率的分工明确。\\
+1906 & Nernst 热定理 & 自由能低温行为受限，第三定律雏形出现。\\
+1916 & Langmuir 吸附等温式 & 表面覆盖度与压强关系定量化。\\
+1926–1927 & 量子力学与 Born–Oppenheimer 近似 & 电子核运动分离，分子电子结构可求解。\\
+1935 & Eyring 过渡态理论 & 速率常数与活化自由能建立统计联系。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录恰 19 条（19 章各选一题），verify 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：状态函数只由初末态决定，改变量等于末态减初态；功与热是路径相关量，同一段初末态不同路径取值不同，不能由初末态直接求出。
+  \item 第 2 章选题：$a_i=\gamma_i x_i=0.80\times0.60=0.48$，$\mu_i=\mu_i^\circ+RT\ln a_i$；活度系数小于 1 使化学势低于理想估算。
+  \item 第 3 章选题：$K=e^{-\Delta_{\mathrm r}G^\circ/RT}$，$298\ \mathrm{K}$ 下 $\Delta_{\mathrm r}G^\circ=-20.0\ \mathrm{kJ\,mol^{-1}}$ 对应 $K\approx3.2\times10^3$；$Q<K$ 时反应正向进行。
+  \item 第 4 章选题：$\Delta T_f=K_f m=1.86\times0.500=0.930\ \mathrm{K}$；渗透压 $\Pi=cRT\approx248\ \mathrm{kPa}$，稀溶液近似且溶质不解离。
+  \item 第 5 章选题：$E^\circ=E^\circ_+-E^\circ_-$，$\Delta_{\mathrm r}G^\circ=-zFE^\circ$；Nernst 式 $E=E^\circ-(RT/zF)\ln Q$，输入为活度。
+  \item 第 6 章选题：一级反应 $c_{\mathrm A}=c_{\mathrm A,0}e^{-kt}$，$t_{1/2}=\ln2/k$；$k=1.00\times10^{-3}\ \mathrm{s^{-1}}$ 时半衰期约 $693\ \mathrm{s}$，$1000\ \mathrm{s}$ 后剩余约 $0.368$。
+  \item 第 7 章选题：$k=Ae^{-E_a/RT}$，由 $\ln k$ 对 $1/T$ 直线斜率 $-E_a/R$ 求活化能；活化能是能垒高度，不等于反应焓变或键能。
+  \item 第 8 章选题：$\nu=(1/2\pi)\sqrt{k/\mu_r}$，由振动波数换算频率后反推力常数；Born–Oppenheimer 近似按电子与核质量比分离两类运动。
+  \item 第 9 章选题：van't Hoff 方程 $\mathrm d\ln K/\mathrm dT=\Delta_{\mathrm r}H^\circ/(RT^2)$，放热反应升温 $K$ 减小；渗透压类比气体定律只在稀溶液极限成立。
+  \item 第 10 章选题：稀释律 $K_a=c\alpha^2/(1-\alpha)$，$c=0.100\ \mathrm{mol\,L^{-1}}$、$\alpha=0.10$ 给出 $K_a\approx1.11\times10^{-3}$；稀释促进解离，但离子绝对浓度仍下降。
+  \item 第 11 章选题：两点式 $\ln(k_2/k_1)=E_a/R(1/T_1-1/T_2)$；$E_a=60.0\ \mathrm{kJ\,mol^{-1}}$ 由 $298$ 与 $308\ \mathrm{K}$ 速率比反推，多点作图可查直线偏离。
+  \item 第 12 章选题：浓度电池 $E=(RT/zF)\ln(a_{\text{高}}/a_{\text{低}})$，$z=1$、活度比 10 时 $E\approx0.0592\ \mathrm{V}$；方向使浓差趋于均匀。
+  \item 第 13 章选题：催化剂同等加速正逆反应，不改 $K$ 与平衡位置；催化主要通过降低表观活化能提供另一条路径，选择性属动力学问题。
+  \item 第 14 章选题：相律 $F=C-P+2$；单组分三相点 $F=0$，二组分两相区 $F=2$；杠杆规则给两相比例，相律只计自由度。
+  \item 第 15 章选题：$\Delta_{\mathrm r}G^\circ=\Delta_{\mathrm r}H^\circ-T\Delta_{\mathrm r}S^\circ$，$298\ \mathrm{K}$ 下由焓变熵变合成自由能，再映射平衡常数；第三定律规定完美晶体零度熵为零。
+  \item 第 16 章选题：分子哈密顿含电子核动能与各类静电作用；Born–Oppenheimer 近似先固定核解电子态，Heitler–London 计算说明共价键来自波函数叠加与配对。
+  \item 第 17 章选题：振动波数经 $\nu=\tilde\nu c$ 换算频率，再由 $k=\mu_r(2\pi\nu)^2$ 求力常数；转动谱线间隔给转动惯量，再解核间距。
+  \item 第 18 章选题：Eyring 方程 $k=(k_BT/h)e^{-\Delta G^\ddagger/RT}$，反解 $\Delta G^\ddagger=-RT\ln(kh/k_BT)$；活化自由能控速，反应自由能控平衡。
+  \item 第 19 章选题：Langmuir 式 $\theta=Kp/(1+Kp)$，$K=0.10\ \mathrm{kPa^{-1}}$、$p=10\ \mathrm{kPa}$ 时 $\theta=0.50$；双分子表面反应速率正比于两覆盖度之积。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +126,28 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item J. H. van't Hoff, \emph{Études de dynamique chimique}. Amsterdam, 1884.
+  \item S. Arrhenius, Über die Reaktionsgeschwindigkeit bei der Hydrolyse von Essigester. \emph{Zeitschrift für physikalische Chemie}, 1889.
+  \item W. Nernst, Die elektromotorische Wirksamkeit der Ionen. \emph{Zeitschrift für physikalische Chemie}, 1889.
+  \item J. W. Gibbs, On the Equilibrium of Heterogeneous Substances. \emph{Transactions of the Connecticut Academy of Arts and Sciences}, 1875–1878.
+  \item M. Born, J. R. Oppenheimer, Zur Quantentheorie der Molekeln. \emph{Annalen der Physik}, 1927.
+  \item H. Eyring, The Activated Complex in Chemical Reactions. \emph{Journal of Chemical Physics}, 1935.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item K. J. Laidler, \emph{Chemical Kinetics}. 3rd ed., Harper \& Row, 1987.
+  \item J. H. Noggle, \emph{Physical Chemistry}. Harper Collins, 1989.
+  \item 韩德刚、高盘良：《化学动力学基础》，北京大学出版社，2000 年前后版次。
+  \item A. M. North, \emph{The Chemical Kinetics of Reactions}. Oxford University Press, 1964.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item P. Atkins, J. de Paula, \emph{Atkins' Physical Chemistry}. Oxford University Press, 多次再版。
+  \item G. W. Castellan, \emph{Physical Chemistry}. Addison-Wesley, 1983.
+  \item 傅献彩、沈文霞、姚天扬：《物理化学》，高等教育出版社。
+  \item R. A. Alberty, \emph{Physical Chemistry}. Wiley, 1983.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +168,49 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$\mu_i$ & 第 $i$ 组分化学势，偏摩尔自由能；首现部一第 2 章。\\
+$a_i$ & 组分 $i$ 活度，修正后有效组成；首现部一第 2 章。\\
+$\gamma_i$ & 活度系数，活度与实际组成之比；首现部一第 2 章。\\
+$f_i$ & 逸度，气相修正分压；首现部一第 2 章。\\
+$Q$ & 反应商，产物与反应物活度幂之积比；首现部一第 3 章。\\
+$K$ & 平衡常数，反应商的平衡取值；首现部一第 3 章。\\
+$E^\circ$ & 标准电极电势或标准电动势；首现部一第 5 章。\\
+$E$ & 电池电动势或电极电势；首现部一第 5 章。\\
+$z$ & 半反应转移电子数；首现部一第 5 章。\\
+$k$ & 速率常数；首现部一第 6 章。\\
+$E_a$ & 活化能，速率温度敏感性的能垒度量；首现部一第 7 章。\\
+$A$ & Arrhenius 指前因子；首现部一第 7 章。\\
+$\Delta G^\ddagger$ & 活化自由能，过渡态与反应物自由能之差；首现部一第 7 章。\\
+$\nu$ & 分子振动频率；首现部一第 8 章。\\
+$\mu_r$ & 双原子约化质量；首现部一第 8 章。\\
+$\theta$ & 表面覆盖度，已占吸附位比例；首现部二第 11 章。\\
+$k_B$ & Boltzmann 常数；首现部二第 10 章。\\
+$h$ & Planck 常数；首现部二第 10 章。\\
+$R$ & 气体常数；首现部一第 1 章。\\
+$F$ & 法拉第常数；首现部一第 5 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：Nernst 方程从经验电势到热力学闭环}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1880 年代金属浸入盐溶液的电势差已被测量；1889 年 Nernst 把界面电化学势相等写成电势随活度的对数方程；随后浓度电池用于反推活度系数，膜电位沿用同一形式。
+  \item 根因：方程把平衡化学势判据翻译为电学量，使电势与溶液热力学形成互验闭环；早期推导的理想溶液假设与可逆电极条件，后来由活度理论与电极动力学逐条补强。
+  \item 可迁移教训：一个可测量接入既有热力学框架后，其适用边界要单独登记；方程描述平衡界面，不包含液接电势与极化过电位，跨场景套用前先确认条件。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：过渡态理论准平衡假设的适用边界}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1889 年 Arrhenius 给出速率指数温度关系；1931 年势能面概念成形；1935 年 Eyring 提出活化络合物准平衡模型，速率常数写成活化自由能函数。
+  \item 根因：理论把动力学参数接回热力学语言，活化熵与活化焓成为可测量；但准平衡与越过鞍点不返回两条假设，在深中间体、多通道与慢能量重分布反应上不严格成立，需传输系数修正。
+  \item 可迁移教训：理论模型给出参数框架与上限估计，不等于无条件精确值；报告活化参数必须注明级数、温区与机理假设，复杂反应要独立验证中间体通道。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：Langmuir 均匀表面模型与真实非均匀表面}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1916 年 Langmuir 提出单分子层吸附等温式；1920 年代多相工艺积累表面活性经验；1930 年代覆盖度变量进入表面反应速率方程。
+  \item 根因：等温式把表面富集程度变成可测可算的量，使多相反应接入速率方程语言；模型假设位点等价、吸附质无相互作用，真实表面存在台阶缺陷、横向作用与结构重构。
+  \item 可迁移教训：简化模型先建立定量骨架，非理想效应再逐层补入；吸附强弱与活性不是单调关系，过强结合阻碍脱附，表面工况状态须靠原位表征核验。
 \end{itemize}

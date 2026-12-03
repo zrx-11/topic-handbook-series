@@ -4,20 +4,13 @@
   "subtitle": "一部关于膜、骨架与信号转导的手册",
   "category": "科学与方法",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "细胞作为一个会自我维持的系统：膜与运输、细胞骨架与运动、能量与代谢分区、信号转导、周期与凋亡、以及单细胞尺度上的测量。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "细胞生物学",
-  "sub": "膜、骨架与信号转导",
-  "order": 99,
-  "boundary": {
-    "with": [
-      "遗传学",
-      "生物化学"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 101,
+    "bookmarks": 209,
+    "cjk_chars": 63872
+  },
+  "src_hash": "34d4f61cd990a6c7d47b8757bee5fd4282e31641842d40b0b14a6018532c3693"
 }

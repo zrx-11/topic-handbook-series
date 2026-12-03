@@ -4,20 +4,13 @@
   "subtitle": "一部关于化学势、平衡与动力学的手册",
   "category": "科学与方法",
   "group": "new",
-  "chapters": 19,
+  "chapters": 30,
   "parts": 2,
-  "positioning": "用物理的语言处理化学：热力学量与化学势、平衡与电化学、动力学与活化能、量子化学与光谱的对应。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "物理化学",
-  "sub": "化学势、平衡与动力学",
-  "order": 98,
-  "boundary": {
-    "with": [
-      "热力学与统计物理",
-      "有机化学"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 97,
+    "bookmarks": 198,
+    "cjk_chars": 52120
+  },
+  "src_hash": "f24926bcc9ed02d27cb468958fd4a78262f7b5451380c5ad2cd1ede5860890b9"
 }

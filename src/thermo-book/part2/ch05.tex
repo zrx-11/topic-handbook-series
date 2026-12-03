@@ -1,61 +1,110 @@
-% @part2 @ch5  《热力学与统计物理》第 5 章（部二）
-\chapter{TODO 第 5 章标题}
-\markboth{第 5 章\quad TODO 页眉标题}{第 5 章\quad TODO 页眉标题}
+% @part2 @ch5  《热力学与统计物理》部二第 5 章
+\chapter{1867：Maxwell 速度分布}
+\markboth{第 5 章\quad 1867：Maxwell 速度分布}{第 5 章\quad 1867：Maxwell 速度分布}
 
-TODO 引言：2–4 句，交代本章要解的问题与代价。
+宏观气体性质由大量分子的集体行为决定，要把热力学接上分子模型，先要知道分子速度按什么规则分布。1867 年前后，James Clerk Maxwell 发表气体分子运动论论文，给出平衡气体的速度分布律；这是统计方法第一次在物理体系中写出完整概率分布。这一章看分子运动论的前提、分布的独立分量推导，以及分布怎样给出压强、温度等宏观量。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{分子运动论的前提}
 
-\section{TODO 第二节}
-TODO 正文。
+近代分子运动论在 17 世纪已有雏形，19 世纪由 Clausius、Maxwell、Boltzmann 发展为定量理论。基本前提是：气体由大量做无规则热运动的分子组成，分子间碰撞交换动量与能量，平衡时速度分布不随时间改变；分子本身尺度远小于平均间距。
+
+Clausius 在 1857–1858 年提出分子运动解释压强与扩散，并引入平均自由程估计碰撞频率。他的模型仍是确定性的：给定分子位置速度，力学运动可追迹；Maxwell 的推进是追问速度本身的统计分布，而不只算平均速率。这一转向把概率概念正式引入气体理论。
+
+分子运动论同时承诺两套对接：微观碰撞力学对接宏观状态方程，统计分布对接热力学量。前者解释压强来源，后者解释温度与速度宽度的对应。第一部分布章节已使用该结果，本章回溯它在历史上的构造方式。
+
+\section{速度分量的独立分布}
+
+Maxwell 假设平衡气体中速度三个分量 $v_x,v_y,v_z$ 相互独立，各向同性，且分量分布只依赖速度大小。由此可推出分量分布为高斯型，速率分布即第一部的 Maxwell–Boltzmann 分布：
+\[
+f(v)=4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2}v^2\exp\left(-\frac{mv^2}{2k_BT}\right).
+\]
+推导的关键一步是独立性假设：联合分布写成分量分布之积，各向同性要求联合分布只通过 $v^2=v_x^2+v_y^2+v_z^2$ 依赖速度。两条约束联立，唯一解出高斯分量律。
+
+1860 年 Maxwell 已有初步分布推导，1867 年论文通过碰撞不变量的论证补强了分布的稳定性：碰撞使分子速度重新分配，而平衡分布在碰撞下保持不变。Boltzmann 在 1868 年把推导推广到外力场中的气体，得到含势能项的分布密度；这一推广是正则分布的前身。
+
+分布的峰值、最概然速率与方均根速率都由分布直接积分得到，部一算例已给出数值。温度升高，分布向高速端展宽；质量增大，分布向低速端收拢。这些定性图像与实验测得的气体扩散、泻流速率比例一致。
+
+\section{分布给出的宏观量}
+
+由速度分布可计算分子平均动能。$\langle v^2\rangle=3k_BT/m$，平均平动动能 $\langle E_k\rangle=(1/2)m\langle v^2\rangle=(3/2)k_BT$。单原子气体内能即全体分子平均动能之和，$U=(3/2)Nk_BT$，定容热容 $C_V=3Nk_B/2$，与能量均分定理一致。
+
+压强也可从碰撞动量改变导出：单位时间分子撞器壁的动量变化给出 $pV=Nk_BT$，与理想气体状态方程闭合。统计分布因此不再是附加假设，而成为连接微观力学与宏观热力学的中间层：微观模型经分布平均，产出可测宏观量。
+
+分布还留下涨落线索：个别分子速度偏离平均值的程度，由分布宽度刻画；第一部涨落章节的能量与密度涨落，在速度分布层面已有对应。Maxwell 分布本身是平衡态结果，不描述碰撞趋向平衡的时间过程，那是 Boltzmann 输运方程处理的对象。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{Maxwell 分布是统计方法写出的第一条平衡概率律}
+\textbf{运动论前提}：大量分子无规则运动，碰撞交换动量能量，分布平衡不变。
+\textbf{Clausius 先给平均自由程}：分子模型解释压强与扩散。
+\textbf{独立性加各向同性推出高斯分量律}：联合分布可分解且只依赖 $v^2$。
+\textbf{碰撞不变量保证分布稳定}：碰撞重新分配速度，平衡分布不被破坏。
+\textbf{分布积分给宏观量}：平均动能 $(3/2)k_BT$，压强回到状态方程。
+\textbf{分布是微观力学与宏观热力学的中间层}：平衡结果不描述弛豫时间。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：分布宽度与泻流比例}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+口径设定：$T=300\,\mathrm K$，比较氢气与氮气分子的最概然速率。氢气摩尔质量 $2.02\,\mathrm{g\,mol^{-1}}$，氮气 $28.0\,\mathrm{g\,mol^{-1}}$。最概然速率 $v_p=\sqrt{2RT/M}$。氢气
+\[
+v_{p,\mathrm H_2}=\sqrt{\frac{2\times8.314\times300}{2.02\times10^{-3}}}\approx1.57\times10^3\,\mathrm{m\,s^{-1}},
+\]
+氮气
+\[
+v_{p,\mathrm N_2}=\sqrt{\frac{2\times8.314\times300}{28.0\times10^{-3}}}\approx422\,\mathrm{m\,s^{-1}}.
+\]
+速率比 $v_{p,\mathrm H_2}/v_{p,\mathrm N_2}=\sqrt{M_{\mathrm N_2}/M_{\mathrm H_2}}\approx3.72$。泻流（小孔逸出）速率正比于最概然速率，故同温下氢气泻流快于氮气，比例与质量平方根成反比。模型假设：稀薄气体、平衡态、小孔直径小于平均自由程。
+
+平均动能对照：两气体在 $300\,\mathrm K$ 平均平动动能相同，均为 $(3/2)k_BT\approx6.21\times10^{-21}\,\mathrm J$；差别只在速率分布宽度，不在平均动能。这一区分是理解「温度对所有气体相同」的关键。
+
+\section{深入：推导假设与历史争议}
+
+Maxwell 推导的独立性假设在当时并非自明：分子碰撞显然使相关分子速度产生关联，把整体分布写成独立分量乘积是对平衡分布的假设，而非对碰撞细节的描述。Boltzmann 后来从碰撞方程的稳态解重新得到同一分布，部分回应了这一质疑。
+
+分布的实验验证在 19 世纪受限于测量手段，早期靠气体扩散与泻流的间接比例支持；20 世纪分子束技术直接测出速率分布，与定律符合。理论先于直接观测的这段历史，说明统计分布可由对称性与稳定性约束先行推出。
+
+Maxwell 分布限于无相互作用或弱作用平衡气体。稠密气体、液体与固体中分子关联强，单粒子速度分布不再是简单高斯；相互作用配分函数要回到第一部系综配分函数框架。分布律的适用边界由相互作用强度与平均间距划定。
 
 \section{史料注：三处细节}
-\noindent\textbf{一、TODO 年份 / 人名 / 文献。}TODO 注记。
-\noindent\textbf{二、TODO 年份 / 人名 / 文献。}TODO 注记。
-\noindent\textbf{三、TODO 年份 / 人名 / 文献。}TODO 注记。
+
+\noindent\textbf{一、1857 年 Clausius 运动论论文。}Rudolf Clausius，《Über die Art der Bewegung, welche wir Wärme nennen》，刊于《Annalen der Physik》第 100 卷，1857 年，提出分子运动解释热并估算平均自由程。
+
+\noindent\textbf{二、1867 年 Maxwell 气体理论论文。}J. C. Maxwell，《On the dynamical theory of gases》，刊于《Philosophical Transactions of the Royal Society of London》第 157 卷，1867 年，给出速度分布并讨论碰撞与输运。
+
+\noindent\textbf{三、Boltzmann 1868 年推广。}Ludwig Boltzmann，《Studien über das Gleichgewicht der lebendigen Kraft zwischen bewegten materiellen Punkten》，刊于 Wiener Berichte，1868 年，把分布推广到外力场情形，为正则分布铺路。 Clausius 1857 年论文还估算了分子碰撞频率与平均自由程，为后来输运系数计算提供几何基础；Boltzmann 1868 年的推广把速度分布从自由气体延伸到有外力场的体系，势能项由此进入平衡分布。
 
 \section{格局判断}
-TODO 一段判断，标明是判断，不做趋势预言。
+
+19 世纪中叶气体定律已有经验形式，但分子是否真实存在仍有争议。Maxwell 选择从速度分布入手，是因为概率分布可以绕开追迹单个分子的困难，直接给出可与实验对照的平均量。本书判断：这一步把统计从「样本计数方法」提升为物理理论的核心构件；其代价是引入独立性、各向同性等统计假设，这些假设的合理性要由碰撞稳定性与实验符合双向校核。分布给出的平衡图像之外，趋向平衡的动力学仍待 Boltzmann 方程与后续不可逆性理论补足。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「同一温度下轻分子比重分子平均动能大」。}温度对应平均平动动能，同温气体平均动能相同；轻分子只是速率分布更宽、最概然速率更大。把动能与速率混为一谈，会误判气体能量比较。
+
+\noindent\textbf{二、「Maxwell 分布由分子碰撞逐次打磨而成」。}分布是碰撞达到稳态后的平衡结果；推导说明它在碰撞下保持不变，不描述分子怎样一步步走向该分布。趋向平衡的过程是另一类方程的任务。
+
+\noindent\textbf{三、「速度分布就是位置分布」。}Maxwell 律刻画速度分量与速率，位置分布由数密度决定；两者在均匀气体中各自独立。混同会把密度梯度错误写进速度公式。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出 Maxwell 速率分布函数，指出平方项与指数项各自作用。提示：$v^2$ 来自三维相空间，指数项是玻尔兹曼因子。
+  \item 由分布求平均平动动能，说明它与分子质量无关。提示：$\langle E_k\rangle=(3/2)k_BT$。
+  \item 求 $300\,\mathrm K$ 氧气的最概然速率，$M=32.0\,\mathrm{g\,mol^{-1}}$。提示：$v_p=\sqrt{2RT/M}$。
+  \item 说明 Maxwell 推导中独立性与各向同性两条假设。提示：联合分布可分解，且只依赖 $v^2$。
+  \item 压强如何从分子撞器壁的动量改变导出？写出得到的状态方程。提示：$pV=Nk_BT$。
 \end{enumerate}
 
 \section{在本册里的落点}
+
 \begin{center}
 \begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
 \toprule
 \theadrow
 \textbf{本部节} & \textbf{部一节} & \textbf{需要什么}\\
 \midrule
-5.1TODO 本部节标题 & 部一 1.1TODO 节标题 & TODO 承接什么\\
-5.2TODO 本部节标题 & 部一 2.1TODO 节标题 & TODO 承接什么\\
+5.1 分子运动论的前提 & 部一 6.3 Maxwell–Boltzmann 速度分布 & 平衡分布结果需回到运动论前提校核适用条件\\
+5.2 速度分量的独立分布 & 部一 6.1 理想气体状态方程 & 微观模型经分布平均回到宏观状态方程\\
+5.3 分布给出的宏观量 & 部一 7.1 从宏观态到微观态计数 & 平均量是微观态概率平均的第一组样本\\
 \bottomrule
 \end{tabular}
 \end{center}

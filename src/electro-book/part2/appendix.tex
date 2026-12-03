@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,13 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\begin{enumerate}[itemsep=3pt,topsep=4pt,parsep=0pt]
+  \item \textbf{对称性高斯面法。}适用条件：电荷分布具有球、轴或面对称，闭合面上场强大小与方向可判定。输入：源密度分布、对称类型。边界：对称性破坏后只能用积分或数值求解；代价：只能给出场强，不直接给势分布。
+  \item \textbf{叠加积分法。}适用条件：线性介质与弱场，源可拆为点电荷或电流元。输入：源密度函数、场点位置。边界：非线性介质或强场下叠加失效；代价：矢量积分计算量大，常先求标势再取梯度。
+  \item \textbf{推迟势积分法。}适用条件：运动电荷或时变源的辐射问题。输入：源的运动轨迹、推迟时刻条件 $t_r=t-R/c$。边界：经典点模型在近距离自能发散；代价：需区分近场 $1/r^2$ 与远场 $1/r$ 两段。
+  \item \textbf{规范选择法。}适用条件：用势表示求解场方程。输入：源分布与所需方程形态。边界：规范条件不改变场量，只固定势分支；代价：不同规范下势的数值不可直接比较。
+  \item \textbf{量级估算法。}适用条件：判断现象强弱、划分经典与量子尺度。输入：典型频率、距离、场强与常数组合。边界：估算只给数量级，不替代精确解；代价：需写明模型假设与忽略项，避免把假设值当实测值。
+\end{enumerate}
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +43,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+真空介电常数 & $\varepsilon_0=8.854\times10^{-12}\,\mathrm{F/m}$ & SI 单位制真空电响应常数。\\
+真空磁导率 & $\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}$ & SI 单位制真空磁响应常数。\\
+真空光速 & $c=2.998\times10^8\,\mathrm{m/s}$ & $1/\sqrt{\mu_0\varepsilon_0}$，与实测光速一致。\\
+元电荷 & $e=1.602\times10^{-19}\,\mathrm{C}$ & 质子电荷大小，宏观电荷为其整数倍。\\
+电子质量 & $m_e=9.11\times10^{-31}\,\mathrm{kg}$ & 经典电子论与回旋频率计算用值。\\
+静电力常数 & $k=1/(4\pi\varepsilon_0)\approx8.99\times10^9\,\mathrm{N\,m^2/C^2}$ & 库仑定律系数。\\
+射频典型波长 & $\lambda=3.0\,\mathrm{m}$ & 对应 $f=100\,\mathrm{MHz}$，真空 $\lambda=c/f$。\\
+地面阳光强度 & $I=1.36\times10^3\,\mathrm{W/m^2}$ & 太阳常数附近量级，用于辐射压估算。\\
+地磁场水平分量 & $B_E\approx2.0\times10^{-5}\,\mathrm{T}$ & 中纬度近地面典型值，用于磁针偏转对照。\\
+氢原子玻尔半径 & $a_0=5.3\times10^{-11}\,\mathrm{m}$ & 经典与量子尺度分界的参考长度。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +73,42 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1785–1813 & 静场势论 & 库仑平方反比律建立，Poisson 把引力势论移植到静电学。\\
+1820–1827 & 静磁学定量 & Oersted 发现电流磁效应，Ampère、Biot、Savart 给出电流作用定律。\\
+1831–1839 & 感应与通量 & Faraday 发现电磁感应，Gauss 整理通量与源的一般定理。\\
+1861–1873 & 场论统一 & Maxwell 由力线模型到动力学理论，位移电流与电磁波预言提出。\\
+1884–1888 & 场力学与实证 & Poynting 建立场能流定理，Hertz 测得电磁波驻波与速度。\\
+1892–1900 & 电子论分层 & Lorentz 区分微观场与宏观平均，Drude 给出金属导电模型。\\
+1904–1908 & 相对论协变 & Lorentz 变换成形，Einstein 重整时空，Minkowski 给出四维表述。\\
+1898–1903 & 辐射理论 & Lienard、Wiechert 推迟势，Abraham–Lorentz 研究辐射反作用。\\
+1918–1954 & 规范概念 & Weyl 尺度设想，量子相位联络解释，Yang–Mills 推广非阿贝尔规范场。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 19 条（19 章各选一题），verify 按章数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：点电荷场强 $E=q/(4\pi\varepsilon_0r^2)$；库仑力沿连线，场是位置函数，与试探电荷是否放入无关。
+  \item 第 2 章选题：高斯定理 $\oint\vec E\cdot\mathrm{d}\vec A=Q_{\mathrm{内}}/\varepsilon_0$；对称分布可直接解场强，势满足泊松方程。
+  \item 第 3 章选题：长直导线 $B=\mu_0I/(2\pi r)$；洛伦兹力磁项垂直速度不做功，安培力是宏观洛伦兹力。
+  \item 第 4 章选题：位移电流密度 $\vec J_d=\varepsilon_0\partial\vec E/\partial t$；加入后安培方程散度与连续性方程相容。
+  \item 第 5 章选题：真空四方程微分形式；散度方程是约束，独立演化约束为两个旋度方程，力的定律另由洛伦兹力补充。
+  \item 第 6 章选题：波速 $c=1/\sqrt{\mu_0\varepsilon_0}\approx2.998\times10^8\,\mathrm{m/s}$；平面波横波，$E/B=c$，能流 $\vec S=\vec E\times\vec H$。
+  \item 第 7 章选题：$\vec D=\varepsilon_0\vec E+\vec P$、$\vec H=\vec B/\mu_0-\vec M$；界面 $E_t$、$B_n$ 连续，$D_n$、$H_t$ 跃变由自由面源决定。
+  \item 第 8 章选题：规范变换 $\vec A\to\vec A+\nabla\chi$、$\varphi\to\varphi-\partial\chi/\partial t$ 不改变场量；Lorentz 规范下势各自满足波动方程。
+  \item 第 9 章选题：1820 年实验确立电流与磁针偏转的因果联系，横向效应打破连线推拉图像；定量定律由巴黎学派随后给出。
+  \item 第 10 章选题：感应来自磁通变化而非磁本身；感生电场不需导体，Faraday 力线图像埋下场观点种子。
+  \item 第 11 章选题：1820–1855 年静场定律与势论齐备，缺口在变化情形；磁荷是等效模型，现代基本方程为 $\nabla\cdot\vec B=0$。
+  \item 第 12 章选题：位移电流先由方程与守恒律相容性推出；波动方程波速等于光速，光被解释为电磁横波。
+  \item 第 13 章选题：赫兹以反射、干涉、驻波与速度测量确认电磁波；装置确认波行为，场实体地位由后续场动量研究补全。
+  \item 第 14 章选题：电子论分微观真空场与宏观平均两层；洛伦兹力连接场与粒子，色散由束缚电子振荡解释。
+  \item 第 15 章选题：Lorentz 变换下垂直分量混合 $\vec E'_\perp=\gamma(\vec E_\perp+\vec v\times\vec B)$；场不变量 $E^2-c^2B^2$ 与 $\vec E\cdot\vec B$ 保持不变。
+  \item 第 16 章选题：局域相位不变性要求补偿场；协变导数 $D_\mu=\partial_\mu+iqA_\mu/\hbar$，电磁 U(1) 是规范场最简原型。
+  \item 第 17 章选题：推迟时刻 $t_r=t-R/c$；辐射场随 $1/r$ 衰减由加速度决定，Larmor 功率 $P=q^2a^2/(6\pi\varepsilon_0c^3)$。
+  \item 第 18 章选题：坡印廷定理 $\partial u/\partial t+\nabla\cdot\vec S=-\vec J\cdot\vec E$；场动量密度 $\vec g=\vec S/c^2$，吸收压强 $I/c$。
+  \item 第 19 章选题：经典电磁学适用宏观低速弱场；越界问题为量子化、引力耦合、强场非线性与点模型自能发散。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +117,26 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item J. C. Maxwell, \emph{A Dynamical Theory of the Electromagnetic Field}, Philosophical Transactions of the Royal Society of London, 155 (1865).
+  \item M. Faraday, \emph{Experimental Researches in Electricity}, 三卷，1839–1855，感应与力线实验记录。
+  \item H. Hertz, \emph{Untersuchungen über die Ausbreitung der elektrischen Kraft}, Johann Ambrosius Barth, 1892.
+  \item H. A. Lorentz, \emph{Versuch einer Theorie der electrischen und optischen Erscheinungen in bewegten Körpern}, 1895.
+  \item A. Einstein, Zur Elektrodynamik der bewegten Körper, Annalen der Physik, 17 (1905).
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item R. P. Feynman, R. B. Leighton, M. Sands, \emph{The Feynman Lectures on Physics}, Vol. II: Electromagnetism and Matter, Addison-Wesley, 1964.
+  \item L. D. Landau, E. M. Lifshitz, \emph{The Classical Theory of Fields}, Course of Theoretical Physics Vol. 2, 1951 年起各版。
+  \item E. T. Whittaker, \emph{A History of the Theories of Aether and Electricity}, 经典电磁学史的综述著作。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item J. D. Jackson, \emph{Classical Electrodynamics}, 3rd ed., Wiley, 1998.
+  \item D. J. Griffiths, \emph{Introduction to Electrodynamics}, 4th ed., Pearson, 2013.
+  \item 郭硕鸿，《电动力学》，高等教育出版社，国内常用教材。
+  \item 蔡圣善、朱耘，《经典电动力学》，复旦大学出版社。
 \end{itemize}
 
 % @appendix J
@@ -116,7 +144,7 @@
 \markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
 
 \begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
-\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\caption{缩写 / 符号 → 全称与说明}\label{tab:abbrJ}\\
 \toprule
 \theadrow
 \textbf{缩写 / 符号} & \textbf{全称与说明}\\
@@ -129,30 +157,49 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$\vec E$ & 电场强度，单位 V/m，首现部一第 1 章。\\
+$\vec B$ & 磁感应强度，单位 T，首现部一第 3 章。\\
+$\vec D$ & 电位移，归并极化源的辅助场量，首现部一第 7 章。\\
+$\vec H$ & 磁场强度，归并磁化源的辅助场量，首现部一第 7 章。\\
+$\vec P$ & 极化强度，单位体积电偶极矩，首现部一第 7 章。\\
+$\vec M$ & 磁化强度，单位体积磁矩，首现部一第 7 章。\\
+$\vec J$ & 电流密度，单位 $\mathrm{A/m^2}$，首现部一第 1 章。\\
+$\rho$ & 电荷密度，单位 $\mathrm{C/m^3}$，首现部一第 1 章。\\
+$\varepsilon_0$ & 真空介电常数，首现部一第 1 章。\\
+$\mu_0$ & 真空磁导率，首现部一第 3 章。\\
+$c$ & 真空光速，$1/\sqrt{\mu_0\varepsilon_0}$，首现部一第 6 章。\\
+$\varphi$ & 标势，首现部一第 2 章。\\
+$\vec A$ & 矢势，首现部一第 8 章。\\
+$\vec S$ & 坡印廷矢量，能流密度，首现部一第 6 章。\\
+$u$ & 场能密度，首现部一第 6 章。\\
+$\vec g$ & 场动量密度，首现部二第 10 章。\\
+$A^\mu$ & 四势，$(\varphi/c,\vec A)$，首现部二第 7 章。\\
+$F^{\mu\nu}$ & 电磁场张量，由四势旋度给出，首现部二第 7 章。\\
+$\gamma$ & Lorentz 因子，$1/\sqrt{1-v^2/c^2}$，首现部二第 7 章。\\
+U(1) & 一阶局域规范群，电磁相互作用的规范群，首现部二第 8 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：位移电流的理论补强}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1820 年代静磁学安培定律成形；1831 年电磁感应发现；1861–1865 年 Maxwell 在方程相容性检查中加入变化电场项，1865 年论文给出完整框架。
+  \item 根因：原安培定律与电荷守恒在散度层面冲突，板间电容电流无法接续；直接原因是源项只承认传导电流，结构性原因是静场方程未纳入时间导数耦合。
+  \item 可迁移教训：理论构造中守恒律与方程相容性可以和实验归纳并列作为依据；新增项先解决自洽性，其可测推论再由实验确认。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：赫兹电磁波实验确认}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1865 年 Maxwell 预言电磁波；1886 年 Hertz 改进振子与谐振器；1887 年记录紫外放电；1888 年测得驻波、反射与速度，收入 1892 年文集。
+  \item 根因：理论预言缺少高频振荡装置与波判据测量；装置解决发射接收一对，反射干涉驻波给出波动证据，速度对照支撑光电磁说。
+  \item 可迁移教训：确认一个理论对象，需要先把通用判据（反射、干涉、传播速度）落到可测装置上；实验结论与理论解释分层表述，避免把波行为直接读成场实体。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：点电荷自能发散边界}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1898–1903 年 Lienard、Wiechert、Abraham、Lorentz 处理运动电荷势与辐射反作用；经典点模型近场能量积分发散；1948–1950 年代量子电动力学以重整化给出可对照实验的微扰结果。
+  \item 根因：经典框架把源缩为几何点，$1/r^2$ 近场能量积分在半径零处发散；直接原因是点模型假设，结构性原因是经典场论未量子化。
+  \item 可迁移教训：经典公式的适用尺度必须写明；自能与反作用问题在经典框架内不闭合，遇到亚原子尺度应转入相应量子理论，而不是修补经典方程。
 \end{itemize}

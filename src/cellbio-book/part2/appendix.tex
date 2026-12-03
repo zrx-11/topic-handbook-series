@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,15 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、扩散与时间尺度估算。}输入：扩散系数 $D$ 与扩散距离 $L$。做法：按 $t\sim L^{2}/(2D)$ 估计平均扩散时间，按 Fick 定律 $J=-D\,\Delta c/\Delta x$ 估计通量。边界：假设稀溶液、均匀介质、一维扩散；胞内大分子拥挤、结合与定向运输使实际 $D$ 偏离水溶液。代价：估算给时间量级，不代表单次轨迹；短距离扩散快，长距离扩散随距离平方变慢。
+
+\noindent\textbf{二、膜电位与平衡电位估算。}输入：各离子两侧浓度、价态与通透系数。做法：先用 Nernst 方程 $E_{X}=\frac{RT}{zF}\ln\frac{[X]_{\mathrm{out}}}{[X]_{\mathrm{in}}}$ 求单离子平衡电位，再用 GHK 方程按通透系数加权求稳态膜电位。边界：假设稳态、单价离子、膜为均匀被动层；泵的直接电贡献与膜电容瞬时效应未计入。代价：方程给电位偏向与量级，不预测通道开放概率与兴奋时程。
+
+\noindent\textbf{三、渗透压与体积调节估算。}输入：溶质总浓度、解离系数 $i$ 与温度。做法：按 $\Pi=iCRT$ 估计渗透压差，结合等渗、高渗、低渗判断水流方向。边界：假设溶质不可透、稀溶液；大分子占据体积与区室浓度差忽略。代价：$i$ 随解离程度变动，胞内实际渗透活性粒子数需结合溶质种类核算。
+
+\noindent\textbf{四、酶动力学参数判别。}输入：不同底物浓度下的反应速率。做法：按米氏方程拟合 $V_{\max}$ 与 $K_m$；曲线呈 S 形时用 Hill 方程求 Hill 系数判断协同。边界：假设酶量固定、稳态结合、单底物；多底物、别构调节与共价修饰会偏离曲线。代价：体外参数在胞内拥挤与区室条件下可能改变，$n$ 是经验拟合值，不等于结合位点数。
+
+\noindent\textbf{五、单细胞采样偏差估计。}输入：组织稀有类型占比、取样细胞数与捕获效率。做法：按抽样比例估计稀有类型可抽到的数目，结合重复一致性判断类别稳定性。边界：解离损失、类别偏向与扩增偏倚未计入；低检出率下零值可能是未捕获。代价：细胞数不足时稀有类别难以稳定估计，需对照与重复区分技术噪声与生物学差异。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +45,20 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+小分子扩散系数 & $D\approx10^{-9}$–$10^{-10}\,\mathrm{m^{2}/s}$ & 水溶液量级，胞内可低一到两个数量级，部一第 3 章。\\
+脂双层厚度 & 总厚 $4$–$5\,\mathrm{nm}$，疏水核心约 $3\,\mathrm{nm}$ & 典型膜结构量级，部一第 2 章。\\
+静息膜电位 & $-60$ 到 $-80\,\mathrm{mV}$ & 典型动物细胞量级，部一第 4 章。\\
+Nernst 温度系数 & $2.303RT/F\approx61.5\,\mathrm{mV/十倍}$ & $37^\circ\mathrm{C}$，浓度每差一个数量级的电位差。\\
+钾平衡电位 & $E_{\mathrm{K}}\approx-95\,\mathrm{mV}$ & $[\mathrm{K}]_{\mathrm{out}}=4\,\mathrm{mM}$、$[\mathrm{K}]_{\mathrm{in}}=140\,\mathrm{mM}$ 算例。\\
+钠平衡电位 & $E_{\mathrm{Na}}\approx+71\,\mathrm{mV}$ & $[\mathrm{Na}]_{\mathrm{out}}=145\,\mathrm{mM}$、$[\mathrm{Na}]_{\mathrm{in}}=10\,\mathrm{mM}$ 算例。\\
+渗透压 & $0.15\,\mathrm{M\,NaCl}\approx7.7\,\mathrm{atm}$ & $i\approx2$，$310\,\mathrm{K}$，部一第 3 章算例。\\
+骨架纤维直径 & 微丝 $7\,\mathrm{nm}$、微管 $25\,\mathrm{nm}$、中间纤维 $10\,\mathrm{nm}$ & 三类纤维量级对照，部一第 5 章。\\
+驱动蛋白步长与步速 & 步长约 $8\,\mathrm{nm}$，步速约 $1\,\mu\mathrm{m/s}$ & 无负载典型量级，部一第 6 章。\\
+ATP 水解自由能 & $\Delta G\approx-50\,\mathrm{kJ/mol}$ & 标准条件量级，胞内随浓度变动，部一第 7 章。\\
+质子驱动力 & 合计约 $200$–$240\,\mathrm{mV}$ & 膜电位与 pH 差两项合成，部一第 7 章。\\
+葡萄糖 ATP 产出 & 约 $30$–$32\,\mathrm{ATP/葡萄糖}$ & 现代估算区间，早期 $36$–$38$ 为旧口径。\\
+单通道电流与电导 & 电流 $1$–$10\,\mathrm{pA}$，电导 $10$–$100\,\mathrm{pS}$ & 典型通道量级，部二第 5 章。\\
+细胞直径 & 细菌 $1$–$2\,\mu\mathrm{m}$，动物细胞 $10$–$30\,\mu\mathrm{m}$ & 尺度量级对照，部一第 1 章。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +79,43 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1665 & 早期显微观察 & 软木空腔与水体活体进入记录，细胞概念尚未形成。\\
+1838–1839 & 细胞学说确立 & 植物与动物材料相互印证，细胞成为共同结构单位。\\
+1882 & 有丝分裂形态描述 & 固定染色制片使分裂各期可分辨，世代连续落到可见过程。\\
+1913 & 米氏酶动力学 & 饱和速率曲线与 $K_m$ 口径建立，反应速率可定量描述。\\
+1935 & 单位膜模型 & 早期蛋白包被脂层假说，受限于当时膜蛋白分离手段。\\
+1954 & 滑动丝模型 & 肌肉收缩解释为粗细丝相对滑动，肌丝长度不变。\\
+1972 & 流动镶嵌模型 & 脂双层流动基质与蛋白镶嵌框架取代静态包被图像。\\
+1976 & 膜片钳单通道记录 & 高阻封接把记录尺度降到小片膜，单通道开关可分辨。\\
+1983 & 周期蛋白发现 & 周期性积累降解的调节蛋白进入周期驱动机制。\\
+2009 起 & 单细胞转录组测序 & 测量对象从群体平均降到单个细胞，平台通量逐步提高。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：细胞共有成分为质膜、细胞质与核糖体；膜同时承担屏障、界面与运输装置三种角色。
+  \item 第 2 章选题：磷脂亲水头部朝水相、疏水链在内部相对，双亲性驱动双层自组装；饱和链紧密、不饱和链疏松，胆固醇起双向缓冲。
+  \item 第 3 章选题：$J=-D\,\Delta c/\Delta x$，负号表示由高浓度流向低浓度；渗透压 $\Pi=iCRT$，$i$ 为解离系数。
+  \item 第 4 章选题：Nernst 方程 $E_{X}=\frac{RT}{zF}\ln([X]_{\mathrm{out}}/[X]_{\mathrm{in}})$；$z$ 决定正负号，平衡电位只取决于浓度、价态与温度。
+  \item 第 5 章选题：微丝由肌动蛋白聚合、微管由微管蛋白聚成、中间纤维由纤维状蛋白交错装配；微丝微管有极性，马达据此区分行走方向。
+  \item 第 6 章选题：循环为结合–水解–释放，每步对应一次 ATP 水解与一次动力冲程；驱动蛋白多数走向正端，动力蛋白多数走向负端。
+  \item 第 7 章选题：质子驱动力 $\Delta p=\Delta\psi-\frac{2.3RT}{F}\Delta{\rm pH}$；呼吸链传电子泵质子，质子回流经 ATP 合酶驱动合成。
+  \item 第 8 章选题：受体占用 $\theta=[L]/(K_d+[L])$；G 蛋白 GTP 结合后解离作用于效应酶，cAMP 与钙离子为第二信使。
+  \item 第 9 章选题：细胞学说把细胞立为基本单位，植物与动物材料分别印证；Virchow 补上「细胞来自细胞」的世代连续一环。
+  \item 第 10 章选题：Flemming 1882 年描述有丝分裂各期；Boveri 提出染色体个体性与连续性；电镜把分辨尺度推向纳米级。
+  \item 第 11 章选题：肌节由 Z 线、粗肌丝与细肌丝组成；横桥循环结合做功脱离，滑动丝模型中丝长不变、重叠增加。
+  \item 第 12 章选题：单位膜模型为静态蛋白包被脂层；流动镶嵌模型以脂双层为流动基质、蛋白镶嵌成域；Frye–Edidin 融合实验支持侧向流动。
+  \item 第 13 章选题：电压钳记录群体总和电流；膜片钳高阻封接隔离小片膜，单通道电流呈阶梯跳变；记录电平换算电导与开关速率。
+  \item 第 14 章选题：原核呼吸链位于质膜、真核位于线粒体内膜；细菌鞭毛是旋转装置，能量来自质子梯度，与真核骨架马达机制不同。
+  \item 第 15 章选题：配体性质决定受体位置；cAMP 为第二信使，G 蛋白是受体与效应酶间转换元件；激酶级联逐级磷酸化放大信号。
+  \item 第 16 章选题：周期分 G1、S、G2、M 期；检验点核对前序条件放行；周期蛋白结合 CDK 形成活性复合物磷酸化底物。
+  \item 第 17 章选题：凋亡皱缩出芽形成凋亡小体、无明显炎症；线粒体释放细胞色素 c 装配复合体激活 caspase 级联；Bcl-2 家族平衡通透化。
+  \item 第 18 章选题：米氏方程 $v=V_{\max}[S]/(K_m+[S])$；Hill 方程 $\theta=[S]^{n}/(K+[S])^{n}$，$n$ 为 Hill 系数；别构物结合非催化位点。
+  \item 第 19 章选题：群体平均掩盖稀有类型；分离手段含显微操作、稀释、液滴微孔与流式分选；2009 年起单细胞转录组测序起步。
+  \item 第 20 章选题：扩散估算在稀溶液均匀假设下成立；模型各有假设条件，测量各有制备代价；跨册只引结论不复述推导。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +124,27 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Hooke R., \emph{Micrographia}, 1665，软木细胞观察图版与 cell 命名。
+  \item Flemming W., \emph{Zellsubstanz, Kern und Zelltheilung}, 1882，有丝分裂各期描述。
+  \item Singer S. J., Nicolson G. L., 「The fluid mosaic model of the structure of cell membranes」, \emph{Journal of Cell Biology}, 1972。
+  \item Neher E., Sakmann B., 「Single-channel currents recorded from membrane of denervated frog muscle fibres」, \emph{Nature}, 1976。
+  \item Michaelis L., Menten M. L., 酶促反应动力学研究, \emph{Biochemisches Archiv}, 1913。
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item 细胞膜结构与脂域研究综述：流动镶嵌模型后续修正、脂筏争议与蛋白分布证据。
+  \item 细胞周期调控综述：检验点、周期蛋白–CDK 复合物与纺锤体核对机制。
+  \item 细胞凋亡通路综述：线粒体途径、caspase 级联与 Bcl-2 家族调控平衡。
+  \item 单细胞转录组方法综述：分离策略、扩增偏倚与批次效应处理。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Alberts B. 等，\emph{Molecular Biology of the Cell}，Garland Science，细胞生物学通用教材。
+  \item Lodish H. 等，\emph{Molecular Cell Biology}，W. H. Freeman，分子细胞生物学教材。
+  \item 翟中和、王喜忠、丁明孝主编，《细胞生物学》，高等教育出版社，中文教材。
+  \item Nelson D. L., Cox M. M., \emph{Lehninger Principles of Biochemistry}，W. H. Freeman，生化与代谢分区参考。
 \end{itemize}
 
 % @appendix J
@@ -129,30 +165,45 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+ATP & 腺苷三磷酸，能量货币，首现部一第 7 章。\\
+ADP & 腺苷二磷酸，ATP 水解产物，部一第 7 章。\\
+GTP & 鸟苷三磷酸，G 蛋白结合核苷酸，部一第 8 章。\\
+GDP & 鸟苷二磷酸，G 蛋白静息态结合物，部一第 8 章。\\
+cAMP & 环腺苷酸，第二信使，部一第 8 章。\\
+GPCR & G 蛋白偶联受体，部一第 8 章。\\
+CDK & 依赖周期蛋白的激酶，部二第 8 章。\\
+MAPK & 丝裂原活化蛋白激酶，激酶级联成员，部二第 7 章。\\
+DNA & 脱氧核糖核酸，遗传物质，部一第 1 章。\\
+RNA & 核糖核酸，含信使 RNA 等，部二第 11 章。\\
+PMF & 质子驱动力（proton motive force），部一第 7 章。\\
+MWC & Monod–Wyman–Changeux 别构对称模型，部二第 10 章。\\
+Bcl-2 & 调控线粒体通透化的蛋白家族，部二第 9 章。\\
+Apaf-1 & 凋亡蛋白酶激活因子 1，凋亡复合体组分，部二第 9 章。\\
+$K_m$ & 米氏常数，半速底物浓度，部二第 10 章。\\
+$V_{\max}$ & 酶饱和时最大反应速率，部二第 10 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：流动镶嵌模型取代单位膜模型}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1935 年 Danielli–Davson 提出蛋白包被脂层的单位膜模型；1960 年代膜蛋白疏水区域、去垢剂溶解与融合实验积累反证；1972 年 Singer–Nicolson 提出流动镶嵌模型；1970 年 Frye–Edidin 融合实验提供侧向流动直接证据。
+  \item 根因：早期受膜蛋白分离手段限制，把电镜层状影像直接对应为两侧蛋白夹层；新证据来自蛋白两亲性、溶解行为与标记混合观察三类相互独立的线索。
+  \item 可迁移教训：结构模型应随可分离的分子证据更新；当多种独立测量指向同一反证时，静态框架需要让位给能容纳流动性与镶嵌分布的新模型。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：膜片钳实现单通道电流记录}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1949–1952 年 Hodgkin–Huxley 电压钳记录群体总和电流；1976 年 Neher–Sakmann 报告首次单通道记录；1980 年代高阻封接改进后记录稳定性提高，膜片钳成为常规手段。
+  \item 根因：群体记录把单通道开关平均在曲线里；技术突破的关键是用 GΩ 封接把小片膜与周围电学隔离，压低漏电流，使皮安量级单通道电流可分辨。
+  \item 可迁移教训：要看见被平均掩盖的个体行为，先在测量尺度上把对象隔离出来；技术进步常来自解决隔离与噪声问题，而不只是放大信号。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：周期蛋白–CDK 驱动机制的鉴定}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1970 年代 Rao–Johnson 细胞融合实验提示胞质存在促成熟因子；1983 年 Hunt 等在海胆中发现周期性积累降解的周期蛋白；随后 CDK 作为激酶亚基被鉴定，复合物组成与时期特异性逐步拼合。
+  \item 根因：融合实验先证明存在可扩散驱动因子，蛋白观察追踪到降解节奏，生化纯化分离出激酶亚基；三类证据分别提供可分别追问的层次。
+  \item 可迁移教训：复杂调控机制可按证据层逐步拆清——先证明存在驱动因子，再追踪分子节奏，最后分离功能亚基；每一步对应一类可独立纯化或观察的对象。
 \end{itemize}

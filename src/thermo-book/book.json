@@ -4,17 +4,13 @@
   "subtitle": "一部关于熵、系综与相变的手册",
   "category": "科学与方法",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "宏观的熵与微观的计数如何对上：热力学定律、状态函数与相变、系综与配分函数、涨落与不可逆性的代价。",
-  "deps": ["mechanics-book", "physchem-book", "cellbio-book"],
-  "metrics": {},
-  "src_hash": "",
-  "name": "热力学与统计物理",
-  "sub": "熵、系综与相变",
-  "order": 94,
-  "boundary": {
-    "with": ["力学", "物理化学", "细胞生物学"],
-    "note": "《力学》给微观运动方程，本册只取其平衡态与能量守恒的后果；《物理化学》用化学势与反应平衡，本册给化学势的热力学来源；《细胞生物学》用跨膜质子梯度作能量分区，本册给自由能判据。"
-  }
+  "deps": [],
+  "metrics": {
+    "pages": 98,
+    "bookmarks": 209,
+    "cjk_chars": 54363
+  },
+  "src_hash": "6482b64570ad962e27df316c21901031e586dddf65dc6fff25272d9dfb1d095a"
 }

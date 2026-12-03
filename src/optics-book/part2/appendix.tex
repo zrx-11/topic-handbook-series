@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,17 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、光路作图与像态判别。}输入：物的位置、镜面或透镜焦距。做法：取平行光轴、过焦点、过球心三条特征光线求交点，配合 $1/f=1/u+1/v$ 算像距。边界：只在近轴、薄透镜、周围空气条件下使用；大光圈大视场需逐面折射并叠加像差。代价：射线法不给出光强、颜色与偏振信息。
+
+\noindent\textbf{二、折射与全反射估算。}输入：两侧折射率与入射角。做法：Snell 关系 $n_{1}\sin\theta_{1}=n_{2}\sin\theta_{2}$ 解折射角；由 $\theta_{c}=\arcsin(n_{2}/n_{1})$ 判断是否全反射。边界：各向同性光滑界面；晶体与镀膜界面需另作分量计算。代价：角度估算不包含反射透射比。
+
+\noindent\textbf{三、干涉条纹间距与波长反推。}输入：缝距 $d$、屏距 $L$、条纹间距 $\Delta y$。做法：由 $\Delta y=\lambda L/d$ 正向算条纹或反推波长。边界：小角近似成立，缝宽衍射包络不影响间距读数；光源过宽时反衬度下降。代价：间距公式不预言条纹绝对亮度。
+
+\noindent\textbf{四、衍射分辨角估算。}输入：孔径 $D$ 与波长 $\lambda$。做法：圆孔按 $\theta=1.22\lambda/D$ 得瑞利判据，单缝按 $a\sin\theta=\lambda$ 得第一暗纹。边界：理想圆孔、无像差、大气稳定；实际分辨受像差与环境限制。代价：估算只给临界角，不给衍射斑强度分布。
+
+\noindent\textbf{五、偏振链路透射比计算。}输入：各偏振片透振方向夹角。做法：自然光先减半，后续逐级按 Malus 定律 $I=I_{0}\cos^{2}\theta$ 投影。边界：偏振片理想无吸收，忽略界面反射；波片按设计波长与角度使用。代价：未计入部分偏振光的偏振度修正。
+
+\noindent\textbf{六、相干长度与线宽换算。}输入：谱线有效线宽 $\Delta\nu$ 或脉冲宽度 $\Delta t$。做法：$l_{c}=c/\Delta\nu$，并受 $\Delta\nu\,\Delta t\ge 1/(4\pi)$ 约束。边界：线宽按有效半高宽取值，不同定义下相干长度可差一个数量级内因子。代价：相干长度只描述相位关联，不代表光源单色性的全部指标。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +47,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+真空光速 & $c=299\,792\,458\,\mathrm{m/s}$ & 1983 年起作为定义值，长度单位由其导出。\\
+可见光波长 & $400$–$700\,\mathrm{nm}$ & 红端约 $700\,\mathrm{nm}$，紫端约 $400\,\mathrm{nm}$。\\
+空气折射率 & $n\approx 1.00029$ & 标准温度气压下，近似计算可取 $1.00$。\\
+水折射率 & $n\approx 1.33$ & 可见光平均值，随温度与波长略有变化。\\
+冕牌玻璃折射率 & $n\approx 1.515$–$1.525$ & 红到紫递增，具体牌号有别。\\
+方解石双折射 & $n_{o}\approx1.658$，$n_{e}\approx1.486$ & 寻常光与非常光折射率差约 $0.172$。\\
+红宝石激光波长 & $694.3\,\mathrm{nm}$ & Cr$^{3+}$ 亚稳态到基态跃迁，红光波段。\\
+氦氖激光波长 & $633\,\mathrm{nm}$ & 典型连续气体激光，可见光红光。\\
+明视距离 & $25\,\mathrm{cm}$ & 放大镜视角放大率估算的约定距离。\\
+人眼瞳孔 & 直径约 $2$–$8\,\mathrm{mm}$ & 随明暗适应变化，夜间开大。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +77,43 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1665–1704 & 牛顿微粒说 & 依托质点力学解释直线传播与反射，颜色归为折射度差异。\\
+1678–1690 & Huygens 早期波动说 & 次波包络作图解释传播、反射与折射，缺相位叠加与颜色变量。\\
+1801–1803 & Young 干涉波动说 & 双缝条纹与波长测量补上相位叠加，颜色对应波长。\\
+1818 & Fresnel 衍射理论 & 次波带振幅与相位相干相加，衍射成为可计算理论。\\
+1849–1862 & 光速地面测量 & 齿轮法与旋转镜法确立速率量级，水中比较判决微粒推论。\\
+1865–1888 & 光电磁统一 & Maxwell 推出电磁波速，Hertz 实验验证，光归入电磁波。\\
+1808–1850 & 偏振与晶体光学 & Malus 投影规律、Brewster 角与双折射规律系统化。\\
+1900–1926 & 光量子与二象性 & 能量子、光电效应、光子定名，波粒两侧分别进入理论。\\
+1954–1960 & 受激辐射到激光 & 脉泽验证机制，1958 方案定腔与阈值，1960 红宝石器件出光。\\
+1961 以后 & 非线性光学与相干测量 & 倍频等非线性效应出现，激光推动干涉测量与光谱技术。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录条目数等于本册章数 19，verify_book 按章数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：均匀介质中费马原理取时间驻值，直线与任意折线比较，直线积分时间最短；直线是原理的结论而非前提。
+  \item 第 2 章选题：由 Snell 关系 $\sin\theta_{2}=(n_{1}/n_{2})\sin\theta_{1}$ 代入角度取反正弦；临界角 $\theta_{c}=\arcsin(n_{2}/n_{1})$，超临界角全反射。
+  \item 第 3 章选题：代入 $1/f=1/u+1/v$ 求像距，放大率 $|m|=|v|/u$；$u>2f$ 成缩小实像，$f>u$ 成放大虚像。
+  \item 第 4 章选题：放大镜 $M\approx25\,\mathrm{cm}/f$；集光面积正比直径平方，分辨角量级 $\lambda/D$；放大不改善衍射分辨。
+  \item 第 5 章选题：由 $\lambda=\Delta y\,d/L$ 反推波长；亮纹路程差 $m\lambda$，暗纹 $(m+1/2)\lambda$；同源窄缝保证相位差稳定。
+  \item 第 6 章选题：单缝 $a\sin\theta=\lambda$；瑞利判据 $\theta=1.22\lambda/D$；光栅 $d\sin\theta=m\lambda$，分辨本领 $\lambda/\Delta\lambda=mN$。
+  \item 第 7 章选题：Malus 定律 $I/I_{0}=\cos^{2}\theta$；自然光先减半再投影；o、e 光偏振垂直，光轴方向不分开。
+  \item 第 8 章选题：$l_{c}=c/\Delta\nu$；$\Delta\nu\ge 1/(4\pi\Delta t)$；时间相干压线宽，空间相干限光源尺寸，两者独立。
+  \item 第 9 章选题：二次分解证明单色光不再变色，二次复合证明各色可重组白光；微粒说关于光密介质中更快的推论是后来的检验靶点。
+  \item 第 10 章选题：次波在相同时刻半径相同，公切面为新波前；反射折射可由包络作图导出；早期波动说缺干涉与颜色变量。
+  \item 第 11 章选题：双缝装置同源分波前；条纹间距关系反推波长；牛顿环属等厚干涉，膜厚与相位突变决定亮暗。
+  \item 第 12 章选题：Fresnel 叠加新增次波振幅与相位；泊松光斑由 Arago 实验命中；薄膜干涉须计入界面半波损失。
+  \item 第 13 章选题：齿轮法匹配往返时间与半齿距通过时间；旋转镜把短时间转为像移角；水中变慢支持波动推论。
+  \item 第 14 章选题：$c=1/\sqrt{\mu_{0}\varepsilon_{0}}$；电磁波横波身份解释偏振；场方程推导归电动力学一册。
+  \item 第 15 章选题：Brewster 角 $\tan\theta_{B}=n_{2}/n_{1}$；Malus 投影先为经验规律后由横波解释；晶体光学用折射率曲面描述方向依赖。
+  \item 第 16 章选题：$K_{\max}=h\nu-W$，频率决定单光子能量，光强决定光子数目；截止波长 $\lambda_{0}=hc/W$。
+  \item 第 17 章选题：热平衡下低能级粒子更多，吸收占优；阈值条件为增益不小于总损耗；开放腔提供反馈与选模。
+  \item 第 18 章选题：$694.3\,\mathrm{nm}$ 光子能量约 $1.79\,\mathrm{eV}$；三能级系统泵浦要求较高；装置分介质、泵浦、反馈、输出耦合四部分。
+  \item 第 19 章选题：二次谐波波长 $\lambda_{2}=\lambda_{1}/2$；干涉条纹数 $N=2\Delta L/\lambda$；相位匹配决定倍频转换效率。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +122,28 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Isaac Newton, \emph{Opticks: or, A Treatise of the Reflections, Refractions, Inflections and Colours of Light}. London, 1704.
+  \item Christiaan Huygens, \emph{Traité de la Lumière}. Leiden, 1690.
+  \item Thomas Young, Experiments and Calculations Relative to Optics, \emph{Philosophical Transactions of the Royal Society}, 1803.
+  \item Augustin-Jean Fresnel, Mémoire sur la diffraction de la lumière, 法国科学院征文论文集, 1818.
+  \item James Clerk Maxwell, A Dynamical Theory of the Electromagnetic Field, \emph{Philosophical Transactions of the Royal Society} 155, 1865.
+  \item Albert Einstein, Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt, \emph{Annalen der Physik}, 1905.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item M. Born, E. Wolf, \emph{Principles of Optics}. 7th ed., Cambridge University Press, 1999.
+  \item E. Hecht, \emph{Optics}. 5th ed., Pearson, 2017.
+  \item P. W. Milonni, J. H. Eberly, \emph{Lasers}. Wiley, 1988.
+  \item 赵凯华, 《新概念物理教程·光学》, 高等教育出版社, 2004.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item 母国光, 《光学》, 人民教育出版社, 1978.
+  \item F. A. Jenkins, H. E. White, \emph{Fundamentals of Optics}. 4th ed., McGraw-Hill, 1976.
+  \item R. W. Ditchburn, \emph{Light}. 3rd ed., Dover, 1990.
+  \item O. Svelto, \emph{Principles of Lasers}. 5th ed., Springer, 2010.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +164,51 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$n$ & 折射率，真空光速与介质相速之比，首现部一第 2 章。\\
+$\lambda$ & 光波长，首现部一第 1 章。\\
+$\nu$ & 光频率，与波长满足 $c=\lambda\nu$，首现部一第 8 章。\\
+$c$ & 真空中光速，首现部一第 1 章。\\
+$v$ & 介质中相速，首现部一第 2 章。\\
+$f$ & 焦距，首现部一第 3 章。\\
+$u$ & 物距，首现部一第 3 章。\\
+$v$ & 像距，首现部一第 3 章。\\
+$d$ & 双缝缝距或光栅刻线间距，首现部一第 5、6 章。\\
+$L$ & 缝到屏幕距离，首现部一第 5 章。\\
+$D$ & 圆孔或望远镜口径，首现部一第 4、6 章。\\
+$a$ & 单缝缝宽，首现部一第 6 章。\\
+$\theta$ & 光线与法线或光轴的夹角，首现部一第 1 章。\\
+$\Delta y$ & 相邻干涉条纹间距，首现部一第 5 章。\\
+$I_{0}$ & 入射偏振光强，Malus 定律参考强度，首现部一第 7 章。\\
+$m$ & 干涉或衍射级次，首现部一第 5 章。\\
+$N$ & 光栅被照明刻线总数，首现部一第 6 章。\\
+o 光 & 双折射寻常光，遵守普通折射定律，首现部一第 7 章。\\
+e 光 & 双折射非常光，折射方向随取向变化，首现部一第 7 章。\\
+Cr$^{3+}$ & 红宝石中的激活铬离子，首现部二第 10 章。\\
+$\mathrm{eV}$ & 电子伏特，光子能量单位，首现部二第 8 章。\\
+GHz & 吉赫兹，频率单位，$10^{9}\,\mathrm{Hz}$，首现部一第 8 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：泊松光斑——反例转为波动证据}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1818 年 Fresnel 向法国科学院提交衍射征文论文；评委 Poisson 由波动叠加推出圆盘阴影中心应出现亮斑，视其为荒谬反例；Arago 随即实验检验，阴影中心果然观察到亮斑；该斑后世称泊松光斑或 Arago 斑。
+  \item 根因：Fresnel 理论把波前分成面元作相干叠加，各次波到轴上点路程差同量级，中心合成保留合振幅；Poisson 的否定依据是几何阴影直觉，而非新的实验事实。实验先于立场表态，使反常预言成为支撑证据。
+  \item 可迁移教训：竞争性理论推出的反常预言值得先做实验检验，不能仅凭直观否定；判决性实验巩固的是一条推理链，不自动代表整个理论体系获胜。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：1850 年水中光速——微粒说的机制判决}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1849 年 Fizeau 用齿轮法在地面测得光速量级；1850 年 Foucault 以旋转镜比较水中与空气中光速，结果显示水中更慢；1862 年 Foucault 改进装置测得约 $2.98\times10^{5}\,\mathrm{km/s}$。微粒说曾预言光在光密介质中更快，实验方向与之相反。
+  \item 根因：微粒说解释折射时借助界面吸引力假设，推出介质中加速的结论；波动图像自然给出相速变慢。两条竞争路线落到同一个可测量比值上，测量结果否定的是微粒折射机制，而非全部光学现象。
+  \item 可迁移教训：理论对立要先翻译成定量预言再交实验裁决；一次判决清掉的是特定机制假设，波动证据链仍由干涉、衍射等其他实验分别支撑。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：1960 年红宝石激光——从理论方案到实际器件}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1954 年氨分子脉泽验证受激辐射放大；1958 年 Schawlow 与 Townes 发表开放腔激光方案，分析模式、衍射损耗与阈值；1960 年 5 月 Maiman 在休斯实验室用红宝石棒、氙灯泵浦与端面镀膜腔演示 $694.3\,\mathrm{nm}$ 输出，Nature 刊出简讯；1961 年 Franken 等观察到二次谐波。
+  \item 根因：方案阶段把光频段激射拆成增益、反馈、损耗三个子问题；器件成功依托已有能级光谱知识、闪光灯泵浦技术与可生长的红宝石晶体。材料质量、端面工艺与泵浦均匀性是工程实现余量的来源，而非公式本身。
+  \item 可迁移教训：工程发明常是已有原理与部件的系统集成；理论方案划定工作条件，材料工艺补齐实现环节，「出光」与「高性能」分属不同阶段，不能用现代指标倒推早期器件。
 \end{itemize}

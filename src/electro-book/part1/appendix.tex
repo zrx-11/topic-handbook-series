@@ -26,9 +26,105 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+电荷 & electric charge & 物质携带的电磁作用源，只有正负两种，记作 $q$。\\
+电荷守恒 & conservation of charge & 孤立系统总电荷不变，电荷只能转移不能创生消灭。\\
+元电荷 & elementary charge & 单个质子所带电荷大小，$e\approx1.602\times10^{-19}\,\mathrm{C}$。\\
+库仑定律 & Coulomb's law & 真空中静止点电荷间作用力的平方反比规律。\\
+电场 & electric field & 电荷在空间建立的状态，由单位试探电荷受力定义。\\
+电场线 & field line & 切线方向沿场方向、疏密反映场强的几何描绘曲线。\\
+电场强度 & electric field strength & 场点单位电荷所受电场力，单位 $\mathrm{V/m}$。\\
+电势 & electric potential & 单位正电荷从参考点移到该点电场做功的负值，单位 V。\\
+电通量 & electric flux & 电场穿过曲面的积分，$\Phi_E=\iint\vec E\cdot\mathrm{d}\vec A$。\\
+高斯定理 & Gauss's law & 闭合面电通量等于内部电荷除以 $\varepsilon_0$，微分形式 $\nabla\cdot\vec E=\rho/\varepsilon_0$。\\
+泊松方程 & Poisson equation & 电势满足的方程 $\nabla^2\varphi=-\rho/\varepsilon_0$。\\
+拉普拉斯方程 & Laplace equation & 无荷区域势方程 $\nabla^2\varphi=0$。\\
+边值问题 & boundary value problem & 给定内源与边界条件求区域内势分布的问题。\\
+电流 & electric current & 电荷定向移动形成的输运，单位 A。\\
+电流密度 & current density & 单位横截面电流，方向沿电荷流动方向，单位 $\mathrm{A/m^2}$。\\
+毕奥–萨伐尔定律 & Biot–Savart law & 恒定电流元产生磁场的方向与大小规律。\\
+磁通量 & magnetic flux & 磁场穿过曲面的积分，单位 Wb。\\
+安培环路定律 & Ampère's law & 磁场沿闭合回路环量等于所围电流乘 $\mu_0$。\\
+洛伦兹力 & Lorentz force & 带电粒子在电磁场中所受合力 $\vec F=q(\vec E+\vec v\times\vec B)$。\\
+安培力 & Ampère force & 电流元在磁场中受力 $\mathrm{d}\vec F=I\,\mathrm{d}\vec l\times\vec B$。\\
+法拉第电磁感应定律 & Faraday's law of induction & 回路感应电动势等于磁通变化率的负值。\\
+感生电场 & induced electric field & 由变化磁场建立的有旋电场，不需要源电荷。\\
+位移电流 & displacement current & 变化的电场等效电流密度 $\vec J_d=\varepsilon_0\partial\vec E/\partial t$。\\
+连续性方程 & continuity equation & 电荷守恒的局域形式 $\partial\rho/\partial t+\nabla\cdot\vec J=0$。\\
+麦克斯韦方程组 & Maxwell's equations & 约束电场磁场散度与旋度的四条基本方程。\\
+电位移 & electric displacement & 归并极化源的辅助场量 $\vec D=\varepsilon_0\vec E+\vec P$。\\
+磁场强度 & magnetic field strength & 归并磁化源的辅助场量 $\vec H=\vec B/\mu_0-\vec M$。\\
+波动方程 & wave equation & 场量随时间传播满足的方程 $\nabla^2\vec E=\mu_0\varepsilon_0\partial^2\vec E/\partial t^2$。\\
+平面波 & plane wave & 等相位面为平面的最简单波解。\\
+相速 & phase velocity & 等相位面移动的速度，真空平面波相速为 $c$。\\
+偏振 & polarization & 电场矢量在垂直传播方向平面内的振动状态。\\
+坡印廷矢量 & Poynting vector & 单位时间穿过单位面积的电磁能流 $\vec S=\vec E\times\vec H$。\\
+能量密度 & energy density & 单位体积电磁场能量 $u=\tfrac12\varepsilon_0E^2+B^2/(2\mu_0)$。\\
+动量密度 & momentum density & 单位体积场动量 $\vec g=\vec S/c^2$。\\
+电介质 & dielectric & 自由载流子很少、以极化响应电场的绝缘介质。\\
+极化 & polarization & 外场下介质分子电荷中心位移或偶极矩取向的现象。\\
+极化强度 & polarization density & 单位体积内电偶极矩的矢量和，单位 $\mathrm{C/m^2}$。\\
+磁化 & magnetization & 外磁场下介质内部磁矩取向或排列的变化。\\
+磁化强度 & magnetization density & 单位体积内磁矩的矢量和，单位 $\mathrm{A/m}$。\\
+束缚电荷 & bound charge & 极化在介质表面或内部出现的不能整体移动的电荷。\\
+束缚电流 & bound current & 磁化在介质内部与表面产生的等效电流。\\
+本构关系 & constitutive relation & 描述介质对场响应的 $\vec D(\vec E)$、$\vec B(\vec H)$ 关系。\\
+边界条件 & boundary condition & 介质分界面上场量跃变的衔接规则。\\
+标势 & scalar potential & 电场势表示 $\varphi$，静场中 $\vec E=-\nabla\varphi$。\\
+矢势 & vector potential & 磁场势表示 $\vec A$，满足 $\vec B=\nabla\times\vec A$。\\
+规范变换 & gauge transformation & 势的一组不改变场量的变换 $\vec A\to\vec A+\nabla\chi$。\\
+规范自由度 & gauge freedom & 同一组场量对应多组势表示的固有冗余。\\
+Lorentz 规范 & Lorenz gauge & 规范条件 $\nabla\cdot\vec A+\mu_0\varepsilon_0\partial\varphi/\partial t=0$。\\
+Coulomb 规范 & Coulomb gauge & 规范条件 $\nabla\cdot\vec A=0$。\\
+推迟势 & retarded potential & 由较早时刻源给出的势解，推迟时刻 $t_r=t-R/c$。\\
+辐射场 & radiation field & 随 $1/r$ 衰减、由加速度决定、可带走能量的远场。\\
+坡印廷定理 & Poynting's theorem & 场能守恒关系 $\partial u/\partial t+\nabla\cdot\vec S=-\vec J\cdot\vec E$。\\
+应力张量 & stress tensor & 描述场动量在闭合面上通量的二阶张量。\\
+辐射压 & radiation pressure & 波被表面吸收或反射时施加的压强，吸收为 $I/c$。\\
+四势 & four-potential & 相对论四矢量 $A^\mu=(\varphi/c,\vec A)$。\\
+电磁场张量 & electromagnetic field tensor & 由四势旋度给出的反对称张量，含 $\vec E,\vec B$ 全部分量。\\
+洛伦兹变换 & Lorentz transformation & 惯性系之间的时空坐标变换，$\gamma=1/\sqrt{1-v^2/c^2}$。\\
+不变量 & invariant & Lorentz 变换下保持不变的场组合，如 $E^2-c^2B^2$。\\
+电子论 & electron theory & 把场与离散带电粒子分层处理的宏观平均理论。\\
+局域对称 & local symmetry & 变换函数逐点不同而物理量保持不变的对称性。\\
+规范场 & gauge field & 局域规范对称要求引入的补偿场，电磁势是其原型。\\
+协变导数 & covariant derivative & 含规范势的导数 $D_\mu=\partial_\mu+iqA_\mu/\hbar$。\\
+偶极辐射 & dipole radiation & 由偶极矩加速度产生的远场，角分布垂直加速度方向最强。\\
+同步辐射 & synchrotron radiation & 相对论性电子在磁场中偏转产生的高能辐射。\\
+近场 & near field & 随 $1/r^2$ 衰减、束缚在源附近的场部分。\\
+辐射反作用 & radiation reaction & 电荷辐射损失能量后反作用于自身运动的效应。\\
+自能 & self-energy & 电荷自身场的能量，点模型在近距离积分发散。\\
+以太 & luminiferous aether & 历史上设想承载电磁波的机械介质，相对论中被放弃。\\
+惯性系 & inertial frame & 牛顿第一定律成立、彼此由 Lorentz 变换联系的参考系。\\
+参考系 & reference frame & 观测者选取的时空坐标与测量标准。\\
+折射率 & refractive index & 介质相速与真空光速之比的倒数，与介电常数相联。\\
+色散 & dispersion & 介质相速随频率变化的性质，导致波包不同成分分离。\\
+磁场 & magnetic field & 电流或运动电荷在空间建立的场，描述磁作用。\\
+磁感应强度 & magnetic induction & 基本磁场量 $\vec B$，单位 T。\\
+介电常数 & permittivity & 线性介质 $\vec D=\varepsilon\vec E$ 中的系数 $\varepsilon=\varepsilon_0\varepsilon_r$。\\
+磁导率 & permeability & 线性介质 $\vec B=\mu\vec H$ 中的系数 $\mu=\mu_0\mu_r$。\\
+磁化率 & magnetic susceptibility & 线性介质 $\vec M=\chi_m\vec H$ 中的比例系数。\\
+电极化率 & electric susceptibility & 线性介质 $\vec P=\varepsilon_0\chi_e\vec E$ 中的比例系数。\\
+自由电荷 & free charge & 可整体移动的电荷，介质方程组源项中的 $\rho_f$。\\
+自由电流 & free current & 可整体流动的电流，介质方程组源项中的 $\vec J_f$。\\
+传导电流 & conduction current & 导体中载流子定向漂移形成的电流。\\
+电偶极矩 & electric dipole moment & 正负电荷对的矢量矩，极化的微观单元。\\
+磁矩 & magnetic moment & 微观环流或自旋对应的磁性矢量矩。\\
+回旋角频率 & cyclotron frequency & 磁场中带电粒子圆周回旋的角频率 $\omega_c=qB/m$。\\
+等势体 & equipotential body & 静电平衡下内部场强为零、表面电势恒定的导体。\\
+镜像法 & method of images & 用区域外等效电荷代替表面感应电荷的边值构造法。\\
+唯一性定理 & uniqueness theorem & 给定源与边界条件后区域内势解唯一的结论。\\
+叠加原理 & superposition principle & 多个源的场等于各源单独贡献矢量和的线性性质。\\
+真空介电常数 & vacuum permittivity & 真空电响应常数 $\varepsilon_0\approx8.854\times10^{-12}\,\mathrm{F/m}$。\\
+真空磁导率 & vacuum permeability & 真空磁响应常数 $\mu_0=4\pi\times10^{-7}\,\mathrm{H/m}$。\\
+电容 & capacitance & 导体储电能力 $C=Q/V$，平行板真空电容 $C_0=\varepsilon_0A/d$。\\
+波矢 & wave vector & 方向沿传播方向、大小 $k=2\pi/\lambda$ 的矢量。\\
+角频率 & angular frequency & 单位时间相位变化，$\omega=2\pi f$。\\
+波长 & wavelength & 相邻等相位面间距，真空 $\lambda=c/f$。\\
+横波 & transverse wave & 振动方向垂直于传播方向的波，电磁波即横波。\\
+驻波 & standing wave & 入射波与反射波叠加形成的波节波腹分布。\\
+干涉 & interference & 多列波叠加时振幅按相位加强或抵消的现象。\\
+守恒律 & conservation law & 孤立系统能量、动量等总量保持不变的规律。\\
+能流 & energy flux & 单位时间穿过单位面积的电磁能量，由坡印廷矢量描述。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +145,28 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+库仑力 & $F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r^2}$\\
+点电荷电场 & $\vec E=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r^2}\hat{\vec r}$\\
+高斯定理 & $\nabla\cdot\vec E=\rho/\varepsilon_0$\\
+电势差 & $\varphi_a-\varphi_b=\int_a^b\vec E\cdot\mathrm{d}\vec l$\\
+泊松方程 & $\nabla^2\varphi=-\rho/\varepsilon_0$\\
+电流与电流密度 & $I=\iint_S\vec J\cdot\mathrm{d}\vec A$\\
+毕奥–萨伐尔定律 & $\mathrm{d}\vec B=\dfrac{\mu_0}{4\pi}\dfrac{I\,\mathrm{d}\vec l\times\hat{\vec r}}{r^2}$\\
+长直导线磁场 & $B=\mu_0I/(2\pi r)$\\
+螺线管内部磁场 & $B=\mu_0 n I$\\
+安培环路定律 & $\oint_C\vec B\cdot\mathrm{d}\vec l=\mu_0 I$\\
+洛伦兹力 & $\vec F=q(\vec E+\vec v\times\vec B)$\\
+法拉第定律 & $\oint_C\vec E\cdot\mathrm{d}\vec l=-\dfrac{\mathrm{d}}{\mathrm{d}t}\iint_S\vec B\cdot\mathrm{d}\vec A$\\
+位移电流密度 & $\vec J_d=\varepsilon_0\,\partial\vec E/\partial t$\\
+安培–Maxwell 定律 & $\nabla\times\vec B=\mu_0\vec J+\mu_0\varepsilon_0\,\partial\vec E/\partial t$\\
+真空波动方程 & $\nabla^2\vec E=\mu_0\varepsilon_0\,\partial^2\vec E/\partial t^2$\\
+电磁波速 & $c=1/\sqrt{\mu_0\varepsilon_0}$\\
+平面波解 & $\vec E=\vec E_0 e^{i(\vec k\cdot\vec r-\omega t)}$\\
+波色散关系 & $\omega=ck,\quad \lambda f=c$\\
+坡印廷矢量 & $\vec S=\vec E\times\vec H=\vec E\times\vec B/\mu_0$\\
+场能密度 & $u=\tfrac12\varepsilon_0E^2+B^2/(2\mu_0)$\\
+场动量密度 & $\vec g=\vec S/c^2$\\
+Lorentz 规范 & $\nabla\cdot\vec A+\mu_0\varepsilon_0\,\partial\varphi/\partial t=0$\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +174,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表（1785–1954）}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,8 +187,36 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1785 & Coulomb 扭秤测量带电小球作用力 & 静电平方反比律成为定量定律。\\
+1813 & Poisson 把引力势论用于静电学 & 静电势方程进入数学物理。\\
+1820 & Oersted 观测电流使磁针偏转 & 电流与磁效应接到同一因果链。\\
+1820 & Ampère 报告载流导线相互作用 & 磁现象归为电流作用的纲领提出。\\
+1820 & Biot 与 Savart 测定电流元磁作用 & 毕奥–萨伐尔定律的经验前身形成。\\
+1827 & Ampère 出版电磁数学理论专著 & 静磁学早期数学化的代表文献。\\
+1828 & Green 自费出版势论小册子 & 格林函数与边值方法进入电磁理论。\\
+1831 & Faraday 铁环实验发现电磁感应 & 变化磁通产生感应电动势。\\
+1832 & Faraday 封存关于有限传播速度的备忘 & 场传播思想的早期表述。\\
+1839 & Gauss 出版电磁学一般定理著作 & 通量与源的关系得到明确整理。\\
+1845 & Faraday 发现磁场使偏振面旋转 & 磁对光的作用提供光电磁线索。\\
+1849 & Fizeau 齿轮法测量光速 & 光速实验值进入电磁学对照。\\
+1850 & Foucault 旋转镜法测量光速 & 与电磁常数组合速度相互印证。\\
+1861 & Maxwell 发表《论物理力线》 & 位移电流概念在此阶段酝酿。\\
+1865 & Maxwell 发表《电磁场的动力学理论》 & 统一场论框架与电磁波预言提出。\\
+1873 & Maxwell 出版《电磁通论》 & 十九世纪电磁学集大成教材。\\
+1884 & Poynting 提出场能流定理 & 能量记账到场，场的力学地位起步。\\
+1887 & Hertz 记录紫外光助放电现象 & 光电效应的早期实验观察。\\
+1888 & Hertz 测得电磁波驻波与速度 & 电磁波预言获得实验确认。\\
+1892 & Lorentz 区分微观场与宏观平均 & 电子论分层框架成形。\\
+1895 & Lorentz 出版电子论专著 & 场与带电粒子耦合的系统表述。\\
+1898 & Lienard 给出运动电荷推迟势 & 辐射场计算的势基础建立。\\
+1900 & Drude 提出金属自由电子模型 & 经典导电与热导关系得到微观解释。\\
+1900 & Wiechert 独立推导推迟势 & 辐射横波结构从场的角度给出。\\
+1904 & Lorentz 给出坐标变换形式 & 变换群性质由 Poincaré 同期讨论。\\
+1905 & Einstein 发表《论动体的电动力学》 & 狭义相对论重整时空与场协变。\\
+1908 & Minkowski 给出四维时空表述 & 场能量—动量张量协变化。\\
+1918 & Weyl 提出局域规范尺度设想 & 规范思想进入理论物理视野。\\
+1927 & Fock、London 改述为相位联络 & 电磁势与波函数相位相联。\\
+1954 & Yang 与 Mills 提出同位旋规范场 & 局域对称推广到非阿贝尔群。\\
 \end{longtable}
 
 % @appendix D
@@ -81,24 +225,24 @@
 
 % 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 「电场就是电荷之间的拉力」：拉力是场对电荷作用的结果，场在无源空间仍存在。
+  \item 「电场线是电荷发出的真实细线」：线是描绘场分布的几何工具，两线之间场不为零。
+  \item 「库仑定律适用于运动电荷」：平方反比律只对静止点电荷成立，运动与辐射另有公式。
+  \item 「通量为零说明没有电场」：通量只表示穿入穿出抵消，曲面内场可以很强。
+  \item 「电势高的地方场强一定大」：场强是势的梯度，势高处可以平坦而梯度小。
+  \item 「磁场由磁体产生、与电流无关」：永磁体磁性根源是微观电流，场的源是运动电荷。
+  \item 「磁力可以对电荷做功」：磁项垂直速度，功率为零，做功只能由电场项完成。
+  \item 「环路定律对任意回路都能直接解出 $\vec B$」：只有对称分布才能把场强提出积分号。
+  \item 「感应电动势必须有导线回路」：感生电场独立存在，导线只是把场显现为电流。
+  \item 「位移电流是板间漏过去的电荷」：它是电场变化率的等效电流，板间无电荷穿越。
+  \item 「静止电荷周围也有磁场」：恒定电场 $\partial\vec E/\partial t=0$，位移电流为零，不产生磁场。
+  \item 「麦克斯韦方程组是八个独立方程」：两个散度方程可由旋度方程加守恒律推出。
+  \item 「$\vec H$ 与 $\vec B$ 是同一种场两个名字」：$\vec B$ 是基本量，$\vec H$ 是归并磁化源的辅助量。
+  \item 「方程组已包含电荷受力规律」：场方程约束场分布，力由洛伦兹力公式补充。
+  \item 「电磁波靠介质传播」：波动方程在真空成立，不需要以太或弹性介质。
+  \item 「电场与磁场在波中先后产生」：平面波中两者同相位、同时达到峰值。
+  \item 「磁导率高的材料导电性好」：磁导率描述磁化响应，与导电率是两类参数。
+  \item 「束缚电荷在介质方程组源项中重复计入」：束缚源已归入 $\vec P,\vec M$，源项只列自由源。
+  \item 「规范变换会改变电磁场」：变换只改势表示，$\vec E,\vec B$ 与可观测预言不变。
+  \item 「匀速运动的电荷会辐射电磁波」：辐射由加速度触发，匀速运动只有近场的相对论变换。
 \end{enumerate}

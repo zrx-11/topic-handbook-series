@@ -4,20 +4,13 @@
   "subtitle": "一部关于麦克斯韦方程与辐射的手册",
   "category": "科学与方法",
   "group": "new",
-  "chapters": 19,
+  "chapters": 30,
   "parts": 2,
-  "positioning": "场而不是力：麦克斯韦方程组、电磁波与辐射、规范与势、以及相对论如何把电与磁缝成一件事。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "电动力学",
-  "sub": "麦克斯韦方程与辐射",
-  "order": 95,
-  "boundary": {
-    "with": [
-      "光学",
-      "力学"
-    ],
-    "note": "《光学》讲可见波段的成像与光路，本册只给电磁波与辐射的场方程；《力学》给质点与刚体，本册把场当作独立对象处理。"
-  }
+  "metrics": {
+    "pages": 100,
+    "bookmarks": 206,
+    "cjk_chars": 54838
+  },
+  "src_hash": "b22d03864e68a6dbadbd4ebee8968966098c252c5f011e2ea841ba46a58f1ba6"
 }

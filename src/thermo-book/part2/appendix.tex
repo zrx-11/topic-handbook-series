@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,15 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、可逆路径法算熵变。}适用条件：始末态确定、需计算不可逆过程熵变时。输入：两态温度、体积或压强数据。做法：另取一条连接同一始末态的可逆路径，沿路径积分 $\delta Q_{\rm rev}/T$。边界：不能沿真实不可逆路径用 $\delta Q/T$ 积分；路径选择不影响结果，只影响计算方便。
+
+\noindent\textbf{二、配分函数求热力学量。}适用条件：平衡态、微观能级或相空间可枚举可积分。输入：微观哈密顿量、温度 $T$、粒子数 $N$。做法：写 $Z=\sum_i e^{-\beta E_i}$，由 $F=-k_BT\ln Z$ 及各阶导数得内能、压强、熵。边界：相互作用多体系统能级不可枚举时只能近似；结论强度依赖模型输入。
+
+\noindent\textbf{三、涨落量级估算。}适用条件：平衡正则系综、宏观或小体系能量与密度涨落。输入：热容 $C_V$、粒子数 $N$、温度 $T$。做法：能量方差 $\langle(\Delta E)^2\rangle=k_BT^2C_V$，相对涨落量级 $1/\sqrt N$。边界：仅平衡附近有效；强关联与远离平衡体系需专门涨落理论。
+
+\noindent\textbf{四、相平衡斜率估算。}适用条件：两相共存线附近、已知潜热与两相体积差。输入：$L$、$\Delta v$、共存温度 $T$。做法：由 Clausius–Clapeyron 方程 $\mathrm dp/\mathrm dT=L/(T\Delta v)$ 估斜率；液气共存再用理想气体近似积分蒸气压关系。边界：低温稠密与临界点附近理想气体近似失效。
+
+\noindent\textbf{五、化学势平衡判断。}适用条件：相平衡、反应平衡与跨膜迁移。输入：各相或各组元化学势，带电粒子另计电势。做法：平衡条件 $\mu_i^\alpha=\mu_i^\beta$，反应平衡 $\sum\nu_i\mu_i=0$，自发方向取化学势降低一侧。边界：真实溶液需以活度替代摩尔分数，非理想修正不可省。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +45,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+气体常数 & $R=8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}$ & 摩尔气体常数，$R=N_Ak_B$。\\
+玻尔兹曼常数 & $k_B=1.381\times10^{-23}\,\mathrm{J\,K^{-1}}$ & 联系微观计数与宏观熵。\\
+阿伏伽德罗常数 & $N_A=6.022\times10^{23}\,\mathrm{mol^{-1}}$ & 一摩尔所含粒子数。\\
+标准状况摩尔体积 & $22.4\,\mathrm{L\,mol^{-1}}$ & $273.15\,\mathrm K$、$1.013\times10^5\,\mathrm{Pa}$ 下理想气体。\\
+水的熔化潜热 & $6.01\,\mathrm{kJ\,mol^{-1}}$ & 熔点 $273.15\,\mathrm K$ 附近实验值。\\
+水的汽化潜热 & $40.7\,\mathrm{kJ\,mol^{-1}}$ & 沸点 $373.15\,\mathrm K$ 附近实验值。\\
+双原子气体热容比 & $\gamma\approx1.40$ & 常温空气，$C_p/C_V$。\\
+单原子气体定容热容 & $C_V=3R/2$ & 能量均分定理经典估计。\\
+单原子气体定压热容 & $C_p=5R/2$ & 由 $C_p-C_V=R$ 推得。\\
+氮气分子质量 & $4.65\times10^{-26}\,\mathrm{kg}$ & 摩尔质量 $28.0\,\mathrm{g\,mol^{-1}}$ 除以 $N_A$。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +75,43 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1824 & Carnot 热机理论 & 以可逆循环设定效率上限，工质无关。\\
+1843–1847 & 能量守恒成形 & 当量测量与力的守恒综合，热改述为能量通道。\\
+1850–1851 & 第二定律表述 & Clausius 与 Kelvin 两种等价方向表述。\\
+1865 & 熵概念定型 & 可逆传热定义状态函数，方向判据可计算。\\
+1867–1877 & 分子运动论与计数诠释 & 速度分布、$H$ 定理、$S=k_B\ln W$ 接通微观与宏观。\\
+1902 & Gibbs 系综框架 & 正则、微正则、巨正则统一，配分函数成为枢纽。\\
+1906 & 第三定律 & 热定理标定绝对零度熵的极限。\\
+1924–1926 & 量子统计 & 玻色与费米两类分布，经典统计获得适用边界。\\
+1931–1945 & 非平衡线性热力学 & Onsager 倒易关系与最小熵产生原理。\\
+1944 & 临界现象精确解 & Ising 模型解暴露平均场局限，引出涨落与标度理论。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章：敞口水为开放系统，保温汤为封闭系统，与热库相连金属块视换热情况而定；强度量温度压强不变半，广延量体积物质的量折半。
+  \item 第 2 章：第一定律 $\mathrm dU=\delta Q-\delta W$，本册系统对外做功为正；恒容 $Q_V=\Delta U=nC_V\Delta T$。
+  \item 第 3 章：Carnot 效率 $\eta_{\rm C}=1-T_c/T_h$；可逆循环 $\oint\delta Q/T=0$，不可逆循环积分小于零。
+  \item 第 4 章：$F=U-TS$、$G=H-TS$；定容 $F$ 极小，定压 $G$ 极小，均无非体积功。
+  \item 第 5 章：单组分两相共存 $f=1$；Clapeyron 斜率 $L/(T\Delta v)$，冰熔化 $\Delta v<0$ 故斜率为负。
+  \item 第 6 章：状态方程 $pV=nRT$；绝热 $pV^\gamma=\text{const}$；$v_{\rm rms}=\sqrt{3RT/M}$。
+  \item 第 7 章：$Z=\sum_i e^{-\beta E_i}$，$F=-k_BT\ln Z$；平均能量 $-(\partial\ln Z/\partial\beta)$。
+  \item 第 8 章：能量涨落 $\langle(\Delta E)^2\rangle=k_BT^2C_V$，相对涨落量级 $1/\sqrt N$。
+  \item 第 9 章：Carnot 类比水车，落差对应温差；可逆上限只由 $T_h$、$T_c$ 决定。
+  \item 第 10 章：桨轮势能 $W=mgh$ 转水内能；当量 $1\,\mathrm{cal}=4.186\,\mathrm J$。
+  \item 第 11 章：Clausius 禁止热自冷向热无偿传递，Kelvin 禁止单热源全部变功；两表述等价。
+  \item 第 12 章：熵微分 $\mathrm dS=\delta Q_{\rm rev}/T$；熔化熵 $L_{\rm fus}/T_{\rm m}\approx22.0\,\mathrm{J\,mol^{-1}\,K^{-1}}$。
+  \item 第 13 章：Maxwell 分布 $v^2$ 项与玻尔兹曼指数项竞争；平均动能 $(3/2)k_BT$ 与质量无关。
+  \item 第 14 章：$S=k_B\ln W$；对数把态数乘积变为熵求和，匹配广延性。
+  \item 第 15 章：正则概率 $P_i=e^{-\beta E_i}/Z$；三类系综分别固定 $U$、$T$、$\mu$。
+  \item 第 16 章：全同修正 $Z=z^N/N!$；高温稀薄极限量子分布退回经典 MB 律。
+  \item 第 17 章：范德瓦尔斯方程 $(p+a/V_m^2)(V_m-b)=RT$；临界点两阶偏导同时为零。
+  \item 第 18 章：Fourier 定律 $J_q=-\kappa\nabla T$；熵产生率 $\dot S=\sum_iJ_iX_i\ge0$。
+  \item 第 19 章：反应平衡 $\sum\nu_i\mu_i=0$；电化学势 $\tilde\mu_i=\mu_i+z_iF\varphi$。
+  \item 第 20 章：平衡、准静态、连续介质是宏观定律前提；统计公设与粗粒化属基础开放项。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +120,29 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Carnot, S. \emph{Réflexions sur la puissance motrice du feu et sur les machines propres à développer cette puissance}. Paris: Bachelier, 1824.
+  \item Clausius, R. Über die bewegende Kraft der Wärme. \emph{Annalen der Physik und Chemie}, 79, 1850.
+  \item Maxwell, J. C. On the dynamical theory of gases. \emph{Philosophical Transactions of the Royal Society of London}, 157, 1867.
+  \item Boltzmann, L. Über die Beziehung zwischen dem zweiten Hauptsatze der mechanischen Wärmetheorie und der Wahrscheinlichkeitsrechnung. \emph{Wiener Berichte}, 76, 1877.
+  \item Gibbs, J. W. \emph{Elementary Principles in Statistical Mechanics}. New Haven: Yale University Press, 1902.
+  \item Joule, J. P. On the calorific effects of magneto-electricity. \emph{Philosophical Magazine}, 23, 1843.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Uffink, J. Bluff your way in the second law of thermodynamics. \emph{Studies in History and Philosophy of Modern Physics}, 32(3), 2001.
+  \item Lebowitz, J. L. Boltzmann's entropy and time's arrow. \emph{Physics Today}, 46(9), 1993.
+  \item Goldstein, S. Boltzmann's approach to statistical mechanics. In \emph{The Oxford Handbook of Philosophy of Physics}, Oxford University Press, 2013.
+  \item Onsager, L. The reciprocal relations in irreversible processes. \emph{Physical Review}, 37, 38, 1931.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item 汪志诚. 《热力学·统计物理》. 北京: 高等教育出版社.
+  \item Landau, L. D., Lifshitz, E. M. \emph{Statistical Physics, Part 1}. 3rd ed. Oxford: Pergamon Press, 1980.
+  \item Reif, F. \emph{Fundamentals of Statistical and Thermal Physics}. New York: McGraw-Hill, 1965.
+  \item Kittel, C., Kroemer, H. \emph{Thermal Physics}. 2nd ed. San Francisco: Freeman, 1980.
+  \item Pathria, R. K. \emph{Statistical Mechanics}. 3rd ed. Amsterdam: Elsevier, 2011.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +163,46 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$p$ & 压强，部一第 1 章。\\
+$V$ & 体积，部一第 1 章。\\
+$T$ & 热力学温度，部一第 1 章。\\
+$n$ & 物质的量，部一第 1 章。\\
+$U$ & 内能，部一第 2 章。\\
+$H$ & 焓，部一第 2 章。\\
+$S$ & 熵，部一第 3 章。\\
+$F$ & Helmholtz 自由能，部一第 4 章。\\
+$G$ & Gibbs 自由能，部一第 4 章。\\
+$\mu_i$ & 组元 $i$ 的化学势，部一第 4 章。\\
+$Z$ & 正则配分函数，部一第 7 章。\\
+$\beta$ & 逆温度 $1/(k_BT)$，部一第 7 章。\\
+$k_B$ & 玻尔兹曼常数，部一第 7 章。\\
+$C_V$ & 定容热容，部一第 2 章。\\
+$C_p$ & 定压热容，部一第 2 章。\\
+$\gamma$ & 热容比 $C_p/C_V$，部一第 6 章。\\
+MB & Maxwell–Boltzmann（分布），部一第 6 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：Joule 桨轮实验的当量测量}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1843 年 Joule 报道电磁与机械作用生热测量；1845 年前后完成更精细桨轮量热；1847 年 Helmholtz 综合为能量守恒原理。
+  \item 根因：热质说把热当作实体，无法解释摩擦生热与当量比例；实验以重物势能减少对照液体升温，确认功热按固定比互换。
+  \item 可迁移教训：一类概念能否被替换，要看多套独立装置是否给出一致比值；单通道读数不足为据，交叉验证才支撑定律成形。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：吉布斯佯谬与全同粒子修正}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：Gibbs 1902 年著作指出同种与异种气体混合的熵行为不一致；经典可辨计数给出虚假混合熵；1924–1926 年量子统计以波函数对称性给出全同性根据。
+  \item 根因：经典力学默认轨迹可追迹、个体可贴标签，宏观热力学却不承认同种粒子标签差别；计数规则与宏观对称性冲突。
+  \item 可迁移教训：配分函数或计数规则出现广延性破坏时，先检查对象是否被错误地个体化；修正口径背后常有更深层的物理对称性。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：临界点附近平均场模型的失效}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1869 年 Andrews 观测二氧化碳临界点；1873 年 van der Waals 方程定性描述共存线；1937 年 Landau 平均场展开；1944 年 Onsager 二维 Ising 严格解显示临界指数偏离平均场。
+  \item 根因：平均场以有效场替代瞬时关联，临界点附近关联长度趋于宏观尺度，抹平涨落的假设不再成立。
+  \item 可迁移教训：模型在远离奇点处可用，不等于在奇点附近可用；判断模型边界要找关联被放大、假设被破坏的位置，而不只看常态拟合。
 \end{itemize}

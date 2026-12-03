@@ -26,9 +26,106 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+热力学系统 & thermodynamic system & 被选作研究对象的那一部分物质或空间。\\
+环境 & surroundings & 系统之外、参与交换的其余部分。\\
+边界 & boundary & 隔开系统与环境、决定交换通道的面。\\
+开放系统 & open system & 同时与环境交换物质和能量的系统。\\
+封闭系统 & closed system & 只交换能量、不交换物质的系统。\\
+孤立系统 & isolated system & 与环境既不交换物质也不交换能量的理想系统。\\
+平衡态 & equilibrium state & 无外界影响时宏观性质长时间不变的状态。\\
+状态变量 & state variable & 描述平衡态处境的宏观量，如压强、体积、温度。\\
+状态函数 & state function & 只依赖当前处境、与路径无关的宏观量。\\
+状态方程 & equation of state & 状态变量之间的确定函数关系。\\
+温度 & temperature & 决定接触后是否发生净热传递的强度量。\\
+热力学第零定律 & zeroth law of thermodynamics & 热平衡关系可传递，温度因此可公共比较。\\
+强度量 & intensive quantity & 系统二等分后数值不变的量，如温度、压强。\\
+广延量 & extensive quantity & 系统二等分后总量折半的量，如体积、物质的量。\\
+热源 & heat reservoir & 热容大到自身温度不因交换热量而改变的环境部分。\\
+准静态过程 & quasi-static process & 每一步都经过近平衡态的缓慢过程。\\
+功 & work & 以机械、电、磁等宏观作用传递的能量。\\
+热 & heat & 纯粹由温度差引起的能量传递。\\
+内能 & internal energy & 系统内部粒子动能与相互作用势能之和。\\
+热力学第一定律 & first law of thermodynamics & 封闭系统内能变等于吸热减对外做功。\\
+热容 & heat capacity & 升高单位温度所吸收的热。\\
+定容热容 & heat capacity at constant volume & 体积不变时的热容，$C_V=(\partial U/\partial T)_V$。\\
+定压热容 & heat capacity at constant pressure & 压强不变时的热容，$C_p=(\partial H/\partial T)_p$。\\
+焓 & enthalpy & 定义为 $H=U+pV$ 的状态函数。\\
+可逆过程 & reversible process & 原路返回可使系统与环境同时复原的理想过程。\\
+不可逆过程 & irreversible process & 反向后无法使系统与环境同时复原的过程。\\
+Carnot 循环 & Carnot cycle & 两热源间由两段等温、两段绝热组成的可逆循环。\\
+热机效率 & efficiency of heat engine & 对外做功与从高温热源吸热之比。\\
+Clausius 不等式 & Clausius inequality & 任意循环满足 $\oint\delta Q/T\le0$。\\
+熵 & entropy & 由可逆传热定义、承载方向判据的状态函数。\\
+熵变 & entropy change & 两态之间熵的差值，沿可逆路径积分求得。\\
+熵增原理 & principle of entropy increase & 孤立系统自发过程总熵不减。\\
+热力学第二定律 & second law of thermodynamics & 限定过程时间方向的独立宏观定律。\\
+制冷机 & refrigerator & 外界做功把热从低温抽到高温的反向循环装置。\\
+Helmholtz 自由能 & Helmholtz free energy & 定义为 $F=U-TS$ 的热力学势。\\
+Gibbs 自由能 & Gibbs free energy & 定义为 $G=H-TS$ 的热力学势。\\
+热力学势 & thermodynamic potential & 可在给定约束下取极值判断平衡的状态函数。\\
+Maxwell 关系 & Maxwell relations & 由全微分可积性给出的交叉导数等式。\\
+化学势 & chemical potential & 恒温恒压下自由能对组元物质的量的偏导。\\
+平衡判据 & equilibrium criterion & 给定约束下判断平衡位置的极值或不等式条件。\\
+自由能判据 & free-energy criterion & 定容看 $F$ 极小、定压看 $G$ 极小的平衡条件。\\
+化学反应平衡 & chemical equilibrium & 反应物与生成物化学势加权和为零的状态。\\
+广延性 & extensivity & 系统加倍时广延量加倍、强度量不变的性质。\\
+相 & phase & 物理性质与化学组成均匀一致的部分。\\
+相律 & phase rule & 自由度数 $f=C-P+2$ 的计数关系。\\
+相平衡 & phase equilibrium & 组分在相间净转移为零的平衡状态。\\
+Clausius–Clapeyron 方程 & Clausius–Clapeyron equation & 共存线斜率 $\mathrm dp/\mathrm dT=L/(T\Delta v)$。\\
+潜热 & latent heat & 相变单位物质的量吸收或放出的热。\\
+一级相变 & first-order phase transition & 化学势连续而熵、体积发生跃变的相变。\\
+临界点 & critical point & 液气共存线的端点，两相密度差消失。\\
+临界温度 & critical temperature & 临界点对应的温度，以上气体不能被液化。\\
+升华 & sublimation & 固相不经液相直接变为气相的一级相变。\\
+凝固热 & heat of fusion & 凝固过程放出的潜热，数值与熔化潜热相等。\\
+理想气体 & ideal gas & 分子间无作用、分子自身不占体积的气体模型。\\
+理想气体状态方程 & ideal gas equation of state & $pV=nRT=Nk_BT$。\\
+等温过程 & isothermal process & 温度保持不变的过程。\\
+绝热过程 & adiabatic process & 系统与环境无热交换的过程。\\
+热容比 & heat capacity ratio & $\gamma=C_p/C_V$，绝热关系中出现。\\
+平均自由程 & mean free path & 分子两次碰撞之间走过的平均距离。\\
+分子速率分布 & molecular speed distribution & 平衡气体分子速率的概率密度规律。\\
+最概然速率 & most probable speed & 速率分布峰值对应的速率。\\
+方均根速率 & root-mean-square speed & 速率平方平均的平方根。\\
+热力学温度 & thermodynamic temperature & 以开尔文为单位的绝对温度标度。\\
+宏观态 & macrostate & 由少数宏观状态变量规定的体系处境。\\
+微观态 & microstate & 全体粒子位置、速度等微观量的一组具体取值。\\
+微观态数 & multiplicity & 给定宏观态所对应的微观态个数。\\
+统计权重 & statistical weight & 微观态在计数中所占的权重，即态数。\\
+可及态 & accessible state & 给定宏观约束下所有可能实现的微观态。\\
+系综 & ensemble & 同一宏观约束下微观态及其概率的集合。\\
+微正则系综 & microcanonical ensemble & 固定 $U,V,N$、对应孤立体系的系综。\\
+正则系综 & canonical ensemble & 固定 $T,V,N$、与热源接触的系综。\\
+巨正则系综 & grand canonical ensemble & 固定 $T,V,\mu$、允许粒子交换的系综。\\
+配分函数 & partition function & 全体微观态玻尔兹曼权重的归一和。\\
+玻尔兹曼常数 & Boltzmann constant & 联系微观计数与宏观熵的常数，$R=N_Ak_B$。\\
+逆温度 & inverse temperature & $\beta=1/(k_BT)$，出现在玻尔兹曼因子中。\\
+正则分布 & canonical distribution & 按玻尔兹曼因子加权的微观态概率律。\\
+概率 & probability & 微观态或宏观态在重复实现中出现的相对可能性。\\
+涨落 & fluctuation & 宏观量在平衡平均值附近的随机偏离。\\
+涨落方差 & variance of fluctuation & 偏离平方的平均，刻画涨落幅度。\\
+响应函数 & response function & 宏观量对外界小扰动的变化率。\\
+涨落–耗散关系 & fluctuation–dissipation relation & 平衡涨落与线性响应率之间的对应联系。\\
+非平衡态 & nonequilibrium state & 存在净流或宏观梯度的状态。\\
+局域平衡 & local equilibrium & 非体系中小区域近似满足平衡态关系的假设。\\
+混合熵 & entropy of mixing & 异种气体扩散混合产生的熵增。\\
+全同粒子 & identical particles & 内禀属性完全相同、不能由属性区分的粒子。\\
+可辨粒子 & distinguishable particles & 交换标签算作新微观态的粒子。\\
+玻色统计 & Bose statistics & 允许多个粒子占据同一量子态的量子统计。\\
+费米统计 & Fermi–Dirac statistics & 受泡利不相容限制、每态至多一粒子的统计。\\
+电化学势 & electrochemical potential & 化学势加带电粒子的电势能项。\\
+化学渗透 & chemiosmosis & 质子电化学梯度驱动 ATP 合成的机制。\\
+热机 & heat engine & 在两热源间循环、把热转化为对外功的装置。\\
+压缩因子 & compressibility factor & $pV/(nRT)$，衡量真实气体偏离理想方程的程度。\\
+范德瓦尔斯方程 & van der Waals equation & 含分子吸引与排除体积修正的气体状态方程。\\
+序参量 & order parameter & 刻画连续相变前后有序程度的宏观量。\\
+临界乳光 & critical opalescence & 临界点附近大尺度密度涨落散射光的现象。\\
+扩散 & diffusion & 浓度梯度驱动的物质输运过程。\\
+热传导 & heat conduction & 温度梯度驱动的能量输运过程。\\
+唯象系数 & phenomenological coefficient & 线性输运关系中流与力之间的比例系数。\\
+熵产生率 & entropy production rate & 单位体积单位时间的不可逆熵增。\\
+第三定律 & third law of thermodynamics & 绝对零度完美晶体熵趋于零的热定理。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +146,28 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+第一定律 & $\mathrm dU=\delta Q-\delta W$（系统对外做功为正）。\\
+可逆熵微分 & $\mathrm dS=\delta Q_{\rm rev}/T$。\\
+Clausius 不等式 & $\oint\delta Q/T\le0$，等号对应可逆循环。\\
+Carnot 效率 & $\eta_{\rm C}=1-T_c/T_h$。\\
+理想气体状态方程 & $pV=nRT=Nk_BT$。\\
+焓 & $H=U+pV$。\\
+热容 & $C=\delta Q/\mathrm dT$；$C_V=(\partial U/\partial T)_V$，$C_p=(\partial H/\partial T)_p$。\\
+Helmholtz 自由能 & $F=U-TS$。\\
+Gibbs 自由能 & $G=H-TS=U+pV-TS$。\\
+自由能微分 & $\mathrm dF=-S\,\mathrm dT-p\,\mathrm dV$；$\mathrm dG=-S\,\mathrm dT+V\,\mathrm dp$。\\
+Maxwell 关系 & $(\partial S/\partial V)_T=(\partial p/\partial T)_V$。\\
+化学势 & $\mu_i=(\partial G/\partial n_i)_{T,p,n_{j\ne i}}$。\\
+Clapeyron 方程 & $\mathrm dp/\mathrm dT=L/(T\Delta v)$。\\
+绝热关系 & $pV^\gamma=\text{const}$，$TV^{\gamma-1}=\text{const}$，$\gamma=C_p/C_V$。\\
+MB 速率分布 & $f(v)=4\pi(m/2\pi k_BT)^{3/2}v^2e^{-mv^2/(2k_BT)}$。\\
+典型速率 & $v_p=\sqrt{2k_BT/m}$，$v_{\rm rms}=\sqrt{3k_BT/m}$。\\
+Boltzmann 熵 & $S=k_B\ln W$。\\
+正则配分函数 & $Z=\sum_i e^{-\beta E_i}$，$\beta=1/(k_BT)$。\\
+自由能与配分函数 & $F=-k_BT\ln Z$。\\
+平均能量 & $\langle E\rangle=-(\partial\ln Z/\partial\beta)_{T,V}$。\\
+能量涨落方差 & $\langle(\Delta E)^2\rangle=k_BT^2C_V$。\\
+混合熵 & $\Delta S_{\rm mix}=-nR\sum_i x_i\ln x_i$。\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +175,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表（1660–1961）}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,34 +188,55 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1660 & Boyle 提出气体压强与体积反比关系 & 最早的经验气体定律之一。\\
+1802 & Gay-Lussac 整理气体温度–体积关系 & 气体定律走向定量。\\
+1824 & Carnot 出版《关于火的动力的思考》 & 可逆循环与效率上限进入理论视野。\\
+1843 & Joule 发表热功当量测量 & 热与功按固定比值互换获得实验支持。\\
+1847 & Helmholtz 发表《论力的守恒》 & 能量守恒在热、机械、电磁间系统综合。\\
+1848 & Kelvin 提出绝对热力学温标 & 温度标度脱离测温物质。\\
+1850 & Clausius 发表第二定律方向表述 & 第二定律成为独立宏观约束。\\
+1851 & Kelvin 给出等价的第二定律表述 & 两种表述等价性确立。\\
+1857 & Clausius 提出分子运动论并估平均自由程 & 热现象获得分子模型解释。\\
+1865 & Clausius 命名熵并给出可逆传热定义 & 方向判据获得状态函数载体。\\
+1867 & Maxwell 发表气体速度分布律 & 统计概率分布进入物理理论。\\
+1872 & Boltzmann 提出 $H$ 定理 & 从碰撞方程证明趋向平衡。\\
+1873 & van der Waals 提出修正气体状态方程 & 定性描述气液共存与临界点。\\
+1875–1878 & Gibbs 发表《论多相物质的平衡》 & 建立化学势、相律与多相平衡理论。\\
+1877 & Boltzmann 建立熵与微观态计数的对应 & 宏观熵获得概率诠释。\\
+1902 & Gibbs 出版《统计力学基本原理》 & 系综理论系统化，覆盖一般多体体系。\\
+1906 & Nernst 提出热定理（第三定律） & 标定熵的绝对零点参照。\\
+1924 & Bose 提出光子统计，Einstein 推广到物质气体 & 玻色统计建立。\\
+1926 & Fermi 与 Dirac 提出费米–狄拉克统计 & 电子等粒子的统计规律成形。\\
+1931 & Onsager 证明倒易关系 & 线性非平衡热力学获得对称约束。\\
+1937 & Landau 提出连续相变平均场框架 & 序参量自由能展开描述相变。\\
+1944 & Onsager 严格求解二维 Ising 模型 & 统计力学精确解范例，暴露平均场局限。\\
+1945 & Prigogine 提出最小熵产生原理 & 近平衡定态的熵产生特征被表述。\\
+1961 & Mitchell 提出化学渗透假说 & 质子梯度驱动 ATP 合成获得机制解释。\\
 \end{longtable}
 
 % @appendix D
 \chapter{二十条常见误解}
 \markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
 
-% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 平衡态不是粒子静止，而是宏观平均性质不变，微观粒子仍在运动碰撞。
+  \item 孤立系统是理想化参照，现实系统大多与环境有不同程度交换。
+  \item 温度不是物体含有的热量，热是过程中传递的能量。
+  \item 功与热都是过程量，不能说系统含有多少功或热。
+  \item 焓不是自由使用的能量，其变化仍受两条定律共同约束。
+  \item 定压热容大于定容热容来自膨胀补偿体积功，不是测量误差。
+  \item 第二定律不禁止局部熵减，判据对象是孤立总系统。
+  \item Carnot 效率公式是可逆上限，真实热机只能接近不能达到。
+  \item 熵不是能量形式，不参与能量守恒账。
+  \item 不可逆过程熵变不能沿真实路径用 $\delta Q/T$ 直接积分。
+  \item 熵增不等于能量耗散，扩散与热传导也伴随熵增。
+  \item 自由能极小判据只在给定约束下成立，换约束要换势函数。
+  \item 化学势不是压强，分别决定物质流与机械流方向。
+  \item 沸腾是一级相变，不是水分子分解。
+  \item 加压不必然降低熔点，熔化线斜率由体积差符号决定。
+  \item 临界点以上不存在普通液气界面，超临界流体不是高压气体。
+  \item 理想气体是稀薄真实气体的一阶近似，不是凭空虚构。
+  \item 系综不是复制出的一堆真实样品，而是概率分布集合。
+  \item 配分函数不是可测宏观量，可测的是其对数导出的热力学量。
+  \item 稳态有持续流通过，不等于无净流的平衡态。
 \end{enumerate}
