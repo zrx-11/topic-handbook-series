@@ -1130,12 +1130,12 @@
       "parts": 2,
       "chapters": 32,
       "sections": 178,
-      "pages": 87,
+      "pages": 98,
       "bookmarks": 212,
       "positioning": "",
       "deps": [],
-      "src_hash": "43a51b604931b484cc31efb73f6394d2628bbd6f00108f9d190ef705774b5cfc",
-      "cjk_chars": 34028
+      "src_hash": "7ad469e3a041ce0f087d348cb80a42e52b0386be82ce82e70bae189ac336064f",
+      "cjk_chars": 51668
     },
     {
       "order": "52",
@@ -1147,12 +1147,12 @@
       "parts": 2,
       "chapters": 32,
       "sections": 178,
-      "pages": 85,
+      "pages": 97,
       "bookmarks": 212,
       "positioning": "",
       "deps": [],
-      "src_hash": "df24ab55b6d118af7b2a45b19bd2cb89fca473112aa9a14ce6c894e688727592",
-      "cjk_chars": 31640
+      "src_hash": "f58d2dfe26014e8234f9d224dad3caf53fe67faeb3be41764739015da48f7eaa",
+      "cjk_chars": 54509
     },
     {
       "order": "53",
@@ -1164,12 +1164,12 @@
       "parts": 2,
       "chapters": 32,
       "sections": 178,
-      "pages": 81,
+      "pages": 105,
       "bookmarks": 212,
       "positioning": "",
       "deps": [],
-      "src_hash": "aacf58ceaa8699253ca6a9c4a1f42640deadf11fd97c983729acdcaa1cc62e8c",
-      "cjk_chars": 30592
+      "src_hash": "3bd842f30eec143d56cdc9f2517aa3fede26115f6168cf2595a1b74feeea44fb",
+      "cjk_chars": 54902
     },
     {
       "order": "54",
@@ -1181,12 +1181,12 @@
       "parts": 2,
       "chapters": 32,
       "sections": 178,
-      "pages": 79,
+      "pages": 84,
       "bookmarks": 212,
       "positioning": "",
       "deps": [],
-      "src_hash": "44d5087a02830e66eff633b6777ef537e93b067a82195c9c4a20c95b42dab095",
-      "cjk_chars": 28722
+      "src_hash": "20ba414b1c5500dbebc9c965cae4d02ecb5db2d7de53d46b56ef077336a22bb1",
+      "cjk_chars": 43199
     },
     {
       "order": "55",
@@ -1198,12 +1198,12 @@
       "parts": 2,
       "chapters": 32,
       "sections": 178,
-      "pages": 75,
+      "pages": 84,
       "bookmarks": 212,
       "positioning": "",
       "deps": [],
-      "src_hash": "7ee0471cd8219c0f0628f06a96b9bc32ddd0fd8adad5254004d9f34040905c84",
-      "cjk_chars": 26283
+      "src_hash": "f064c0fdd79b9226f15d7eae9deabb3fd0996ec0df21467edea813dd21f2ce73",
+      "cjk_chars": 43705
     },
     {
       "order": "56",
@@ -1215,12 +1215,12 @@
       "parts": 2,
       "chapters": 32,
       "sections": 178,
-      "pages": 75,
+      "pages": 84,
       "bookmarks": 212,
       "positioning": "",
       "deps": [],
-      "src_hash": "6e93b8efb7f3eb8310c3771441ce8156f251d691348c0917bf4b13aae6b3af5f",
-      "cjk_chars": 25193
+      "src_hash": "0984c9bf09063d9ecf3a2286392a8b39a7a5e0ac81e958b44d8528a7a0001e55",
+      "cjk_chars": 44241
     },
     {
       "order": "57",
@@ -1232,12 +1232,12 @@
       "parts": 2,
       "chapters": 32,
       "sections": 178,
-      "pages": 82,
+      "pages": 95,
       "bookmarks": 212,
       "positioning": "",
       "deps": [],
-      "src_hash": "af5199a621332654a0a1d626f791d08dedb2e6c9b521f8963a1374b8a187cd94",
-      "cjk_chars": 27535
+      "src_hash": "8197c2dd2155fe4b7007d2d09439c5b2db8462fb5d175e8dd8ec8da37f01f21d",
+      "cjk_chars": 47422
     },
     {
       "order": "58",
@@ -1508,7 +1508,7 @@
       "bookmarks": 198,
       "positioning": "一部从传染数到干预评估的方法史",
       "deps": [],
-      "src_hash": "168fbbe6bbe0cfda0e524d4e4e77915b99754b035b685fea584789591746373e",
+      "src_hash": "2b7746658a1f037f1db20fcea7ef3dbbd4f5bca480173e4b3a3a206fc9e6227d",
       "cjk_chars": 57739
     },
     {
@@ -1869,8 +1869,8 @@
       "bookmarks": 209,
       "positioning": "一部关于熵、系综与相变的手册",
       "deps": [],
-      "src_hash": "3baad25e70fb9b4325781d5410d0e2721e15f5cacc427d82042e7884e227fa55",
-      "cjk_chars": 54591
+      "src_hash": "935070d6b823c7ee37fdf93835d2ac550bbc53dc2b33733a2d2120924207ab36",
+      "cjk_chars": 54579
     },
     {
       "order": "95",

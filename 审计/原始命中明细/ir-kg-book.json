@@ -1,51 +1,10 @@
 {
  "name": "检索与图谱",
  "M1": {
-  "n_terms": 114,
-  "bare": 10,
-  "rate": 0.08771929824561403,
-  "detail": [
-   {
-    "term": "1990",
-    "ctx": "前 k 条结果、交人工判定的评估构造方法；相关性判定是指人工给出的查询与文档是否相关的标签；检索实验是指在固定测试集上比较系统或参数的受控实验；基线系统是指作为对照、用于证明新方法"
-   },
-   {
-    "term": "1992",
-    "ctx": "TREC 因此定期更换查询集，并保留不公开的测试集。代价是历史分数不可直接横比，只能在同一批次内比较。 史料注：三处细节 一、TREC 首届。1992 年 NIST 组织第一届文本"
-   },
-   {
-    "term": "1998",
-    "ctx": "xtbf二、AltaVista。1995 年数字设备公司推出，支持全文检索，一度是访问量最大的搜索站点。 三、PageRank 论文。Brin 与 Page 1998 年在 WWW"
-   },
-   {
-    "term": "1999",
-    "ctx": "加事实、不能轻易删事实，噪声会沿规则传播。封闭世界假设更符合业务校验，却与语义网的设计前提冲突。 史料注：三处细节 一、RDF 成为推荐标准。1999 年 W3C 发布 RDF 模"
-   },
-   {
-    "term": "2002",
-    "ctx": "结果线上点击高，人工判定却未必更相关。团队若只追离线指标，容易做出“标题党优化器”。 史料注：三处细节 一、RankSVM。Joachims 2002 年把排序转成成对分类，用 S"
-   },
-   {
-    "term": "2005",
-    "ctx": " 一、RankSVM。Joachims 2002 年把排序转成成对分类，用 SVM 学习查询内的相对顺序。 二、RankNet。Burges 等 2005 年提出用神经网络与成对损"
-   },
-   {
-    "term": "2013",
-    "ctx": "量）限制。这一章看双塔、 近似最近邻与它们的代价。 词嵌入 词嵌入（word embedding）把词项映射到低维实数向量，使语义相近的词距离更近。word2vec 2013 年用"
-   },
-   {
-    "term": "2016",
-    "ctx": "关系类型换取可控精度。代价是新业务需求要另建子图。 史料注：三处细节 一、Freebase。2007 年上线，采用社区编辑与类型化主题的模式，2016 年停止写入并迁移至 Wiki"
-   },
-   {
-    "term": "2018",
-    "ctx": "上下文，太大稀释匹配信号。切块策略成为检索质量的新变量，且与召回、精排耦合，难以单独调优。 史料注：三处细节 一、BERT。Devlin 等 2018 年发表 BERT，用双向 T"
-   },
-   {
-    "term": "2020",
-    "ctx": "IKM 发表深度结构化语义模型，用双塔做查询与文档匹配。 三、FAISS 与 DPR。FAISS 2017 年由 Facebook 开源；Karpukhin 等 2020 年在 E"
-   }
-  ]
+  "n_terms": 84,
+  "bare": 0,
+  "rate": 0.0,
+  "detail": []
  },
  "M2": {
   "chapters": 21,
@@ -238,7 +197,7 @@
   ]
  },
  "M3": {
-  "refs": 42,
+  "refs": 44,
   "forward_bad": 0,
   "detail": []
  },
@@ -254,23 +213,23 @@
    },
    {
     "ch": "从 Memex 到远程主机（1945–1970）",
-    "kind": "cited",
-    "sentence": "1945 年的 Memex 设想把个人文献装进 缩微胶片，用链接跳转；"
+    "kind": "verified",
+    "sentence": "1960 年代的联机系统则把索引放在大型机上，由专业检索员代查。"
    },
    {
     "ch": "从 Memex 到远程主机（1945–1970）",
     "kind": "verified",
-    "sentence": "Ted Nelson 1965 年提出 超文本（hypertext）一词，把“链接”从装置里抽出来，变成可复用的结构。"
+    "sentence": "联机检索的起点 1960 年代出现 SDC ORBIT 与 Lockheed Dialog 等 联机检索服务，1971 年 MEDLINE 联机上线，1972 年 Dialog 对外商用。"
    },
    {
     "ch": "从 Memex 到远程主机（1945–1970）",
     "kind": "verified",
-    "sentence": "1971 年 MEDLINE 联机后，同样一次布尔检索平均 10 分钟返回。"
+    "sentence": "史料注：三处细节 一、Bush 1945 年发表的《As We May Think》。"
    },
    {
     "ch": "从 Memex 到远程主机（1945–1970）",
     "kind": "verified",
-    "sentence": "Ted Nelson 在 1965 年 ACM 全国会议的论文中使用 hypertext 一词，后来在《Literary Machines》中展开。"
+    "sentence": "MEDLINE 1971 年联机上线；"
    },
    {
     "ch": "从 Memex 到远程主机（1945–1970）",
@@ -280,7 +239,7 @@
    {
     "ch": "布尔系统的工业化（1970–1980）",
     "kind": "verified",
-    "sentence": "1971 年 MEDLINE 联机服务上线，此前 MEDLARS 以批处理方式运行，一次检索需数周。"
+    "sentence": "1971 年 MEDLINE 联机服务上线，此前 MEDLARS 以批处理方式运行，一次检索需数周；"
    },
    {
     "ch": "统计检索与 TREC（1990–1999）",
@@ -290,22 +249,22 @@
    {
     "ch": "统计检索与 TREC（1990–1999）",
     "kind": "verified",
-    "sentence": "1992 年 NIST 组织第一届文本检索会议，设 ad hoc 与 routing 两个 track，使用统一语料与判定。"
+    "sentence": "1992 年 NIST 组织第一届文本检索会议，设 ad hoc 与 routing 两个 track，使用统一语料与判定；"
    },
    {
     "ch": "链接投票与网络搜索（1990–2005）",
     "kind": "verified",
-    "sentence": "这一章看 1990 年代到 2000 年代初的网络检索，代价是覆盖面与 spam 的军备竞赛同时开始。"
+    "sentence": "本章看 1990 年代到 2000 年代初的网络检索；"
    },
    {
     "ch": "链接投票与网络搜索（1990–2005）",
     "kind": "verified",
-    "sentence": "Brin 与 Page 1998 年在 WWW 会议发表《The Anatomy of a Large-Scale Hypertextual Web Search Engine》，给出 PageRank 与 Google 架构。"
+    "sentence": "Brin 与 Page 1998 年在 WWW 会议发表《The Anatomy of a Large-Scale Hypertextual Web Search Engine》，给出 PageRank 与 Google 架构；"
    },
    {
     "ch": "排序学习与点击观测（2002–2012）",
     "kind": "verified",
-    "sentence": "Burges 2010 年将 LambdaRank 的梯度与 MART 提升树结合，成为多年 NDCG 榜单的强基线。"
+    "sentence": "Burges 2010 年将 LambdaRank 的梯度与 MART 提升树结合，成为多年 NDCG 榜单的强基线；"
    },
    {
     "ch": "语义网与开放数据（1999–2012）",
@@ -320,7 +279,7 @@
    {
     "ch": "语义网与开放数据（1999–2012）",
     "kind": "verified",
-    "sentence": "SPARQL 1.0 于 2008 年成为推荐标准。"
+    "sentence": "SPARQL 1.0 于 2008 年成为推荐标准，配套 RDF 图的查询与访问接口。"
    },
    {
     "ch": "知识图谱的工程化（2007–2020）",
@@ -330,7 +289,7 @@
    {
     "ch": "知识图谱的工程化（2007–2020）",
     "kind": "cited",
-    "sentence": "2012 年 5 月推出，在搜索结果右侧展示实体卡片，数据来自 Freebase、维基百科与自建抽取。"
+    "sentence": "2012 年 5 月推出，在搜索结果右侧展示实体卡片，数据来自 Freebase、维基百科与自建抽取；"
    },
    {
     "ch": "表示学习与向量召回（2013–2020）",
@@ -340,12 +299,12 @@
    {
     "ch": "表示学习与向量召回（2013–2020）",
     "kind": "verified",
-    "sentence": "Huang 等 2013 年在 CIKM 发表深度结构化语义模型，用双塔做查询与文档匹配。"
+    "sentence": "Huang 等 2013 年在 CIKM 发表深度结构化语义模型，用双塔做查询与文档匹配；"
    },
    {
     "ch": "图表示与图谱补全（2013–2020）",
     "kind": "verified",
-    "sentence": "Bordes 等 2013 年在 NeurIPS 提出 TransE，把关系建模为向量平移。"
+    "sentence": "Bordes 等 2013 年在 NeurIPS 提出 TransE，把关系建模为向量平移；"
    }
   ]
  }

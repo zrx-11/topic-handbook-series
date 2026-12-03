@@ -790,11 +790,11 @@
     "slug": "ir-kg-book",
     "file": "ir-kg-book.pdf",
     "path": "./pdf/ir-kg-book.pdf",
-    "pages": 87,
+    "pages": 98,
     "bookmarks": 212,
     "url": "",
-    "bytes": 746476,
-    "md5": "7f3432e744acdc0096ec31c8978383c6",
+    "bytes": 854264,
+    "md5": "feec60c09664bb7d025bd8bdc1b67a96",
     "ok": true
   },
   {
@@ -804,11 +804,11 @@
     "slug": "semantics-book",
     "file": "semantics-book.pdf",
     "path": "./pdf/semantics-book.pdf",
-    "pages": 85,
+    "pages": 97,
     "bookmarks": 212,
     "url": "",
-    "bytes": 675420,
-    "md5": "8edd05f26d7950fec06c26d8e1e1d104",
+    "bytes": 798422,
+    "md5": "f53033c9fdfafd2b2f68e81c15ec0d9c",
     "ok": true
   },
   {
@@ -818,11 +818,11 @@
     "slug": "game-book",
     "file": "game-book.pdf",
     "path": "./pdf/game-book.pdf",
-    "pages": 81,
+    "pages": 105,
     "bookmarks": 212,
     "url": "",
-    "bytes": 689098,
-    "md5": "609d2e3d0b92c9be6f064dc26a3bf6c6",
+    "bytes": 874652,
+    "md5": "9674ebbc38e2a7e27a290ab8e7b1bd24",
     "ok": true
   },
   {
@@ -832,11 +832,11 @@
     "slug": "neuro-book",
     "file": "neuro-book.pdf",
     "path": "./pdf/neuro-book.pdf",
-    "pages": 79,
+    "pages": 84,
     "bookmarks": 212,
     "url": "",
-    "bytes": 693452,
-    "md5": "ecdfc6b8a9c23664fd21bfa39a59aa91",
+    "bytes": 815663,
+    "md5": "4f197d97e59ec9ce6a2675850b1551ce",
     "ok": true
   },
   {
@@ -846,11 +846,11 @@
     "slug": "bio-book",
     "file": "bio-book.pdf",
     "path": "./pdf/bio-book.pdf",
-    "pages": 75,
+    "pages": 84,
     "bookmarks": 212,
     "url": "",
-    "bytes": 669506,
-    "md5": "42213201d52212a2434257807f57c2c5",
+    "bytes": 829229,
+    "md5": "e3bdbc75c75eeb2074343e569651547e",
     "ok": true
   },
   {
@@ -860,11 +860,11 @@
     "slug": "chem-book",
     "file": "chem-book.pdf",
     "path": "./pdf/chem-book.pdf",
-    "pages": 75,
+    "pages": 84,
     "bookmarks": 212,
     "url": "",
-    "bytes": 644012,
-    "md5": "3ff9d32360640963bfb13ce64c4002da",
+    "bytes": 819299,
+    "md5": "e2ca2dd40a9a81486a1762619c70f1f9",
     "ok": true
   },
   {
@@ -874,11 +874,11 @@
     "slug": "phys-book",
     "file": "phys-book.pdf",
     "path": "./pdf/phys-book.pdf",
-    "pages": 82,
+    "pages": 95,
     "bookmarks": 212,
     "url": "",
-    "bytes": 696299,
-    "md5": "b5e796f96bf788f39e19d44ef842f341",
+    "bytes": 848184,
+    "md5": "ee3a9edbeb419717db535546229b7fb7",
     "ok": true
   },
   {
@@ -1101,8 +1101,8 @@
     "pages": 93,
     "bookmarks": 198,
     "url": "",
-    "bytes": 834686,
-    "md5": "78355fe76b9989a455bd154acbd43237",
+    "bytes": 834684,
+    "md5": "ab43391bf86536bbaf8ad1e9de9d9a01",
     "ok": true
   },
   {
@@ -1396,7 +1396,7 @@
     "bookmarks": 209,
     "url": "",
     "bytes": 893649,
-    "md5": "62a6ed83d99ff6bac0115aeea289823c",
+    "md5": "51527613430e73023775068b4e8aa2f6",
     "ok": true
   },
   {
