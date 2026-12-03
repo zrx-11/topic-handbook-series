@@ -1,12 +1,25 @@
 {
-  "slug": "_template",
-  "title": "书名（占位）",
-  "subtitle": "一句话副题（占位）",
-  "category": "分类（占位）",
-  "group": "main",
-  "chapters": 21,
+  "slug": "TODO-slug",
+  "name": "TODO-册名",
+  "sub": "TODO-副题：一句话",
+  "category": "TODO-六类之一：数学与形式 / 计算与机器 / 智能与技术社会 / 语言与符号 / 科学与方法 / 哲学与存在",
+  "order": "TODO-两位编号，接正编末册之后",
+  "positioning": "TODO-定位一句话：本册讲什么，不讲什么",
   "parts": 2,
+  "chapters": 21,
+  "appendices": 11,
+  "boundary": {
+    "with": [],
+    "note": "TODO-与既有册的分工：那册讲什么，本册讲什么；本册引用其结论时只引结论、不复述推导"
+  },
   "deps": [],
-  "metrics": {"pages": null, "bookmarks": null, "cjk_chars": null},
-  "src_hash": null
+  "interref": [
+    {
+      "book": "TODO-互引册名",
+      "rel": "前提 | 共用概念 | 相反",
+      "first": "TODO-a | b（哪一册在先）",
+      "why": "TODO-为什么需要这条互引",
+      "bridge": false
+    }
+  ]
 }

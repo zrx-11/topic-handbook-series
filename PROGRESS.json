@@ -9,7 +9,8 @@
     {"id": "M4", "name": "构建与合并脚本", "status": "done", "note": "单册/全量/一致性/合并/dry-run"},
     {"id": "M5", "name": "文档与接手协议", "status": "done", "note": "docs/ 全套 + AGENTS.md 六项"},
     {"id": "M6", "name": "全量 PDF 重编译", "status": "pending", "note": "待机器时间，回填实测耗时"},
-    {"id": "M7", "name": "v1.1.0 发版", "status": "blocked", "note": "等质量修复与第 44 册《密码学》落地后由用户触发"}
+    {"id": "M7", "name": "v1.1.0 发版", "status": "blocked", "note": "等质量修复与第 44 册《密码学》落地后由用户触发"},
+    {"id": "M8", "name": "生成层脚手架并入", "status": "done", "note": "prompts 8 份、newbook/newbook-check 命令、src/_template 27 文件；五项指标口径复用 tools/check/，未另立判定"}
   ],
   "records": [
     {"id": "R1", "date": "2026-12-03", "title": "矩阵源码回填", "detail": "以 clean-src/matrix-book 为准回填 9.4「ω：从 Strassen 到 9/4」节与附录 K；单册重编 75 页 / 186 书签 / 11 附录，error=0、Overfull=0；重算 src_hash 并替换仓库内旧 71 页 PDF。全书全量重编尚未跑。"}
@@ -20,7 +21,8 @@
     {"id": "T3", "task": "全量 make build-all 并回填 PIPELINE 实测耗时", "status": "open"},
     {"id": "T4", "task": "合并工程附录字母连续编号与四级大纲嵌套", "status": "open"},
     {"id": "T5", "task": "接 pandoc MathML 语料转换到 reader", "status": "open"},
-    {"id": "T6", "task": "第 44 册《密码学》入册", "status": "open"}
+    {"id": "T6", "task": "第 44 册《密码学》入册", "status": "open"},
+    {"id": "T7", "task": "《密码学》样本册装配中", "status": "open", "note": "装配线产出 clean-src/crypto-book 后，回填 docs/GENERATE.md 真实成本表与 src_hash，再并入目录/星云"}
   ],
   "blockers": [
     {"id": "B1", "task": "矩阵卷源码滞后已发布 PDF（缺 ω 节与附录 K）", "impact": "consistency 该册 CJK 不达标", "owner": "正文回填，工程化边界外", "status": "resolved", "resolved": "2026-12-03 源码回填并单册重编对齐 75 页 / 186 书签 / 11 附录"},

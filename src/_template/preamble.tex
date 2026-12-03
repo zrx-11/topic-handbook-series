@@ -1,5 +1,10 @@
 % ============================================================
-%  preamble.tex — 版式、字体、颜色、宏包
+%  preamble.tex — 版式、字体、颜色、宏包（脚手架母版，禁止改版式常量）
+%  待改字段仅四处，均以 \TODO 标出：
+%    1. \fancyhead[R] 页眉书名简称
+%    2. pdftitle
+%    3. pdfsubject
+%    4. pdfkeywords
 % ============================================================
 \usepackage{fontspec}
 \setmainfont{TeX Gyre Termes}
@@ -118,7 +123,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize\sffamily\color{graytx}\leftmark}
-\fancyhead[R]{\footnotesize\sffamily\color{graytx}矩阵}
+\fancyhead[R]{\footnotesize\sffamily\color{graytx}\TODO{页眉书名简称，2–6 字}}
 \fancyfoot[C]{\footnotesize\sffamily\color{graytx}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
@@ -174,8 +179,10 @@
 % ---------- 行内强调 ----------
 \newcommand{\term}[1]{\textbf{#1}}
 \newcommand{\en}[1]{\textsf{\small #1}}
+% 占位标记：完稿时所有 \TODO 必须被真实内容替换；newbook-check 按残留计数判失败。
+\newcommand{\TODO}[1]{\textbf{[未写：#1]}}
 
-% ---------- 数学常用 ----------
+% ---------- 数学常用（仅保留通用记号；主题专属记号在正文局部定义） ----------
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\argmin}{\operatorname*{arg\,min}}
 \newcommand{\argmax}{\operatorname*{arg\,max}}
@@ -183,14 +190,6 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\C}{\mathbb{C}}
-\newcommand{\softmax}{\operatorname{softmax}}
-\newcommand{\LN}{\operatorname{LayerNorm}}
-\newcommand{\RMSNorm}{\operatorname{RMSNorm}}
-\newcommand{\Attn}{\operatorname{Attn}}
-\newcommand{\MHA}{\operatorname{MHA}}
-\newcommand{\FFN}{\operatorname{FFN}}
-\newcommand{\concat}{\operatorname{Concat}}
-\newcommand{\dk}{\sqrt{d_k}}
 \newcommand{\E}{\operatorname{\mathbb{E}}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
@@ -215,9 +214,9 @@
 % ---------- 超链接与书签 ----------
 \usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true,bookmarksdepth=3,pdfencoding=auto]{hyperref}
 \hypersetup{
-  pdftitle={矩阵：一部结构演化史（合订本）},
-  pdfsubject={古代解方程至 2026：矩阵作为变换坐标表示、算子与硬件指令的技术史},
-  pdfkeywords={矩阵史, 线性代数, 行列式, 特征值, SVD, 数值线性代数, BLAS, LAPACK, 张量, Tensor Core},
+  pdftitle={\TODO{PDF 标题：《册名：副题》}},
+  pdfsubject={\TODO{一句话内容提要}},
+  pdfkeywords={\TODO{主题词 1, 主题词 2, 主题词 3}},
   pdfcreator={XeLaTeX}
 }
 

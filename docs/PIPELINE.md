@@ -36,8 +36,21 @@ make check-env    # 严格检查，缺必需项退出非 0
 | 2.1 五项指标 + 结构校验 | `src/` + `data/*.json` | `build/report.json` | `make check` |
 | 2.2 状态台账 | `build/report.json` | `docs/STATUS.md` | 同上，`gen_status.py` 顺带刷新 |
 
-## 3. PDF 构建（`tools/build/`，需 XeLaTeX + 字体）
+## 2.5 新增一册（生成层，`tools/newbook/`、`prompts/`）
 
+入口与口径见 `docs/GENERATE.md`；八阶段分步模板在 `prompts/01–08`。顺序五条命令：
+
+| 步 | 动作 | 命令 |
+| --- | --- | --- |
+| 1 | 起骨架（默认落 `src/<slug>/`；试跑可 `BOOKOUT=build/<slug>` 不入库） | `make newbook SLUG=<slug> TITLE=<册名> SUB=<副题> CATEGORY=<六类> [BOOKOUT=<dir>] [DRY=--dry-run]` |
+| 2 | 写八阶段：大纲 → 部一 9 章 → 部二 12 章 → 附录 A–K → 清洗 → 索引 → 星云卡 → 验收 | 按 `prompts/01-outline.md` … `prompts/08-accept.md` 逐份执行 |
+| 3 | 清掉试跑产物 | `make clean`（仅清 `build/`、`tex2html-out/`） |
+| 4 | 单册验收 + 全量五项指标 | `make newbook-check SLUG=<slug>`，过再 `make check` |
+| 5 | 并入目录 / 星云：补 `slug-map.json`、目录快照，刷新台账与星云索引 | `make data` → `make catalog` → `make vault`（目录版 / 阅读器 / Release / Pages 由后续同步环节并入） |
+
+> 生成层只产源码与验收；不直接写 `pdf/`、`catalog/`、根目录 `index.html`，不推 Pages / Release。
+
+## 3. PDF 构建（`tools/build/`，需 XeLaTeX + 字体）
 | 步 | 输入 | 输出 | 命令 |
 | --- | --- | --- | --- |
 | 3.1 单册 | `src/<slug>/` | `build/<slug>/main.pdf`（不写 `pdf/`） | `make build-book SLUG=matrix-book` |

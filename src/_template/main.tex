@@ -1,8 +1,3 @@
-% ============================================================
-%  _template/main.tex — 新册骨架（从 matrix-book 抽取，去正文）
-%  复制本目录为 src/<slug>/ 后：改封面标题 / 副题 / 部页题记，
-%  按 \input 清单填充 part1/ch01–09、part2/ch01–12 与两个附录。
-% ============================================================
 \documentclass[11pt,oneside,openany]{book}
 \input{preamble}
 
@@ -10,17 +5,7 @@
 \def\CTEXthechapter{第\chinese{chapter}章}
 
 % ======================= 封面 =======================
-\begin{titlepage}
-\thispagestyle{empty}
-\vspace*{3.6cm}
-\noindent{\sffamily\bfseries\fontsize{34}{44}\selectfont\color{ink}{书名}\par}
-\vspace{0.9cm}
-{\color{rust}\rule{3.2cm}{0.9pt}\par}
-\vspace{0.7cm}
-\noindent{\sffamily\fontsize{12}{21}\selectfont\color{graytx}{一句话副题}\par}
-\vfill
-\noindent{\sffamily\fontsize{8.2}{11}\selectfont\color{graytx}主题手册系列\quad·\quad 正文版\par}
-\end{titlepage}
+\input{cover/cover.tex}
 
 % ======================= 目录 =======================
 \frontmatter
@@ -33,8 +18,8 @@
 \mainmatter
 \pagestyle{fancy}
 
-% ======================= 第一部 =======================
-\part[读××之前]{读××之前\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}{部一副题}\quad·\quad 9 章 + 4 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}{部一题记}}}
+% ======================= 第一部（9 章 + 附录 A–D） =======================
+\part[\TODO{第一部短标题}]{\TODO{第一部标题}\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}\TODO{主题词}\quad·\quad 9 章 + 4 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}\TODO{部题记一句：本部看问题的入口。}}}
 \clearpage
 \setcounter{page}{1}
 \input{part1/ch01}
@@ -48,7 +33,7 @@
 \input{part1/ch09}
 \input{part1/appendix}
 
-% ======================= 第二部 =======================
+% ======================= 第二部（12 章 + 附录 E–K） =======================
 \clearpage
 \setcounter{chapter}{0}
 \renewcommand{\thechapter}{\arabic{chapter}}
@@ -56,7 +41,7 @@
 \makeatletter\renewcommand{\@chapapp}{Chapter}\makeatother
 \def\CTEXthechapter{第\chinese{chapter}章}
 \chapstyle
-\part[××的演化]{××的演化\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}{部二副题}\quad·\quad 12 章 + 7 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}{部二题记}}}
+\part[\TODO{第二部短标题}]{\TODO{第二部标题}\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}\TODO{年份区间}\quad·\quad 12 章 + 7 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}\TODO{部题记一句：对象如何被一次次重写。}}}
 \clearpage
 \input{part2/ch01}
 \input{part2/ch02}

@@ -79,8 +79,14 @@ def src_hash(slug: str) -> str:
     return h.hexdigest()
 
 
-def scan_book(slug: str, book_meta: dict):
-    src = path("src", slug)
+def scan_book(slug: str, book_meta: dict, src_dir=None):
+    """扫描单册五项指标。
+
+    src_dir 可选：指定册源码目录（默认 ``src/<slug>``）。供单册验收脚本
+    （tools/newbook/newbook_check.py）在非 src/ 位置的骨架上复用同一套口径，
+    避免出现两套判定分数。
+    """
+    src = src_dir or path("src", slug)
     issues = []
     group = book_meta.get("group", "main")
     blocks_map = BLOCKS_PRE if group == "pre" else BLOCKS_MAIN

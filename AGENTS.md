@@ -7,8 +7,9 @@
 1. `README.md` — 是什么、怎么跑、目录导航；
 2. `docs/SPEC.md` — 结构规格、清洗规则、五项指标、口径禁令；
 3. `docs/PIPELINE.md` — 每步输入/输出/命令/工具依赖；
-4. `docs/HANDOFF.md` — 当前状态、未决项、坑清单；
-5. `PROGRESS.json` — 机器可读的阶段、里程碑、待办、阻塞。
+4. `docs/GENERATE.md` — 生成层入口：从零起一册的骨架命令、八阶段 `prompts/` 与验收口径；
+5. `docs/HANDOFF.md` — 当前状态、未决项、坑清单；
+6. `PROGRESS.json` — 机器可读的阶段、里程碑、待办、阻塞。
 
 ## ② 不许动的约束
 
@@ -21,15 +22,18 @@
 
 ## ③ 怎么加一册新书
 
-1. 复制骨架：`cp -r src/_template src/<slug>`，填 `main.tex` 封面/部页题记与 `\input` 清单。
+入口先读 `docs/GENERATE.md`；八阶段分步模板在 `prompts/01-outline.md` … `prompts/08-accept.md`，陌生模型只读本文件 + 对应 prompt 即可开工。
+
+1. 起骨架：`make newbook SLUG=<slug> TITLE=<册名> SUB=<副题> CATEGORY=<六类>`（默认落 `src/<slug>/`；等价 `python3 tools/newbook/newbook.py ...`）。填 `cover/cover.tex` 封面、`main.tex` 部页题记与 `\input` 清单。
 2. 改元数据：
    - `tools/repo/slug-map.json` 加一条（order/name/slug/file/group）；
    - `tools/catalog/catalog_paged.json` 快照补该册部/章/节目录；
    - 重跑 `make data` 合成 `data/books.json` 与单册 `book.json`。
-3. 写正文：部一 9 章、部二 12 章 + 双附录，结构块按 SPEC 第 3 节。
+3. 写正文：按 `prompts/02–04` 写部一 9 章、部二 12 章 + 双附录，结构块按 SPEC 第 3 节。
 4. 跑命令：
 
 ```bash
+make newbook-check SLUG=<slug>   # 单册生成层验收（五项口径复用 make check）
 make data
 make build-book SLUG=<slug>
 make consistency SLUGS=<slug>

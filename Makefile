@@ -5,10 +5,15 @@ SLUG ?= matrix-book
 BOOKS ?= all
 OUT ?= merged
 DRY ?=
+TITLE ?=
+SUB ?=
+CATEGORY ?=
+BOOKOUT ?=
 comma := ,
 
 .PHONY: help setup check-env data check build-book build-all consistency \
-        reader catalog vault merge restyle renumber deploy-dry release clean
+        reader catalog vault merge restyle renumber deploy-dry release clean \
+        newbook newbook-check
 
 help:
 	@echo "目标："
@@ -16,6 +21,8 @@ help:
 	@echo "  check-env    严格环境检查（缺必需项即非 0）"
 	@echo "  data         由源码快照重建 data/ 台账（books/interref/vault/book-meta）"
 	@echo "  check        五项指标 + 结构校验 -> build/report.json，刷新 docs/STATUS.md"
+	@echo "  newbook      由骨架起一册新书：make newbook SLUG=<slug> TITLE=<册名> SUB=<副题> CATEGORY=<六类> [BOOKOUT=<dir>] [DRY=--dry-run]"
+	@echo "  newbook-check 单册生成层验收：make newbook-check SLUG=<slug> [BOOKOUT=<dir>]（五项口径复用 make check）"
 	@echo "  build-book   单册重编到 build/<SLUG>/（不覆盖 pdf/）"
 	@echo "  build-all    全量编译，记录耗时与机器规格"
 	@echo "  consistency  抽 6 册重编译，比对页数/书签/CJK"
@@ -48,6 +55,12 @@ check:
 
 build-book:
 	$(PY) tools/build/build_book.py $(SLUG) $(DRY)
+
+newbook:
+	$(PY) tools/newbook/newbook.py --slug $(SLUG) --title "$(TITLE)" --sub "$(SUB)" --category "$(CATEGORY)" $(if $(BOOKOUT),--out $(BOOKOUT),) $(DRY)
+
+newbook-check:
+	$(PY) tools/newbook/newbook_check.py $(if $(BOOKOUT),$(BOOKOUT),src/$(SLUG)) --slug $(SLUG)
 
 build-all:
 	$(PY) tools/build/build_all.py $(DRY)
