@@ -1,0 +1,208 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、帧缓冲与纹理体量估算。}输入：分辨率、通道数、位深。边界：只计显示阵列与纹理表本身，不含几何、中间缓冲与压缩；位深按每通道位数换算级数，字节数按像素数乘每像素字节数。代价：体量划定存储与带宽上限，几何与着色再省也不能越过输出阵列的体量边界。
+
+\noindent\textbf{二、射线数量与递归深度估算。}输入：像素数、交点平均分叉数、递归深度。边界：按均匀分叉取上限量级，不计阴影射线提前退出与加速结构跳过的测试；实际无反射或透明成分的表面分叉少于两条。代价：递归每加深一层，射线规模近似按分叉倍数增长，离线可承担的层数在实时预算下必须压缩。
+
+\noindent\textbf{三、样本数与噪声取舍。}输入：目标画面质量、BRDF 宽度、光源分布。边界：噪声量级按 $1/\sqrt{N}$ 下降，样本量提四倍噪声约降一半；重要性抽样带来的方差折减另计，有偏模型的系统偏差不随样本消失。代价：提样本压噪点要付线性增长的计算量，实时预算下只能在抽样策略上找折减。
+
+\noindent\textbf{四、辐射度面片规模估算。}输入：场景表面面积分布、面片密度。边界：配对组合数随面片数平方增长，不可见面片因子为零；因子采样方向数与迭代轮次另计。代价：面片加密改善均匀假设近似，但方程规模与因子表成本同步上升，视角无关只在静态场景摊薄。
+
+\noindent\textbf{五、实时帧预算分配。}输入：目标帧率、场景图元量、覆盖像素量。边界：帧预算由帧率倒数给出，60 帧约 16.7 毫秒、30 帧约 33.3 毫秒；先区分瓶颈在图元侧还是填充侧，再决定减几何、减取样还是减过滤。代价：实时质量是帧率、几何密度、纹理精度与着色复杂度的平衡，不存在单方面最优。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+显示分辨率 & $1920\times1080$ / $2560\times1440$ & 行列像素数，决定采样网格疏密\\
+通道配置 & RGB 三通道 / RGBA 四通道 & alpha 记覆盖比例，不单独表色\\
+通道位深 & 8 位 / 16 位浮点 & 8 位 256 级，浮点保留宽明暗范围\\
+帧缓冲每像素 & RGB 3 字节 / RGBA 4 或 8 字节 & 按通道数与位深折算\\
+离线递归深度 & 3–4 层 & 超深停止，未追踪反弹不计入颜色\\
+路径样本数 & 每像素 16 / 64 条 & 噪声按 $1/\sqrt{N}$ 量级下降\\
+邻近光子数 & 每交点约 50 个 & 区域大小在方差与模糊间权衡\\
+mipmap 冗余 & 全层级约基础层 $4/3$ & 预存冗余换取样效率\\
+目标帧率 & 60 帧 / 30 帧 & 帧预算约 16.7 / 33.3 毫秒\\
+LOD 切换 & 按视距选预生成网格 & 远距粗网格，近距细网格\\
+纹理过滤 & 双线性 / 各向异性 & 过滤越强，取样开销越大\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1963 & Sketchpad 交互绘图 & 图形成为可记录、可变换、可加约束的程序对象\\
+1969–1972 & 隐面消除路线 & 排序、区域细分与逐像素深度裁决三类方案分化\\
+1971–1975 & 经验着色模型 & Gouraud 顶点插值到 Phong 法线插值与镜面高光\\
+1976–1983 & 纹理与分级过滤 & 颜色贴图、凹凸扰动与 mipmap 逐级补细节与走样\\
+1980 & 递归光线追踪 & 反射、折射、阴影射线组织成可递归的求交程序\\
+1984–1986 & 全局光照框架 & 辐射度解漫反射反弹，渲染方程统一为方向积分\\
+1993–1996 & 双向光路与光子映射 & 光源侧光路独立成库，路径两端抽样对接\\
+1990s & 固定功能实时管线 & 光栅化各段固化为硬件，阴影贴图与 LOD 配套\\
+2001 & 可编程着色器 & 顶点与片元阶段开放可编程入口\\
+2007 & 通用 GPU 计算 & CUDA 一类接口把阵列算力用于图形之外的并行任务\\
+2018 & 实时光追混合管线 & 专用单元加速遍历求交，光栅化与光路计算同帧分工\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 部一第 1 章：分辨率定行列数，通道定颜色分量，位深定灰度层级；帧缓冲字节数按像素数乘每像素字节数。
+  \item 部一第 2 章：两点分量相减得位移向量；叉积 $(0,0,1)$，三角形面积为叉积长度之半。
+  \item 部一第 3 章：$w=1$ 为点、$w=0$ 为向量，平移项只对带点分量相加；复合矩阵按作用先后从右往左乘。
+  \item 部一第 4 章：覆盖判定给候选资格，最终颜色经深度比较与光照计算；深度缓冲逐像素比较，不依赖整体排序。
+  \item 部一第 5 章：Lambert 取 $\rho_d I\max(0,\mathbf n\cdot\mathbf l)$；法线经非均匀缩放后需用逆转置重新变换。
+  \item 部一第 6 章：放大插值纹素，缩小对纹素区域取平均；mipmap 按屏幕覆盖跨度选层级。
+  \item 部一第 7 章：射线 $\mathbf r(t)=\mathbf o+t\mathbf d$；包围盒不相交则内部图元整体跳过。
+  \item 部一第 8 章：出射辐射度为自发光加方向反射积分；噪声随样本数按 $1/\sqrt{N}$ 下降。
+  \item 部二第 1 章：端点引用带动相连线段；约束作为条件保持生效，区别于一次性摆放。
+  \item 部二第 2 章：画家算法按深度排序，交叉缠绕与循环遮挡需切割或换逐像素裁决；深度缓冲不依赖面序。
+  \item 部二第 3 章：Gouraud 插值顶点颜色，Phong 插值法线再算光照；半程向量用于镜面项。
+  \item 部二第 4 章：表面位置对应二维纹素表，面内坐标由重心坐标插值；凹凸贴图改受光方向，位移贴图才推顶点。
+  \item 部二第 5 章：相机射线找最近表面，阴影射线只判中间遮挡；射线数随深度与分叉倍数增长。
+  \item 部二第 6 章：形状因子由距离、朝向、可见性与立体角决定；辐射度方程右端为自发光，系数含因子与反照率。
+  \item 部二第 7 章：$L_o=L_e+\int f_r L_i(\mathbf n\cdot\omega_i)d\omega_i$；样本提四倍噪声约降一半。
+  \item 部二第 8 章：光子记录落点、方向与能量；光子图视角无关，多视角复用，几何光源改动需重建。
+  \item 部二第 9 章：变换装配随图元走，覆盖取样写缓冲随像素走；阴影贴图两步：光源记深度图，相机侧比远近。
+  \item 部二第 10 章：顶点着色器输出位置与待插值属性，片元着色器输出片元颜色；两段经插值属性衔接。
+  \item 部二第 11 章：内核按线程索引分工数据；求交测试与路径推进适合批量并行，噪声平方根关系不变。
+  \item 部二第 12 章：实时管线射线只补阴影、反射、遮蔽与间接光；基础可见性仍由光栅化与深度缓冲承担。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item Sutherland, I. E. Sketchpad: A Man-Machine Graphical Communication System. \emph{AFIPS Spring Joint Computer Conference}, 1963.
+  \item Whitted, T. An Improved Illumination Model for Shaded Display. \emph{Communications of the ACM} 23(6), 1980.
+  \item Goral, C. M., Torrance, K. E., Greenberg, D. P., Battaile, B. Modeling the Interaction of Light Between Diffuse Surfaces. \emph{SIGGRAPH}, 1984.
+  \item Kajiya, J. T. The Rendering Equation. \emph{SIGGRAPH}, Computer Graphics 20(4), 1986.
+  \item Jensen, H. W. Global Illumination Using Photon Maps. \emph{Eurographics Rendering Workshop}, 1996.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item Glassner, A. \emph{Principles of Digital Image Synthesis}. Morgan Kaufmann, 1995.
+  \item Dutré, P., Bala, K., Bekaert, P. \emph{Advanced Global Illumination}. 2nd ed., AK Peters/CRC, 2006.
+  \item Pharr, M., Jakob, W., Humphreys, G. \emph{Physically Based Rendering: From Theory to Implementation}. 3rd ed., Morgan Kaufmann, 2016.
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item Foley, J. D., van Dam, A., Feiner, S. K., Hughes, J. F. \emph{Computer Graphics: Principles and Practice}. 2nd ed., Addison-Wesley, 1996.
+  \item Watt, A. \emph{3D Computer Graphics}. 3rd ed., Addison-Wesley, 2000.
+  \item Shirley, P., Marschner, S. \emph{Fundamentals of Computer Graphics}. 4th ed., CRC Press, 2016.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RGB & 红绿蓝三通道颜色表示，首见部一第 1 章\\
+alpha & 覆盖比例或不透明度通道，首见部一第 1 章\\
+MSAA & 多重采样抗锯齿，首见部一第 4 章\\
+LOD & 细节层次，按视距切换网格密度，首见部一第 2 章\\
+BRDF & 双向反射分布函数，首见部一第 8 章\\
+BVH & 层次包围体，树状加速结构，首见部一第 7 章\\
+GI & 全局光照，含直接与间接反弹，首见部一第 8 章\\
+GPU & 图形处理器，首见部二第 9 章\\
+GPGPU & 通用 GPU 计算，首见部二第 11 章\\
+SIMT & 单指令多线程执行模型，首见部二第 11 章\\
+CUDA & 统一计算设备架构通用计算接口，首见部二第 11 章\\
+DXR & DirectX 光线追踪接口，首见部二第 12 章\\
+RTX & NVIDIA 实时光线追踪平台名称，首见部二第 12 章\\
+$\mathbf n$ & 表面法线单位向量，首见部一第 5 章\\
+$\mathbf l$ & 指向光源的单位向量，首见部一第 5 章\\
+$t$ & 射线距离参数，首见部一第 7 章\\
+$f_r$ & BRDF 反射函数，首见部一第 8 章\\
+$L_o,\ L_i$ & 出射与入射辐射度，首见部一第 8 章\\
+$F_{ij}$ & 面片间形状因子，首见部二第 6 章\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：深度缓冲取代面排序成为实时可见性标配}
+\begin{itemize}
+  \item 时间线：1972 年前后深度排序与区域细分方案先行；1974 年前后逐像素深度记录进入曲面细分研究；1980 年代图形加速器把深度缓冲固化为硬件逐像素比较单元，实时管线以深度缓冲为主、排序为辅。
+  \item 根因：面排序受交叉缠绕与循环遮挡牵制，排序框架内要切割面；深度缓冲把裁决规则从面间关系解耦，与光栅化按像素推进的组织对齐，显存扩大后逐像素存储代价被摊薄。
+  \item 可迁移教训：可见性裁决单位与存储条件共同决定方法走向，不能写成「某算法天然胜出」；排序与细分在内存受限、面数少的离线场景仍有位置。
+\end{itemize}
+
+\noindent\textbf{案例二：经验反射模型与物理 BRDF 的分工边界}
+\begin{itemize}
+  \item 时间线：1971 年 Gouraud 顶点插值着色，1975 年 Phong 给出法线插值与镜面高光，1977 年 Blinn 提出半程向量改进，1982 年 Cook–Torrance 以微表面几何描述反射分布；经验模型长期服务实时管线，物理口径由 BRDF 与渲染方程统一。
+  \item 根因：经验模型用少量可调分量逼近表面反射，计算便宜但不保证能量守恒与方向分布准确；当画面需要表达复杂反射与间接光照，局部经验项不足，必须引入方向积分框架。
+  \item 可迁移教训：近似模型的适用范围由假设条件划定，便宜的经验近似在其边界内有效；超出边界后换模型，而不是给经验项继续堆参数。
+\end{itemize}
+
+\noindent\textbf{案例三：离线光线追踪进入实时预算的混合管线}
+\begin{itemize}
+  \item 时间线：1980 年代递归射线用于离线高质量画面；2000 年代通用并行接口提升批量射线吞吐；2018 年前后图形接口定义射线提交与命中回告，新一代硬件设置遍历求交专用单元，实时管线按环节混合光栅化与光路计算。
+  \item 根因：整帧路径追踪的样本与反弹成本超不出实时帧预算，纯光栅化的反射与间接光近似受限；软硬件积累到一定程度后，射线被拆成管线内可调用的局部光路计算，而非整帧改走路径追踪。
+  \item 可迁移教训：离线方法进入实时场景的条件是并行吞吐、加速结构与预算控制三者齐备；合流是环节分工，不是一条路线被另一条淘汰，成本约束始终在位。
+\end{itemize}

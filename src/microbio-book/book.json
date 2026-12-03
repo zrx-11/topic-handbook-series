@@ -1,0 +1,23 @@
+{
+  "slug": "microbio-book",
+  "title": "微生物学",
+  "subtitle": "一部关于代谢、生长与致病的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 19,
+  "parts": 2,
+  "positioning": "看不见的一大群怎么活着：形态与代谢、生长曲线与灭菌、致病与免疫、以及群落与抗生素耐药的选择压力。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "微生物学",
+  "sub": "代谢、生长与致病",
+  "order": 88,
+  "boundary": {
+    "with": [
+      "生物化学",
+      "生态学"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

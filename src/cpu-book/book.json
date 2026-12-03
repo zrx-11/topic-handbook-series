@@ -8,8 +8,6 @@
   "parts": 2,
   "deps": [
     "computer-book",
-    "lang-book",
-    "matrix-book",
     "proxy-book"
   ],
   "metrics": {

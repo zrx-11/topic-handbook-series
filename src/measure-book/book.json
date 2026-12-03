@@ -9,9 +9,7 @@
   "deps": [
     "matrix-book",
     "model-book",
-    "nonlinear-book",
-    "prob-book",
-    "science-book"
+    "nonlinear-book"
   ],
   "metrics": {
     "pages": 67,

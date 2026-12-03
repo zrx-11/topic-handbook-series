@@ -1,0 +1,23 @@
+{
+  "slug": "analchem-book",
+  "title": "分析化学",
+  "subtitle": "一部关于取样、分离与定量的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 19,
+  "parts": 2,
+  "positioning": "回答「这里面有什么、有多少」：取样与误差、滴定与电化学、光谱与色谱、以及检出限与不确定度的诚实表达。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "分析化学",
+  "sub": "取样、分离与定量",
+  "order": 86,
+  "boundary": {
+    "with": [
+      "物理化学",
+      "统计"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

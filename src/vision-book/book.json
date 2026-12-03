@@ -1,0 +1,16 @@
+{
+  "slug": "vision-book",
+  "title": "计算机视觉",
+  "subtitle": "一部从边缘到语义的表示史",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 99,
+    "bookmarks": 209,
+    "cjk_chars": 61804
+  },
+  "src_hash": "dd075a6aa7eb3aafca779afd372a46e3bd9f5742b75322b51bdca41ad26a6e34"
+}

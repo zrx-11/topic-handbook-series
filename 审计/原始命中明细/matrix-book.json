@@ -1,0 +1,399 @@
+{
+ "name": "矩阵",
+ "M1": {
+  "n_terms": 0,
+  "bare": 0,
+  "rate": null,
+  "detail": []
+ },
+ "M2": {
+  "chapters": 21,
+  "missing_total": 23,
+  "rows": [
+   {
+    "chapter": "向量空间与线性映射",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "秩与四子空间",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "特征值与特征向量",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "奇异值分解",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "条件数与数值病态",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "稀疏矩阵",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "分解与求解",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "范数与内积",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "浮点与数值稳定",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "前史：古代解方程",
+    "file": "ch01.tex",
+    "missing": [
+     "常见误解"
+    ]
+   },
+   {
+    "chapter": "1545 Cardano：三次方程与代数形式化",
+    "file": "ch02.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1750 Euler：行列式与克莱姆法则",
+    "file": "ch03.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1822 Gauss：消去法与最小二乘",
+    "file": "ch04.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1858 Cayley：矩阵作为代数对象",
+    "file": "ch05.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1873--1889：特征值与 SVD 前身",
+    "file": "ch06.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "20 世纪：算子与谱理论",
+    "file": "ch07.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1950s：Golub 与数值线性代数",
+    "file": "ch08.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1970s：BLAS 与分层实现",
+    "file": "ch09.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1990s：LAPACK 与稀疏计算",
+    "file": "ch10.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "2000s：张量与低秩",
+    "file": "ch11.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "2017 Tensor Core 与 2026 截点",
+    "file": "ch12.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   }
+  ],
+  "dangling": 38,
+  "dangling_detail": [
+   {
+    "ch": "向量空间与线性映射",
+    "sentence": " 一句话先有线性映射，后有矩阵；矩阵是映射在选定基下的坐标记录"
+   },
+   {
+    "ch": "向量空间与线性映射",
+    "sentence": " 换基则矩阵变，映射不变；先分清这两层，再谈乘法与逆"
+   },
+   {
+    "ch": "秩与四子空间",
+    "sentence": " 一句话秩是像的维数，零空间是被压掉的方向；四子空间两两正交、分住两侧"
+   },
+   {
+    "ch": "秩与四子空间",
+    "sentence": " 判方程组的解，先问 b 在不在列空间、解差在不在零空间"
+   },
+   {
+    "ch": "特征值与特征向量",
+    "sentence": " 一句话特征值是不变方向上的拉伸系数；对称矩阵最好，可对角化次之， 亏损矩阵只能上 Jordan 形"
+   },
+   {
+    "ch": "特征值与特征向量",
+    "sentence": " 先看是否对称，再谈对角化"
+   },
+   {
+    "ch": "奇异值分解",
+    "sentence": " 一句话SVD 对任意矩阵给出正交基与拉伸量；截断 SVD 是最优低秩逼近"
+   },
+   {
+    "ch": "奇异值分解",
+    "sentence": " 看一张表能不能压，先看奇异值尾巴掉得多快"
+   },
+   {
+    "ch": "条件数与数值病态",
+    "sentence": " 一句话条件数衡量解对输入扰动的放大倍数；它是问题的性质， 算法只能绕开或缓解"
+   },
+   {
+    "ch": "条件数与数值病态",
+    "sentence": " 先估条件数，再决定用直接法还是迭代法"
+   },
+   {
+    "ch": "稀疏矩阵",
+    "sentence": " 先估 nnz 与填充，再选方法"
+   },
+   {
+    "ch": "分解与求解",
+    "sentence": " 一句话分解把难算的矩阵变成三角块；LU 通用，QR 求稳，Cholesky 专用于对称正定"
+   },
+   {
+    "ch": "分解与求解",
+    "sentence": " 选分解先看矩阵对称与否、是否正定、规模多大"
+   },
+   {
+    "ch": "范数与内积",
+    "sentence": " 一句话范数定大小，内积定夹角；投影是最小二乘的几何说法"
+   },
+   {
+    "ch": "范数与内积",
+    "sentence": " 报误差先写范数，比条件数先写范数，否则数字没有对照基准"
+   },
+   {
+    "ch": "浮点与数值稳定",
+    "sentence": " 一句话浮点有机器精度上限，稳定看向后误差，结合律不能随意用"
+   },
+   {
+    "ch": "浮点与数值稳定",
+    "sentence": " 写算法先问误差从哪进、在哪放大、哪一步相消"
+   },
+   {
+    "ch": "前史：古代解方程",
+    "sentence": " 一句话矩阵的前史是方程组的消去史；数表先是草稿纸，不是研究对象"
+   },
+   {
+    "ch": "前史：古代解方程",
+    "sentence": " 消去操作很早就有，矩阵概念很晚才独立"
+   },
+   {
+    "ch": "1545 Cardano：三次方程与代数形式化",
+    "sentence": " 一句话1545 年这一步的贡献是符号化与数系扩张；它属于多项式方程史， 不属线性代数史"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 63,
+  "forward_bad": 8,
+  "detail": [
+   {
+    "ch": "向量空间与线性映射",
+    "ref": "第5章",
+    "cur": 1,
+    "ctx": "坐标记录”，不是映射本身。 这也是第二部第 5 章 Cayley 把矩阵当作代数对象之前，"
+   },
+   {
+    "ch": "向量空间与线性映射",
+    "ref": "第11章",
+    "cur": 1,
+    "ctx": "工作点，误差不再被线性模型控制。 第二部第 11 章的低秩与张量方法，处理的正是“整张表无法"
+   },
+   {
+    "ch": "秩与四子空间",
+    "ref": "第6章",
+    "cur": 2,
+    "ctx": "分解、投影与 SVD 的统一框架，第二部第 6 章的双正交分解正是它的几何版本。 秩-零度"
+   },
+   {
+    "ch": "秩与四子空间",
+    "ref": "第4章",
+    "cur": 2,
+    "ctx": "低秩逼近把小奇异值砍掉，秩人为降到 r（第 4 章）。 采样不足：样本数少于变量数时，数据"
+   },
+   {
+    "ch": "秩与四子空间",
+    "ref": "第11章",
+    "cur": 2,
+    "ctx": "代数秩，还是某个阈值下的数值秩。 第二部第 11 章的压缩感知与随机 SVD，都在“真实秩未"
+   },
+   {
+    "ch": "特征值与特征向量",
+    "ref": "第6章",
+    "cur": 3,
+    "ctx": "本身稳定， 特征向量对扰动极敏感。第二部第 6 章的特征根史，正是从对称情形逐步推广到一般"
+   },
+   {
+    "ch": "奇异值分解",
+    "ref": "第8章",
+    "cur": 4,
+    "ctx": "求奇异值可能损失精度； 现代算法（第二部第 8 章）用双对角化直接算 SVD，不形成 A^"
+   },
+   {
+    "ch": "分解与求解",
+    "ref": "第8章",
+    "cur": 7,
+    "ctx": "主元策略与排序本身就是数值决策， 第二部第 8 章的现代算法正是在这一层上改进。 一句话分"
+   }
+  ]
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 2,
+  "rate": 0.1,
+  "detail": [
+   {
+    "ch": "前史：古代解方程",
+    "kind": "unsourced",
+    "sentence": "这一章看线性方程组在矩阵概念诞生之前 长什么样：两河流域的泥板、中国《九章算术》的方程术。"
+   },
+   {
+    "ch": "1545 Cardano：三次方程与代数形式化",
+    "kind": "verified",
+    "sentence": "三次方程与 Ferrari 的四次 塔尔塔利亚（Tartaglia）传出三次方程解法，卡尔达诺（Cardano）1545 年在 《大术》（Ars Magna）中公开发表；"
+   },
+   {
+    "ch": "1545 Cardano：三次方程与代数形式化",
+    "kind": "verified",
+    "sentence": "三次解法由 Scipione del Ferro 约 1515 年先得， 塔尔塔利亚 1535 年重新独立得到，Cardano 1545 年公开发表；"
+   },
+   {
+    "ch": "1750 Euler：行列式与克莱姆法则",
+    "kind": "verified",
+    "sentence": "马克劳林 （Maclaurin）1740 年代整理二元三元解法；"
+   },
+   {
+    "ch": "1822 Gauss：消去法与最小二乘",
+    "kind": "verified",
+    "sentence": "Legendre 1805 年率先公开发表最小二乘方法；"
+   },
+   {
+    "ch": "1858 Cayley：矩阵作为代数对象",
+    "kind": "verified",
+    "sentence": "Cayley 1858 年 在《矩阵理论回忆录》中系统定义矩阵运算。"
+   },
+   {
+    "ch": "1858 Cayley：矩阵作为代数对象",
+    "kind": "verified",
+    "sentence": "Hamilton 1843 年四元数乘法不可交换， 为“非交换代数”提供了先例；"
+   },
+   {
+    "ch": "1873--1889：特征值与 SVD 前身",
+    "kind": "verified",
+    "sentence": "Beltrami 与 Jordan 的双正交分解 Beltrami 1873 年研究双线性型的化简，给出两组正交向量把矩阵对角拉伸；"
+   },
+   {
+    "ch": "1873--1889：特征值与 SVD 前身",
+    "kind": "unsourced",
+    "sentence": "Beltrami 在《双线性型》论文中给出矩阵的 左右正交向量分解，论文以微分几何与力学问题为背景。"
+   },
+   {
+    "ch": "20 世纪：算子与谱理论",
+    "kind": "verified",
+    "sentence": "Ritz 1909 年把变分逼近系统化，用于力学与偏微分方程离散。"
+   },
+   {
+    "ch": "1950s：Golub 与数值线性代数",
+    "kind": "verified",
+    "sentence": "Lanczos 1950 年给出 对称矩阵三对角化的迭代过程；"
+   },
+   {
+    "ch": "1950s：Golub 与数值线性代数",
+    "kind": "verified",
+    "sentence": "SVD 从 1873 年的分解公式变成机器可执行的算法，是这一阶段的关键一步。"
+   },
+   {
+    "ch": "1970s：BLAS 与分层实现",
+    "kind": "verified",
+    "sentence": "调用约定的标准化：BLAS 1 1979 年 Lawson、Hanson、Kincaid、Krogh 发表 BLAS 1：向量级标准子程序， 内积、axpy、数乘、范数、旋转等。"
+   },
+   {
+    "ch": "1970s：BLAS 与分层实现",
+    "kind": "verified",
+    "sentence": "2024 年 Alman 等人 在张量重建与代数构造上继续推进，上界降到 2.371339；"
+   },
+   {
+    "ch": "1970s：BLAS 与分层实现",
+    "kind": "verified",
+    "sentence": "1979 年发表于 ACM TOMS，作者 Lawson、Hanson、 Kincaid、Krogh；"
+   },
+   {
+    "ch": "1990s：LAPACK 与稀疏计算",
+    "kind": "verified",
+    "sentence": "1990s：LAPACK 与稀疏计算 第 10 章 LAPACK 与稀疏计算第 10 章 LAPACK 与稀疏计算 1990 年代，稠密线性代数在模块化标准库上收敛，稀疏问题则分化出直接法与迭代法两条路。"
+   },
+   {
+    "ch": "1990s：LAPACK 与稀疏计算",
+    "kind": "verified",
+    "sentence": "LAPACK 项目 1980 年代末启动，1992 年首个 正式版本发布；"
+   },
+   {
+    "ch": "1990s：LAPACK 与稀疏计算",
+    "kind": "verified",
+    "sentence": "BiCGSTAB 由 van der Vorst 1992 年提出，改进非对称矩阵的迭代收敛行为。"
+   },
+   {
+    "ch": "2000s：张量与低秩",
+    "kind": "verified",
+    "sentence": "矩阵分解：因子化与推荐 Netflix 竞赛（2006 年前后）推动矩阵分解用于推荐：评分矩阵近似为用户因子与 物品因子的低秩乘积。"
+   },
+   {
+    "ch": "2000s：张量与低秩",
+    "kind": "verified",
+    "sentence": "Candès、Romberg、Tao 与 Donoho 在 2006 年前后 给出稀疏恢复的理论保证；"
+   }
+  ]
+ }
+}

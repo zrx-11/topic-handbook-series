@@ -1,0 +1,16 @@
+{
+  "slug": "functional-book",
+  "title": "泛函",
+  "subtitle": "函数空间上的分析：空间结构、完备性与三大基本定理",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 30,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 81,
+    "bookmarks": 187,
+    "cjk_chars": 44821
+  },
+  "src_hash": "137afd2c95534a88b6c7ca8c4404a2fbeb22d1a45bf50d82e0844ff628ae71fa"
+}

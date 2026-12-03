@@ -7,9 +7,7 @@
   "chapters": 31,
   "parts": 2,
   "deps": [
-    "index-book",
     "llm-book",
-    "prob-book",
     "think-book"
   ],
   "metrics": {

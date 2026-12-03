@@ -1,0 +1,423 @@
+{
+ "name": "数值分析",
+ "M1": {
+  "n_terms": 75,
+  "bare": 25,
+  "rate": 0.3333333333333333,
+  "detail": [
+   {
+    "term": "浮点数",
+    "ctx": "m 举一个病态问题，说明前向误差大但后向误差小。 15 浮点数与条件数 第 2 章 浮点数与条件数第 2 章 浮点数与条件数 计算机用有限位表示实数，这一步就决"
+   },
+   {
+    "term": "正规方程",
+    "ctx": "QR第 4 章 最小二乘与 QR 超定方程组一般无解，最小二乘给「最接近」的解。怎么算这个解，决定了它在病态时的可信度。 正规方程与它的代价 正规方程（norm"
+   },
+   {
+    "term": "QR 分解",
+    "ctx": "A)= (A)^2。 这是它在病态问题上失效的原因： (A)=10^4 时，正规方程的条件数达 10^8。 QR 分解 QR 分解（QR factorizati"
+   },
+   {
+    "term": "幂法",
+    "ctx": " 比较交叉验证与广义交叉验证。 15 特征值：幂法与 QR 迭代 第 5 章 特征值：幂法与 QR 迭代第 5 章 特征值：幂法与 QR 迭代 特征值决定稳定性"
+   },
+   {
+    "term": "QR 迭代",
+    "ctx": "m 比较交叉验证与广义交叉验证。 15 特征值：幂法与 QR 迭代 第 5 章 特征值：幂法与 QR 迭代第 5 章 特征值：幂法与 QR 迭代 特征值决定稳定"
+   },
+   {
+    "term": "拉格朗日插值",
+    "ctx": "逼近 给一组点，构造穿过它们的函数叫插值；构造靠近它们的简单函数叫逼近。两者目标不同，病态表现也不同。 多项式插值 拉格朗日插值用 n+1 个点构造 n 次多项"
+   },
+   {
+    "term": "Runge 现象",
+    "ctx": "。两者目标不同，病态表现也不同。 多项式插值 拉格朗日插值用 n+1 个点构造 n 次多项式。等距节点时出现 Runge 现象：次数越高，边缘振荡越剧烈。 切比"
+   },
+   {
+    "term": "切比雪夫节点",
+    "ctx": " 拉格朗日插值用 n+1 个点构造 n 次多项式。等距节点时出现 Runge 现象：次数越高，边缘振荡越剧烈。 切比雪夫节点把点聚在两端，把最大误差压到 O(2"
+   },
+   {
+    "term": "Romberg 积分",
+    "ctx": "， Simpson 公式误差 O(h^4)。Gauss 求积用 n 个节点达到 2n-1 阶精度，是效率上界。 Romberg 积分用 Richardson 外"
+   },
+   {
+    "term": "旋转因子",
+    "ctx": "1965 年一篇九页论文把傅里叶变换的代价从 O(n^2) 降到 O(n n)。信号处理、图像与数值求解同时被改写。 分治与旋转因子 利用旋转因子的周期性，把长"
+   },
+   {
+    "term": "位反转",
+    "ctx": "xtbf规模越大收益越大，n=10^6 时差五个量级。 频域方法因此可用，谱方法与卷积都依赖它。 实现细节决定常数，位反转与缓存直接影响性能。 算例：一次变换的"
+   },
+   {
+    "term": "Amdahl 定律",
+    "ctx": "核数； 弱扩展是指规模与核数同步增长。 并行化的瓶颈 分解与求解的并行度不同：矩阵乘法易并行，三角回代难并行（依赖链）。Amdahl 定律给出上限：串行比例 5"
+   },
+   {
+    "term": "半精度",
+    "ctx": "程（SIMT）是 GPU 的执行模型：一组线程同步执行同一指令，分支会串行化。适合规则、密集的运算；稀疏与不规则问题则需重排。 低精度 半精度（16 位浮点）与"
+   },
+   {
+    "term": "bfloat16",
+    "ctx": "线性代数标准库。 格局判断 本书判断：标准与库的组合，是数值计算从「手艺」变成「基础设施」的关键一步。代价是标准滞后于硬件：新格式（如 bfloat16）出现后"
+   },
+   {
+    "term": "自动微分",
+    "ctx": "大噪声：f 有 的扰动，差商的误差约 2 /h。h 越小，噪声越被放大。 实用做法是先用样条或正则化平滑，再求导；或用自动微分直接得到精确导数。 积分稳、微分险"
+   },
+   {
+    "term": "1945",
+    "ctx": "markboth第 1 章 1946：存储程序与矩阵计算第 1 章 1946：存储程序与矩阵计算 1946 年 ENIAC 公开，1945 年的 EDVAC 报"
+   },
+   {
+    "term": "1957",
+    "ctx": "法 & 迭代的适用条件 \\\\ 15 1957：Fortran 与科学计算的语言 第 2 章 1957：Fortran 与科学计算的语言第 2 章 1957：Fo"
+   },
+   {
+    "term": "1961",
+    "ctx": "直接法 & 子程序接口 \\\\ 15 1961：Wilkinson 与后向误差分析 第 3 章 1961：Wilkinson 与后向误差分析第 3 章 1961："
+   },
+   {
+    "term": "1965",
+    "ctx": "1直接法 & 主元选择 \\\\ 15 1965：Cooley–Tukey 与 FFT 第 4 章 1965：Cooley–Tukey 与 FFT第 4 章 196"
+   },
+   {
+    "term": "1965",
+    "ctx": "1直接法 & 主元选择 \\\\ 15 1965：Cooley–Tukey 与 FFT 第 4 章 1965：Cooley–Tukey 与 FFT第 4 章 196"
+   },
+   {
+    "term": "1985",
+    "ctx": "可复现，后者让性能可移植。 IEEE 754 IEEE 754 规定浮点格式、舍入规则、异常处理（溢出、下溢、非数）。1985 年定稿后，不同机器的同一程序给出"
+   },
+   {
+    "term": "1986",
+    "ctx": "三处细节 一、1970s。稀疏直接法（如 SPARSPAK）在结构工程中成熟。 二、1986 年。Saad 与 Schultz 提出 GMRES，成为非对称问题"
+   },
+   {
+    "term": "2007",
+    "ctx": "用高精度、关键步骤用单精度。分层的依据是各步骤对误差的敏感度，而非统一降精度。 史料注：三处细节 一、2007 年。CUDA 发布，GPU 通用计算开始普及。 "
+   },
+   {
+    "term": "2012",
+    "ctx": "史料注：三处细节 一、2007 年。CUDA 发布，GPU 通用计算开始普及。 二、2012 年。AlexNet 用 GPU 训练，深度学习与 GPU 绑定。 "
+   },
+   {
+    "term": "2018",
+    "ctx": " 二、2012 年。AlexNet 用 GPU 训练，深度学习与 GPU 绑定。 三、2018 年。bfloat16 由 Google 提出，成为张量运算常用格"
+   }
+  ]
+ },
+ "M2": {
+  "chapters": 18,
+  "missing_total": 11,
+  "rows": [
+   {
+    "chapter": "误差从哪里来：舍入与截断",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "浮点数与条件数",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "线性方程组：LU 与迭代",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "最小二乘与 QR",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "特征值：幂法与 QR 迭代",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "插值与逼近",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "数值积分与微分",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1946：存储程序与矩阵计算",
+    "file": "ch01.tex",
+    "missing": [
+     "常见误解"
+    ]
+   },
+   {
+    "chapter": "1957：Fortran 与科学计算的语言",
+    "file": "ch02.tex",
+    "missing": [
+     "常见误解"
+    ]
+   },
+   {
+    "chapter": "1961：Wilkinson 与后向误差分析",
+    "file": "ch03.tex",
+    "missing": [
+     "常见误解"
+    ]
+   },
+   {
+    "chapter": "1965：Cooley–Tukey 与 FFT",
+    "file": "ch04.tex",
+    "missing": [
+     "常见误解"
+    ]
+   },
+   {
+    "chapter": "1970s：LINPACK 与软件工程",
+    "file": "ch05.tex",
+    "missing": [
+     "常见误解"
+    ]
+   },
+   {
+    "chapter": "1980s：BLAS/LAPACK 与 IEEE 754",
+    "file": "ch06.tex",
+    "missing": [
+     "常见误解"
+    ]
+   },
+   {
+    "chapter": "1990s：稀疏矩阵与迭代法",
+    "file": "ch07.tex",
+    "missing": [
+     "常见误解"
+    ]
+   },
+   {
+    "chapter": "2000s：多核与并行数值",
+    "file": "ch08.tex",
+    "missing": [
+     "常见误解"
+    ]
+   },
+   {
+    "chapter": "2010s：GPU 与低精度",
+    "file": "ch09.tex",
+    "missing": [
+     "常见误解"
+    ]
+   },
+   {
+    "chapter": "2010s：自动微分与可微编程",
+    "file": "ch10.tex",
+    "missing": [
+     "常见误解"
+    ]
+   },
+   {
+    "chapter": "2020s：混合精度与加速器",
+    "file": "ch11.tex",
+    "missing": [
+     "常见误解"
+    ]
+   }
+  ],
+  "dangling": 76,
+  "dangling_detail": [
+   {
+    "ch": "误差从哪里来：舍入与截断",
+    "sentence": " 分清两类误差 截断误差随步长下降，阶越高降得越快"
+   },
+   {
+    "ch": "误差从哪里来：舍入与截断",
+    "sentence": " 舍入误差随次数上升，运算越多累积越多"
+   },
+   {
+    "ch": "误差从哪里来：舍入与截断",
+    "sentence": " 最优步长由两者平衡决定，再小反而更差"
+   },
+   {
+    "ch": "浮点数与条件数",
+    "sentence": " 条件数决定天花板 双精度机器精度约 2.2e-16，53 位有效位"
+   },
+   {
+    "ch": "浮点数与条件数",
+    "sentence": " 条件数放大输入扰动，乘以 κ 才是输出误差"
+   },
+   {
+    "ch": "浮点数与条件数",
+    "sentence": " 稳定算法不放大误差，但不修复病态"
+   },
+   {
+    "ch": "浮点数与条件数",
+    "sentence": " 有效位数约 16 减 log10(κ)，这是粗略估计"
+   },
+   {
+    "ch": "线性方程组：LU 与迭代",
+    "sentence": " 主元交换保证稳定，否则小主元放大误差"
+   },
+   {
+    "ch": "线性方程组：LU 与迭代",
+    "sentence": " 迭代法每步只需矩阵向量乘，适合稀疏矩阵"
+   },
+   {
+    "ch": "线性方程组：LU 与迭代",
+    "sentence": " CG 按条件数平方根收敛，κ 大则慢"
+   },
+   {
+    "ch": "线性方程组：LU 与迭代",
+    "sentence": " 预条件改变收敛速度，是工程关键"
+   },
+   {
+    "ch": "最小二乘与 QR",
+    "sentence": " 别用正规方程解病态问题 正规方程把条件数平方，这是它失效的根源"
+   },
+   {
+    "ch": "最小二乘与 QR",
+    "sentence": " QR 保持条件数，正交变换不放大误差"
+   },
+   {
+    "ch": "最小二乘与 QR",
+    "sentence": " 岭回归用偏差换稳定，λ 控制折中"
+   },
+   {
+    "ch": "最小二乘与 QR",
+    "sentence": " λ 的选择需要外部准则，交叉验证是常用办法"
+   },
+   {
+    "ch": "特征值：幂法与 QR 迭代",
+    "sentence": " 移位加速收敛，取靠近目标的移位"
+   },
+   {
+    "ch": "特征值：幂法与 QR 迭代",
+    "sentence": " QR 迭代给全部特征值，对角元即特征值"
+   },
+   {
+    "ch": "特征值：幂法与 QR 迭代",
+    "sentence": " 先化 Hessenberg 降代价，每步 O(n²) 而非 O(n³)"
+   },
+   {
+    "ch": "特征值：幂法与 QR 迭代",
+    "sentence": " 对称矩阵有更好算法，Lanczos 与分治"
+   },
+   {
+    "ch": "插值与逼近",
+    "sentence": " 插值看节点，逼近看范数 等距节点会 Runge 振荡，次数越高越糟"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 36,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 4,
+  "rate": 0.2,
+  "detail": [
+   {
+    "ch": "浮点数与条件数",
+    "kind": "verified",
+    "sentence": "迭代精化（iterative refinement）是经典做法，2010 年代后在 GPU 上重新流行。"
+   },
+   {
+    "ch": "1946：存储程序与矩阵计算",
+    "kind": "verified",
+    "sentence": "1946：存储程序与矩阵计算 第 1 章 1946：存储程序与矩阵计算第 1 章 1946：存储程序与矩阵计算 1946 年 ENIAC 公开，1945 年的 EDVAC 报告确立了存储程序结构。"
+   },
+   {
+    "ch": "1946：存储程序与矩阵计算",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1945 年 6 月。"
+   },
+   {
+    "ch": "1946：存储程序与矩阵计算",
+    "kind": "unsourced",
+    "sentence": "von Neumann 起草《First Draft of a Report on the EDVAC》，确立存储程序结构。"
+   },
+   {
+    "ch": "1946：存储程序与矩阵计算",
+    "kind": "verified",
+    "sentence": "二、1946 年 2 月。"
+   },
+   {
+    "ch": "1957：Fortran 与科学计算的语言",
+    "kind": "verified",
+    "sentence": "1957：Fortran 与科学计算的语言 第 2 章 1957：Fortran 与科学计算的语言第 2 章 1957：Fortran 与科学计算的语言 1957 年 IBM 发布 Fortran，公式可以直接写成代码。"
+   },
+   {
+    "ch": "1957：Fortran 与科学计算的语言",
+    "kind": "verified",
+    "sentence": "算例：一次移植的代价 1957 年前，把一套 500 行的矩阵求解程序从 IBM 704 移到 709 需重写约 80\\% 的代码；"
+   },
+   {
+    "ch": "1957：Fortran 与科学计算的语言",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1954 年。"
+   },
+   {
+    "ch": "1957：Fortran 与科学计算的语言",
+    "kind": "verified",
+    "sentence": "二、1957 年 4 月。"
+   },
+   {
+    "ch": "1961：Wilkinson 与后向误差分析",
+    "kind": "verified",
+    "sentence": "1961：Wilkinson 与后向误差分析 第 3 章 1961：Wilkinson 与后向误差分析第 3 章 1961：Wilkinson 与后向误差分析 1961 年 Wilkinson 的《Rounding Errors in Al"
+   },
+   {
+    "ch": "1961：Wilkinson 与后向误差分析",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1961 年。"
+   },
+   {
+    "ch": "1961：Wilkinson 与后向误差分析",
+    "kind": "unsourced",
+    "sentence": "Wilkinson《Rounding Errors in Algebraic Processes》出版。"
+   },
+   {
+    "ch": "1961：Wilkinson 与后向误差分析",
+    "kind": "unsourced",
+    "sentence": "《The Algebraic Eigenvalue Problem》系统给出特征值算法的后向分析。"
+   },
+   {
+    "ch": "1965：Cooley–Tukey 与 FFT",
+    "kind": "verified",
+    "sentence": "1965：Cooley–Tukey 与 FFT 第 4 章 1965：Cooley–Tukey 与 FFT第 4 章 1965：Cooley–Tukey 与 FFT 1965 年一篇九页论文把傅里叶变换的代价从 O(n^2) 降到 O(n "
+   },
+   {
+    "ch": "1965：Cooley–Tukey 与 FFT",
+    "kind": "verified",
+    "sentence": "深入：算法早于论文 Gauss 在 1805 年的手稿里已有类似分治，Runge 1903 年也给出过。"
+   },
+   {
+    "ch": "1965：Cooley–Tukey 与 FFT",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1965 年。"
+   },
+   {
+    "ch": "1965：Cooley–Tukey 与 FFT",
+    "kind": "unsourced",
+    "sentence": "Cooley 与 Tukey 在《Mathematics of Computation》发表论文。"
+   },
+   {
+    "ch": "1965：Cooley–Tukey 与 FFT",
+    "kind": "verified",
+    "sentence": "Gauss 手稿含未发表的分治计算，1960 年代后被重新发现。"
+   },
+   {
+    "ch": "1970s：LINPACK 与软件工程",
+    "kind": "verified",
+    "sentence": "1970s：LINPACK 与软件工程 第 5 章 1970s：LINPACK 与软件工程第 5 章 1970s：LINPACK 与软件工程 1970 年代，数值算法开始按软件工程的方式组织：接口、测试、文档、基准。"
+   },
+   {
+    "ch": "1970s：LINPACK 与软件工程",
+    "kind": "verified",
+    "sentence": "算例：LINPACK 基准的规模 1979 年的基准解 100 阶稠密方程组，Cray-1 上约 1 毫秒；"
+   }
+  ]
+ }
+}

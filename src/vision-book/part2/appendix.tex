@@ -1,0 +1,202 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\begin{enumerate}[itemsep=3pt,topsep=4pt,parsep=0pt]
+  \item \textbf{局部角点检测}：输入为灰度局部窗口；适用条件是窗口在两正交方向都有明显灰度变化；边界是平坦区与单一边缘窗口梯度退化，解对噪声敏感。估算口径：自相关矩阵两特征值都大者保留，其余剔除。
+  \item \textbf{两视图几何估计}：输入为一组像素对应；适用条件是两相机有非零基线、对应分布不共线；边界是纯旋转、场景共面与点集中一线时方程接近奇异。求解方法与数值条件细节归《数值分析》，本册只标注几何退化。
+  \item \textbf{三角化深度估算}：输入为两视线射线与相机姿态；适用条件是两视线交会角足够大；边界是近平行射线下同样像素误差被放大为大深度偏差，远端短基线点最不稳。
+  \item \textbf{光流估计}：输入为相邻两帧灰度图像；适用条件是亮度恒定、帧间位移为小量；边界是光照变化、表面转动、遮挡与大位移使约束失真，不可定区域需与可靠区域分开报告。
+  \item \textbf{词袋整图分类}：输入为局部描述子集合；适用条件是训练样本足以填满词汇表、类别可由局部成分区分；边界是依赖部件布局的类别与背景杂乱场景，丢弃空间信息导致区分力下降。
+  \item \textbf{候选区域检测}：输入为整幅图像；适用条件是候选召回覆盖真值目标；边界是小目标与严重遮挡候选不足，后续分类器无法找回未覆盖目标。误差先按候选召回追溯，再查区域特征区分力。
+\end{enumerate}
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+高斯平滑核 & 标准差 $\sigma=1.0$ 像素 & 部一第 2 章算例口径，随目标尺度调整。\\
+滞后双阈值 & 高 80 / 低 30（0–255 差分） & 部一第 2 章算例，经验值随对比度变化。\\
+SIFT 描述子维度 & 128 维 & $4\times4$ 子区域乘 8 方向直方图，常见实现。\\
+最近邻比值阈值 & $d_1/d_2<0.7\sim0.8$ & 部一第 3 章与部二第 5 章算例口径。\\
+检测交并比阈值 & 0.5（常见协议） & 部一第 7 章评测口径，收紧到 0.7 分数普遍下降。\\
+级联最小窗口 & $24\times24$ 像素 & 部二第 6 章算例参照，随目标最小尺寸调整。\\
+视觉词汇表规模 & 1000 词（算例参照） & 部二第 7 章算例，须与样本充足度配套。\\
+注意力矩阵规模 & $196\times196$ & 224 像素图按 16 像素切块得 196 个块。\\
+图像位深 & 8 / 12 / 14 位 & 部一第 1 章量化口径，专业相机常见区间。\\
+标定重投影误差 & 约 0.3 像素量级 & 部一第 4 章算例估算，随机型与流程变化。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1963–1975 & 规则几何时期 & 积木世界与线标记：把三维推断写成线画组合约束，动因是计算条件受限。\\
+1981 & 运动分析时期 & Lucas–Kanade 局部配准与 Horn–Schunck 稠密光流，处理序列图像位移。\\
+1983–1987 & 多尺度表示 & 尺度空间理论成型，高斯族与金字塔把结构层级写入表示。\\
+1988–2004 & 手工局部特征 & Harris 角点到 SIFT 流水线，位置、尺度、方向与描述逐层成型。\\
+2001 & 级联检测 & Viola–Jones 以简单特征加积分图实现接近实时人脸检测。\\
+2003–2006 & 词袋聚合 & 局部特征汇总为整图画像，空间金字塔补回粗粒度布局。\\
+2012–2015 & 深度卷积 & AlexNet 突破到 ResNet 残差结构，表征由数据拟合。\\
+2014–2017 & 检测与分割 & R-CNN 两步结构到 Mask R-CNN 实例分割，特征共享与分支并列。\\
+2017–2020 & 注意力接口 & Transformer 自注意力提出，视觉侧切块接入为已发表事实。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：阴影中白纸与强光下灰纸的例子说明反照率与照明在单图不可分；答案要点是像素值为辐照度经量化结果，混有光源、朝向与反照率。
+  \item 第 2 章选题：$G_u=6,\ G_v=8$ 时梯度幅值为 10，方向 $\operatorname{atan2}(8,6)$；要点是幅值平方和开方、方向取反正切。
+  \item 第 3 章选题：$d_1=0.42,\ d_2=0.60$，比值 0.70，按 0.7 阈值处于边界；要点是比值检验防重复纹理上的歧义候选。
+  \item 第 4 章选题：外参为旋转 3 自由度加平移 3 自由度共 6 个；要点是刚体变换 $X_c=RX_w+t$，内参属镜头传感器参数。
+  \item 第 5 章选题：纯旋转 $t=0$ 时对极平面不唯一，本质矩阵退化；要点是对极约束依赖非零基线。
+  \item 第 6 章选题：视差 $d=fb/Z$，基线增大深度不确定度下降；要点是深度敏感度随 $Z^2/(fb)$ 增长。
+  \item 第 7 章选题：二分类多数类占九成时全猜多数类即得九成准确率；要点是不均衡下准确率被多数类抬高。
+  \item 第 8 章选题：分类嵌入不保留位置细节，不直接适合检索；要点是训练目标只要求类别可分，细粒度相似性未被优化。
+  \item 第 9 章选题：积木世界三条假设为平面表面、直边、均匀光照；要点是每条假设对应一类被排除的现实物体。
+  \item 第 10 章选题：T 形顶点通常对应遮挡，被遮挡侧与遮挡侧不属同一物体；要点是顶点类型提示区域归属。
+  \item 第 11 章选题：光流约束 $I_xu+I_yv+I_t=0$ 单方程两未知数；要点是孔径问题使沿边缘方向位移不可定。
+  \item 第 12 章选题：$\sigma$ 增大细节逐级消失；要点是高斯尺度空间由细到粗不产生新结构响应。
+  \item 第 13 章选题：Harris 判据对应自相关矩阵两特征值都大；要点是角点区别于边缘（一大一小）与平坦（都小）。
+  \item 第 14 章选题：Haar 特征为相邻矩形灰度和相减加阈值；要点是单特征弱，组合后区分力提高。
+  \item 第 15 章选题：词袋忽略局部词空间顺序；要点是布局颠倒的同类图像画像可能相近。
+  \item 第 16 章选题：卷积层与邻域卷积滤波同构，区别在权值由数据拟合；要点是局部滑动加权。
+  \item 第 17 章选题：漏检先查候选覆盖，误检查区域特征，框偏查回归；要点是错误按环节追溯。
+  \item 第 18 章选题：退化是训练误差随层数上升，区别于训练低测试高的过拟合；要点是残差直连改善优化路径。
+  \item 第 19 章选题：RoI 对齐用插值避免量化取整；要点是轮廓对位置敏感，取整偏差表现为边界错位。
+  \item 第 20 章选题：自注意力权重不等于部件对应；要点是高权重可能来自邻近、重复纹理或共现。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item L. G. Roberts, \emph{Machine Perception of Three-Dimensional Solids}, MIT PhD thesis, 1963.
+  \item B. D. Lucas, T. Kanade, \emph{An Iterative Image Registration Technique with an Application to Stereo Vision}, IJCAI, 1981.
+  \item D. G. Lowe, \emph{Distinctive Image Features from Scale-Invariant Keypoints}, International Journal of Computer Vision, 60(2), 2004.
+  \item P. Viola, M. Jones, \emph{Rapid Object Detection using a Boosted Cascade of Simple Features}, CVPR, 2001.
+  \item A. Krizhevsky, I. Sutskever, G. E. Hinton, \emph{ImageNet Classification with Deep Convolutional Neural Networks}, NIPS, 2012.
+  \item K. He, G. Gkioxari, P. Dollár, R. Girshick, \emph{Mask R-CNN}, ICCV, 2017.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item R. Hartley, A. Zisserman, \emph{Multiple View Geometry in Computer Vision}, 2nd ed., Cambridge University Press, 2003（多视图几何系统整理）.
+  \item Y. LeCun, Y. Bengio, G. Hinton, \emph{Deep learning}, Nature, 521, 2015.
+  \item R. Szeliski, \emph{Computer Vision: Algorithms and Applications}, 2nd ed., Springer, 2022（算法综述式教材）.
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item S. J. D. Prince, \emph{Computer Vision: Models, Learning, and Inference}, Cambridge University Press, 2012.
+  \item D. A. Forsyth, J. Ponce, \emph{Computer Vision: A Modern Approach}, 2nd ed., Pearson, 2012.
+  \item R. C. Gonzalez, R. E. Woods, \emph{Digital Image Processing}, 4th ed., Pearson, 2018.
+  \item O. Faugeras, Q.-T. Luong, \emph{The Geometry of Multiple Images}, MIT Press, 2001.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+CNN & Convolutional Neural Network，卷积网络，部二第 8 章。\\
+ReLU & Rectified Linear Unit，整流线性单元，部二第 8 章。\\
+SIFT & Scale-Invariant Feature Transform，尺度不变特征变换，部二第 5 章。\\
+DoG & Difference of Gaussians，差分高斯，部二第 5 章。\\
+LK & Lucas–Kanade，局部窗口光流配准方法，部二第 3 章。\\
+RoI & Region of Interest，候选感兴趣区域，部二第 11 章。\\
+IoU & Intersection over Union，交并比，部一第 7 章。\\
+ILSVRC & ImageNet Large Scale Visual Recognition Challenge，ImageNet 竞赛，部二第 8 章。\\
+BN & Batch Normalization，批量归一化，部二第 10 章。\\
+Q / K / V & Query / Key / Value，自注意力的查询、键、数值，部二第 12 章。\\
+TF-IDF & Term Frequency–Inverse Document Frequency，词频逆文档频率加权，部二第 7 章。\\
+SVM & Support Vector Machine，支持向量机，部二第 9 章。\\
+$K$ & 内参矩阵，部一第 4 章。\\
+$E$ / $F$ & 本质矩阵 / 基础矩阵，部一第 5 章。\\
+$\sigma$ & 高斯尺度参数，部二第 4 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：积木世界受限策略的覆盖边界}
+\begin{itemize}
+  \item 时间线：1963 年 Roberts 在多面体照片上恢复三维模型；1968 年 Guzman 做线画区域分解；1971 年 Huffman、Clowes 给出线标记约束；1975 年 Waltz 纳入阴影边。方法在规则多面体实验台上可行，搬到曲面、纹理与杂乱背景后提取环节首先失效。
+  \item 根因：直接原因是线段交点结构不适用于曲面与纹理；结构性原因是规则表征的覆盖方向由设计者经验枚举，模板库之外的形状没有可匹配对象。
+  \item 可迁移教训：受限实验台的成绩不能外推到通用场景；评估一套方法时，先列出它依赖的假设，再核对现实输入是否满足这些假设。
+\end{itemize}
+
+\noindent\textbf{案例二：短基线远端重建的深度失准}
+\begin{itemize}
+  \item 时间线：两视图对应检出后做三角化，近端大交会角位置深度稳定，远端短基线位置深度偏差偏大；光束法平差后近端残差小，远端不确定度仍高。
+  \item 根因：直接原因是远端两视线接近平行，像素误差被交会角放大；结构性原因是几何配置在拍摄阶段已定上限，后处理优化只能消除观测不一致，补不回缺失的深度方向信息。
+  \item 可迁移教训：重建精度先看基线长度与交会角分布，再看算法精巧程度；布置视图时优先在远端与小交会角区域加大观测基线。
+\end{itemize}
+
+\noindent\textbf{案例三：2012 年深度卷积转向的条件组合}
+\begin{itemize}
+  \item 时间线：2012 年 AlexNet 在 ImageNet 分类上大幅领先手工特征方案；此前卷积网络已用于手写数字识别，但自然图像、GPU 并行训练与更深结构在此时同时具备。
+  \item 根因：直接原因是数据规模、可并行训练硬件与局部卷积结构配套到位；结构性原因是手工规则覆盖不住样本扩大后暴露的外观多样性，数据拟合的优势在该条件下显现。
+  \item 可迁移教训：方法突破通常是条件组合的结果，单独复制某一部件（更深网络或某种激活）不能复现结果；评估转向主张时，逐项核对数据、硬件与结构前提是否成立。
+\end{itemize}

@@ -1,0 +1,364 @@
+{
+ "name": "信息",
+ "M1": {
+  "n_terms": 0,
+  "bare": 0,
+  "rate": null,
+  "detail": []
+ },
+ "M2": {
+  "chapters": 21,
+  "missing_total": 24,
+  "rows": [
+   {
+    "chapter": "信息与不确定性",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "信源编码",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "信道与容量",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "纠错码",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "调制与传输",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "网络与分组",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "加密与认证",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "信息与计算",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "信息的语义",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1837：电报与莫尔斯码",
+    "file": "ch01.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1928：Hartley 的度量提议",
+    "file": "ch02.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1948：Shannon《通信的数学理论》",
+    "file": "ch03.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1950：Hamming 码与纠错工程",
+    "file": "ch04.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1963：Gallager 与 LDPC",
+    "file": "ch05.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1960s--70s：分组网络与 ARPANET",
+    "file": "ch06.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1980s：调制解调器、光盘与数字音频",
+    "file": "ch07.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1990s：互联网与 JPEG/MP3",
+    "file": "ch08.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "2000s：无线 MIMO",
+    "file": "ch09.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "2008--2016：极化码与 5G",
+    "file": "ch10.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "2020s：语义通信、率失真与表示学习",
+    "file": "ch11.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "2026：截点——生成内容与真伪度量困境",
+    "file": "ch12.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   }
+  ],
+  "dangling": 33,
+  "dangling_detail": [
+   {
+    "ch": "信息与不确定性",
+    "sentence": " 一句话信息被定义成不确定性的消除：单条结果看自信息，平均水平看熵， 两变量之间看互信息"
+   },
+   {
+    "ch": "信息与不确定性",
+    "sentence": " 这套量只依赖概率分布，不依赖消息的含义"
+   },
+   {
+    "ch": "信源编码",
+    "sentence": " 一句话前缀码保证无歧义切分，Huffman 在单符号变长码里最优， 算术编码把平均码长压向熵界"
+   },
+   {
+    "ch": "信源编码",
+    "sentence": " 压缩的硬下界是熵，不是某个压缩软件 的比率"
+   },
+   {
+    "ch": "信道与容量",
+    "sentence": " 一句话容量是互信息的上确界；高斯信道容量由带宽乘对数信噪比决定"
+   },
+   {
+    "ch": "信道与容量",
+    "sentence": " C 是渐近可靠传输的上界，不是实测吞吐，也不是承诺的误码率（接收比特判错的比例）"
+   },
+   {
+    "ch": "纠错码",
+    "sentence": " 一句话纠错能力由最小距离决定，冗余以码率为代价；分组码按代数 构造，卷积码沿时间流，LDPC 靠稀疏图上的迭代置信传播"
+   },
+   {
+    "ch": "纠错码",
+    "sentence": " 能纠几位错是距离的函数，不是码长的函数"
+   },
+   {
+    "ch": "调制与传输",
+    "sentence": " 一句话符号率决定波形节奏，比特率是符号率乘每符号比特数； 星座越密频谱效率越高，但相邻点越近、越怕噪声"
+   },
+   {
+    "ch": "调制与传输",
+    "sentence": " 方案对照用 E_b/N_0，不用总信噪比"
+   },
+   {
+    "ch": "网络与分组",
+    "sentence": " 利用率接近 1 时排队延迟趋于发散， 容量要留余量"
+   },
+   {
+    "ch": "信息的语义",
+    "sentence": " 任务正确率不是 语义熵，不能与比特率直接并列比较"
+   },
+   {
+    "ch": "1837：电报与莫尔斯码",
+    "sentence": " 一句话电报把文字变成线路通断，莫尔斯码按使用频率分配长短 符号"
+   },
+   {
+    "ch": "1837：电报与莫尔斯码",
+    "sentence": " 编码优化凭经验完成，早于概率模型与码长理论约百年"
+   },
+   {
+    "ch": "1928：Hartley 的度量提议",
+    "sentence": " 一句话Hartley 用符号数的对数度量信息量，使信息成为可加、 可比较的数值"
+   },
+   {
+    "ch": "1928：Hartley 的度量提议",
+    "sentence": " 等可能前提使它只覆盖均匀分布，概率差异 与噪声尚未进入度量"
+   },
+   {
+    "ch": "1948：Shannon《通信的数学理论》",
+    "sentence": " 一句话1948 年框架把压缩、传输、纠错统一到熵与互信息两套 度量上，信源编码与信道编码分工明确"
+   },
+   {
+    "ch": "1948：Shannon《通信的数学理论》",
+    "sentence": " 定理给渐近极限， 不给短码保证"
+   },
+   {
+    "ch": "1950：Hamming 码与纠错工程",
+    "sentence": " 纠错能力由最小距离设计，冗余以码率为代价"
+   },
+   {
+    "ch": "1963：Gallager 与 LDPC",
+    "sentence": " 一句话LDPC 用稀疏矩阵加迭代置信传播逼近容量，理论成立 过早于译码算力"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 52,
+  "forward_bad": 2,
+  "detail": [
+   {
+    "ch": "信息与不确定性",
+    "ref": "第2章",
+    "cur": 1,
+    "ctx": "期平均每个符号最少需要多少比特”的下界，第 2 章的信源 编码把这个下界变成可执行的码长。"
+   },
+   {
+    "ch": "信息与不确定性",
+    "ref": "第9章",
+    "cur": 1,
+    "ctx": "。信息论这里的“信息” 不等于语义价值，第 9 章专门划这条边界。 二、“熵就是随机复杂度"
+   }
+  ]
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 0,
+  "rate": 0.0,
+  "detail": [
+   {
+    "ch": "纠错码",
+    "kind": "verified",
+    "sentence": "这一直觉在第二部 LDPC 章 回到 Gallager 1963 年的原始构造。"
+   },
+   {
+    "ch": "1837：电报与莫尔斯码",
+    "kind": "verified",
+    "sentence": "Cooke--Wheatstone 1837 年在英国取得电报专利，Morse 同期在美国 研制机电报机；"
+   },
+   {
+    "ch": "1837：电报与莫尔斯码",
+    "kind": "verified",
+    "sentence": "Morse 的电报专利亦在 1837 年前后申报， 1844 年完成华盛顿至巴尔的摩的公开线路演示。"
+   },
+   {
+    "ch": "1928：Hartley 的度量提议",
+    "kind": "verified",
+    "sentence": "R. V. L. Hartley， 《Transmission of Information》，载 Bell System Technical Journal， 1928 年 7 月号。"
+   },
+   {
+    "ch": "1948：Shannon《通信的数学理论》",
+    "kind": "verified",
+    "sentence": "一句话1948 年框架把压缩、传输、纠错统一到熵与互信息两套 度量上，信源编码与信道编码分工明确。"
+   },
+   {
+    "ch": "1950：Hamming 码与纠错工程",
+    "kind": "verified",
+    "sentence": "背景：实验室里的比特翻转 1940 年代末贝尔实验室的早期计算机在夜间运行，纸带或继电器出错 后整批作业作废。"
+   },
+   {
+    "ch": "1963：Gallager 与 LDPC",
+    "kind": "verified",
+    "sentence": "1963：Gallager 与 LDPC 第 5 章 1963：Gallager 与 LDPC第 5 章 1963：Gallager 与 LDPC LDPC 是信息论史上“超前于硬件时代”的典型：Gallager 1963 年 给出稀疏校验"
+   },
+   {
+    "ch": "1963：Gallager 与 LDPC",
+    "kind": "verified",
+    "sentence": "1996--1997 年 MacKay 等人重新给出分析与仿真， LDPC 进入研究者视野；"
+   },
+   {
+    "ch": "1963：Gallager 与 LDPC",
+    "kind": "verified",
+    "sentence": "R. G. Gallager， 《Low-Density Parity-Check Codes》，MIT Press 专著与 IEEE Transactions on Information Theory，1963 年；"
+   },
+   {
+    "ch": "1960s--70s：分组网络与 ARPANET",
+    "kind": "verified",
+    "sentence": "1960 年代出现的分组交换把消息 切成独立小段，逐跳转发共享链路。"
+   },
+   {
+    "ch": "1960s--70s：分组网络与 ARPANET",
+    "kind": "verified",
+    "sentence": "ARPANET 1969 年 接入 UCLA 与 SRI 等首批节点；"
+   },
+   {
+    "ch": "1960s--70s：分组网络与 ARPANET",
+    "kind": "cited",
+    "sentence": "格局判断 分组交换在 1960 年代胜出，是因为计算机业务以突发数据为主， 电路交换的独占通路浪费严重；"
+   },
+   {
+    "ch": "1980s：调制解调器、光盘与数字音频",
+    "kind": "verified",
+    "sentence": "对照 1980 年代磁盘容量， 音频压缩成为必须，直接导向 1990 年代 MP3 类感知编码。"
+   },
+   {
+    "ch": "1980s：调制解调器、光盘与数字音频",
+    "kind": "verified",
+    "sentence": "1982 年光盘播放器上市。"
+   },
+   {
+    "ch": "1990s：互联网与 JPEG/MP3",
+    "kind": "verified",
+    "sentence": "网页 与浏览器在 1993 年后普及，图像与音频随文档一起在链路上传输， 带宽紧张使媒体压缩成为刚需。"
+   },
+   {
+    "ch": "1990s：互联网与 JPEG/MP3",
+    "kind": "verified",
+    "sentence": "ISO/IEC 10918 于 1992 年 公布，以 DCT 为核心；"
+   },
+   {
+    "ch": "1990s：互联网与 JPEG/MP3",
+    "kind": "verified",
+    "sentence": "1990 年代万维网与浏览器普及，是 图像音频格式走向大众的传输背景。"
+   },
+   {
+    "ch": "2000s：无线 MIMO",
+    "kind": "cited",
+    "sentence": "V-BLAST 原型 1996--1998 年给出实验频谱效率数据。"
+   },
+   {
+    "ch": "2008--2016：极化码与 5G",
+    "kind": "verified",
+    "sentence": "2008--2016：极化码与 5G 第 10 章 2008--2016：极化码与 5G第 10 章 2008--2016：极化码与 5G 2008 年 Arikan 提出信道极化：随着码长增大，离散信道分裂成 趋于无噪与趋于纯噪的两类子信"
+   },
+   {
+    "ch": "2008--2016：极化码与 5G",
+    "kind": "verified",
+    "sentence": "一句话极化码靠信道分裂区分好坏子信道，2016 年前后与 LDPC 分工进入 5G。"
+   }
+  ]
+ }
+}

@@ -6,12 +6,10 @@
   "group": "new",
   "chapters": 32,
   "parts": 2,
-  "deps": [
-    "number-book"
-  ],
+  "deps": [],
   "metrics": {
     "pages": 121,
-    "bookmarks": 245,
+    "bookmarks": 236,
     "cjk_chars": 73215
   },
   "src_hash": "f6c0cbcc4ba306850d25866274903f3b8ae6d5fbdc73c6e5c90a6d63530e6291"

@@ -1,0 +1,245 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+集合 & set & 把若干确定、可区分的对象收在一起形成的整体。\\
+元素 & element & 构成集合的对象，也称成员。\\
+成员关系 & membership & 对象属于集合的原始二元关系，记为 $\in$。\\
+外延性 & extensionality & 两集合相等当且仅当成员完全相同。\\
+概括原则 & comprehension principle & 按性质 $\varphi(x)$ 生成对应集合的朴素规则。\\
+列举法 & enumeration & 把集合元素逐个写出的表示方式。\\
+概括法 & set-builder notation & 用性质条件圈定集合成员的表示方式。\\
+空集 & empty set & 不含任何元素的唯一集合，记为 $\varnothing$。\\
+子集 & subset & 成员全部落在另一集合中的集合，记为 $\subseteq$。\\
+真子集 & proper subset & 包含于另一集合但与之不等的子集。\\
+包含关系 & inclusion & 集合与集合之间的成员归属关系 $\subseteq$。\\
+并集 & union & 收录属于至少一个集合的成员，记为 $A\cup B$。\\
+交集 & intersection & 收录同时属于两集合的成员，记为 $A\cap B$。\\
+不相交 & disjoint & 两集合交集为空的状态。\\
+差集 & set difference & 从 $A$ 中剥去落在 $B$ 里的部分，记为 $A\setminus B$。\\
+补集 & complement & 全集 $U$ 中不属于给定集合的部分。\\
+幂集 & power set & 给定集合全部子集构成的集合，记为 $\mathcal{P}(A)$。\\
+有序对 & ordered pair & 带固定坐标次序的配对，$(a,b)=(c,d)$ 要求两坐标分别相等。\\
+笛卡儿积 & Cartesian product & 第一坐标取自 $A$、第二坐标取自 $B$ 的有序对全体。\\
+二元关系 & binary relation & 笛卡儿积的一个子集，记为 $R\subseteq A\times B$。\\
+定义域 & domain & 关系或映射中有对应输入的一侧集合。\\
+值域 & range & 关系或映射实际取到输出的集合。\\
+自反性 & reflexivity & 关系中每个对象都与自身相关的性质。\\
+对称性 & symmetry & $aRb$ 则 $bRa$ 的关系性质。\\
+传递性 & transitivity & $aRb$ 且 $bRc$ 则 $aRc$ 的关系性质。\\
+反对称性 & antisymmetry & $aRb$ 且 $bRa$ 则 $a=b$ 的关系性质。\\
+逆关系 & converse relation & 把有序对坐标对调得到的关系 $R^{-1}$。\\
+等价关系 & equivalence relation & 同时自反、对称、传递的关系，记为 $\sim$。\\
+等价类 & equivalence class & 与给定对象等价的全体对象构成的类 $[a]$。\\
+划分 & partition & 两两不相交且覆盖全集的一族子集。\\
+商集 & quotient set & 等价关系全体等价类构成的集合 $A/{\sim}$。\\
+偏序 & partial order & 自反、传递、反对称的关系，允许两元素不可比。\\
+偏序集 & partially ordered set & 装备了偏序的集合。\\
+全序 & total order & 任意两元素都可比较的偏序。\\
+极小元 & minimal element & 偏序集中没有其他元素严格居于其下的元素。\\
+极大元 & maximal element & 偏序集中没有其他元素严格居于其上的元素。\\
+函数 & function & 输入唯一确定输出的关系，记为 $f:A\to B$。\\
+陪域 & codomain & 函数输出允许落入的目标集合 $B$。\\
+像 & image & 子集在函数下对应输出的全体 $f[S]$。\\
+原像 & preimage & 输出落在给定子集内的输入全体 $f^{-1}[T]$。\\
+单射 & injection & 不同输入给出不同输出的函数。\\
+满射 & surjection & 值域铺满陪域的函数。\\
+双射 & bijection & 既是单射又是满射的一一对应。\\
+复合 & composition & 两映射衔接得到的映射 $g\circ f$。\\
+逆映射 & inverse function & 双射反向配对得到的函数 $f^{-1}$。\\
+恒等映射 & identity map & 每个输入映到自身的映射 $\operatorname{id}_A$。\\
+指标族 & indexed family & 由指标集编号的对象族 $(x_i)_{i\in I}$。\\
+等势 & equinumerous & 两集合之间存在双射的关系。\\
+基数 & cardinal number & 等势类的代表对象，记为 $|A|$。\\
+可数集 & countable set & 与自然数集某子集等势的集合。\\
+至多可数 & at most countable & 有限集与可数无限集的合称。\\
+不可数集 & uncountable set & 不与自然数集等势的无限集。\\
+良序 & well-order & 每个非空子集都有最小元的全序。\\
+序同构 & order-isomorphism & 保双射的序对应，相同良序序型的判定依据。\\
+序型 & order type & 良序集在序同构下所属的类。\\
+序数 & ordinal & von Neumann 构造下排在前面的全体序数构成的对象。\\
+后继序数 & successor ordinal & 由前一序数取后继得到的序数 $\alpha+1$。\\
+极限序数 & limit ordinal & 非后继的非零序数，由前段之并得到。\\
+超限归纳 & transfinite induction & 跨后继步与极限步沿序数推进的归纳证明。\\
+超限递归 & transfinite recursion & 沿序数逐层定义对象的递归构造。\\
+选择函数 & choice function & 从每个非空集合选定一个代表元的函数。\\
+选择公理 & axiom of choice & 任意非空集合族都存在选择函数的公理，AC。\\
+良序原理 & well-ordering theorem & 任意集合都可装备良序的命题，与 AC 等价。\\
+Zorn 引理 & Zorn's lemma & 链有上界的非空偏序含极大元，与 AC 等价。\\
+可数选择公理 & countable choice & 只对可数指标族要求选择函数的弱选择原则。\\
+相依选择公理 & dependent choice & 允许沿关系逐次选下一元素的弱选择原则，DC。\\
+外延公理 & extensionality axiom & 集合按成员判同的形式公理。\\
+空集公理 & empty set axiom & 断言不含元素的集合存在的公理。\\
+配对公理 & pairing axiom & 任意两对象可组成成员恰含二者的集合。\\
+并集公理 & union axiom & 集合族成员的成员可收拢为一个集合。\\
+幂集公理 & power set axiom & 任意集合的全部子集构成集合的公理。\\
+无穷公理 & axiom of infinity & 保证含空集且后继封闭的归纳集合存在的公理。\\
+分离公理模式 & separation schema & 在已有集合内部按性质取子集的公理模式。\\
+替换公理模式 & replacement schema & 函数对应像仍成集合的公理模式。\\
+基础公理 & foundation axiom & 排除成员循环与无限下降链的正则公理。\\
+公理模式 & axiom schema & 对每个公式实例各出一条的无穷多条公理。\\
+模型 & model & 使给定公理成立的集合论结构。\\
+累积层级 & cumulative hierarchy & $V_\alpha$ 逐层取幂集的集合分层图景。\\
+罗素悖论 & Russell's paradox & 由 $R=\{x:x\notin x\}$ 双向推出矛盾的朴素概括悖论。\\
+Burali-Forti 悖论 & Burali-Forti paradox & 全体序数成集导致大于自身序数的悖论。\\
+连续统假设 & continuum hypothesis & $2^{\aleph_0}=\aleph_1$ 的猜想，CH。\\
+可构造层级 & constructible hierarchy & $L_\alpha$ 逐层取一阶可定义子集的层级。\\
+内部模型 & inner model & 含全部序数且满足 ZF 的子集合论结构。\\
+力迫 & forcing & 从给定模型添入新集合扩张结构的独立性方法。\\
+力迫条件 & forcing condition & 偏序中携带局部信息的元素。\\
+名字 & name & 按条件编码未来扩张成员的旧模型内配对。\\
+泛型滤子 & generic filter & 碰上每个稠密集的外部滤子 $G$。\\
+力迫关系 & forcing relation & 条件预判扩张中句子成立的关系 $p\Vdash\varphi$。\\
+一致性强度 & consistency strength & 体系间相对一致性蕴涵的强弱比较。\\
+不可达基数 & inaccessible cardinal & 不可数、正则且非幂集可达的大基数。\\
+可测基数 & measurable cardinal & 带非主 $\kappa$-完全超滤子的大基数。\\
+强紧基数 & strongly compact cardinal & 以超滤子扩张性质刻画的大基数。\\
+超紧基数 & supercompact cardinal & 以正规精细超滤子刻画的更高强度大基数。\\
+正则基数 & regular cardinal & 不能由少于自身个数的更小基数求和达到的基数。\\
+共尾度 & cofinality & 达到某基数所需的最小前段规模。\\
+超滤子 & ultrafilter & 对每个成员判定取舍的极大滤子结构。\\
+类型论 & type theory & 以表达式类型分层为基础的数学底座路线。\\
+范畴论 & category theory & 以对象间态射网络刻画结构的数学底座路线。\\
+描述集合论 & descriptive set theory & 研究实数可定义层级与正则性质的集合论分支。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+成员关系 & $a\in A$，不属于记 $a\notin A$\\
+外延相等 & $A=B\iff \forall x\,(x\in A\iff x\in B)$\\
+列举集合 & $A=\{a,b,c\}$\\
+概括集合 & $B=\{x\in A:\varphi(x)\}$\\
+空集 & $\varnothing=\{\}$\\
+子集 & $A\subseteq B\iff \forall x\,(x\in A\Rightarrow x\in B)$\\
+并集 & $A\cup B=\{x:x\in A\vee x\in B\}$\\
+交集 & $A\cap B=\{x:x\in A\wedge x\in B\}$\\
+差集 & $A\setminus B=\{x:x\in A\wedge x\notin B\}$\\
+幂集 & $\mathcal{P}(A)=\{B:B\subseteq A\}$\\
+有序对 & $(a,b)=\{\{a\},\{a,b\}\}$（Kuratowski 定义）\\
+笛卡儿积 & $A\times B=\{(a,b):a\in A\wedge b\in B\}$\\
+等价类 & $[a]=\{b\in A:b\sim a\}$\\
+单射 & $f(a_1)=f(a_2)\Rightarrow a_1=a_2$\\
+满射 & $\forall b\in B\ \exists a\in A,\ f(a)=b$\\
+双射 & 单射且满射，记 $f:A\leftrightarrow B$\\
+复合 & $(g\circ f)(a)=g(f(a))$\\
+等势 & $A\sim B\iff$ 存在双射 $f:A\to B$\\
+Cantor 定理 & $|A|<|\mathcal{P}(A)|$\\
+序数后继 & $\alpha+1=\alpha\cup\{\alpha\}$\\
+自然数序数 & $0=\varnothing$，$1=\{\varnothing\}$，$2=\{\varnothing,\{\varnothing\}\}$\\
+基数加法 & $\kappa+\lambda=|(A\times\{0\})\cup(B\times\{1\})|$\\
+基数乘法 & $\kappa\cdot\lambda=|A\times B|$\\
+幂集基数 & $|\mathcal{P}(A)|=2^{|A|}$\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{集合论大事年表（1874–1994）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1874 & Cantor 证实数不可数（区间套法，Crelle 77 卷） & 无限分出大小的起点\\
+1878 & Cantor 证明 $\mathbb{R}$ 与 $\mathbb{R}^n$ 等势，引入势概念 & 基数分级成形\\
+1891 & Cantor 发表对角线论证 & 不可数证明的短结构版本\\
+1895–1897 & Cantor《Beiträge》两部分发表 & 基数序数与超限运算系统表述\\
+1897 & Burali-Forti 发表序数全体次序矛盾 & 最早公开发表的集合论悖论\\
+1901 & Russell 发现「不属于自身」的矛盾 & 朴素概括受冲击\\
+1902 & Russell 致信 Frege 指出矛盾 & 基础定律 V 被动摇\\
+1903 & Frege《算术基本规律》第二卷附录承认矛盾 & 悖论进入公开文献\\
+1904 & Zermelo 发表良序定理证明 & 代表元挑选规则显式化\\
+1905 & Borel、Baire、Lebesgue 评论无限选择 & 构造性立场分歧公开化\\
+1908 & Zermelo 发表初始公理清单（Math. Annalen 65） & 公理化路线起步\\
+1908 & Russell 提出类型论分层方案 & 与公理化并列的隔离路线\\
+1922 & Fraenkel、Skolem 提出替换公理 & 像集存在性获得公理背书\\
+1925 & von Neumann 给出公理化表述与序数构造 & 成员结构与类的区分推进\\
+1930 & Ulam 提出可测基数；Zermelo 发表层级研究 & 大基数与累积层级成形\\
+1935 & Zorn 发表偏序极大元引理表述 & 等价定理链通行形式\\
+1938 & Gödel 构造可构造模型 $L$ & CH 与 AC 相对一致\\
+1940 & Gödel 出版连续统假设一致性专著 & $L$ 构造与 GCH 证明整理成书\\
+1945 & Eilenberg、Mac Lane 建立范畴概念 & 结构底座路线起步\\
+1961 & Scott 证明可测存在则 $V\neq L$ & 划定 $L$ 的大基数容纳上限\\
+1963 & Cohen 创立力迫法，CH 失败模型发表 & CH 另一侧独立性完成\\
+1964 & Cohen 发表 AC 失效模型结果 & AC 独立于 ZF 的另一侧证据\\
+1966 & Cohen 出版力迫专著并获菲尔兹奖 & 力迫教材化与学术承认\\
+1970 & Solovay 可测模型；Easton 正则基数幂集定理 & 模型构造与幂集取值约束\\
+1974 & Reinhardt 表述超紧基数与嵌入性质 & 大基数主链向上延伸\\
+1994 & Kanamori 出版大基数层级综述 & 一致性强度层级的系统整理\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「集合就是一堆东西，条件含糊也没关系」。成员必须确定可判定，无法逐条核对的描述不能直接构成集合。
+  \item 「两个定义不同的集合就是两个集合」。外延性只看成员，定义句不同而成员相同仍是同一集合。
+  \item 「空集就是什么都没有，写不写都行」。$\varnothing$ 是确定集合，$\{\varnothing\}$ 含一个成员，两者不等。
+  \item 「$\in$ 和 $\subseteq$ 是一回事」。前者连元素与集合，后者连集合与集合，方向与对象类型都不同。
+  \item 「差集就是补集」。差集以 $A$ 为基底不需全集，补集以指定全集 $U$ 为基底。
+  \item 「幂集就是把元素再列一遍」。幂集成员是子集，不是原始元素，有限集 $n$ 个元素对应 $2^n$ 个子集。
+  \item 「有序对就是含两个元素的集合」。有序对次序固定，$(1,2)\neq(2,1)$，无序集合外延相等。
+  \item 「等价关系就是相等」。等价允许不同对象归为一类，商集压缩指定标准下的差异，不抹掉对象本身。
+  \item 「偏序排不出先后就是关系不好」。不可比是偏序的设计内状态，强行可比得到的是更强的全序。
+  \item 「函数必须有公式」。配对确定的查表、枚举、规则描述都是函数，解析式只是写法之一。
+  \item 「满射就是定义域比陪域大」。满射看值域是否铺满陪域，与两侧规模没有直接对应。
+  \item 「有逆映射记号就有逆函数」。$f^{-1}[T]$ 是任意函数都能取的原像集合，逆函数只对双射存在。
+  \item 「无限集都一样大」。$\mathbb{N}$ 与 $\mathbb{R}$ 不等势，幂集还会严格抬高基数层级。
+  \item 「稠密的集合不可数」。有理数处处稠密却可数，稠密是序性质，可数性是配对性质。
+  \item 「$2^{\aleph_0}$ 就是 $\aleph_0$ 的下一个基数」。是否等于 $\aleph_1$ 是连续统假设，在 ZFC 下不可判定。
+  \item 「序数就是无限自然数」。序数代表次序结构，等势的良序集可以序型不同，序数不比多少。
+  \item 「排得像一列就是良序」。整数排成一列却没有最小元，良序判据是每个非空子集有最小元。
+  \item 「选择公理就是承认可以随便挑」。AC 只断言选择函数存在，不给出挑选规则，有限枚举与无限存在性地位不同。
+  \item 「Banach–Tarski 现象说明 AC 推出矛盾」。它是 AC 的反直觉推论，推不出逻辑矛盾，一致性要靠模型两侧判定。
+  \item 「Gödel 证明了 CH 为真」。$L$ 内成立是相对一致性结果，CH 全局真值在 ZFC 下不可判定。
+\end{enumerate}

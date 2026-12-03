@@ -1,0 +1,250 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+可计算性 & computability & 研究哪些问题存在机械规则可判定的理论分支。\\
+算法 & algorithm & 有穷、确定、能行的规则集合。\\
+能行过程 & effective procedure & 每步可由无理解力的执行者机械完成的过程。\\
+判定问题 & decision problem & 由实例集与是非问法组成的问题。\\
+实例 & instance & 问题的一次具体出现。\\
+输入 & input & 写入机器带子或交给规则的符号串。\\
+输出 & output & 机器停机时给出的回答或结果串。\\
+是例 & yes-instance & 答案为「是」的实例。\\
+否例 & no-instance & 答案为「否」的实例。\\
+判定程序 & decision procedure & 对是例与否例分别给出正确回答的规则。\\
+可计算函数 & computable function & 存在规则对每个输入算出对应值的函数。\\
+问题编码 & problem encoding & 把数学对象对应到有限字母表符号串的规则。\\
+有限字母表 & finite alphabet & 符号的有穷集合。\\
+符号串 & string & 字母表中符号的有限序列。\\
+字符串长度 & string length & 串中符号的个数。\\
+空串 & empty string & 长度为零的符号串。\\
+全函数 & total function & 对定义域内每个输入都有定义的函数。\\
+部分函数 & partial function & 只在定义域一部分上有定义的函数。\\
+部分可计算 & partial computable & 有定义处出值、无定义处允许不停机。\\
+图灵机 & Turing machine & 带子、读写头、有限控制与转移表组成的基本模型。\\
+纸带 & tape & 分成连续格子、可左右读写的工作带。\\
+读写头 & head & 对准带子一格、读取与改写符号的装置。\\
+有限控制 & finite control & 只取有限种状态的机器控制部分。\\
+磁带字母表 & tape alphabet & 带子格子可写符号的有限集合。\\
+状态集 & state set & 机器全部可能状态的有限集合。\\
+初始状态 & initial state & 计算开始时机器所处的状态。\\
+接受状态 & accepting state & 停机并表示实例为是例的状态。\\
+拒绝状态 & rejecting state & 停机并表示实例为否例的状态。\\
+转移函数 & transition function & 由状态与符号给出下一动作的函数。\\
+转移表 & transition table & 转移函数在全部状态符号对上的取值列表。\\
+格局 & configuration & 某时刻状态、带子片段与读写头位置的完整处境。\\
+计算轨迹 & computation trace & 格局按先后排列的序列。\\
+停机 & halting & 机器进入接受或拒绝状态、计算结束。\\
+图灵可计算函数 & Turing-computable function & 可由图灵机计算的函数。\\
+寄存器机 & register machine & 以有限寄存器与极简指令计算的抽象装置。\\
+寄存器 & register & 存放一个自然数的存储单元。\\
+指令 & instruction & 寄存器机的基本动作：送数、相加或跳转。\\
+后继函数 & successor function & 基本函数 $s(x)=x+1$。\\
+投影函数 & projection function & 从若干自变量中取第 $i$ 个的基本函数。\\
+复合 & composition & 把一个函数输出代入另一个函数的构造。\\
+原始递归函数 & primitive recursive function & 由基本函数经复合与原始递归得到。\\
+最小化算子 & minimization operator & 搜索满足谓词的最小 $y$ 的 μ 算子。\\
+μ 递归函数 & μ-recursive function & 经复合、原始递归与最小化得到的部分递归函数。\\
+一般递归函数 & general recursive function & 与 μ 递归函数类等价的称呼。\\
+Ackermann 函数 & Ackermann function & 全可计算但非原始递归的标准例子。\\
+等价模型 & equivalent models & 可互相模拟、算出同一函数类的模型。\\
+丘奇论题 & Church–Turing thesis & 能行可计算函数即图灵可计算函数的立场陈述。\\
+能行可计算 & effectively computable & 存在有限机械规则可执行的直观属性。\\
+通用图灵机 & universal Turing machine & 用输入描述重演任意机器计算的固定机器。\\
+机器描述 & machine description & 编码状态、字母表与转移表的符号串。\\
+编码 & encoding & 把形式对象写成符号串的对应方式。\\
+描述数 & description number & 机器描述串对应的自然数编号。\\
+模拟 & simulation & 一台机器按规则重演另一台机器的计算。\\
+自指 & self-reference & 机器读取并处理自身描述串的装置情形。\\
+枚举 & enumeration & 逐项生成对象序列，每项最终出现且不漏。\\
+停机问题 & halting problem & 判定机器在给定输入上是否最终停机的问题。\\
+停机谓词 & halting predicate & 刻画机器是否停机的是非谓词 $H$。\\
+对角化 & diagonalization & 取枚举自作用位置构造相反对象的证明手法。\\
+自停机问题 & self-halting problem & 判定机器对自身描述是否停机的问题。\\
+不可判定 & undecidable & 不存在对全体实例停机且回答正确的机器。\\
+不可计算 & noncomputable & 不存在机器算出其值的函数。\\
+可判定集 & decidable set & 有机器对每个输入停机并判定隶属关系的集合。\\
+特征函数 & characteristic function & 取 $1$ 表属于、$0$ 表不属于的函数。\\
+半可判定集 & semi-decidable set & 成员上接受、非成员上不停机的集合。\\
+递归可枚举集 & recursively enumerable set & 与半可判定集等价的称呼。\\
+枚举器 & enumerator & 不带输入、逐个打印集合成员的机器。\\
+接受机 & accepting machine & 按成员判定、命中即进入接受状态的机器。\\
+补集 & complement & 全体输入中不属于给定集合的成员。\\
+算术层级 & arithmetical hierarchy & 按量词前缀层数与类型划分问题的框架。\\
+多一归约 & many-one reduction & 可计算函数 $f$ 使 $x\in A\iff f(x)\in B$。\\
+归约函数 & reduction function & 归约中翻译实例的可计算函数。\\
+不可解度 & degree of unsolvability & 按归约等价关系分出的问题等级。\\
+完备问题 & complete problem & 本身在层内且整层问题可归约到它的问题。\\
+量词前缀 & quantifier prefix & 谓词形式中存在、全称量词的交替序列。\\
+多一度 & many-one degree & 按多一归约等价的问题类。\\
+图灵度 & Turing degree & 按图灵归约等价的问题类。\\
+图灵归约 & Turing reduction & 可多次询问信息源、借助其答案判定问题。\\
+跳跃算子 & jump operator & 把集合 $A$ 映射到带源停机问题 $A'$ 的算子。\\
+相对可计算 & relative computability & 借助给定信息源可判定的计算口径。\\
+相对化 & relativization & 给普通可计算结论挂上信息源上标的处理。\\
+Oracle 机 & oracle machine & 可向外部信息源询问隶属关系的机器。\\
+信息源 & oracle & 假定直接给出集合成员关系答案的外部判定器。\\
+询问带 & query tape & Oracle 机写待问串的专用带子。\\
+多带图灵机 & multitape Turing machine & 多条带子、各带读写头的变体模型。\\
+离线图灵机 & off-line Turing machine & 输入带只读、另设可写工作带的机器。\\
+非确定型图灵机 & nondeterministic Turing machine & 同一情形可有多个可选转移的机器。\\
+分支 & branch & 非确定计算树中一条可选转移路径。\\
+接受条件 & acceptance condition & 规定何种轨迹或分支使机器接受的条件。\\
+直觉主义 & intuitionism & 以心智构造为数学对象依据的哲学立场。\\
+递归数学 & recursive mathematics & 检查经典对象可计算实现的数学方向。\\
+Markov 学派 & Markov school & 以算法口径重建构造性分析的学派。\\
+构造性证明 & constructive proof & 给出对象与可核验步骤的证明。\\
+排中律 & law of excluded middle & $P\lor\neg P$ 无条件成立的逻辑规律。\\
+难解 & intractable & 判定机存在但资源代价过高的评价。\\
+复杂度类 & complexity class & 按资源度量与增长速度划分的问题集合。\\
+证明助手 & proof assistant & 按推理规则核验证明步骤的交互式形式化工具。\\
+抽象解释 & abstract interpretation & 把程序行为映射到可判定抽象域的分析方法。\\
+形式化 & formalization & 把数学命题与证明写成机器可核验符号对象的工作。\\
+λ 演算 & lambda calculus & 以项、抽象与 β 归约为对象的纯函数系统。\\
+范式 & normal form & 项归约停止、不可再 β 化简的形态。\\
+字问题 & word problem & 判定群中一个字是否等于单位元的问题。\\
+丢番图方程 & Diophantine equation & 求整数解的整系数多项式方程。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+自然数集 & $\mathbb{N}=\{0,1,2,\dots\}$\\
+字母表上的串集 & $\Sigma^*$，含空串 $\varepsilon$\\
+机器与输入配对 & $\langle M,x\rangle$，机器描述与输入串的编码组合\\
+特征函数 & $\chi_A(x)=1$ 若 $x\in A$，否则 $0$\\
+多一归约 & $A\le_m B$：存在可计算 $f$，$x\in A\iff f(x)\in B$\\
+图灵归约 & $A\le_T B$：有信息源 $B$ 的 oracle 机可判定 $A$\\
+半可判定形式 & 存在时刻 $t$，使 $\Delta_0$ 谓词在 $x,t$ 成立\\
+全称条件形式 & 对所有时刻 $t$，$\Delta_0$ 谓词在 $x,t$ 成立\\
+Kleene 范式 & $f(x)=U(\mu y\,T(e,x,y))$\\
+μ 算子 & $\mu y\,P(x,y)$：使 $P(x,y)$ 成立的最小 $y$\\
+原始递归基例 & $f(x,0)=g(x)$\\
+原始递归步 & $f(x,y+1)=h(x,y,f(x,y))$\\
+后继函数 & $s(x)=x+1$\\
+投影函数 & $p_i^{(n)}(x_1,\dots,x_n)=x_i$\\
+跳跃集合 & $A'=\{\langle M^A,x\rangle:M^A\text{ 以 }A\text{ 为源停机}\}$\\
+$\Sigma_n$ 前缀 & 存在、全称量词交替 $n$ 层，以 $\exists$ 开头\\
+$\Pi_n$ 前缀 & 存在、全称量词交替 $n$ 层，以 $\forall$ 开头\\
+$\Delta_n$ 居中层 & $\Delta_n=\Sigma_n\cap\Pi_n$\\
+停机谓词 & $H(\langle M,x\rangle)$：$M$ 在 $x$ 上停机为真\\
+补集 & $\overline{A}=\{x:x\notin A\}$\\
+机器描述编号 & 机器 $M$ 的编码记为 $\langle M\rangle$\\
+空串记号 & $\varepsilon$，长度为零的符号串\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{可计算性大事年表（1900—2010s）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1900 & Hilbert 在巴黎国际数学家大会提出 23 个问题 & 数学基础与判定目标进入公开议程\\
+1907 & Brouwer 完成直觉主义博士论文 & 构造性立场与排中律限制成形\\
+1928 & Hilbert 与 Ackermann 出版《理论逻辑基础》 & 判定问题作为明确课题提出\\
+1931 & Gödel 发表不完备定理论文 & 一致算术系统内存在不可判定命题\\
+1931 & Herbrand 致 Gödel 信提出方程递归设想 & 一般递归概念的早期来源\\
+1934 & Gödel 普林斯顿讲稿区分原始与一般递归 & 递归函数谱系得到整理\\
+1936 & Church 发表 λ 演算不可解问题论文 & 以可定义性界定可计算函数\\
+1936 & Turing 发表《论可计算数》论文 & 提出图灵机并构造通用机\\
+1936 & Kleene 整理一般递归函数类 & 递归路线与机器路线汇合\\
+1937 & Turing 证明 λ 可定义与机器可计算等价 & 两种刻画收敛到同一函数类\\
+1939 & Turing 发表序数逻辑论文 & 引入 oracle 式相对计算设想\\
+1943 & Kleene 发表递归谓词与量词论文 & 给出范式定理与量词层级雏形\\
+1944 & Post 发表可枚举集与不可解度综述 & 提出中间度是否存在的问题\\
+1945 & von Neumann 写就《EDVAC 报告初稿》 & 存储程序架构获得公开表述\\
+1947 & Mostowski 发表正整数可定义集论文 & 独立整理量词分类\\
+1949 & EDSAC 在 Cambridge 完成首次运行 & 早期存储程序机器的代表实现\\
+1953 & Rice 发表递归可枚举集判定问题论文 & 刻画函数性质的不可判定定理\\
+1954 & Markov 出版《算法论》 & 构造性递归数学的算法口径整理\\
+1954 & Kleene 与 Post 发表不可解度半格论文 & 证明度之间存在不可比较者\\
+1955 & Novikov 证明群论字问题不可判定 & 数学问题承载停机问题边界\\
+1959 & Rabin 与 Scott 发表有限自动机论文 & 非确定型与确定型识别范围等价\\
+1959 & Boone 独立给出字问题不可判定证明 & 与 Novikov 结论相互印证\\
+1964 & Cobham 讨论函数内在计算难度 & 复杂度度量独立成题的早期脉络\\
+1965 & Edmonds 发表组合优化好的刻画论文 & 多项式时间判定直观成形\\
+1967 & Bishop 出版《构造性分析基础》 & 构造性数学不绑定特定模型地重建\\
+1970 & Matiyasevich 证明 Hilbert 第十问题不可判定 & 丢番图方程可解性无通用算法\\
+1971 & Cook 发表定理证明过程复杂度论文 & NP 完备性框架开端\\
+1972 & Karp 发表组合问题归约论文 & 完备性框架系统化\\
+1976 & Appel 与 Haken 借助计算机证明四色定理 & 计算机辅助数学证明的公开案例\\
+1975 & Baker、Gill、Solovay 发表相对化论文 & 说明单纯相对化不判定绝对问题\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「可计算就是人手算得出来」。手算速度与疲劳是执行条件，可计算性只问规则是否存在，不问算多久。
+  \item 「几个例子能算出，问题就可计算」。可计算要求规则适用于全体实例，个别实例有答案不构成判定程序。
+  \item 「算法必须算出数值结果」。判定问题输出是或否，函数问题也可输出改写后的符号串。
+  \item 「图灵机有一条事先给定的长内存」。带子不预设格子数，使用片段随计算增长，机器本身有限。
+  \item 「状态越多越能算出不可判定问题」。状态与字母表再大仍是有限控制，不改变模型约束。
+  \item 「图灵机一步可以改写一整段符号」。基本模型每步只读当前一格、写一格、至多移一格。
+  \item 「递归函数只算自然数所以更弱」。符号串可编码为自然数，译码同样可机械执行，范围不缩小。
+  \item 「原始递归函数就是全部可计算全函数」。Ackermann 函数全可计算但非原始递归，分界在递归嵌套方式。
+  \item 「模型等价意味着三种写法一样简单」。等价是函数类相同，程序长度与步数差别很大。
+  \item 「丘奇论题是可证明的数学定理」。论题对接直观概念与形式概念，直观概念无形式定义，不能在系统内证明。
+  \item 「论题说所有数学函数都可计算」。论题只刻画能行规则范围，范围之外存在不可计算函数。
+  \item 「通用机预置了所有问题解法」。预置的是模拟规则，解法由输入的机器描述携带。
+  \item 「通用机一定比专用机器快」。模拟要保存格局与查表，步数和存储都有额外开销。
+  \item 「停机问题只是还没找到判定算法」。证明排除的是模型约束下判定机的存在性，不是技术未攻克。
+  \item 「能看源码就一定能判断死循环」。静态分析可发现部分循环，覆盖全体实例的判定机不存在。
+  \item 「能枚举是例问题就可判定」。枚举只覆盖是例，否例可能永远不出现，两侧都有答案才算可判定。
+  \item 「半可判定机器对否例也停机拒绝」。否例不停机，只在是例上进入接受状态。
+  \item 「可枚举集就是有限集」。枚举允许无限序列，自然数与素数全体都是可枚举无限集。
+  \item 「归约就是把难问题换成容易问题」。归约比较依赖方向，从不可判定源问题归约到目标，证明目标不可判定。
+  \item 「证明单向归约就说明两问题同度」。同度需要双向归约成立，单向只说明一侧不高于另一侧。
+\end{enumerate}

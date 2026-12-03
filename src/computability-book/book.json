@@ -1,0 +1,16 @@
+{
+  "slug": "computability-book",
+  "title": "可计算性",
+  "subtitle": "一部关于什么能被机器算出的边界史",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 98,
+    "bookmarks": 209,
+    "cjk_chars": 61006
+  },
+  "src_hash": "8d9879c6615e25e770a2bc59612bac01c5bfe4a35dbbf111795a326a7c5adcc1"
+}

@@ -1,0 +1,208 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\begin{enumerate}[itemsep=3pt,topsep=4pt,parsep=0pt]
+  \item \textbf{距离与纠错半径估算。}输入：码长 $n$、信息位 $k$、最小距离 $d_{\min}$。口径：二元或 $q$ 元字母表，错误按独立位置损坏。给出检错个数 $e$ 与纠错半径 $t=\lfloor(d_{\min}-1)/2\rfloor$。边界：距离是最坏情形保证，不代表平均误码率；代价：完整距离表随码字规模增长。
+  \item \textbf{球堆积容量估算。}输入：码长 $n$、纠错半径 $t$。口径：二元序列空间，半径 $t$ 球大小 $V=\sum_{i=0}^{t}\binom{n}{i}$。给出码字个数上限 $M\le 2^n/V$。边界：Hamming 界只约束堆积，不约束距离上限；长码区间该估计偏粗。
+  \item \textbf{符号错误与比特错误换算。}输入：域 $\mathrm{GF}(2^m)$，突发损坏比特长度 $L$。口径：一个符号含 $m$ 比特，突发折算为 $\lceil L/m\rceil$ 个符号错误。边界：仅当损坏集中于整符号时成立；分散的单比特翻转另按比特口径。
+  \item \textbf{译码复杂度量级估算。}输入：码型与译码算法。口径：分组码 MLD 枚举随 $k$ 指数增长；Viterbi 随状态数 $2^m$；LDPC 随连接数与迭代轮数；极化 SC 随码长串行累积。边界：渐近阶不反映常数因子、存储访问与并行限制。
+  \item \textbf{软判决增益口径。}输入：信道模型、码率、译码输入粒度。口径：同一码上比较硬判决与软判决的误码率曲线，增益不折算为码率提升。边界：增益在模糊位置较多时明显，深度衰落或粗量化下有限；实际性能需仿真测量。
+\end{enumerate}
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+二元重复码 & $(3,1)$，$R=1/3$，$d=3$，$t=1$ & BSC 硬判决多数表决，部一第 1 章算例。\\
+二元 Hamming 码 & $[7,4,3]$，$R=4/7$，$t=1$，完备码 & 达到 Hamming 界等号，部二第 1 章。\\
+Reed–Muller 码 & $RM(1,3)$，$n=8$，$k=4$，$d=4$ & 布尔函数取值构造，部二第 2 章算例。\\
+二元 BCH 码 & $n=15$，设计 $t=2$ & 连续根约束循环码，部二第 2 章算例。\\
+Reed–Solomon 码 & $(255,223)$，$\mathrm{GF}(2^8)$，$d=33$，$t=16$ & MDS 码，符号纠错，部一第 6 章算例。\\
+卷积码 & 率 $1/2$，约束长度 $K=7$，状态 $64$ & 配 Viterbi 译码，部二第 3、5 章。\\
+Turbo 码 & 率约 $1/3$，双 RSC 分量码加交织器 & 迭代软入软出译码，部二第 6 章。\\
+规则 LDPC & 列重 $3$，长码 & 置信传播译码，部二第 7 章算例。\\
+极化码 & 长度 $N=2^n$，信息位 $k$，冻结位 $N-k$ & 逐次抵消或列表译码，部二第 8 章算例。\\
+级联码 & 内层卷积码 + 外层 RS$(255,223)$ & 深空链路分层纠错，部二第 5 章算例。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1948 & Shannon 信道容量结论 & 划定可靠传输速率上界，编码研究有了目标参照。\\
+1950 & Hamming 分组纠错码 & 短码系统构造与伴随式译码成形。\\
+1954 & Reed–Muller 码 & 布尔函数取值生成码字，早期空间通信采用。\\
+1959–1960 & BCH 循环码 & 连续根约束控制纠错半径，代数编码扩展。\\
+1960 & Reed–Solomon 码 & 域元符号纠错，MDS 距离取满 Singleton 界。\\
+1963 & Gallager LDPC 与 Fano 序列译码 & 稀疏校验图与启发式译码两条早期思路。\\
+1967 & Viterbi 网格递推译码 & 卷积码获得可执行的最大似然译码路径。\\
+1977–1980s & 深空与介质级联编码 & 卷积配 RS、CIRC 进入工程设备。\\
+1981 & Tanner 图模型 & 线性码与二分图约束一般化，服务后续图译码。\\
+1993 & Turbo 码 & 并行级联加迭代软信息，低信噪比逼近容量。\\
+1996–2001 & LDPC 复兴与密度进化 & 稀疏矩阵长码重新评估，门限分析成工具。\\
+2008 & 极化码 & 递归信道分化，信息位与冻结位安排。\\
+2010s & 通信标准码型落地 & DVB-S2、Wi-Fi、5G NR 按业务分工选用码型。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+% 注意：本附录必须恰 19 条（19 章各选一题），newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：$(5,1)$ 二元重复码码字为全 $0$ 与全 $1$，码率 $R=1/5$；冗余为 $4$ 位校验符号。
+  \item 第 2 章选题：$C=\{000,111\}$ 的 $d_{\min}=3$，检错 $e=2$，纠错半径 $t=1$。
+  \item 第 3 章选题：由 $G=[I_2\mid P]$，$P=\begin{bmatrix}1&1\\1&0\end{bmatrix}$，校验矩阵 $H=[P^{\mathsf T}\mid I_2]$，可逐码字验证 $cH^{\mathsf T}=0$。
+  \item 第 4 章选题：$n=6$、$t=1$ 时球大小 $V=1+6=7$，Hamming 界 $M\le 2^6/7\approx 9$，故 $k\le 3$。
+  \item 第 5 章选题：码字 $(1,0,1,1,1,0,0)$ 对应多项式 $1+x^2+x^3+x^4$；循环右移一位得 $(0,1,0,1,1,1,0)$。
+  \item 第 6 章选题：RS$(31,25)$ 的 $d=31-25+1=7$，可纠符号数 $t=\lfloor 6/2\rfloor=3$。
+  \item 第 7 章选题：$m=3$ 卷积编码器状态数 $2^3=8$；状态记忆为保存历史输入的寄存器级数，约束长度含输入本身。
+  \item 第 8 章选题：MLD 判据为 $\hat c=\arg\max_{c}P(r\mid c)$；BSC 上似然随翻转个数单调下降，故等价最近邻译码。
+  \item 第 9 章选题：容量结论指低于容量存在可靠码、高于容量不可能可靠传输；1950 年 Hamming 码给出的是具体可译码与构造路径。
+  \item 第 10 章选题：$RM(1,3)$ 的 $n=8$、$k=4$、$d=4$，Singleton 距离上限 $n-k+1=5$，实际距离留有余量。
+  \item 第 11 章选题：Viterbi 每拍对进入同一状态的两条路径累加代价并保留较小者，末端从最优状态回溯幸存路径。
+  \item 第 12 章选题：LDPC 列重 $3$ 时非零元为 $O(n)$ 量级，远小于稠密矩阵的 $O(n^2)$；BP 译码每节点只处理相连边消息。
+  \item 第 13 章选题：级联链路中内层卷积码纠随机错误，外层 RS 收拾残余突发，交织置于两层之间打散长突发。
+  \item 第 14 章选题：Turbo 译码器交换的是对数似然比形式的软信息，区别于硬判决只输出二元符号；迭代是 MLD 的次优近似。
+  \item 第 15 章选题：门限是 BP 译码下长码错误概率趋零的信道质量临界，依赖图结构与算法；纠错半径由最小距离给出最坏情形保证，两者口径不同。
+  \item 第 16 章选题：极化码把 $N$ 个子信道按可靠性排序，$k$ 个可靠位放信息，$N-k$ 个位置冻结为固定值，码率 $k/N$。
+  \item 第 17 章选题：DVB-S2 由 LDPC 承担主纠错、BCH 控制残留错误与平层；级联结构延续分层纠错思路。
+  \item 第 18 章选题：$m=4$ 卷积码状态数 $2^4=16$，状态数增加时幸存路径存储与每拍比较量同比例放大。
+  \item 第 19 章选题：编码理论与信息册分工为容量推导归信息论、纠错构造归本册；与密码学分界为对抗噪声还原与对抗未授权读取。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item C. E. Shannon, A Mathematical Theory of Communication, Bell System Technical Journal, vol. 27, 1948, pp. 379–423, 623–656.
+  \item R. W. Hamming, Error Detecting and Error Correcting Codes, Bell System Technical Journal, vol. 29, 1950, pp. 147–160.
+  \item I. S. Reed, G. Solomon, Polynomial Codes over Certain Fields, Journal of the Society for Industrial and Applied Mathematics, vol. 8, no. 2, 1960, pp. 300–304.
+  \item A. J. Viterbi, Error Bounds for Convolutional Codes and an Asymptotically Optimum Decoding Algorithm, IEEE Transactions on Information Theory, vol. IT-13, 1967, pp. 260–269.
+  \item R. G. Gallager, Low-Density Parity-Check Codes, MIT Press, 1963.
+  \item C. Berrou, A. Glavieux, P. Thitimajshima, Near Shannon Limit Error-Correcting Coding and Decoding: Turbo-Codes, IEEE ICC, 1993.
+  \item E. Arikan, Channel Polarization: A Method for Constructing Capacity-Achieving Codes for Symmetric Binary-Input Memoryless Channels, IEEE Transactions on Information Theory, vol. 55, no. 7, 2008, pp. 3051–3073.
+\end{itemize}
+
+\noindent\textbf{二、综述与专著}
+\begin{itemize}
+  \item G. C. Clark Jr., J. B. Cain, Error-Correction Coding for Digital Communications, Plenum Press, 1981.
+  \item D. J. C. MacKay, Information Theory, Inference, and Learning Algorithms, Cambridge University Press, 2003.
+  \item T. Richardson, R. Urbanke, The Capacity of Low-Density Parity Check Codes under Message-Passing Decoding, IEEE Transactions on Information Theory, vol. 47, 2001.
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item S. Lin, D. J. Costello Jr., Error Control Coding: Fundamentals and Applications, 2nd ed., Pearson Prentice Hall, 2004.
+  \item T. Richardson, R. Urbanke, Modern Coding Theory, Cambridge University Press, 2008.
+  \item 王新梅、肖国镇，《纠错码——原理与方法》，西安电子科技大学出版社，2001.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+BSC & 二元对称信道，部一第 1 章。\\
+RS & Reed–Solomon 码，部一第 6 章。\\
+BCH & Bose–Chaudhuri–Hocquenghem 循环码族，部二第 2 章。\\
+MDS & 最大距离可分码，达到 Singleton 界等号，部一第 4 章。\\
+GF$(q)$ & 含 $q$ 个元素的有限域，部一第 3 章。\\
+MLD & 最大似然译码，部一第 8 章。\\
+LDPC & 低密度奇偶校验码，部二第 4 章。\\
+BP & 置信传播译码，部二第 7 章。\\
+LLR & 对数似然比，软信息常用度量，部二第 6 章。\\
+RSC & 递归系统卷积码，Turbo 分量码，部二第 6 章。\\
+SC & 逐次抵消译码，极化码基础译码，部二第 8 章。\\
+SCL & 列表逐次抵消译码，极化码改进方案，部二第 8 章。\\
+CIRC & 交叉交织 Reed–Solomon 码，CD 光盘编码，部二第 5 章。\\
+CCSDS & 空间数据系统咨询委员会，空间链路编码建议，部二第 5 章。\\
+DVB-S2 & 第二代数字卫星广播标准，部二第 9 章。\\
+NR & 5G 新空口，3GPP 第 15 版起，部二第 9 章。\\
+$n,\ k,\ R$ & 码长、信息位数、码率，部一第 1 章。\\
+$d_{\min},\ t$ & 最小距离、纠错半径，部一第 2 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：Voyager 深空链路的级联编码}
+\begin{itemize}
+  \item 时间线：1977 年 Voyager 1、2 发射；下行链路采用卷积码与 Reed–Solomon 码级联方案，内层卷积配 Viterbi 译码，外层 RS 收拾残余突发错误；后续空间通信编码逐步形成公开建议。
+  \item 根因：深空信号微弱，错误兼有独立随机翻转与衰落成片两类；单一码型难以同时压住两类错误，工程上用分层结构各管一段，交织把长突发分散到不同符号位置。
+  \item 可迁移教训：当信道错误形态不止一种时，分层级联比追求单个最强码更稳妥；编码方案要与译码实现、同步约束一起评估，而不是只比距离指标。
+\end{itemize}
+
+\noindent\textbf{案例二：CD 光盘的交叉交织 RS 码（CIRC）}
+\begin{itemize}
+  \item 时间线：1980 年代 CD 数字音频标准制定，记录编码采用交叉交织 Reed–Solomon 码：编码端作置换交织，读取端还原，再由 RS 纠错恢复被划痕或损坏影响的符号。
+  \item 根因：光盘介质缺陷多表现为连续一段符号不可读，按符号纠错比按比特校验更贴合；交织深度按预计划痕长度选择，使长突发分散为可处理的符号错误。
+  \item 可迁移教训：面向介质缺陷的编码，选型首先匹配错误的空间形态；符号口径与比特口径不能混用，冗余安排要配合记录块长度与读出时序。
+\end{itemize}
+
+\noindent\textbf{案例三：5G NR 数据与控制信道的码型分工}
+\begin{itemize}
+  \item 时间线：3GPP 第 15 版（2017 年前后）确定 5G 新空口信道编码分工：数据信道采用 LDPC，控制信道采用极化码；标准规定码率族、码块长度与打孔缩短规则。
+  \item 根因：数据业务码块长、吞吐优先，LDPC 的并行消息传递与中长码性能合适；控制业务分组短、延迟与确定性优先，极化码结构规则、译码路径明确。同一系统按信道类型分别选码。
+  \item 可迁移教训：标准选型是性能、成熟度、实现成本与互通性的折中，不等于论文意义上的最优码；码型比较必须回到错误形态、码长、码率与译码成本的同一口径。
+\end{itemize}

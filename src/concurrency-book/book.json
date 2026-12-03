@@ -1,0 +1,16 @@
+{
+  "slug": "concurrency-book",
+  "title": "并发与并行",
+  "subtitle": "一部关于同时性与一致性的代价史",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 101,
+    "bookmarks": 209,
+    "cjk_chars": 63761
+  },
+  "src_hash": "4f9c1215dfd1b0ab2ae38ab17b13d0b9e79cd6c9bd74fa671fe9e03e537f5291"
+}

@@ -99,5 +99,29 @@ release:
 release-actual:
 	$(PY) tools/release/package.py
 
+# ---- 审计与图谱：只依赖 Python3 标准库，干净 clone 可复算 ----
+audit:
+	$(PY) tools/audit/run_all.py
+
+graph:
+	$(PY) tools/graph/build_graph.py
+
+# ---- 一册到底：从 src 到可发布的全部产物（不覆盖根目录，靠 deploy-dry 把关）----
+sync-links:
+	$(PY) tools/repo/sync_pdf_links.py
+
+assemble:
+	@test -n "$(SLUG)" || (echo "用法：make assemble SLUG=<slug> [NO=xx NAME=中文名]"; exit 2)
+	$(PY) tools/repo/register_book.py --slug $(SLUG) --no $(or $(NO),0) --name $(or $(NAME),$(SLUG))
+	$(PY) tools/repo/sync_pdf_links.py
+	$(MAKE) data
+	$(MAKE) catalog
+	$(PY) tools/catalog/build_catalog_pdf.py
+	$(MAKE) reader
+	$(MAKE) vault
+	$(MAKE) consistency
+	$(MAKE) deploy-dry
+	$(MAKE) release
+
 clean:
 	rm -rf build/ tex2html-out/

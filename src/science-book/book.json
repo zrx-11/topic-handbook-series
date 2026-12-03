@@ -8,7 +8,6 @@
   "parts": 2,
   "deps": [
     "hist-book",
-    "measure-book",
     "meta-book",
     "method-book",
     "model-book",

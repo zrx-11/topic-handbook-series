@@ -3,10 +3,10 @@
 """Release 资产打包预演（不正式发版）。
 
 三类资产（命名 ASCII）：
-  1. handbook-pdf-44.zip        分册 PDF + 目录版（可选保留项）
+  1. handbook-pdf-{n}.zip        分册 PDF + 目录版（可选保留项）
   2. handbook-md-vault.zip      星云 Markdown 包（含 .obsidian 最小配置）；
      handbook-md-only.zip       同内容去配置（第二类的两个变体，算一类）
-  3. handbook-latex-src.zip      可复现源码包：src/ tools/ Makefile docs/ data/
+  3. handbook-latex-src-{n}.zip      可复现源码包：src/ tools/ Makefile docs/ data/
                                  requirements.txt README.md AGENTS.md PROGRESS.json
 
 用法：
@@ -84,10 +84,14 @@ def main():
 
     out_dir = path(args.out)
     assets = []
+    n = len(json.load(open(path("data/books.json"), encoding="utf-8"))["books"])
 
     # 1. PDF 包（可选）
-    pdf_members = zip_members("", [path("pdf"), path("catalog")])
-    assets.append(build_zip(os.path.join(out_dir, "handbook-pdf-44.zip"), pdf_members, args.dry_run))
+    pdf_members = zip_members("", [path("pdf")])
+    cat_pdf = path("catalog", f"catalog-{n}.pdf")
+    if os.path.exists(cat_pdf):
+        pdf_members.append((f"catalog/catalog-{n}.pdf", cat_pdf))
+    assets.append(build_zip(os.path.join(out_dir, f"handbook-pdf-{n}.zip"), pdf_members, args.dry_run))
 
     # 2. Markdown 星云包
     if os.path.isdir(args.vault_dir):
@@ -109,7 +113,7 @@ def main():
     # 3. 可复现源码包
     src_roots = [path(m) for m in SRC_PACKAGE_MEMBERS if os.path.exists(path(m))]
     src_members = zip_members("", src_roots)
-    assets.append(build_zip(os.path.join(out_dir, "handbook-latex-src.zip"),
+    assets.append(build_zip(os.path.join(out_dir, f"handbook-latex-src-{n}.zip"),
                             src_members, args.dry_run))
 
     manifest = {"dry_run": args.dry_run, "assets": assets}

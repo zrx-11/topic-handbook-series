@@ -1,0 +1,16 @@
+{
+  "slug": "coding-book",
+  "title": "编码理论",
+  "subtitle": "一部从纠错到容量逼近的工程史",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 30,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 99,
+    "bookmarks": 198,
+    "cjk_chars": 55929
+  },
+  "src_hash": "4cd761fa76956b0775d3fae222f4d6e53bcfdd445515577e3ab49e6e2a855137"
+}

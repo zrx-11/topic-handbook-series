@@ -1,0 +1,206 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、采样率余量估算。}适用条件：信号近似带限、前级有抗混叠低通。输入：标称带宽 $f_B$、前级滤波过渡带宽度。口径：采样率取 $f_s>2f_B$，并按过渡带宽度留余量；边界：现实信号带外尾部只能压到量化噪声以下，不能数学清零。
+
+\noindent\textbf{二、FIR 窗长与阶数估算。}适用条件：窗函数法设计离散低通。输入：采样率 $f_s$、过渡带宽度 $\Delta f$。口径：归一化过渡带 $\Delta f/f_s$，窗长 $M\approx f_s/\Delta f$；边界：阻带衰减要求提高时需换低旁瓣窗形，主瓣随之加宽。
+
+\noindent\textbf{三、谱估计分辨率—方差权衡。}适用条件：有限长记录的功率谱估计。输入：记录长度 $N$、分段数。口径：频率分辨率由观测长度决定，分段平均压低方差但牺牲分辨率；边界：短记录下参数化模型可能拟合噪声起伏。
+
+\noindent\textbf{四、统计滤波最优性校核。}适用条件：平稳信号与噪声模型已知。输入：信号与噪声功率谱或状态空间方程。口径：维纳滤波按 $P_{ss}/(P_{ss}+P_{nn})$ 分配增益，卡尔曼滤波按协方差更新增益；边界：模型失配时最优结论不成立，线性估计类外另有准则。
+
+\noindent\textbf{五、稀疏重建条件校核。}适用条件：信号在选定基下稀疏、观测矩阵给定。输入：稀疏度 $K$、维度 $N$、矩阵相干性。口径：观测数按 $M=O(K\log(N/K))$ 估算；边界：相干性过高或信号近似稀疏时，欠定重建不保证唯一。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+电话语音标称带宽 & $3.4$ kHz & 电话语音通带口径，采样率 8 kHz。\\
+音乐 CD 采样率 & $44.1$ kHz & 奈奎斯特频率 $20.05$ kHz，覆盖人耳高频段。\\
+专业音频采样率 & $48$ kHz & 广播与后期制作常用标准采样率。\\
+奈奎斯特频率 & $f_s/2$ & 当前采样率下可分辨频率上限。\\
+滚降系数 & $\beta\in[0,1]$ & 实际带宽 $W(1+\beta)$，$\beta$ 越大拖尾衰减越快。\\
+对称 FIR 群时延 & $(M-1)/2$ 样本 & $M$ 点对称窗的固定延迟，换算毫秒除以 $f_s$。\\
+信噪比 & $\mathrm{SNR}=\E[x^2]/\E[n^2]$ & 分贝口径 $10\log_{10}\mathrm{SNR}$。\\
+时频局部化下界 & $\Delta t\,\Delta f\ge 1/2$ & 窗宽与频宽乘积不可同时压窄。\\
+FFT 复杂度 & $O(N\log_2 N)$ & 基 2 分解，直接 DFT 为 $O(N^2)$。\\
+稀疏重建观测数 & $M=O(K\log(N/K))$ & $K$ 为稀疏度，$N$ 为信号维度。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1807 & 三角级数展开 & 为解热传导方程引入正弦基，频率成为表示坐标。\\
+1829 & 收敛条件严格化 & Dirichlet 条件划定逐点收敛边界，级数表示有了口径。\\
+1928 & 脉冲速率研究 & Nyquist 把带宽与符号间隔写成频域临界条件。\\
+1946 & 窗口时频分析 & Gabor 加滑动窗，把谱写成时间—频率二维分布。\\
+1948 & 采样定理定型 & Shannon 把带限—采样—重建整理为严格链条。\\
+1950s & 离散复频域 & z 变换把差分方程代数化，极点位置承担稳定判据。\\
+1965 & 快速傅里叶变换 & 分治分解把谱分析与卷积降到 $N\log N$。\\
+1972 & 数字 FIR 设计 & 等波纹算法脱离纯加窗路线，离散域直接设计成形。\\
+1984 & 小波变换 & 基函数伸缩平移，多尺度替代固定窗覆盖。\\
+2006 & 压缩感知 & 稀疏先验进入欠定采样重建，与带限范式分工。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：信号按时间轴分连续与离散，$x(t)$ 自变量为实数，$x[n]$ 自变量为整数序号；采样与量化是两步不同的离散化。
+  \item 第 2 章选题：周期信号只含 $kf_0$ 离散谐波；系数模为幅度、辐角为相位，正交性使各谐波互不干扰。
+  \item 第 3 章选题：傅里叶变换是周期趋于无穷的极限，离散线谱变为连续谱密度；时移改相位、频移搬频谱。
+  \item 第 4 章选题：LTI 系统由冲激响应 $h(t)$ 完整刻画；卷积定理给出时域卷积对应频域相乘，稳定性看响应绝对可积。
+  \item 第 5 章选题：带限信号 $f_s>2f_B$ 可唯一重建；混叠是高频折叠进基带的不可逆丢失，抗混叠滤波必须前置。
+  \item 第 6 章选题：滤波器指标写通带边缘、阻带边缘、波纹与衰减；理想矩形响应非因果不可实现，FIR 与 IIR 各有取舍。
+  \item 第 7 章选题：乘余弦把频谱复制到 $\pm f_c$ 两处；AM 含载波与上下边带，双边带带宽为 $2f_B$。
+  \item 第 8 章选题：观测模型 $y=x+n$ 分开记账；自相关与功率谱由维纳–辛钦定理成对联系，最小二乘找残差平方和最小。
+  \item 第 9 章选题：三角展开选正弦基，直接原因是正弦在热传导方程下保持形状；正交性使系数逐项独立求解。
+  \item 第 10 章选题：逐点收敛要求每时刻逼近真值，均方收敛只看整体能量；吉布斯过冲约为跳变高度 $9\%$，不随项数消失。
+  \item 第 11 章选题：线路失真分幅度畸变与相位畸变；语音早期优先压幅度，相位均衡待波形与数据传输提出。
+  \item 第 12 章选题：奈奎斯特判据 $p(nT)=0$（$n\neq0$）；sinc 脉冲非因果，滚降系数 $\beta$ 在带宽与拖尾速度间折中。
+  \item 第 13 章选题：STFT 窗长 $T_w$ 决定时间定位与频率分辨率 $1/T_w$；局部化下界 $\Delta t\,\Delta f\ge 1/2$。
+  \item 第 14 章选题：采样定理严格条件 $f_s>2f_B$；sinc 重建非因果，现实信号近似带限，靠前级滤波与余量采样率补偿。
+  \item 第 15 章选题：z 变换 $X(z)=\sum x[n]z^{-n}$；因果 BIBO 稳定要求极点全在单位圆内，收敛域不可省略。
+  \item 第 16 章选题：DFT 直接计算 $O(N^2)$，Cooley–Tukey 分治降到 $O(N\log_2 N)$；快速卷积经 FFT 相乘反变换完成。
+  \item 第 17 章选题：Butterworth 通带最大平坦，Chebyshev 用波纹换窄过渡带；双线性变换需频率预畸，IIR 极点要校核。
+  \item 第 18 章选题：维纳滤波 $H_w=P_{ss}/(P_{ss}+P_{nn})$；卡尔曼滤波在状态空间逐点递推，依赖模型与噪声统计。
+  \item 第 19 章选题：小波基 $\psi_{a,b}=a^{-1/2}\psi((t-b)/a)$；多分辨率逐层分逼近与细节，Mallat 塔式分解 $O(N)$。
+  \item 第 20 章选题：欠定观测 $y=Ax+n$ 本身歧义；L1 最小化在相干性与稀疏度条件下逼近真解，观测数 $O(K\log(N/K))$。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item J. Fourier, \emph{Théorie analytique de la chaleur}, 1822.
+  \item H. Nyquist, Certain Topics in Telegraph Transmission Theory, \emph{Transactions of the AIEE}, 1928.
+  \item C. E. Shannon, A Mathematical Theory of Communication, \emph{Bell System Technical Journal}, 1948.
+  \item J. W. Cooley, J. W. Tukey, An Algorithm for the Machine Calculation of Complex Fourier Series, \emph{Mathematics of Computation}, 1965.
+  \item R. E. Kalman, A New Approach to Linear Filtering and Prediction Problems, \emph{Journal of Basic Engineering}, 1960.
+  \item D. L. Donoho, Compressed Sensing, \emph{IEEE Transactions on Information Theory}, 2006.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item M. Vetterli, J. Kovačević, Wavelets and Subband Coding, \emph{Prentice Hall}, 1995.
+  \item S. Mallat, A Wavelet Tour of Signal Processing, 综述与教材并重型著作, 1999 年英文版。
+  \item E. J. Candès, J. Romberg, T. Tao, Robust Uncertainty Principles: Exact Signal Recovery from Highly Incomplete Frequency Information, 2006.
+  \item A. V. Oppenheim, R. W. Schafer, 离散时间信号处理综述性章节, 教材各版次导言。
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item A. V. Oppenheim, R. W. Schafer, J. R. Buck, \emph{Discrete-Time Signal Processing}, Prentice Hall, 第 3 版。
+  \item J. G. Proakis, D. G. Manolakis, \emph{Digital Signal Processing: Principles, Algorithms and Applications}, Pearson。
+  \item S. Haykin, \emph{Adaptive Filter Theory}, Prentice Hall。
+  \item 郑君里、应启珩、杨为理，《信号与系统》，高等教育出版社。
+  \item A. Papoulis, \emph{The Fourier Integral and Its Applications}, McGraw-Hill。
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+LTI & Linear Time-Invariant，线性时不变系统，部一第 1 章。\\
+DFT & Discrete Fourier Transform，离散傅里叶变换，部二第 8 章。\\
+FFT & Fast Fourier Transform，快速傅里叶变换，部二第 8 章。\\
+FIR & Finite Impulse Response，有限长冲激响应滤波器，部一第 6 章。\\
+IIR & Infinite Impulse Response，无限长冲激响应滤波器，部一第 6 章。\\
+STFT & Short-Time Fourier Transform，短时傅里叶变换，部二第 5 章。\\
+ISI & Intersymbol Interference，码间干扰，部二第 4 章。\\
+PCM & Pulse-Code Modulation，脉冲编码调制，部一第 7 章。\\
+AM & Amplitude Modulation，幅度调制，部一第 7 章。\\
+BIBO & Bounded-Input Bounded-Output，有界输入有界输出稳定，部一第 4 章。\\
+SNR & Signal-to-Noise Ratio，信噪比，部一第 8 章。\\
+AR & Auto-Regressive，自回归模型，参数化谱估计条目，部二第 10 章。\\
+$f_s$ & 采样率，单位 Hz；$T_s=1/f_s$ 为采样周期。\\
+$f_B$ & 信号标称带宽，单位 Hz。\\
+$\beta$ & 滚降系数，取值 $[0,1]$，部二第 4 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：语音采样前缺抗混叠滤波导致高频折叠}
+\begin{itemize}
+  \item 时间线：某语音采集链路直接对含高频残余的信号取样，样本回放后在低频段出现不该有的低音成分；排查先怀疑扬声器与编码，最后回到采样前一级。
+  \item 根因：高频成分高于奈奎斯特频率后折叠进基带，样本频谱与基带副本重叠；后级低通无法把两者分开。结构性原因是流程顺序颠倒，滤波放在了采样之后。
+  \item 可迁移教训：不可逆丢失发生在哪一步，补救就必须放在哪一步；混叠靠前级滤波，量化靠位数与整形，阶段不能错位。任何采集链路先检查前置滤波，再谈后端处理。
+\end{itemize}
+
+\noindent\textbf{案例二：固定窗短时谱把短时爆破误判为持续谐波}
+\begin{itemize}
+  \item 时间线：一段含短促爆破音的语音，用长窗做短时傅里叶分析后，爆破能量被摊进相邻帧，谱图上呈一片平缓低频；改用短窗后边沿位置才显现，频率细节相应变粗。
+  \item 根因：长窗时间定位差，短时结构被窗口平均抹掉；结构性原因是固定窗全时段同一尺度，与信号的多尺度结构不匹配。
+  \item 可迁移教训：表示方法的选择先看信号结构；平稳谐波用长窗，瞬变细节用短窗，多尺度需求要换小波类表示。分辨率与方差、时间与频率的权衡不能靠单一窗长解决。
+\end{itemize}
+
+\noindent\textbf{案例三：欠定重建套用到不稀疏信号上失败}
+\begin{itemize}
+  \item 时间线：一组观测数据按稀疏重建流程求解，L1 得到稠密且偏离真值的结果；复查发现该信号在选定基下小系数并不接近零，稀疏先验不成立。
+  \item 根因：重建一致依赖矩阵相干性与稀疏度条件，先验不满足时欠定方程有无穷多解，凸松弛给出的只是其中一个解。结构性原因是把稀疏路线当成通用采样豁免。
+  \item 可迁移教训：任何基于先验的方法都要先校核先验是否成立；采样定理面向带限信号，压缩感知面向稀疏结构，选型先判断信号属于哪一类，再引用对应保证。
+\end{itemize}

@@ -1,0 +1,23 @@
+{
+  "slug": "graphics-book",
+  "title": "图形学",
+  "subtitle": "一部从光栅到物理渲染的成像史",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "用计算生成图像：从光栅化与变换、着色与纹理、光线追踪与渲染方程，到实时管线与采样噪声。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "order": 67,
+  "name": "图形学",
+  "sub": "从模型到像素的生成",
+  "boundary": {
+    "with": [
+      "计算机视觉",
+      "几何"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

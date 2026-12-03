@@ -1,0 +1,23 @@
+{
+  "slug": "mltheory-book",
+  "title": "机器学习理论",
+  "subtitle": "一部关于泛化、优化与可学习性的边界史",
+  "category": "智能与技术社会",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "学习为什么可能：从风险与 ERM、容量与 VC 维、稳定性与正则化，到核方法、深度学习理论与分布偏移。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "order": 70,
+  "name": "机器学习理论",
+  "sub": "泛化为什么可能",
+  "boundary": {
+    "with": [
+      "概率",
+      "大语言模型"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

@@ -1,0 +1,305 @@
+{
+ "name": "最优化",
+ "M1": {
+  "n_terms": 0,
+  "bare": 0,
+  "rate": null,
+  "detail": []
+ },
+ "M2": {
+  "chapters": 19,
+  "missing_total": 0,
+  "rows": [
+   {
+    "chapter": "优化：在约束里找最好",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "凸集与凸函数",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "梯度、方向导数与一阶条件",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "二阶条件与曲率",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "线性规划与对偶",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "无约束下降法",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "约束与 KKT",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "数值精度与停止准则",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "费马与拉格朗日：条件极值的起源",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "线性规划：丹齐格与单纯形",
+    "file": "ch10.tex",
+    "missing": []
+   },
+   {
+    "chapter": "对偶理论：冯·诺依曼与博弈",
+    "file": "ch11.tex",
+    "missing": []
+   },
+   {
+    "chapter": "凸分析：莫罗、Rockafellar",
+    "file": "ch12.tex",
+    "missing": []
+   },
+   {
+    "chapter": "非线性规划：Karush-Kuhn-Tucker",
+    "file": "ch13.tex",
+    "missing": []
+   },
+   {
+    "chapter": "内点法：Karmarkar 与多项式时间",
+    "file": "ch14.tex",
+    "missing": []
+   },
+   {
+    "chapter": "整数与组合优化：分支定界",
+    "file": "ch15.tex",
+    "missing": []
+   },
+   {
+    "chapter": "随机与在线：梯度下降的现代形态",
+    "file": "ch16.tex",
+    "missing": []
+   },
+   {
+    "chapter": "最优控制：变分法与庞特里亚金",
+    "file": "ch17.tex",
+    "missing": []
+   },
+   {
+    "chapter": "凸松弛与半定规划",
+    "file": "ch18.tex",
+    "missing": []
+   },
+   {
+    "chapter": "优化在机器学习：尺度、非凸与泛化",
+    "file": "ch19.tex",
+    "missing": []
+   }
+  ],
+  "dangling": 42,
+  "dangling_detail": [
+   {
+    "ch": "优化：在约束里找最好",
+    "sentence": " 优化 = 变量 + 目标 + 约束，三者缺一不可"
+   },
+   {
+    "ch": "优化：在约束里找最好",
+    "sentence": " 局部最优看邻域，全局最优看整个可行域"
+   },
+   {
+    "ch": "优化：在约束里找最好",
+    "sentence": " 凸性是局部推出全局的主要条件"
+   },
+   {
+    "ch": "优化：在约束里找最好",
+    "sentence": " 可行域可能空、无界、非闭，先检查再算"
+   },
+   {
+    "ch": "优化：在约束里找最好",
+    "sentence": " 最优值不一定取得到，下确界与最小值要分开"
+   },
+   {
+    "ch": "梯度、方向导数与一阶条件",
+    "sentence": " 梯度是最速上升方向，负梯度是最速下降"
+   },
+   {
+    "ch": "梯度、方向导数与一阶条件",
+    "sentence": " 无约束内部最优满足梯度为零"
+   },
+   {
+    "ch": "二阶条件与曲率",
+    "sentence": " 条件数决定梯度法的震荡与速度"
+   },
+   {
+    "ch": "二阶条件与曲率",
+    "sentence": " 牛顿法用曲率校正，代价是解线性系统"
+   },
+   {
+    "ch": "二阶条件与曲率",
+    "sentence": " 高维非凸中鞍点比局部极小更常见"
+   },
+   {
+    "ch": "线性规划与对偶",
+    "sentence": " 线性规划标准形：等式约束 + 非负变量"
+   },
+   {
+    "ch": "线性规划与对偶",
+    "sentence": " 对偶给下界，强对偶给等号"
+   },
+   {
+    "ch": "线性规划与对偶",
+    "sentence": " 互补松弛配对原变量与对偶松弛"
+   },
+   {
+    "ch": "无约束下降法",
+    "sentence": " 线搜索保证下降与步长合理"
+   },
+   {
+    "ch": "无约束下降法",
+    "sentence": " 非凸只保证稳定点，不保证全局"
+   },
+   {
+    "ch": "数值精度与停止准则",
+    "sentence": " 浮点精度有限，差分梯度会放大误差"
+   },
+   {
+    "ch": "数值精度与停止准则",
+    "sentence": " 尺度化与预条件改善条件数"
+   },
+   {
+    "ch": "数值精度与停止准则",
+    "sentence": " 停止准则要组合，不能只看目标"
+   },
+   {
+    "ch": "费马与拉格朗日：条件极值的起源",
+    "sentence": " 拉格朗日把约束力写成乘子"
+   },
+   {
+    "ch": "费马与拉格朗日：条件极值的起源",
+    "sentence": " 不等式约束的乘子理论晚于等式"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 1,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 0,
+  "rate": 0.0,
+  "detail": [
+   {
+    "ch": "费马与拉格朗日：条件极值的起源",
+    "kind": "verified",
+    "sentence": "费马与拉格朗日：条件极值的起源 费马 1636 年用「切线水平」找极值，拉格朗日 1788 年把约束写成乘子。"
+   },
+   {
+    "ch": "费马与拉格朗日：条件极值的起源",
+    "kind": "verified",
+    "sentence": "拉格朗日乘子 拉格朗日 1788 年在《分析力学》中处理约束平衡：约束力与主动力平衡，乘子是约束力的比例。"
+   },
+   {
+    "ch": "费马与拉格朗日：条件极值的起源",
+    "kind": "verified",
+    "sentence": "拉格朗日 1788 年《分析力学》用乘子处理约束平衡；"
+   },
+   {
+    "ch": "费马与拉格朗日：条件极值的起源",
+    "kind": "verified",
+    "sentence": "KKT 条件的不等式版本 1939 年由 Karush 给出，1951 年 Kuhn–Tucker 独立发表并推广。"
+   },
+   {
+    "ch": "线性规划：丹齐格与单纯形",
+    "kind": "verified",
+    "sentence": "椭球与内点 椭球法 1979 年给出首个多项式时间算法，但实际慢；"
+   },
+   {
+    "ch": "线性规划：丹齐格与单纯形",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Kantorovich 1939 年研究生产计划，提出线性规划模型；"
+   },
+   {
+    "ch": "线性规划：丹齐格与单纯形",
+    "kind": "verified",
+    "sentence": "1950 年代在 Rand 与 IBM 上实现，成为运筹学的主力。"
+   },
+   {
+    "ch": "对偶理论：冯·诺依曼与博弈",
+    "kind": "verified",
+    "sentence": "冯·诺依曼 1928 年证明博弈的极小极大，1947 年与丹齐格讨论线性规划对偶。"
+   },
+   {
+    "ch": "对偶理论：冯·诺依曼与博弈",
+    "kind": "verified",
+    "sentence": "Dantzig 1947 年与 von Neumann 讨论线性规划对偶；"
+   },
+   {
+    "ch": "凸分析：莫罗、Rockafellar",
+    "kind": "verified",
+    "sentence": "Rockafellar 1970 年的《凸分析》是分水岭。"
+   },
+   {
+    "ch": "凸分析：莫罗、Rockafellar",
+    "kind": "verified",
+    "sentence": "Rockafellar 1970 年《凸分析》系统化共轭、次微分与对偶；"
+   },
+   {
+    "ch": "非线性规划：Karush-Kuhn-Tucker",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Karush 1939 年在芝加哥大学硕士论文中给出不等式约束条件，未发表，长期被忽视。"
+   },
+   {
+    "ch": "非线性规划：Karush-Kuhn-Tucker",
+    "kind": "verified",
+    "sentence": "Fritz John 1948 年给出更弱品性下的必要条件；"
+   },
+   {
+    "ch": "内点法：Karmarkar 与多项式时间",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Karmarkar 1984 年提出投影尺度算法，证明线性规划多项式时间，并宣称实际快于单纯形。"
+   },
+   {
+    "ch": "整数与组合优化：分支定界",
+    "kind": "verified",
+    "sentence": "Gomory 1958 年提出割平面法；"
+   },
+   {
+    "ch": "随机与在线：梯度下降的现代形态",
+    "kind": "verified",
+    "sentence": "Polyak 1964 年引入动量；"
+   },
+   {
+    "ch": "随机与在线：梯度下降的现代形态",
+    "kind": "verified",
+    "sentence": "Kingma–Ba 2014 年提出 Adam；"
+   },
+   {
+    "ch": "最优控制：变分法与庞特里亚金",
+    "kind": "verified",
+    "sentence": "Lagrange 1755 年给出更一般的处理。"
+   },
+   {
+    "ch": "最优控制：变分法与庞特里亚金",
+    "kind": "verified",
+    "sentence": "Bellman 1957 年提出动态规划与 HJB 方程，把控制问题变成值函数递推。"
+   },
+   {
+    "ch": "凸松弛与半定规划",
+    "kind": "verified",
+    "sentence": "Goemans–Williamson 1995 年用 SDP 给 Max-Cut 0.878 近似，成为近似算法的里程碑。"
+   }
+  ]
+ }
+}

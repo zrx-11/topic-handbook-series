@@ -1,0 +1,310 @@
+{
+ "name": "组合与图论",
+ "M1": {
+  "n_terms": 0,
+  "bare": 0,
+  "rate": null,
+  "detail": []
+ },
+ "M2": {
+  "chapters": 20,
+  "missing_total": 0,
+  "rows": [
+   {
+    "chapter": "计数：从加法乘法到双射",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "排列、组合与二项式",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "容斥与筛法",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "生成函数",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "递推与主定理",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "图：顶点、边与度",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "树与连通",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "匹配与网络流",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "欧拉与哥尼斯堡：图的起源",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "哈密顿与四色：结构性猜想",
+    "file": "ch10.tex",
+    "missing": []
+   },
+   {
+    "chapter": "拉姆齐理论：无序中的秩序",
+    "file": "ch11.tex",
+    "missing": []
+   },
+   {
+    "chapter": "极值图论：Turán 与 Erdős",
+    "file": "ch12.tex",
+    "missing": []
+   },
+   {
+    "chapter": "随机图：Erdős–Rényi",
+    "file": "ch13.tex",
+    "missing": []
+   },
+   {
+    "chapter": "代数图论：谱与扩张",
+    "file": "ch14.tex",
+    "missing": []
+   },
+   {
+    "chapter": "拟阵与组合优化",
+    "file": "ch15.tex",
+    "missing": []
+   },
+   {
+    "chapter": "网络流：Ford–Fulkerson 与最小割",
+    "file": "ch16.tex",
+    "missing": []
+   },
+   {
+    "chapter": "计算复杂性：P/NP 与组合问题",
+    "file": "ch17.tex",
+    "missing": []
+   },
+   {
+    "chapter": "组合设计：Steiner 与有限几何",
+    "file": "ch18.tex",
+    "missing": []
+   },
+   {
+    "chapter": "图论算法：最短路、生成树、平面性",
+    "file": "ch19.tex",
+    "missing": []
+   },
+   {
+    "chapter": "组合与信息：编码、压缩与计数",
+    "file": "ch20.tex",
+    "missing": []
+   }
+  ],
+  "dangling": 43,
+  "dangling_detail": [
+   {
+    "ch": "计数：从加法乘法到双射",
+    "sentence": " 双射把陌生计数搬到熟悉计数"
+   },
+   {
+    "ch": "计数：从加法乘法到双射",
+    "sentence": " 子集与二进制串双射，得 2^n"
+   },
+   {
+    "ch": "计数：从加法乘法到双射",
+    "sentence": " 计数先定四个开关：对象/位置/重复/顺序"
+   },
+   {
+    "ch": "计数：从加法乘法到双射",
+    "sentence": " 重复计数多半来自分类有交或步骤不独立"
+   },
+   {
+    "ch": "排列、组合与二项式",
+    "sentence": " 帕斯卡恒等式来自最后一个元素的分类"
+   },
+   {
+    "ch": "排列、组合与二项式",
+    "sentence": " nk (en/k)^k 是常用上界"
+   },
+   {
+    "ch": "容斥与筛法",
+    "sentence": " 容斥项数 2^n，交集有结构才可用"
+   },
+   {
+    "ch": "生成函数",
+    "sentence": " 生成函数把数列变成形式幂级数"
+   },
+   {
+    "ch": "生成函数",
+    "sentence": " 1/(1-x)^k 对应 k 类无标号对象"
+   },
+   {
+    "ch": "生成函数",
+    "sentence": " 指数生成函数处理有标号对象"
+   },
+   {
+    "ch": "生成函数",
+    "sentence": " 形式运算不必收敛，但要说明截断"
+   },
+   {
+    "ch": "递推与主定理",
+    "sentence": " 主定理比较 f(n) 与 n^ _ba"
+   },
+   {
+    "ch": "递推与主定理",
+    "sentence": " 主定理有正则条件，不是万能"
+   },
+   {
+    "ch": "树与连通",
+    "sentence": " Kruskal/Prim 是贪心算法"
+   },
+   {
+    "ch": "匹配与网络流",
+    "sentence": " Hall 定理给二分图匹配的充要条件"
+   },
+   {
+    "ch": "欧拉与哥尼斯堡：图的起源",
+    "sentence": " 欧拉回路要求所有度数为偶"
+   },
+   {
+    "ch": "哈密顿与四色：结构性猜想",
+    "sentence": " 哈密顿圈判定 NP 完全"
+   },
+   {
+    "ch": "哈密顿与四色：结构性猜想",
+    "sentence": " Dirac 定理是充分条件"
+   },
+   {
+    "ch": "哈密顿与四色：结构性猜想",
+    "sentence": " 平面图满足 Euler 公式"
+   },
+   {
+    "ch": "哈密顿与四色：结构性猜想",
+    "sentence": " Kuratowski 用两个禁图刻画平面性"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 0,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 0,
+  "rate": 0.0,
+  "detail": [
+   {
+    "ch": "欧拉与哥尼斯堡：图的起源",
+    "kind": "verified",
+    "sentence": "欧拉与哥尼斯堡：图的起源 1736 年欧拉解决哥尼斯堡七桥问题：能否一次走遍七桥不重复。"
+   },
+   {
+    "ch": "欧拉与哥尼斯堡：图的起源",
+    "kind": "verified",
+    "sentence": "1873 年 Listing 引入「拓扑」一词；"
+   },
+   {
+    "ch": "哈密顿与四色：结构性猜想",
+    "kind": "verified",
+    "sentence": "四色定理 1976 年计算机辅助证明。"
+   },
+   {
+    "ch": "哈密顿与四色：结构性猜想",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Hamilton 1857 年提出「绕行世界」游戏，即哈密顿圈问题；"
+   },
+   {
+    "ch": "哈密顿与四色：结构性猜想",
+    "kind": "verified",
+    "sentence": "Kempe 1879 年的证明有漏洞，1976 年 Appel–Haken 补上。"
+   },
+   {
+    "ch": "哈密顿与四色：结构性猜想",
+    "kind": "verified",
+    "sentence": "Euler 公式 1750 年已出现。"
+   },
+   {
+    "ch": "拉姆齐理论：无序中的秩序",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Ramsey 1930 年证明有限与无限 Ramsey 定理，当时关注逻辑与判定问题。"
+   },
+   {
+    "ch": "拉姆齐理论：无序中的秩序",
+    "kind": "verified",
+    "sentence": "Erdős 1947 年用概率方法给 Ramsey 数下界。"
+   },
+   {
+    "ch": "极值图论：Turán 与 Erdős",
+    "kind": "verified",
+    "sentence": "Erdős–Stone 1946 年把 Turán 推广到任意禁图，用色数刻画一阶项。"
+   },
+   {
+    "ch": "随机图：Erdős–Rényi",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Erdős–Rényi 1959–1960 年系列论文引入 G(n,p) 与 G(n,m)，证明阈值现象。"
+   },
+   {
+    "ch": "代数图论：谱与扩张",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Cheeger 1970 年在黎曼几何中证明 Cheeger 不等式；"
+   },
+   {
+    "ch": "代数图论：谱与扩张",
+    "kind": "verified",
+    "sentence": "Alon 1986 年用谱方法构造扩张子；"
+   },
+   {
+    "ch": "拟阵与组合优化",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Whitney 1935 年引入拟阵，统一线性无关与图的无圈结构。"
+   },
+   {
+    "ch": "拟阵与组合优化",
+    "kind": "verified",
+    "sentence": "Edmonds 1970 年代发展拟阵交与多面体理论，把组合优化纳入 LP。"
+   },
+   {
+    "ch": "网络流：Ford–Fulkerson 与最小割",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Ford–Fulkerson 1956 年给出最大流算法与最小割定理；"
+   },
+   {
+    "ch": "网络流：Ford–Fulkerson 与最小割",
+    "kind": "verified",
+    "sentence": "Edmonds–Karp 1972 年用 BFS 修正指数复杂度；"
+   },
+   {
+    "ch": "计算复杂性：P/NP 与组合问题",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Cook 1971 年证明 SAT NP 完全；"
+   },
+   {
+    "ch": "计算复杂性：P/NP 与组合问题",
+    "kind": "verified",
+    "sentence": "Karp 1972 年给出 21 个 NP 完全问题，推动复杂性理论进入组合优化。"
+   },
+   {
+    "ch": "组合设计：Steiner 与有限几何",
+    "kind": "verified",
+    "sentence": "Kirkman 1847 年证明充分性；"
+   },
+   {
+    "ch": "组合设计：Steiner 与有限几何",
+    "kind": "verified",
+    "sentence": "Steiner 1853 年研究三元系。"
+   }
+  ]
+ }
+}

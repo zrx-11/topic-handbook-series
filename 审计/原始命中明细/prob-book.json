@@ -1,0 +1,358 @@
+{
+ "name": "概率",
+ "M1": {
+  "n_terms": 0,
+  "bare": 0,
+  "rate": null,
+  "detail": []
+ },
+ "M2": {
+  "chapters": 21,
+  "missing_total": 24,
+  "rows": [
+   {
+    "chapter": "样本空间与事件",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "条件概率与独立性",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "随机变量与分布",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "期望与方差",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "大数律与中心极限定理",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "贝叶斯推断",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "马尔可夫链",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "集中不等式",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "蒙特卡洛方法",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1654：Pascal--Fermat 通信与赌金分配",
+    "file": "ch01.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1713：Bernoulli《猜度术》与大数律雏形",
+    "file": "ch02.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1763：Bayes 定理与逆概率",
+    "file": "ch03.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1812：Laplace《概率分析理论》与古典体系",
+    "file": "ch04.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1830s：最小二乘与正态误差定律",
+    "file": "ch05.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1906：Markov 链与相依事件序列",
+    "file": "ch06.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1930s：频率学派与 Fisher",
+    "file": "ch07.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1933：Kolmogorov 测度公理化",
+    "file": "ch08.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1950s：鞅与随机过程",
+    "file": "ch09.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1980s：MCMC 与计算采样",
+    "file": "ch10.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "2000s：概率与机器学习",
+    "file": "ch11.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "2026：截点与未决问题",
+    "file": "ch12.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   }
+  ],
+  "dangling": 34,
+  "dangling_detail": [
+   {
+    "ch": "样本空间与事件",
+    "sentence": " 一句话概率的地基是三件事：先列全样本空间，再把关心的结果写成事件， 最后用三条公理把概率约束住"
+   },
+   {
+    "ch": "样本空间与事件",
+    "sentence": " 计数法只在等可能前提下有效"
+   },
+   {
+    "ch": "随机变量与分布",
+    "sentence": " 离散看分布律，连续看密度，多变量先写联合再求边缘"
+   },
+   {
+    "ch": "期望与方差",
+    "sentence": " 矩不存在的分布，均值与方差都不能当作摘要"
+   },
+   {
+    "ch": "大数律与中心极限定理",
+    "sentence": " 一句话大数律说“平均趋于真值”，中心极限定理说“平均的波动趋于正态”； 前者管位置，后者管形状，两者都以独立和有限矩为前提"
+   },
+   {
+    "ch": "贝叶斯推断",
+    "sentence": " 一句话贝叶斯更新是“先验乘似然再归一”；顺序更新等价于一次性更新"
+   },
+   {
+    "ch": "贝叶斯推断",
+    "sentence": " 先验是显式输入，必须交代来源与敏感性，不能藏在后验里"
+   },
+   {
+    "ch": "马尔可夫链",
+    "sentence": " 一句话马氏链把相依压缩成“当前状态决定下一步”；平稳分布是链的长期 画像，遍历条件保证它与起点无关"
+   },
+   {
+    "ch": "集中不等式",
+    "sentence": " 一句话集中不等式把“偏离中心”控制成可算的上界；越往后的界越紧， 附带的条件也越多"
+   },
+   {
+    "ch": "集中不等式",
+    "sentence": " 先核条件，再套公式，最后区分上界与真值"
+   },
+   {
+    "ch": "1654：Pascal--Fermat 通信与赌金分配",
+    "sentence": " 一句话1654 年的贡献是把“公平分配”写成机会比例：先算双方最终获胜的 可能情形，再按比例分注"
+   },
+   {
+    "ch": "1654：Pascal--Fermat 通信与赌金分配",
+    "sentence": " 概率还未命名，组合枚举已是主要工具"
+   },
+   {
+    "ch": "1713：Bernoulli《猜度术》与大数律雏形",
+    "sentence": " 一句话Bernoulli 把问题从“已知概率算分配”翻成“靠观测估概率”， 并用二项组合给出大数律的雏形"
+   },
+   {
+    "ch": "1713：Bernoulli《猜度术》与大数律雏形",
+    "sentence": " 长期频率趋于真值，是这条律的核心主张"
+   },
+   {
+    "ch": "1763：Bayes 定理与逆概率",
+    "sentence": " 一句话贝叶斯公式给出正反条件概率的换算；它把“原因是否随机”的 形而上问题，变成“先验如何赋值”的技术问题"
+   },
+   {
+    "ch": "1763：Bayes 定理与逆概率",
+    "sentence": " 先验是显式输入， 不是可以隐去的背景"
+   },
+   {
+    "ch": "1812：Laplace《概率分析理论》与古典体系",
+    "sentence": " 一句话1812 年的体系是古典概率的汇总与解析化：等可能定义 + 生成 函数 + 误差与统计应用"
+   },
+   {
+    "ch": "1812：Laplace《概率分析理论》与古典体系",
+    "sentence": " 它把概率整理成学科，但严格基础仍是后来 Kolmogorov 才补的"
+   },
+   {
+    "ch": "1830s：最小二乘与正态误差定律",
+    "sentence": " 一句话最小二乘给准则，正态误差给概率解释；两者合流使带噪测量 可以被系统平差"
+   },
+   {
+    "ch": "1830s：最小二乘与正态误差定律",
+    "sentence": " 正态是误差模型的选择，不是所有数据的默认形状"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 50,
+  "forward_bad": 1,
+  "detail": [
+   {
+    "ch": "样本空间与事件",
+    "ref": "第8章",
+    "cur": 1,
+    "ctx": "，单点概率可以为零而事件并非不可能，这是第 8 章 公理化部分要处理的对象。古典计数在两类"
+   }
+  ]
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 2,
+  "rate": 0.1,
+  "detail": [
+   {
+    "ch": "1654：Pascal--Fermat 通信与赌金分配",
+    "kind": "verified",
+    "sentence": "1654：Pascal--Fermat 通信与赌金分配 第 1 章 1654：Pascal--Fermat 通信第 1 章 1654：Pascal--Fermat 通信 概率常被起点定在 1654 年：Pascal 与 Fermat 就一个"
+   },
+   {
+    "ch": "1654：Pascal--Fermat 通信与赌金分配",
+    "kind": "verified",
+    "sentence": "现存内容主要经 Pascal 1654 年与 Fermat 的往返书信，以及后来 Huygens 1657 年的短文转述；"
+   },
+   {
+    "ch": "1713：Bernoulli《猜度术》与大数律雏形",
+    "kind": "verified",
+    "sentence": "1713 年遗著《猜度术》给出了后世称为大数律 的第一个证明。"
+   },
+   {
+    "ch": "1713：Bernoulli《猜度术》与大数律雏形",
+    "kind": "unsourced",
+    "sentence": "《猜度术》在作者去世八年后出版，手稿 整理与编排由家族后人完成；"
+   },
+   {
+    "ch": "1763：Bayes 定理与逆概率",
+    "kind": "verified",
+    "sentence": "深入：贝叶斯与 Laplace 的平行关系 Laplace 在 1770--1810 年代独立重新表述逆概率，用于天文误差与出生率 统计；"
+   },
+   {
+    "ch": "1812：Laplace《概率分析理论》与古典体系",
+    "kind": "unsourced",
+    "sentence": "1812：Laplace《概率分析理论》与古典体系 第 4 章 1812：Laplace 古典体系第 4 章 1812：Laplace 古典体系 到 Laplace 时代，概率从赌桌问题长成一套解析体系。"
+   },
+   {
+    "ch": "1812：Laplace《概率分析理论》与古典体系",
+    "kind": "verified",
+    "sentence": "一句话1812 年的体系是古典概率的汇总与解析化：等可能定义 + 生成 函数 + 误差与统计应用。"
+   },
+   {
+    "ch": "1812：Laplace《概率分析理论》与古典体系",
+    "kind": "verified",
+    "sentence": "1814 年 再版附上通俗导论《概率哲学论》，后者单独流传，是决定论概率观的常被 引用文本。"
+   },
+   {
+    "ch": "1830s：最小二乘与正态误差定律",
+    "kind": "verified",
+    "sentence": "最小二乘选参数使残差 平方和最小： = _ _i=1^n (y_i-f_i( ))^2. Legendre 1805 年先发表这一准则用于测绘计算；"
+   },
+   {
+    "ch": "1830s：最小二乘与正态误差定律",
+    "kind": "verified",
+    "sentence": "Gauss 在 1809 年《天体运动理论》中引用并声称早年已用， 两人 priorities 说法不一，史学界按发表记录区分。"
+   },
+   {
+    "ch": "1906：Markov 链与相依事件序列",
+    "kind": "verified",
+    "sentence": "1906 年起他构造了一类最短相依序列：下一步只靠当前状态决定， 后世称为马尔可夫链。"
+   },
+   {
+    "ch": "1930s：频率学派与 Fisher",
+    "kind": "verified",
+    "sentence": "Fisher 1920--1930 年代在 Rothamsted 实验站发展实验设计与方差分析；"
+   },
+   {
+    "ch": "1930s：频率学派与 Fisher",
+    "kind": "verified",
+    "sentence": "假设检验的两类错误框架由 Neyman 与 Pearson 在 1930 年代初成型；"
+   },
+   {
+    "ch": "1933：Kolmogorov 测度公理化",
+    "kind": "verified",
+    "sentence": "1933 年 Kolmogorov 把概率建立在测度论上，给出 概率空间公理，概率论从此有了严格基础。"
+   },
+   {
+    "ch": "1933：Kolmogorov 测度公理化",
+    "kind": "verified",
+    "sentence": "Kolmogorov《概率论基础》 （ Grundbegriffe der Wahrscheinlichkeitsrechnung）1933 年出版， 是测度概率论的奠基文本；"
+   },
+   {
+    "ch": "1950s：鞅与随机过程",
+    "kind": "verified",
+    "sentence": "1950 年代前后，随机过程有了严格框架，鞅（即条件期望下的公平过程）、停时（即信息可达的停止规则）、布朗运动（即独立正态增量的连续过程）与随机积分 进入主流。"
+   },
+   {
+    "ch": "1950s：鞅与随机过程",
+    "kind": "verified",
+    "sentence": "Itô 在 1940 年代建立随机积分，开启随机分析： 微分方程加入随机扰动后可以沿轨道积分。"
+   },
+   {
+    "ch": "1950s：鞅与随机过程",
+    "kind": "verified",
+    "sentence": "Ville 1939 年给出鞅的概率定义，Doob 1953 年《随机过程》专著 把鞅论系统化，后世常称 Doob 为鞅论主要奠基者。"
+   },
+   {
+    "ch": "1950s：鞅与随机过程",
+    "kind": "cited",
+    "sentence": "随机分析作为分支要到 1960 年代后才广泛进入工程与 金融文献。"
+   },
+   {
+    "ch": "1980s：MCMC 与计算采样",
+    "kind": "verified",
+    "sentence": "MCMC（马尔可夫 链蒙特卡洛）在 1980 年代随贝叶斯计算复兴成为标准工具：平稳分布即目标 分布，链上样本近似按目标分布抽样。"
+   }
+  ]
+ }
+}

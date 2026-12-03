@@ -1,0 +1,23 @@
+{
+  "slug": "ecology-book",
+  "title": "生态学",
+  "subtitle": "一部关于种群、群落与物质循环的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "个体、种群、群落与生态系统如何互相约束：增长与竞争、捕食与共存、能量与物质流、以及尺度与扰动的角色。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "生态学",
+  "sub": "种群、群落与物质循环",
+  "order": 89,
+  "boundary": {
+    "with": [
+      "进化",
+      "统计"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

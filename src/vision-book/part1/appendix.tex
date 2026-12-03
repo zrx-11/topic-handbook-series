@@ -1,0 +1,239 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+辐照度 & Irradiance & 单位面积表面接收的光功率，决定传感器记录的亮度。\\
+表面反照率 & Albedo & 表面按比例反射入射光的能力，漫反射下近似标量。\\
+中心投影 & Central projection & 光线穿过同一投影中心落到成像平面的几何模型。\\
+透镜 & Lens & 汇集物点光束的曲面光学元件，以景深换通光量。\\
+景深 & Depth of field & 清晰成像的距离范围，之外物点形成弥散圆。\\
+弥散圆 & Circle of confusion & 景深外模糊物点在传感器上形成的光斑。\\
+采样 & Sampling & 在连续感光面上按规则网格取离散测量值。\\
+像素 & Pixel & 采样网格上的单个测量位置。\\
+量化 & Quantization & 连续光强取值映射到有限灰度级的过程。\\
+位深 & Bit depth & 每通道记录的灰度级数，如 8 位对应 256 级。\\
+散粒噪声 & Shot noise & 光子到达随机性造成、幅值随光强增大的噪声。\\
+读出噪声 & Read noise & 电路转换光电荷引入、在暗部占主导的噪声。\\
+邻域运算 & Neighborhood operation & 输出由周围小窗口内输入共同决定的运算。\\
+卷积滤波 & Convolution filtering & 权值模板在图像上滑动加权求和的邻域运算。\\
+卷积核 & Convolution kernel & 邻域运算中滑动的权值模板。\\
+高斯滤波 & Gaussian filter & 按二维高斯函数取值的加权平滑核。\\
+梯度 & Gradient & 灰度函数方向导数向量，幅值度量局部变化强度。\\
+边缘 & Edge & 灰度沿某一方向发生显著变化的位置。\\
+Sobel 算子 & Sobel operator & 用两组 $3\times3$ 核估计水平竖直差分的离散算子。\\
+纹理 & Texture & 邻域内灰度颜色小尺度重复排列形成的结构。\\
+局部统计 & Local statistics & 邻域窗口内计算的均值、方差、方向直方图等量。\\
+兴趣点 & Interest point & 位置稳定、邻域内容可区分的局部位置。\\
+角点 & Corner & 两个方向都有明显灰度变化的兴趣点。\\
+自相关矩阵 & Autocorrelation matrix & 汇总窗口两方向灰度变化强度的二阶矩阵。\\
+可跟踪局部块 & Trackable patch & 纹理丰富、适合序列逐帧跟踪的小区域。\\
+局部描述子 & Local descriptor & 邻域内容压缩成的可比较向量。\\
+不变性 & Invariance & 同一物理点跨视角尺度光照变化下表示保持相近。\\
+区分性 & Distinctiveness & 不同物理点表示之间保持足够差异的性质。\\
+局部匹配 & Local matching & 两幅图描述子集合之间寻找对应的过程。\\
+对应 & Correspondence & 判定为同一物理点在两视图中的位置对。\\
+世界坐标系 & World coordinate frame & 人为选定的三维参考框架。\\
+相机坐标系 & Camera coordinate frame & 以投影中心为原点、光轴为 $z$ 轴的框架。\\
+刚体变换 & Rigid transformation & 由旋转加平移构成、保持距离的框架变换。\\
+旋转矩阵 & Rotation matrix & 对齐两框架方向的 $3\times3$ 正交矩阵。\\
+平移向量 & Translation vector & 框架原点之间的三维位移。\\
+外参 & Extrinsics & 相机在世界中的旋转与平移，共 6 个自由度。\\
+齐次坐标 & Homogeneous coordinates & 加一维分量使变换写成矩阵乘积的坐标表示。\\
+焦距 & Focal length & 投影模型中像点与投影中心距离的参数。\\
+内参矩阵 & Intrinsic matrix & 汇总焦距、主点与像素尺度比的矩阵 $K$。\\
+主点 & Principal point & 光轴与像平面的交点。\\
+镜头畸变 & Lens distortion & 理想中心投影之外的径向切向弯曲变形。\\
+相机标定 & Camera calibration & 由已知参照点反求内参外参与畸变系数的过程。\\
+对极平面 & Epipolar plane & 两投影中心与场景点确定的平面。\\
+对极线 & Epipolar line & 对极平面与像平面相交得到的直线。\\
+极点 & Epipole & 另一投影中心在当前像平面上的投影点。\\
+本质矩阵 & Essential matrix & 归一化坐标上编码相对运动的矩阵 $E=[t]_\times R$。\\
+对极约束 & Epipolar constraint & 对应点满足 $x_2^{\mathsf T}Ex_1=0$ 的几何条件。\\
+基础矩阵 & Fundamental matrix & 像素坐标上编码对极约束的矩阵 $F$。\\
+三角化 & Triangulation & 由两条视线射线反求三维场景点的过程。\\
+点云 & Point cloud & 三角化得到的离散三维位置集合。\\
+光束法平差 & Bundle adjustment & 联合优化姿态与三维点、最小化重投影误差的框架。\\
+重投影误差 & Reprojection error & 预测投影位置与实际观测像素位置的距离。\\
+视差 & Disparity & 同一物点在两视图成像位置的偏移，对应交会角。\\
+整图分类 & Image classification & 为整幅图像给出类别标签的任务。\\
+目标检测 & Object detection & 输出带类别矩形框定位目标的任务。\\
+语义分割 & Semantic segmentation & 逐像素分配类别标签、不区分个体的分割。\\
+实例分割 & Instance segmentation & 逐像素标类别并区分不同个体的分割。\\
+泛化误差 & Generalization error & 训练分布之外图像上表现下降造成的误差。\\
+标注噪声 & Label noise & 标注本身遗漏、边界不准或类别混淆带来的噪声。\\
+类别不均衡 & Class imbalance & 各类别样本数量悬殊的分布情形。\\
+遮挡 & Occlusion & 目标一部分在当前视图不可见的情形。\\
+准确率 & Accuracy & 预测正确样本占总样本的比例。\\
+召回率 & Recall & 实际目标被检出的比例。\\
+精确率 & Precision & 检出结果中真目标所占的比例。\\
+交并比 & Intersection over union & 检测框或掩码与真值重合面积的比值。\\
+表征 & Representation & 供决策使用的中间数值表示，亦称表示。\\
+特征空间 & Feature space & 同类靠近、异类远离的数值空间。\\
+手工特征 & Handcrafted features & 由人工规则设计抽取的表示。\\
+特征工程 & Feature engineering & 人工挑选、设计与调整特征环节的过程。\\
+表示学习 & Representation learning & 从数据自动拟合输入到特征空间映射的过程。\\
+嵌入 & Embedding & 输入在特征空间中的可学习向量表示。\\
+积木世界 & Blocks world & 平直多面体构成的受限场景模型。\\
+顶点分类 & Vertex classification & 按交点线段数目与夹角划分顶点类型。\\
+线标记 & Line labeling & 给线段分配轮廓、凸交、凹交、遮挡等几何标签。\\
+约束传播 & Constraint propagation & 用相邻约束反复剔除不合法标签候选的过程。\\
+光流 & Optical flow & 图像平面上每位置的表观位移向量场。\\
+亮度恒定 & Brightness constancy & 同一表面点跨帧成像灰度不变的假设。\\
+孔径问题 & Aperture problem & 小窗口内沿边缘方向位移不可分辨的歧义。\\
+Lucas–Kanade 方法 & LK method & 局部窗口叠加光流方程最小二乘求解位移的方法。\\
+Horn–Schunck 方法 & Horn–Schunck method & 全局平滑约束求解稠密光流的方法。\\
+高斯尺度空间 & Gaussian scale space & 不同标准差高斯核平滑得到的图像族。\\
+图像金字塔 & Image pyramid & 逐级平滑降采样得到的多尺度图像序列。\\
+尺度不变性 & Scale invariance & 目标成像大小改变后检测描述仍对应的性质。\\
+Harris 角点检测 & Harris corner detector & 按自相关矩阵特征值组合判据的角点检测器。\\
+差分高斯 & Difference of Gaussians & 相邻高斯尺度图像之差，用于尺度空间极值检测。\\
+SIFT 描述子 & Scale-Invariant Feature Transform & 按主方向对齐的梯度方向直方图局部向量。\\
+Haar 类特征 & Haar-like feature & 比较相邻矩形区域明暗差别的简单特征。\\
+积分图 & Integral image & 区域灰度和四角查表的快速求和结构。\\
+AdaBoost & AdaBoost & 按样本权重逐轮组合弱分类器的自适应提升方法。\\
+级联分类器 & Cascade classifier & 多级判决、早期层级排除背景窗口的检测结构。\\
+特征聚合 & Feature aggregation & 把局部描述汇总成整图固定长度表示的过程。\\
+视觉词汇表 & Visual vocabulary & 描述子聚类分簇得到的视觉词集合。\\
+视觉词 & Visual word & 词汇表中代表一类相似局部模式的聚类簇中心。\\
+空间金字塔 & Spatial pyramid & 按图像分区分别统计直方图的布局补充方法。\\
+卷积网络 & Convolutional neural network & 以可学习局部卷积层为构件的深度网络。\\
+自注意力 & Self-attention & 元素间按相关性加权聚合信息的结构。\\
+位置编码 & Positional encoding & 补充块序列空间顺序关系的编码。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+针孔投影式 & $x=fX_c/Z_c,\quad y=fY_c/Z_c$\\
+内参矩阵 & $K=\begin{pmatrix}f_x&s&c_x\\0&f_y&c_y\\0&0&1\end{pmatrix}$\\
+刚体变换 & $X_c=RX_w+t$\\
+本质矩阵 & $E=[t]_\times R$\\
+对极约束 & $x_2^{\mathsf T}Ex_1=0$\\
+基础矩阵 & $F=K_2^{-\mathsf T}EK_1^{-1}$\\
+光流约束方程 & $I_xu+I_yv+I_t=0$\\
+梯度幅值 & $|\nabla I|=\sqrt{G_u^2+G_v^2}$\\
+梯度方向 & $\theta=\operatorname{atan2}(I_v,I_u)$\\
+高斯尺度空间 & $L(\cdot,\sigma)=g_\sigma*I$\\
+差分高斯 & $D(x,y,\sigma)=L(x,y,k\sigma)-L(x,y,\sigma)$\\
+高斯核 & $g_\sigma\propto\exp\bigl(-(u^2+v^2)/(2\sigma^2)\bigr)$\\
+双目视差 & $d=fb/Z$\\
+重投影误差目标 & $\min_{R_i,t_i,P_j}\sum_{i,j}\|u_{ij}-\pi(R_i,t_i,P_j)\|^2$\\
+残差块输出 & $y=F(x)+x$\\
+自相关矩阵 & $M=\sum\begin{pmatrix}I_u^2&I_uI_v\\I_uI_v&I_v^2\end{pmatrix}$\\
+最近邻比值 & $d_1/d_2<\tau$\\
+齐次坐标 & $(X,Y,Z,1)$\\
+交并比 & $\operatorname{IoU}=\lvert A\cap B\rvert/\lvert A\cup B\rvert$\\
+积分图矩形和 & $S=\mathrm{II}(D)-\mathrm{II}(B)-\mathrm{II}(C)+\mathrm{II}(A)$\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1963 & Larry G. Roberts 完成多面体三维感知研究 & 早期计算机视觉与形状恢复的奠基工作。\\
+1968 & Adolfo Guzman 发表线画区域分解研究 & 按顶点连接关系划分物体区域，线标记前驱。\\
+1971 & David Huffman 提出线标记可行表 & 把多面体棱边标签写成组合约束。\\
+1971 & Max Clowes 发表《On Seeing Things》 & 从认知角度给出顶点标签约束，与 Huffman 并行。\\
+1975 & David Waltz 发表带阴影线画理解研究 & 约束传播纳入阴影边，细分线段几何类型。\\
+1981 & Lucas 与 Kanade 提出迭代配准方法 & 局部窗口最小二乘求解位移，跟踪与立体匹配基础。\\
+1981 & Horn 与 Schunck 提出稠密光流框架 & 亮度恒定加全局平滑约束求解位移场。\\
+1983 & Andrew Witkin 发表尺度空间滤波 & 把图像变化组织为多尺度表示。\\
+1987 & Jan Koenderink 发表图像结构理论 & 从因果演化论证高斯核的尺度空间依据。\\
+1988 & Chris Harris 与 Mike Stephens 提出角点检测器 & 自相关矩阵判据成为局部位置检测常用基线。\\
+1989 & Yann LeCun 等发展卷积反向传播网络 & 卷积结构用于手写数字识别的早期脉络。\\
+1998 & LeNet 系列用于手写数字识别 & 局部连接与权值共享的早期完整系统。\\
+1999 & David Lowe 发表尺度不变局部特征早期版本 & 尺度不变特征检测思路首次系统表述。\\
+2001 & Viola 与 Jones 提出提升级联检测框架 & 简单特征加积分图实现接近实时人脸检测。\\
+2003 & Sivic 与 Zisserman 发表视频词袋检索 & 词袋与倒排索引用于图像目标匹配。\\
+2004 & Csurka 等发表关键点词袋分类流水线 & 局部描述聚合为直方图再接分类器。\\
+2004 & David Lowe 发表完整 SIFT 描述子 & 尺度、旋转、光照不变的局部特征流水线成型。\\
+2006 & Svetlana Lazebnik 等提出空间金字塔匹配 & 分区统计把粗粒度布局补回词袋表示。\\
+2012 & Krizhevsky 等发表 AlexNet & 深度卷积网络在 ImageNet 分类上取得突破。\\
+2013 & Uijlings 等提出选择性搜索 & 区域合并生成检测候选框的常用方法。\\
+2014 & Girshick 等提出 R-CNN 检测框架 & 候选区域加卷积特征的两步检测结构。\\
+2015 & Fast R-CNN 与 Faster R-CNN 相继提出 & 共享卷积、候选入网，降低检测重复计算。\\
+2015 & He 等提出残差网络与批量归一化配套 & 残差直连缓解深层退化，深度表示可训练。\\
+2017 & He 等提出 Mask R-CNN & 检测框架上并列掩码分支，实现实例分割。\\
+2017 & Vaswani 等发表 Transformer & 自注意力结构提出，原始任务为机器翻译。\\
+2020 & 视觉 Transformer 预印本发布，2021 年会议接收 & 图像切块序列接入注意力结构的公开记录。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「相机拍下来的就是物体本来的样子」：记录的是反射光投影，光照、朝向与畸变都参与成像，不等于物体本身。
+  \item 「分辨率越高图像包含的信息越多」：分辨率只决定采样网格，噪声、失焦与涂抹不会靠提高像素数解决。
+  \item 「像素值就是表面颜色」：像素值混着光源颜色、表面朝向与反照率，不能直接读作材质。
+  \item 「边缘就是物体轮廓」：边缘可来自材质、深度、阴影或光照渐变，轮廓只是其可能解释之一。
+  \item 「滤波核越大图像质量越好」：大核抑噪同时抹平边缘，质量取决于目标结构尺度与窗口配套。
+  \item 「梯度幅值高的位置一定是真实边界」：噪声峰、高光转折与纹理密集处都有高响应，需连通性检查。
+  \item 「角点就是两条直线的交点」：角点是两方向都有明显变化的位置，也可以是纹理突变点或色块拐角。
+  \item 「描述子越短越容易匹配」：维度低区分性下降，相似候选更易混淆，容易匹配不等于匹配正确。
+  \item 「最近邻距离最小的一对就是正确对应」：重复纹理上多候选距离接近，仍需比值检验与几何约束。
+  \item 「焦距就是镜头标称毫米数」：投影公式里的焦距以像素为单位，需结合传感器像素尺寸换算。
+  \item 「内参在任何拍摄中都不变」：变焦、重新对焦或换镜头后焦距主点都会变，旧标定不能套用。
+  \item 「标定完成就意味着图像无畸变」：标定是近似模型，高阶像差与装配公差仍留下残差。
+  \item 「基础矩阵给出了两点对应关系」：$F$ 只给出对极线，对应点是线上哪一个仍要靠局部描述判断。
+  \item 「两视图就能测出绝对距离」：两视图恢复的平移与深度同比例模糊，需要标尺或深度传感器。
+  \item 「点云就是完整三维模型」：稀疏重建只给离散点位置，无纹理区域空洞，表面连通需后续补全。
+  \item 「光束法平差可以把精度提到任意高」：检出精度与几何配置构成下限，优化只消除不一致。
+  \item 「分类准确率高说明视觉系统认得准」：准确率不反映框位偏移、边界错位与漏检，三类任务要分别评测。
+  \item 「数据集分数高换场景就同样可靠」：分数绑定类别、视角、光照与标注口径，分布外变化带来泛化下降。
+  \item 「可学习表示取代了表征问题」：不变性与判别性平衡仍在，只是由数据与目标调整，样本覆盖不到的方向仍处理不了。
+  \item 「词汇表越大分类越准」：词数增多使直方图变稀疏，每词样本下降，噪声主导结果，规模要与样本配套。
+\end{enumerate}

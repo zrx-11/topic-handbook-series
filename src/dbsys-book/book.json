@@ -1,0 +1,23 @@
+{
+  "slug": "dbsys-book",
+  "title": "数据库系统",
+  "subtitle": "一部关于事务、索引与查询优化的手册",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "把数据的一致性写成可执行的约束：关系模型与代数、事务与隔离级别、索引与查询优化、日志与恢复。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "数据库系统",
+  "sub": "事务、索引与查询优化",
+  "order": 80,
+  "boundary": {
+    "with": [
+      "存储",
+      "并发与并行"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

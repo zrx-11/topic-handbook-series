@@ -1,0 +1,235 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+信道 & channel & 消息符号从发送端到接收端经过的传输或存储路径。\\
+噪声 & noise & 使接收输出偏离发送输入的一切干扰因素。\\
+消息 & message & 待编码的原始符号序列，长度记为 $k$。\\
+码字 & codeword & 由编码规则生成、真正送上信道的符号序列。\\
+码 & code & 全部允许使用的码字所构成的集合。\\
+冗余 & redundancy & 码字长度中超出信息长度的校验符号部分。\\
+码率 & code rate & 信息符号数与码字长度之比 $R=k/n$。\\
+冗余度 & redundancy & 码字长度超出信息长度的位数 $n-k$。\\
+编码 & encoding & 由消息生成码字的规则与过程。\\
+译码 & decoding & 由接收序列恢复原始消息的规则与过程。\\
+差错 & error & 接收序列相对发送码字发生的改动。\\
+误码率 & symbol error rate & 单个符号在传输中出错的概率口径。\\
+二元对称信道 & binary symmetric channel & 符号以概率 $p$ 独立翻转的离散信道模型。\\
+随机错误 & random error & 错误符号稀疏、彼此独立出现的差错形态。\\
+突发错误 & burst error & 错误在一段连续区间内成片出现的差错形态。\\
+擦除错误 & erasure & 符号变为接收端可识别的丢失标记的差错形态。\\
+Hamming 距离 & Hamming distance & 两个等长序列取值不同的位置个数。\\
+重量 & weight & 码字中非零位置的个数，记作 $\operatorname{wt}(x)$。\\
+最小距离 & minimum distance & 码中任意两个不同码字距离的最小值。\\
+检错 & error detection & 接收端发现序列在传输中被改动的能力。\\
+纠错 & error correction & 接收端把改动序列还原为原始码字的能力。\\
+纠错半径 & correction radius & 码可纠正的错误个数 $t$，由最小距离决定。\\
+汉明球 & Hamming ball & 距某码字不超过给定半径的全部序列集合。\\
+三角不等式 & triangle inequality & $d(x,z)\le d(x,y)+d(y,z)$ 的距离性质。\\
+分组码 & block code & 消息按固定长度 $k$ 分组、逐组映射为 $n$ 位码字的码。\\
+线性分组码 & linear block code & 码字按位相加仍封闭、构成域上子空间的分组码。\\
+生成矩阵 & generator matrix & 张成码字空间的 $k\times n$ 矩阵，码字 $c=mG$。\\
+校验矩阵 & parity-check matrix & 满足 $cH^{\mathsf T}=0$ 的 $(n-k)\times n$ 矩阵。\\
+系统码 & systematic code & 信息位与校验位在码字中位置分明的线性码。\\
+伴随式 & syndrome & 接收序列与校验矩阵相乘所得校验值 $s=rH^{\mathsf T}$。\\
+码字空间 & codeword space & 线性码全部码字构成的向量子空间。\\
+有限域 & finite field & 含有限个元素、加减乘除封闭的代数系统。\\
+维数 & dimension & 线性码码字空间的基向量个数，记作 $k$。\\
+陪集 & coset & 由同一伴随式对应的一组可互相平移的错误模式。\\
+Hamming 界 & Hamming bound & 由纠错球不相交给出的码字个数上界。\\
+Singleton 界 & Singleton bound & 由删位投影给出的距离上限 $d\le n-k+1$。\\
+MDS 码 & MDS code & 达到 Singleton 界等号的最大距离可分码。\\
+球堆积 & sphere packing & 纠错球在序列空间中互不重叠的安排方式。\\
+完备码 & perfect code & 纠错球恰好填满序列空间的码。\\
+渐近界 & asymptotic bound & 码长趋于很大时速率与距离的折中界限。\\
+循环码 & cyclic code & 码字任意循环移位仍是码字的线性码。\\
+循环移位 & cyclic shift & 码字末位移到首位、其余顺位后移的操作。\\
+生成多项式 & generator polynomial & 次数 $n-k$、整除 $x^n-1$ 的循环码生成因子 $g(x)$。\\
+校验多项式 & parity-check polynomial & 满足 $g(x)h(x)=x^n-1$ 的互补多项式 $h(x)$。\\
+多项式环 & polynomial ring & 系数取自某域、按多项式加法乘法构成的系统。\\
+码字多项式 & codeword polynomial & 码字对应次数不超过 $n-1$ 的多项式。\\
+商环 & quotient ring & 模 $x^n-1$ 运算下得到的多项式等价类系统。\\
+因子 & factor & 整除某多项式的低次多项式组成部分。\\
+Reed–Solomon 码 & Reed–Solomon code & 符号取自大域、距离 $n-k+1$ 的 MDS 码。\\
+符号错误 & symbol error & 某个域元整体被损坏的错误单位。\\
+插值 & interpolation & 由若干取值点恢复低次多项式的构造方法。\\
+BCH 码 & BCH code & 按有限域上连续根约束设计的循环码族。\\
+本原多项式 & primitive polynomial & 生成有限域非零元素幂次的不可约多项式。\\
+域元 & field element & 有限域中的一个元素，可编码为若干比特。\\
+卷积码 & convolutional code & 由有限状态机连续生成编码序列的码。\\
+网格图 & trellis & 以状态为节点、转移为边按时间展开的译码图。\\
+状态 & state & 卷积编码器寄存器当前保存的内容。\\
+自由距离 & free distance & 卷积码非零路径输出序列之间的最小距离。\\
+约束长度 & constraint length & 卷积输出受多少级记忆影响的口径。\\
+状态记忆 & state memory & 卷积编码器保存历史输入的寄存器级数。\\
+路径 & path & 网格图中从起始状态逐拍推进的一条连线。\\
+有限状态机 & finite-state machine & 由状态集合、转移规则与输出规则确定的机器。\\
+最大似然译码 & maximum likelihood decoding & 选择使接收序列似然最大的码字的准则。\\
+硬判决 & hard decision & 先把接收量化为二元符号再送译码的口径。\\
+软判决 & soft decision & 保留量化置信度或似然度量度送译码的口径。\\
+码字错误概率 & block error rate & 整段码字被译错的概率口径。\\
+比特错误概率 & bit error rate & 单个信息位被译错的概率口径。\\
+交织 & interleaving & 发送前置换打乱符号、接收后还原以分散突发的方法。\\
+似然 & likelihood & 在给定码字下接收序列出现的条件概率度量。\\
+对数似然比 & log-likelihood ratio & 两假设对数似然之差，软信息的常用度量。\\
+LDPC 码 & LDPC code & 低密度奇偶校验码，校验矩阵稀疏的线性码。\\
+低密度奇偶校验码 & low-density parity-check code & 每行每列只含少量非零元的校验矩阵码。\\
+置信传播 & belief propagation & 沿 Tanner 图边传递局部消息迭代更新置信度的译码。\\
+Tanner 图 & Tanner graph & 符号节点与校验节点构成的二分图。\\
+密度进化 & density evolution & 跟踪迭代中消息置信度分布演化的分析方法。\\
+门限 & threshold & 迭代译码下长码错误概率趋零的信道质量临界值。\\
+极化码 & polar code & 基于信道极化、信息位与冻结位安排的容量可达码。\\
+信道极化 & channel polarization & 合成再分解后子信道容量趋于两极的过程。\\
+冻结比特 & frozen bit & 取值固定、接收端已知、不承载消息的位置。\\
+逐次抵消 & successive cancellation & 极化码按位顺序利用前序判决恢复信息位的译码。\\
+Turbo 码 & Turbo code & 两个卷积分量码并行级联、迭代交换软信息的码。\\
+分量码 & component code & 级联结构中各自独立编码译码的子码。\\
+交织器 & interleaver & 在 Turbo 结构中置换信息序列的部件。\\
+错误平层 & error floor & 高信噪比区段误码率曲线下降变缓的现象。\\
+级联码 & concatenated code & 内外两层码分级纠错配合使用的结构。\\
+递归系统卷积码 & recursive systematic convolutional code & 带反馈结构的系统卷积码，Turbo 分量码常用。\\
+规则 LDPC & regular LDPC & 各节点连接度数一致的稀疏校验码。\\
+不规则 LDPC & irregular LDPC & 节点连接度参差以优化门限的稀疏校验码。\\
+围长 & girth & 图中最短环的长度，影响迭代收敛。\\
+度分布 & degree distribution & 图中各类节点连接邻居数的统计分布。\\
+信道容量 & channel capacity & 信道可靠传输速率的上界，信息论结论。\\
+信息位 & information bit & 承载原始消息的符号位置。\\
+校验位 & parity bit & 由信息位按规则生成的保护符号位置。\\
+码长 & code length & 一个码字所含符号的个数，记作 $n$。\\
+码型 & code type & 按构造工具划分的码类别，如代数码、卷积码。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+码率 & $R=k/n$，$k$ 信息位，$n$ 码字长。\\
+冗余度 & $n-k$ 个校验符号。\\
+Hamming 距离 & $d(x,y)=\#\{i:x_i\neq y_i\}$。\\
+码字重量 & $\operatorname{wt}(x)=\#\{i:x_i\neq 0\}$。\\
+距离与重量换算 & 二元情形 $d(x,y)=\operatorname{wt}(x+y)$。\\
+最小距离 & $d_{\min}=\min_{x\neq y}d(x,y)$。\\
+检错条件 & $d_{\min}\ge e+1$，可发现至多 $e$ 个错误。\\
+纠错条件 & $d_{\min}\ge 2t+1$，可纠正至多 $t$ 个错误。\\
+纠错半径 & $t=\lfloor(d_{\min}-1)/2\rfloor$。\\
+生成矩阵编码 & 码字 $c=mG$，$G$ 为 $k\times n$ 生成矩阵。\\
+系统生成矩阵 & $G=[I_k\mid P]$，前 $k$ 位为信息位。\\
+校验条件 & $cH^{\mathsf T}=0$。\\
+伴随式 & $s=rH^{\mathsf T}$，只取决于错误模式 $e$。\\
+Hamming 界 & $M\le 2^n\big/\sum_{i=0}^{t}\binom{n}{i}$。\\
+Singleton 界 & $d\le n-k+1$。\\
+RS 码距离 & $d=n-k+1$，为 MDS 码。\\
+RS 可纠符号数 & $t=\lfloor(n-k)/2\rfloor$。\\
+循环码生成 & $c(x)=m(x)g(x)$，$g(x)\mid x^n-1$。\\
+互补多项式 & $g(x)h(x)=x^n-1$。\\
+循环伴随式 & $r(x)=q(x)g(x)+s(x)$，$\deg s<\deg g$。\\
+卷积码自由距离 & $d_{\mathrm{free}}=\min_{u\neq 0} d(v(u),0)$。\\
+MLD 判据 & $\hat c=\arg\max_{c\in C}P(r\mid c)$。\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表（1948–2017）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1948 & Shannon 发表《A Mathematical Theory of Communication》。 & 建立信道与容量模型，给出可靠传输速率上界。\\
+1950 & Hamming 发表《Error Detecting and Error Correcting Codes》。 & 给出系统构造的单纠错分组码与伴随式译码。\\
+1954 & Muller 与 Reed 分别发表 Reed–Muller 码构造。 & 以布尔函数取值生成分组码，早期空间通信采用。\\
+1959 & Hocquenghem 发表循环纠错码构造。 & BCH 码族的前期工作之一。\\
+1960 & Bose 与 Ray-Chaudhuri 发表 BCH 循环码。 & 以连续根约束控制码的纠错半径。\\
+1960 & Reed 与 Solomon 发表域上多项式码。 & RS 码成形，按符号纠错，为 MDS 码。\\
+1963 & Gallager 出版《Low-Density Parity-Check Codes》。 & 提出稀疏校验矩阵与局部迭代译码思路。\\
+1963 & Fano 发表概率译码启发式讨论。 & 序列译码的度量与回退思路成形。\\
+1967 & Viterbi 发表卷积码渐近最优译码算法。 & 网格递推实现最大似然，卷积码成为标准译码方案。\\
+1977 & Voyager 1、2 发射，深空链路采用级联编码。 & 卷积码与 RS 码配合进入深空工程（参数版本待核）。\\
+1981 & Tanner 发表低复杂度码的递归图方法。 & 线性码与二分图约束联系起来，后称 Tanner 图。\\
+1980 年代 & CCSDS 形成遥测遥控编码公开建议。 & 空间链路编码走向标准化（版本年份待核）。\\
+1980 年代 & CD 数字音频标准采用交叉交织 RS 码（CIRC）。 & 符号纠错配合交织应对介质划痕。\\
+1993 & Berrou、Glavieux、Thitimajshima 发表 Turbo 码。 & 并行级联加迭代软信息，低信噪比逼近容量。\\
+1996 & MacKay 完成稀疏矩阵纠错码预印本。 & LDPC 路线重新进入研究视野。\\
+1999 & MacKay 相关论文刊于 IEEE Trans. Information Theory。 & 稀疏矩阵长码性能获得正式发表。\\
+2001 & Richardson 与 Urbanke 发表消息传递译码容量分析。 & 密度进化与门限分析成为 LDPC 标准工具。\\
+2003 & DVB-S2 标准（EN 302 307）制定。 & 卫星广播采用 LDPC 配 BCH 级联（版本待核）。\\
+2008 & Arikan 发表信道极化与极化码论文。 & 给出递归可达构造，信息位与冻结位安排。\\
+2010 年代 & IEEE 802.11 高吞吐版本纳入 LDPC 选项。 & LDPC 进入无线局域网编码方案（档位年份待核）。\\
+2017 & 3GPP 第 15 版确定 5G NR 信道编码分工。 & 数据信道 LDPC，控制信道极化码（会议细节待核）。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「冗余就是把消息重复几遍」：重复只是最原始的冗余，线性码与循环码的校验符号承担不同约束关系，效率远高于重复码。
+  \item 「加了冗余传输就不会出错」：冗余只在给定模型内压低错误概率，超出纠错半径或错误形态偏离模型时译码仍会出错。
+  \item 「编码越复杂纠错能力越强」：纠错能力先由距离与码率决定，算法复杂度是另一层成本，脱离码结构谈复杂度得不到强弱判断。
+  \item 「距离越大这个码就越好」：距离只刻画最坏纠错半径，码率、规模、重量分布与译码成本都是并列指标。
+  \item 「能发现错误就能纠正错误」：检错要求 $d\ge e+1$，纠错要求 $d\ge 2t+1$，两者几何条件不同。
+  \item 「重量只是码字里 $1$ 的个数，和距离无关」：二元情形 $d(x,y)=\operatorname{wt}(x+y)$，线性码最小距离即非零码字最小重量。
+  \item 「生成矩阵的行就是全部码字」：行是码字空间的一组基，全部码字是消息取遍所有取值时 $mG$ 的线性组合。
+  \item 「伴随式非零就知道是哪一位错了」：伴随式只标识错误模式所属陪集，半径以内靠陪集首项表定位，超半径不唯一。
+  \item 「系统码比非系统码码率高」：系统形式只排列信息位位置，码率仍为 $k/n$，距离与规模不随排列改变。
+  \item 「达到 Hamming 界就是全局最优码」：Hamming 界只管球堆积口径，距离是否用足要看 Singleton 界，码率与译码成本另计。
+  \item 「只要码长增加距离就能任意大」：Singleton 界限制 $d\le n-k+1$，固定码率时距离受冗余位数约束。
+  \item 「界给出的上限一定存在对应码」：界是必要条件，满足界的参数未必有构造，落到具体码族还要专门设计。
+  \item 「循环码就是同一码字首尾相接重复排列」：循环封闭指移位后仍是另一合法码字，不是在信道上重复发送。
+  \item 「生成多项式可以任意取次数合适的多项式」：$g(x)$ 必须整除 $x^n-1$，次数为 $n-k$，否则张不出循环封闭集合。
+  \item 「RS 码在二元随机噪声下比二元码更强」：RS 优势在符号成片损坏与突发场景，独立单比特翻转时二元校验可能更直接。
+  \item 「RS 能纠 $t$ 个比特错误」：$t$ 是符号个数，$\mathrm{GF}(2^m)$ 一个符号含 $m$ 比特，混淆单位会高估或低估能力。
+  \item 「卷积码就是分组特别长的分组码」：卷积码由状态机连续生成，对象是网格路径，没有固定分组边界。
+  \item 「卷积码输出只由当前信息位决定」：输出是当前输入与寄存器历史输入的组合，改掉历史位其后若干拍输出都变。
+  \item 「译码就是检查序列是不是合法码字」：合法性检查只完成检错，纠错还要在候选码字之间比较似然或距离。
+  \item 「软判决能省掉冗余、提高码率」：软判决改变译码利用的信息粒度，不改变码字集合、距离与码率。
+\end{enumerate}

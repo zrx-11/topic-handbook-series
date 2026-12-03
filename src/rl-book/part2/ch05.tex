@@ -1,0 +1,125 @@
+% @part2 @ch5  《强化学习》第 5 章（部二）
+\chapter{1992–1999：策略梯度与 REINFORCE}
+\markboth{第 5 章\quad 策略梯度谱系}{第 5 章\quad 策略梯度谱系}
+
+值函数一路先估动作值，再从值导出贪心策略；策略梯度一路换了对象：直接把策略参数化，沿回报期望的梯度方向调参数。这一章讲直接策略搜索相对值方法的差别，REINFORCE 的蒙特卡洛更新，以及 1999 年策略梯度定理把动作值引进梯度估计；部一第 2.3 节定义过策略，这里看策略本身成为优化对象之后的算法形态。
+
+\section{从值函数方法到直接策略搜索}
+
+值方法的路线是估准 $q_\pi$，再按 $\arg\max_a q$ 选动作；策略是值函数的派生品。\textbf{直接策略搜索}（direct policy search）把策略写成参数化分布 $\pi(a\mid s,\theta)$，$\theta$ 是策略参数，优化目标是回报期望
+\[
+J(\theta)=\mathbb E_{\tau\sim\pi_\theta}[G_0].
+\]
+
+两条路线各有适配对象。策略参数化后可以直接表示随机策略与连续动作分布，不必先估每个动作的值再比较；值方法在离散动作上自然，连续动作上取 max 不便。策略搜索的代价是目标通常非凸，参数更新可能停在局部次优；值方法面临的是估计误差与稳定性问题，两者难处不同。
+
+策略参数影响轨迹分布：$\theta$ 改变，各状态动作概率改变，见到的轨迹随之改变。部一第 1.2 节指出样本分布随策略变化，策略梯度把这一点当作优化结构处理：梯度要对轨迹分布的变化取期望，不能只调单步动作概率。
+
+\section{REINFORCE：蒙特卡洛策略梯度}
+
+Williams 1992 年在 Machine Learning 发表《Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning》，给出 REINFORCE 一类蒙特卡洛策略梯度算法。一条轨迹完成后，按
+\[
+\nabla_\theta J(\theta)\approx G_t\,\nabla_\theta\log\pi_\theta(A_t\mid S_t)
+\]
+估计梯度，参数沿上升方向更新：
+\[
+\theta\leftarrow\theta+\alpha\,G_t\,\nabla_\theta\log\pi_\theta(A_t\mid S_t).
+\]
+
+$\nabla_\theta\log\pi_\theta(a\mid s,\theta)$ 是对数策略梯度：提高在轨迹中出现动作的概率，梯度方向按回报 $G_t$ 加权——回报为正的动作增强，回报为负的动作减弱。这是似然比（打分函数）估计在序贯决策上的用法：不直接对奖励求导，而靠轨迹概率的对数梯度把回报传回参数。
+
+REINFORCE 用完整 MC 回报作权重，无自举成分；方差来自整条轨迹回报，与部一第 5 章 MC 预测同属高方差一路。回合制任务上可以单轨迹估计梯度，持续任务与方差缩减需要基线或动作值估计，本部第 6 章接 Actor-Critic 路线。
+
+\section{策略梯度定理}
+
+Sutton、McAllester、Singh、Mansour 在 1999 年 NIPS 会议发表策略梯度方法论文，给出\textbf{策略梯度定理}（policy gradient theorem）：
+\[
+\nabla_\theta J(\theta)=\mathbb E_{s\sim\pi_\theta,a\sim\pi_\theta}
+\bigl[\nabla_\theta\log\pi_\theta(a\mid s,\theta)\,q_\pi(s,a)\bigr].
+\]
+定理把梯度中的回报权重换成动作值 $q_\pi(s,a)$，去掉了回报里后继随机部分的方差；前提是策略可微、值函数对应策略 $\pi_\theta$。
+
+定理的意义是把「策略梯度」写成可估计的期望形式：梯度方向为对数策略梯度加权动作值。实际实现中 $q_\pi$ 未知，要用样本回报或 Critic 估计代替；REINFORCE 用 MC 回报充当 $q$ 的样本，Actor-Critic 用另一个逼近网络估计 $q$，本部第 6 章展开。
+
+策略梯度定理属于值函数与策略方法的衔接处：优化对象是策略参数，梯度估计却要借动作值。定理结论在标准 MDP、可微策略条件下成立；逼近 Critic 的误差对梯度的影响，是后续 Actor-Critic 方法的稳定性议题。
+
+\begin{keypoint}
+\kp{策略梯度直接优化策略参数，梯度由对数策略加权值估计}
+\textbf{直接策略搜索把策略参数化为 $\pi(a|s,\theta)$}：优化对象是策略而非派生值。
+\textbf{策略参数改变轨迹分布}：梯度要对分布变化取期望。
+\textbf{REINFORCE 用 MC 回报加权对数策略梯度}：正回报动作增强，负回报动作减弱。
+\textbf{对数梯度是似然比估计}：不对奖励求导，靠轨迹概率梯度传回报。
+\textbf{策略梯度定理把权重换成动作值 $q_\pi$}：降低回报后继部分的方差。
+\textbf{定理衔接策略与值两路}：优化策略，估计借动作值。
+\end{keypoint}
+
+\section{算例：单步 REINFORCE 更新}
+
+取一个单步决策小环境，口径写明：状态单一 $s$，动作集 $\{a_1,a_2\}$，策略为 softmax：
+\[
+\pi_\theta(a_1\mid s)=\frac{e^{\theta_1}}{e^{\theta_1}+e^{\theta_2}},\quad
+\pi_\theta(a_2\mid s)=\frac{e^{\theta_2}}{e^{\theta_1}+e^{\theta_2}}.
+\]
+设初值 $\theta_1=\theta_2=0$，两动作概率各 $0.5$；轨迹选 $a_1$，回报 $G=2$，步长 $\alpha=0.1$。
+
+对数梯度对 $\theta_1$：$\nabla_{\theta_1}\log\pi(a_1\mid s)=1-\pi(a_1\mid s)=0.5$；对 $\theta_2$：$\nabla_{\theta_2}\log\pi(a_1\mid s)=-\pi(a_1\mid s)=-0.5$。更新
+\[
+\theta_1\leftarrow0+0.1\times2\times0.5=0.1,\quad
+\theta_2\leftarrow0+0.1\times2\times(-0.5)=-0.1.
+\]
+更新后 $\pi(a_1\mid s)=e^{0.1}/(e^{0.1}+e^{-0.1})\approx0.55$，$a_1$ 概率上升。口径写明：单步、softmax、回报确定；多步轨迹中各步动作按各自 $G_t$ 加权，梯度贡献在轨迹上累加。若回报为负，更新方向反转，对应动作概率被压低。
+
+\section{深入：非凸目标与方差代价}
+
+策略优化目标 $J(\theta)$ 在一般 MDP 上关于参数非凸：策略参数决定轨迹分布，分布改变又改变值估计，目标曲面存在多个局部高点。梯度上升只能保证朝局部改善方向走，不保证全局最优；这与凸优化一册的目标性质不同，本册不借凸性结论。
+
+REINFORCE 的高方差来自 MC 回报：整条轨迹的随机波动压进单步梯度权重，样本需求量大。方差缩减的标准手段是引入基线：从回报或动作值里减去一个不改变梯度期望的常数项，压低权重波动。基线选择不改变定理期望，但影响实际方差；本部第 6.3 节展开。
+
+策略梯度方法的另一处代价是样本效率：直接搜索要反复跑轨迹评估参数方向，值方法的样本复用程度在策略搜索里受限。策略参数化与值逼近叠加后，三角风险同样需要处理，只是误差通道以策略—Critic 耦合的形式出现。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、1992 年 Williams 的 REINFORCE。}Williams, R. J.《Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning》刊于 Machine Learning 第 8 卷（1992），页 229–256；论文给出打分函数（似然比）思路下的策略梯度更新，REINFORCE 名称出自此工作。
+
+\noindent\textbf{二、1999 年策略梯度定理。}Sutton、McAllester、Singh、Mansour《Policy Gradient Methods for Reinforcement Learning with Function Approximation》发表于 NIPS 1999 会议论文集；定理把梯度权重表述为动作值，是策略梯度理论形态的一手文献。预印流转年份待核。
+
+\noindent\textbf{三、似然比梯度的早期来源。}似然比（打分函数）梯度估计在随机优化与仿真文献中早于 REINFORCE 出现；Glynn 1990 年前后在随机系统灵敏度估计中使用同类梯度形式。具体文献归属待核，强化学习侧的系统化引用以 Williams 1992 为准。
+
+\section{格局判断}
+
+从现有材料看，策略梯度在 1990 年代成型，补的是值方法覆盖不到的那类问题：随机策略与连续动作难以从离散值贪心导出。本书判断，REINFORCE 先以最简单的 MC 路线打通「策略可沿梯度改进」这一步，定理再把动作值引进梯度权重，为后来的 Actor-Critic 留接口；当时策略搜索的样本效率与非凸问题并未解决，方法谱系后部的并行采样、基线与信赖域约束都是在这些代价上长出来的。把策略梯度读成「值方法的替代品」并不准确——定理本身就借动作值衔接两路。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「策略梯度不需要值函数」。}直接搜索优化策略参数，但定理梯度权重要借动作值估计；REINFORCE 用 MC 回报作样本替代，Actor-Critic 用 Critic 逼近值。值估计是梯度权重的来源，不是可省的部件。
+
+\noindent\textbf{二、「策略梯度收敛到全局最优策略」。}目标非凸，梯度上升只保证局部改善；局部高点与初始参数、样本轨迹有关。收敛结论限于梯度方向的期望性质，不保证全局最优。
+
+\noindent\textbf{三、「REINFORCE 方差小，因为每步只更新自己的动作」。}权重是整条轨迹的 MC 回报，后继步骤的随机波动都压进来，方差通常高于 Critic 加权估计。低方差要靠基线或值估计缩减，不是单步更新带来的。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出策略优化目标 $J(\theta)$，说明 $\theta$ 改变时什么分布随之改变。提示：轨迹分布随策略参数改变。
+  \item 写出 REINFORCE 更新式，解释回报正负如何影响动作概率。提示：$G_t>0$ 增强，$G_t<0$ 减弱。
+  \item 对数策略梯度 $\nabla_\theta\log\pi_\theta(a|s,\theta)$ 在似然比估计中起什么作用？提示：把回报沿轨迹概率梯度传回参数。
+  \item 写出策略梯度定理，指出权重项是什么。提示：权重为动作值 $q_\pi(s,a)$。
+  \item 基线为什么不改变梯度期望却能降低方差？提示：减去的项与动作对数梯度期望正交。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{center}
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow
+\textbf{本部节} & \textbf{部一节} & \textbf{需要什么}\\
+\midrule
+5.1 直接策略搜索 & 部一 2.3 策略与轨迹分布 & 先有策略定义与轨迹概率，才能把策略当参数对象\\
+5.2 REINFORCE & 部一 5.1 从轨迹回报到经验平均 & MC 回报样本是策略梯度权重的直接来源\\
+5.3 策略梯度定理 & 部一 3.2 状态值函数与动作值函数 & 动作值定义是定理权重项的依据\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\needspace{15\baselineskip}

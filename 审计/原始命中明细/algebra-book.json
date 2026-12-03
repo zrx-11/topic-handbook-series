@@ -1,0 +1,315 @@
+{
+ "name": "代数",
+ "M1": {
+  "n_terms": 0,
+  "bare": 0,
+  "rate": null,
+  "detail": []
+ },
+ "M2": {
+  "chapters": 21,
+  "missing_total": 0,
+  "rows": [
+   {
+    "chapter": "群：对称的算术",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "子群、陪集与拉格朗日",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "正规子群与商群",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "环与理想",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "模与线性映射",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "多项式与因式分解",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "域扩张与次数",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "伽罗瓦对应",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "表示：群在线性空间里行动",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "阿贝尔与伽罗瓦：五次方程",
+    "file": "ch10.tex",
+    "missing": []
+   },
+   {
+    "chapter": "群论的谱系：Sylow、可解、单群",
+    "file": "ch11.tex",
+    "missing": []
+   },
+   {
+    "chapter": "环论的谱系：Noether、Dedekind、局部化",
+    "file": "ch12.tex",
+    "missing": []
+   },
+   {
+    "chapter": "模与同调：正合列、Ext/Tor",
+    "file": "ch13.tex",
+    "missing": []
+   },
+   {
+    "chapter": "交换代数与代数几何：Nullstellensatz",
+    "file": "ch14.tex",
+    "missing": []
+   },
+   {
+    "chapter": "域论与算术：有限域、分圆域",
+    "file": "ch15.tex",
+    "missing": []
+   },
+   {
+    "chapter": "表示论：特征标与不可约",
+    "file": "ch16.tex",
+    "missing": []
+   },
+   {
+    "chapter": "李群与李代数：连续对称",
+    "file": "ch17.tex",
+    "missing": []
+   },
+   {
+    "chapter": "代数组合：不变量与对称函数",
+    "file": "ch18.tex",
+    "missing": []
+   },
+   {
+    "chapter": "计算代数：Gröbner 基与算法",
+    "file": "ch19.tex",
+    "missing": []
+   },
+   {
+    "chapter": "代数数论：理想与类群",
+    "file": "ch20.tex",
+    "missing": []
+   },
+   {
+    "chapter": "范畴与函子：结构的语言",
+    "file": "ch21.tex",
+    "missing": []
+   }
+  ],
+  "dangling": 46,
+  "dangling_detail": [
+   {
+    "ch": "群：对称的算术",
+    "sentence": " 同态保运算，核衡量压缩掉了什么"
+   },
+   {
+    "ch": "群：对称的算术",
+    "sentence": " 群的阶与元素阶是两套不同的数"
+   },
+   {
+    "ch": "群：对称的算术",
+    "sentence": " 判断同构先找不变量，再找映射"
+   },
+   {
+    "ch": "子群、陪集与拉格朗日",
+    "sentence": " 子群判定用「非空 + 对 ab^-1 封闭」最快"
+   },
+   {
+    "ch": "子群、陪集与拉格朗日",
+    "sentence": " 陪集构成划分，指数是块的个数"
+   },
+   {
+    "ch": "子群、陪集与拉格朗日",
+    "sentence": " 元素阶整除群阶，这是费马小定理的群论来源"
+   },
+   {
+    "ch": "正规子群与商群",
+    "sentence": " 商群把子群压成一点，不是做除法"
+   },
+   {
+    "ch": "环与理想",
+    "sentence": " 理想对加法封闭且被环元素吸收"
+   },
+   {
+    "ch": "环与理想",
+    "sentence": " 商环的乘法良定义靠吸收律"
+   },
+   {
+    "ch": "环与理想",
+    "sentence": " 素理想对应整环，极大理想对应域"
+   },
+   {
+    "ch": "模与线性映射",
+    "sentence": " 子模与商模是模论的基本操作"
+   },
+   {
+    "ch": "多项式与因式分解",
+    "sentence": " 整数环上多项式不一定有带余除法"
+   },
+   {
+    "ch": "多项式与因式分解",
+    "sentence": " 不可约不等于无根，次数大于三时要小心"
+   },
+   {
+    "ch": "多项式与因式分解",
+    "sentence": " F_p[x] 的不可约多项式是有限域的构件"
+   },
+   {
+    "ch": "域扩张与次数",
+    "sentence": " 代数元的极小多项式不可约，次数等于扩张次数"
+   },
+   {
+    "ch": "域扩张与次数",
+    "sentence": " 代数闭包把所有代数扩张并起来"
+   },
+   {
+    "ch": "伽罗瓦对应",
+    "sentence": " 伽罗瓦群的阶等于扩张次数"
+   },
+   {
+    "ch": "伽罗瓦对应",
+    "sentence": " 中间域与子群反序一一对应"
+   },
+   {
+    "ch": "伽罗瓦对应",
+    "sentence": " 对应定理把域问题翻译成群问题"
+   },
+   {
+    "ch": "表示：群在线性空间里行动",
+    "sentence": " 不可约特征标正交，特征标表决定表示"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 0,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 0,
+  "rate": 0.0,
+  "detail": [
+   {
+    "ch": "阿贝尔与伽罗瓦：五次方程",
+    "kind": "verified",
+    "sentence": "鲁菲尼与阿贝尔 鲁菲尼 1799 年给出不完整证明，阿贝尔 1824 年证明五次一般方程无根式解。"
+   },
+   {
+    "ch": "阿贝尔与伽罗瓦：五次方程",
+    "kind": "verified",
+    "sentence": "阿贝尔 1824 年给出第一个完整证明。"
+   },
+   {
+    "ch": "阿贝尔与伽罗瓦：五次方程",
+    "kind": "verified",
+    "sentence": "克莱因 1884 年用正二十面体给出五次方程的几何解法，说明「不可根式解」不等于「不可解」。"
+   },
+   {
+    "ch": "群论的谱系：Sylow、可解、单群",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Sylow 1872 年证明素数幂子群的存在与共轭；"
+   },
+   {
+    "ch": "群论的谱系：Sylow、可解、单群",
+    "kind": "verified",
+    "sentence": "Jordan 1870 年系统化合成列。"
+   },
+   {
+    "ch": "群论的谱系：Sylow、可解、单群",
+    "kind": "verified",
+    "sentence": "2004 年 Aschbacher–Smith 补上 quasithin 情形，分类才算闭合。"
+   },
+   {
+    "ch": "环论的谱系：Noether、Dedekind、局部化",
+    "kind": "verified",
+    "sentence": "Dedekind 1871 年为补唯一分解引入理想；"
+   },
+   {
+    "ch": "模与同调：正合列、Ext/Tor",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Eilenberg–MacLane 1942 年引入范畴与函子的语言，为同调代数奠基；"
+   },
+   {
+    "ch": "模与同调：正合列、Ext/Tor",
+    "kind": "verified",
+    "sentence": "Cartan–Eilenberg 1956 年《同调代数》系统化导出函子；"
+   },
+   {
+    "ch": "交换代数与代数几何：Nullstellensatz",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Hilbert 1893 年证明零点定理，作为不变量理论的基础；"
+   },
+   {
+    "ch": "交换代数与代数几何：Nullstellensatz",
+    "kind": "verified",
+    "sentence": "Zariski 1940 年代引入 Zariski 拓扑，使代数簇上的「开集」适合多项式函数；"
+   },
+   {
+    "ch": "域论与算术：有限域、分圆域",
+    "kind": "cited",
+    "sentence": "分圆多项式的高斯构造见于 1801 年《算术研究》第七篇；"
+   },
+   {
+    "ch": "表示论：特征标与不可约",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Frobenius 1896 年引入特征标，最初是为了研究群的行列式因子；"
+   },
+   {
+    "ch": "表示论：特征标与不可约",
+    "kind": "verified",
+    "sentence": "Weyl 1920 年代把特征标用于紧群与量子力学，Peter–Weyl 定理 1927 年给出连续群的完备性。"
+   },
+   {
+    "ch": "李群与李代数：连续对称",
+    "kind": "verified",
+    "sentence": "Killing 1888 年分类复单李代数，列出例外情形；"
+   },
+   {
+    "ch": "李群与李代数：连续对称",
+    "kind": "verified",
+    "sentence": "Weyl 1925 年把李群用于量子力学，特征标公式与表示论结合；"
+   },
+   {
+    "ch": "代数组合：不变量与对称函数",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Burnside 1897 年把轨道计数引理写进《有限群论》；"
+   },
+   {
+    "ch": "代数组合：不变量与对称函数",
+    "kind": "verified",
+    "sentence": "Littlewood 1930 年代与 Richardson 发展 Schur 函数运算；"
+   },
+   {
+    "ch": "计算代数：Gröbner 基与算法",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Buchberger 1965 年在博士论文中给出算法，最初用于理想成员判定；"
+   },
+   {
+    "ch": "代数数论：理想与类群",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Dedekind 1871 年引入理想，把 Kummer 的「理想数」集合化；"
+   }
+  ]
+ }
+}

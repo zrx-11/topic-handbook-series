@@ -1,0 +1,23 @@
+{
+  "slug": "linguistics-book",
+  "title": "语言学",
+  "subtitle": "一部关于音系、句法与语义的手册",
+  "category": "语言与符号",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "语言作为可分析的结构：音系与音位、形态与句法、语义与语用、类型与演化，以及形式化与用法的张力。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "语言学",
+  "sub": "音系、句法与语义",
+  "order": 91,
+  "boundary": {
+    "with": [
+      "符号",
+      "语义学"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

@@ -1,0 +1,206 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、距离与拓扑判别。}输入：集合上一个二元函数；适用条件：需判断收敛、连续或开闭。口径：核验四条度量公理，再由开球生成开集；边界：伪度量需先商等价类，拓扑等价只看开集族不看距离数值。
+
+\noindent\textbf{二、完备性核验。}输入：赋范空间与一个 Cauchy 列；适用条件：定理前提需要 Banach 空间。口径：先找候选极限，验证极限属于本空间，再证距离趋于零；边界：换范数后完备性可能改变，不完备空间只能取完备化。
+
+\noindent\textbf{三、压缩迭代估计。}输入：完备度量空间上的映射 $T$；适用条件：$T$ 映回自身且压缩常数 $q<1$。口径：误差 $d(x_n,x^*)\le q^n(1-q)^{-1}d(x_1,x_0)$；边界：局部压缩先取被映回自身的闭球，$q=1$ 定理不适用。
+
+\noindent\textbf{四、对偶识别。}输入：赋范空间；适用条件：需要用泛函读数刻画向量。口径：按典型对应识别对偶（如 $\ell^p\leftrightarrow\ell^q$），再核验典范嵌入是否满且等距；边界：非自反空间的 $X^{**}$ 大于原空间。
+
+\noindent\textbf{五、纲论证归约。}输入：Banach 空间上的算子族或映射；适用条件：结论需要一致有界、开映射或图像闭提升。口径：把问题归约为可数闭集族覆盖，由 Baire 定理取含内点闭集再线性放大；边界：定义域不完备时论证失效。
+
+\noindent\textbf{六、紧性与谱分类。}输入：有界线性算子；适用条件：判断像集是否相对紧、谱是否离散。口径：先核验紧性（有界列像有收敛子列），再按不可逆原因分点谱、连续谱、剩余谱；边界：非紧算子不享受离散谱结论。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+度量空间 & 四条度量公理 & 非负、恒等、对称、三角不等式；部一第 1.1 节。\\
+赋范空间 & 三条范数公理 & 正定、齐次、三角不等式；部一第 2.1 节。\\
+Banach 空间 & 完备赋范 & 每个 Cauchy 列在本空间收敛；部一第 3.2 节。\\
+Hilbert 空间 & 完备内积 & 内积三公理加完备性；部一第 4.1 节。\\
+$\ell^p$ 序列空间 & $1\le p<\infty$，对偶指数 $q$ 满足 $1/p+1/q=1$；部二第 8.2 节。\\
+$L^p$ 函数空间 & $1\le p<\infty$，测度与积分构造归《测度》册；结构结论同 $\ell^p$。\\
+$C[a,b]$ & 上确界范数 $\|f\|_\infty$，完备但非内积；部二第 8.1 节。\\
+压缩常数 & $q\in[0,1)$，误差按 $q^n$ 衰减；部一第 5.2 节。\\
+算子范数 & $\|T\|=\sup_{\|x\|=1}\|Tx\|$；部一第 2.3 节。\\
+谱半径 & $r(T)=\sup_{\lambda\in\sigma(T)}|\lambda|\le\|T\|$；部一第 8.3 节。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{概念与定理演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1906 & Fréchet 抽象距离空间 & 极限与连续脱离数轴，距离公理逐步收紧。\\
+1910 & Riesz $p$ 次幂积分估计 & 函数族按积分大小分类，$L^p$ 雏形出现。\\
+1918 & Riesz 紧算子理论 & 积分方程择一性抽象为一般算子谱结论。\\
+1922 & Banach 赋范公理框架 & 线性运算、范数与完备性合成统一结构。\\
+1922 & Hahn–Banach 延拓结论 & 子空间泛函保范延拓，分离点与凸集。\\
+1927 & 一致有界原理 & 纲论证进入算子族，逐点有界提升为一致有界。\\
+1929 & Hilbert 空间公理化 & 内积空间完备性独立成对象，von Neumann 定型。\\
+1932 & Banach 专著 & 开映射、逆算子、闭图像定理系统整理。\\
+1934 & Leray–Schauder 不动点 & 紧性与不动点结合，服务偏微分方程边值问题。\\
+1950 & Schwartz 分布理论 & 广义函数作为测试空间对偶元素定型。\\
+1973 & Enflo 无基反例 & 可分不等于有 Schauder 基，回答 Banach 基问题。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：离散度量三角不等式分 $x=z$ 与 $x\ne z$，两端最大取值均为 $1$，不等式成立。
+  \item 第 2 章选题：$\mathbb{R}^2$ 上 $d_1=|x_1-y_1|+|x_2-y_2|$，三角不等式按分量相加，开球为菱形。
+  \item 第 3 章选题：$\mathbb{Q}$ 中逼近 $\sqrt{2}$ 的有理数列是 Cauchy 列但无有理极限，故 $\mathbb{Q}$ 不完备，完备化为 $\mathbb{R}$。
+  \item 第 4 章选题：$x=(1,0)$、$y=(0,1)$ 代入 $\ell^1$ 范数，左端 $2+2=4$，右端 $2+2=4$；换交叉情形可验不满足平行四边形等式。
+  \item 第 5 章选题：$T(x)=x/2+1/2$ 在 $[0,1]$ 上映回自身，不动点满足 $x=x/2+1/2$，解得 $x^*=1$。
+  \item 第 6 章选题：$f(x_1,x_2)=3x_1+4x_2$ 的范数为系数向量长度 $5$，达到等号的单位向量为 $(3,4)/5$。
+  \item 第 7 章选题：一致有界原理要求定义域为 Banach 空间；逐点收敛数列必有界，由此先得 $\sup_n\|T_n\|<\infty$。
+  \item 第 8 章选题：有限秩算子值域有限维，有界集在有限维中有收敛子列，故有限秩算子必紧。
+  \item 第 9 章选题：Fréchet 早期距离表述缺独立三角不等式公理，现代四公理是逐步收紧的结果；对照部一第 1.1 节。
+  \item 第 10 章选题：Hahn–Banach 延拓不取 Cauchy 列极限，故不要求完备性；延拓在子空间之外通常不唯一。
+  \item 第 11 章选题：平行四边形等式是内积范数判别标准，不满足等式的范数恢复不出内积，$\ell^1$ 即反例。
+  \item 第 12 章选题：Baire 定理证明用嵌套闭球套出公共点，完备性保证交点存在；去掉完备性第一纲集可覆盖全空间。
+  \item 第 13 章选题：投影定理中最佳逼近元取极限依赖完备性，子空间闭保证极限留在 $M$ 内。
+  \item 第 14 章选题：右移位 $S$ 单射、像稠密但未充满，像为第一坐标为零的子空间，谱含单位圆盘与圆周。
+  \item 第 15 章选题：$\ell^p$ 对偶为 $\ell^q$，指数满足 $1/p+1/q=1$；$1<p<\infty$ 自反，$p=2$ 为 Hilbert。
+  \item 第 16 章选题：紧算子非零谱为离散特征值且趋于零，一般有界算子谱可为圆盘或圆周，不享受此结论。
+  \item 第 17 章选题：Schauder 基展开按范数收敛且系数唯一；有基空间必可分，但可分不蕴含有基。
+  \item 第 18 章选题：半范数允许非零元取零，局部凸拓扑由半范数族有限阈值邻域给出，单范数是特例。
+  \item 第 19 章选题：压缩原理三前提为空间完备、$T$ 映回自身、$q<1$；局部压缩先取被映回自身的闭球。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item Fréchet, M. Sur quelques points du calcul fonctionnel. \emph{Rendiconti del Circolo Matematico di Palermo} 22, 1906.
+  \item Riesz, F. Über lineare Funktionaloperatoren. \emph{Acta Mathematica} 41, 1918.
+  \item Banach, S. Sur les opérations linéaires. \emph{Fundamenta Mathematicae} 3, 1922.
+  \item Hahn, H. Über lineare Gleichungssysteme in linearen Räumen. \emph{Journal für die reine und angewandte Mathematik} 157, 1922.
+  \item von Neumann, J. Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren. \emph{Mathematische Annalen} 102, 1929.
+  \item Banach, S. \emph{Théorie des opérations linéaires}. Warszawa, 1932.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item Kelley, J. L., Namioka, I. \emph{Linear Topological Spaces}. Van Nostrand, 1963.
+  \item Reed, M., Simon, B. \emph{Methods of Modern Mathematical Physics, Vol. 1: Functional Analysis}. Academic Press, 1980.
+  \item Dieudonné, J. \emph{Treatise on Analysis, Vol. 2: Foundations of Modern Analysis}. Academic Press, 1972.
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item Rudin, W. \emph{Functional Analysis}. 2nd ed., McGraw-Hill, 1991.
+  \item Conway, J. B. \emph{A Course in Functional Analysis}. 2nd ed., Springer, 1990.
+  \item Kreyszig, E. \emph{Introductory Functional Analysis with Applications}. Wiley, 1978.
+  \item Kolmogorov, A. N., Fomin, S. V. \emph{Elements of the Theory of Functions and Functional Analysis}. Dover, 1999.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$X$ & 赋范或度量空间，首现部一第 1 章。\\
+$X^*$ & 对偶空间，全体有界线性泛函，首现部一第 6.1 节。\\
+$X^{**}$ & 对偶的对偶空间，首现部二第 5.1 节。\\
+$\|\cdot\|$ & 范数，首现部一第 2.1 节。\\
+$\langle\cdot,\cdot\rangle$ & 内积或对偶配对，首现部一第 4.1 节。\\
+$\sigma(T)$ & 算子 $T$ 的谱，首现部一第 8.3 节。\\
+$r(T)$ & 谱半径，首现部一第 8.3 节。\\
+$R_\lambda$ & 预解式 $(T-\lambda I)^{-1}$，首现部一第 8.3 节。\\
+$\ell^p$ & $p$ 次幂可和序列空间，首现部一第 2.1 节。\\
+$L^p$ & $p$ 次幂可积函数等价类空间，首现部一第 3.2 节。\\
+$C[a,b]$ & 闭区间连续函数空间，首现部一第 1.1 节。\\
+$e_n$ & 标准正交系或标准单位向量列，首现部一第 4.3 节。\\
+$M^\perp$ & 子空间 $M$ 的正交补，首现部一第 4.2 节。\\
+$q$ & 压缩常数，$q\in[0,1)$，首现部一第 5.2 节。\\
+$T^{-1}$ & 逆算子，首现部一第 7.2 节。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：多项式空间按上确界范数不完备}
+\begin{itemize}
+  \item 时间线：Weierstrass 定理保证多项式可一致逼近连续函数；取逼近非多项式连续函数的多项式列，它是上确界范数下的 Cauchy 列，极限不在多项式集合内；20 世纪 20 年代赋范空间公理定型后，这一空间被明确判为不完备。
+  \item 根因：直接原因是范数口径为上确界距离，一致收敛极限可能是非多项式函数；结构性原因是空间未按所选范数完备化，Cauchy 列的极限落在空间之外。
+  \item 可迁移教训：换一个范数或距离，必须重新核验完备性；同一集合在一套口径下完备，不保证在另一套口径下完备。
+\end{itemize}
+
+\noindent\textbf{案例二：微分算子被误当作有界线性算子}
+\begin{itemize}
+  \item 时间线：闭图像定理在 1932 年专著中定型，前提是定义域、值域均为全空间 Banach 空间；微分算子在可微函数子空间上闭而无界，早期应用中曾被误套有界性结论；后续分析把定义域限定为 Sobolev 型子空间后才谈估计。
+  \item 根因：直接原因是算子定义域不是全空间 Banach 空间；结构性原因是把「图像闭」与「有界」混同，忽略了闭图像定理的完备性与定义域前提。
+  \item 可迁移教训：定理结论必须连同前提一起搬用；核验有界性先看定义域是否全空间、两端是否完备，不能只看算子表达式。
+\end{itemize}
+
+\noindent\textbf{案例三：积分算子紧性被无条件套用}
+\begin{itemize}
+  \item 时间线：Fredholm 1903 年处理良好核的第二类积分方程；Riesz 1918 年抽象紧算子结论；后续应用中曾把一般积分算子一律称为紧算子；核正则程度不足的例子显示，有界积分算子不必紧。
+  \item 根因：直接原因是未核验像集是否相对紧；结构性原因是把积分形式误当成紧性证据，忽略了核的正则条件与空间范数口径。
+  \item 可迁移教训：紧性是集合与算子性质，不由表达式形式决定；判断紧算子要核验有界列像的收敛子列，核条件与范数口径必须写明。
+\end{itemize}

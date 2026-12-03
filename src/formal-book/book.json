@@ -7,8 +7,7 @@
   "chapters": 29,
   "parts": 2,
   "deps": [
-    "combgraph-book",
-    "logic-book"
+    "combgraph-book"
   ],
   "metrics": {
     "pages": 67,

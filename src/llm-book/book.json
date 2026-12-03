@@ -8,8 +8,6 @@
   "parts": 2,
   "deps": [
     "halluc-book",
-    "index-book",
-    "matrix-book",
     "sys-book",
     "think-book"
   ],

@@ -1,0 +1,208 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、算子范数上界估计}
+适用条件：有界算子 $T:X\to Y$，已知作用在单位向量上的逐点界。输入：向量范数与作用不等式。边界：上界未必可达，精确范数常需专门估计；Hilbert 空间可用内积上确界形式。做法：先写 $\|Tx\|\le M\|x\|$，$M$ 即范数上界；对角型算子取对角元上确界，积分型算子用核的一致界或平方可积界。
+
+\noindent\textbf{二、紧性判别}
+适用条件：判断给定算子是否紧。输入：算子定义或逼近序列。边界：紧性不被逆保持，值域未必闭。做法：有限秩直接判紧；平方可积核积分算子判紧；有限秩序列按范数收敛的极限判紧；反向检验看非零谱是否孤立有限重。
+
+\noindent\textbf{三、谱位置与谱半径估计}
+适用条件：复 Banach 空间上有界算子。输入：算子幂次范数或预解式行为。边界：谱半径公式给渐近极限，有限次幂范数不直接读出谱边界。做法：先用 $r(T)\le\|T\|$ 给圆盘界；需要精确位置时用谱半径公式 $\lim\|T^n\|^{1/n}$；可逆性用预解式 Neumann 级数判定。
+
+\noindent\textbf{四、奇值分层判定}
+适用条件：紧算子 $T$。输入：奇值序列 $s_n(T)$。边界：只对紧算子展开，非紧算子 $T^*T$ 可有连续谱。做法：$\sum s_n^2<\infty$ 判 Hilbert–Schmidt，$\sum s_n<\infty$ 判迹类；秩等于非零奇值个数，最佳秩 $m$ 逼近误差为 $s_{m+1}$。
+
+\noindent\textbf{五、扰动稳定性核对}
+适用条件：原算子 $T$ 加扰动 $A$。输入：扰动范数或相对界、原算子预解式规模。边界：结论局部有效，不外推到大改动；无界情形看相对界而非绝对范数。做法：有界扰动先查预解连续性，阈值为预解式范数倒数；特征值稳定性查谱间隙；无界扰动先核对定义域与闭性。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+有界算子 & 上界 $M$ & 满足 $\|Tx\|\le M\|x\|$ 的最小常数，即算子范数\\
+紧算子 & 非零谱重数 & 每个非零特征值特征子空间有限维，除零外无聚点\\
+Hilbert–Schmidt 算子 & 奇值平方可和 & $\sum s_n^2<\infty$，范数由 HS 内积导出\\
+迹类算子 & 奇值可和 & $\sum s_n<\infty$，迹为对角元绝对收敛级数\\
+自伴算子 & 谱位置 & 谱全部落在实轴，二次型恒为实数\\
+正规算子 & 交换条件 & $TT^*=T^*T$，$\|Tx\|=\|T^*x\|$\\
+酉算子 & 保距满射 & $U^*U=UU^*=I$，谱在单位圆周\\
+压缩半群 & 增长界 & $\|T(t)\|\le 1$，对应耗散生成元\\
+C*-代数 & 范数公理 & $\|a^*a\|=\|a\|^2$，对合等距\\
+交换 Banach 代数 & 理想层级 & 极大理想对应复特征标，Gelfand 谱为紧空间\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1836–1837 & Sturm–Liouville 边值理论 & 微分方程分离变量给出正交特征函数\\
+1896–1903 & Fredholm 积分方程理论 & 从核的离散化到择一与预解式雏形\\
+1904–1910 & Hilbert 积分方程系列 & 对称核二次型对角化，紧自伴定理成形\\
+1907 & Schmidt 正交化与 Riesz–Fischer 对等 & 正交基方法与 $L^2$/$\ell^2$ 模型建立\\
+1913 & Riesz 紧算子抽象框架 & 有限秩逼近与谱分类脱离具体核\\
+1927–1932 & von Neumann–Stone 谱定理路线 & 投影测度承载连续谱，一般自伴算子分解\\
+1936–1943 & 算子环与 C*-代数 & 交换子分类与范数公理，非交换代数起步\\
+1941–1948 & 交换代数与半群理论 & Gelfand 谱与 Hille–Yosida 判定定型\\
+1946–1960 & Schatten 理想理论 & 奇值分层，HS 与迹类纳入统一框架\\
+1970 年代至今 & 不变子空间与非正规算子研究 & 一般空间反例与 Hilbert 空间开放问题并行\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：验证恒等与零算子的有界性。要点：$\|Ix\|=\|x\|$，最小上界 $1$；$\|0x\|=0$，最小上界 $0$，二者均线性有界。
+  \item 第 2 章选题：证明伴随复合反转 $(ST)^*=T^*S^*$。要点：展开 $\langle STx,y\rangle=\langle Tx,S^*y\rangle=\langle x,T^*S^*y\rangle$，与 $(ST)^*$ 的内积定义对照。
+  \item 第 3 章选题：用 Neumann 级数说明 $\|T\|<1$ 时 $I-T$ 可逆。要点：$\sum_{n\ge0}T^n$ 按范数收敛，乘积 $(I-T)\sum T^n=I$，逆为该级数。
+  \item 第 4 章选题：证明有限秩算子紧。要点：值域有限维，有界集像的闭包在有限维空间中相对紧，故有限秩算子紧。
+  \item 第 5 章选题：证明自伴算子二次型恒为实数。要点：由 $T=T^*$，$\langle Tx,x\rangle=\overline{\langle Tx,x\rangle}$，故取值为实。
+  \item 第 6 章选题：证明不同特征值的特征向量正交。要点：$\lambda\langle u,v\rangle=\langle Ku,v\rangle=\langle u,Kv\rangle=\mu\langle u,v\rangle$，相减得 $(\lambda-\mu)\langle u,v\rangle=0$。
+  \item 第 7 章选题：核对泛函演算范数等式 $\|g(M_f)\|=\operatorname*{ess\,sup}|g(f(x))|$。要点：乘法算子范数等于乘函数本性上确界，与连续演算上确界公式一致。
+  \item 第 8 章选题：计算秩一算子 $Tx=\langle x,v\rangle u$ 的奇值。要点：$T^*T=\|u\|^2 v\otimes v$，唯一非零奇值 $s_1=\|u\|\|v\|$。
+  \item 第 9 章选题：复述 Fredholm 择一并对应可逆性与点谱。要点：$I-\lambda K$ 可逆对应齐次方程无非零解，否则 $1/\lambda$ 为 $K$ 的点谱。
+  \item 第 10 章选题：写出乘法算子 $M_f$ 自伴、酉、正规的判定。要点：$f$ 几乎处处实值则自伴，$|f|=1$ 则酉，$M_f$ 恒正规。
+  \item 第 11 章选题：说明紧算子谱三条性质与零端差别。要点：非零谱孤立有限重、除零外无聚点；$0$ 类型不定，可属连续谱或剩余谱。
+  \item 第 12 章选题：Riesz 表示定理如何保证伴随存在。要点：固定 $y$，$x\mapsto\langle Tx,y\rangle$ 是连续泛函，对应唯一向量 $T^*y$。
+  \item 第 13 章选题：解释紧自伴求和分解与一般自伴积分分解如何统一。要点：离散测度上的谱积分退化为特征值投影求和。
+  \item 第 14 章选题：陈述择一在紧扰动恒等算子上的抽象形态。要点：$x-\lambda Kx=y$ 或对任意 $y$ 唯一解，或齐次方程有非零解。
+  \item 第 15 章选题：写出无界扰动相对界不等式。要点：$\|Ax\|\le a\|Tx\|+b\|x\|$，$a$ 足够小时保留 $T$ 的闭性与部分谱性质。
+  \item 第 16 章选题：陈述 Hille–Yosida 判定。要点：稠定闭算子为某强连续半群生成元，当且仅当右半平面在预解集内且预解式有统一增长界。
+  \item 第 17 章选题：对 $C[0,1]$ 写出全部特征标并核对 Gelfand 变换。要点：$\chi_x(f)=f(x)$，Gelfand 谱即 $[0,1]$，变换把 $f$ 映为自身。
+  \item 第 18 章选题：写出 C*-等式并推出对合等距。要点：$\|a^*a\|=\|a\|^2$，对 $a^*$ 再用一次得 $\|a^*\|=\|a\|$。
+  \item 第 19 章选题：区分极分解与正规分解。要点：$T=U|T|$ 不要求正规性，$|T|$ 的谱不决定 $T$ 自身谱；奇异值与特征值是两套数值。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item Erik Fredholm, Sur une classe d'équations fonctionnelles, Acta Mathematica, 1903, 第 27 卷。
+  \item David Hilbert, Zur Theorie der linearen Integralgleichungen, Nachrichten von der Königlichen Gesellschaft der Wissenschaften zu Göttingen, 1904–1910。
+  \item Frigyes Riesz, Les systèmes d'équations linéaires à une infinité d'inconnues, Gauthier–Villars, 1913。
+  \item John von Neumann, Mathematische Grundlagen der Quantenmechanik, Springer, 1932。
+  \item Francis Murray, John von Neumann, On Rings of Operators, Annals of Mathematics, 1936。
+  \item Israel Gelfand, Mark Naimark, On the embedding of normed rings into the ring of operators in Hilbert space, Matematicheskii Sbornik, 1943。
+\end{itemize}
+
+\noindent\textbf{二、综述与专著整理}
+\begin{itemize}
+  \item Marshall Stone, Linear Transformations in Hilbert Space, American Mathematical Society Colloquium Publications, 1932。
+  \item Einar Hille, Functional Analysis and Semi-Groups, American Mathematical Society Colloquium Publications, 1948。
+  \item Robert Schatten, Norm Ideals of Completely Continuous Operators, Springer, 1960。
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item John Conway, A Course in Functional Analysis, 2nd edition, Springer, 1990。
+  \item Michael Reed, Barry Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press, 1980。
+  \item Tosio Kato, Perturbation Theory for Linear Operators, Springer, 1966。
+  \item 张恭庆、林源渠，《泛函分析讲义》，北京大学出版社，1987。
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\mathcal{B}(X)$ & 空间 $X$ 上全体有界算子，首现部一第 1 章。\\
+$\mathcal{B}(X,Y)$ & 从 $X$ 到 $Y$ 的全体有界算子，首现部一第 1 章。\\
+$T^*$ & 伴随算子，首现部一第 2 章。\\
+$X^*$ & 对偶空间，首现部一第 2 章。\\
+$\sigma(T)$ & 算子谱，首现部一第 3 章。\\
+$\rho(T)$ & 预解集，首现部一第 3 章。\\
+$R(\lambda,T)$ & 预解式 $(T-\lambda I)^{-1}$，首现部一第 3 章。\\
+$r(T)$ & 谱半径，首现部一第 3 章。\\
+$s_n(T)$ & 紧算子第 $n$ 个奇值，首现部一第 8 章。\\
+$\|T\|_{\mathrm{HS}}$ & Hilbert–Schmidt 范数，首现部二第 9 章。\\
+$\|T\|_1$ & 迹类范数，首现部二第 9 章。\\
+$\operatorname{tr}(T)$ & 迹，首现部二第 9 章。\\
+$E(\Delta)$ & 谱测度在 Borel 集 $\Delta$ 上的投影，首现部一第 7 章。\\
+$U$ & 极分解中的部分等距或酉算子，首现部一第 5 章。\\
+$M_f$ & 乘法算子，首现部一第 5 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：单边移位的谱误判}
+\begin{itemize}
+  \item 时间线：早期参照有限维矩阵习惯，倾向把算子谱当成特征值列表；处理单边移位 $S(x_1,x_2,\dots)=(0,x_1,x_2,\dots)$ 时，先找特征向量而一无所获，进而怀疑谱为空。随后按预解式可逆性重新判定，得到谱为闭单位圆盘、点谱为空的结论。
+  \item 根因：直接原因是把「谱」与「点谱」混用；结构性原因是有限维谱分解直觉没有伴随谱分类框架，未区分连续谱与剩余谱。
+  \item 可迁移教训：判断谱必须先查 $T-\lambda I$ 的可逆性、核与值域稠密性，不能由特征向量是否存在反推谱的大小；这条在任何非有限维对象上都成立。
+\end{itemize}
+
+\noindent\textbf{案例二：积分算子的有限秩截断逼近}
+\begin{itemize}
+  \item 时间线：积分方程求解中，先把区间离散成有限点列，核退化为有限矩阵；随着点列加密，有限秩逼近按算子范数收敛到紧积分算子。逼近误差最初只凭经验观察，后由奇值递减序列给出量化上界，即最佳秩 $m$ 逼近误差等于第 $m+1$ 奇值。
+  \item 根因：直接原因是离散化方案缺少误差度量；结构性原因是紧算子的规模尚未用奇值语言分层，逼近质量无法与谱衰减挂钩。
+  \item 可迁移教训：用有限对象逼近无限对象时，必须同时给出误差的可计算上界；没有规模指标的逼近只是经验截断，这一原则在数值分析与算子理论中通用。
+\end{itemize}
+
+\noindent\textbf{案例三：量子可观测量的自伴性核对}
+\begin{itemize}
+  \item 时间线：量子力学表述中，位置、动量等可观测量被写成算子；早期讨论曾把对称算子直接当作可观测算子。核对定义域与伴随定义域后才区分对称与自伴：对称只在公共定义域成立，自伴还要求伴随定义域一致。无界可观测量因此必须单独处理延拓问题。
+  \item 根因：直接原因是有界自伴的判别习惯被搬到无界对象上；结构性原因是无界算子的定义域没有进入早期算子理论的概念框架。
+  \item 可迁移教训：把一类对象的良好性质推广到更宽类别前，先核对定义前提是否保持；定义域、闭性这类前提在无界与有界情形不能默认一致。
+\end{itemize}

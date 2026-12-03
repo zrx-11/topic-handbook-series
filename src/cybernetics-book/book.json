@@ -1,0 +1,32 @@
+{
+  "slug": "cybernetics-book",
+  "name": "控制论",
+  "sub": "反馈、稳定性与状态空间",
+  "category": "计算与机器",
+  "order": 84,
+  "positioning": "用反馈把系统按住：状态空间与稳定性、能控与能观、PID 与频域设计、鲁棒性与采样带来的新问题。",
+  "parts": 2,
+  "chapters": 21,
+  "appendices": 11,
+  "boundary": {
+    "with": [
+      "动力系统",
+      "信号"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  },
+  "deps": [],
+  "interref": [
+    {
+      "book": "TODO-互引册名",
+      "rel": "前提 | 共用概念 | 相反",
+      "first": "TODO-a | b（哪一册在先）",
+      "why": "TODO-为什么需要这条互引",
+      "bridge": false
+    }
+  ],
+  "title": "控制论",
+  "subtitle": "一部关于反馈、稳定性与状态空间的手册",
+  "group": "new",
+  "metrics": {}
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "operator-book",
+  "title": "算子",
+  "subtitle": "一部从矩阵到算子的谱与扰动史",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 30,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 98,
+    "bookmarks": 198,
+    "cjk_chars": 49288
+  },
+  "src_hash": "ea214c93eb4a5521fa03356ba845d05d33918d8a86d03f7beb933b189afc17b4"
+}

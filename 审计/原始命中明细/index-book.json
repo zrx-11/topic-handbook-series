@@ -1,0 +1,333 @@
+{
+ "name": "索引",
+ "M1": {
+  "n_terms": 0,
+  "bare": 0,
+  "rate": null,
+  "detail": []
+ },
+ "M2": {
+  "chapters": 10,
+  "missing_total": 12,
+  "rows": [
+   {
+    "chapter": "哈希与数组：O(1) 的代价、冲突与扩容",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "B+ 树：页、分裂、范围扫描与磁盘友好",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "位图与布隆过滤器：误判率与删除难题",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "LSM 与 SSTable：写放大、合并与读放大",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "约前 3 世纪：亚历山大图书馆目录与古代书目",
+    "file": "ch01.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1876：Dewey 十进制与卡片目录",
+    "file": "ch04.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1945：Bush 的 memex",
+    "file": "ch05.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1980s--90s：全文检索与 Lucene（1999）",
+    "file": "ch08.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "2006：LSM 树与 BigTable 存储模型",
+    "file": "ch10.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "2010s：向量检索——FAISS、HNSW 与近似最近邻",
+    "file": "ch11.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   }
+  ],
+  "dangling": 14,
+  "dangling_detail": [
+   {
+    "ch": "哈希与数组：O(1) 的代价、冲突与扩容",
+    "sentence": " 一句话哈希表点查平均 O(1)，靠的是均匀分布、冲突可处理与 扩容可搬迁三件事；O(1) 是平均口径，最坏情况（全落一槽）退化到 O(n)"
+   },
+   {
+    "ch": "哈希与数组：O(1) 的代价、冲突与扩容",
+    "sentence": " 范围查询在哈希上没有连续路径，这是结构层面的失效， 不是调参能补的"
+   },
+   {
+    "ch": "B+ 树：页、分裂、范围扫描与磁盘友好",
+    "sentence": " 一句话B+ 树用大扇出把树高压到三到四层，叶子串成链兼顾 点查与范围扫描；节点对齐页大小，把昂贵的磁盘随机访问压成少数 几次页读取"
+   },
+   {
+    "ch": "B+ 树：页、分裂、范围扫描与磁盘友好",
+    "sentence": " 代价是插入分裂与合并带来的写放大，以及节点 内部维护有序键的开销"
+   },
+   {
+    "ch": "位图与布隆过滤器：误判率与删除难题",
+    "sentence": " 它不 存条目本体，也不支持取回内容；删除受结构限制，是这类压缩表示 的固有短板"
+   },
+   {
+    "ch": "LSM 与 SSTable：写放大、合并与读放大",
+    "sentence": " 合并是持续后台负载，不是 一次性动作"
+   },
+   {
+    "ch": "约前 3 世纪：亚历山大图书馆目录与古代书目",
+    "sentence": " 手工编排的代价是增删条目要重排清单，分类一旦定下， 新著作要先归入已有门类"
+   },
+   {
+    "ch": "1876：Dewey 十进制与卡片目录",
+    "sentence": " 一句话Dewey 分类号给主题层级编码，卡片目录把著录做成 可增删的独立条目；分类管归属，卡片管定位，两层合起来是 一套可局部维护的手工检索系统"
+   },
+   {
+    "ch": "1876：Dewey 十进制与卡片目录",
+    "sentence": " 分类的武断性体现在 跨类书只能选一个主类"
+   },
+   {
+    "ch": "1945：Bush 的 memex",
+    "sentence": " 一句话memex 把检索从分类/字顺查找推向按关联跳转： 条目可被串成个人轨迹；它是关系型索引思路的早期设想， 价值在提出问题，不在给出结构"
+   },
+   {
+    "ch": "1945：Bush 的 memex",
+    "sentence": " 设想落地要等存储、 编码与遍历结构先后具备条件"
+   },
+   {
+    "ch": "1980s--90s：全文检索与 Lucene（1999）",
+    "sentence": " 索引解决候选召回， 相关性打分是叠加在索引之上的排序层"
+   },
+   {
+    "ch": "2006：LSM 树与 BigTable 存储模型",
+    "sentence": " 合并 是持续后台负载，压实不及时则冗余与读路径一起膨胀"
+   },
+   {
+    "ch": "2010s：向量检索——FAISS、HNSW 与近似最近邻",
+    "sentence": " 一句话2010 年代向量索引工程化：IVF 聚类探簇、 HNSW 近邻图下探、PQ 压缩存储；验收按给定召回率 下的延迟与内存，漏召回是结构内生取舍"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 23,
+  "forward_bad": 13,
+  "detail": [
+   {
+    "ch": "哈希与数组：O(1) 的代价、冲突与扩容",
+    "ref": "第2章",
+    "cur": 1,
+    "ctx": "希与数组：O(1) 的代价、冲突与扩容 第 2 章 哈希与数组第 2 章 哈希与数组 最简"
+   },
+   {
+    "ch": "哈希与数组：O(1) 的代价、冲突与扩容",
+    "ref": "第2章",
+    "cur": 1,
+    "ctx": "代价、冲突与扩容 第 2 章 哈希与数组第 2 章 哈希与数组 最简单的索引是数组：下标直"
+   },
+   {
+    "ch": "B+ 树：页、分裂、范围扫描与磁盘友好",
+    "ref": "第3章",
+    "cur": 2,
+    "ctx": "B+ 树：页、分裂、范围扫描与磁盘友好 第 3 章 B+ 树第 3 章 B+ 树 哈希解决"
+   },
+   {
+    "ch": "B+ 树：页、分裂、范围扫描与磁盘友好",
+    "ref": "第3章",
+    "cur": 2,
+    "ctx": "范围扫描与磁盘友好 第 3 章 B+ 树第 3 章 B+ 树 哈希解决了点查，却给不出顺序"
+   },
+   {
+    "ch": "B+ 树：页、分裂、范围扫描与磁盘友好",
+    "ref": "第6章",
+    "cur": 2,
+    "ctx": "机写入下，分裂与页更新是主要写入成本， 第 6 章的 LSM 正是为绕开这笔随机写而设计。"
+   },
+   {
+    "ch": "位图与布隆过滤器：误判率与删除难题",
+    "ref": "第5章",
+    "cur": 3,
+    "ctx": " 位图与布隆过滤器：误判率与删除难题 第 5 章 位图与布隆过滤器第 5 章 位图与布隆"
+   },
+   {
+    "ch": "位图与布隆过滤器：误判率与删除难题",
+    "ref": "第5章",
+    "cur": 3,
+    "ctx": "与删除难题 第 5 章 位图与布隆过滤器第 5 章 位图与布隆过滤器 不是所有索引都要取回"
+   },
+   {
+    "ch": "LSM 与 SSTable：写放大、合并与读放大",
+    "ref": "第6章",
+    "cur": 4,
+    "ctx": " SSTable：写放大、合并与读放大 第 6 章 LSM 与 SSTable第 6 章 "
+   },
+   {
+    "ch": "LSM 与 SSTable：写放大、合并与读放大",
+    "ref": "第6章",
+    "cur": 4,
+    "ctx": " 第 6 章 LSM 与 SSTable第 6 章 LSM 与 SSTable B+ 树把"
+   },
+   {
+    "ch": "2006：LSM 树与 BigTable 存储模型",
+    "ref": "第10章",
+    "cur": 9,
+    "ctx": "SM 树与 BigTable 存储模型 第 10 章 LSM 与 BigTable第 10 "
+   },
+   {
+    "ch": "2006：LSM 树与 BigTable 存储模型",
+    "ref": "第10章",
+    "cur": 9,
+    "ctx": " 10 章 LSM 与 BigTable第 10 章 LSM 与 BigTable 写密集的"
+   },
+   {
+    "ch": "2010s：向量检索——FAISS、HNSW 与近似最近邻",
+    "ref": "第11章",
+    "cur": 10,
+    "ctx": "——FAISS、HNSW 与近似最近邻 第 11 章 向量检索第 11 章 向量检索 文本与"
+   },
+   {
+    "ch": "2010s：向量检索——FAISS、HNSW 与近似最近邻",
+    "ref": "第11章",
+    "cur": 10,
+    "ctx": "W 与近似最近邻 第 11 章 向量检索第 11 章 向量检索 文本与物品被映成低维向量后，"
+   }
+  ]
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 3,
+  "rate": 0.15,
+  "detail": [
+   {
+    "ch": "约前 3 世纪：亚历山大图书馆目录与古代书目",
+    "kind": "unsourced",
+    "sentence": "西汉末年刘向、 刘歆父子校理群书，刘歆撰《七略》，按辑略、六艺略、诸子略、 诗赋略等门类著录图书，辨章学术、考镜源流。"
+   },
+   {
+    "ch": "约前 3 世纪：亚历山大图书馆目录与古代书目",
+    "kind": "unsourced",
+    "sentence": "刘向校书先写叙录， 刘歆汇为《七略》；"
+   },
+   {
+    "ch": "约前 3 世纪：亚历山大图书馆目录与古代书目",
+    "kind": "unsourced",
+    "sentence": "原书已佚，其框架通过《汉书·艺文志》 等目录典籍得以反映。"
+   },
+   {
+    "ch": "1876：Dewey 十进制与卡片目录",
+    "kind": "verified",
+    "sentence": "Dewey 十进制分类法 1876 年，梅尔维尔·杜威（Melvil Dewey）发表十进制分类法 （Dewey Decimal Classification, DDC）：知识分十个大类，每类 再分十个小类，逐级用小数位细分，号码可无限延展"
+   },
+   {
+    "ch": "1876：Dewey 十进制与卡片目录",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1876 年。"
+   },
+   {
+    "ch": "1876：Dewey 十进制与卡片目录",
+    "kind": "verified",
+    "sentence": "杜威分类法首版于 1876 年 发表，后经多版修订，大类框架沿用；"
+   },
+   {
+    "ch": "1945：Bush 的 memex",
+    "kind": "verified",
+    "sentence": "1945 年 万尼瓦尔·布什（Vannevar Bush）在《诚如所思》（As We May Think）一文中提出 memex 设想：一台存储书籍、记录与 通信的装置，按联想关系把条目连接起来，供个人沿路径追溯。"
+   },
+   {
+    "ch": "1945：Bush 的 memex",
+    "kind": "verified",
+    "sentence": "1945 年的计算条件 下，大容量存储与随机访问都不具备，设想只能停留在概念 层。"
+   },
+   {
+    "ch": "1945：Bush 的 memex",
+    "kind": "verified",
+    "sentence": "《诚如所思》1945 年发表于 《大西洋月刊》（Atlantic Monthly），后经多种文集转载；"
+   },
+   {
+    "ch": "1980s--90s：全文检索与 Lucene（1999）",
+    "kind": "verified",
+    "sentence": "1999 年 开源项目 Lucene 发布，把这套工程结构封装成可复用的检索 库，成为后世全文检索与搜索引擎的底层部件。"
+   },
+   {
+    "ch": "1980s--90s：全文检索与 Lucene（1999）",
+    "kind": "verified",
+    "sentence": "Lucene 的开源结构 Lucene 由道格·卡廷（Doug Cutting）发起，1999 年以 开源项目发布，后成为 Apache 软件基金会项目。"
+   },
+   {
+    "ch": "1980s--90s：全文检索与 Lucene（1999）",
+    "kind": "verified",
+    "sentence": "Lucene 1999 年开源 把这套结构变成可复用检索库。"
+   },
+   {
+    "ch": "1980s--90s：全文检索与 Lucene（1999）",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1999 年发布。"
+   },
+   {
+    "ch": "1980s--90s：全文检索与 Lucene（1999）",
+    "kind": "verified",
+    "sentence": "Lucene 1999 年开源 起步，2001 年进入 Apache Jakarta 孵化，后独立为 Apache Lucene 项目；"
+   },
+   {
+    "ch": "1980s--90s：全文检索与 Lucene（1999）",
+    "kind": "verified",
+    "sentence": "1980 年代已有商用与 科研全文检索系统使用倒排文件；"
+   },
+   {
+    "ch": "2006：LSM 树与 BigTable 存储模型",
+    "kind": "verified",
+    "sentence": "2006 年 Google BigTable 论文公开了 SSTable 与内存表的存储模型，LSM 结构成为 NoSQL 与列存系统的主流写路径。"
+   },
+   {
+    "ch": "2006：LSM 树与 BigTable 存储模型",
+    "kind": "cited",
+    "sentence": "BigTable：SSTable 与内存表 据 2006 年 BigTable 论文披露：写入先提交到 内存表 （memtable），内存表写满后转为不可变的 SSTable（Sorted String Table），按键有序排列 落盘；"
+   },
+   {
+    "ch": "2006：LSM 树与 BigTable 存储模型",
+    "kind": "verified",
+    "sentence": "LSM 合并模型的成型 LSM 树（Log-Structured Merge Tree）的概念在 1990 年代 后期的存储研究中提出，BigTable 模型是其大规模落地 代表。"
+   },
+   {
+    "ch": "2006：LSM 树与 BigTable 存储模型",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、2006 年论文。"
+   },
+   {
+    "ch": "2006：LSM 树与 BigTable 存储模型",
+    "kind": "cited",
+    "sentence": "BigTable 论文 （Chang 等）发表于 2006 年 OSDI 会议，披露其数据 模型与 SSTable/memtable 组织；"
+   }
+  ]
+ }
+}

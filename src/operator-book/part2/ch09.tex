@@ -1,0 +1,124 @@
+% @part2 @ch09  《算子》第 9 章（部二）
+\chapter{算子理想：迹类与 Hilbert–Schmidt}
+\markboth{第 9 章\quad 算子理想：迹类与 Hilbert–Schmidt}{第 9 章\quad 算子理想：迹类与 Hilbert–Schmidt}
+
+紧算子内部还可以按奇值衰减再分层。奇值平方可和的是 Hilbert–Schmidt 算子，奇值可和的是迹类算子，两者与紧算子构成一层层收缩的理想链。这一章用奇值序列定义两套规模度量，再看迹的概念与理想包含关系；它们是算子规模估计与逼近理论的标准语言。
+
+\section{奇值序列与规模度量}
+
+紧算子 $T$ 的奇值 $s_1(T)\ge s_2(T)\ge\cdots$ 来自 $T^*T$ 非零特征值的平方根，部一相应章节已给出 Schmidt 分解。奇值序列是算子的规模指标：$s_1=\|T\|$，后续奇值依次刻画算子在各方向上的压缩强度。
+
+\textbf{Hilbert–Schmidt 算子}（Hilbert–Schmidt operator）定义为奇值平方可和：
+\[
+\|T\|_{\mathrm{HS}}^2=\sum_{n=1}^\infty s_n(T)^2<\infty.
+\]
+在正交基下这等价于 $\sum_n\|Te_n\|^2<\infty$，且与基的选取无关。Hilbert–Schmidt 范数由内积 $\langle S,T\rangle_{\mathrm{HS}}=\operatorname{tr}(T^*S)$ 导出。
+
+\textbf{迹类算子}（trace-class operator）定义为奇值可和：
+\[
+\|T\|_1=\sum_{n=1}^\infty s_n(T)<\infty.
+\]
+奇值衰减越快，算子在高维方向上越小；两套可和条件分别比出平方可和与可和两个层级。
+
+\section{迹与迹类}
+
+\textbf{迹}（trace）是有限维矩阵迹在算子上的推广：对迹类算子 $T$，定义
+\[
+\operatorname{tr}(T)=\sum_{n=1}^\infty \langle Te_n,e_n\rangle,
+\]
+级数绝对收敛，且与正交基选取无关。迹是线性泛函，满足 $\operatorname{tr}(ST)=\operatorname{tr}(TS)$，对迹类与有界算子的乘积成立。
+
+迹类算子可写成两个 Hilbert–Schmidt 算子之积；反过来 Hilbert–Schmidt 之积是迹类。这条乘积关系把两套层级连通：HS 内部更细，迹类是其乘积的落点。正迹类算子有平方根，且 $\operatorname{tr}(|T|)=\|T\|_1$，与部一相应章节正算子平方根衔接。
+
+迹不只是规模指标：它在行列式、Fredholm 理论与算子代数对偶中反复出现。迹类对偶于全体有界算子的理想对偶位置，这一对应是 Schatten 理想理论的核心结论。
+
+\section{理想链：紧 $\supset$ Hilbert–Schmidt $\supset$ 迹类}
+
+三类算子构成收缩的理想链：
+\[
+\mathcal{L}_1\subset\mathcal{L}_2\subset\mathcal{K}\subset\mathcal{B}(H),
+\]
+即迹类包含于 Hilbert–Schmidt，Hilbert–Schmidt 包含于紧算子，紧算子包含于全体有界算子。包含关系由奇值可和条件推出：可和蕴含平方可和，平方可和蕴含奇值趋于零。
+
+每层都是双侧理想：与有界算子夹乘不改变层级。有限秩算子在最内层，是三层的公共稠密子集；按范数或相应范数逼近紧算子，先到有限秩，再按衰减速度分入 HS 或迹类。
+
+链外还有对照：一般有界算子的 $T^*T$ 可以有连续谱，奇值不构成数列，进不了这套可和层级。分层只对紧算子展开，不紧算子的规模要另用谱测度语言描述。
+
+\begin{keypoint}
+\kp{奇值衰减把紧算子分成 HS 与迹类两层}
+\textbf{HS 算子奇值平方可和}，范数由基下向量模长平方和刻画。
+\textbf{迹类算子奇值可和}，迹为对角元级数且与基无关。
+\textbf{迹类是两个 HS 之积}，乘积关系连通两套层级。
+\textbf{理想链 $\mathcal{L}_1\subset\mathcal{L}_2\subset\mathcal{K}\subset\mathcal{B}$}，每层都是双侧理想。
+\textbf{有限秩是三层公共稠密子集}，逼近紧算子按衰减速度分层。
+\end{keypoint}
+
+\section{算例：对角算子的层级判定}
+
+设 $D_a$ 是 $\ell^2$ 上对角算子，对角元 $a_n$。奇值 $s_n=|a_n|$，于是
+\[
+D_a\in\mathcal{L}_2\iff\sum_n|a_n|^2<\infty,\qquad
+D_a\in\mathcal{L}_1\iff\sum_n|a_n|<\infty.
+\]
+口径写明：空间 $\ell^2$，对角序列有界；迹为 $\operatorname{tr}(D_a)=\sum_n a_n$，绝对收敛时与基无关。取 $a_n=n^{-\alpha}$：$\alpha>1$ 进迹类，$1/2<\alpha\le 1$ 只进 HS，$\alpha\le 1/2$ 不进 HS 但仍紧（若 $a_n\to 0$）。
+
+对照秩一算子：奇值只有 $s_1$ 非零，既在迹类也在 HS，是最内层的简单对象。这个算例把抽象可和条件落到一列数字上，层级判定退化为序列求和问题。口径补充：对角序列有界是 $D_a$ 有界的前提；奇值排列与对角元绝对值的递减次序一致，迹类与 HS 判定不依赖对角元的正负号。
+
+\section{深入：理想分类的边界}
+
+Schatten 理想还可以按 $p$-可和展开为一族 $\mathcal{L}_p$，$1\le p<\infty$；本册只取 $p=1$ 与 $p=2$ 两端。$p$ 越大条件越宽，包含方向一致。更细的理想分类涉及非紧对象与奇异数一般理论，超出本册范围。
+
+迹的定义依赖算子可积。非迹类算子的对角元级数可能条件收敛甚至发散，不能套用迹公式；把迹形式推广到非迹类，是行列式与正规化问题的专门课题，本册不展开。
+
+Hilbert–Schmidt 内积与算子范数是两套度量。HS 范数一般强于算子范数，$\|T\|\le\|T\|_{\mathrm{HS}}$；在 HS 内按 HS 范数收敛的序列，按算子范数也收敛，反之不然。两套收敛不能混称。
+
+理想之间的包含与乘积关系有明确层次。迹类包含于 Hilbert–Schmidt，HS 包含于紧算子；奇值可和条件强于平方可和，平方可和强于逐项趋于零。乘积跨理想时衰减条件叠加：迹类与有界算子相乘仍为迹类，HS 与有界算子相乘仍为 HS，两个 HS 算子之积属于迹类。迹类对偶结论给出分层的代数位置：迹类的对偶可与有界算子代数配对，配对方式由迹公式 $\operatorname{tr}(ST)$ 给出。这套分层只对紧算子的奇值序列成立；一般有界算子没有可列奇值，理想判据不直接适用。比较两套范数时，先确认算子落入哪一层，再选择对应度量，避免把 HS 内积收敛与范数收敛当成同一件事。
+
+理想分层还给出对偶位置：迹类的连续线性对偶可由有界算子代数刻画，HS 自身配 HS 内积成为 Hilbert 空间；分层不仅是规模排序，也决定每层在配对、乘积与对偶中的代数角色。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、Schmidt 1907 年的正交化工作。}Erhard Schmidt 1907 年在《Mathematische Annalen》处理积分方程特征函数，正交展开与平方可积核估计是 Hilbert–Schmidt 范数的历史源头；该范数以 Hilbert 与 Schmidt 两人命名。
+
+\noindent\textbf{二、Schatten 1946 年的交叉空间工作。}Robert Schatten 1946 年在《Transactions of the American Mathematical Society》发表关于有界算子交叉空间与奇异数的论文，建立 Schatten 理想的系统框架；具体卷期待核。
+
+\noindent\textbf{三、迹类对偶的定型。}迹类算子对偶于 $\mathcal{B}(H)$ 的结论在 1940 年代由多方整理，Schatten 理想理论将其纳入统一框架；最早的迹公式讨论可追溯到积分方程的行列式研究。
+
+\section{格局判断}
+
+从现有材料看，算子理想分层是紧性研究的自然延伸：既然紧算子可被有限秩逼近，下一步必然问逼近质量多高、奇值多快衰减。HS 与迹类不是凭空定义的新算子类，而是奇值可和条件对应的两层。本书判断：这套分层的价值在于给紧算子一套可比的规模语言，使逼近误差、乘积关系与对偶位置都能量化；它与谱分类互补，一个看衰减，一个看谱形。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「迹类算子就是有限秩算子」。}有限秩在迹类内部，迹类还包括奇值可和的无限秩紧算子；有限秩只是迹类的稠密子集，不是全体。
+
+\noindent\textbf{二、「HS 范数就是算子范数」。}HS 范数由奇值平方和给出，一般大于算子范数；两套度量收敛强度不同，HS 收敛蕴含算子范数收敛，反之不成立。
+
+\noindent\textbf{三、「任何紧算子都有迹」。}只有迹类算子的迹级数绝对收敛；一般紧算子奇值不可和，迹不存在或需正规化。把迹公式套到非迹类上，是越界使用。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 写出 HS 范数与迹类范数的奇值表达式，并比较两套可和条件。提示：$\sum s_n^2<\infty$ 与 $\sum s_n<\infty$。
+  \item 在正交基下写出迹的级数，并说明其与基无关。提示：$\operatorname{tr}(T)=\sum\langle Te_n,e_n\rangle$。
+  \item 证明迹类包含于 HS：由奇值可和推平方可和。提示：$s_n\to0$ 后 $s_n^2\le s_n$。
+  \item 叙述理想链 $\mathcal{L}_1\subset\mathcal{L}_2\subset\mathcal{K}$，并说明每层为何是双侧理想。提示：夹乘保持奇值可和条件。
+  \item 对角序列 $a_n=n^{-\alpha}$ 分别在什么范围进 HS、进迹类？提示：$\alpha>1$ 迹类，$1/2<\alpha\le1$ HS。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{center}
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow
+\textbf{本部节} & \textbf{部一节} & \textbf{需要什么}\\
+\midrule
+9.1 奇值序列与规模度量 & 部一 8.3 奇值与 Schmidt 分解 & 奇值定义是分层的入口\\
+9.2 迹与迹类 & 部一 8.1 正算子 & 正迹类平方根衔接 $|T|=(T^*T)^{1/2}$\\
+9.3 理想链与有限秩稠密 & 部一 4.2 有限秩逼近 & 有限秩是三层公共稠密子集\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\needspace{15\baselineskip}

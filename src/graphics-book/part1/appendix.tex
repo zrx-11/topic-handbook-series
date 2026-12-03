@@ -1,0 +1,259 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+数字图像 & digital image & 按规则网格存放的数值阵列，每个位置保存颜色数值。\\
+像素 & pixel & 网格上的一个数值位置，本身不携带形状。\\
+分辨率 & resolution & 像素的行列数目，决定采样网格疏密。\\
+通道 & channel & 像素值中对应某一颜色分量或辅助分量的数值列。\\
+alpha 通道 & alpha channel & 记录覆盖比例或不透明度，用于叠加与合成。\\
+位深 & bit depth & 每通道取值的二进制位数，决定明暗可分辨级数。\\
+颜色空间 & color space & 把数值分量映射到可感知颜色的约定。\\
+渲染 & rendering & 由场景模型计算出数字图像的过程。\\
+光栅化 & rasterization & 把可见图元铺到像素网格上的管线环节。\\
+着色 & shading & 根据光源、表面朝向与材质计算可见位置颜色。\\
+帧缓冲 & framebuffer & 显存中存放当前帧像素阵列的存储区。\\
+光线追踪 & ray tracing & 以射线为单元、沿视线在场景中求交决定画面的路线。\\
+点 & point & 空间中的位置，只记坐标不记方向。\\
+向量 & vector & 有方向与长度的量，记录位移、速度或朝向。\\
+标量 & scalar & 只有大小的实数。\\
+点积 & dot product & 两向量对应分量相乘求和，结果为标量，用于判夹角。\\
+叉积 & cross product & 三维中与两向量都垂直的向量，长度等于张成平行四边形面积。\\
+齐次坐标 & homogeneous coordinates & 给位置补第四分量 $w$ 的四维表示，区分点与向量。\\
+多边形 & polygon & 由一组顶点依次连接围成的平面图形。\\
+三角形 & triangle & 三个顶点三条边，天然平面不自交的基本图元。\\
+三角化 & triangulation & 把任意多边形拆成一组三角形的过程。\\
+网格 & mesh & 表面拆成三角形或四边形后由顶点表与索引表组织的数据结构。\\
+顶点属性 & vertex attribute & 随顶点携带的法线、纹理坐标、颜色权重等数据。\\
+法线 & normal & 垂直于表面切平面的方向向量。\\
+隐式表示 & implicit representation & 用关于位置的函数等值面定义表面，不列出顶点。\\
+点云 & point cloud & 只存放离散采样点、没有面连接的几何表示。\\
+退化三角形 & degenerate triangle & 三顶点共线、面积为零的三角形。\\
+线性变换 & linear transformation & 保持向量加法与数乘的映射，写成矩阵左乘。\\
+旋转矩阵 & rotation matrix & 绕坐标轴转动向量、保持长度与夹角的线性变换。\\
+缩放 & scaling & 沿坐标轴放大或缩小各分量的线性变换。\\
+反射 & reflection & 把分量取反的线性变换，也指光在表面的镜像返回。\\
+仿射变换 & affine transformation & 线性变换加平移，保持连线与平行关系。\\
+模型变换 & model transform & 把物体从局部坐标变换到世界坐标。\\
+视图变换 & view transform & 把世界坐标变换到以视点为原点的相机坐标。\\
+视点 & eye point & 相机所在位置。\\
+视线方向 & view direction & 指向观察目标的方向。\\
+上方向 & up vector & 规定画面竖直方向的参考向量。\\
+投影 & projection & 把相机坐标中的三维关系映射到二维成像面。\\
+正交投影 & orthographic projection & 沿平行方向投影，大小不随距离改变。\\
+透视投影 & perspective projection & 沿汇聚到视点的直线投影，近大远小。\\
+观察体 & view volume & 由裁剪面与左右上下边界围成的可见空间范围。\\
+视锥体 & frustum & 透视投影对应的截断四棱锥观察体。\\
+裁剪 & clipping & 剔除观察体之外图元、不参与后续处理的步骤。\\
+投影矩阵 & projection matrix & 把观察体内坐标归一化到设备坐标的矩阵。\\
+归一化设备坐标 & normalized device coordinates & 投影后各分量落在约定区间内的坐标。\\
+视口变换 & viewport transform & 把归一化坐标映射到帧缓冲像素行列的变换。\\
+屏幕空间 & screen space & 投影后带像素行列坐标的二维空间。\\
+覆盖判定 & coverage test & 判断候选采样点是否落在三角形内部。\\
+重心坐标 & barycentric coordinates & 面内位置按顶点加权组合的权重，和为一。\\
+扫描线 & scanline & 按行逐条推进覆盖区间的光栅化组织方式。\\
+深度缓冲 & depth buffer & 与帧缓冲同尺寸、逐像素记录当前表面深度的数组。\\
+背面剔除 & back-face culling & 把朝向视点相反的面先行剔除的步骤。\\
+画家算法 & painter's algorithm & 按深度先画远处面、后画近处面的排序可见性方法。\\
+混叠 & aliasing & 细密结构采样后折叠成错误低频图案的现象。\\
+抗锯齿 & anti-aliasing & 在采样与覆盖环节缓解边缘阶梯与虚假图案的做法。\\
+多重采样抗锯齿 & MSAA & 每像素取多个采样点分别做覆盖与深度判定的做法。\\
+光源 & light source & 提供入射方向与强度的照明对象。\\
+方向光 & directional light & 平行照射、方向统一，模拟远距离日光。\\
+点光源 & point light & 从一点向四周衰减发射的光源。\\
+漫反射 & diffuse reflection & 粗糙表面把入射光向各方向近似均匀散射的行为。\\
+表面法线 & surface normal & 垂直于表面切平面的单位向量，由邻边叉积得到。\\
+着色频率 & shading frequency & 光照计算在顶点还是片元上执行的层次选择。\\
+材质参数 & material parameters & 控制表面反射、粗糙度与颜色的可调属性。\\
+纹理 & texture & 可按坐标取样的二维数据表，存颜色或材质数据。\\
+纹理映射 & texture mapping & 把表面位置对应到纹理坐标的过程。\\
+纹素 & texel & 纹理表中的一个元素。\\
+放大 & magnification & 表面拉近时一个纹素被多个像素看到的取样情形。\\
+缩小 & minification & 表面拉远时多个纹素挤进一个像素的取样情形。\\
+双线性过滤 & bilinear filtering & 在相邻纹素之间按坐标双线性插值取样。\\
+最近邻 & nearest neighbor & 直接取距离取样点最近纹素的过滤方式。\\
+各向异性过滤 & anisotropic filtering & 处理像素沿视线拉伸成细长区域的过滤方式。\\
+多级渐远纹理 & mipmap & 按分辨率逐级预存的金字塔式纹理表。\\
+凹凸贴图 & bump mapping & 用高度扰动表在着色时临时改变受光方向。\\
+法线贴图 & normal mapping & 直接把扰动法线分量存入纹理供取样替换。\\
+位移贴图 & displacement mapping & 按高度真正推动顶点、改变几何形状的贴图。\\
+细节层次 & level of detail，LOD & 按视距切换不同密度网格的机制。\\
+射线 & ray & 写作 $\mathbf r(t)=\mathbf o+t\mathbf d$ 的视线参数式。\\
+相机射线 & camera ray & 从视点出发按像素视线方向构造的射线。\\
+射线求交 & ray–shape intersection & 计算射线与图元是否相交并给出交点参数。\\
+包围盒 & bounding box & 围住一组图元的长方体，用于先粗筛。\\
+加速结构 & acceleration structure & 为压缩无效求交而按空间或图元分组的结构。\\
+层次包围体 & bounding volume hierarchy，BVH & 自外向内分层包围图元的树状加速结构。\\
+反射射线 & reflection ray & 沿反射方向在交点发出的次级射线。\\
+折射射线 & refraction ray & 按透明介质折射方向透入物体的次级射线。\\
+阴影射线 & shadow ray & 指向光源、检查中间是否被遮挡的次级射线。\\
+递归 & recursion & 交点处继续生成次级射线并重复着色的组织结构。\\
+递归深度 & recursion depth & 递归分叉允许的最大层数，超深停止。\\
+辐射度 & radiance & 沿某方向传播的光功率按面积与立体角度量的量。\\
+辐照度 & irradiance & 表面单位面积接收到的总光功率。\\
+立体角 & solid angle & 方向空间的度量单位，半球对应单位半球立体角。\\
+双向反射分布函数 & BRDF & 描述入射方向到出射方向反射比例的函数。\\
+渲染方程 & rendering equation & 出射辐射度等于自发光加方向反射积分的方程。\\
+蒙特卡洛积分 & Monte Carlo integration & 抽样本方向取平均来近似连续积分的方法。\\
+路径追踪 & path tracing & 沿一条样本路径连续追踪多次反弹的抽样路线。\\
+噪声 & noise & 样本不足造成的画面随机起伏，量级随样本数下降。\\
+直接光照 & direct lighting & 光源直射表面计入的光照贡献。\\
+间接光照 & indirect lighting & 经其他表面反弹后到达表面的光照贡献。\\
+全局光照 & global illumination，GI & 包含直接与间接反弹的整体光照口径。\\
+能量守恒 & energy conservation & 表面反射出去的能量不超过接收能量的约束。\\
+图元 & primitive & 场景中可被记录、变换与渲染的基本几何对象。\\
+约束 & constraint & 记录为几何条件、作图时保持生效的关系。\\
+隐面消除 & hidden-surface removal & 在给定观察方向下裁决画面保留哪个表面。\\
+区域细分 & area subdivision & 把画面区域递归细分直到内部判定简单的隐面路线。\\
+Gouraud 着色 & Gouraud shading & 在顶点上插值颜色的着色频率方法。\\
+Phong 着色 & Phong shading & 在片元上插值法线再计算光照的着色方法。\\
+半程向量 & halfway vector & 入射方向与观察方向的归一化和向量，用于镜面项。\\
+辐射度方法 & radiosity & 按面片之间分配漫反射光能的全局光照方法。\\
+形状因子 & form factor & 两面片间一个发出的光落到另一个上的比例。\\
+面片 & patch & 辐射度方法中亮度与反射性质近似均匀的表面单元。\\
+光子图 & photon map & 记录光源侧光子落点、方向与能量的空间查找结构。\\
+双向路径追踪 & bidirectional path tracing & 光源侧与视点侧各抽路径、中间表面对接的方法。\\
+顶点着色器 & vertex shader & 逐顶点执行、输出变换位置与待插值属性的着色程序。\\
+片元着色器 & pixel shader & 逐片元执行、输出片元颜色的着色程序。\\
+内核 & kernel & 通用计算中一次启动、在大量线程上并行执行的程序主体。\\
+通用 GPU 计算 & GPGPU & 把图形硬件当作通用并行处理器执行非图形任务。\\
+线程 & thread & GPU 上执行内核程序的最小单位。\\
+阴影贴图 & shadow map & 从光源视角预渲染深度图、相机侧比较远近的阴影方法。\\
+单指令多线程 & SIMT & 同一指令流在多组数据上并行推进的 GPU 执行模型。\\
+环境贴图 & environment map & 按表面方向取样的预存环境反射图案表。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+点积 & $\mathbf u\cdot\mathbf v=u_xv_x+u_yv_y+u_zv_z$\\
+叉积 & $\mathbf n=(\mathbf b-\mathbf a)\times(\mathbf c-\mathbf a)$，长度为平行四边形面积\\
+齐次坐标 & 点 $(x,y,z,1)$，向量 $(x,y,z,0)$\\
+透视成像比例 & 同一物体在距离 $d_1,d_2$ 处成像尺寸比为 $d_2:d_1$\\
+Lambert 漫反射 & $L_d=\rho_d\,I\,\max(0,\mathbf n\cdot\mathbf l)$\\
+半程向量 & $\mathbf h=(\mathbf l+\mathbf v)/\|\mathbf l+\mathbf v\|$\\
+射线方程 & $\mathbf r(t)=\mathbf o+t\mathbf d,\ t\ge0$\\
+渲染方程 & $L_o=L_e+\int_\Omega f_r L_i(\mathbf n\cdot\boldsymbol\omega_i)\,d\omega_i$\\
+蒙特卡洛噪声 & 随机起伏量级 $\propto 1/\sqrt{N}$，$N$ 为样本数\\
+重心坐标 & $\mathbf p=\lambda_1\mathbf a+\lambda_2\mathbf b+\lambda_3\mathbf c,\ \sum_i\lambda_i=1$\\
+深度比较 & 新表面深度更近则写入颜色与深度，更远则丢弃\\
+帧缓冲字节 & 字节数 $=$ 像素数 $\times$ 每像素字节数\\
+mipmap 冗余 & 全层级合计约为基础层的 $4/3$ 倍\\
+辐照度 & $E=\int_\Omega L_i(\mathbf n\cdot\boldsymbol\omega_i)\,d\omega_i$\\
+形状因子 & $F_{ij}$：面片 $i$ 发出落到面片 $j$ 的光比例\\
+辐射度方程 & $B_i=E_i+\rho_i\sum_j B_j F_{ij}$\\
+位深级数 & 每通道 $b$ 位对应 $2^b$ 个取值级别\\
+观察体裁剪 & 观察体之外图元不进入覆盖与着色处理\\
+递归射线数 & 每加深一层按交点分叉倍数近似增长\\
+能量守恒 & 反射总能量不超过表面接收的入射能量\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{图形学大事年表（1963–2018）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1963 & Sutherland 完成 Sketchpad 交互绘图系统 & 图形成为可记录、可变换的程序对象\\
+1968 & Appel 提出按视线求交的早期画法 & 视线求交路线的记录起点\\
+1969 & Warnock 提出区域细分隐面算法 & 局部区域递归细分解决可见性\\
+1971 & Gouraud 发表连续曲面着色方法 & 顶点插值着色频率的早期工作\\
+1972 & Newell、Newell 与 Sancha 提出深度排序隐面解法 & 画家算法与交叉面分割的早期记录\\
+1974 & Catmull 在曲面细分研究中使用逐像素深度记录 & 深度缓冲思路的早期形态\\
+1975 & Phong 发表经验光照模型 & 镜面高光与法线插值着色定型\\
+1976 & Blinn 与 Newell 发表纹理与反射映射方法 & 二维数据表贴上三维表面\\
+1977 & Blinn 发表光反射模型 & 微表面反射方向的早期系统化描述\\
+1978 & Blinn 发表褶皱表面模拟（凹凸贴图） & 高度扰动在着色环节改变受光方向\\
+1978 & Williams 提出曲线阴影投射（阴影贴图） & 光栅化侧阴影判定的早期做法\\
+1980 & Whitted 发表改进光照模型 & 递归光线追踪组织成形\\
+1982 & Cook 与 Torrance 发表计算机图形反射模型 & BRDF 思路的早期系统工作\\
+1983 & Williams 发表金字塔参数化纹理（mipmap） & 分级纹理表解决缩小走样\\
+1984 & Goral、Torrance、Greenberg 与 Battaile 建模漫反射表面交互 & 辐射度方法进入图形学\\
+1984 & Cook、Porter 与 Carpenter 发表分布式光线追踪 & 方向分布抽样处理景深与模糊反射\\
+1985 & Cohen 与 Greenberg 等提出半立方体因子估算 & 形状因子离散化的早期工程做法\\
+1986 & Kajiya 发表渲染方程 & 出射光成为统一方向积分问题\\
+1993 & Lafortune 与 Willems 讨论双向路径追踪 & 光源侧与视点侧路径对接\\
+1996 & Jensen 发表光子映射方法 & 光源侧光路样本独立成库\\
+2001 & DirectX 8 接口与 GeForce 3 硬件支持可编程着色器 & 图形阶段内部开放可编程入口\\
+2003 & Brook 一类早期 GPGPU 探索出现 & 借图形阶段跑通用数据并行任务\\
+2007 & NVIDIA 发布 CUDA 软件开发包 & GPU 成为独立于图形管线的并行计算资源\\
+2018 & DXR 接口与 Turing 架构 RTX 支持实时光线追踪 & 光栅化与光路计算在混合管线合流\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「像素越密，画面就越正确」。分辨率只改采样网格疏密，光照错误、几何缺面与遮挡失误不会靠加像素消除。
+  \item 「像素三元组就是表面固有颜色」。数值是颜色约定、光照计算与显示编码共同作用的结果，混入了照明与反照率。
+  \item 「点和向量是同一类东西，都是三个数」。点是位置、向量是位移，齐次坐标用第四分量把两者区分开。
+  \item 「三角形越多模型必然越好」。网格密度只提高表面包络精细度，法线、纹理与材质错误加三角形解决不了。
+  \item 「三角网格能无损表示任意几何」。网格是对表面的离散采样，光滑曲面与薄壁结构在有限三角形下都有近似误差。
+  \item 「先平移后旋转与先旋转后平移结果相同」。仿射复合按作用先后从右往左相乘，顺序不同结果不同。
+  \item 「正交与透视只是投影矩阵不同，成像性质一样」。正交平行不汇聚，透视近大远小，观察体形状与深度口径不同。
+  \item 「覆盖判定决定像素最终颜色」。覆盖只给候选资格，最终颜色还要经过深度比较与光照计算。
+  \item 「深度缓冲依赖多边形整体排序」。它逐像素比较当前保留深度，不依赖面间先后顺序。
+  \item 「混叠可以在画面生成后滤波消除」。采样不足造成的折叠图案进入阵列后无法完整复原，缓解要在采样环节完成。
+  \item 「Phong 模型是物理精确的反射定律」。它是经验反射近似，系数可调，不保证能量守恒与方向分布准确。
+  \item 「贴了纹理表面就有真实凹凸」。颜色与扰动贴图不改轮廓和遮挡，侧面起伏与自阴影仍归真实几何。
+  \item 「mipmap 是为了节省纹理存储」。分级表本身是预存冗余，它节省的是取样时临时求平均的计算量。
+  \item 「光线追踪每条视线只发一条射线」。交点按表面行为生成反射、折射与阴影射线，递归深度内逐层分叉。
+  \item 「阴影射线也要找最近交点」。阴影射线只做中间遮挡检查，命中遮挡即可提前终止。
+  \item 「辐射度算出的是表面固有颜色」。面片亮度是自发光加反弹贡献的平衡结果，随反照率与几何关系变化。
+  \item 「渲染方程就是路径追踪算法」。方程是积分关系，路径追踪只是求解它的抽样方式之一。
+  \item 「样本越多，模型偏差就越小」。样本数主要压随机噪声，有偏模型与错误可见性造成的系统偏差不随样本消失。
+  \item 「固定功能管线可以任意自定义着色公式」。阶段内部由硬件实现，应用只能调参数与开关，自定义计算要等可编程管线。
+  \item 「GPU 并行让光线追踪不再受求交成本约束」。并行提高单位时间求交量，射线总数与反弹层数仍是成本主体。
+\end{enumerate}

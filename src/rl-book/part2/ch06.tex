@@ -1,0 +1,114 @@
+% @part2 @ch6  《强化学习》第 6 章（部二）
+\chapter{2002：自然梯度与 Actor-Critic}
+\markboth{第 6 章\quad 自然梯度与 Actor-Critic}{第 6 章\quad 自然梯度与 Actor-Critic}
+
+REINFORCE 用 MC 回报估梯度，方差高、更新滞后。Actor-Critic 结构把策略与值估计分成两个部件：Actor 负责选动作与更新策略，Critic 负责估计值、给 Actor 提供低方差权重。这一章讲这套分工，自然梯度在策略参数空间里的度量改造，以及基线对方差的作用；部一第 6.2 节的 SARSA 是单部件同轨更新，这里看策略与 Critic 耦合之后的形态。
+
+\section{Actor 与 Critic 的分工}
+
+\textbf{Actor-Critic} 结构由两个参数部件组成：\textbf{Actor} 是策略 $\pi(a\mid s,\theta)$，负责输出动作并更新策略参数；\textbf{Critic} 是值函数估计 $q_w(s,a)$ 或 $v_w(s)$，负责估计当前策略的值，给 Actor 的梯度权重提供低方差信号。
+
+更新循环分两路：Critic 用 TD 误差估计值函数，Actor 按 Critic 给出的优势或值估计更新策略参数。与 REINFORCE 相比，Actor 不再等完整 MC 回报，权重由 Critic 的当前估计提供，更新可以逐步进行；与纯值方法相比，策略仍是显式参数对象，可表示随机策略与连续动作。
+
+两个部件互相牵动：Critic 估偏，Actor 拿到的权重就偏；Actor 改变策略，Critic 要估计的分布随之改变。这是部一第 8.3 节三角耦合在策略—Critic 结构里的形态，稳定化要同时约束两路更新。
+
+\section{自然梯度与 Fisher 信息度量}
+
+普通梯度在参数的欧氏空间里取最速上升方向；参数坐标本身没有自然的距离含义，不同参数方向的尺度不可比。\textbf{自然梯度}（natural gradient）按策略分布的 Fisher 信息度量取最速方向：在策略分布变化同等大小的约束下，找目标上升最快的参数方向。
+
+策略分布的 Fisher 信息矩阵刻画参数小变动引起的策略分布变化；自然梯度方向为 Fisher 逆矩阵乘普通梯度。Kakade 2002 年在 NIPS 发表《A Natural Policy Gradient》，把自然梯度用于策略优化，指出在适当条件下自然策略梯度与优势加权的策略更新方向一致。
+
+自然梯度的好处是方向不被参数坐标尺度扭曲：不同参数化下等价的策略变动，梯度方向保持一致。代价是 Fisher 矩阵及其逆在高维参数下计算量大，实际多用对角近似或共轭梯度估计；深度策略方法里的信赖域约束，思路上与自然梯度的「限制分布变化幅度」一脉相承，本部第 10 章展开。
+
+\section{基线与方差缩减}
+
+策略梯度权重减去一个基线不改变梯度期望：若 $b(s)$ 只依赖状态，
+\[
+\mathbb E_{a\sim\pi_\theta}[\nabla_\theta\log\pi_\theta(a\mid s,\theta)b(s)]=0,
+\]
+因此从权重中减去 $b(s)$，期望梯度不变，方差可以下降。\textbf{基线}（baseline）通常取状态值估计 $v_w(s)$，权重写成优势
+\[
+A(s,a)=q_w(s,a)-v_w(s).
+\]
+
+优势回答「这个动作比平均水平好多少」：优于基线的动作增强，差于基线的动作减弱。用动作值本身作权重时，状态整体好坏会混进每步更新；减去状态值后，状态偏置被扣除，梯度只保留动作间的相对差别。
+
+基线估计本身来自 Critic，估不准时优势权重也偏；基线选择影响方差而不影响期望梯度，是方差与偏差之间的工程权衡。Actor-Critic 里 Critic 同时承担值估计与基线两个角色，其精度直接决定策略更新信号的质量。
+
+\begin{keypoint}
+\kp{Actor-Critic 用 Critic 给 Actor 提供低方差梯度权重}
+\textbf{Actor 是策略部件}：输出动作并更新策略参数。
+\textbf{Critic 是值估计部件}：估当前策略的值，提供梯度权重。
+\textbf{两路更新互相牵动}：Critic 偏差传给 Actor，策略改变又移动 Critic 分布。
+\textbf{自然梯度按 Fisher 信息度量取方向}：方向不被参数坐标尺度扭曲。
+\textbf{自然策略梯度与优势加权方向一致}：高维下 Fisher 逆需近似估计。
+\textbf{基线扣状态偏置降方差}：优势 $q-v$ 保留动作间相对差别。
+\end{keypoint}
+
+\section{算例：优势加权的一步策略更新}
+
+取单状态 softmax 策略，口径同本部第 5 章算例：$\theta_1=\theta_2=0$，$\pi(a_1)=\pi(a_2)=0.5$。Critic 估计状态值 $v_w(s)=1$，动作值 $q_w(s,a_1)=3$，$q_w(s,a_2)=0.5$；优势 $A(s,a_1)=2$，$A(s,a_2)=-0.5$，步长 $\alpha=0.1$。
+
+轨迹选 $a_1$，对数梯度对 $\theta_1$ 为 $0.5$，对 $\theta_2$ 为 $-0.5$。更新
+\[
+\theta_1\leftarrow0+0.1\times2\times0.5=0.1,\quad
+\theta_2\leftarrow0+0.1\times2\times(-0.5)=-0.1.
+\]
+对照不带基线的 REINFORCE 口径：若该轨迹回报 $G=3$，权重为 $3$，更新幅度更大；状态整体偏高的部分被基线 $v=1$ 扣除后，权重为优势 $2$。口径写明：单状态、softmax、Critic 值为给定估计；多步轨迹中优势按各步 Critic 估计计算，TD 误差可作为优势的单步样本。
+
+这个算例显示基线的作用：动作值 $3$ 里含状态值 $1$ 的公共偏置，扣掉后策略更新只回应 $a_1$ 相对 $a_2$ 的优势。Critic 若把 $v$ 估成 $3$，优势被压成 $0$，策略信号随之消失，可见基线精度直接影响更新。
+
+\section{深入：自然梯度的计算代价与近似}
+
+Fisher 信息矩阵规模与参数个数平方成正比，深度策略网络参数达百万级时，求逆不可行。实际自然梯度实现用共轭梯度解线性系统，或对 Fisher 做对角、块对角近似；近似程度影响方向准确性，也影响计算成本。自然梯度的理论性质在精确度量下成立，近似实现要另看实际表现。
+
+Actor-Critic 的收敛与稳定性比纯策略搜索复杂：Critic 用自举估计，逼近 Critic 时三角风险进入结构。部一第 8.3 节的三成分在 Actor-Critic 里对应为 Critic 逼近、Critic 自举、Actor 与 Critic 分布耦合；稳定化手段包括约束 Critic 更新、限制策略每步变化幅度等，谱系后部的 A3C 与 PPO 分别在并行采样与步长约束上处理这些问题。
+
+还有一处边界：自然梯度是参数空间的度量改造，不改变目标非凸的事实。它改善方向在参数坐标下的合理性，不保证全局最优；把自然梯度读成凸化手段属于误解。本册引用自然梯度结论限于策略梯度方向的度量口径，不展开 Fisher 估计的数值细节。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、2002 年 Kakade 自然策略梯度。}Kakade, S.《A Natural Policy Gradient》发表于 NIPS 2002 会议论文集；论文把自然梯度引入策略优化，论证自然策略梯度与优势加权更新方向的关系，是这一路线的一手文献。
+
+\noindent\textbf{二、Actor-Critic 早期形态。}Barto、Sutton、Anderson 1983 年在《Neuronlike Adaptive Elements That Can Solve Difficult Learning Control Problems》（IEEE SMC 汇刊）中给出 Critic 评价单元与 Actor 决策单元分工的早期结构；具体期刊卷期页码待核。
+
+\noindent\textbf{三、自然梯度的统计学来源。}Amari 1998 年在 Neural Computation 发表自然梯度在神经网络学习中的工作，用 Fisher 信息度量改造梯度方向；策略侧的自然梯度是这一统计学思路在 MDP 上的移植。原始论文卷期待核。
+
+\section{格局判断}
+
+从现有材料看，2002 年自然梯度进入策略优化，背景是 Actor-Critic 结构已经把 Critic 当作梯度权重来源，普通梯度在策略参数坐标下方向扭曲的问题随之暴露。本书判断，Kakade 选择 Fisher 度量，是为了让「策略分布变化同等幅度」成为更新约束，而不是在参数欧氏长度上约束；这一思路后来演化为信赖域方法对策略 KL 散度的显式约束。自然梯度在高维下求逆困难，实际工程更常采用近似与硬约束，理论方向与工程实现之间始终留有差距。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「Actor-Critic 里 Critic 就是用来选动作的」。}Critic 估价值与优势，动作由 Actor 按策略输出；Critic 不直接决策。把 Critic 当动作选择器，混淆了两个部件的分工。
+
+\noindent\textbf{二、「自然梯度消除了目标非凸性」。}自然梯度改造的是梯度方向的度量，目标曲面的非凸结构不变；它改善方向合理性，不把问题变成凸优化。
+
+\noindent\textbf{三、「基线越低越好，减得越多方差越小」。}基线只扣与动作无关的状态偏置，减去与动作相关的项会引入偏差；基线取状态值估计是无偏前提下的方差缩减，不是任意压低权重。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 说出 Actor 与 Critic 各是什么参数部件，各承担什么更新。提示：Actor 更新策略，Critic 估计值。
+  \item 自然梯度相对普通梯度改造了什么度量？提示：按 Fisher 信息矩阵取最速方向。
+  \item 写出优势权重 $A(s,a)$，说明它扣除了哪一部分偏置。提示：$A=q-v$，扣除状态值公共偏置。
+  \item 为什么减去状态基线不改变梯度期望？提示：基线与动作对数梯度的乘积期望为零。
+  \item 高维参数下 Fisher 逆为什么不可行？实际怎样近似？提示：矩阵规模随参数平方增长，用共轭梯度或对角近似。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{center}
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow
+\textbf{本部节} & \textbf{部一节} & \textbf{需要什么}\\
+\midrule
+6.1 Actor-Critic 分工 & 部一 6.2 SARSA：同轨时序差分控制 & Critic 的 TD 估计与单部件同轨更新对照\\
+6.2 自然梯度 & 部一 8.2 逼近目标与样本更新 & 参数逼近与梯度更新是自然梯度的载体\\
+6.3 基线与方差 & 部一 5.2 首次访问与每次访问 & 样本方差口径是基线缩减的问题背景\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\needspace{15\baselineskip}

@@ -7,8 +7,7 @@
   "chapters": 31,
   "parts": 2,
   "deps": [
-    "algebra-book",
-    "crypto-book"
+    "algebra-book"
   ],
   "metrics": {
     "pages": 101,

@@ -1,0 +1,351 @@
+{
+ "name": "测度",
+ "M1": {
+  "n_terms": 0,
+  "bare": 0,
+  "rate": null,
+  "detail": []
+ },
+ "M2": {
+  "chapters": 21,
+  "missing_total": 24,
+  "rows": [
+   {
+    "chapter": "长度与面积：Jordan 口径下的大小",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "-代数与可测集：为什么需要可数并",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "测度与积分：Lebesgue 口径的构造",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "收敛定理：极限何时穿过积分号",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "可测函数与几乎处处：零测集上的等价",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "乘积测度与 Fubini：换序的代价",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "符号测度与分解：Hahn 与 Jordan",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "Radon--Nikodym 与密度：条件期望的前身",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "病态例子：不可测集与两个悖论",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "公元前 250：阿基米德穷竭法与逼近求面积",
+    "file": "ch01.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "17 世纪：微积分与没有地基的无穷小",
+    "file": "ch02.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1854：Riemann 积分与可积性判据",
+    "file": "ch03.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1870--1880 年代：Cantor 集合论、Peano 面积与病态函数",
+    "file": "ch04.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1898：Borel 与测度公理化尝试",
+    "file": "ch05.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1902：Lebesgue 积分与分割值域的转向",
+    "file": "ch06.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1904--1910： -代数、可测性与描述集合论",
+    "file": "ch07.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1913--1930：Radon--Nikodym、抽象测度与 Haar 测度",
+    "file": "ch08.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1933：Kolmogorov——概率作为测度",
+    "file": "ch09.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1950--1960 年代：测度代数与遍历理论",
+    "file": "ch10.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1970--1980 年代：Hausdorff 测度、分形与维数",
+    "file": "ch11.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   },
+   {
+    "chapter": "1990--2026：测度集中、最优传输与学习中的测度",
+    "file": "ch12.tex",
+    "missing": [
+     "常见误解",
+     "练习"
+    ]
+   }
+  ],
+  "dangling": 36,
+  "dangling_detail": [
+   {
+    "ch": "长度与面积：Jordan 口径下的大小",
+    "sentence": " 它只保证有限可加，不保证可列可加"
+   },
+   {
+    "ch": "-代数与可测集：为什么需要可数并",
+    "sentence": " 一句话可测空间是“全集 + 一族对补与可数并封闭的子集”； -代数 先圈定可讨论的集合，测度后填大小"
+   },
+   {
+    "ch": "-代数与可测集：为什么需要可数并",
+    "sentence": " 封闭性是结构条件，不是大小赋值"
+   },
+   {
+    "ch": "测度与积分：Lebesgue 口径的构造",
+    "sentence": " 一句话测度是满足可列可加的集合赋值；积分从简单函数的加权和出发， 对非负函数取上确界逼近，带符号函数分正负部相减"
+   },
+   {
+    "ch": "测度与积分：Lebesgue 口径的构造",
+    "sentence": " 可积要求正负部 积分都有限"
+   },
+   {
+    "ch": "收敛定理：极限何时穿过积分号",
+    "sentence": " 一句话MCT 靠单调非负，Fatou 给下半界，DCT 靠可积控制函数； 三者前提不同，不能互相替代"
+   },
+   {
+    "ch": "收敛定理：极限何时穿过积分号",
+    "sentence": " 无单调、无控制时，积分交换可能失败"
+   },
+   {
+    "ch": "可测函数与几乎处处：零测集上的等价",
+    "sentence": " 一句话可测函数把 Borel 集拉回可测集；零测集上的改动不进积分， a.e. 相等的函数按等价类处理"
+   },
+   {
+    "ch": "可测函数与几乎处处：零测集上的等价",
+    "sentence": " 忽略零测子集以测度完备为前提"
+   },
+   {
+    "ch": "乘积测度与 Fubini：换序的代价",
+    "sentence": " 一句话乘积测度在矩形上按边长测度相乘；非负函数换序无条件（Tonelli）， 带符号函数换序要求 |f| 可积（Fubini）"
+   },
+   {
+    "ch": "乘积测度与 Fubini：换序的代价",
+    "sentence": " 绝对值不可积时换序可能出错"
+   },
+   {
+    "ch": "符号测度与分解：Hahn 与 Jordan",
+    "sentence": " 分解要求符号测度不同时取 "
+   },
+   {
+    "ch": "Radon--Nikodym 与密度：条件期望的前身",
+    "sentence": " 密度在子 -代数上的 平均就是条件期望的原型"
+   },
+   {
+    "ch": "病态例子：不可测集与两个悖论",
+    "sentence": " 一句话Vitali 集说明平移不变加可数可加给不出全子集测度；Cantor 集 说明零测可以不可数；Banach--Tarski 说明三维全子集上没有合理的不"
+   },
+   {
+    "ch": "公元前 250：阿基米德穷竭法与逼近求面积",
+    "sentence": " 一句话穷竭法用内外夹逼把曲边面积压在两个多边形面积之间，给出了 抛物线弓形的具体比值"
+   },
+   {
+    "ch": "公元前 250：阿基米德穷竭法与逼近求面积",
+    "sentence": " 它有逼近与夹逼，没有极限理论与普遍面积定义"
+   },
+   {
+    "ch": "17 世纪：微积分与没有地基的无穷小",
+    "sentence": " 一句话17 世纪把面积写成反导数，求积与求线成为逆操作；无穷小操作 有效却自相矛盾"
+   },
+   {
+    "ch": "17 世纪：微积分与没有地基的无穷小",
+    "sentence": " 缺极限与连续概念，是这一阶段的根本缺口"
+   },
+   {
+    "ch": "1854：Riemann 积分与可积性判据",
+    "sentence": " 一句话Riemann 积分按定义域分割取样本值求和；可积要求振幅加权和 随分割细化趋于零"
+   },
+   {
+    "ch": "1854：Riemann 积分与可积性判据",
+    "sentence": " 稠集上抖动的函数落在此口径之外，极限换序 缺乏保证"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 50,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 2,
+  "rate": 0.1,
+  "detail": [
+   {
+    "ch": "Radon--Nikodym 与密度：条件期望的前身",
+    "kind": "unsourced",
+    "sentence": "分布与贝叶斯口径归《概率》处理。"
+   },
+   {
+    "ch": "公元前 250：阿基米德穷竭法与逼近求面积",
+    "kind": "cited",
+    "sentence": "抛物线弓形结果载于《抛物线求积法》，圆与螺线结果分别见于 《圆的度量》《论螺线》，成书年代约公元前 225--210 年前后。"
+   },
+   {
+    "ch": "1854：Riemann 积分与可积性判据",
+    "kind": "verified",
+    "sentence": "Riemann 1854 年为讲师资格 提交就职讲演《论函数三角级数展开》，讲稿身后于 1867 年由 Dedekind 整理发表；"
+   },
+   {
+    "ch": "1870--1880 年代：Cantor 集合论、Peano 面积与病态函数",
+    "kind": "verified",
+    "sentence": "Cantor 集合论与点集结构 Cantor 在 1870 年代研究三角级数唯一性时考察实数点集的结构，1874 年 证明代数数可数、实数不可数，1883 年提出一般集合的基数概念。"
+   },
+   {
+    "ch": "1870--1880 年代：Cantor 集合论、Peano 面积与病态函数",
+    "kind": "verified",
+    "sentence": "Peano 1890 年给出 填满正方形的连续曲线（Hilbert 1891 年另给一版）。"
+   },
+   {
+    "ch": "1870--1880 年代：Cantor 集合论、Peano 面积与病态函数",
+    "kind": "verified",
+    "sentence": "Jordan 1893 年《分析教程》系统化同类定义，后世常称 Jordan 内容积/外容积，两人工作平行独立。"
+   },
+   {
+    "ch": "1898：Borel 与测度公理化尝试",
+    "kind": "verified",
+    "sentence": "可测函数与积分的分层构造，是 Lebesgue 1902 年论文完成的部分；"
+   },
+   {
+    "ch": "1898：Borel 与测度公理化尝试",
+    "kind": "verified",
+    "sentence": "Lebesgue 的贡献是在 1902 年博士论文《积分、长度与面积》中把测度推进到积分与收敛定理。"
+   },
+   {
+    "ch": "1898：Borel 与测度公理化尝试",
+    "kind": "verified",
+    "sentence": "测度相关章节在 1901--1909 年版本中逐步扩充。"
+   },
+   {
+    "ch": "1902：Lebesgue 积分与分割值域的转向",
+    "kind": "verified",
+    "sentence": "抽象积分在 1913 年后由 Radon 推广到一般测度空间。"
+   },
+   {
+    "ch": "1902：Lebesgue 积分与分割值域的转向",
+    "kind": "verified",
+    "sentence": "新积分在 1902--1910 年间主要在法国 分析圈传播，德国与英国教材采用较慢；"
+   },
+   {
+    "ch": "1904--1910： -代数、可测性与描述集合论",
+    "kind": "verified",
+    "sentence": "描述集合论：Borel 层与解析集 Lebesgue 1905 年文章区分 Borel 集的构造层次；"
+   },
+   {
+    "ch": "1904--1910： -代数、可测性与描述集合论",
+    "kind": "verified",
+    "sentence": "Suslin 1917 年指出解析集未必 Borel；"
+   },
+   {
+    "ch": "1913--1930：Radon--Nikodym、抽象测度与 Haar 测度",
+    "kind": "verified",
+    "sentence": "f\\,d , ( , F, )\\ 为任意测度空间. Nikodym 的 RN 定理 1930 年 Nikodym 证明： -有限口径下，若 ，则存在 密度 d /d 使 (A)= _A(d /d )\\,d 。"
+   },
+   {
+    "ch": "1913--1930：Radon--Nikodym、抽象测度与 Haar 测度",
+    "kind": "verified",
+    "sentence": "Haar 测度构造于 1933 年；"
+   },
+   {
+    "ch": "1933：Kolmogorov——概率作为测度",
+    "kind": "unsourced",
+    "sentence": "分布函数、密度与随机 变量取值规律属《概率》一书，本章不展开。"
+   },
+   {
+    "ch": "1933：Kolmogorov——概率作为测度",
+    "kind": "verified",
+    "sentence": "格局判断 1933 年的选择是把概率收进成熟的测度框架：可列可加、可测映射、RN 导数都已具备，概率由此获得严格地基。"
+   },
+   {
+    "ch": "1950--1960 年代：测度代数与遍历理论",
+    "kind": "verified",
+    "sentence": "1950--1960 年代这套理论被系统化为遍历理论的核心。"
+   },
+   {
+    "ch": "1950--1960 年代：测度代数与遍历理论",
+    "kind": "cited",
+    "sentence": "测度代数（measure algebra）的 公理化表述在 1940--1950 年代 Halmos《Measure Theory》（1950）、Maharam 等人工作中定型。"
+   },
+   {
+    "ch": "1970--1980 年代：Hausdorff 测度、分形与维数",
+    "kind": "verified",
+    "sentence": "1970--1980 年代：Hausdorff 测度、分形与维数 第 11 章 Hausdorff 测度与分形第 11 章 Hausdorff 测度与分形 整数维长度、面积、体积装不下自相似碎结构。"
+   }
+  ]
+ }
+}

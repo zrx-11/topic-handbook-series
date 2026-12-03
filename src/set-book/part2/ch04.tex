@@ -1,0 +1,100 @@
+% @part2 @ch04  《集合》第 4 章（部二）
+\chapter{序数算术与基数算术}
+\markboth{第 4 章\quad 序数算术与基数算术}{第 4 章\quad 序数算术与基数算术}
+
+序数数次序，基数数配对，两套对象对应两套算术。这一章把两类运算分别写出，对照交换律、消去律在各自体系内是否成立，再划清分界：同一个记号在两套语言里含义不同，混用会得出错等式。序数与基数的基本定义部一已给出，本章集中处理运算规则与反例对照。
+
+\section{序数运算}
+
+序数加法按首尾衔接的序型定义：$\alpha+\beta$ 是先排 $\alpha$ 一段、再接 $\beta$ 一段的良序序型。后继序数加法递归：$\alpha+0=\alpha$，$\alpha+(\beta+1)=(\alpha+\beta)+1$，极限步取前段之并。序数加法\textbf{不满足交换律}：$1+\omega=\omega$（自然数段后接自然数段仍是自然数序型），而 $\omega+1$ 是 $\omega$ 末尾再加一点，严格大于 $\omega$；故 $1+\omega\neq\omega+1$。
+
+序数乘法按重复排列定义：$\alpha\cdot\beta$ 是 $\beta$ 个 $\alpha$ 段首尾衔接。同样不可交换：$\omega\cdot 2=\omega+\omega$（两段自然数并排），$2\cdot\omega=\omega$（$\omega$ 个两点段衔接后仍是自然数序型），两者不等。序数减法、除法不像自然数那样普遍可逆；一个序数只有在特定次序下才有后继差。
+
+序数运算保持次序单调：加法、乘法在左侧单调，但右侧的消去律不成立。$\alpha+\beta=\alpha+\gamma$ 不能一般推出 $\beta=\gamma$；序数算术是次序结构的算术，不承担「多少」的守恒。比较两个序数仍按成员关系：较小序数是较大序数的一个前段。
+
+\section{基数运算}
+
+基数加法定义为不相交并的势：$\kappa+\lambda=|(A\times\{0\})\cup(B\times\{1\})|$；乘法为乘积势 $\kappa\cdot\lambda=|A\times B|$；幂 $\lambda^\kappa$ 为从 $\kappa$ 到 $\lambda$ 的函数全体的势。有限基数上这些公式与普通算术一致；无限基数上规则明显改变。
+
+可数基数 $\aleph_0$：$\aleph_0+\aleph_0=\aleph_0$，$\aleph_0\cdot\aleph_0=\aleph_0$（可数并可数、可数乘积仍可数）；$2^{\aleph_0}$ 是连续统基数，严格大于 $\aleph_0$。一般地，对无限基数 $\kappa$，$\kappa+\kappa=\kappa$，$\kappa\cdot\kappa=\kappa$（在 AC 下），但 $2^\kappa>\kappa$。基数加法乘法对无限基数不满足消去律：两边同加同乘一个无限基数，大小可以不变。
+
+基数算术的关键等式多与幂集有关：$|\mathcal{P}(A)|=2^{|A|}$；$\mathbb{R}$、$\mathcal{P}(\mathbb{N})$、二进序列全体同属 $2^{\aleph_0}$ 一层。连续统假设追问 $2^{\aleph_0}$ 是否等于 $\aleph_1$，这是基数幂运算的取值问题，不属于序数加法。
+
+\section{两套算术的分界}
+
+同一符号在两套体系中含义不同。$\omega+\omega$：作序数，它是两段自然数衔接的序型，记 $2\omega$（序数乘法写法 $\omega\cdot 2$）；作基数，$\aleph_0+\aleph_0=\aleph_0$，两段可数集拼起来仍可数。序型不同而等势，正是两套刻度并存的标准例子。
+
+分界判据有三条。第一，问次序用序数：衔接、前段、后继、极限；问配对用基数：双射、等势、势的大小。第二，运算的可逆性不同：序数不可交换、右侧不消去，基数对无限数加法乘法吸收但幂集严格升高。第三，存在性前提不同：基数乘法 $\kappa\cdot\kappa=\kappa$ 一类等式在 AC 下成立，序数构造不依赖选择公理。
+
+混淆代价要写清。把 $1+\omega=\omega$ 当成基数加法，会误判可数集拼接后大小不变的适用范围；把 $\omega\cdot 2$ 当作基数乘法，会把序型差别读成势的差别。两套算术可以在同一个对象上并行出现：一个良序集既有序型又有基数，描述时必须标明用哪套刻度。
+
+\begin{keypoint}
+\kp{序数算术管次序衔接，基数算术管配对多少，二者不可互换}
+\textbf{序数加法按首尾衔接定义}，$1+\omega=\omega$ 而 $\omega+1>\omega$，不可交换。
+\textbf{序数乘法按重复排列定义}，$\omega\cdot 2\neq 2\cdot\omega$，右侧不消去。
+\textbf{基数运算由并、乘积、函数集定义}，无限基数满足 $\kappa+\kappa=\kappa$、$\kappa\cdot\kappa=\kappa$。
+\textbf{幂集给出严格升高}：$2^\kappa>\kappa$，$2^{\aleph_0}$ 为连续统基数。
+\textbf{$\omega+\omega$ 序型为 $\omega\cdot 2$，基数仍为 $\aleph_0$}，序型不同而等势是标准对照。
+\textbf{分界按问题类型判}：次序用序数，配对用基数；前提与可逆性规则各不相同。
+\end{keypoint}
+
+\section{算例：六组等式的两套判定}
+
+口径固定在 $\omega$ 与可数基数 $\aleph_0$ 上。序数侧：$1+\omega=\omega$；$\omega+1>\omega$；$\omega\cdot 2=\omega+\omega>\omega$；$2\cdot\omega=\omega$。基数侧：$1+\aleph_0=\aleph_0$；$\aleph_0+1=\aleph_0$；$\aleph_0\cdot\aleph_0=\aleph_0$；$2\cdot\aleph_0=\aleph_0$。
+
+逐条对照：$1+\omega=\omega$ 在序数侧成立，对应基数侧 $1+\aleph_0=\aleph_0$；$\omega+1$ 在序数侧大于 $\omega$，基数侧 $\aleph_0+1=\aleph_0$ 大小不变。乘积一侧，序数 $\omega\cdot 2$ 与 $\omega$ 序型不同，基数 $\aleph_0\cdot 2$ 仍等于 $\aleph_0$。再核一层：序数 $(\omega+1)+1=\omega+2$，后继逐段推进；基数 $(\aleph_0+1)+1=\aleph_0$，加有限个 1 不改变基数。数字口径：全部对象为可数无限，未引入不可数基数；等式成立与否按各自运算定义核验，不跨套套用交换律。
+
+\section{深入：边界、退化与适用条件}
+
+序数运算的极限步是取前段之并，不能当成「最后加一次」。极限序数处没有紧接的前一项，递归定义必须允许在极限层收集前面各层；把序数加法当成普通逐项累加，会在越过 $\omega$ 后出错。基数运算在有限层与普通算术重合，判别一套等式时先看两侧基数是否有限，有限层两套规则基本一致。
+
+AC 的影响范围要注明：基数乘法吸收等式、基数三歧性都以选择公理为前提；无 AC 模型中存在不可比基数，部分乘积等式不能自动成立。序数一侧的良序构造本身不依赖 AC，但「任意集合可良序」是 AC 等价形式，两者前提不同。
+
+退化对照：空集基数为 0，零序数 $0$；$\kappa^0=1$（空函数唯一），$0^\kappa$ 按 $\kappa$ 是否为零分别取值。这些边界在两套算术里规则一致，但记忆时仍要回到定义，不能凭有限算术的直觉外推。
+
+\section{史料注：三处细节}
+
+\noindent\textbf{一、Cantor 1895–1897 年的基数论文。}Cantor《Beiträge zur Begründung der transfiniten Mengenlehre》分两部分刊于 \emph{Mathematische Annalen} 第 46 卷（1895）与第 49 卷（1897）；基数、序数与超限数运算的系统表述在此完成，$\aleph$ 记号也见于此文。
+
+\noindent\textbf{二、序数算术的现代整理。}von Neumann 1923 年《Zur Einführung der transfiniten Zahlen》（\emph{Acta Scientiarum Mathematicarum Szeged} 1）给出序数的集合构造，使超限递归与序数加法乘法有了严格基底；此前 Cantor 序数以序型为对象。
+
+\noindent\textbf{三、基数吸收等式的前提。}$\kappa\cdot\kappa=\kappa$ 对无限基数的证明依赖良序原理；Tarski 等人在 20 世纪中期整理基数算术时明确标注了选择公理前提。无 AC 情形下的基数等式归属，属集合论模型论课题，记不准的细节以教材现行表述为准。
+
+\section{格局判断}
+
+本书判断：两套算术并存不是历史遗留的混乱，而是对象不同的必然结果——次序结构与配对结构本来就服从不同的守恒规则。把两者统一成一套「超限算术」的尝试，要么牺牲序型分辨，要么牺牲基数比较；19 世纪末到 20 世纪初的整理选择了分轨。这一判断只说明分轨的理由，不预测未来是否会出现新的统一记号。
+
+\section{三个常见误解}
+
+\noindent\textbf{一、「加法总该满足交换律」。}交换律在有限算术与基数加法中可用，序数加法不满足：$1+\omega=\omega$ 而 $\omega+1\neq\omega$。交换律是否成立取决于运算定义在序结构还是并集上，不能从普通数直接外推。
+
+\noindent\textbf{二、「$\omega+\omega$ 就是两倍的 $\omega$，所以大小翻倍」。}作序数，$\omega\cdot 2$ 序型大于 $\omega$；作基数，两倍 $\aleph_0$ 仍为 $\aleph_0$。「翻倍」一词在两套体系里所指不同，不标明刻度就会误判。
+
+\noindent\textbf{三、「无限算术的规则和有限差不多，只是数更大」。}无限基数吸收同阶加法乘法，幂集才严格升高；序数越过极限后右侧不消去。规则差别是结构性的，不是量级大小问题，把有限算术加大括号套到无限上会接连出错。
+
+\section{五道小练习}
+
+\begin{enumerate}
+  \item 判断 $2+\omega$ 与 $\omega+2$ 在序数侧是否相等，写出序型对照。提示：前者两点段后接自然数段，后者自然数段后接两点。
+  \item 核验基数等式 $\aleph_0+\aleph_0=\aleph_0$：给出两个可数集不相交并的枚举规则。提示：偶数位、奇数位分别安置两族。
+  \item 说明 $\omega\cdot 2$ 与 $2\cdot\omega$ 为何序数不等，指出各自的段排列。提示：乘法定义为 $\beta$ 个 $\alpha$ 段衔接。
+  \item 区分 $2^{\aleph_0}$ 在基数一侧的含义：函数集、幂集、实数集三者为何等势。提示：子集对应特征函数，实数对应二进展开。
+  \item 指出 $\kappa\cdot\kappa=\kappa$ 依赖哪条公理，无该公理时会出现什么状况。提示：回到底层良序与代表元选取。
+\end{enumerate}
+
+\section{在本册里的落点}
+
+\begin{center}
+\begin{tabular}{@{}p{4.43cm}p{4.43cm}p{6.55cm}@{}}
+\toprule
+\theadrow
+\textbf{本部节} & \textbf{部一节} & \textbf{需要什么}\\
+\midrule
+4.1序数运算 & 部一 6.2序数的集合构造 & 序数的前段、后继与极限构造是运算递归的基础\\
+4.2基数运算 & 部一 5.3基数算术初步 & 并、乘积、函数集三种基数运算定义\\
+4.3两套算术分界 & 部一 6.1良序 & 良序序型与等势配对是两套刻度的来源\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\needspace{15\baselineskip}

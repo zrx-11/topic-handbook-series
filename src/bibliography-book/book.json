@@ -1,0 +1,23 @@
+{
+  "slug": "bibliography-book",
+  "title": "目录学",
+  "subtitle": "一部关于版本、著录与分类的手册",
+  "category": "语言与符号",
+  "group": "new",
+  "chapters": 18,
+  "parts": 2,
+  "positioning": "把文献当成对象来管理：版本与著录、分类与主题、辑佚与辨伪、以及从纸质书目到元数据与关联数据的迁移。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "目录学",
+  "sub": "版本、著录与分类",
+  "order": 92,
+  "boundary": {
+    "with": [
+      "索引",
+      "检索与图谱"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

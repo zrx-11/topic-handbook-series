@@ -1,0 +1,252 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+信号 & signal & 携带随时间变化之消息的函数，自变量通常取时间。\\
+连续时间信号 & continuous-time signal & 自变量在实数时间轴上连续取值的信号，记作 $x(t)$。\\
+离散时间信号 & discrete-time signal & 自变量只在整数序号上取值的信号，记作 $x[n]$。\\
+确定性信号 & deterministic signal & 取值规律完全确定、不含随机成分的信号。\\
+随机信号 & random signal & 取值按统计规律变化、需用概率口径描述的信号。\\
+系统 & system & 输入到输出的变换关系，在本册中多为 LTI 系统。\\
+算子 & operator & 描述系统输入输出规则的数学对象。\\
+线性 & linearity & 可加性与齐次性合称：叠加输入产生叠加输出。\\
+时不变 & time invariance & 系统规则不随输入时刻平移而改变。\\
+因果性 & causality & 系统响应不在输入到来之前出现的性质。\\
+稳定性 & stability & 有界输入产生有界输出的性质，即 BIBO 稳定。\\
+线性时不变系统 & LTI system & 同时满足线性与时不变的系统，可用冲激响应完整刻画。\\
+周期 & period & 信号最小重复时长 $T$，单位为秒。\\
+基频 & fundamental frequency & 周期信号重复一次的频率 $f_0=1/T$。\\
+谐波 & harmonic & 频率为基频整数倍的振荡成分。\\
+傅里叶级数 & Fourier series & 周期信号展开为基频整数倍谐波之和的表示。\\
+傅里叶系数 & Fourier coefficient & 展开式中各次谐波的复系数，模为幅度、辐角为相位。\\
+复指数 & complex exponential & 形如 $e^{j2\pi ft}$ 的振荡基函数，是 LTI 系统的特征函数。\\
+正交 & orthogonality & 基函数在周期内积下互不相关的性质。\\
+直流分量 & DC component & 频率为零、不随时间振荡的恒定成分。\\
+吉布斯过冲 & Gibbs overshoot & 跳变波形截断逼近时跳变两侧出现的固定幅度过冲。\\
+频谱 & spectrum & 信号在各频率上的强度与错开量分布。\\
+傅里叶变换 & Fourier transform & 非周期信号到连续频谱的变换及其逆变换对。\\
+幅度谱 & magnitude spectrum & 各频率成分强度随频率的分布。\\
+相位谱 & phase spectrum & 各频率成分错开量随频率的分布。\\
+逆变换 & inverse transform & 由频谱恢复原信号的变换。\\
+Parseval 恒等式 & Parseval identity & 时域能量与频域谱能量相等的守恒关系。\\
+单位冲激 & unit impulse & 面积为 1、集中于零点的广义信号 $\delta(t)$。\\
+冲激响应 & impulse response & 系统对冲激输入的输出 $h(t)$。\\
+卷积 & convolution & 加权叠加输入历史得到输出的运算。\\
+卷积定理 & convolution theorem & 时域卷积对应频域相乘的定理。\\
+因果 & causal & 响应只依赖当前与过去输入的系统性质。\\
+频率响应 & frequency response & 冲激响应的傅里叶变换 $H(f)$，刻画逐频率作用。\\
+特征函数 & eigenfunction & 输入后输出仍为同一函数、只乘复系数的基函数。\\
+BIBO 稳定 & BIBO stable & 有界输入必有有界输出的稳定判据。\\
+带限 & bandlimited & 频谱在某频率之外恒为零的信号性质。\\
+采样 & sampling & 按固定间隔读取连续信号取值的过程。\\
+采样定理 & sampling theorem & 带限信号在高于两倍带宽速率下可由样本唯一重建的定理。\\
+奈奎斯特率 & Nyquist rate & 信号可重建所需的临界采样率 $2f_B$。\\
+奈奎斯特频率 & Nyquist frequency & 当前采样率的一半 $f_s/2$，高于它的成分不可分辨。\\
+混叠 & aliasing & 采样不足时高频成分折叠进基带的不可逆丢失。\\
+抗混叠滤波 & anti-aliasing filter & 采样前压掉奈奎斯特频率以上成分的前级低通。\\
+滤波器 & filter & 按频率选择性通过或衰减成分的 LTI 系统。\\
+低通 & low-pass filter & 保留低频、压掉高频的滤波器。\\
+高通 & high-pass filter & 保留高频、压掉低频的滤波器。\\
+带通 & band-pass filter & 只保留某一中间频段的滤波器。\\
+带阻 & band-stop filter & 压住某一中间频段的滤波器。\\
+通带 & passband & 幅频响应接近 1、成分得以通过的频段。\\
+阻带 & stopband & 幅频响应接近 0、成分被衰减的频段。\\
+过渡带 & transition band & 通带与阻带之间幅频过渡的频段。\\
+差分方程 & difference equation & 离散滤波器输出关于当前与过去输入输出的递推式。\\
+有限长冲激响应 & FIR filter & 输出只加权当前与过去输入、无反馈的滤波器。\\
+无限长冲激响应 & IIR filter & 含输出反馈、响应理论上无限延续的滤波器。\\
+群时延 & group delay & 相位对频率的导数，刻画包络延迟。\\
+调制 & modulation & 把基带信号频谱搬到载波频段的过程。\\
+解调 & demodulation & 从已调信号恢复基带信号的过程。\\
+载波 & carrier & 频率固定的简谐信号，作为频谱搬移的参照。\\
+边带 & sideband & 调制后围绕载波分布的上下频带。\\
+带宽 & bandwidth & 信号或信道占据的频率范围。\\
+幅度调制 & amplitude modulation & 按基带信号改变载波幅度的调制方式。\\
+频分复用 & frequency-division multiplexing & 按频段分配各路信号的复用方式。\\
+脉冲编码调制 & PCM & 采样、量化、编码串成数字码流的转换方式。\\
+噪声 & noise & 观测中叠加于信号之上的非期望成分。\\
+平稳 & stationary & 统计规律不随时间平移改变的随机过程性质。\\
+自相关 & autocorrelation & 信号在相隔 $\tau$ 两时刻取值的依赖度量。\\
+功率谱密度 & power spectral density & 单位频率上的平均功率分布。\\
+白噪声 & white noise & 功率谱在宽频带内近似平坦的噪声。\\
+信噪比 & signal-to-noise ratio & 信号平均功率与噪声平均功率之比。\\
+估计量 & estimator & 由观测数据推算待估参数的规则。\\
+无偏 & unbiased & 估计量的期望等于待估真值的性质。\\
+最小二乘 & least squares & 找残差平方和最小的参数估计准则。\\
+三角展开 & trigonometric expansion & 周期波形写成正弦余弦之和的早期表示形式。\\
+正交性 & orthogonality & 函数族在规定内积下两两不相关的性质。\\
+逐点收敛 & pointwise convergence & 每个时刻上部分和序列趋近确定值的收敛口径。\\
+均方收敛 & mean-square convergence & 截断部分和与原信号能量误差趋于零的收敛口径。\\
+吉布斯现象 & Gibbs phenomenon & 跳变附近固定过冲随项数增加只收拢位置的现象。\\
+幅度畸变 & amplitude distortion & 幅频响应不平坦造成的各频率增益不一致。\\
+相位畸变 & phase distortion & 相频响应非线性造成的各频率延迟不同。\\
+网络综合 & network synthesis & 按给定频域形状设计元件参数的方法。\\
+码间干扰 & intersymbol interference & 前后脉冲拖尾在抽样时刻叠加形成的干扰。\\
+奈奎斯特判据 & Nyquist criterion & 脉冲在其它符号时刻取值为零的无干扰条件。\\
+滚降成形 & roll-off shaping & 在临界频谱边界留出过渡带的脉冲设计方式。\\
+均衡 & equalization & 串接补偿网络把总响应拉向无干扰形状的处理。\\
+短时傅里叶变换 & STFT & 用滑动窗截取邻域再做傅里叶分析的时频表示。\\
+局部化下界 & localization bound & 时间宽度与频率宽度乘积不可同时压窄的下界。\\
+z 变换 & z-transform & 序列乘 $z^{-n}$ 求和得到的离散复频域表示。\\
+极点 & pole & 传递函数分母为零、响应趋于无穷的复平面位置。\\
+零点 & zero & 传递函数分子为零、增益为零的复平面位置。\\
+收敛域 & region of convergence & z 变换级数收敛的 $z$ 取值范围。\\
+离散傅里叶变换 & DFT & 有限长序列到 $N$ 点离散频谱的变换。\\
+快速傅里叶变换 & FFT & 利用分治分解快速计算 DFT 的算法族。\\
+快速卷积 & fast convolution & 经 FFT 相乘反变换完成长序列卷积的方法。\\
+双线性变换 & bilinear transform & 把模拟原型传递函数映射到 z 域的变换方式。\\
+维纳滤波 & Wiener filter & 平稳前提下按最小均方误差设计的线性滤波器。\\
+卡尔曼滤波 & Kalman filter & 状态空间模型下逐点递推的线性最小均方误差估计。\\
+周期图 & periodogram & 记录傅里叶变换模平方除以长度的直接谱估计。\\
+小波 & wavelet & 满足容许条件、可伸缩平移的局部化基波形。\\
+多分辨率分析 & multiresolution analysis & 逐层分出逼近与细节的尺度分解框架。\\
+稀疏性 & sparsity & 信号在某组基下只有少量非零系数的性质。\\
+观测矩阵 & sensing matrix & 联系稀疏信号与观测数据的线性矩阵 $A$。\\
+相干性 & coherence & 观测矩阵列向量之间相关程度的度量。\\
+L1 最小化 & L1 minimization & 在观测约束下取一范数最小者的凸松弛求解。\\
+压缩感知 & compressed sensing & 利用稀疏性在欠定观测下重建信号的范式。\\
+维纳–辛钦定理 & Wiener–Khinchin theorem & 自相关函数与功率谱密度成对对应的定理。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+连续与离散信号 & $x(t),\ t\in\mathbb{R}$；$x[n],\ n\in\mathbb{Z}$\\
+傅里叶级数系数 & $c_k=\frac{1}{T}\int_0^T x(t)e^{-j2\pi k f_0 t}\,dt$\\
+傅里叶正变换 & $X(f)=\int_{-\infty}^{\infty}x(t)e^{-j2\pi ft}\,dt$\\
+傅里叶逆变换 & $x(t)=\int_{-\infty}^{\infty}X(f)e^{j2\pi ft}\,df$\\
+时移性质 & $x(t-t_0)\ \Longleftrightarrow\ X(f)e^{-j2\pi ft_0}$\\
+频移性质 & $x(t)e^{j2\pi f_0t}\ \Longleftrightarrow\ X(f-f_0)$\\
+Parseval 恒等式 & $\int |x(t)|^2dt=\int |X(f)|^2df$\\
+卷积积分 & $y(t)=\int x(\tau)h(t-\tau)\,d\tau$\\
+卷积定理 & $Y(f)=H(f)X(f)$\\
+采样频谱延拓 & $X_s(f)=\frac{1}{T_s}\sum_k X(f-kf_s)$\\
+采样定理条件 & $f_s>2f_B$，$2f_B$ 为奈奎斯特率\\
+sinc 重建 & $x(t)=\sum_n x[n]\,\mathrm{sinc}\bigl((t-nT_s)/T_s\bigr)$\\
+混叠频率 & $f_{\mathrm{alias}}=|f-kf_s|$，落入 $[-f_s/2,f_s/2]$\\
+FIR 差分方程 & $y[n]=\sum_{k=0}^{M}b_k x[n-k]$\\
+IIR 差分方程 & $y[n]=\sum_{k=0}^{M}b_k x[n-k]-\sum_{k=1}^{N}a_k y[n-k]$\\
+群时延 & $\tau_g(f)=-\frac{1}{2\pi}\frac{d}{df}\arg H(f)$\\
+z 变换 & $X(z)=\sum_{n=-\infty}^{\infty}x[n]z^{-n}$\\
+离散系统函数 & $Y(z)=H(z)X(z)$，极点判稳定\\
+DFT 定义 & $X[k]=\sum_{n=0}^{N-1}x[n]e^{-j2\pi kn/N}$\\
+维纳滤波频域解 & $H_w(f)=P_{ss}(f)/(P_{ss}(f)+P_{nn}(f))$\\
+小波基函数 & $\psi_{a,b}(t)=a^{-1/2}\psi((t-b)/a)$\\
+欠定观测模型 & $y=Ax+n$，$M<N$，$x$ 稀疏\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表（1753–2006）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1753 & Daniel Bernoulli 以正弦级数表示弦振动形状 & 三角级数用于波形分解的早期先例。\\
+1805 & Gauss 手稿中出现分治三角插值计算（待核） & 分治计算思想的早期痕迹。\\
+1807 & Fourier 向法国科学院提交热传导论文 & 三角展开进入函数表示的核心问题。\\
+1822 & Fourier 出版《热的解析理论》 & 傅里叶分析传统的直接源头。\\
+1829 & Dirichlet 给出三角级数逐点收敛条件 & 展开的数学严格化迈出第一步。\\
+1854 & Riemann 就职论文研究三角级数表示 & 函数可展开条件成为独立研究对象。\\
+1892 & Heaviside 提出回路电感改善幅度畸变 & 加载线圈的理论先声。\\
+1898 & Schuster 提出周期图谱分析方法 & 非参数谱估计路线开端。\\
+1898 & Michelson 在谐波分析仪上观察到固定波纹 & 吉布斯现象的早期实测记录。\\
+1899 & Gibbs 解释跳变过冲；Pupin 取得加载线圈专利 & 现象得名，线路补偿工程落地。\\
+1915 & Whittaker 给出 sinc 型级数插值 & 采样插值的数学先声。\\
+1928 & Nyquist 发表电报传输速率与脉冲成形研究 & 临界速率问题进入频域口径。\\
+1928 & Hartley 讨论带宽、符号数与传输能力 & 信息量度量的前期准备。\\
+1930 & Butterworth 提出最大平坦幅频原型 & 模拟滤波器逼近基础类别。\\
+1933 & Kotelnikov 提出带通信号采样表述 & 采样研究在苏联独立展开。\\
+1942 & Danielson 与 Lanczos 发表傅里叶积分分解公式 & 快速分解思路的前期工作。\\
+1946 & Gabor 发表《Theory of Communication》 & 时频局部化与窗口分析提出。\\
+1947 & Hurewicz 在采样控制研究中使用离散复变换 & z 变换工具的早期形式。\\
+1948 & Shannon 发表《A Mathematical Theory of Communication》 & 采样定理纳入通信理论框架。\\
+1949 & Wiener 出版平稳时间序列外推与滤波著作 & 统计滤波的奠基工作。\\
+1958 & Jury 出版采样数据控制系统 & 离散稳定判据整理为标准口径。\\
+1960 & Kalman 发表线性滤波与预测新方法论文 & 状态空间递推滤波成形。\\
+1965 & Cooley 与 Tukey 发表快速傅里叶变换算法 & DFT 复杂度降为 $N\log N$。\\
+1967 & Burg 提出最大熵谱估计 & 参数化谱估计路线发展。\\
+1972 & Parks 与 McClellan 提出等波纹最优 FIR 设计 & 数字 FIR 脱离纯加窗路线。\\
+1974 & Morlet 在地震信号分析中使用伸缩波形 & 小波基的工程来源。\\
+1984 & Grossmann 与 Morlet 表述连续小波变换 & 小波传统进入分析数学。\\
+1988 & Daubechies 构造紧支集正交小波族 & 正交小波基可计算落地。\\
+1989 & Mallat 提出多分辨率分析与塔式算法 & 小波分解有了快速实现框架。\\
+2006 & Candès、Romberg、Tao 与 Donoho 奠定压缩感知框架 & 稀疏先验进入采样重建范式。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「离散信号就是数字信号。」采样只离散化时间轴，取值仍可为连续实数；量化才把取值分层，两者是不同步骤。
+  \item 「线性系统就是放大器。」线性只要求可加性与齐次性，系统可以含滤波、延迟与叠加，不限于幅度放大。
+  \item 「时不变系统一定因果。」时不变指规则不随时刻平移，因果指响应不超前于输入，两者互不蕴含。
+  \item 「周期信号的频率可以是任意连续值。」周期信号只能含 $kf_0$ 离散频率，连续频谱是非周期信号的特征。
+  \item 「谐波越多，逼近一定越好。」高频谐波在跳变处抬升固定过冲，有限项展开的误差结构不因项数单调改善。
+  \item 「系数为实数说明没有相位。」实系数只保证正负谐波共轭对称，各成分仍可有相位错开。
+  \item 「频谱就是幅度谱。」频谱同时包含幅度与相位，只看幅度会丢掉成分之间的错开关系。
+  \item 「信号持续时间越短，谱越集中在低频。」脉宽与频谱宽度成反比，窄脉冲占据的带宽更大。
+  \item 「变换公式对任何信号都能直接积分。」存在条件有界、可积要求，部分信号只能在广义意义下谈谱。
+  \item 「频域相乘就是时域相乘。」卷积定理给出时域卷积对应频域相乘，时域相乘对应频域卷积。
+  \item 「稳定系统一定因果，因果系统一定稳定。」稳定看响应绝对可积，因果看响应是否在冲激前为零，两条判据独立。
+  \item 「采样率越高，信号就一定越好。」采样率只提高可分辨上限与过渡带空间，滤波与量化不到位照样录下失真。
+  \item 「混叠可以在采样后用低通去掉。」混叠时高频副本已与基带重叠，后级滤波无法分开，滤波必须前置。
+  \item 「定理要求采样率等于带宽的两倍。」严格条件是 $f_s>2f_B$，工程上还要为过渡带留余量。
+  \item 「滤波器就是把噪声去掉。」滤波器按频率选通，不区分噪声与信号；同频段内两者无法靠滤波分开。
+  \item 「FIR 一定比 IIR 好。」两类是效率与可控性的权衡，指标决定选型，没有普遍优劣。
+  \item 「过渡带越窄越好。」窄过渡带要求更长响应与更高阶数，延迟与运算量随之上升。
+  \item 「调制把信号压缩得更紧凑。」调制只搬移频谱位置，不减少信号占用的信息量与带宽。
+  \item 「噪声就是白噪声。」白噪声只是谱平坦的一类噪声，实际噪声可有相关结构与非平坦谱。
+  \item 「最小二乘在任何噪声下都最优。」最小二乘在高斯或特定准则下有最优性，噪声结构改变时估计优势不成立。
+\end{enumerate}

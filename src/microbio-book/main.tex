@@ -1,0 +1,58 @@
+\documentclass[11pt,oneside,openany]{book}
+\input{preamble}
+
+\begin{document}
+\def\CTEXthechapter{第\chinese{chapter}章}
+
+% ======================= 封面 =======================
+\input{cover/cover.tex}
+
+% ======================= 目录 =======================
+\frontmatter
+\begingroup
+\linespread{0.99}\selectfont
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+
+\mainmatter
+\pagestyle{fancy}
+
+% ======================= 第一部（8 章 + 附录 A–D） =======================
+\part[第一部　概念与工具]{第一部　概念与工具\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}概念与工具\quad·\quad 8 章 + 4 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}先把「一个细胞」的账算清。}}
+\clearpage
+\setcounter{page}{1}
+\input{part1/ch01}
+\input{part1/ch02}
+\input{part1/ch03}
+\input{part1/ch04}
+\input{part1/ch05}
+\input{part1/ch06}
+\input{part1/ch07}
+\input{part1/ch08}
+\input{part1/appendix}
+
+% ======================= 第二部（11 章 + 附录 E–K） =======================
+\clearpage
+\setcounter{chapter}{0}
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\theHchapter}{II\arabic{chapter}}
+\makeatletter\renewcommand{\@chapapp}{Chapter}\makeatother
+\def\CTEXthechapter{第\chinese{chapter}章}
+\chapstyle
+\part[第二部　谱系与判断]{第二部　谱系与判断\\[0.65em]{\fontsize{10.4}{14}\selectfont\color{graytx}谱系与判断\quad·\quad 11 章 + 7 附录}\\[0.5em]{\fontsize{9.4}{13}\selectfont\mdseries\itshape\color{graytx}从培养皿到测序：看不见的多数如何被计数。}}
+\clearpage
+\input{part2/ch01}
+\input{part2/ch02}
+\input{part2/ch03}
+\input{part2/ch04}
+\input{part2/ch05}
+\input{part2/ch06}
+\input{part2/ch07}
+\input{part2/ch08}
+\input{part2/ch09}
+\input{part2/ch10}
+\input{part2/ch11}
+\input{part2/appendix}
+
+\end{document}

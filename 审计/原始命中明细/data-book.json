@@ -1,0 +1,305 @@
+{
+ "name": "数据",
+ "M1": {
+  "n_terms": 0,
+  "bare": 0,
+  "rate": null,
+  "detail": []
+ },
+ "M2": {
+  "chapters": 19,
+  "missing_total": 0,
+  "rows": [
+   {
+    "chapter": "数据：从记录到可计算的对象",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "测量、尺度与编码",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "抽样与偏差",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "描述统计：位置、散布与形状",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "概率模型与似然",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "估计与不确定性",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "清洗：缺失、重复与错误",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "变换与降维：让结构显形",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "关系模型：把数据从指针里解放",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "数据仓库与 OLAP：为分析而建",
+    "file": "ch10.tex",
+    "missing": []
+   },
+   {
+    "chapter": "大数据：从单机到集群",
+    "file": "ch11.tex",
+    "missing": []
+   },
+   {
+    "chapter": "流与实时：数据在动",
+    "file": "ch12.tex",
+    "missing": []
+   },
+   {
+    "chapter": "质量与血缘：数据可信吗",
+    "file": "ch13.tex",
+    "missing": []
+   },
+   {
+    "chapter": "隐私：匿名化不够",
+    "file": "ch14.tex",
+    "missing": []
+   },
+   {
+    "chapter": "因果：相关不是干预",
+    "file": "ch15.tex",
+    "missing": []
+   },
+   {
+    "chapter": "可视化：把判断交给眼睛",
+    "file": "ch16.tex",
+    "missing": []
+   },
+   {
+    "chapter": "治理、标准与开放数据",
+    "file": "ch17.tex",
+    "missing": []
+   },
+   {
+    "chapter": "机器学习的数据中心转向",
+    "file": "ch18.tex",
+    "missing": []
+   },
+   {
+    "chapter": "判断：数据能证明什么",
+    "file": "ch19.tex",
+    "missing": []
+   }
+  ],
+  "dangling": 20,
+  "dangling_detail": [
+   {
+    "ch": "数据：从记录到可计算的对象",
+    "sentence": " 数据是被记录、可计算的符号"
+   },
+   {
+    "ch": "数据：从记录到可计算的对象",
+    "sentence": " 数据、信息、知识是三件事"
+   },
+   {
+    "ch": "测量、尺度与编码",
+    "sentence": " 独热保类别、整数编码引入顺序"
+   },
+   {
+    "ch": "抽样与偏差",
+    "sentence": " 关键变量选错会制造新偏差"
+   },
+   {
+    "ch": "描述统计：位置、散布与形状",
+    "sentence": " 变异系数只对比率尺度有意义"
+   },
+   {
+    "ch": "描述统计：位置、散布与形状",
+    "sentence": " 异常值先查来源再决定去留"
+   },
+   {
+    "ch": "概率模型与似然",
+    "sentence": " 最大似然选最解释数据的参数"
+   },
+   {
+    "ch": "估计与不确定性",
+    "sentence": " 置信区间是频率意义下的覆盖"
+   },
+   {
+    "ch": "估计与不确定性",
+    "sentence": " 交叉验证估泛化，不估参数"
+   },
+   {
+    "ch": "清洗：缺失、重复与错误",
+    "sentence": " 缺失分 MCAR、MAR、MNAR"
+   },
+   {
+    "ch": "关系模型：把数据从指针里解放",
+    "sentence": " 三范式消除冗余与更新异常"
+   },
+   {
+    "ch": "关系模型：把数据从指针里解放",
+    "sentence": " 关系代数给声明式查询语义"
+   },
+   {
+    "ch": "关系模型：把数据从指针里解放",
+    "sentence": " 规范化与分析反规范化要权衡"
+   },
+   {
+    "ch": "数据仓库与 OLAP：为分析而建",
+    "sentence": " OLAP 是切片/上卷/下钻"
+   },
+   {
+    "ch": "数据仓库与 OLAP：为分析而建",
+    "sentence": " 预聚合加速查询但组合爆炸"
+   },
+   {
+    "ch": "大数据：从单机到集群",
+    "sentence": " shuffle 是跨网络重分布，常为瓶颈"
+   },
+   {
+    "ch": "流与实时：数据在动",
+    "sentence": " 水位线标记进度，迟到要策略"
+   },
+   {
+    "ch": "流与实时：数据在动",
+    "sentence": " 有状态要 checkpoint"
+   },
+   {
+    "ch": "治理、标准与开放数据",
+    "sentence": " 元数据分技术、业务、管理"
+   },
+   {
+    "ch": "机器学习的数据中心转向",
+    "sentence": " 合成数据补长尾但引入偏差"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 2,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 0,
+  "rate": 0.0,
+  "detail": [
+   {
+    "ch": "关系模型：把数据从指针里解放",
+    "kind": "cited",
+    "sentence": "Codd 1970 年提出用表与关系描述数据，查询只说要什么。"
+   },
+   {
+    "ch": "关系模型：把数据从指针里解放",
+    "kind": "cited",
+    "sentence": "1970 年代 System R 与 Ingres 实现关系数据库与 SQL 原型；"
+   },
+   {
+    "ch": "关系模型：把数据从指针里解放",
+    "kind": "verified",
+    "sentence": "1990 年代后，SQL 成为标准，关系模型成为事务系统的默认。"
+   },
+   {
+    "ch": "数据仓库与 OLAP：为分析而建",
+    "kind": "verified",
+    "sentence": "Inmon 1990 年代系统化。"
+   },
+   {
+    "ch": "数据仓库与 OLAP：为分析而建",
+    "kind": "cited",
+    "sentence": "2000 年代，列式数据库与 OLAP 引擎（Vertica、ClickHouse 等）把分析性能推高。"
+   },
+   {
+    "ch": "大数据：从单机到集群",
+    "kind": "verified",
+    "sentence": "2006 年 Hadoop 开源。"
+   },
+   {
+    "ch": "大数据：从单机到集群",
+    "kind": "cited",
+    "sentence": "2010 年代后，数据湖、湖仓一体与向量化引擎把批流边界进一步模糊。"
+   },
+   {
+    "ch": "流与实时：数据在动",
+    "kind": "verified",
+    "sentence": "2010 年代，Kafka 成为流平台骨干。"
+   },
+   {
+    "ch": "质量与血缘：数据可信吗",
+    "kind": "cited",
+    "sentence": "史料注：三处细节 1990 年代，数据质量管理从总账与主数据管理里分化出来。"
+   },
+   {
+    "ch": "质量与血缘：数据可信吗",
+    "kind": "cited",
+    "sentence": "2010 年代，血缘随数据目录兴起。"
+   },
+   {
+    "ch": "隐私：匿名化不够",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 1997 年 Sweeney 展示准标识符重识别，推动 k-匿名。"
+   },
+   {
+    "ch": "隐私：匿名化不够",
+    "kind": "verified",
+    "sentence": "2010 年代，差分隐私进入工业（人口普查、输入法统计）；"
+   },
+   {
+    "ch": "因果：相关不是干预",
+    "kind": "verified",
+    "sentence": "Rubin 1970 年代系统化。"
+   },
+   {
+    "ch": "因果：相关不是干预",
+    "kind": "verified",
+    "sentence": "1950 年代 Hill 把随机试验引入医学。"
+   },
+   {
+    "ch": "因果：相关不是干预",
+    "kind": "verified",
+    "sentence": "2010 年代观察性方法在工业普及。"
+   },
+   {
+    "ch": "可视化：把判断交给眼睛",
+    "kind": "cited",
+    "sentence": "1983 年 Tufte 的《定量信息的视觉展示》提出数据墨水比与图表垃圾。"
+   },
+   {
+    "ch": "治理、标准与开放数据",
+    "kind": "cited",
+    "sentence": "史料注：三处细节 1990 年代，主数据管理与企业数据治理随 ERP 兴起。"
+   },
+   {
+    "ch": "治理、标准与开放数据",
+    "kind": "cited",
+    "sentence": "2010 年代，数据契约与数据网格提出。"
+   },
+   {
+    "ch": "机器学习的数据中心转向",
+    "kind": "cited",
+    "sentence": "数据集与基准 ImageNet 2009 年把规模与标注变成模型进步的引擎；"
+   },
+   {
+    "ch": "机器学习的数据中心转向",
+    "kind": "cited",
+    "sentence": "2010 年代，标注平台与数据版本工具兴起；"
+   }
+  ]
+ }
+}

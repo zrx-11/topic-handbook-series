@@ -1,0 +1,23 @@
+{
+  "slug": "electro-book",
+  "title": "电动力学",
+  "subtitle": "一部关于麦克斯韦方程与辐射的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 19,
+  "parts": 2,
+  "positioning": "场而不是力：麦克斯韦方程组、电磁波与辐射、规范与势、以及相对论如何把电与磁缝成一件事。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "电动力学",
+  "sub": "麦克斯韦方程与辐射",
+  "order": 95,
+  "boundary": {
+    "with": [
+      "光学",
+      "力学"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

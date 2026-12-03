@@ -1,0 +1,23 @@
+{
+  "slug": "orgchem-book",
+  "title": "有机化学",
+  "subtitle": "一部关于机理、立体化学与合成的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "以碳为骨架的反应逻辑：成键与构象、亲核与亲电、芳香与周环、立体选择与机理证据、以及从官能团到合成的路线设计。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "有机化学",
+  "sub": "机理、立体化学与合成",
+  "order": 97,
+  "boundary": {
+    "with": [
+      "物理化学",
+      "分析化学"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

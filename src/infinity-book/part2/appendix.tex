@@ -1,0 +1,208 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、等势配对判别。}输入：两个集合 $A,B$。做法：构造双射，或分别给出两个方向的单射后引用 Cantor–Bernstein 定理。边界：配对规则必须显式；若子集族无规范代表，选取步骤可能依赖选择公理。代价：等势不给出元素名单，只保证配对存在。
+
+\noindent\textbf{二、可数枚举判别。}输入：待判定集合。做法：按固定规则排成逐项序列，每个元素在有限步出现一次。边界：可数性是集合论概念，可枚举性要求规则可由算法执行；存在可数而不可计算枚举的集合。代价：枚举规则不统一时，封闭性结论需要弱选择支撑。
+
+\noindent\textbf{三、极限逼近判别。}输入：数列、函数与精度 $\varepsilon$。做法：用 $\varepsilon$-$N$ 或 $\varepsilon$-$\delta$ 条件检查尾段是否落入指定邻域。边界：定义约束尾段行为，不要求逐项抵达极限；发散与振荡不满足任意精度控制。代价：阈值 $N,\delta$ 不唯一，只需存在。
+
+\noindent\textbf{四、相对一致性比较。}输入：两条公理或命题陈述。做法：构造内模型或力迫扩张，检验目标陈述在模型内成立。边界：结论以基础系统一致为前提，不等于在集合宇宙中为真；一致性强度按相对一致性排序。代价：高阶大基数的一致性不能在 ZFC 内自证。
+
+\noindent\textbf{五、对角论证。}输入：对象的可数列表。做法：沿对角位置逐项修改，造出不在列表中的对象。边界：论证使用排中律与实无限框架；双重表示（如小数 $0.4999\dots=0.5$）须用取值规则避开。代价：对角构造只给存在性，通常不提供可指认的个体。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+可数基数 & $\aleph_0=|\mathbb{N}|$ & 与自然数集等势的最小无限基数，部一第 1 章。\\
+连续统 & $\mathfrak c=2^{\aleph_0}$ & 实数全体基数，部一第 3 章。\\
+最小不可数基数 & $\aleph_1=|\omega_1|$ & 全部可数序数的上确界之基数，部一第 4、5 章。\\
+不可达基数 & 正则且强极限 & 从 below 经并与幂集够不到，部二第 10 章。\\
+可测基数 & 非主 $\kappa$-完备超滤子 & 层级远高于不可达，Ulam 1930 年引出。\\
+选择公理强度 & AC $>$ DC $>$ $\mathrm{AC}_\omega$ & 全量选择、依赖选择、可数选择逐层减弱，部一第 6 章。\\
+极限量词 & $\varepsilon$-$N$、$\varepsilon$-$\delta$ & 数列与函数极限的标准定义形式，部一第 8 章。\\
+超实数无穷小 & $0<\varepsilon<1/n$ 对所有标准 $n$ & 扩充数系对象，非古典实数，部二第 11 章。\\
+大基数层级顺序 & 不可达 $<$ Mahlo $<$ Ramsey $<$ 可测 & 按一致性强度排列，部二第 10 章。\\
+停机问题 & 无统一判定算法 & 对角构造在任意合理模型下成立，部二第 12 章。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+前 4 世纪—16 世纪 & 亚里士多德潜无限传统 & 无限作为未完成过程使用，实无限总体留在禁区。\\
+1684–1734 & 微积分无穷小时期 & 差商算法求解切线与面积，增量身份含混，Berkeley 1734 年公开批评。\\
+1821–1872 & 分析算术化 & 极限量词语言定型，Dedekind 与 Cantor 构造完备实数系。\\
+1874–1897 & Cantor 集合论 & 证明不可数，建立基数、序数与超限数类的分级理论。\\
+1908–1930 & 公理化与大基数起步 & 分离公理与类型论限制集合形成，不可达、可测基数进入谱系。\\
+1931–1939 & 元数学与内模型 & 不完备定理划定证明边界，可构成集 $L$ 给出 CH 相对一致性。\\
+1936 起 & 可计算性理论 & 机器模型与有限编码定型，可枚举性与停机边界成为议题。\\
+1961 起 & 非标准分析 & 无穷小在超实数系中形式化，配转移原理与标准部分运算。\\
+1963 起 & 力迫时代 & 泛型滤子扩张构造独立模型，CH 与 AC 对标准公理独立。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+% 注意：本附录必须恰 20 条（20 章各选一题），verify 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：自然数与整数配对按 $0,1,-1,2,-2,\dots$ 排列；每个整数恰出现一次，序列无最后一项，故等势于 $\mathbb{N}$。
+  \item 第 2 章选题：用 Cantor–Bernstein 定理，分别给出 $\mathbb{N}\to\mathbb{Z}$ 与 $\mathbb{Z}\to\mathbb{N}$ 的单射即可，不必直接写双射；反向单射按非负取 $2n$、负取 $2|n|-1$。
+  \item 第 3 章选题：对角构造每位只在 $\{1,2\}$ 中选取并与对角位不同，避开 $0.4999\dots=0.5$ 双重表示；造出的实数与表中每项至少一位不同。
+  \item 第 4 章选题：良序要求每个非空子集有最小元；$\omega+1$ 末尾有极限位置而 $\omega$ 除零外每项有紧邻前项，故两序型不同，基数同为 $\aleph_0$。
+  \item 第 5 章选题：由 $2^{\aleph_0}\le\aleph_0^{\aleph_0}\le(2^{\aleph_0})^{\aleph_0}=2^{\aleph_0\cdot\aleph_0}=2^{\aleph_0}$ 夹住，得 $\aleph_0^{\aleph_0}=2^{\aleph_0}$。
+  \item 第 6 章选题：AC 陈述为任意非空集合族存在选择函数；强度层级为 AC 蕴含 DC，DC 蕴含可数选择，反向不成立。
+  \item 第 7 章选题：罗素集 $R=\{x:x\notin x\}$ 第 1 步按概括定义，第 2 步考察成员资格，推出 $R\in R\iff R\notin R$，两头互为矛盾。
+  \item 第 8 章选题：对 $x_n=1/n$，解 $1/n<\varepsilon$ 得阈值 $N>1/\varepsilon$；收敛只约束 $n>N$ 的尾段，前 $N$ 项大小不影响判定。
+  \item 第 9 章选题：1874 年证明两步——先按多项式高度枚举实代数数，再用区间套从任一实数序列中排出交集点；完备性用在区间套非空一步。
+  \item 第 10 章选题：亚里士多德只承认可继续而不完成的潜无限，否认完成总体；分割与逼近程序合法，无限总体不作为论证对象。
+  \item 第 11 章选题：差商 $(x+h)^2-x^2$ 除以 $h$ 要求 $h\neq0$，舍去 $h$ 又把它当零；两步身份冲突是 Berkeley 批评的核心。
+  \item 第 12 章选题：$\sqrt{2}$ 的分割取 $L=\{q:q^2<2\}$、$R=\{q:q^2>2\}$，两侧均无最值；分割本身定义实数，不预先假定 $\sqrt{2}$ 存在。
+  \item 第 13 章选题：第二数类是全部可数序数，基数恒为 $\aleph_0$；其上确界 $\omega_1$ 为最小不可数序数，基数 $\aleph_1$。
+  \item 第 14 章选题：分离公理要求先有母集 $A$，合法子集为 $\{x\in A:P(x)\}$；朴素概括允许性质收割全域，罗素集合在后者中才构造得出。
+  \item 第 15 章选题：Zermelo 良序证明从每个未选部分取代表元逐段排列；其工具是选择函数，证明不给出显式良序规则，这是争论焦点。
+  \item 第 16 章选题：完备性定理保证一致公式集有模型，不完备性定理划定足够强系统的不可判定边界；$L$ 是内模型，CH 在其中成立属模型内真值。
+  \item 第 17 章选题：力迫三部件为基模型、力迫条件、泛型滤子；加入 $\aleph_2$ 个泛型实数并保持基数，扩张中 $2^{\aleph_0}\ge\aleph_2$，$\neg$CH 成立。
+  \item 第 18 章选题：不可达基数满足正则 $\operatorname{cf}(\kappa)=\kappa$ 与强极限 $\lambda<\kappa\Rightarrow2^\lambda<\kappa$；$\aleph_\omega$ 共尾度为 $\omega$，$\aleph_1$ 未必强极限，均不达标。
+  \item 第 19 章选题：无穷小 $\varepsilon$ 下差商为 $2x+\varepsilon$，取标准部分 $\operatorname{st}(2x+\varepsilon)=2x$；转移原理保证该写法与 $\varepsilon$-$\delta$ 极限定义等价。
+  \item 第 20 章选题：假设停机判定器 $H$，构造 $D(P)$ 在 $H(P,P)$ 判停机时死循环、否则停机；代入 $D(D)$ 两头矛盾，故判定器不存在。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item Aristotle, \emph{Physics}, Books III–IV（无限与连续的古希腊讨论，标准希腊文校注本及通行英译）。
+  \item Galileo Galilei, \emph{Discorsi e dimostrazioni matematiche intorno a due nuove scienze}. Leiden, 1638.
+  \item G. Cantor, Über eine Eigenschaft des Inbegriffes aller reellen algebraischen Zahlen. \emph{Journal für die reine und angewandte Mathematik} 77, 1874.
+  \item E. Zermelo, Beweis, daß jede Menge wohlgeordnet werden kann. \emph{Mathematische Annalen} 59, 1904.
+  \item K. Gödel, Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I. \emph{Monatshefte für Mathematik und Physik} 38, 1931; 另见 Consistency of the continuum hypothesis, \emph{PNAS} 25, 1939.
+  \item P. J. Cohen, The Independence of the Continuum Hypothesis. \emph{Proceedings of the National Academy of Sciences} 50, 1963（续篇 51, 1964）.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item A. Fraenkel, Y. Bar-Hillel, A. Levy, \emph{Foundations of Set Theory}. North-Holland, 1973.
+  \item T. Jech, \emph{Set Theory}. Springer, 2003.
+  \item K. Kunen, \emph{Set Theory}. College Publications, 2011.
+  \item W. Just, M. Weese, \emph{Discovering Modern Set Theory}（两卷）. American Mathematical Society, 1996–1997.
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item P. R. Halmos, \emph{Naive Set Theory}. Van Nostrand, 1960（Springer 重印本）.
+  \item H. B. Enderton, \emph{Elements of Set Theory}. Academic Press, 1977.
+  \item W. Rudin, \emph{Principles of Mathematical Analysis}. 3rd ed., McGraw-Hill, 1976.
+  \item A. Robinson, \emph{Non-Standard Analysis}. North-Holland, 1966.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+AC & Axiom of Choice，选择公理；首现部一第 6 章。\\
+DC & Dependent Choice，依赖选择公理；首现部一第 6 章。\\
+$\mathrm{AC}_\omega$ & Countable Choice，可数选择公理；首现部一第 6 章。\\
+ZF & Zermelo–Fraenkel 集合论（不含选择公理）；首现部一第 7 章。\\
+ZFC & ZF 加选择公理的标准集合论；首现部一第 2 章。\\
+CH & Continuum Hypothesis，连续统假设 $2^{\aleph_0}=\aleph_1$；首现部一第 5 章。\\
+GCH & Generalized Continuum Hypothesis，广义连续统假设；首现部一第 5 章。\\
+$L$ & 可构成集宇宙，Gödel 内模型；首现部二第 8 章。\\
+$\aleph_0$ & 可数基数，自然数集基数；首现部一第 1 章。\\
+$\mathfrak c$ & 连续统基数，实数全体基数；首现部一第 3 章。\\
+$\omega$ & 第一个极限序数；首现部一第 4 章。\\
+$\omega_1$ & 最小不可数序数；首现部一第 4 章。\\
+$\operatorname{cf}$ & cofinality，共尾度；首现部二第 10 章。\\
+$\operatorname{st}$ & standard part，标准部分运算；首现部二第 11 章。\\
+$V_\alpha$ & 累积层次第 $\alpha$ 层；首现部二第 10 章。\\
+$\mathcal{P}(A)$ & $A$ 的幂集；首现部一第 3 章。\\
+$\varepsilon$-$N$ / $\varepsilon$-$\delta$ & 数列与函数极限的量词定义形式；首现部一第 8 章。\\
+Loeb 测度 & 非标准内部集合转标准测度空间的构造；首现部二第 11 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：1874 年实数不可数证明的接受}
+\begin{itemize}
+  \item 时间线：1873 年 11 月 Cantor 致信 Dedekind 询问实数能否编号；12 月给出区间套证明；1874 年论文刊于 Crelle 第 77 卷；1891 年对角线法作为另一证明发表。代数数可数先证，实数不可数后证，超越数存在性由基数论证附带得出。
+  \item 根因：证明押在实数完备性（嵌套闭区间交集非空）上，而完备性是分析大厦已有的地基；接受实数系的人难以同时拒绝结论。构造性很弱，只断言交集点存在，不给十进制展开，这一点长期受到批评。
+  \item 可迁移教训：新概念能否被接纳，常取决于它挂在已被接受的基础设施上；证明的假设强度要与结论分开记录，区间套法与对角线法依赖并不相同。
+\end{itemize}
+
+\noindent\textbf{案例二：Banach–Tarski 分球与选择公理的代价}
+\begin{itemize}
+  \item 时间线：1904 年 Zermelo 以选择函数证明良序定理，引发 Borel、Baire、Lebesgue 等人对无规则选取的批评；1924 年 Banach 与 Tarski 在《Fundamenta Mathematicae》第 6 卷发表有限块分球定理：三维实心球分为有限块，刚体运动后拼成两个等大球，标准表述为 5 块。
+  \item 根因：AC 允许构造无法显式描述的集合，朴素体积在无规则选取下不再可加；定理不是逻辑矛盾，ZF 加 AC 相容，受冲击的是「集合包含保全全体积」的直观。一维与二维不存在同类分解，维度与可测条件不可省略。
+  \item 可迁移教训：接受一条强公理时，必须把它的反直觉后果一并签收；测度、体积一类结论的适用范围，要先划定可测对象再谈保全，不能靠集合包含关系直接默认。
+\end{itemize}
+
+\noindent\textbf{案例三：连续统假设从猜想到独立性命题}
+\begin{itemize}
+  \item 时间线：Cantor 1878 年前后提出 CH，Hilbert 1900 年列为 23 个问题之首；Gödel 1938–1939 年构造可构成集 $L$，证明 CH 与 AC 相对 ZF 一致；Cohen 1963–1964 年用力迫法构造 $\neg$CH 模型；1967 年 Levy–Solovay 结果说明大基数也不裁决 CH。
+  \item 根因：标准公理 ZFC 的强度不足以在两边裁决 CH；相容性与否定式相容性合起来才构成独立性。模型内真值、系统可证性与宇宙真值是三个层次，早期争论常把它们混在一起。
+  \item 可迁移教训：一个命题长期悬而未决，可能是公理边界问题而非证据不足；不可判定性不表示命题没有内容，只表示现有公理框架之外仍有模型与强度比较的工作空间。
+\end{itemize}

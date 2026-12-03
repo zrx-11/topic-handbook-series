@@ -1,0 +1,23 @@
+{
+  "slug": "stoch-book",
+  "title": "随机过程",
+  "subtitle": "一部关于马尔可夫性、鞅与布朗运动的手册",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "把随时间演化的不确定性写成过程：马尔可夫性、鞅、布朗运动与停时，以及平稳性与遍历性给出的长期结论。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "随机过程",
+  "sub": "马尔可夫性、鞅与布朗运动",
+  "order": 76,
+  "boundary": {
+    "with": [
+      "概率",
+      "动力系统"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

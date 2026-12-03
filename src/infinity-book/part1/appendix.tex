@@ -1,0 +1,245 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+潜无限 & potential infinity & 可不断延续而不完成的过程，任何时刻只有有限多项被造出。\\
+实无限 & actual infinity & 被当作完成总体来谈论的无限对象，可以整体比较大小。\\
+一一对应 & bijection & 每个元素恰配一个对方元素、不重不漏的配对。\\
+等势 & equinumerous & 两集合之间存在一一对应的关系，记作 $|A|=|B|$。\\
+基数 & cardinality & 等势关系给集合分出的类，同一类中的集合一样多。\\
+基数比较 & cardinal comparison & $|A|\le|B|$ 当且仅当存在 $A$ 到 $B$ 的单射。\\
+单射 & injection & 不同元素映到不同元素的映射。\\
+双射 & bijection & 既是单射又是满射的映射，即一一对应。\\
+可数集 & countable set & 能与自然数集建立一一对应的集合，元素可排成序列。\\
+至多可数 & at most countable & 有限集与可数集的合称。\\
+不可数集 & uncountable set & 不能与自然数集建立一一对应的无限集。\\
+幂集 & power set & 一个集合的全部子集构成的集合，记作 $\mathcal{P}(A)$。\\
+特征函数 & characteristic function & 指示元素是否属于子集的 $\{0,1\}$-函数。\\
+连续统基数 & cardinality of the continuum & 实数全体的基数，记作 $\mathfrak c=|\mathbb{R}|$。\\
+全序 & total order & 任意两元素可比、满足反对称与传递的次序关系。\\
+良序 & well-order & 每个非空子集都含有最小元的全序。\\
+序型 & order type & 次序同构下的等价类，由保序双射区分。\\
+序数 & ordinal & 良序序型的规范化对象，按属于关系排列大小。\\
+后继序数 & successor ordinal & 形如 $\alpha+1=\alpha\cup\{\alpha\}$ 的序数。\\
+极限序数 & limit ordinal & 既非零也非后继、前方没有紧挨前项的序数。\\
+超限序数 & transfinite ordinal & 排在全部有限序数之后的无限序数。\\
+第二数类 & second number class & 基数为 $\aleph_0$ 的全部可数序数全体。\\
+基数加法 & cardinal addition & 两份集合副本并排后的并集基数。\\
+基数乘法 & cardinal multiplication & 两集合全部有序对之积的基数。\\
+基数指数 & cardinal exponentiation & 从 $\lambda$ 元集到 $\kappa$ 元集的映射集基数。\\
+对角集 & diagonal set & 由 $a\notin f(a)$ 挑出的子集，用于 Cantor 型论证。\\
+选择公理 & axiom of choice & 从任意非空集合族各取一个代表元的公理。\\
+选择函数 & choice function & 对每个指标 $i$ 满足 $f(i)\in A_i$ 的代表函数。\\
+可数选择 & countable choice & 指标集为可数集时的弱选择公理。\\
+依赖选择 & dependent choice & 沿关系逐次递归选取的弱选择公理。\\
+良序定理 & well-ordering theorem & 每个集合都可配上良序，与 AC 等价。\\
+Zorn 引理 & Zorn's lemma & 链有上界的偏序集含极大元，与 AC 等价。\\
+Hausdorff 极大原理 & Hausdorff maximal principle & 每个偏序集含极大链，与 AC 等价。\\
+三歧性 & trichotomy & 任意两基数恰居小于、相等、大于其一，需 AC 支撑。\\
+朴素概括原则 & naive comprehension & 任意可定义性质都自动收成集合的原则。\\
+分离公理 & separation axiom & 已有集合按性质分出子集的公理模式。\\
+正则公理 & axiom of regularity & 每个集合含关于属于关系的最小元，排除循环成员。\\
+真类 & proper class & 可谈论但不能作为别的类成员的过大总体。\\
+类型论 & type theory & 对象分层、集合只能含低一层对象的逻辑框架。\\
+罗素悖论 & Russell's paradox & 自指集合 $R=\{x:x\notin x\}$ 导出的成员资格矛盾。\\
+Burali–Forti 悖论 & Burali–Forti paradox & 序数全体成集后上确界大于自身的矛盾。\\
+Cantor 悖论 & Cantor's paradox & 所有集合之集与其幂集大小冲突的矛盾。\\
+数列极限 & sequence limit & 尾段落入任意指定邻域的数列趋势，由 $\varepsilon$-$N$ 刻画。\\
+函数极限 & function limit & 自变量逼近一点时函数值趋于的标准实数。\\
+无穷小 & infinitesimal & 绝对值小于每个正实数倒数的超实数。\\
+无穷大 & infinite hyperreal & 绝对值大于每个标准实数的超实数。\\
+无穷级数 & infinite series & 部分和序列的极限，不是逐项加完的总和。\\
+延伸实数 & extended real number & $\mathbb{R}\cup\{-\infty,+\infty\}$ 中的记号点，非实数。\\
+非标准分析 & non-standard analysis & 在扩充数系中形式化使用无穷小的分析体系。\\
+超实数系 & hyperreal number system & 含标准实数、无穷小与无穷大的初等扩充数系。\\
+转移原理 & transfer principle & 一阶标准命题在实数系与超实数系间等价对应。\\
+饱和性 & saturation & 有限交非空的内部集合族全体交非空的模型性质。\\
+单子 & monad & 与某个标准实数相差无穷小的全部超实数。\\
+标准部分 & standard part & 超实数所落入的那个标准实数，记作 $\operatorname{st}$。\\
+代数数 & algebraic number & 某个非零整系数多项式的根。\\
+超越数 & transcendental number & 不是任何整系数多项式根的实数。\\
+穷竭法 & method of exhaustion & 内接多边形逐次加密、差可任意小的几何逼近程序。\\
+芝诺悖论 & Zeno's paradoxes & 公元前 5 世纪针对多与运动的一组论证。\\
+流数 & fluxion & Newton 对变化率的称呼，配最终比表述。\\
+Dedekind 分割 & Dedekind cut & 有理数左右两类构成的缺口，对应一个实数。\\
+柯西序列 & Cauchy sequence & 距离随指标增大趋于零的序列，用于实数构造。\\
+力迫法 & forcing & 向基模型加入泛型滤子以构造 ZFC 扩张模型的方法。\\
+泛型滤子 & generic filter & 与基模型相容、收集相容条件的滤子，加入扩张。\\
+力迫条件 & forcing condition & 偏序中承载相容信息的有限或一般条件。\\
+内模型 & inner model & 含全部序数并满足 ZF 公理的类模型。\\
+相对一致性 & relative consistency & 若基础公理一致，则加入新公理后仍一致。\\
+强不可达基数 & strongly inaccessible cardinal & 正则且强极限的不可数基数。\\
+不可达基数 & inaccessible cardinal & 从 below 经并与幂集够不到的大基数入口级。\\
+正则 & regular & 共尾度等于自身的基数，不能写成更少更小数之并。\\
+强极限 & strong limit & 更小基数的任意幂集仍落在其下的性质。\\
+共尾度 & cofinality & 能覆盖某基数的最短递增列长度，记作 cf。\\
+可测基数 & measurable cardinal & 携带非主 $\kappa$-完备超滤子的大基数。\\
+超滤子 & ultrafilter & 把子集分成大、小两类的极大滤子。\\
+大基数公理 & large cardinal axiom & 断言某级强于 ZFC 封闭性的基数存在的公理。\\
+大基数层级 & large cardinal hierarchy & 按一致性强度排列的大基数谱系。\\
+Ramsey 基数 & Ramsey cardinal & 满足 Ramsey 划分性质的大基数，层级高于不可达。\\
+Mahlo 基数 & Mahlo cardinal & 含多不可达子集的大基数，层级高于弱不可达。\\
+一致性强度 & consistency strength & 假设之间相对一致性的强弱比较次序。\\
+Loeb 测度 & Loeb measure & 把超有限内部集合转为标准测度空间的构造。\\
+可枚举性 & enumerability & 集合元素能被算法排成序列、逐项输出的性质。\\
+停机问题 & halting problem & 判定任意程序在输入上是否停机的不可判定问题。\\
+图灵机 & Turing machine & 有限状态表加读写纸带的可计算模型。\\
+Church–Turing 论题 & Church–Turing thesis & 直观可计算函数恰为各标准模型可计算函数。\\
+有限编码 & finite encoding & 程序、输入与证明都写成有限符号串的限制。\\
+渐近记号 & asymptotic notation & 按输入规模趋于无穷时增长阶比较的记号。\\
+累积层次 & cumulative hierarchy & 由空集逐层取幂集构成的 $V_\alpha$ 分层。\\
+连续统假设 & continuum hypothesis & $2^{\aleph_0}=\aleph_1$，两基数间无别级。\\
+广义连续统假设 & generalized continuum hypothesis & $2^{\aleph_\alpha}=\aleph_{\alpha+1}$ 对全部 $\alpha$ 成立。\\
+可构成集 & constructible set & 分层 $L$ 中由一阶公式定义产生的集合。\\
+真子集 & proper subset & 作为子集但不完全相等的集合。\\
+嵌入 & embedding & 保持结构的单射，基数比较中即单射。\\
+排中律 & law of excluded middle & 命题与其否定必有一真的逻辑规律。\\
+区间套 & nested interval & 逐次收缩的闭区间族，其交集非空是完备性推论。\\
+完备性 & completeness & 单调有界序列有极限、嵌套区间交集非空等性质。\\
+Hartogs 数 & Hartogs number & 不能单射入给定集合的最小序数。\\
+序数算术 & ordinal arithmetic & 按拼接与迭代定义、不交换的序数运算。\\
+基数算术 & cardinal arithmetic & 按集合并、积与映射集定义的基数运算。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+等势 & $|A|=|B|$：存在 $A\to B$ 的双射。\\
+基数比较 & $|A|\le|B|$：存在 $A\to B$ 的单射；$|A|<|B|$ 为 $\le$ 且反向不成立。\\
+可数基数 & 自然数集基数记 $\aleph_0=|\mathbb{N}|$。\\
+幂集基数 & $|\mathcal{P}(A)|=2^{|A|}$，子集对应特征函数。\\
+连续统 & $\mathfrak c=|\mathbb{R}|=2^{\aleph_0}$。\\
+基数加法 & $|A|+|B|=|(A\times\{0\})\cup(B\times\{1\})|$。\\
+基数乘法 & $|A|\cdot|B|=|A\times B|$。\\
+基数指数 & $\kappa^\lambda=|B^A|$，$|A|=\lambda$、$|B|=\kappa$。\\
+Cantor 定理 & 对任意 $A$，$|\mathcal{P}(A)|>|A|$。\\
+序数后继 & $\alpha+1=\alpha\cup\{\alpha\}$；极限序数为非后继非零。\\
+对角集 & $D=\{a\in A:a\notin f(a)\}$。\\
+罗素集合 & $R=\{x:x\notin x\}$，满足 $R\in R\iff R\notin R$。\\
+数列极限 & $\forall\varepsilon>0\,\exists N\,\forall n>N:\ |x_n-a|<\varepsilon$。\\
+函数极限 & $\forall\varepsilon>0\,\exists\delta>0:\ 0<|x-x_0|<\delta\Rightarrow|f(x)-L|<\varepsilon$。\\
+导数差商 & $f'(x)=\lim_{h\to0}\dfrac{f(x+h)-f(x)}{h}$。\\
+级数和 & $\displaystyle\sum_{n=1}^{\infty}a_n=\lim_{N\to\infty}\sum_{n=1}^{N}a_n$。\\
+CH 与 GCH & CH：$2^{\aleph_0}=\aleph_1$；GCH：$2^{\aleph_\alpha}=\aleph_{\alpha+1}$。\\
+正则与强极限 & $\operatorname{cf}(\kappa)=\kappa$；$\lambda<\kappa\Rightarrow2^\lambda<\kappa$。\\
+可测基数 & $\kappa$ 上存在非主、$\kappa$-完备超滤子。\\
+单子与标准部分 & $\operatorname{monad}(r)=\{x:|x-r|\text{ 为无穷小}\}$，$r=\operatorname{st}(x)$。\\
+Hartogs 数 & $h(A)$ 为不能单射入 $A$ 的最小序数。\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表（古希腊至 20 世纪后期）}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+约前 350 & 亚里士多德《物理学》第三卷区分潜无限与实无限 & 潜无限立场成为近两千年主流界线。\\
+前 5 世纪 & 芝诺提出二分法、阿基里斯等悖论 & 无限可分与运动的关系进入论证视野。\\
+前 4 世纪 & 欧多克索斯创立穷竭法 & 几何逼近获得严格的归谬形式。\\
+前 3 世纪 & Archimedes 用穷竭法求圆周与抛物弓形面积 & 潜无限程序用于具体求积。\\
+1638 & Galileo《两门新科学》记录平方数与自然数配对 & 早期触及与真子集等势的特征。\\
+1684 & Leibniz 发表微分法则论文（Acta Eruditorum） & $dx,dy$ 记号与微分算法公开。\\
+1687 & Newton《自然哲学的数学原理》以最终比表述流数 & 回避固定无穷小量的早期尝试。\\
+1734 & Berkeley《分析家》批评消失量的鬼魂 & 无穷小概念矛盾被公开指出。\\
+1821 & Cauchy《分析教程》以极限与收敛组织分析 & 分析严格化的起点文本。\\
+1844 & Liouville 构造出具体超越数 & 超越数存在性首次由构造给出。\\
+1851 & Bolzano《无限的悖论》身后出版 & Cantor 之前最系统的无限现象汇编。\\
+1872 & Dedekind 分割与 Cantor 柯西序列两种实数构造发表 & 实数系作为完备总体进入数学。\\
+1874 & Cantor 证明实代数数可数、实数不可数（Crelle 77） & 无限第一次分出大小等级。\\
+1878 & Cantor 证明 $\mathbb{R}$ 与 $\mathbb{R}^n$ 等势（Crelle 84） & 维数差别不能由基数刻画。\\
+1883 & Cantor《一般集合论基础》引入超限序数与数类 & 序数理论成形。\\
+1888 & Dedekind《数是什么》以与真子集等势定义无限集 & 无限集获得不依赖计数的定义。\\
+1891 & Cantor 发表对角线法证明实数不可数 & 对角构造成为不可数论证标准形式。\\
+1902 & Russell 致信 Frege 陈述自指集合矛盾 & 朴素概括原则的裂缝公开化。\\
+1904 & Zermelo 发表良序定理证明（Math. Ann. 59） & 选择公理被推到争论中心。\\
+1908 & Zermelo 公理化集合论；Russell 提出类型论 & 限制集合形成的两条路线分立。\\
+1924 & Banach 与 Tarski 发表有限块分球定理（Fund. Math. 6） & AC 的反直觉后果集中显现。\\
+1930 & Ulam 一般测度论文引出可测基数；Zermelo 刻画边界基数 & 大基数谱系起步。\\
+1931 & Gödel 发表不完备性定理 & 形式系统的证明边界被划定。\\
+1936 & Turing 与 Church 建立等价可计算模型 & 可计算边界与停机问题进入数学。\\
+1938–1939 & Gödel 构造可构成集 $L$，证明 CH 与 AC 相对一致 & 独立性研究的内模型开端。\\
+1961 & Robinson 提出非标准分析 & 无穷小在扩充数系中重新合法化。\\
+1963–1964 & Cohen 用力迫法构造 $\neg$CH 模型（PNAS 50、51） & CH 对 ZFC 的独立性完整成立。\\
+1967 & Levy 与 Solovay 证明可测基数在力迫扩张中保持 & 大基数不裁决连续统假设。\\
+1970 & Solovay 全可测实数集模型；Easton 正则基数幂集结果 & 独立模型与幂集取值框架展开。\\
+1975 & Loeb 发表非标准到标准测度空间的转换构造 & 非标准方法对接测度论。\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「无限就是一个很大的数。」基数不能加一变大，$\aleph_0+1=\aleph_0$；无限与有限是性质差别，不是规模差别。
+  \item 「部分一定小于整体。」只对有限集成；无限集可与真子集等势，如自然数与平方数配对。
+  \item 「可数就是能数完。」可数指可排成不重不漏的序列，序列没有最后一项；数完是有限集性质。
+  \item 「实数不可数是因为小数位数无限长。」自然数序列同样无限写下去仍可数；根源是配不出双射，不是位数多。
+  \item 「平面上的点比线段上的点多。」两者作为集合等势，多出的是维数与面积结构，不是元素个数。
+  \item 「不可数就是无穷多个、怎么数都数不完。」可数集同样数不完；不可数判据是不存在到 $\mathbb{N}$ 的双射。
+  \item 「序数就是基数的另一个名字。」序数看排列次序，基数看能否配对；$\omega$ 与 $\omega+1$ 基数相同而序型不同。
+  \item 「$\omega+1$ 多一个元素所以基数变大。」序型抬高而基数不变，$\omega+1$ 仍可数。
+  \item 「元素能一一配对，两个有序集就同序型。」序型要求保序双射；普通双射不保序不能区分序型。
+  \item 「$2^{\aleph_0}$ 按定义就是 $\aleph_1$。」两者是否相等正是 CH 内容，在 ZFC 内既不可证也不可反驳。
+  \item 「无限个可数集之并一定用不到任何公理。」一般情形同时取枚举规则需要可数选择；有固定显式规则时不需要。
+  \item 「基数指数跟整数指数一样底数大结果就大。」无限处有吸收与重排，$\aleph_0^{\aleph_0}=2^{\aleph_0}$。
+  \item 「选择公理就是承认可以随便挑元素，谁都会同意。」有限选取可证，无限同时选取是独立强度的公理，伴随分球等后果。
+  \item 「拒绝选择公理就不能研究无限数学。」DC 与可数选择支撑大部分逐次构造；受限的是无规则存在性断言，不是无限对象。
+  \item 「Banach–Tarski 悖论说明集合论公理自相矛盾。」它是反直觉后果而非逻辑矛盾；ZF 加 AC 已知相容。
+  \item 「悖论证明了实无限不存在。」悖论由概括原则过宽导出，限制集合形成后无限总体仍合法。
+  \item 「公理化就是禁止集合包含自己。」挡住悖论的是分离公理；排除自属的正则公理作用不同。
+  \item 「极限是一个无限靠近但到不了的数。」极限是过程被量词控制的方式，序列没有最后一项可供抵达。
+  \item 「非标准证明得到标准分析证不出的结论。」转移原理保证标准命题两套体系等价，差别在推理路径长短。
+  \item 「停机问题只是还没找到算法。」对角构造在任意合理模型下排除判定器存在，是模型无关的不可判定性。
+\end{enumerate}

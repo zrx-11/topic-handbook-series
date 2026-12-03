@@ -8,7 +8,6 @@
   "parts": 2,
   "deps": [
     "cpu-book",
-    "logic-book",
     "sys-book"
   ],
   "metrics": {

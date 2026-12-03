@@ -1,0 +1,223 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、层次放置估算}
+\begin{itemize}
+  \item 适用条件：判断一份数据应落在哪一档存储。输入：工作集规模、访问频率、时延要求、可接受成本。边界：只做档位排序，不替代器件选型；局部性假设不成立时分层收益下降。
+\end{itemize}
+
+\noindent\textbf{二、顺序写与随机写代价对照}
+\begin{itemize}
+  \item 适用条件：比较同一介质上相邻写与离散写的操作次数与时延。输入：请求块大小、写位置分布、介质类型。边界：机械盘代价来自机械运动，闪存代价来自擦除回收，两者不可直接换算成同一时间常数。
+\end{itemize}
+
+\noindent\textbf{三、冗余容量估算}
+\begin{itemize}
+  \item 适用条件：比较副本与纠删码的裸容量占用。输入：原始数据量 $V$、副本数 $r$、编码参数 $k+m$。边界：只计静态容量，不计副本与编码的写放大、修复流量；故障容忍上限另行评估。
+\end{itemize}
+
+\noindent\textbf{四、编码修复流量估算}
+\begin{itemize}
+  \item 适用条件：评估一块编码块丢失后的重建成本。输入：分组大小 $k$、块大小、存活块位置。边界：读取量随 $k$ 增大，解码计算与网络带宽未计入；修复窗口内的再损坏风险另按冗余度判断。
+\end{itemize}
+
+\noindent\textbf{五、写放大与寿命估算}
+\begin{itemize}
+  \item 适用条件：评估闪存盘在给定写入强度下的磨损趋势。输入：上层写入量、写放大系数、预留空间比例。边界：擦写次数额定量级来自厂商规格，保持年限随温度与负载变化；估算不替代可靠性实测。
+\end{itemize}
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+磁盘物理扇区 & 512 字节 / 4096 字节 & 传统 512B，现代大容量盘多为 4 KiB，以设备规格为准。\\
+NAND 闪存页 & 通常数千字节 & 页为编程与读出单位，具体随器件型号。\\
+闪存擦除块 & 含多页 & 擦除以块为单位，粒度大于写粒度。\\
+GFS 数据块 & 64 MB 量级 & 见 GFS 公开论文（2003）块尺寸设计。\\
+GFS 副本数 & 3 份 & 见 GFS 公开论文副本放置设计。\\
+RAID 0 & 纯条带，无冗余 & 容错数 0，坏一盘即整组残缺。\\
+RAID 1 & 镜像，完整副本 & 容错数 1，容量利用率随副本数下降。\\
+RAID 5 & 单校验分布 & 容错数 1，小写伴随读改写。\\
+RAID 6 & 双校验 & 容错数 2，写两次校验，代价更高。\\
+三副本冗余容量 & $3V$ & 原始数据 $V$ 的三副本裸容量占用。\\
+纠删码配置示例 & $12+4$ & 12 数据块加 4 校验块，冗余度 $16/12$。\\
+持久内存档位 & 介于主存与固态盘之间 & 时延近内存量级，非易失，容量成本居中。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1956 & IBM 350 RAMAC & 磁盘以可直接定位块设备进入谱系，寻址对应盘片几何。\\
+1969—1971 & Unix 研究系统文件组织 & 索引节点与目录项分离，元数据独立于内容存放。\\
+1978 前后 & 多盘并行阵列讨论 & 条带化与冗余思路先于 RAID 命名出现。\\
+1988 & RAID 分级框架 & 镜像、条带、校验整理为可比较的级别谱系。\\
+1987—1988 & NOR 与 NAND 闪存产品分化 & NOR 面向代码随机读，NAND 面向大容量存储。\\
+1991 & 日志结构文件系统 LFS & 写入反转顺序追加，后台段清理回收空间。\\
+2003 & GFS 集群文件系统 & 节点故障常态化，大块多副本加追加写模型。\\
+2006—2007 & Bigtable 与 Dynamo & 分层落盘与一致性哈希副本放置两条路线。\\
+2013 & 三维堆叠 NAND & 密度提升由平面缩微转向垂直层数堆叠。\\
+2016—2018 & 开放通道 SSD 与 ZNS & 映射与擦除约束部分上移主机软件，接口显式分区。\\
+2017 & 持久内存产品尝试 & 内存寻址级非易失存储插入主存与块设备之间。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：列出层次档位并区分易失与非易失；要点是寄存器、缓存、主存为易失，磁盘、闪存、磁带为非易失，档位按时延由快到慢排列。
+  \item 第 2 章选题：区分磁记录、闪存与光记录的状态保持方式；要点是磁畴取向、俘获电荷、凹坑反射率，改写能力各有约束。
+  \item 第 3 章选题：写出 CHS 三参数与 LBA 的抽象差别；要点是几何编址依赖设备参数，线性编号把几何藏进设备内部。
+  \item 第 4 章选题：区分文件内容与元数据；要点是大小、时间戳、块位置属元数据，目录项存名字与节点编号。
+  \item 第 5 章选题：给定块大小与文件长度算占用块数与内部碎片；要点是向上取整到整块，余数部分即内部碎片。
+  \item 第 6 章选题：说明顺序写便宜、随机写贵的介质根源；要点是机械盘寻道旋转等待，闪存擦除回收压力。
+  \item 第 7 章选题：判断三种崩溃位置应重做还是撤销；要点是以提交标记为界，已提交未落完重做，未提交撤销。
+  \item 第 8 章选题：给定盘数与级别算可用容量与容错数；要点是镜像按组、校验按校验块数，RAID 5 容忍单块。
+  \item 第 9 章选题：比较磁鼓、磁带、磁盘在速度与容量上的分工；要点是快而小、慢而大、居中可定位。
+  \item 第 10 章选题：比较硬链接与符号链接的跨系统与失效行为；要点是硬链接指节点不跨系统，符号链接记路径可悬空。
+  \item 第 11 章选题：描述 RAID 5 小写的读改写步骤；要点是读旧数据与旧校验，算新校验，写回校验位置。
+  \item 第 12 章选题：列出 LFS 顺序化之后的新代价；要点是旧版本占空间、清理争带宽、读路径多一层间接。
+  \item 第 13 章选题：估算三副本与 $12+4$ 编码的裸容量利用率；要点是三分之一对四分之三，编码冗余度 $(k+m)/k$。
+  \item 第 14 章选题：说明 Bigtable 从记录到介质的分层落点；要点是记录格式、有序文件、块副本、介质四层。
+  \item 第 15 章选题：比较 NOR 与 NAND 的读出方式、密度与成本；要点是字节随机读对页组织密度。
+  \item 第 16 章选题：比较副本修复与编码修复的读取量差别；要点是单份拷贝复制，编码需读多块解码。
+  \item 第 17 章选题：列出平面 NAND 缩微的三类压力；要点是干扰增强、保持窗口变窄、良率成本上升。
+  \item 第 18 章选题：写出对象、桶与对象键的关系；要点是扁平键名标识对象，桶为命名管理边界。
+  \item 第 19 章选题：区分传统 SSD FTL 与开放通道在映射职责上的位置；要点是固件内部映射对主机参与映射与放置。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item R. W. Hamming, Error Detecting and Error Correcting Codes. \emph{Bell System Technical Journal} 29(2), 1950.
+  \item I. S. Reed, G. Solomon, Polynomial Codes Over Certain Finite Fields. \emph{Journal of the Society for Industrial and Applied Mathematics} 8(2), 1960.
+  \item D. A. Patterson, G. Gibson, R. H. Katz, A Case for Redundant Arrays of Inexpensive Disks (RAID). \emph{ACM SIGMOD Record} 17(3), 1988.
+  \item M. Rosenblum, J. K. Ousterhout, The Design and Implementation of a Log-Structured File System. \emph{Proc. ACM SOSP}, 1991.
+  \item S. Ghemawat, H. Gobioff, S.-T. Leung, The Google File System. \emph{Proc. ACM SOSP}, 2003.
+  \item G. DeCandia 等, Dynamo: Amazon's Highly Available Key-value Store. \emph{Proc. ACM SOSP}, 2007.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item P. M. Chen, E. K. Lee, G. Gibson, R. H. Katz, D. A. Patterson, RAID: High-Performance, Reliable Secondary Storage. \emph{ACM Computing Surveys} 26(2), 1994.
+  \item A. G. Dimakis, K. Ramchandran, R. Wu, Y. Suh, A Survey on Network Codes for Distributed Storage. \emph{Proceedings of the IEEE} 99(3), 2011.
+  \item J. Gray, A. Reuter, \emph{Transaction Processing: Concepts and Techniques}. Morgan Kaufmann, 1993（日志、提交与恢复的工程综述）.
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item A. Silberschatz, P. B. Galvin, G. Gagne, \emph{Operating System Concepts}. Wiley（文件系统、磁盘调度与空闲管理章节）.
+  \item A. S. Tanenbaum, \emph{Modern Operating Systems}. Pearson（文件系统与存储设备接口章节）.
+  \item D. A. Patterson, J. L. Hennessy, \emph{Computer Organization and Design}. Elsevier（存储层次与开销模型章节）.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+HDD & Hard Disk Drive，机械磁盘驱动器，见第 2 章。\\
+SSD & Solid State Drive，固态盘，见第 7 章。\\
+NAND & NAND flash，与 NOR 对应的高密度闪存类型，见第 2 章。\\
+NOR & NOR flash，便于字节随机读出的闪存类型，见第 2 章。\\
+FTL & Flash Translation Layer，闪存转换层，见第 7 章。\\
+LBA & Logical Block Address，逻辑块地址，见第 3 章。\\
+CHS & Cylinder-Head-Sector，柱面-磁头-扇区编址，见第 3 章。\\
+DMA & Direct Memory Access，直接存储器访问，见第 3 章。\\
+RAID & Redundant Array of Inexpensive (Independent) Disks，冗余磁盘阵列，见第 8 章。\\
+EC & Erasure Coding，纠删码，见部二第 8 章。\\
+FS & File System，文件系统，见第 4 章。\\
+WAL & Write-Ahead Log，写前日志，见第 7 章。\\
+ZNS & Zoned Namespace，分区命名空间，见部二第 11 章。\\
+PMem & Persistent Memory，持久内存，见部二第 10 章。\\
+inode & index node，索引节点，见第 4 章。\\
+SSTable & 有序不可变表文件，Bigtable 底层文件格式，见部二第 6 章。\\
+$k,m$ & 纠删码数据块数与校验块数，见附录 B。\\
+$r$ & 副本数，见附录 B。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：早期磁盘按几何编址导致的换盘错位}
+\begin{itemize}
+  \item 时间线：1950 年代 RAMAC 及早期磁盘对外给出柱面、磁头、扇区几何地址；上层程序按当时盘规格推算记录位置；更换不同几何的磁盘后，地址对应关系不再成立。
+  \item 根因：直接寻址把设备物理结构暴露给上层，地址与器件参数强绑定；介质几何变化时，上层没有隔离层负责翻译。
+  \item 可迁移教训：对外编号与内部物理位置分层，是可维护性的前提；任何把器件细节直接透传到上层的设计，都会在换型时付出错位代价。
+\end{itemize}
+
+\noindent\textbf{案例二：日志结构写入快于回收导致的空间积压}
+\begin{itemize}
+  \item 时间线：日志结构文件系统把变更顺序追加到日志尾部，旧段由后台清理搬迁有效块并释放；当写入产生陈旧记录的速度长期高于清理速度，可用空间被旧版本占满，在线响应在清理高峰期抖动。
+  \item 根因：追加写优化了前台路径，但回收是后置的必要步骤；回收节奏与负载不匹配时，顺序化收益被积压成本抵消。
+  \item 可迁移教训：任何只优化写入路径的结构都要同步回答回收与容量归宿；前后台操作必须分别记账，不能只看接口延迟。
+\end{itemize}
+
+\noindent\textbf{案例三：阵列重建窗口内的再损坏风险}
+\begin{itemize}
+  \item 时间线：单盘阵列中一块设备损坏，进入降级运行；重建要读出剩余完好盘数据，边推算边写新盘；重建期间业务读写与恢复流量叠加，冗余度暂时下降，若此时再坏一块超出校验容忍，数据不可恢复。
+  \item 根因：冗余只在正常状态下提供保护，修复需要时间，窗口内系统处于低冗余承压状态；重建速度与监测备件安排直接决定风险暴露长度。
+  \item 可迁移教训：评估可靠性必须计入恢复窗口，而不只计静态冗余份数；故障后的补齐速度和检测能力，与冗余级别同等重要。
+\end{itemize}

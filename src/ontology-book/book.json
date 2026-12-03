@@ -8,11 +8,8 @@
   "parts": 2,
   "deps": [
     "being-book",
-    "logic-book",
     "meta-book",
-    "method-book",
-    "sign-book",
-    "think-book"
+    "sign-book"
   ],
   "metrics": {
     "pages": 78,

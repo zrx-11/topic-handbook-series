@@ -1,0 +1,16 @@
+{
+  "slug": "infinity-book",
+  "title": "无穷",
+  "subtitle": "一部关于无限对象的构造、悖论与边界的演化史",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 31,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 97,
+    "bookmarks": 209,
+    "cjk_chars": 56842
+  },
+  "src_hash": "ba3bfe8b8aa8a25fdd6f2e4e1fa9fcdef6ad380bd583f0213509fe11581d03e3"
+}

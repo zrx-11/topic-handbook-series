@@ -1,0 +1,23 @@
+{
+  "slug": "thermo-book",
+  "title": "热力学与统计物理",
+  "subtitle": "一部关于熵、系综与相变的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "宏观的熵与微观的计数如何对上：热力学定律、状态函数与相变、系综与配分函数、涨落与不可逆性的代价。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "热力学与统计物理",
+  "sub": "熵、系综与相变",
+  "order": 94,
+  "boundary": {
+    "with": [
+      "力学",
+      "概率"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

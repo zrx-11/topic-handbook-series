@@ -1,0 +1,23 @@
+{
+  "slug": "genetics-book",
+  "title": "遗传学",
+  "subtitle": "一部关于分离、连锁与群体频率的手册",
+  "category": "科学与方法",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "性状如何在世代间传递与被改写：孟德尔式分离、连锁与重组、突变与修复、群体频率与数量性状、以及基因型到表型的非直线关系。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "遗传学",
+  "sub": "分离、连锁与群体频率",
+  "order": 87,
+  "boundary": {
+    "with": [
+      "细胞生物学",
+      "统计"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

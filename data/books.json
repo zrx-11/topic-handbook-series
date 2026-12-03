@@ -5,7 +5,7 @@
     "data/pdf-links.json",
     "data/interref.json"
   ],
-  "count": 63,
+  "count": 72,
   "books": [
     {
       "order": "00-1",
@@ -25,91 +25,6 @@
       "cjk_chars": 18917
     },
     {
-      "order": "00-2",
-      "no": "00-2",
-      "slug": "pre-algo",
-      "name": "算法",
-      "category": "前史六卷",
-      "group": "pre",
-      "parts": 2,
-      "chapters": 31,
-      "sections": 124,
-      "pages": 78,
-      "bookmarks": 157,
-      "positioning": "从冒泡到 FFT：一部用复杂度换可行性的历史",
-      "deps": [],
-      "src_hash": "7b6339c9a47854e07d9bbf16cb68c002401ea4a9fec01b4e152c9431e95285a1",
-      "cjk_chars": 19031
-    },
-    {
-      "order": "00-3",
-      "no": "00-3",
-      "slug": "pre-os",
-      "name": "操作系统",
-      "category": "前史六卷",
-      "group": "pre",
-      "parts": 2,
-      "chapters": 31,
-      "sections": 167,
-      "pages": 66,
-      "bookmarks": 200,
-      "positioning": "从批处理到虚拟内存：把硬件包装成抽象",
-      "deps": [],
-      "src_hash": "94765ca0763ed56f8f625084ec8182f6884738ac6613d340ef380706260edccc",
-      "cjk_chars": 18308
-    },
-    {
-      "order": "00-4",
-      "no": "00-4",
-      "slug": "pre-ai",
-      "name": "人工智能",
-      "category": "前史六卷",
-      "group": "pre",
-      "parts": 2,
-      "chapters": 31,
-      "sections": 151,
-      "pages": 66,
-      "bookmarks": 184,
-      "positioning": "从感知机到缩放定律：一部把智能拆成任务的历史",
-      "deps": [],
-      "src_hash": "ce264e7b949ac608180d934a3b0e3e62124d8f07c979e3e6012ab53b4a7cc34d",
-      "cjk_chars": 17707
-    },
-    {
-      "order": "00-5",
-      "no": "00-5",
-      "slug": "pre-cnn",
-      "name": "卷积神经网络",
-      "category": "前史六卷",
-      "group": "pre",
-      "parts": 2,
-      "chapters": 31,
-      "sections": 135,
-      "pages": 91,
-      "bookmarks": 168,
-      "positioning": "从手工特征到卷积核，再到注意力接管",
-      "deps": [],
-      "src_hash": "24454d9c8b9a1175668477bf474679a1824e13b2fdbb828467fce71486c11314",
-      "cjk_chars": 23267
-    },
-    {
-      "order": "00-6",
-      "no": "00-6",
-      "slug": "pre-combined",
-      "name": "从注意力到 Transformer",
-      "category": "前史六卷",
-      "group": "pre",
-      "parts": 2,
-      "chapters": 31,
-      "sections": 145,
-      "pages": 174,
-      "bookmarks": 474,
-      "positioning": "一个注意力算子的十三年，和一个容器的九次改装",
-      "deps": [],
-      "src_hash": "c86583ace3a225937eb10790c00c36dd331289cae81647ec91d3296e8a858e78",
-      "cjk_chars": 65803
-    },
-    {
       "order": "01",
       "no": "01",
       "slug": "lang-book",
@@ -123,12 +38,27 @@
       "bookmarks": 201,
       "positioning": "从机器码到 Rust，一部用抽象换控制的历史",
       "deps": [
-        "cpu-book",
-        "sys-book",
-        "vibe-book"
+        "sys-book"
       ],
       "src_hash": "70308f9759d8690a6777b1298940737db5b585612d85046215fffc3c7bfd419f",
       "cjk_chars": 33288
+    },
+    {
+      "order": "00-2",
+      "no": "00-2",
+      "slug": "pre-algo",
+      "name": "算法",
+      "category": "前史六卷",
+      "group": "pre",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 124,
+      "pages": 79,
+      "bookmarks": 159,
+      "positioning": "从冒泡到 FFT：一部用复杂度换可行性的历史",
+      "deps": [],
+      "src_hash": "7b6339c9a47854e07d9bbf16cb68c002401ea4a9fec01b4e152c9431e95285a1",
+      "cjk_chars": 19031
     },
     {
       "order": "02",
@@ -154,6 +84,23 @@
       "cjk_chars": 34890
     },
     {
+      "order": "00-3",
+      "no": "00-3",
+      "slug": "pre-os",
+      "name": "操作系统",
+      "category": "前史六卷",
+      "group": "pre",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 167,
+      "pages": 66,
+      "bookmarks": 200,
+      "positioning": "从批处理到虚拟内存：把硬件包装成抽象",
+      "deps": [],
+      "src_hash": "94765ca0763ed56f8f625084ec8182f6884738ac6613d340ef380706260edccc",
+      "cjk_chars": 18308
+    },
+    {
       "order": "03",
       "no": "03",
       "slug": "logic-book",
@@ -168,13 +115,27 @@
       "positioning": "从三段论到形式化数学，系统怎样被刻画与推翻",
       "deps": [
         "combgraph-book",
-        "computer-book",
-        "formal-book",
-        "ontology-book",
         "quantum-book"
       ],
       "src_hash": "ed53b78847521bb1336396a1691afb3cb154cb0f1b978d7273c2a5d82ee9c35e",
       "cjk_chars": 30518
+    },
+    {
+      "order": "00-4",
+      "no": "00-4",
+      "slug": "pre-ai",
+      "name": "人工智能",
+      "category": "前史六卷",
+      "group": "pre",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 151,
+      "pages": 66,
+      "bookmarks": 184,
+      "positioning": "从感知机到缩放定律：一部把智能拆成任务的历史",
+      "deps": [],
+      "src_hash": "ce264e7b949ac608180d934a3b0e3e62124d8f07c979e3e6012ab53b4a7cc34d",
+      "cjk_chars": 17707
     },
     {
       "order": "04",
@@ -190,12 +151,27 @@
       "bookmarks": 188,
       "positioning": "从图书馆的卡片，到向量库里最近邻的那一条",
       "deps": [
-        "halluc-book",
-        "llm-book",
         "prob-book"
       ],
       "src_hash": "370780f30dbb2c34281e35afeca78107938e26b4c0f40e8166f63eb8a923989b",
       "cjk_chars": 36299
+    },
+    {
+      "order": "00-5",
+      "no": "00-5",
+      "slug": "pre-cnn",
+      "name": "卷积神经网络",
+      "category": "前史六卷",
+      "group": "pre",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 135,
+      "pages": 91,
+      "bookmarks": 168,
+      "positioning": "从手工特征到卷积核，再到注意力接管",
+      "deps": [],
+      "src_hash": "24454d9c8b9a1175668477bf474679a1824e13b2fdbb828467fce71486c11314",
+      "cjk_chars": 23267
     },
     {
       "order": "05",
@@ -215,13 +191,29 @@
         "measure-book",
         "nonlinear-book",
         "optimization-book",
-        "prob-book",
         "science-book",
         "sys-book",
         "tool-book"
       ],
       "src_hash": "e2aa9fd119b5b4e6f1e879b6e1f4a59ddc3a2b80fd7664a4e5f7def5ee94a335",
       "cjk_chars": 37834
+    },
+    {
+      "order": "00-6",
+      "no": "00-6",
+      "slug": "pre-combined",
+      "name": "从注意力到 Transformer",
+      "category": "前史六卷",
+      "group": "pre",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 145,
+      "pages": 174,
+      "bookmarks": 474,
+      "positioning": "一个注意力算子的十三年，和一个容器的九次改装",
+      "deps": [],
+      "src_hash": "c86583ace3a225937eb10790c00c36dd331289cae81647ec91d3296e8a858e78",
+      "cjk_chars": 65803
     },
     {
       "order": "06",
@@ -238,8 +230,6 @@
       "positioning": "从插线的电子管机器，到封装里的加速器",
       "deps": [
         "computer-book",
-        "lang-book",
-        "matrix-book",
         "proxy-book"
       ],
       "src_hash": "ad353a49f77117e73cedfc84799e350838131a557e226b8320469a74b43a07c1",
@@ -260,7 +250,6 @@
       "positioning": "从占满房间的一台机器，到桌面、机房与机柜",
       "deps": [
         "cpu-book",
-        "logic-book",
         "sys-book"
       ],
       "src_hash": "a4b98661ad6f16bb3f016bf5c2e94a1d8bc7bb321c34d32e751643388a5aabbf",
@@ -304,9 +293,7 @@
       "positioning": "从把消息变成符号，到在噪声里把符号送过去",
       "deps": [
         "conv-book",
-        "prob-book",
         "proxy-book",
-        "quantum-book",
         "sign-book"
       ],
       "src_hash": "03503135aefd16375348c848a34527e70ed88c70f1b82dd67a6428785dc430ac",
@@ -398,7 +385,6 @@
       "positioning": "从弦振动的叠加，到算子在芯片上的每一次滑动",
       "deps": [
         "info-book",
-        "matrix-book",
         "nonlinear-book"
       ],
       "src_hash": "0c78ce34cd704b3203805ddcdfa348fdba3f73b9f088227e49547b0e9cecc0c7",
@@ -418,13 +404,9 @@
       "bookmarks": 186,
       "positioning": "从一张系数表，到硅片上的矩阵乘指令",
       "deps": [
-        "conv-book",
-        "cpu-book",
-        "llm-book",
         "measure-book",
         "nonlinear-book",
-        "optimization-book",
-        "quantum-book"
+        "optimization-book"
       ],
       "src_hash": "0b7335897d197b6e34f0915a090a9a4e7cd56035f3f802316ba5e1d4dcb00185",
       "cjk_chars": 26596
@@ -443,11 +425,7 @@
       "bookmarks": 180,
       "positioning": "从赌桌上的分注，到测度公理，再到机器上的采样",
       "deps": [
-        "halluc-book",
-        "index-book",
-        "info-book",
-        "measure-book",
-        "model-book"
+        "index-book"
       ],
       "src_hash": "d52617470aa37b284b3010c65184a9e84d7a092a31997ed51ee37f299c8f1782",
       "cjk_chars": 25957
@@ -491,9 +469,7 @@
       "deps": [
         "matrix-book",
         "model-book",
-        "nonlinear-book",
-        "prob-book",
-        "science-book"
+        "nonlinear-book"
       ],
       "src_hash": "a66e52138309414369634dc0ca69ce68a19acf36705a2b67b42fb838c2765a1e",
       "cjk_chars": 23716
@@ -513,7 +489,6 @@
       "positioning": "从把自然写成方程，到把方法本身做成制度",
       "deps": [
         "hist-book",
-        "measure-book",
         "meta-book",
         "method-book",
         "model-book",
@@ -536,9 +511,7 @@
       "bookmarks": 180,
       "positioning": "从三段论与归纳，到一套可复现的研究流程",
       "deps": [
-        "ontology-book",
-        "science-book",
-        "vibe-book"
+        "science-book"
       ],
       "src_hash": "efb1e5b17d2db2a32d76e78e67a849d9f3b468dcdf5911e6027fdf00ad1f6033",
       "cjk_chars": 35767
@@ -600,9 +573,7 @@
       "bookmarks": 191,
       "positioning": "从关联佯谬，到逻辑比特与有限边界",
       "deps": [
-        "info-book",
-        "logic-book",
-        "matrix-book"
+        "logic-book"
       ],
       "src_hash": "a4484dc8edfab0744b43677036f5bc2ee92ec9a3f0dcb7d87dedef56b9b37024",
       "cjk_chars": 29129
@@ -622,11 +593,8 @@
       "positioning": "从追问什么存在，到把世界切成可计算的类",
       "deps": [
         "being-book",
-        "logic-book",
         "meta-book",
-        "method-book",
-        "sign-book",
-        "think-book"
+        "sign-book"
       ],
       "src_hash": "a86e72ff53cc99fe0b4422455594f4e32e04f36998d685c4d5f127a488f1b032",
       "cjk_chars": 32539
@@ -692,7 +660,6 @@
         "agent-book",
         "halluc-book",
         "llm-book",
-        "ontology-book",
         "sign-book",
         "tool-book"
       ],
@@ -713,9 +680,7 @@
       "bookmarks": 205,
       "positioning": "系统为什么自信地生成不存在的东西，人为什么把它当真",
       "deps": [
-        "index-book",
         "llm-book",
-        "prob-book",
         "think-book"
       ],
       "src_hash": "5beaf8f19db6528b72c8084d273441d680c6e7c8457fc9fdf4c65f9d15d7152e",
@@ -736,8 +701,6 @@
       "positioning": "从数词表上的条件概率，到用算力与对齐换来的系统",
       "deps": [
         "halluc-book",
-        "index-book",
-        "matrix-book",
         "sys-book",
         "think-book"
       ],
@@ -781,9 +744,7 @@
       "bookmarks": 180,
       "positioning": "从编译器把源码翻成机器码，到只管说想要什么",
       "deps": [
-        "agent-book",
-        "lang-book",
-        "method-book"
+        "agent-book"
       ],
       "src_hash": "01cfd5b88dd41ec78759af8ae1925b25f8ffc7f5afea504a9308f5bdeb014d4c",
       "cjk_chars": 42182
@@ -931,11 +892,9 @@
       "chapters": 32,
       "sections": 211,
       "pages": 121,
-      "bookmarks": 245,
+      "bookmarks": 236,
       "positioning": "把保密与破解看成相对攻击者模型与资源代价的体制比较：从替换密码、对称与公钥体制，到归约证明、侧信道、后量子标准化与工程部署。",
-      "deps": [
-        "number-book"
-      ],
+      "deps": [],
       "src_hash": "f6c0cbcc4ba306850d25866274903f3b8ae6d5fbdc73c6e5c90a6d63530e6291",
       "cjk_chars": 73215
     },
@@ -1055,8 +1014,7 @@
       "bookmarks": 220,
       "positioning": "",
       "deps": [
-        "algebra-book",
-        "crypto-book"
+        "algebra-book"
       ],
       "src_hash": "5aa7ac63a4fa231a53599a6a6a189fdc7acc8f8183594f6be8b3f8bfd7b9a00f",
       "cjk_chars": 50059
@@ -1138,8 +1096,7 @@
       "bookmarks": 200,
       "positioning": "",
       "deps": [
-        "combgraph-book",
-        "logic-book"
+        "combgraph-book"
       ],
       "src_hash": "ffe38f39053bd84e507b972beb1c19037b1c5d6fc9163de1ed7e1a27a09a2443",
       "cjk_chars": 19307
@@ -1281,6 +1238,159 @@
       "deps": [],
       "src_hash": "2477f99af2eae4bdb4088d25291572904aa93e4030896c4d0bd344fa6a53be80",
       "cjk_chars": 27535
+    },
+    {
+      "order": "58",
+      "no": "58",
+      "slug": "infinity-book",
+      "name": "无穷",
+      "category": "数学与形式",
+      "group": "new",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 176,
+      "pages": 97,
+      "bookmarks": 209,
+      "positioning": "一部关于无限对象的构造、悖论与边界的演化史",
+      "deps": [],
+      "src_hash": "ba3bfe8b8aa8a25fdd6f2e4e1fa9fcdef6ad380bd583f0213509fe11581d03e3",
+      "cjk_chars": 56842
+    },
+    {
+      "order": "59",
+      "no": "59",
+      "slug": "set-book",
+      "name": "集合",
+      "category": "数学与形式",
+      "group": "new",
+      "parts": 2,
+      "chapters": 30,
+      "sections": 168,
+      "pages": 94,
+      "bookmarks": 200,
+      "positioning": "一部从朴素直观到公理系统的历史",
+      "deps": [],
+      "src_hash": "fe8ec3cd8806e6a9e8f42c5cb26fd1b051d93fe786a634bec7569433ae84331e",
+      "cjk_chars": 53539
+    },
+    {
+      "order": "60",
+      "no": "60",
+      "slug": "computability-book",
+      "name": "可计算性",
+      "category": "计算与机器",
+      "group": "new",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 176,
+      "pages": 98,
+      "bookmarks": 209,
+      "positioning": "一部关于什么能被机器算出的边界史",
+      "deps": [],
+      "src_hash": "8d9879c6615e25e770a2bc59612bac01c5bfe4a35dbbf111795a326a7c5adcc1",
+      "cjk_chars": 61006
+    },
+    {
+      "order": "61",
+      "no": "61",
+      "slug": "functional-book",
+      "name": "泛函",
+      "category": "数学与形式",
+      "group": "new",
+      "parts": 2,
+      "chapters": 30,
+      "sections": 155,
+      "pages": 81,
+      "bookmarks": 187,
+      "positioning": "函数空间上的分析：空间结构、完备性与三大基本定理",
+      "deps": [],
+      "src_hash": "137afd2c95534a88b6c7ca8c4404a2fbeb22d1a45bf50d82e0844ff628ae71fa",
+      "cjk_chars": 44821
+    },
+    {
+      "order": "62",
+      "no": "62",
+      "slug": "operator-book",
+      "name": "算子",
+      "category": "数学与形式",
+      "group": "new",
+      "parts": 2,
+      "chapters": 30,
+      "sections": 166,
+      "pages": 98,
+      "bookmarks": 198,
+      "positioning": "一部从矩阵到算子的谱与扰动史",
+      "deps": [],
+      "src_hash": "ea214c93eb4a5521fa03356ba845d05d33918d8a86d03f7beb933b189afc17b4",
+      "cjk_chars": 49288
+    },
+    {
+      "order": "63",
+      "no": "63",
+      "slug": "coding-book",
+      "name": "编码理论",
+      "category": "计算与机器",
+      "group": "new",
+      "parts": 2,
+      "chapters": 30,
+      "sections": 166,
+      "pages": 99,
+      "bookmarks": 198,
+      "positioning": "一部从纠错到容量逼近的工程史",
+      "deps": [],
+      "src_hash": "4cd761fa76956b0775d3fae222f4d6e53bcfdd445515577e3ab49e6e2a855137",
+      "cjk_chars": 55929
+    },
+    {
+      "order": "64",
+      "no": "64",
+      "slug": "concurrency-book",
+      "name": "并发与并行",
+      "category": "计算与机器",
+      "group": "new",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 176,
+      "pages": 101,
+      "bookmarks": 209,
+      "positioning": "一部关于同时性与一致性的代价史",
+      "deps": [],
+      "src_hash": "4f9c1215dfd1b0ab2ae38ab17b13d0b9e79cd6c9bd74fa671fe9e03e537f5291",
+      "cjk_chars": 63761
+    },
+    {
+      "order": "65",
+      "no": "65",
+      "slug": "storage-book",
+      "name": "存储",
+      "category": "计算与机器",
+      "group": "new",
+      "parts": 2,
+      "chapters": 30,
+      "sections": 166,
+      "pages": 95,
+      "bookmarks": 198,
+      "positioning": "一部从磁芯到闪存的分层与持久化史",
+      "deps": [],
+      "src_hash": "210b2b5035df03895e18f391a41cbb23e5de6bde1b0e220fc51f6f4cfc20d3eb",
+      "cjk_chars": 60565
+    },
+    {
+      "order": "66",
+      "no": "66",
+      "slug": "vision-book",
+      "name": "计算机视觉",
+      "category": "计算与机器",
+      "group": "new",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 176,
+      "pages": 99,
+      "bookmarks": 209,
+      "positioning": "一部从边缘到语义的表示史",
+      "deps": [],
+      "src_hash": "dd075a6aa7eb3aafca779afd372a46e3bd9f5742b75322b51bdca41ad26a6e34",
+      "cjk_chars": 61804
     }
   ]
 }

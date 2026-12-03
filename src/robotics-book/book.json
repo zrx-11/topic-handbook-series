@@ -1,0 +1,23 @@
+{
+  "slug": "robotics-book",
+  "title": "机器人学",
+  "subtitle": "一部关于运动学、动力学与控制的手册",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 21,
+  "parts": 2,
+  "positioning": "让机械体在物理世界里完成动作：位姿与刚体变换、正逆运动学、雅可比与奇点、动力学与力控、感知与规划的耦合。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "机器人学",
+  "sub": "运动学、动力学与控制",
+  "order": 85,
+  "boundary": {
+    "with": [
+      "控制论",
+      "计算机视觉"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

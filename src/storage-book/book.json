@@ -1,0 +1,16 @@
+{
+  "slug": "storage-book",
+  "title": "存储",
+  "subtitle": "一部从磁芯到闪存的分层与持久化史",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 30,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 95,
+    "bookmarks": 198,
+    "cjk_chars": 60565
+  },
+  "src_hash": "210b2b5035df03895e18f391a41cbb23e5de6bde1b0e220fc51f6f4cfc20d3eb"
+}

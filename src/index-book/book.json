@@ -7,8 +7,6 @@
   "chapters": 31,
   "parts": 2,
   "deps": [
-    "halluc-book",
-    "llm-book",
     "prob-book"
   ],
   "metrics": {

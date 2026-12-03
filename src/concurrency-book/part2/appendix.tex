@@ -1,0 +1,210 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（恰 20 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、竞争强度判别。}先量临界区长度（临界区内访存与指令步数）、并发申请者的到达频率，以及一次上下文切换的成本；临界区短且申请偶发，争用多为偶发，临界区长或申请密集，排队与唤醒成本成为主导。输入是临界区代码与负载计数，边界是不把单次测量当成长期稳态。
+
+\noindent\textbf{二、等待方式选择。}等待预计极短（远小于一次切换成本）时优先自旋；等待预计较长或临界区内有不可让权操作时优先阻塞；难以预先判断时用自适应锁，先自旋有限次数再转阻塞。选等待方式的前提是量出等待时长分布，不能凭直觉在自旋与阻塞间二选一。
+
+\noindent\textbf{三、加速比与跨度估算。}先用 Amdahl 定律按串行比例 $p$ 估加速比上界；再用工作—深度模型把工作总量 $W$ 与最长依赖链深度 $D$ 分开，$W$ 决定串行成本，$D$ 决定理想并行跨度。估算只给量级参考，同步、缓存与调度的额外开销需实测修正。
+
+\noindent\textbf{四、正确性核对。}列出被保护状态上的不变量，检查每条不变量是否在所有路径上被互斥或原子动作覆盖；对无锁结构找线性化点并核对 ABA 风险；扫描所有共享变量的访问路径，凡无 happens-before 保护且有一方为写，即判为数据竞争。
+
+\noindent\textbf{五、一致性档位选择。}冲突代价低、读多写少时可放低隔离要求；冲突代价高、不变量跨越多条记录时提高隔离级别；乐观并发控制适用于冲突稀疏的场景，悲观加锁适用于冲突密集的场景。档位选择要回到业务上不一致结果的代价，而不是默认选最高档。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+等待方式 & 自旋 / 阻塞 / 自适应 & 按等待时长与切换成本取舍，见第六、六章。\\
+锁类型 & 互斥锁 / 读写锁 / 可重入锁 & 读者并发、写者独占；可重入记持有者与次数。\\
+信号量档位 & 二元 / 计数 & 二元初值 $1$ 管互斥；计数初值 $k$ 管资源名额。\\
+内存序档位 & 放松序 / 获取—释放 / 顺序一致 & 次序强度依次增强，代价依次增大，见第十章。\\
+活性等级 & 阻塞自由 / 无锁 / 无等待 & 无等待最强；无锁保证整体推进；阻塞自由最弱。\\
+隔离级别 & 读未提交 / 读已提交 / 可重复读 / 可串行化 & 可见性强度递增，并发冲突容忍度递减。\\
+争用强度 & 低 / 中 / 高 & 低争用轻量自旋；中争用排队锁；高争用降粒度或改结构。\\
+并行粒度 & 粗 / 细 & 粗粒度同步少、负载不均；细粒度并行高、同步密。\\
+并行模型 & 共享内存 / 消息传递 / SIMD & 共享内存靠同步约束；消息传递靠收发；SIMD 靠指令宽度。\\
+硬件次序 & 强序模型 / 弱序模型 & 强序接近顺序一致性；弱序把次序约束交软件与同步点。\\
+临界区长度 & 短 / 中 / 长 & 短临界区宜自旋；长临界区宜阻塞并缩小区间。\\
+同步原语强度 & 测试并置位 / CAS / LL-SC & 指令能力递增，可支撑的无等待等级依次提高。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1965–1968 & 信号量与合作进程 & Dijkstra 以 P/V 原语组织合作顺序进程，并在 THE 系统落地；动因是多道程序共享内存与设备。\\
+1965–1981 & 软件互斥算法 & 从 Dekker 退让算法到 Peterson 极简两进程算法；动因是在无硬件原子指令条件下构造互斥。\\
+1973–1975 & 管程与并发语言 & Brinch Hansen 的 RC 类与 Hoare 的管程两条路线并行；动因是把共享状态与等待规则收进封装结构。\\
+1978–1979 & 事件序与顺序一致性 & Lamport 建立事件偏序、逻辑时钟与顺序一致性；动因是给并发执行提供可判定的正确性语言。\\
+1980 年代 & 内核同步原语 & 信号量、自旋锁、队列锁进入 Unix 系与 BSD 系内核；动因是多用户内核路径与中断共享数据。\\
+1990–1991 & 线性化与无等待层次 & Herlihy 与 Wing 给出线性化判据，Herlihy 划分共识层次；动因是回答哪些原语能支撑何种活性。\\
+1990 年代 & 读写锁与实时继承 & 读写分离锁普及，优先级继承与天花板协议进入实时系统；动因是读多写少负载与优先级反转事故。\\
+2002 & RCU 进入 Linux & 读侧免锁、写侧复制替换、旧副本经宽限周期回收；动因是内核内读多写少结构的锁开销。\\
+2004 & Java 内存模型修订 & JSR-133 以 happens-before 重写可见性与重排规则；动因是早期模型在现代硬件上的歧义。\\
+2008–2011 & C++11 内存模型 & Boehm 与 Adve 奠定模型基础，ISO/IEC 14882:2011 纳入线程、原子类型与内存序；动因是语言层需要跨平台并发契约。\\
+2010 年代 & 并发构件工程化 & 并发集合、环形缓冲区与乐观控制进入主流运行时与存储系统；动因是高吞吐服务的同步开销压力。\\
+2010 年代至 2020 年 & 异构并行与弱序硬件 & GPU 通用计算与宽指令并行普及，弱序模型边界随硬件扩展；动因是执行单元数量与种类增加。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+% 注意：本附录必须恰 20 条（20 章各选一题），newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章：并发看步骤能否在同一区间内交错，并行看是否在多个执行单元上同时运行；单核心时间片交错属并发而非并行，多核心调度排队也未必真并行。
+  \item 第 2 章：先列出被保护共享状态与其上不变量，再检查互斥、空闲让进、有限等待、可让权退出四条要求；临界区只覆盖破坏不变量的区间。
+  \item 第 3 章：互斥信号量管排他访问，同步信号量管先后次序；生产者—消费者中空槽、满槽、互斥三类信号量初值分别为 $k$、$0$、$1$。
+  \item 第 4 章：管程把共享变量与等待规则封装在结构内部；条件变量是等待队列，条件由管程变量表达；Mesa 语义下被唤醒者必须重新复查条件。
+  \item 第 5 章：可见性由同步动作建立的 happens-before 关系保证；仅有程序次序不跨核心传递次序，无保护并发访问同一可写变量即构成数据竞争。
+  \item 第 6 章：等待极短优先自旋，等待较长优先阻塞；优先级反转可由优先级继承或天花板协议缓解，防止低优先级持锁者被中间优先级拖住。
+  \item 第 7 章：CAS 完成乐观提交的原子核对；无锁保证整体推进，无等待保证每个进程有限步完成；复用旧指针与旧值会触发 ABA，需版本号或指令标记防范。
+  \item 第 8 章：事务隔离级别约束跨事务可见性；加速比受 Amdahl 定律按串行比例封顶，工作—深度模型用 $W$ 与 $D$ 区分串行成本与并行跨度。
+  \item 第 9 章：Dijkstra 1965 年提出的信号量把合作进程的同步收敛到 P、V 两个最小操作，后续管程与高等级原语大多建立在这一层之上。
+  \item 第 10 章：Peterson 算法用旗帜与退让序号实现两进程互斥，证明沿互斥、有限等待与无饿死三条性质逐条展开；软件互斥是无硬件指令时的退路。
+  \item 第 11 章：Brinch Hansen 从资源控制器走向并发语言封装，Hoare 从操作系统结构概念给出管程形式定义；两条路线目标一致，封装边界与交接语义各有取舍。
+  \item 第 12 章：顺序一致性要求存在一个符合各进程程序次序的全序；Lamport 同时给出事件偏序与逻辑时钟，把并发正确性从直观时序转到可检验的关系上。
+  \item 第 13 章：内核路径可随时被中断打断，共享内核数据要么在关中断区间保护，要么用不依赖调度的自旋锁；阻塞等待在不可让权上下文中不成立。
+  \item 第 14 章：线性化把并发对象历史解释为操作按生效时刻排成的串行序列；Herlihy 的共识层次按原语能解决多少进程共识划分同步原语强度。
+  \item 第 15 章：读写锁让读者并发、写者独占，适合读多写少；实时同步中优先级继承让持锁者临时抬升到等待者最高优先级，天花板协议直接按最高档提升。
+  \item 第 16 章：RCU 读者免锁访问，写者复制节点替换指针；旧副本必须等到宽限周期结束、在读读者全部退出后再回收，提前回收会读到失效结构。
+  \item 第 17 章：JSR-133 修订后的 Java 模型以 happens-before 判定可见性，消除早期模型对重排与不可见写入的歧义；volatile 与同步动作建立明确次序。
+  \item 第 18 章：C++11 内存序分放松、获取—释放与顺序一致等档位；弱序下软件必须在同步点补足次序，不能默认程序次序跨核心成立。
+  \item 第 19 章：环形缓冲区用固定容量队列在生产者与消费者间交接事件；乐观并发控制在冲突稀疏时省锁，冲突密集时重试成本上升，选型取决于冲突频率。
+  \item 第 20 章：异构并行在 CPU、GPU 与宽指令之间划分工作单元；不同硬件次序模型不同，跨单元数据可见性要在明确同步点建立，并行粒度随单元类型调整。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item E. W. Dijkstra,《Cooperating Sequential Processes》, 1965 年手稿，1968 年整理发表；信号量与合作进程的基础文献。
+  \item C. A. R. Hoare,《Monitors: An Operating System Structuring Concept》, Communications of the ACM 17(10), 1974, 页 549–557。
+  \item L. Lamport,《Time, Clocks, and the Ordering of Events in a Distributed System》, Communications of the ACM 21(7), 1978, 页 558–565。
+  \item L. Lamport,《How to Make a Multiprocessor Computer That Correctly Executes Multiprocess Programs》, IEEE Transactions on Computers C-28(9), 1979, 页 690–691。
+  \item M. P. Herlihy, J. M. Wing,《Linearizability: A Correctness Condition for Concurrent Objects》, ACM Transactions on Programming Languages and Systems 12(3), 1990。
+  \item M. P. Herlihy,《Wait-Free Synchronization》, ACM Transactions on Programming Languages and Systems 13(1), 1991, 页 124–149。
+\end{itemize}
+
+\noindent\textbf{二、综述与专题论文}
+\begin{itemize}
+  \item H.-J. Boehm, S. V. Adve,《Foundations of the C++ Concurrency Memory Model》, ACM PLDI 2008；C++ 并发内存模型的形式化基础。
+  \item J. Manson, W. Pugh, S. V. Adve,《The Java Memory Model》, ACM POPL 2005；JSR-133 修订的模型依据。
+  \item L. Sha, R. Rajkumar, J. P. Lehoczky,《Priority Inheritance Protocols: An Approach to Real-Time Synchronization》, IEEE Transactions on Computers 39(9), 1990, 页 1175–1185。
+  \item H.-T. Kung, J. T. Robinson,《On Optimistic Methods for Concurrency Control》, ACM Transactions on Database Systems 6(2), 1981, 页 212–226。
+  \item A. N. Ben Ari,《Principles of Concurrent and Distributed Programming》中相关互斥与同步章节，可作算法入门对照。
+\end{itemize}
+
+\noindent\textbf{三、教材与标准}
+\begin{itemize}
+  \item M. Herlihy, N. Shavit,《The Art of Multiprocessor Programming》；无锁结构、活性等级与线性化的系统教材。
+  \item A. B. Downey,《The Little Book of Semaphores》；信号量与经典同步问题的习题型教材。
+  \item A. S. Tanenbaum, H. Bos,《Modern Operating Systems》；调度、内核机制与上下文切换参照，本册只引用其结论。
+  \item ISO/IEC 14882:2011,《Programming languages — C++》；多线程库、原子类型与内存模型的标准文本。
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+P / V & 信号量减一等待与加一唤醒操作，见第三章。\\
+CAS & Compare-And-Swap，比较交换，仅当目标等于旧值才改新值，见第六章。\\
+LL / SC & Load-Linked / Store-Conditional，链接加载与条件存储，见第六章。\\
+RCU & Read-Copy-Update，读-复制-更新，见第二部第八章。\\
+OCC & Optimistic Concurrency Control，乐观并发控制，见第二部第十一章。\\
+TSO & Total Store Order，总存储次序，一类偏强的硬件存储模型。\\
+ACID & 原子性、一致性、隔离性、持久性，事务四性质，见第八章。\\
+CPU & Central Processing Unit，中央处理器，本册执行单元的主要类型之一。\\
+GPU & Graphics Processing Unit，图形处理器，通用并行计算单元，见第二部第十二章。\\
+HB & happens-before，任务间偏序关系，见第五章。\\
+FIFO & First In First Out，先入先出，排队锁与环形缓冲区的排队口径。\\
+$S(n)$ & Amdahl 加速比，$n$ 为执行单元数，见第八章。\\
+$W$ / $D$ & 工作总量与依赖链深度，工作—深度模型的两个量，见第八章。\\
+$\prec$ & 顺序一致性论证中使用的操作全序符号，见第二部第四章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：双检查锁失效的单例发布}
+\begin{itemize}
+  \item 时间线：线程 A 加锁创建单例对象，先分配对象内存、再填充普通字段，最后置非空引用；线程 B 不加锁先检查引用，见到非空即使用对象字段。早期弱序模型下，B 可能读到非空引用而对象字段尚未可见。
+  \item 根因：引用置位与字段填充之间缺少跨线程次序约束；发布线程的写次序可被重排，读线程也不能凭引用非空推断字段已就绪。
+  \item 可迁移教训：跨线程发布复合对象时，发布指针必须携带释放语义，读取一侧必须以获取语义配对；只靠引用非空作判据不构成可见性保证。
+\end{itemize}
+
+\noindent\textbf{案例二：Mars Pathfinder 总线通信优先级反转（1997）}
+\begin{itemize}
+  \item 时间线：1997 年火星探路者任务期间，总线通信任务与低优先级任务共享某同步对象；高优先级通信任务等待低优先级持锁者，持锁者又被中间优先级任务抢占，通信时限反复错过导致系统复位。任务复盘后采用优先级继承处理该场景（具体中断与任务细节以 NASA 公开材料为准，未公开部分标待核）。
+  \item 根因：低优先级持锁者在不可让权区间内被抢占，高优先级申请者被间接挡住；调度优先级只看任务优先级，未沿持锁等待链传递。
+  \item 可迁移教训：共享锁等待链上必须把持锁者临时抬升到最高等待优先级，或按天花板协议预先提升；实时系统排查超时要沿锁等待链向上追溯，而不只看直接阻塞者。
+\end{itemize}
+
+\noindent\textbf{案例三：无锁栈的 ABA 复用问题}
+\begin{itemize}
+  \item 时间线：线程 A 从栈顶读出节点指针并准备 CAS 弹出；其间线程 B 弹出该节点、压入其他节点后又把同一节点压回栈顶，指针值与旧值相同。线程 A 的 CAS 比对指针成功，但节点内部字段与链接已被改过，后续链接指向失效。
+  \item 根因：CAS 只比对指针值，不记录该位置是否被改写；被弹出又复用的节点让旧指针与新状态同时存在，比对通过不等于状态未变。
+  \item 可迁移教训：无锁结构复用节点时要配合版本号、计数器或每节点标记区分代数；判断一个无锁操作是否安全，不能只看指针相等，还要核对版本与链接状态。
+\end{itemize}

@@ -1,0 +1,300 @@
+{
+ "name": "形式化验证",
+ "M1": {
+  "n_terms": 0,
+  "bare": 0,
+  "rate": null,
+  "detail": []
+ },
+ "M2": {
+  "chapters": 18,
+  "missing_total": 0,
+  "rows": [
+   {
+    "chapter": "证明：从说服人到可检验",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "命题逻辑：真值表与自然演绎",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "一阶逻辑：量词与结构",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "类型与证明：Curry–Howard",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "证明助手：Coq、Isabelle、Lean",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "规范：把需求写成不变式",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "模型检验：把状态空间走一遍",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "霍尔逻辑：程序作为谓词变换",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "分离逻辑：局部推理与并发",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "抽象解释：静态分析的理论",
+    "file": "ch10.tex",
+    "missing": []
+   },
+   {
+    "chapter": "依赖类型与精化类型",
+    "file": "ch11.tex",
+    "missing": []
+   },
+   {
+    "chapter": "证明工程：库、自动化与可信基",
+    "file": "ch12.tex",
+    "missing": []
+   },
+   {
+    "chapter": "形式化数学：从四色到奇偶",
+    "file": "ch13.tex",
+    "missing": []
+   },
+   {
+    "chapter": "硬件与协议：工业的第一战场",
+    "file": "ch14.tex",
+    "missing": []
+   },
+   {
+    "chapter": "编译器与操作系统：大系统的验证",
+    "file": "ch15.tex",
+    "missing": []
+   },
+   {
+    "chapter": "机器学习系统：新战场与未定论",
+    "file": "ch16.tex",
+    "missing": []
+   },
+   {
+    "chapter": "标准与认证：形式化进入流程",
+    "file": "ch17.tex",
+    "missing": []
+   },
+   {
+    "chapter": "判断：形式化何时值得",
+    "file": "ch18.tex",
+    "missing": []
+   }
+  ],
+  "dangling": 42,
+  "dangling_detail": [
+   {
+    "ch": "证明：从说服人到可检验",
+    "sentence": " 传统证明依赖默认知识，机检不接受默认"
+   },
+   {
+    "ch": "证明：从说服人到可检验",
+    "sentence": " 语法、语义、证明层要分开说"
+   },
+   {
+    "ch": "证明：从说服人到可检验",
+    "sentence": " 健全性与完备性要分别证明"
+   },
+   {
+    "ch": "证明：从说服人到可检验",
+    "sentence": " 可信基不能消灭，只能缩小并写明"
+   },
+   {
+    "ch": "命题逻辑：真值表与自然演绎",
+    "sentence": " 连接词四个：与、或、非、蕴含"
+   },
+   {
+    "ch": "命题逻辑：真值表与自然演绎",
+    "sentence": " 自然演绎给证明树，引入/消去成对"
+   },
+   {
+    "ch": "一阶逻辑：量词与结构",
+    "sentence": " 全称引入与存在消去要用新常量"
+   },
+   {
+    "ch": "一阶逻辑：量词与结构",
+    "sentence": " 一阶逻辑有完备的证明系统"
+   },
+   {
+    "ch": "证明助手：Coq、Isabelle、Lean",
+    "sentence": " Coq 基于 CIC，Prop 可擦除"
+   },
+   {
+    "ch": "证明助手：Coq、Isabelle、Lean",
+    "sentence": " Isabelle 是 LCF 风格 + 强自动化"
+   },
+   {
+    "ch": "证明助手：Coq、Isabelle、Lean",
+    "sentence": " 选型看基础、自动化与生态，不看排名"
+   },
+   {
+    "ch": "规范：把需求写成不变式",
+    "sentence": " 前置要弱到可调用，后置要强到有用"
+   },
+   {
+    "ch": "规范：把需求写成不变式",
+    "sentence": " 循环不变式是归纳法的程序版"
+   },
+   {
+    "ch": "规范：把需求写成不变式",
+    "sentence": " 精化允许更确定，不允许更不确定"
+   },
+   {
+    "ch": "规范：把需求写成不变式",
+    "sentence": " 规范本身要审，证错东西最贵"
+   },
+   {
+    "ch": "模型检验：把状态空间走一遍",
+    "sentence": " 有界模型检验找反例，不证性质"
+   },
+   {
+    "ch": "霍尔逻辑：程序作为谓词变换",
+    "sentence": " 三元组读作「前置成立则后置成立」"
+   },
+   {
+    "ch": "分离逻辑：局部推理与并发",
+    "sentence": " * 把堆切成不相交的两块"
+   },
+   {
+    "ch": "分离逻辑：局部推理与并发",
+    "sentence": " 框架规则允许局部证明嵌入任意环境"
+   },
+   {
+    "ch": "分离逻辑：局部推理与并发",
+    "sentence": " 并发把锁与所有权写成资源"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 5,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 0,
+  "rate": 0.0,
+  "detail": [
+   {
+    "ch": "霍尔逻辑：程序作为谓词变换",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Floyd 1967 年用流程图与断言给出程序正确性证明；"
+   },
+   {
+    "ch": "霍尔逻辑：程序作为谓词变换",
+    "kind": "verified",
+    "sentence": "1970 年代 Dijkstra 提出最弱前置条件，把证明变成谓词演算；"
+   },
+   {
+    "ch": "分离逻辑：局部推理与并发",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Reynolds 2002 年提出分离逻辑；"
+   },
+   {
+    "ch": "分离逻辑：局部推理与并发",
+    "kind": "verified",
+    "sentence": "O'Hearn 2004 年提出并发分离逻辑，2007 年与 Brookes 给出语义。"
+   },
+   {
+    "ch": "抽象解释：静态分析的理论",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 Cousot 与 Cousot 1977 年提出抽象解释的格论框架。"
+   },
+   {
+    "ch": "抽象解释：静态分析的理论",
+    "kind": "verified",
+    "sentence": "2010 年代，抽象解释与 SMT、CEGAR 结合，形成软件模型检验的工具链。"
+   },
+   {
+    "ch": "依赖类型与精化类型",
+    "kind": "verified",
+    "sentence": "Coq 1989 年实现 CIC。"
+   },
+   {
+    "ch": "依赖类型与精化类型",
+    "kind": "verified",
+    "sentence": "2010 年代进入工业试点。"
+   },
+   {
+    "ch": "证明工程：库、自动化与可信基",
+    "kind": "verified",
+    "sentence": "LCF 1972 年确立小内核传统。"
+   },
+   {
+    "ch": "证明工程：库、自动化与可信基",
+    "kind": "verified",
+    "sentence": "2017 年起 mathlib 以社区协作方式扩张，成为形式化数学的工程样本。"
+   },
+   {
+    "ch": "形式化数学：从四色到奇偶",
+    "kind": "verified",
+    "sentence": "Flyspeck 2014 年完成开普勒猜想的形式化。"
+   },
+   {
+    "ch": "形式化数学：从四色到奇偶",
+    "kind": "verified",
+    "sentence": "液态张量与前沿 Liquid Tensor Experiment 2022 年在 Lean 中验证了 Clausen–Scholze 的一个关键引理，说明前沿数学也能进证明助手。"
+   },
+   {
+    "ch": "形式化数学：从四色到奇偶",
+    "kind": "verified",
+    "sentence": "Gonthier 2005 年完成 Coq 形式化；"
+   },
+   {
+    "ch": "形式化数学：从四色到奇偶",
+    "kind": "verified",
+    "sentence": "2012 年奇阶定理形式化完成；"
+   },
+   {
+    "ch": "硬件与协议：工业的第一战场",
+    "kind": "verified",
+    "sentence": "算例：浮点除法 bug 1994 年 Pentium FDIV 的查找表有五个错误项，概率约 1/90 亿，仍被用户发现。"
+   },
+   {
+    "ch": "硬件与协议：工业的第一战场",
+    "kind": "verified",
+    "sentence": "1980 年代符号模型检验用 BDD。"
+   },
+   {
+    "ch": "硬件与协议：工业的第一战场",
+    "kind": "verified",
+    "sentence": "2000 年代后，协议验证用 ProVerif、Tamarin 等工具分析密钥协议。"
+   },
+   {
+    "ch": "编译器与操作系统：大系统的验证",
+    "kind": "verified",
+    "sentence": "seL4 2009 年完成验证，是首个通用微内核的完整证明。"
+   },
+   {
+    "ch": "机器学习系统：新战场与未定论",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 2010 年代，对抗样本被发现，鲁棒性验证成为热点。"
+   },
+   {
+    "ch": "标准与认证：形式化进入流程",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 1990 年代，CC 前身 ITSEC 已含形式化等级；"
+   }
+  ]
+ }
+}

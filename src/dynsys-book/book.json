@@ -1,0 +1,23 @@
+{
+  "slug": "dynsys-book",
+  "title": "动力系统",
+  "subtitle": "一部关于迭代、分岔与混沌的手册",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 20,
+  "parts": 2,
+  "positioning": "迭代与流的长期行为：不动点与稳定性、分岔与混沌、遍历与混合、以及可预测性的边界。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "动力系统",
+  "sub": "迭代、分岔与混沌",
+  "order": 78,
+  "boundary": {
+    "with": [
+      "微分几何",
+      "随机过程"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

@@ -7,9 +7,7 @@
   "chapters": 31,
   "parts": 2,
   "deps": [
-    "info-book",
-    "logic-book",
-    "matrix-book"
+    "logic-book"
   ],
   "metrics": {
     "pages": 66,

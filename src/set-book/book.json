@@ -1,0 +1,16 @@
+{
+  "slug": "set-book",
+  "title": "集合",
+  "subtitle": "一部从朴素直观到公理系统的历史",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 30,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 94,
+    "bookmarks": 200,
+    "cjk_chars": 53539
+  },
+  "src_hash": "fe8ec3cd8806e6a9e8f42c5cb26fd1b051d93fe786a634bec7569433ae84331e"
+}

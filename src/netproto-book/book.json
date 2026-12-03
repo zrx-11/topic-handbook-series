@@ -1,0 +1,23 @@
+{
+  "slug": "netproto-book",
+  "title": "网络协议",
+  "subtitle": "一部关于分层、可靠传输与路由的手册",
+  "category": "计算与机器",
+  "group": "new",
+  "chapters": 21,
+  "parts": 2,
+  "positioning": "让互不相识的机器交换字节：分层与封装、可靠传输与拥塞控制、寻址与路由、以及协议设计的取舍。",
+  "deps": [],
+  "metrics": {},
+  "src_hash": "",
+  "name": "网络协议",
+  "sub": "分层、可靠传输与路由",
+  "order": 79,
+  "boundary": {
+    "with": [
+      "分布式系统",
+      "信息"
+    ],
+    "note": "分工见各册部二落点表与本书定位。"
+  }
+}

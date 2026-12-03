@@ -8,9 +8,7 @@
   "parts": 2,
   "deps": [
     "conv-book",
-    "prob-book",
     "proxy-book",
-    "quantum-book",
     "sign-book"
   ],
   "metrics": {

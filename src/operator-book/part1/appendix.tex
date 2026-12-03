@@ -1,0 +1,237 @@
+% ============================================================
+%  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
+%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
+%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+% ============================================================
+\appendix
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix A
+\chapter{术语表}
+\markboth{附录 A\quad 术语表}{附录 A\quad 术语表}
+
+{\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{3.2cm}p{4.1cm}p{8.0cm}@{}}
+\caption{术语中英对照}\label{tab:termA}\\
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{中文} & \textbf{英文} & \textbf{一句话}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+算子 & operator & 赋范空间之间被当作整体研究的线性映射。\\
+线性映射 & linear map & 满足可加性与齐次性的向量空间对应。\\
+有界算子 & bounded operator & 满足 $\|Tx\|\le M\|x\|$ 的线性映射。\\
+无界算子 & unbounded operator & 不满足全局范数不等式、只在稠密定义域上定义的映射。\\
+算子范数 & operator norm & 单位向量上像的上确界，即范数不等式的最小常数。\\
+伴随算子 & adjoint & 由内积等式 $\langle Tx,y\rangle=\langle x,T^*y\rangle$ 确定的算子。\\
+对偶空间 & dual space & 空间上全体连续线性泛函构成的赋范空间。\\
+对偶算子 & dual operator & 作用在对偶空间上、由 $(T^*\ell)(x)=\ell(Tx)$ 定义的算子。\\
+谱 & spectrum & 使 $T-\lambda I$ 不存在有界逆的复数全体。\\
+预解集 & resolvent set & 使 $T-\lambda I$ 存在有界逆的复数全体。\\
+预解式 & resolvent & 逆算子 $(T-\lambda I)^{-1}$，谱理论的工具函数。\\
+点谱 & point spectrum & 存在非零特征向量的谱点，即特征值。\\
+连续谱 & continuous spectrum & 单射、值域稠密但不满、逆无界的谱点。\\
+剩余谱 & residual spectrum & 单射但值域不稠密的谱点。\\
+谱半径 & spectral radius & 谱集中复数模的上确界 $r(T)$。\\
+谱半径公式 & spectral radius formula & $r(T)=\lim_{n\to\infty}\|T^n\|^{1/n}$。\\
+紧算子 & compact operator & 把有界集映为相对紧集的有界算子。\\
+有限秩算子 & finite-rank operator & 值域为有限维子空间的算子。\\
+自伴算子 & self-adjoint operator & 满足 $T=T^*$ 的有界算子，谱为实数。\\
+正规算子 & normal operator & 满足 $TT^*=T^*T$ 的算子。\\
+酉算子 & unitary operator & 满足 $U^*U=UU^*=I$ 的保内积满射。\\
+等距算子 & isometry & 满足 $U^*U=I$、保范数但未必满射的算子。\\
+反自伴算子 & skew-adjoint operator & 满足 $T^*=-T$ 的算子，谱纯虚。\\
+正算子 & positive operator & 二次型 $\langle Tx,x\rangle\ge 0$ 的自伴算子。\\
+正交投影 & orthogonal projection & 满足 $P^2=P=P^*$ 的投影算子。\\
+谱定理 & spectral theorem & 正规算子按正交基或谱测度分解的定理统称。\\
+谱分解 & spectral decomposition & 算子表为特征值投影或谱积分的形式。\\
+谱测度 & spectral measure & 把 Borel 集映为正交投影的投影值测度。\\
+泛函演算 & functional calculus & 把连续或可测函数赋值到算子上的同态。\\
+正平方根 & positive square root & 对正算子 $A$ 满足 $S^2=A$ 的唯一正算子。\\
+极分解 & polar decomposition & $T=U|T|$，$|T|=(T^*T)^{1/2}$，$U$ 为部分等距。\\
+奇值 & singular value & $T^*T$ 非零特征值的算术平方根，递减排列。\\
+Schmidt 分解 & Schmidt decomposition & 紧算子表为秩一项之和 $Tx=\sum s_n\langle x,e_n\rangle f_n$。\\
+Hilbert–Schmidt 算子 & Hilbert–Schmidt operator & 奇值平方可和的紧算子。\\
+迹类算子 & trace-class operator & 奇值可和的紧算子。\\
+迹 & trace & 对角元级数 $\operatorname{tr}(T)=\sum\langle Te_n,e_n\rangle$，与基无关。\\
+算子理想 & operator ideal & 与有界算子夹乘不改变层级的算子集合。\\
+扰动 & perturbation & 在原算子上加有界或相对有界算子构成的算子族。\\
+强连续半群 & strongly continuous semigroup & 逐点范数连续的时间算子族 $T(t)$。\\
+生成元 & generator & 半群在零点的差商极限，一般无界。\\
+交换 Banach 代数 & commutative Banach algebra & 乘法可换、完备且带连续乘法的赋范代数。\\
+极大理想 & maximal ideal & 不含单位元、在包含关系下极大的真理想。\\
+特征标 & character & 到复数域的非零乘法线性泛函。\\
+Gelfand 谱 & Gelfand spectrum & 全体特征标配弱*拓扑构成的紧空间。\\
+谱系 & spectral family & 随参数单调递增、从 $0$ 增到 $I$ 的投影族。\\
+von Neumann 代数 & von Neumann algebra & 含单位元、伴随封闭、弱算子拓扑闭的算子代数。\\
+C*-代数 & C*-algebra & 带对合、满足 $\|a^*a\|=\|a\|^2$ 的完备赋范代数。\\
+交换子 & commutant & 与某算子集合全体可换的算子全体。\\
+内积空间 & inner product space & 带共轭对称、线性、正定内积的向量空间。\\
+Hilbert 空间 & Hilbert space & 作为赋范空间完备的内积空间。\\
+Banach 空间 & Banach space & 完备的赋范空间。\\
+特征值 & eigenvalue & 满足 $Tx=\lambda x$ 的复数 $\lambda$。\\
+特征向量 & eigenvector & 满足 $Tx=\lambda x$ 的非零向量。\\
+核 & kernel & 被算子映为零的向量全体 $\ker T$。\\
+值域 & range & 算子像的全体 $\operatorname{ran}T$。\\
+积分算子 & integral operator & 由积分核给出的算子 $(Kf)(x)=\int K(x,t)f(t)dt$。\\
+核函数 & kernel function & 积分算子中刻画作用方式的二元函数 $K(x,t)$。\\
+移位算子 & shift operator & 把坐标序列平移一位的算子。\\
+乘法算子 & multiplication operator & 由乘一个函数给出的算子 $(M_f g)(x)=f(x)g(x)$。\\
+Fredholm 择一 & Fredholm alternative & 紧扰动恒等算子要么可逆要么有非零齐次解。\\
+Riesz 表示定理 & Riesz representation theorem & Hilbert 连续线性泛函对应唯一向量的定理。\\
+标准正交基 & orthonormal basis & 两两正交、范数为一且张成全空间的向量族。\\
+二次型 & quadratic form & 由算子与向量内积构成的双线性型取值。\\
+数值范围 & numerical range & 单位向量上 $\langle Tx,x\rangle$ 的取值集合。\\
+幂零算子 & nilpotent operator & 存在 $m$ 使 $T^m=0$ 的算子，谱仅含零。\\
+拟幂零算子 & quasinilpotent operator & 谱半径为零、谱仅含零的算子。\\
+酉等价 & unitarily equivalent & 存在酉算子 $U$ 使 $B=U^*AU$ 的算子关系。\\
+谱间隙 & spectral gap & 相邻特征值之间的间隔，影响扰动稳定性。\\
+可分空间 & separable space & 存在可数稠密子集的拓扑空间。\\
+弱收敛 & weak convergence & 泛函取值逐点收敛的算子或向量收敛方式。\\
+强收敛 & strong convergence & 按向量范数逐点收敛的方式。\\
+部分等距 & partial isometry & 在 $\operatorname{ran}|T|$ 上等距、在核上为零的算子。\\
+算子代数 & operator algebra & 在加、数乘、乘法、伴随下封闭的算子集合。\\
+不变子空间 & invariant subspace & 被算子映入自身的子空间。\\
+约化子空间 & reducing subspace & 同时被算子与伴随保持的子空间。\\
+相似性 & similarity & 存在可逆算子 $S$ 使 $B=S^{-1}AS$ 的关系。\\
+投影值测度 & projection-valued measure & 即谱测度，Borel 集对应正交投影。\\
+共轭转置 & conjugate transpose & 矩阵取共轭后再转置，有限维伴随。\\
+闭图像 & closed graph & 算子图像在乘积空间中为闭集的性质。\\
+二次对偶 & double dual & 对偶空间再取对偶得到的 $X^{**}$。\\
+自反空间 & reflexive space & 自然嵌入 $X\to X^{**}$ 为满射的空间。\\
+有界集 & bounded set & 可包含在某个有限半径球内的集合。\\
+相对紧 & relatively compact & 闭包在空间中为紧集的性质。\\
+正交补 & orthogonal complement & 与给定子空间全体向量正交的向量集合。\\
+特征子空间 & eigenspace & 对应同一特征值的特征向量加零向量全体。\\
+谱映射定理 & spectral mapping theorem & 正规算子上 $\sigma(f(T))=f(\sigma(T))$。\\
+投影族 & family of projections & 按集合或参数组织的一组正交投影。\\
+压缩半群 & contraction semigroup & 满足 $\|T(t)\|\le 1$ 的半群。\\
+酉群 & unitary group & 双向等距可逆的强连续酉算子族。\\
+卷积代数 & convolution algebra & 函数在卷积运算下构成的交换 Banach 代数。\\
+单位元 & identity element & 代数中满足 $ea=ae=a$ 的元素 $e$。\\
+对合 & involution & 代数上满足 $(ab)^*=b^*a^*$、$(a^*)^*=a$ 的运算。\\
+弱算子拓扑 & weak operator topology & 由 $\langle Tx,y\rangle$ 取值诱导的算子拓扑。\\
+范数闭包 & norm closure & 算子集合在算子范数下的完备闭包。\\
+\end{longtable}}
+
+% @appendix B
+\chapter{公式与记法速查}
+\markboth{附录 B\quad 公式与记法速查}{附录 B\quad 公式与记法速查}
+
+\begin{longtable}{@{}p{4.1cm}p{11.2cm}@{}}
+\caption{常用公式、定义与记法}\label{tab:cardB}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{写法}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+算子范数 & $\|T\|=\sup_{\|x\|=1}\|Tx\|=\sup_{x\ne0}\|Tx\|/\|x\|$\\
+伴随等式 & $\langle Tx,y\rangle=\langle x,T^*y\rangle$\\
+对偶算子 & $(T^*\ell)(x)=\ell(Tx)$\\
+预解式 & $R(\lambda,T)=(T-\lambda I)^{-1}$\\
+预解集 & $\rho(T)=\{\lambda:T-\lambda I\text{ 有有界逆}\}$\\
+谱 & $\sigma(T)=\mathbb{C}\setminus\rho(T)$\\
+谱半径 & $r(T)=\sup\{|\lambda|:\lambda\in\sigma(T)\}$\\
+谱半径公式 & $r(T)=\lim_{n\to\infty}\|T^n\|^{1/n}$\\
+预解恒等式 & $R(\lambda,T)-R(\mu,T)=(\mu-\lambda)R(\lambda,T)R(\mu,T)$\\
+内积（序列） & $\langle x,y\rangle=\sum_{n=1}^\infty x_n\overline{y_n}$\\
+正交投影 & $P^2=P=P^*$，$\ker P=(\operatorname{ran}P)^\perp$\\
+谱积分 & $T=\int_{\sigma(T)}\lambda\,dE(\lambda)$\\
+泛函演算 & $f(T)=\int_{\sigma(T)}f(\lambda)\,dE(\lambda)$\\
+谱映射定理 & $\sigma(f(T))=f(\sigma(T))$\\
+极分解 & $T=U|T|$，$|T|=(T^*T)^{1/2}$\\
+Schmidt 分解 & $Tx=\sum_{n=1}^\infty s_n(T)\langle x,e_n\rangle f_n$\\
+Hilbert–Schmidt 范数 & $\|T\|_{\mathrm{HS}}^2=\sum_{n=1}^\infty s_n(T)^2$\\
+迹类范数 & $\|T\|_1=\sum_{n=1}^\infty s_n(T)$\\
+迹 & $\operatorname{tr}(T)=\sum_{n=1}^\infty\langle Te_n,e_n\rangle$\\
+C*-等式 & $\|a^*a\|=\|a\|^2$，$\|a^*\|=\|a\|$\\
+半群律 & $T(0)=I$，$T(t+s)=T(t)T(s)$\\
+生成元 & $Ax=\lim_{t\to0}\frac{T(t)x-x}{t}$\\
+\end{longtable}
+
+% @appendix C
+\chapter{人物与事件年表}
+\markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
+
+\begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
+\caption{大事年表}\label{tab:chronC}\\
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{年} & \textbf{事件} & \textbf{意义}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1836 & Sturm 发表二阶微分方程边值问题结果 & Sturm–Liouville 理论开端\\
+1837 & Liouville 接续处理相关函数展开 & 边值问题正交展开成形\\
+1896 & Volterra 研究上限为变量的积分方程 & Fredholm 理论的直接前驱\\
+1900 & Fredholm 向法国科学院提交积分方程短文 & 积分方程一般解法出现\\
+1903 & Fredholm 论文刊于 Acta Mathematica 第 27 卷 & Fredholm 择一完整陈述\\
+1904 & Hilbert 开始发表积分方程系列论文 & 核、二次型与正交展开系统整理\\
+1906 & Hilbert 处理对称核的二次型与特征函数 & 紧自伴谱定理的历史形态\\
+1907 & Schmidt 用正交化方法处理积分方程 & Schmidt 分解与 HS 范数源头\\
+1907 & Riesz 与 Fischer 证明 $L^2$ 与 $\ell^2$ 对等 & Hilbert 空间模型奠基\\
+1907 & Riesz 给出连续泛函的向量表示 & Riesz 表示定理成形\\
+1909 & Weyl 给出对称形式在紧扰动下的谱稳定性结论 & 扰动理论早期结果\\
+1913 & Riesz 出版无穷未知量线性方程组专著 & 紧算子谱性质抽象化\\
+1922 & Banach 发表抽象空间理论论文 & 完备赋范空间公理框架\\
+1927 & von Neumann 明确 Hilbert 空间公理并用于量子力学 & 空间概念公理化\\
+1929 & von Neumann 发表一般自伴算子谱理论工作 & 投影测度路线推进\\
+1932 & Stone 出版 Hilbert 空间线性变换专著 & 自伴算子与酉群表示整理定型\\
+1932 & von Neumann 出版量子力学数学基础 & 可观测量自伴表述建立\\
+1936 & Murray 与 von Neumann 发表《On Rings of Operators》 & 算子环与因子分类开端\\
+1941 & Gelfand 发表赋范环论文 & 交换代数极大理想与特征标理论\\
+1943 & Gelfand 与 Naimark 提出 C*-代数公理与表示定理 & 非交换代数路线奠基\\
+1946 & Schatten 建立算子交叉空间与奇异数框架 & Schatten 理想理论系统化\\
+1948 & Hille 出版泛函分析与半群讲义 & 半群生成元与预解式条件整理\\
+1948 & Yosida 独立给出半群生成元判定定理 & Hille–Yosida 定理定型\\
+1970 年代 & Enflo 构造 Banach 空间无不变子空间反例 & 一般空间不变子空间问题否定解答\\
+1980 年代 & Read 给出更简单的不变子空间反例 & 反例构造补全与简化\\
+\end{longtable}
+
+% @appendix D
+\chapter{二十条常见误解}
+\markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 「线性映射都是有界的。」有限维成立，无限维上微分算子即无界反例；有界性是额外条件。
+  \item 「算子就是矩阵。」矩阵是有限维基下的数表，算子不依赖基；无限维算子没有有限表。
+  \item 「有界算子的值域有界。」有界指把有界集映到有界集，恒等算子有界而值域为全空间。
+  \item 「伴随就是转置。」伴随还要取共轭；实矩阵伴随恰为转置，复矩阵伴随是共轭转置。
+  \item 「Banach 空间上也有内积伴随。」Banach 空间标准对象是对偶算子，内积伴随依赖 Hilbert 结构。
+  \item 「谱点都是特征值。」有限维如此，无限维连续谱与剩余谱不带特征向量。
+  \item 「谱半径就是算子范数。」谱半径不超过范数，一般严格小于；幂零算子谱半径为零而范数可正。
+  \item 「不单射才有谱。」不单射只对应点谱；连续谱与剩余谱中 $T-\lambda I$ 都单射。
+  \item 「紧算子就是有限秩算子。」有限秩是紧的一类，紧算子还包括范数极限与 HS、迹类等内层。
+  \item 「紧算子的谱全是离散特征值。」非零部分离散，零谱点可属连续谱或剩余谱。
+  \item 「紧算子的逆也紧。」紧性不被逆保持；紧算子有有界逆则空间必有限维。
+  \item 「正规算子就是自伴算子。」自伴是正规特例；乘法算子对任意复值函数都正规。
+  \item 「酉算子就是等距算子。」等距未必满射，酉还要满射；单边移位等距而不是酉。
+  \item 「自伴算子的谱是实数，所以矩阵也这样。」一般复矩阵非自伴；实谱是自伴性质而非矩阵形状。
+  \item 「自伴算子都能按特征向量展开。」只有紧自伴或离散谱自伴如此，一般自伴谱可连续。
+  \item 「泛函演算就是代入多项式。」多项式只是稠密子类；借谱测度可对连续、可测函数赋值。
+  \item 「任何算子都有谱测度。」谱测度是正规算子配套物，非正规算子无同时分解自身与伴随的投影族。
+  \item 「正算子就是自伴算子。」自伴只保证谱为实，正算子还要谱非负；自伴但谱含负数者存在。
+  \item 「奇值就是特征值。」奇值来自 $T^*T$ 的特征值开平方，刻画幅度；$T$ 自身特征值可复可为零。
+  \item 「迹类算子就是有限秩算子。」有限秩在迹类内部，迹类还包括奇值可和的无限秩紧算子。
+\end{enumerate}

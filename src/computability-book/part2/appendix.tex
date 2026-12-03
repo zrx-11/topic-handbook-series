@@ -1,0 +1,202 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\begin{itemize}
+  \item \textbf{编码互译核对。}适用对象：模型之间、问题之间的表示转换。输入：同一对象的两种符号表示。判别口径：互译规则必须在模型内可机械执行；若翻译需要先解决停机问题，归约即循环依赖。边界：编码不可译码时，可判定性结论不能直接套用。
+  \item \textbf{归约方向核对。}适用对象：从已知不可判定问题传播结论。输入：源问题与目标问题实例。判别口径：写清源到目标的归约函数，两侧答案一一对应；逆否命题用于证明目标不可判定。边界：单向归约只说明一侧不高于另一侧，不能断言同度。
+  \item \textbf{层级定位。}适用对象：算术层级中的问题分类。输入：谓词的量词形式。判别口径：写出存在、全称交替前缀，取最浅层数；完备性需整层问题归约到目标。边界：核谓词必须可判定，需要搜索的条件已含量词，不能留在底层。
+  \item \textbf{半可判定与补集核对。}适用对象：判断集合是否可判定。输入：集合 $A$ 及其补集 $\overline{A}$。判别口径：$A$ 可判定当且仅当两侧都半可判定；补集不可枚举，则 $A$ 停留在不可判定的半可判定层。边界：枚举慢、间隔长不能作为否例拒绝依据。
+  \item \textbf{相对化结论陈述。}适用对象：借助信息源的可计算性结论。输入：信息源集合与 oracle 机。判别口径：结论必须连同信息源一起陈述，去掉信息源后相对结论不成立。边界：信息源强度按度比较，可判定源不增加不可解能力。
+  \item \textbf{变体等价核对。}适用对象：新机器模型是否与基本模型同范围。输入：变体的动作与停机约定。判别口径：每步动作有限、分支与格局可被基本模型模拟、接受停机条件明确。边界：一步访问任意远或预置答案表，已改变能行概念。
+\end{itemize}
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+图灵机 & 状态数、字母表大小、带子数 & 控制与符号均有限；部一第 2 章。\\
+多带图灵机 & 带条数、各带读写头 & 可由单带分轨模拟，函数类不变；部二第 9 章。\\
+归约口径 & 多一归约 / 图灵归约 & 单次翻译 vs 多次询问信息源；部一第 8 章、部二第 6 章。\\
+算术层级层数 & $\Sigma_n$ / $\Pi_n$ / $\Delta_n$ & 量词交替 $n$ 层，$\Delta_n$ 为两侧交集；部二第 7 章。\\
+信息源参照点 & 可判定源 / 停机源 / 跳跃源 & 相对可计算按度比较；部二第 8 章。\\
+非确定接受 & 存在接受分支 & 确定机枚举选择序列逐条模拟；部二第 9 章。\\
+构造性口径 & 直觉主义 / 递归数学 / Bishop 路线 & 是否绑定特定可计算模型各不相同；部二第 10 章。\\
+复杂度类 & 多项式时间 / 非确定多项式时间 & 资源度量对象，全部落在可判定问题内；部二第 11 章。\\
+证明助手 & Coq / Isabelle/HOL / Lean & 按推理规则核验证明步骤；部二第 12 章。\\
+静态分析抽象域 & 区间 / 形状 / 类型 & 域内给保守结论，覆盖限于语言子集；部二第 12 章。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1900—1931 & 逻辑奠基期 & 形式系统与公理规则成形，判定问题被明确提出；动因是数学基础整理。\\
+1936 & 模型成形期 & 图灵机、λ 演算、一般递归函数并列出现；动因是机械程序需要形式定义。\\
+1937—1943 & 等价核对期 & 三线收敛到同一函数类，范式定理与量词层级雏形出现。\\
+1939—1954 & 相对化与度结构 & oracle 设想引入，不可解度与中间度问题被系统整理。\\
+1953—1970 & 不可判定扩展 & Rice 定理、群字问题、第十问题先后证明，边界进入代数与数论。\\
+1964—1972 & 复杂度分家 & 资源度量与复杂度类独立成题，可计算性不再承担效率评价。\\
+1967—2010s & 构造性与形式化 & 构造性数学重建，证明助手与形式化库逐步落地。\\
+1975—2020s & 相对化限度与工具生态 & 相对化两侧结论被揭示，公开证明助手与程序分析工具持续扩充。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：算法三约束为有限步、确定性、机械可执行；可计算性不承诺步数短，资源边界另属复杂度议题。
+  \item 第 2 章选题：图灵机四部件为纸带、读写头、有限控制与转移表；空白符号用于标记输入两端与未使用区域。
+  \item 第 3 章选题：平方函数基例 $m(x,0)=0$，递归步 $m(x,y+1)=a(m(x,y),x)$；$m(2,3)=6$。
+  \item 第 4 章选题：论题一边是直观概念、一边是形式函数类；直观概念无形式定义，因此论题不能在系统内被证明。
+  \item 第 5 章选题：通用机保存被模拟格局，逐轮查转移行并更新状态与带子；被模拟机器不停机，通用机一同不停机。
+  \item 第 6 章选题：假设判定机 $H$，构造作对机器 $D$；$D$ 输入 $\langle D\rangle$ 时停机当且仅当自身不停机，矛盾，故 $H$ 不存在。
+  \item 第 7 章选题：$A$ 可判定当且仅当 $A$ 与 $\overline{A}$ 都半可判定；停机问题补集不可枚举，故问题不可判定。
+  \item 第 8 章选题：$H\le_m S$ 归约函数把 $\langle M,x\rangle$ 译成忽略输入、先写 $x$ 再运行 $M$ 的机器 $M_x$；两侧停机对应。
+  \item 第 9 章选题：Hilbert 纲领把证明写成符号串变换；判定问题要求覆盖全体公式的通用程序，可证与否证两侧都给答案。
+  \item 第 10 章选题：λ 演算基本项为变量、抽象、应用，计算规则是 β 归约；Turing 1937 年证明 λ 可定义与机器可计算等价。
+  \item 第 11 章选题：范式定理 $f(x)=U(\mu y\,T(e,x,y))$；$T$ 核对轨迹每步合法性，属原始递归谓词，$\mu$ 搜索完整轨迹。
+  \item 第 12 章选题：通用机是存在性证明，不规定器件与指令格式；存储程序是 1940 年代工程方案，受当时器件与成本约束。
+  \item 第 13 章选题：Rice 定理覆盖函数外延性质；状态数、字母表是可直接清点的语法性质，不在定理范围内。
+  \item 第 14 章选题：多一归约一次性翻译实例，图灵归约允许多次询问信息源；$A\le_m B$ 蕴含 $A\le_T B$，反之不成立。
+  \item 第 15 章选题：$\Sigma_n$ 以存在量词开头，$\Pi_n$ 以全称量词开头；$\Delta_n$ 为两侧交集；停机问题是 $\Sigma_1$ 完备。
+  \item 第 16 章选题：oracle 机设询问带，写问串后由信息源一步给答案；带 $K$ 源可相对判定全域问题。
+  \item 第 17 章选题：多带机可用单带分轨模拟；非确定机确定机枚举选择序列模拟，可计算范围不变，差别在枚举开销。
+  \item 第 18 章选题：构造性证明要求给出对象与步骤；直觉主义在无穷对象上限制排中律，矛盾律仍保留。
+  \item 第 19 章选题：不可判定是不存在判定机，难解是判定机存在而资源代价过高；复杂度类全部落在可判定问题内。
+  \item 第 20 章选题：证明助手核验形式证明内部推理合法；自然语言到形式陈述的翻译忠实度仍由人工负责。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item Turing, A. M. On Computable Numbers, with an Application to the Entscheidungsproblem. \emph{Proceedings of the London Mathematical Society} ser. 2, 42 (1936): 230–265.
+  \item Church, A. An unsolvable problem of elementary number theory. \emph{American Journal of Mathematics} 58 (1936): 345–363.
+  \item Gödel, K. Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I. \emph{Monatshefte für Mathematik und Physik} 38 (1931): 173–198.
+  \item Kleene, S. C. Recursive predicates and quantifiers. \emph{Transactions of the American Mathematical Society} 53 (1943): 41–73.
+  \item Post, E. L. Recursively enumerable sets and degrees of unsolvability. \emph{Bulletin of the American Mathematical Society} 50 (1944): 284–316.
+  \item Rice, H. G. Classes of recursively enumerable sets and their decision problems. \emph{Transactions of the American Mathematical Society} 74 (1953): 358–366.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item Davis, M. \emph{Computability and Unsolvability}. McGraw-Hill, 1958.
+  \item Kleene, S. C. \emph{Introduction to Metamathematics}. Van Nostrand, 1952.
+  \item Rogers, H. \emph{Theory of Recursive Functions and Effective Computability}. McGraw-Hill, 1967.
+  \item Odifreddi, P. \emph{Classical Recursion Theory}. North-Holland, 1989.
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item Cutland, N. \emph{Computability: An Introduction to Recursive Function Theory}. Cambridge University Press, 1980.
+  \item Boolos, G. S., Jeffrey, R. C., Burgess, J. P. \emph{Computability and Logic}. 5th ed., Cambridge University Press, 2007.
+  \item Sipser, M. \emph{Introduction to the Theory of Computation}. 3rd ed., Cengage, 2013.
+  \item Enderton, H. B. \emph{Computability Theory}. Academic Press, 2011.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+TM & Turing machine，图灵机；首现部一第 2 章。\\
+UTM & universal Turing machine，通用图灵机；首现部一第 5 章。\\
+RM & register machine，寄存器机；首现部一第 3 章。\\
+$\langle M,x\rangle$ & 机器描述与输入的配对编码；首现部一第 5 章。\\
+$\langle M\rangle$ & 机器自身的描述编号；首现部一第 5 章。\\
+$\lambda$ & λ 演算的函数抽象记号；首现部二第 2 章。\\
+$\mu$ & 最小化算子，搜索满足谓词的最小 $y$；首现部一第 3 章。\\
+$\Sigma_n$ & 以存在量词开头的算术层级层；首现部一第 8 章。\\
+$\Pi_n$ & 以全称量词开头的算术层级层；首现部一第 8 章。\\
+$\Delta_n$ & $\Sigma_n$ 与 $\Pi_n$ 的交集居中层；首现部二第 7 章。\\
+$\le_m$ & 多一归约；首现部一第 8 章。\\
+$\le_T$ & 图灵归约；首现部二第 6 章。\\
+$A'$ & 集合 $A$ 的跳跃，带源停机问题；首现部二第 6 章。\\
+R.E. & recursively enumerable，递归可枚举集；首现部一第 7 章。\\
+$\chi_A$ & 集合 $A$ 的特征函数；首现部一第 7 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：停机问题的不可判定证明}
+\begin{itemize}
+  \item 时间线：1936 年 Turing 在《论可计算数》中给出通用机构造；同年 Church 在 λ 演算口径下证明数论判定问题不可解。Turing 用对角化构造作对机器：假设判定机存在，自作用时导出停机当且仅当不停机的矛盾。证明的装置前提——机器可编码、通用机可模拟——在同一论文中备齐。
+  \item 根因：直接原因是判定机必须覆盖全体机器与全体输入；结构性原因是机器描述可作输入，自指在模型内合法。矛盾不来自某台具体机器的缺陷，而来自「全体性」要求转回判定机自身。
+  \item 可迁移教训：否定存在性结论时，先核对被否定对象的覆盖范围与编码装置；局部能判一类实例，不构成通用判定机。后续不可判定问题大多通过归约回到这一源问题。
+\end{itemize}
+
+\noindent\textbf{案例二：Hilbert 第十问题的否定解决}
+\begin{itemize}
+  \item 时间线：1900 年 Hilbert 提出求整系数丢番图方程整数解的算法问题；1950 年代 Davis、Putnam、Robinson 建立递归可枚举集与丢番图集的对应基础；1970 年 Matiyasevich 补上关键构造，证明该问题不可判定。
+  \item 根因：直接原因是任意递归可枚举集都可表示为丢番图方程的解集；结构性原因是停机问题的是例集可枚举，其对应方程可解性因此没有通用判定算法。证明把计算边界搬进了传统数论问题。
+  \item 可迁移教训：数学问题要成为不可判定对象，先要有可计算的编码把机器行为映射进分支语言；缺少编码步骤，「难题」只是难度评价，不构成可计算性结论。
+\end{itemize}
+
+\noindent\textbf{案例三：四色定理的计算机辅助证明}
+\begin{itemize}
+  \item 时间线：1976 年 Appel 与 Haken 借助计算机检查不可避免构型，完成四色定理证明；证明中构型核查由程序完成，人工无法逐一复述全部计算。2010 年代，Gonthier 等人在 Coq 中对单群定理给出机器核验的形式证明，证明助手路线逐步成熟。
+  \item 根因：直接原因是情形数目超出人工逐项处理的规模；结构性原因是机器可机械执行有限核查规则，核查结果可由程序复现。证明可信度来自规则固定与步骤可重跑，而不是机器理解命题。
+  \item 可迁移教训：把可机械核对的枚举交给机器，与证明思路由人给出，可以并行不悖；工具核验的是形式推理合法，自然语言到形式陈述的翻译忠实度仍需人工负责。
+\end{itemize}

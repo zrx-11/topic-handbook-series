@@ -74,7 +74,7 @@ A4；top 2.55 / bottom 2.6 / left·right 2.35 cm；`\linespread{1.33}`；`\parin
 - 复算命令（审计目录下，仅用 Python3 标准库，只读语料 / 源码 / 星云卡）：
 
 ```bash
-python3 审计/scripts/run_all.py
+make audit     # 等价于 python3 tools/audit/run_all.py
 # 产出 审计/metrics.json 与 审计/原始命中明细/<slug>.json
 ```
 
@@ -85,6 +85,30 @@ python3 审计/scripts/run_all.py
 ### 5.2 仓库内自检与审计口径的关系
 
 `make check`（`tools/check/check_quality.py`）是源码 / 数据层面的构建期辅助自检：结构块完整率、章节齐备率、节号有效率、元话语干净率、清单一致率。它在干净机器上无需 TeX/pandoc 即可跑通，**不替代** 5.1 节五项审计判定；两项口径的问题都要定位到文件 / 行。
+
+### 5.3 复算（干净 clone 可重跑）
+
+五项指标与图谱生成器都在仓库内，只依赖 Python3 标准库，不读 TeX 中间件、不读 PDF：
+
+```bash
+make setup          # 建 venv、装 pymupdf 等构建依赖（审计本身不需要）
+make audit          # -> 审计/metrics.json、审计/原始命中明细/<slug>.json
+make graph          # -> 知识链/dag.json、知识链/graph.html
+```
+
+分子 / 分母定义（逐册，不取系列均值）：
+
+| 指标 | 分子 | 分母 | 判定 |
+|---|---|---|---|
+| M1 裸用率 | 术语表条目在非参考章首现 60 字内无「是指/指的是/定义为/称为/记作/即/是」且非括号英文名的条数 | 术语表条目数（`术语表` 章 longtable 行数） | ≤5%，分母 0 记 None |
+| M2 缺件 / 悬空 | 缺件：引言/节≥3/keypoint/算例/深入/误解/练习 七件中缺的件数；悬空：keypoint 每句取 3 字以上中文串，在本章正文（去 keypoint）无一命中 | 章数 / keypoint 句数 | 缺件 0；悬空 0 |
+| M3 倒挂 | 「第 N 章」且 N>当前章序，前 14 字内无「将在/后文/后面/下一章/后续/留待」的处数 | 全册「第 N 章」引用总处数 | 0 |
+| M4 环 / 孤立 | 前置子图 Tarjan SCC 中 size>1 或自环的块数；入度出度皆 0 的册数 | — | 环 0 |
+| M5 无据率 | 抽 20 处含四位年份 / 百分数 / 书名号的句子，无「见/据/参考/引自/摘自/文献」、无「笔者/本书认为」、非定理公式、非年份事实的条数 | 20（不足则实际条数） | 0；只对样本负责 |
+
+图的口径：桥接卡从 `星云卡/桥接/*.md` 的 frontmatter（`a` / `b`）解析；`interref` 只收双向对，
+单边由 `tools/knowledge/build_edges.py` 补反向并计入 `sym`；`rel=前提` 的边一律归位到 `deps`，
+不留在互引里。
 
 ## 6. 口径禁令（写作与结论）
 

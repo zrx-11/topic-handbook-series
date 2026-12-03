@@ -1,0 +1,213 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、双射判等势。}输入：两集合 $A,B$。判别口径：存在不重不漏的配对即等势；构造不出双射时，先用单射比较 $|A|\le|B|$。边界：无限集可与真子集等势，不能靠列举个数判断；三歧性以 AC 为前提。
+
+\noindent\textbf{二、枚举证可数。}输入：待判定集合与候选序列。口径：给出不重不漏的排法，并说明每个元素恰出现一次；可数多个可数集之并按对角分组枚举。边界：离开固定排序逐个集合挑选次序会引入选择问题；稠密与可数互不蕴含。
+
+\noindent\textbf{三、对角线证不可数。}输入：到 $\mathbb{N}$ 的候选枚举。口径：取对角位翻转造一个不在表中的对象；一般形态对应 Cantor 定理的「不在自身像中」子集。边界：证明不要求 $A$ 无限，有限集可由个数直接核对；对角线不依赖无限哲学立场。
+
+\noindent\textbf{四、公理强度对照。}输入：候选公理体系。口径：相对一致性蕴涵强于弱；大基数主链按不可达、可测、强紧、超紧递进。边界：暂时无已知蕴涵关系的公理不强行排名；强度比较是相对元理论内的结论。
+
+\noindent\textbf{五、模型构造判独立性。}输入：待判定命题。口径：内部模型证不可否证，力迫扩张证不可证明，两侧齐备才称独立于 ZFC。边界：相对一致性必须保留「体系一致」前缀；模型内成立不等于全局为真。
+
+\noindent\textbf{六、序数与基数分轨。}输入：一个超限表达式。口径：问先后衔接用序数算术，问配对多少用基数算术；先判定对象是序型还是势。边界：越过极限序数右侧不消去，无限基数吸收同阶加法乘法，两套规则不可互套。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{对象 / 参数或级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+有限集幂集 & $2^n$ 个子集 & 每个元素入选与否两种选择，部一第 2 章\\
+可数并封闭 & 可数多可数集之并仍可数 & 对角分组枚举，不需额外选择规则\\
+Cantor 定理 & $|A|<|\mathcal{P}(A)|$ & 对角子集不在像中，部一第 5 章\\
+序数加法 & 不可交换 & $1+\omega=\omega$，$\omega+1>\omega$，部二第 4 章\\
+基数加法（无限） & $\kappa+\kappa=\kappa$ & AC 下成立，无限基数吸收同阶项\\
+选择公理强度 & 完整 AC ／ DC ／ AC$_\omega$ & 强度依次递减，覆盖族范围不同\\
+大基数主链 & 不可达 $<$ 可测 $<$ 强紧 $<$ 超紧 & 按一致性强度递进，部二第 9 章\\
+CH 相容取值 & $2^{\aleph_0}=\aleph_1$ 或 $\ge\aleph_2$ & 两侧模型分别由 Gödel、Cohen 给出\\
+可构造层 & $L_{\alpha+1}=\operatorname{Def}(L_\alpha)$ & 只收一阶可定义子集，部二第 6 章\\
+力迫基数保持 & 链条件控制反链规模 & 条件不足时旧基数可能被坍缩，部二第 7 章\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{集合论路线与版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1874–1897 & Cantor 朴素集合论 & 不可数证明、势分级与超限数表述成形\\
+1897–1903 & 悖论暴露期 & Burali-Forti、Russell 悖论冲击自由概括\\
+1904–1908 & 良序证明与初始公理化 & Zermelo 分离概括，选择公理写入清单\\
+1908 & 类型论路线 & Russell 分层禁跨层成员，与公理化并列\\
+1922–1925 & 替换公理与类表述 & Fraenkel、Skolem、von Neumann 补足像集与结构\\
+1930 & 累积层级与边界数 & Zermelo $V_\alpha$ 图景，不可达基数入口\\
+1938–1940 & 内部模型 $L$ & Gödel 给出 CH、GCH、AC 的相对一致性\\
+1945 & 范畴论起步 & Eilenberg–Mac Lane 以态射网络刻画结构\\
+1961–1964 & 限制划定与力迫 & Scott 划定 $L$ 上限；Cohen 扩张模型证独立性\\
+1966–1970 & 独立性工具教材化 & 力迫专著、Solovay 模型、Easton 幂集定理\\
+1974–1994 & 大基数层级整理 & 超紧表述到 Kanamori 综述，强度链系统化\\
+2020 年代 & 公开讨论阶段 & 新公理与内模型纲领仍在评审，未评审主张不写成定论\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：$\{x\in\mathbb{N}:x^2\le 10\}=\{0,1,2,3\}$；外延性只核成员，排序不影响相等。
+  \item 第 2 章选题：$A=\{1,2,3,4\}$，$A\cap(B\cup C)=\{3,4\}$，$(A\cap B)\cup(A\cap C)=\{3,4\}$，双向包含成立。
+  \item 第 3 章选题：模 5 同余分 $[0],[1],[2],[3],[4]$ 五类，两两不相交并覆盖 $\mathbb{Z}$，商集 5 个成员。
+  \item 第 4 章选题：$f(n)=2n$ 是单射非满射；陪域换成偶数集后成为双射，性质随两侧集合改变。
+  \item 第 5 章选题：$\aleph_0+\aleph_0=\aleph_0$，用偶数位、奇数位分别安置两个可数集给出枚举双射。
+  \item 第 6 章选题：$1=\{\varnothing\}$，$2=\{\varnothing,\{\varnothing\}\}$，$3=\{\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\}\}$，成员关系逐层嵌套。
+  \item 第 7 章选题：二元族 $A_1=\{0,1\}$，$A_2=\{2,3\}$ 共 $2^2=4$ 个选择函数，逐个枚举可得。
+  \item 第 8 章选题：$V_0$ 至 $V_3$ 成员数为 $0,1,2,4$，$V_4$ 为 16；分离取子集，替换把像集收为集合。
+  \item 第 9 章选题：罗素集合两难双向闭合为 $R\in R\iff R\notin R$，推演未使用无限枚举或代表元挑选。
+  \item 第 10 章选题：二进序列全体不可数；取对角位翻转 $t_n=1-s_{nn}$，$t$ 与每个 $s_k$ 第 $k$ 位不同。
+  \item 第 11 章选题：分离在已有集合内取子集，替换按函数对应取像且像可落在原集合之外；序数取像依赖替换。
+  \item 第 12 章选题：序数侧 $1+\omega=\omega$ 而 $\omega+1>\omega$；基数侧 $1+\aleph_0=\aleph_0$，两套规则不可互套。
+  \item 第 13 章选题：AC、良序原理、Zorn 引理在 ZF 内两两可推；有限选择可枚举，分歧在无限步存在性。
+  \item 第 14 章选题：$L_0=\varnothing$，$L_1$ 成员 1 个，$L_2$ 成员 2 个；$L$ 内可定义规范次序使 AC 成立。
+  \item 第 15 章选题：力迫三样原料为偏序条件、名字、泛型滤子；力迫关系在旧模型内可定义以预判扩张句子。
+  \item 第 16 章选题：CH 独立性相对 ZFC 一致前提；GCH 覆盖全部无限基数，CH 成立不自动推出 GCH。
+  \item 第 17 章选题：不可达排除后继、小规模求和与幂集三条可达路径；存在不可达则 $V_\kappa$ 满足 ZFC。
+  \item 第 18 章选题：自然数 3 在集合底座为序数前段集合，在类型底座属类型 $\mathbb{N}$，在范畴底座由映射位置刻画。
+  \item 第 19 章选题：取舍三依据为一致性强度、推论宽度、自然性；相对一致性属可证明事实，体系平衡评价属作者判断。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item Cantor, G. Über eine Eigenschaft des Inbegriffes aller reellen algebraischen Zahlen. \emph{Journal für die reine und angewandte Mathematik} 77, 1874.
+  \item Zermelo, E. Untersuchungen über die Grundlagen der Mengenlehre I. \emph{Mathematische Annalen} 65, 1908.
+  \item Russell, B. Mathematical Logic as Based on the Theory of Types. \emph{American Journal of Mathematics} 30, 1908.
+  \item Fraenkel, A. Zu den Grundlagen der Cantor–Zermeloschen Mengenlehre. \emph{Mathematische Annalen} 86, 1922.
+  \item Gödel, K. \emph{The Consistency of the Continuum Hypothesis}. Annals of Mathematics Studies 3, Princeton University Press, 1940.
+  \item Cohen, P. J. \emph{Set Theory and the Continuum Hypothesis}. Benjamin, 1966.
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item Moore, G. H. \emph{Zermelo's Axiom of Choice: Its Origins, Development and Influence}. Springer, 1982.
+  \item Kanamori, A. \emph{The Higher Infinite: Large Cardinals in Set Theory from Their Beginnings}. Springer, 1994.
+  \item Jech, T. About the Axiom of Choice. 收录于 \emph{Handbook of Mathematical Logic}, North-Holland, 1977.
+  \item Easton, W. B. Powers of Regular Cardinals. \emph{Annals of Mathematical Logic} 1, 1970.
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item Enderton, H. B. \emph{Elements of Set Theory}. Academic Press, 1977.
+  \item Jech, T. \emph{Set Theory}. Springer, 2003.
+  \item Kunen, K. \emph{Set Theory}. College Publications, 2011.
+  \item Hrbacek, K., Jech, T. \emph{Introduction to Set Theory}. 3rd ed., Marcel Dekker, 1999.
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\in$ & 成员关系，首见部一第 1 章\\
+$\subseteq$ & 子集包含，首见部一第 2 章\\
+$\cup,\cap,\setminus$ & 并、交、差，首见部一第 2 章\\
+$\mathcal{P}(A)$ & 幂集，首见部一第 2 章\\
+$(a,b)$ & 有序对，首见部一第 3 章\\
+$A\times B$ & 笛卡儿积，首见部一第 3 章\\
+$\sim$ & 等势或等价关系记号，首见部一第 3、5 章\\
+$|A|$ & 基数，首见部一第 5 章\\
+$\aleph_0$ & 可数基数，首见部一第 5 章\\
+$\omega$ & 自然数集序数，首见部一第 6 章\\
+ZF & 不含选择公理的 Zermelo–Fraenkel 公理体系，首见部一第 7 章\\
+AC & 选择公理，首见部一第 7 章\\
+DC & 相依选择公理，首见部一第 7 章\\
+ZFC & ZF 加选择公理，首见部一第 8 章\\
+L & 可构造宇宙，首见部二第 6 章\\
+$V=L$ & 可构造性公理，首见部二第 6 章\\
+CH & 连续统假设，首见部二第 2 章\\
+GCH & 广义连续统假设，首见部二第 2 章\\
+MA & Martin 公理，首见部二第 8 章\\
+$\kappa$ & 基数变元，首见部二第 4 章\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：罗素悖论与分离公理的隔离}
+\begin{itemize}
+  \item 时间线：1901 年 Russell 发现「不属于自身」总体的两难；1902 年致信 Frege；1903 年 Frege 第二卷附录承认基础定律受动摇；1908 年 Zermelo 以分离公理把性质筛选限制在已有集合内部。
+  \item 根因：直接原因是概括原则允许任意性质凭空生成全集；结构性原因是体系没有区分「已有集合内取子集」与「凭性质收全体」两层构造。
+  \item 可迁移教训：一条规则出矛盾时，先定位是规则哪一步越界，再用受限版本替换，而不是整体放弃该类构造；隔离条款要写清适用基底。
+\end{itemize}
+
+\noindent\textbf{案例二：连续统假设的两侧独立性}
+\begin{itemize}
+  \item 时间线：1878 年 Cantor 提出中间基数猜想；1900 年 Hilbert 列为第一问题；1938 年 Gödel 在 $L$ 内证 CH 相对一致；1963 年 Cohen 用力迫构造 CH 失败模型；两侧合起来确立 CH 独立于 ZFC。
+  \item 根因：直接原因是 ZFC 公理既不保证幂集取后继基数，也不禁止其升高；结构性原因是可判定范围由公理强度划定，模型内外真值不能互相替代。
+  \item 可迁移教训：判定一个命题不可证明也不可否证，需要两侧模型齐备；只看到一侧成立或失败，不能宣布命题的全局地位。
+\end{itemize}
+
+\noindent\textbf{案例三：选择公理的争议与弱选择分层}
+\begin{itemize}
+  \item 时间线：1904 年 Zermelo 良序证明引入代表元挑选；1905 年 Borel、Baire、Lebesgue 提出保留意见；1935 年 Zorn 引理通行表述；1938 年与 1963 年两侧构造确立 AC 独立于 ZF；后续分出 DC、AC$_\omega$ 等弱版本。
+  \item 根因：直接原因是无限步非构造存在断言缺少显式规则；结构性原因是构造性要求强弱不一，争议被混在同一条公理上，没有按族规模与结构分层。
+  \item 可迁移教训：强假设引发的分歧可以靠分层拆解：先分清有限、可数、不可数各档需求，再决定采纳哪一级强度，避免整句接受或整句拒绝。
+\end{itemize}
