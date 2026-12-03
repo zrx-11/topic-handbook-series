@@ -121905,12 +121905,1094 @@
       ],
       "chapters": [],
       "pdf_ready": true
+    },
+    {
+      "no": "140",
+      "group": "正编",
+      "slug": "mathmodel-book",
+      "name": "数学建模",
+      "category": "数学与形式",
+      "pdf": "./pdf/mathmodel-book.pdf",
+      "positioning": "一部关于优化、动力系统与统计建模的手册",
+      "pages": 100,
+      "bookmarks": 209,
+      "parts": [
+        {
+          "title": "第I 部 第一部　概念与工具",
+          "page": 7,
+          "chapters": [
+            {
+              "title": "第一章  建模问题与假设",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 从现实问题到模型问题",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 假设的写法与代价",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 模型的类型层次",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：一个食堂排队问题的建模取舍",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：模型与现实的差距从哪里来",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 三个常见误解",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 五道小练习",
+                  "page": 10,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  变量、参数与量纲分析",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 变量、参数与常量",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 量纲齐次与单位检查",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 Buckingham  定理与无量纲化",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：单摆周期的量纲推算与数值校核",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：量纲方法能做什么、不能做什么",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 三个常见误解",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 五道小练习",
+                  "page": 14,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  线性规划与图解",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 决策变量、目标与约束",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 标准形、可行域与图解",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 对偶问题与影子价格",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：两种产品的生产安排与角点比较",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：线性假设的边界与退化情形",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 三个常见误解",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 五道小练习",
+                  "page": 17,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  整数规划与网络模型",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 整数规划与 0-1 指派",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 网络最短路与 Dijkstra",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 分配与运输问题",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：三人三任务指派与一段最短路",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：离散搜索的代价与算法适用条件",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 三个常见误解",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 五道小练习",
+                  "page": 21,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  微分方程与连续动力系统",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 连续模型的建立",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 捕食者–被捕食者模型",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 传染病 SIR 模型与基本再生数",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：SIR 参数与初期走势，Lotka–Volterra 初值",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：连续模型的假设与求解边界",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 三个常见误解",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 五道小练习",
+                  "page": 25,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  随机模拟与蒙特卡洛",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 随机变量与抽样",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 蒙特卡洛估计量与标准误",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 方差削减与模拟收敛",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：投点估计  的样本量与精度",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：模拟的随机源、复现与模型边界",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 三个常见误解",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 五道小练习",
+                  "page": 28,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  回归与拟合评价",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 一元与多元最小二乘",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 拟合优度与残差诊断",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 模型设定与预测边界",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：五组数据的一元线性回归",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：共线性、异常点与设定误差",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 三个常见误解",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 五道小练习",
+                  "page": 31,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  多准则决策与模型检验",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 层次分析法与一致性",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 熵权法与 TOPSIS",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 灵敏度分析与结论边界",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：一个三准则 AHP 判断矩阵与贴近度排序",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：主观赋权的局限与检验的代价",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 三个常见误解",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 五道小练习",
+                  "page": 34,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 A  术语表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 B  公式与记法速查",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 C  人物与事件年表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 D  二十条常见误解",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        },
+        {
+          "title": "第II 部 第二部　谱系与判断",
+          "page": 44,
+          "chapters": [
+            {
+              "title": "第一章  1939：Kantorovich 与规划问题的起源",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 计划计算问题的早期提法",
+                  "page": 45,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 Kantorovich 的原料利用率模型",
+                  "page": 45,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 与西方规划理论的平行汇合",
+                  "page": 46,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：两种原料下的工艺配比雏形",
+                  "page": 46,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：早期模型的计算条件与历史局限",
+                  "page": 46,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 史料注：三处细节",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 格局判断",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.8 三个常见误解",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.9 五道小练习",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.10 在本册里的落点",
+                  "page": 48,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  1947：单纯形法与线性规划成型",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 空军规划与 SCOOP 项目",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 单纯形法的几何与代数",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 线性规划概念的定型",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：一次换基的角点移动",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：算法适用条件与理论边界",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 史料注：三处细节",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 格局判断",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 三个常见误解",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.9 五道小练习",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.10 在本册里的落点",
+                  "page": 52,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  1950 年代：运筹学的建制化",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 从战时方法到学术共同体",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 教材、学会与应用领域",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 运筹学方法体系的扩张",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：一份 1950 年代库存模型的典型口径",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：建制化的红利与代价",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 史料注：三处细节",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 格局判断",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 三个常见误解",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.9 五道小练习",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.10 在本册里的落点",
+                  "page": 56,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  1949–1950 年代：蒙特卡洛方法成型",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 中子输运与随机抽样的需要",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 Metropolis–Ulam 的方法表述",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 从物理计算到通用随机模拟",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：低维积分的抽样估计与精度对照",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：随机源、复现与早期计算条件",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 史料注：三处细节",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 格局判断",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 三个常见误解",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.9 五道小练习",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.10 在本册里的落点",
+                  "page": 60,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  1960 年代：系统动力学与反馈建模",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 工业动态学的起因",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 反馈回路与存量流量建模",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 世界模型与政策模拟的争议",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：库存—用工调节的小型回路模拟",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：结构、参数与外推的三层风险",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 史料注：三处细节",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 格局判断",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 三个常见误解",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.9 五道小练习",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.10 在本册里的落点",
+                  "page": 64,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  1970 年代：层次分析法与多准则决策",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 多准则排序问题的积累",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 Saaty 的层次分析法与一致性检验",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 多准则方法谱系的展开",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：三准则判断矩阵的权重与一致性",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：主观判断的检验边界与方法选择",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 史料注：三处细节",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 格局判断",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 三个常见误解",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.9 五道小练习",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.10 在本册里的落点",
+                  "page": 68,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  1980 年代：广义线性模型与统计建模扩张",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 从线性回归到广义线性模型",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 统计建模在各领域的扩张",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 模型诊断与设定意识的成熟",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：一组成败数据的逻辑回归口径",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：似然框架的假设与模型选择边界",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 史料注：三处细节",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 格局判断",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 三个常见误解",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.9 五道小练习",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.10 在本册里的落点",
+                  "page": 72,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  1990 年代：计算建模与离散仿真成熟",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 高性能计算与仿真能力",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 离散事件仿真与主体建模",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 计算实验的方法论位置",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：一条简化生产线的事件仿真口径",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：规则复杂度、复现与验证",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 史料注：三处细节",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 格局判断",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 三个常见误解",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.9 五道小练习",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.10 在本册里的落点",
+                  "page": 76,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  2000 年代：数据驱动建模兴起",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 数据规模与可获得性变化",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 机器学习与统计建模的汇合",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 数据驱动模型的检验问题",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：高维样本上的线性拟合与正则化口径",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：高维设定下的偏差、方差与样本边界",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 史料注：三处细节",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 格局判断",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.8 三个常见误解",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.9 五道小练习",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.10 在本册里的落点",
+                  "page": 80,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十章  建模竞赛制度化与建模教育",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "10.1 数学建模竞赛的起源",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "10.2 题目结构与训练环节",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "10.3 教育层面的建模能力培养",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.4 算例：一道评价类竞赛题的建模拆解",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.5 深入：竞赛成绩与真实建模能力的距离",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.6 史料注：三处细节",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.7 格局判断",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.8 三个常见误解",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.9 五道小练习",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.10 在本册里的落点",
+                  "page": 84,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十一章  模型验证与稳健性传统",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "11.1 验证与确认的区分",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "11.2 不确定性与灵敏度分析传统",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "11.3 模型检验在决策中的位置",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.4 算例：选址方案的灵敏度检查口径",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.5 深入：检验能保证什么、不能保证什么",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.6 史料注：三处细节",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.7 格局判断",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.8 三个常见误解",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.9 五道小练习",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.10 在本册里的落点",
+                  "page": 88,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十二章  2010 年代以来：可复现性与公开建模实践",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "12.1 可复现性讨论与公开数据实践",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "12.2 开放工具与建模流程标准化",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "12.3 当前未决问题与观察边界",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "12.4 算例：一次公开建模流程的留痕口径",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "12.5 深入：复现规范与模型判断的分工",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "12.6 史料注：三处细节",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "12.7 格局判断",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "12.8 三个常见误解",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "12.9 五道小练习",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "12.10 在本册里的落点",
+                  "page": 92,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 E  方法与估算",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 F  参数与对照表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 G  进程与谱系对照",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 H  练习答案选",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 I  参考文献与延伸阅读",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 J  缩写与符号索引",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "chapters": [],
+      "pdf_ready": true
     }
   ],
   "counts": {
-    "book": 116,
-    "part": 232,
-    "chapter": 3576,
-    "section": 19223
+    "book": 117,
+    "part": 234,
+    "chapter": 3607,
+    "section": 19399
   }
 }

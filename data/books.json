@@ -5,7 +5,7 @@
     "data/pdf-links.json",
     "data/interref.json"
   ],
-  "count": 116,
+  "count": 117,
   "books": [
     {
       "order": "00-1",
@@ -2089,12 +2089,12 @@
       "parts": 2,
       "chapters": 31,
       "sections": 176,
-      "pages": 103,
+      "pages": 104,
       "bookmarks": 209,
       "positioning": "一部关于Fourier 变换、卷积与算子的手册",
       "deps": [],
       "src_hash": "79cdc8a7c3a285470ceb3035cc6aa88e5de06475a2bfa37bfa274a1f29f381b2",
-      "cjk_chars": 50941
+      "cjk_chars": 51456
     },
     {
       "order": "108",
@@ -2110,7 +2110,7 @@
       "bookmarks": 217,
       "positioning": "一部关于态、算符与测量的手册",
       "deps": [],
-      "src_hash": "8e61713be375178d33e1371df95d62421986ed53660f1341afbfd7d2cadee2ca",
+      "src_hash": "bd3298c44e02ad820246a5956e9c41cba24c4e6a24b9cce8dcc60dca76fab67d",
       "cjk_chars": 55316
     },
     {
@@ -2144,8 +2144,25 @@
       "bookmarks": 209,
       "positioning": "一部关于守恒律、边界层与湍流的手册",
       "deps": [],
-      "src_hash": "422071fede508ba713539533ec2635a276959ffe69ba3cd2c30640306f2b8e4c",
-      "cjk_chars": 55329
+      "src_hash": "8355a8d5394e6ae3aa316582d0f5b582091bec47f17838cbe1c975991990c7b8",
+      "cjk_chars": 55322
+    },
+    {
+      "order": "140",
+      "no": "140",
+      "slug": "mathmodel-book",
+      "name": "数学建模",
+      "category": "数学与形式",
+      "group": "new",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 176,
+      "pages": 100,
+      "bookmarks": 209,
+      "positioning": "一部关于优化、动力系统与统计建模的手册",
+      "deps": [],
+      "src_hash": "8cc759c057feb4d2b6e41c5ae7dee1a27c9dc10949036ec7ccb4415926e685c0",
+      "cjk_chars": 59311
     }
   ]
 }

@@ -1622,5 +1622,19 @@
     "bytes": 918940,
     "md5": "a5665d92fed73fd8fc7f61cd46621e95",
     "ok": true
+  },
+  {
+    "order": 140,
+    "no": "140",
+    "name": "数学建模",
+    "slug": "mathmodel-book",
+    "file": "mathmodel-book.pdf",
+    "path": "./pdf/mathmodel-book.pdf",
+    "pages": 100,
+    "bookmarks": 209,
+    "url": "",
+    "bytes": 915744,
+    "md5": "a606b8dd3b40320dc71ed8e5a57ef4e3",
+    "ok": true
   }
 ]

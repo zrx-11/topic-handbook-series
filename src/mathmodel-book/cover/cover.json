@@ -1,5 +1,7 @@
 {
   "title": "数学建模",
   "subtitle": "一部关于优化、动力系统与统计建模的手册",
-  "category": "数学与形式"
+  "group": "new",
+  "category": "数学与形式",
+  "note": "标题页正文现内联于 main.tex（legacy）；封面元数据以本文件为准。"
 }

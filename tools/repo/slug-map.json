@@ -810,5 +810,12 @@
     "slug": "fluidmech-book",
     "file": "fluidmech-book.pdf",
     "group": "new"
+  },
+  {
+    "order": "140",
+    "name": "数学建模",
+    "slug": "mathmodel-book",
+    "file": "mathmodel-book.pdf",
+    "group": "new"
   }
 ]
