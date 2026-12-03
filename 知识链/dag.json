@@ -485,6 +485,84 @@
    "name": "微分几何",
    "no": "75",
    "category": "数学与形式"
+  },
+  {
+   "slug": "stoch-book",
+   "name": "随机过程",
+   "no": "76",
+   "category": "数学与形式"
+  },
+  {
+   "slug": "represent-book",
+   "name": "表示论",
+   "no": "77",
+   "category": "数学与形式"
+  },
+  {
+   "slug": "dynsys-book",
+   "name": "动力系统",
+   "no": "78",
+   "category": "数学与形式"
+  },
+  {
+   "slug": "netproto-book",
+   "name": "网络协议",
+   "no": "79",
+   "category": "计算与机器"
+  },
+  {
+   "slug": "dbsys-book",
+   "name": "数据库系统",
+   "no": "80",
+   "category": "计算与机器"
+  },
+  {
+   "slug": "se-book",
+   "name": "软件工程",
+   "no": "81",
+   "category": "计算与机器"
+  },
+  {
+   "slug": "proganalysis-book",
+   "name": "程序分析",
+   "no": "82",
+   "category": "计算与机器"
+  },
+  {
+   "slug": "semidevice-book",
+   "name": "半导体器件",
+   "no": "83",
+   "category": "计算与机器"
+  },
+  {
+   "slug": "cybernetics-book",
+   "name": "控制论",
+   "no": "84",
+   "category": "计算与机器"
+  },
+  {
+   "slug": "robotics-book",
+   "name": "机器人学",
+   "no": "85",
+   "category": "计算与机器"
+  },
+  {
+   "slug": "analchem-book",
+   "name": "分析化学",
+   "no": "86",
+   "category": "科学与方法"
+  },
+  {
+   "slug": "genetics-book",
+   "name": "遗传学",
+   "no": "87",
+   "category": "科学与方法"
+  },
+  {
+   "slug": "microbio-book",
+   "name": "微生物学",
+   "no": "88",
+   "category": "科学与方法"
   }
  ],
  "edges": [
@@ -6307,7 +6385,7 @@
   }
  ],
  "stats": {
-  "node": 81,
+  "node": 94,
   "pre": 97,
   "inter": 608,
   "bridge": 126,
