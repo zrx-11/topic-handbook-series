@@ -100,6 +100,9 @@ release-actual:
 	$(PY) tools/release/package.py
 
 # ---- 审计与图谱：只依赖 Python3 标准库，干净 clone 可复算 ----
+site-check:
+	$(PY) tools/site/check_site.py
+
 audit:
 	$(PY) tools/audit/run_all.py
 
@@ -118,6 +121,7 @@ assemble:
 	$(MAKE) catalog
 	$(PY) tools/catalog/build_catalog_pdf.py
 	$(MAKE) reader
+	$(MAKE) site-check
 	$(MAKE) vault
 	$(MAKE) consistency
 	$(MAKE) deploy-dry
