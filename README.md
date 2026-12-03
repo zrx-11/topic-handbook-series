@@ -27,7 +27,7 @@
 | 11 | 边界 | 88 | 201 | [PDF](pdf/boundary-book.pdf) |
 | 12 | 系统 | 72 | 180 | [PDF](pdf/sys-book.pdf) |
 | 13 | 卷积 | 76 | 189 | [PDF](pdf/conv-book.pdf) |
-| 14 | 矩阵 | 70 | 184 | [PDF](pdf/matrix-book.pdf) |
+| 14 | 矩阵 | 71 | 185 | [PDF](pdf/matrix-book.pdf) |
 | 15 | 概率 | 67 | 180 | [PDF](pdf/prob-book.pdf) |
 | 16 | 线性与非线性 | 76 | 180 | [PDF](pdf/nonlinear-book.pdf) |
 | 17 | 测度 | 67 | 180 | [PDF](pdf/measure-book.pdf) |
