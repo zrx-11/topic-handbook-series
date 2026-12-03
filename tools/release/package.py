@@ -23,7 +23,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common import ROOT, path, add_dry_run  # noqa: E402
 
 SRC_PACKAGE_MEMBERS = ["src", "tools", "docs", "data", "Makefile", "requirements.txt",
-                       "README.md", "AGENTS.md", "PROGRESS.json", "LICENSE", ".gitattributes"]
+                       "README.md", "AGENTS.md", "PROGRESS.json", "LICENSE", ".gitattributes",
+                       ".gitignore", ".github"]
 
 
 def md5_file(p: str) -> str:
