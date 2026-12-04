@@ -1,7 +1,5 @@
 % ============================================================
 %  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
-%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
-%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
 % ============================================================
 \appendix
 \def\CTEXthechapter{附录\ \thechapter}
@@ -26,9 +24,126 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+消息 & message & 待传递的原始内容，如语音、图像、字符或读数。\\
+信号 & signal & 消息随时间变化的电表示或光表示，记作 $s(t)$。\\
+信息 & information & 消息中消除不确定性的部分，按概率对数度量。\\
+模拟信号 & analog signal & 时间与取值都连续的信号。\\
+数字信号 & digital signal & 取值限定在有限离散符号上的信号。\\
+信源 & source & 产生消息的一方。\\
+发送器 & transmitter & 把消息变换成适合信道传输之信号的装置。\\
+信道 & channel & 信号经过的物理媒介，如导线、光纤、自由空间。\\
+接收器 & receiver & 把到达的受损波形还原为消息估计的装置。\\
+信宿 & destination & 接收消息的一方。\\
+调制 & modulation & 用消息信号改变载波某个参数以搬移频谱的过程。\\
+解调 & demodulation & 调制的逆过程，从载波参数变化中恢复消息。\\
+信道带宽 & channel bandwidth & 信道能够通过的频率范围，记作 $B$。\\
+噪声 & noise & 混在信号中、与消息无关的随机扰动。\\
+加性高斯白噪声 & AWGN & 与信号相加、幅度高斯分布、谱密度平坦的基线噪声。\\
+信噪比 & signal-to-noise ratio & 信号功率与噪声功率之比，常按分贝计。\\
+基带 & baseband & 消息信号本身占据的低频频段。\\
+带通信号 & bandpass signal & 占据以载波频率为中心之频段的信号。\\
+周期信号 & periodic signal & 存在周期 $T_0$ 使 $x(t+T_0)=x(t)$ 的信号。\\
+基波频率 & fundamental frequency & 周期信号重复频率，$f_0=1/T_0$。\\
+谐波 & harmonic & 基波频率整数倍上的频率分量。\\
+傅里叶级数 & Fourier series & 周期信号分解为各次谐波复系数之和的表示。\\
+幅度谱 & amplitude spectrum & 各频率分量幅度随频率的分布图。\\
+相位谱 & phase spectrum & 各频率分量相位随频率的分布图。\\
+傅里叶变换 & Fourier transform & 非周期信号到频谱密度的积分变换。\\
+频谱密度 & spectrum density & 连续频率轴上单位频带的信号幅度分布。\\
+时宽—带宽积 & time-bandwidth product & 信号时域宽度与频带宽度此消彼长的约束。\\
+自相关函数 & autocorrelation & 信号相隔 $\tau$ 两时刻取值相关程度的度量。\\
+功率谱密度 & PSD & 平均功率随频率的分布，自相关函数的傅里叶变换。\\
+白噪声 & white noise & 功率谱密度在工作频段内近似平坦的噪声。\\
+零点带宽 & null-to-null bandwidth & 幅度谱主瓣两端第一零点之间的宽度。\\
+半功率带宽 & 3 dB bandwidth & 谱密度降到峰值一半对应的频率区间。\\
+采样 & sampling & 按固定时刻间隔取出信号取值的操作。\\
+采样率 & sampling rate & 每秒采样个数，记作 $f_s$。\\
+奈奎斯特速率 & Nyquist rate & 带限信号可完整还原所需的最低采样率 $2B$。\\
+混叠 & aliasing & 欠采样使高频分量折叠进低频段的失真。\\
+抗混叠滤波器 & anti-aliasing filter & 采样前滤除高于 $f_s/2$ 分量的滤波器。\\
+量化 & quantization & 把连续样本取值映射到有限量化电平的操作。\\
+量化电平 & quantization level & 量化规定的离散取值档位。\\
+量化噪声 & quantization noise & 量化映射产生的平均误差功率。\\
+均匀量化 & uniform quantization & 满幅范围内等分量化间隔的量化方式。\\
+压扩 & companding & 发端非线性压缩、收端反向扩张的量化改善方法。\\
+脉冲编码调制 & PCM & 采样、量化、编码三步串联的数字化方案。\\
+比特率 & bit rate & 每秒传输的比特数，单位 bit/s。\\
+符号 & symbol & 被逐个发送的波形单元，也称码元。\\
+符号率 & symbol rate & 每秒发送的符号数，单位 Baud。\\
+波特 & Baud & 符号率的单位，每秒符号数。\\
+不归零码 & NRZ & 符号周期内电平保持不变的二进制基带波形。\\
+归零码 & RZ & 符号周期内脉冲先回到零电平的基带波形。\\
+双极性码 & bipolar code & 以正、负电平分别表示两个符号的码型。\\
+奈奎斯特带宽 & Nyquist bandwidth & 理想低通下无串扰传输所需的带宽 $B=R_s/2$。\\
+滚降系数 & roll-off factor & 升余弦过渡带相对奈奎斯特带宽的比例 $\alpha$。\\
+升余弦滤波器 & raised-cosine filter & 旁瓣衰减较快的实用成形滤波器。\\
+码间串扰 & intersymbol interference & 符号波形尾巴落到相邻符号采样点形成的干扰。\\
+眼图 & eye diagram & 接收波形按符号周期叠加得到的张开图形。\\
+均衡 & equalization & 插入滤波器收拢信道弥散波形的处理。\\
+载波 & carrier & 被调制的高频正弦信号 $c(t)=A_c\cos(2\pi f_c t+\varphi_c)$。\\
+调制信号 & modulating signal & 待传输的消息信号 $m(t)$。\\
+幅度调制 & amplitude modulation & 载波幅度随消息线性变化的调制方式。\\
+双边带抑制载波 & DSB-SC & 只发上下边带、去掉载波分量的幅度调制。\\
+单边带调制 & SSB & 只保留一个边带、带宽压到 $f_m$ 的调制。\\
+残留边带 & vestigial sideband & 完整边带加另一边带残留部分的折中调制。\\
+角度调制 & angle modulation & 改变载波瞬时角度的调制总称，含调相与调频。\\
+调相 & phase modulation & 载波相位偏移与消息成正比的角度调制。\\
+调频 & frequency modulation & 载波瞬时频率偏移与消息成正比的角度调制。\\
+调频指数 & modulation index & 最大频偏与调制频率之比 $\beta=\Delta f/f_m$。\\
+卡森公式 & Carson's rule & 估算 FM 带宽 $B=2(\Delta f+f_m)$ 的工程口径。\\
+门限效应 & threshold effect & 鉴频输出在信噪比低于门限时急剧恶化的现象。\\
+相移键控 & PSK & 用载波相位表示符号的数字调制。\\
+幅移键控 & ASK & 用载波幅度表示符号的数字调制。\\
+频移键控 & FSK & 用不同载波频率表示符号的数字调制。\\
+星座图 & constellation diagram & I/Q 平面上符号对应点位的分布图。\\
+正交幅度调制 & QAM & 同时安排同相与正交支路电平的调制。\\
+相干检测 & coherent detection & 恢复本地同频同相载波后按星座距离判决。\\
+非相干检测 & noncoherent detection & 不恢复载波相位、按幅度或频率差判决。\\
+误比特率 & bit error rate & 错误比特占发送比特的比例，记作 $P_b$。\\
+Q 函数 & Q-function & 高斯分布右尾概率 $Q(x)=\int_x^\infty\varphi(u)du$。\\
+比特能量噪声比 & Eb/N0 & 每比特能量对噪声谱密度之比，功率效率标准口径。\\
+匹配滤波 & matched filter & 冲激响应为发送波形时间反转的最佳接收滤波。\\
+格雷编码 & Gray coding & 相邻星座点只差一比特的比特映射。\\
+带宽效率 & bandwidth efficiency & 单位带宽的比特率，单位 bit/s/Hz。\\
+功率效率 & power efficiency & 达到给定误码率所需 $E_b/N_0$ 的高低。\\
+信道容量 & channel capacity & 给定信道下可靠传输可达的最高信息速率。\\
+香农极限 & Shannon limit & 宽频低信噪比下 $E_b/N_0$ 的理论下限约 $-1.59$ dB。\\
+编码增益 & coding gain & 同误码率下编码方案相对未编码省下的分贝数。\\
+频谱效率 & spectral efficiency & 单位带宽可传输的信息速率。\\
+带宽受限 & bandwidth-limited & 频谱资源紧张、优先压缩带宽占用的场景。\\
+功率受限 & power-limited & 发射功率或电池受限、优先省能量的场景。\\
+可达速率 & achievable rate & 某编码方案在给定误码率下实际达到的速率。\\
+检错 & error detection & 接收端判断码块是否违反编码规则。\\
+纠错 & error correction & 检出错误后定位并恢复出错位置的译码。\\
+码字 & codeword & $k$ 位信息比特编成的 $n$ 位编码序列。\\
+码率 & code rate & 信息位占码字长度之比 $R=k/n$。\\
+分组码 & block code & 按固定长度信息组独立编码的分组码。\\
+卷积码 & convolutional code & 带移位记忆、逐位卷积生成的编码。\\
+汉明距离 & Hamming distance & 两个码字对应位不同的位数。\\
+最小距离 & minimum distance & 一组码全部码字间汉明距离的最小值。\\
+纠错能力 & error correction capability & 码字可纠正的错误位数 $t$。\\
+网格图 & trellis & 卷积码状态随时间转移的图示。\\
+维特比译码 & Viterbi decoding & 在网格上搜索最大似然路径的译码算法。\\
+Turbo 码 & Turbo code & 并行级联卷积码加交织、迭代软译码的码族。\\
+LDPC 码 & LDPC code & 稀疏校验矩阵、消息传递迭代译码的分组码。\\
+Polar 码 & Polar code & 基于信道极化构造、逼近对称信道容量的码。\\
+错误平层 & error floor & 误码率降到一定水平后曲线变平的现象。\\
+交织 & interleaving & 把突发错误在时间上打散的处理。\\
+软判决 & soft decision & 保留接收波形幅度置信度的译码口径。\\
+硬判决 & hard decision & 先把码元判成 0/1 再译码的口径。\\
+链路预算 & link budget & 发射功率、增益、损耗与门限逐项相加的功率账。\\
+接收门限 & receiver threshold & 接收端正常解调所需的最低功率。\\
+链路余量 & link margin & 接收功率高出接收门限的分贝部分。\\
+自由空间路径损耗 & free-space path loss & 电波在自由空间传播的损耗，按频率与距离估算。\\
+路径损耗 & path loss & 随距离增大的平均接收功率下降。\\
+阴影衰落 & shadow fading & 建筑物地形遮挡造成的慢起伏。\\
+多径衰落 & multipath fading & 多条路径信号相位叠加造成的快起伏。\\
+分集 & diversity & 取得多个近似独立副本以对抗深衰落的手段。\\
+频分多址 & FDMA & 按频段划分用户的多址方式。\\
+时分多址 & TDMA & 按时隙轮流占用频率的多址方式。\\
+码分多址 & CDMA & 按准正交扩频码型区分用户的多址方式。\\
+正交频分多址 & OFDMA & 按正交子载波集合分配用户的多址方式。\\
+同频干扰 & co-channel interference & 同一频段其他用户信号形成的干扰。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +164,28 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+信噪比分贝 & $S/N\big|_{\mathrm{dB}}=10\lg(S/N)$\\
+采样定理 & $f_s\ge 2B$，奈奎斯特频率 $f_s/2$\\
+均匀量化信噪比 & $\mathrm{SNR}_q\approx 6.02n+1.76\ \mathrm{dB}$\\
+奈奎斯特符号率 & $R_s=2B$（理想低通）\\
+升余弦成形带宽 & $B=\dfrac{R_s}{2}(1+\alpha)$\\
+比特率与符号率 & $R_b=R_s\log_2 M$\\
+FM 调频指数 & $\beta=\Delta f/f_m$\\
+FM 卡森带宽 & $B_{\mathrm{FM}}=2(\Delta f+f_m)$\\
+BPSK 误比特率 & $P_b=Q\!\left(\sqrt{2E_b/N_0}\right)$\\
+符号能量噪声比 & $E_s/N_0=(E_b/N_0)\log_2 M$\\
+信道容量 & $C=B\log_2(1+S/N)$\\
+香农能量下限 & $E_b/N_0\ge\ln 2\approx0.693\approx-1.59\ \mathrm{dB}$\\
+分组码率 & $R=k/n$\\
+纠错能力 & $t=\lfloor(d_{\min}-1)/2\rfloor$\\
+接收功率预算 & $P_r=P_t+G_t+G_r-L$（dB 口径）\\
+自由空间损耗 & $L_{\mathrm{FS}}=32.4+20\lg f+20\lg d$，$f$ 以 MHz、$d$ 以 km\\
+OFDM 子载波间隔 & $\Delta f=1/T_u=B/N$\\
+循环前缀开销 & $T_c/(T_u+T_c)$\\
+扩频处理增益 & $G_p=10\lg(B/R)$\\
+傅里叶变换 & $X(f)=\displaystyle\int_{-\infty}^{\infty}x(t)e^{-j2\pi ft}\,dt$\\
+维纳—辛钦定理 & $S_x(f)=\mathcal{F}\{R_x(\tau)\}$\\
+Q 函数 & $Q(x)=\displaystyle\int_x^{\infty}\frac{1}{\sqrt{2\pi}}e^{-u^2/2}\,du$\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +193,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,34 +206,57 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1844 & 莫尔斯完成早期电报线路演示 & 电报成为第一种远程电通信业务。\\
+1924 & Nyquist 发表电报速度影响因素论文 & 首次把电报速率与线路参数定量联系。\\
+1928 & Nyquist 发表电报传输理论论文 & 给出无串扰脉冲与带宽准则，基带传输理论源头。\\
+1943 & North 提出匹配滤波结构 & 白噪声下最大输出信噪比的接收滤波方案。\\
+1944–1945 & Rice 发表随机噪声数学分析 & 建立噪声通过线性系统的统计框架。\\
+1948 & Shannon 发表《通信的数学理论》 & 信息度量与信道编码定理奠定信息论基础。\\
+1949 & Shannon 发表噪声中通信论文 & 给出连续 AWGN 信道容量公式表述。\\
+1950 & Hamming 发表检错纠错码论文 & 汉明距离与分组码纠错口径成形。\\
+1955 & Elias 提出卷积码结构 & 带记忆逐位编码路线出现。\\
+1960 & Reed 与 Solomon 提出 RS 码 & 有限域多项式构造的纠符号错误分组码。\\
+1962 & Gallager 提出 LDPC 码 & 稀疏校验矩阵与迭代译码思想早期记录。\\
+1967 & Gold 提出优选扩频码族 & 码分多址的码型区分工具成形。\\
+1967 & Viterbi 提出卷积码最大似然译码算法 & 网格路径搜索使卷积码进入实用。\\
+1967 & Saltzberg 分析并行数据传输系统 & 多载波思路的早期工程记录。\\
+1971 & Weinstein 与 Ebert 用 DFT 实现多载波 & FFT 成形 OFDM 的基本框架。\\
+1983 & AMPS 模拟蜂窝在美国商用 & 第一代 FDMA 模拟移动电话体制落地。\\
+1991 & GSM 数字蜂窝在欧洲商用 & 第二代 TDMA 数字蜂窝标准进入运营。\\
+1993 & Berrou 等提出 Turbo 码 & 并行级联与迭代软译码逼近香农界限。\\
+1995 & IS-95 窄带 CDMA 成为标准 & 商用码分多址体制先行落地。\\
+1995 & 第一代 ADSL/DMT 标准成型 & 多载波进入铜线宽带接入。\\
+1999 & IEEE 802.11a 标准发布 & OFDM 进入无线局域网物理层。\\
+1999 & 3GPP R99 冻结 WCDMA 规范 & 第三代宽带码分体制框架定型。\\
+2008 & 3GPP LTE R8 规范冻结 & 第四代 OFDMA 蜂窝体制基础确定。\\
+2009 & Arikan 发表信道极化与 Polar 码论文 & 容量逼近的规则结构编码出现。\\
+2010 & LTE 网络在部分地区商用开通 & 4G 宽带分组蜂窝进入运营。\\
+2018 & 3GPP R15 冻结 5G NR 首版规范 & 第五代移动通信标准框架定型。\\
 \end{longtable}
 
 % @appendix D
 \chapter{二十条常见误解}
 \markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
 
-% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 消息、信息、信号是一回事：消息是内容，信号是载体波形，信息是不确定性的度量。
+  \item 带宽越宽通话就一定越清楚：清晰度还受信噪比、失真与编码约束，带宽与信噪比是两个维度。
+  \item 噪声只能靠放大信号压下去：还可压缩带宽、改用抗噪调制与编码，放大也会放大后段噪声。
+  \item 频谱就是信号的功率分布：幅度谱、谱密度与功率谱密度量纲含义各不相同。
+  \item 脉冲越窄传输越快且不占额外频率：脉宽压窄使主瓣按 $1/\tau$ 变宽，占用带宽随之增大。
+  \item 白噪声就是高斯噪声：白指谱平坦，高斯指幅度分布，两者是独立性质。
+  \item 采样率越高量化就越细：采样率管时间取值点数，量化位数管取值档位，二者独立。
+  \item 混叠可以在接收端滤波滤掉：折叠分量落在基带内，抗混叠只能在采样之前完成。
+  \item 量化位数翻倍信噪比就翻倍：信噪比按分贝近似线性于位数，每多一位约改善 6 dB。
+  \item 比特率就是符号率：仅二进制下数值相等，$M$ 进制下 $R_b=R_s\log_2 M$。
+  \item 奈奎斯特极限可以靠好滤波器无代价达到：理想低通旁瓣敏感，工程必须加滚降过渡带。
+  \item 眼图闭上只因为噪声太大：ISI 拖尾、定时抖动、幅度衰落同样压窄眼睛，对策各不相同。
+  \item FM 比 AM 抗噪所以任何场合都该用 FM：抗噪以带宽与门限效应为代价，选型跟随约束。
+  \item SSB 省带宽所以解调最简单：SSB 需要陡边带滤波与相干载波，接收端复杂度高于普通 AM。
+  \item QPSK 是 BPSK 四倍所以性能差四倍：正交安排下两者 $E_b/N_0$ 性能相同，比特率翻倍。
+  \item $E_b/N_0$ 可以直接用接收信噪比代替：两者差比特时长与带宽因子，比较须统一口径。
+  \item 香农容量就是现有方案能达到的最高速率：容量是理论上限，实际工作点在界限之下。
+  \item 加了纠错码就不会出错：超过纠错位数可能译成另一合法码字，残余误码仍需上层校验。
+  \item 码率越低越好、冗余越多越可靠：低码率以净速率与带宽为代价，好信道场景是浪费。
+  \item 链路预算算出门限以上链路就一定可靠：预算是平均功率账，深衰落时段仍可能跌破门限。
 \end{enumerate}

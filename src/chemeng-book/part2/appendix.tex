@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,17 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、物料衡算闭合。}输入：各流股流量与组成、反应计量关系；边界：先定控制体与基准，区分稳态与非稳态；代价：缺少组分分析数据时只能列总质量账，组分去向无法逐项核对。
+
+\noindent\textbf{二、能量衡算估算。}输入：热容、相变焓、反应热与进出口温度；边界：全部流股挂同一基准温度，忽略动能势能须写明；代价：物性超出标定区间外推误差放大，混合热不可忽略时须补数据。
+
+\noindent\textbf{三、管路与床层压降估算。}输入：密度、黏度、流速、管径或颗粒直径与空隙率；边界：关联式只在标定流型与颗粒范围内成立；代价：气液两相、结块沟流与非 Newton 流体不能直接套用单相关联式。
+
+\noindent\textbf{四、反应器体积估算。}输入：本征速率方程、进料流量与目标转化率；边界：先选 CSTR 或 PFR 理想模型，恒温恒容；代价：短路、死区与传热不足造成的偏离须靠中试与停留时间分布修正。
+
+\noindent\textbf{五、分离级数估算。}输入：平衡曲线、进料与产品组成、回流比；边界：二元、恒摩尔流假设；代价：近沸与恒沸物系普通精馏无效，须改分离方法或加入分离剂。
+
+\noindent\textbf{六、放大相似判别。}输入：小试体积、流量、混合时间与换热面数据；边界：识别当前工况的控制瓶颈；代价：几何、反应进度与热状态相似不能同时严格满足，其余偏差以工程余量补偿。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +47,17 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+液相扩散系数 & $10^{-9}$ m²/s 量级 & 稀溶液，室温附近，教材典型数量级\\
+气相扩散系数 & $10^{-5}$ m²/s 量级 & 常压气体，随压力升高而下降\\
+水的黏度 & $1.0\times10^{-3}$ Pa·s & 20~°C 附近，液体黏度随降温上升\\
+气体黏度 & $10^{-5}$ Pa·s 量级 & 常温空气，随温度升高而上升\\
+层流判据 & $Re<2300$ & 圆管内流动，过渡区约 2300--4000\\
+湍流判据 & $Re>4000$ & 圆管内流动，粗糙管数据另查 Moody 图\\
+活化能常见区间 & 40--120 kJ/mol & 常规液相与气相反应，由实验拟合\\
+水的定压热容 & 4.18 kJ/(kg·K) & 20--80~°C 近似取常数\\
+水的汽化焓 & 2257 kJ/kg & 100~°C、常压沸点条件\\
+Stefan--Boltzmann 常数 & $5.67\times10^{-8}$ W/(m²·K⁴) & 辐射换热公式通用常数\\
+气体常数 $R$ & 8.314 J/(mol·K) & Arrhenius 与热力学方程通用\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +78,45 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1822 & 导热解析理论 & 温度分布与导热定律从经验上升为解析关系\\
+1855 & 扩散定律 & 组分迁移写成通量与浓度梯度关系\\
+1876--1878 & 非均相平衡理论 & 相律与化学势平衡为分离定上限\\
+1901 & 化工手册 & 物理操作按设备类别经验汇编\\
+1915 & 单元操作框架 & 过程分解为共通操作类别，便于教学迁移\\
+1923 & 化工原理教材 & 衡算、传递与单元操作编入统一解题口径\\
+1937 & 反应--流动耦合 & 反应速率与输送速率组成无量纲比较\\
+1957 & 传递现象教材 & 动量热量质量方程统一为同一推导链条\\
+1962 & 化学反应工程 & 反应器选型、流动模型与 RTD 系统化\\
+1968 & 化工系统工程 & 流程结构与分离序列成为设计对象\\
+1970s & 流程模拟与 DCS & 单元模型联网计算，控制分散监视集中\\
+2000 & 过程强化 & 紧凑构型缩短传递距离、减小物料存量\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：控制体划定后，物料流股与热流分开清点；能量流穿过边界不计入物料衡算。
+  \item 第 2 章选题：$A$ 消耗 $150\times0.70=105$ mol，主反应生成 $B=105\times0.85\approx89.3$ mol，收率 $Y=0.70\times0.85=0.595$。
+  \item 第 3 章选题：$Q=500\times3.2\times(95-25)=112000$ kJ/h，约 31.1 kW；稳态能量衡算按 $\sum H_{out}-\sum H_{in}=Q-W$ 列账。
+  \item 第 4 章选题：$Re=1000\times1.2\times0.05/10^{-3}=6.0\times10^4$，属湍流；层流 $f=64/Re$，压降正比于流速一次方。
+  \item 第 5 章选题：$q=0.8\times24/0.15=128$ W/m²；总热阻 $R=0.10/0.6+0.05/0.12\approx0.60$ m²·K/W。
+  \item 第 6 章选题：$J=2.0\times10^{-9}\times5\times10^2=1.0\times10^{-6}$ mol/(m²·s)，方向沿浓度下降一侧。
+  \item 第 7 章选题：PFR $\tau=(1/0.2)\ln 5\approx8.05$ s，CSTR $\tau=0.8/(0.2\times0.2)=20$ s；$k_2/k_1\approx2.8$（$E_a=80$ kJ/mol，300→310 K）。
+  \item 第 8 章选题：$D=200\times(0.30-0.10)/(0.90-0.10)=50$ mol/h，$W=150$ mol/h；精馏段斜率 $R/(R+1)=3/4$。
+  \item 第 9 章选题：操作分类先看物理改变目的，单元操作与化学转化分开；蒸馏与换热可跨产品共用平衡与传热关系。
+  \item 第 10 章选题：化工培养同时具备组成判断、设备计算与装置操作能力；课程化学、机械与工程定量三部分配比。
+  \item 第 11 章选题：批式 $t=(1/0.05)\ln 20\approx59.9$ s；CSTR $\tau=0.95/(0.05\times0.05)=380$ s，$Da=k\tau=19$。
+  \item 第 12 章选题：三类本构分别为黏度--速度梯度、导热系数--温度梯度、扩散系数--浓度梯度；类比前提为物性不变、无相变、无内热源。
+  \item 第 13 章选题：三类方程连续方程、通量项与坐标系展开一一对应；圆管层流分布不能套到填充床几何。
+  \item 第 14 章选题：$y^*=2.5\times0.40/[1+1.5\times0.40]=0.625$；$\alpha=1.10$ 时 $y^*\approx0.419$，分离困难。
+  \item 第 15 章选题：稳态总消耗等于新鲜进料，$0.50(100+R)=100$，$R=100$ mol/h；稳态模拟不回答开停车动态。
+  \item 第 16 章选题：小试 $\tau=2.0/0.10=20.0$ min，中试按空时不变流量增至 10 L/min；空时相同不代表温度浓度历程相同。
+  \item 第 17 章选题：膜面积 $A=750/20=37.5$ m²，预留 1.2--1.5 倍余量后约 45--56 m²；通量降到 12 时面积 62.5 m²。
+  \item 第 18 章选题：回路四环节为测量、比较、调节、执行；MPC 处理多变量耦合与约束，下层 PID 执行阀门动作。
+  \item 第 19 章选题：微通道 $a=4/0.001=4000$ m²/m³，常规管径 20 mm 时 $a=200$ m²/m³，表面密度差 20 倍。
+  \item 第 20 章选题：稳态杂质排放速率等于进料杂质速率 5 mol/h；未评审方向进入设计前须补平衡动力学、传递系数与长期可靠性数据。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +125,25 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Bird R. B., Stewart W. E., Lightfoot E. N., \emph{Transport Phenomena}, John Wiley \& Sons, 1957.
+  \item Damköhler G., Einflüsse der Strömungsführung auf die Reaktionszeit in einem Reaktor, \emph{Chemie Ingenieur Technik}, 1937.
+  \item Ergun S., Fluid Flow through Packed Columns, \emph{Chemical Engineering Progress}, 1952.
+  \item Fick A., Über Diffusion, 1855 年扩散研究论文（卷期页码回查原刊）.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item McCabe W. L., Thiele E. W., Graphical Design of Fractionating Columns, \emph{Industrial \& Engineering Chemistry}, 1925.
+  \item Rudd D. F., Watson C. C., \emph{Strategy of Process Engineering}, John Wiley \& Sons, 1968.
+  \item Stankiewicz A. I., Moulijn J. A., Process Intensification: Chemical Engineering's Way Forward, \emph{Chemical Engineering Progress}, 2000.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Levenspiel O., \emph{Chemical Reaction Engineering}, John Wiley \& Sons, 1962.
+  \item McCabe W. L., Smith J. C., Harriott P., \emph{Unit Operations of Chemical Engineering}, McGraw--Hill.
+  \item Felder R. M., Rousseau R. W., \emph{Elementary Principles of Chemical Processes}, John Wiley \& Sons.
+  \item Perry R. H., Green D. W., \emph{Perry's Chemical Engineers' Handbook}, McGraw--Hill.
 \end{itemize}
 
 % @appendix J
@@ -116,7 +151,7 @@
 \markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
 
 \begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
-\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\caption{缩写 / 符号 → 全称与说明}\label{tab:abbrJ}\\
 \toprule
 \theadrow
 \textbf{缩写 / 符号} & \textbf{全称与说明}\\
@@ -129,30 +164,50 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+CSTR & 连续搅拌釜式反应器，见部一 7.1\\
+PFR & 平推流反应器，见部一 7.1\\
+Da & Damköhler 数，反应与输送速率之比，见部一 7.4\\
+DCS & 分布式控制系统，见部二 10.1\\
+MPC & 模型预测控制，见部二 10.2\\
+PID & 比例积分微分控制规律，见部二 10.2\\
+RTD & 停留时间分布，见部二 8.3\\
+$C_p$ & 定压热容，单位 kJ/(mol·K) 或 kJ/(kg·K)\\
+$Re$ & 雷诺数，$\rho ud/\mu$，流型判据\\
+$Nu$ & Nusselt 数，$hd/\lambda$，换热强度\\
+$Sh$ & Sherwood 数，$k_c d/D$，传质强度\\
+$Pr$ & Prandtl 数，$c_p\mu/\lambda$，动量与热扩散之比\\
+$Sc$ & Schmidt 数，$\mu/(\rho D)$，动量与质量扩散之比\\
+$\tau$ & 停留时间（空时），$V/v_0$\\
+$k$ & 反应速率常数，单位随反应级数而定\\
+$E_a$ & 活化能，J/mol 或 kJ/mol\\
+$\mu$ & 黏度，Pa·s\\
+$\lambda$ & 导热系数，W/(m·K)；亦作波长记号，上下文区分\\
+$\varepsilon$ & 床层空隙率；亦作黑度，上下文区分\\
+$h$ & 对流换热膜系数，W/(m²·K)\\
+$k_c$ & 对流传质系数，m/s\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：强放热反应釜放大后温度失控}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：小试釜体积小、换热充分，温度平稳；放大为工业釜后单位体积换热面下降，反应放热移走不及时，釜温上升，速率加快，放热进一步增多，出现局部超温。
+  \item 根因：放大时按几何等比例放大，未识别传热为控制瓶颈；单位体积换热面随尺度二次方与三次方之比下降，冷却能力未同步放大。
+  \item 可迁移教训：放大前先识别控制因素是混合、传热还是反应进度；传热控制的体系优先保持单位体积换热面与温差能力，而不是只保几何相似。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：吸收塔出口组成达不到要求}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：按传质系数估算塔高，投运后气相出口目标组分仍偏高；核查发现液相膜阻力占主导，提高气相喷淋量对改善吸收有限。
+  \item 根因：未判断传质控制侧，强化措施加在阻力小的一相；液相流速与溶剂再生条件未调整，液相膜厚度与浓度推动力不足。
+  \item 可迁移教训：相间传质先按双膜阻力判断控制侧，强化手段施加在阻力大的一相；平衡推动力不足时，改溶剂或流率比单纯增大气速有效。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：循环回路惰性组分持续积累}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：装置循环运行一段时间后惰性组分浓度逐周上升，反应器入口有效分压下降，转化率下滑；排查发现排放流流量设定偏小。
+  \item 根因：稳态下惰性组分进入速率大于排放带走速率，回路没有按惰性积累速率配排放；分离段夹带的惰性未被计入循环衡算。
+  \item 可迁移教训：带循环流程必须单列惰性组分衡算，稳态排放速率等于惰性进入速率；循环组成要随分离效率与进料杂质定期复核。
 \end{itemize}

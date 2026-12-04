@@ -26,9 +26,101 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+热力学极限 & thermodynamic limit & $N,V\to\infty$ 而密度 $n=N/V$ 固定的极限，块体性质在此稳定。\\
+自由度 & degree of freedom & 独立坐标的总数，$N$ 个三维运动粒子至少给出 $3N$ 个。\\
+绝热近似 & Born–Oppenheimer approximation & 依靠离子质量远大于电子质量，先解电子体系再解离子运动的分步近似。\\
+集体激发 & collective excitation & 大量粒子协同运动、携带能量与动量的独立模式，如声子、自旋波。\\
+序参量 & order parameter & 刻画有序程度的宏观量，无序相为零、有序相非零。\\
+布拉维格子 & Bravais lattice & 任意格点平移可写成基矢整数组合的格点阵列。\\
+基矢 & primitive vectors & 张成格子的三个独立矢量，格矢由其整数线性组合给出。\\
+原胞 & primitive cell & 只含一个格点的最小重复单元，体积为基矢标量积绝对值。\\
+基元 & basis & 附着在每个格点上的原子或原子团，二元结构由格子加基元描述。\\
+晶胞 & conventional cell & 为显示对称性选取的重复单元，体积可为原胞整数倍。\\
+倒格子 & reciprocal lattice & 由倒格矢生成的动量空间格子，与正格子互为对偶。\\
+第一布里渊区 & first Brillouin zone & 倒格子中离原点最近的 Wigner–Seitz 原胞，色散关系画在其中。\\
+面心立方 & face-centered cubic & 顶点与面心格点的立方堆积，晶胞含四个格点，配位数 12。\\
+体心立方 & body-centered cubic & 顶点与体心格点的立方堆积，晶胞含两个格点。\\
+六方密堆 & hexagonal close-packed & ABAB 层序堆叠的密堆结构，配位数与 fcc 同为 12。\\
+配位数 & coordination number & 一个原子最近邻的原子数目。\\
+简谐近似 & harmonic approximation & 把原子间势展开到位移二次项、忽略三次及以上项的近似。\\
+声学支 & acoustic branch & 长波对应声波传播的晶格振动色散分支。\\
+声子 & phonon & 晶格集体振动模式的能量量子，携带能量 $\hbar\omega$ 与准动量。\\
+光学支 & optical branch & 原胞内原子反向振动的高频色散分支，可与电磁波耦合。\\
+声子态密度 & phonon density of states & 单位频率间隔内的振动模式数，对模式积分得比热与谱。\\
+Debye 模型 & Debye model & 以线性色散加截止频率抹平声子谱的连续介质模型。\\
+Debye 温度 & Debye temperature & 由 $k_B\theta_D=\hbar\omega_D$ 定义的材料软硬与轻重量级标尺。\\
+非简谐项 & anharmonic term & 势能三次、四次项，提供热膨胀、声子散射与有限热导。\\
+Drude 模型 & Drude model & 把价电子视为经典自由气体、以弛豫时间概括碰撞的输运模型。\\
+弛豫时间 & relaxation time & 两次散射之间的平均自由时间，汇总各散射通道。\\
+漂移速度 & drift velocity & 电场驱动下电子整体的平均定向速度。\\
+费米波矢 & Fermi wavevector & 零温费米球半径，$k_F=(3\pi^2n)^{1/3}$。\\
+费米能 & Fermi energy & 费米球面上电子的动能，由电子数密度决定。\\
+态密度 & density of states & 单位能量间隔内的单电子态数，自由电子气正比于 $\sqrt{E}$。\\
+有效质量 & effective mass & 由能带曲率定义的惯性量，$1/m^*=\hbar^{-2}\partial^2E/\partial k^2$。\\
+空穴 & hole & 满带顶部缺失一个电子的等效描述，带 $+e$ 电荷与正有效质量。\\
+费米面 & Fermi surface & 零温 $k$ 空间占据态与未占据态的分界面，面上能量等于 $E_F$。\\
+角分辨光电子能谱 & ARPES & 由光电子能量与出射角反推占据态色散 $E(\vec{k})$ 的表面敏感测量。\\
+费米液体 & Fermi liquid & 弱到中等相互作用费米体系在低能区由重整化准粒子描述的理论。\\
+准粒子 & quasiparticle & 裸电子加周围相互作用云的低能激发，电荷自旋同裸电子、质量权重重整化。\\
+Mott 绝缘体 & Mott insulator & 单电子填充预言金属、强库仑排斥使电子局域化的绝缘材料。\\
+重费米子 & heavy fermion & 含稀土或锕系 $f$ 电子、低温比热系数显著放大的关联材料。\\
+相变 & phase transition & 控制变量越过临界点时体系热力学状态发生定性突变。\\
+Landau 理论 & Landau theory & 把自由能按序参量对称性展开的平均场理论。\\
+自发对称性破缺 & spontaneous symmetry breaking & 无外场时体系在多个简并有序态中自选其一。\\
+临界指数 & critical exponent & 刻画临界点附近幂律行为的标度量，如 $\beta,\gamma,\nu$。\\
+普适性 & universality & 同类相变共享一组临界指数，由维度、序参量分量数与对称决定。\\
+磁矩 & magnetic moment & 电子自旋磁矩与轨道磁矩合成的原子级磁偶极矩。\\
+磁化率 & magnetic susceptibility & 单位场强产生的磁化强度，$\chi=M/H$。\\
+居里定律 & Curie law & 局域磁矩顺磁段磁化率 $\chi=C/T$。\\
+居里–外斯定律 & Curie–Weiss law & 计入相邻磁矩有效作用后的顺磁式 $\chi=C/(T-\theta)$。\\
+交换作用 & exchange interaction & 泡利原理与库仑能结合产生的量子起源有效自旋耦合。\\
+铁磁 & ferromagnet & 交换积分 $J>0$、自旋平行排列能量低的磁有序态。\\
+反铁磁 & antiferromagnet & $J<0$、两套子格子磁矩反向排列的磁有序态。\\
+亚铁磁 & ferrimagnet & 两子格子磁矩大小不等、反平行且净磁矩不为零的体系。\\
+自旋波 & spin wave & 磁有序基态上相邻自旋偏转角沿晶格传播的集体模式。\\
+磁振子 & magnon & 自旋波的量子化激发，能量 $\hbar\omega_{\mathrm{sw}}(\vec{k})$。\\
+淬灭 & orbital quenching & 晶体场束缚下轨道磁矩被削弱、固体磁矩主要由自旋携带的现象。\\
+晶格常数 & lattice constant &  conventional 晶胞边长，随原子半径与结构缩放。\\
+色散关系 & dispersion relation & 激发能量与波矢的函数关系，如 $\omega(\vec{k})$、$E(\vec{k})$。\\
+声子散射 & phonon scattering & 晶格热振动对载流子的散射，高温段主导电阻温度依赖。\\
+剩余电阻 & residual resistance & 绝对零度下由固定缺陷与杂质决定的剩余电阻率。\\
+费米海 & Fermi sea & 零温下被电子填满的费米球内全部占据态。\\
+子格 & sublattice & 复式晶格中相互穿插的两套或多套格点集合。\\
+二维电子气 & two-dimensional electron gas & 被限制在极薄层内、法向量子化到分立子带的电子体系。\\
+朗道能级 & Landau level & 强磁场下二维电子回旋运动量子化形成的等间距能级。\\
+填充因子 & filling factor & 已填充朗道能级的整数数目，决定霍尔平台位置。\\
+拓扑不变量 & topological invariant & 占据态波函数在 $k$ 空间整体缠绕对应的分类指标。\\
+时间反演 & time reversal symmetry & 反向时间演化下物理规律不变的对称性，约束拓扑分类。\\
+拓扑绝缘体 & topological insulator & 体能隙打开、边界存在受对称保护表面态的非平庸绝缘体。\\
+表面态 & surface state & 出现在绝缘体边界、连接体能带的受保护电子态。\\
+能带反转 & band inversion & 越过临界厚度或参数时能带次序互换，是拓扑相变的结构信号。\\
+Chern 数 & Chern number & 二维占据能带的整数拓扑不变量，由 Berry 曲率积分取整。\\
+Berry 曲率 & Berry curvature & 占据态波函数在 $k$ 空间的几何量，Chern 数由其积分得到。\\
+莫尔超晶格 & moiré superlattice & 两层晶格相对转角形成的长周期包络结构及其超格子。\\
+平带 & flat band & 带宽很窄、色散平缓的莫尔能带，使 $U/W$ 比值增大。\\
+Dirac 费米子 & Dirac fermion & 低能哈密顿量类似二维 Dirac 方程、呈线性锥色散的电子态。\\
+石墨烯 & graphene & 单层 $sp^2$ 杂化碳原子构成的二维蜂窝晶格。\\
+量子霍尔效应 & quantum Hall effect & 二维电子气在强磁场低温下 Hall 电阻取离散量子化平台的现象。\\
+量子自旋 Hall 态 & quantum spin Hall state & 零磁场下时间反演保护的两套相向自旋边缘通道态。\\
+关联强度 & correlation strength & 以格点排斥能 $U$ 与带宽 $W$ 之比 $U/W$ 衡量的耦合程度。\\
+关联绝缘态 & correlated insulator & 窄带或莫尔体系中由强关联导致的绝缘状态。\\
+同位素效应 & isotope effect & 临界温度随同位素质量变化的规律，定位晶格振动在机制中的角色。\\
+顺磁 & paramagnetism & 外场下磁矩倾向沿场排列、磁化率为正的响应。\\
+抗磁 & diamagnetism & 响应产生与外场反向磁化、磁化率为负的效应。\\
+半金属 & semimetal & 导带与价带轻微交叠、载流子浓度很低的材料。\\
+库珀对 & Cooper pair & 动量相反、自旋相反的两个电子组成的配对，整体电荷 $-2e$、自旋零。\\
+电子–声子耦合 & electron–phonon coupling & 电子通过虚声子交换产生有效作用的耦合通道。\\
+能隙 & energy gap & 基态与激发态之间的能量间隔，超导能隙为拆对所需最小能量。\\
+超导态 & superconducting state & 临界温度以下直流电阻消失、体内磁通被排出的集体有序相。\\
+迈斯纳效应 & Meissner effect & 超导态排出体内磁通、弱磁场下体内 $B\approx0$ 的平衡态性质。\\
+London 穿透深度 & London penetration depth & 磁场与超导电流在表层衰减的特征长度 $\lambda_L$。\\
+两流体模型 & two-fluid model & 正常流体与超导流体按温度共存的唯象自由能模型。\\
+二维材料 & two-dimensional material & 单层或少数层、层间为范德华结合的晶体材料体系。\\
+十重方式 & tenfold way & 按空间维度与离散对称类枚举绝缘体、超导体拓扑相的分类表。\\
+费米面截面 & extremal orbit cross-section & 垂直磁场方向费米面的极值截面，决定 dHvA 振荡频率。\\
+紧束缚 & tight-binding & 从孤立原子能级出发、随原子交叠展宽成能带的图像。\\
+近自由电子近似 & nearly-free electron approximation & 以弱周期势为微扰、零级解为平面波的能带近似。\\
+Boltzmann 因子 & Boltzmann factor & 热激发越过能垒的概率权重 $e^{-E/k_BT}$。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +141,28 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+布拉维格矢 & $\vec{R}=n_1\vec{a}_1+n_2\vec{a}_2+n_3\vec{a}_3$，$n_i\in\mathbb{Z}$。\\
+倒格基矢对偶 & $\vec{b}_i\cdot\vec{a}_j=2\pi\delta_{ij}$。\\
+一维链色散 & $\omega(k)=2\sqrt{\kappa/m}\,|\sin(ka/2)|$。\\
+Bose 分布 & $n_B(\omega)=1/[e^{\hbar\omega/k_BT}-1]$。\\
+Debye 低温热容 & $C_V=\frac{12\pi^4}{5}Nk_B(T/\theta_D)^3$。\\
+Drude 电导率 & $\sigma=ne^2\tau/m_e$。\\
+费米波矢 & $k_F=(3\pi^2n)^{1/3}$。\\
+费米能 & $E_F=\hbar^2k_F^2/(2m_e)$。\\
+自由电子态密度 & $g(E)=\frac{V}{2\pi^2}(2m_e/\hbar^2)^{3/2}\sqrt{E}$。\\
+Bloch 本征态 & $\psi_{n\vec{k}}(\vec{r})=e^{i\vec{k}\cdot\vec{r}}u_{n\vec{k}}(\vec{r})$。\\
+近自由电子带隙 & $E_g=2|V_G|$，$V_G$ 为周期势 Fourier 分量。\\
+有效质量 & $1/m^*=\hbar^{-2}\partial^2E/\partial k^2$。\\
+dHvA 振荡频率 & $F=\hbar A_e/(2\pi e)$。\\
+Landau 自由能 & $F(\eta)=F_0+\frac a2(T-T_c)\eta^2+\frac b4\eta^4-h\eta$。\\
+平均场序参量 & $\eta^2=a(T_c-T)/b$，$\eta\propto(T_c-T)^{1/2}$。\\
+居里–外斯定律 & $\chi=C/(T-\theta)$。\\
+Heisenberg 模型 & $H=-J\sum_{\langle ij\rangle}\vec{S}_i\cdot\vec{S}_j$。\\
+BCS 零温能隙 & $2\Delta(0)\approx3.52\,k_BT_c$。\\
+London 穿透深度 & $\lambda_L=\sqrt{m_e/(\mu_0 n_se^2)}$。\\
+量子霍尔电阻 & $R_H=h/(\nu e^2)$，$h/e^2\approx25812.8\,\Omega$。\\
+Chern 数 & $C=(1/2\pi)\int_{\mathrm{BZ}}F_{xy}(\vec{k})\,d^2k$。\\
+莫尔周期 & $a_M\approx a/[2\sin(\theta/2)]$。\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +170,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,8 +183,33 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1900 & Drude 发表金属电子论系列论文 & 电导首次分解为载流子浓度、电荷、弛豫时间与质量。\\
+1905 & Lorentz 改写经典电子气体统计 & 经典统计的比热与磁化率缺口暴露得更清楚。\\
+1908 & Onnes 在莱顿首次液化氦气 & 获得约 $4.2\,\mathrm{K}$ 恒温介质，低温测量成为可能。\\
+1911 & Onnes 测量汞电阻在约 $4.2\,\mathrm{K}$ 以下跌出检测限 & 超导现象被确认。\\
+1913 & Onnes 获诺贝尔物理学奖 & 表彰低温下物质性质研究，超导测量条件随之建立。\\
+1928 & Bloch 发表周期势电子态博士论文 & Bloch 定理建立，能带理论获得起点。\\
+1929–1930 & Peierls、Brillouin 整理能带与布里渊区几何 & $k$ 空间原胞与简单晶格带隙图像成形。\\
+1933 & Meissner 与 Ochsenfeld 发现抗磁排出效应 & 超导被识别为有独立磁响应的热力学相。\\
+1934 & Gorter 与 Casimir 提出两流体模型 & 正常与超导成分混合的唯象自由能框架。\\
+1935 & London 兄弟提出超导电流方程与穿透深度 & 抗磁响应成为可定量计算的方程体系。\\
+1947 & Wallace 计算石墨与单层碳层能带 & 蜂窝晶格线性接触的理论图像先于实验存在。\\
+1950 & 同位素效应被测量 & 临界温度随质量变化，指向电子–声子机制。\\
+1956 & Cooper 证明费米海上两电子可形成束缚对 & 配对概念进入超导微观理论。\\
+1957 & Bardeen、Cooper、Schrieffer 发表 BCS 理论 & 配对凝聚与能隙获得微观解释。\\
+1972 & Bardeen、Cooper、Schrieffer 获诺贝尔物理学奖 & 表彰 BCS 超导微观理论。\\
+1980 & von Klitzing 观测整数量子霍尔平台 & 霍尔电阻量子化为基本常数组合。\\
+1982 & TKNN 给出 Chern 数拓扑解释；Tsui 与 Stormer 发现分数量子霍尔 & 拓扑不变量进入凝聚态描述；关联二维效应被识别。\\
+1986 & Bednorz 与 Müller 报道铜氧化物约 $35\,\mathrm{K}$ 超导 & 超导研究进入强关联氧化物体系。\\
+1987 & YBCO 达到约 $92\,\mathrm{K}$；Bednorz 与 Müller 获诺奖 & 超导跨入液氮温区，发现被快速复核。\\
+2004 & Geim 与 Novoselov 机械剥离单层石墨烯 & 稳定二维晶体材料进入实验研究。\\
+2005–2006 & Kane 与 Mele 提出 $\mathbb{Z}_2$ 拓扑分类 & 零磁场时间反演保护的拓扑绝缘体框架成形。\\
+2006 & Bernevig、Hughes、Zhang 提出 HgTe 量子阱方案 & 第一个指向具体可制备材料的拓扑绝缘体设计。\\
+2007 & König、Molenkamp 等观测量子自旋 Hall 边缘通道 & 二维拓扑绝缘体预言获实验确认。\\
+2008–2009 & 铋硒、铋碲体系被确认三维拓扑绝缘体 & 表面狄拉克态由谱学与输运辨认。\\
+2008–2011 & Ryu、Schnyder、Furusaki、Ludwig 建立十重方式分类 & 维度与对称群的拓扑相分类表成形。\\
+2011 起 & 高通量能带计算筛查拓扑候选材料 & 分类表反向指导材料寻找，候选名单由实验复核。\\
+2018 & Cao、Jarillo-Herrero 团队观测魔角石墨烯关联绝缘态与超导 & 莫尔超晶格成为关联物理可调二维平台。\\
 \end{longtable}
 
 % @appendix D
@@ -81,24 +218,24 @@
 
 % 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 凝聚态不是单原子性质的相加：声子、库珀对等集体对象离开整块固体不存在。
+  \item 粒子数增多带来的是新的定性对象，不只是方程更难解；相变与有序态只在热力学极限下定义清晰。
+  \item 晶格常数是晶胞边长，不等于最近邻原子间距；fcc 近邻距离为 $a\sqrt2/2$，bcc 为 $\sqrt3a/2$。
+  \item 倒格子是动量空间构造，固体内部不存在倒格点上的原子；衍射斑点出现在倒格矢方向。
+  \item 声子不是真空中传播的光子类粒子，离开晶格背景即不存在，准动量只准到一个倒格矢。
+  \item 低温热容下降是振动能级量子化的结果，不只是原子振动变弱；经典均分给出与温度无关的热容。
+  \item Debye 温度不是唯一确定的固定常数，不同测量反推值因取样频段不同而有小幅差异。
+  \item 金属里参与热激发的只有费米面附近 $k_BT$ 壳层电子，不是全体自由电子。
+  \item 费米能由零温电子数密度决定，温度只使分布出现宽度约 $k_BT$ 的展宽。
+  \item Bloch 波是平面波因子乘周期调幅函数，只有调幅函数退化为常数才是平面波。
+  \item 近自由电子模型中的带隙由周期势 Fourier 分量打开，不来自电子之间的相互作用。
+  \item 绝缘体满带含有大量电子，不导电是因为没有可跃迁空态，不是电子总数少。
+  \item 有效质量由能带曲率导出，随方向与能带位置变化，能带顶部可为负；不是真空中电子惯性质量。
+  \item 空穴是满带缺电子的集体等效描述，不是反物质粒子，不能离开能带背景单独存在。
+  \item 比热系数大不代表电子数目多；$\gamma\propto m^*g(E_F)$，重费米子放大来自有效质量增大。
+  \item Mott 绝缘体不是普通带隙绝缘体：按单电子填充本应金属，绝缘性来自强库仑排斥局域化。
+  \item Landau 平均场给出的临界指数不是精确值；二维 Ising 严格指数为 $1/8$，偏离平均场 $1/2$。
+  \item 磁有序来自交换作用而非经典磁偶极作用；偶极能量级不足以维持铁在千开尔文的有序。
+  \item 磁化率只是顺磁段小信号响应，永磁强弱要看自发磁化、矫顽力与各向异性，不能用 $\chi$ 排序。
+  \item 拓扑绝缘体的表面态是体相分类在边界的必然表现，不是外加的导电镀层。
 \end{enumerate}

@@ -1,42 +1,115 @@
 % @part1 @ch5  《电力系统》第 5 章
-\chapter{TODO 第 5 章标题}
-\markboth{第 5 章\quad TODO 页眉标题}{第 5 章\quad TODO 页眉标题}
+\chapter{功角稳定与转子摇摆}
+\markboth{第 5 章\quad 功角稳定}{第 5 章\quad 功角稳定}
 
-TODO 引言：2–4 句，交代本章要解决的问题与代价。
+扰动之后，同步发电机的转子能否维持同步，是电力系统最基本的稳定问题。这一章从转子运动方程出发，解释电磁功率随功角变化的规律，再用等面积定则判断故障切除快慢与暂态稳定的关系。代价是本章采用经典模型：忽略励磁调节与机械功率变化，把系统化简为单机对无穷大母线，多机系统与详细动态要靠时域仿真回答。
 
-\section{TODO 第一节}
-TODO 正文。
+\section{转子运动与摇摆方程}
 
-\section{TODO 第二节}
-TODO 正文。
+\textbf{功角}（power angle）$\delta$ 是发电机内电势与系统电压之间的相位差，也是转子位置相对于同步参考轴的角度。转子上作用着原动机机械功率 $P_m$ 与发电机电磁功率 $P_e$，两者之差为不平衡功率。\textbf{摇摆方程}（swing equation）写成
+
+\[
+\frac{2H}{\omega_s}\frac{d\omega}{dt}=P_m-P_e-D\Delta\omega,
+\qquad
+\frac{2H}{\omega_s}\frac{d^{2}\delta}{dt^{2}}=P_m-P_e-D\Delta\omega,
+\]
+
+其中 $H$ 为\textbf{惯性时间常数}（inertia constant，单位 s），$\omega_s$ 为同步角频率，$D$ 为阻尼系数，$\Delta\omega=\omega-\omega_s$。惯性常数 $H$ 的物理含义是转子在额定转速下储存的动能 $W_k=H S_N$（MJ）与额定容量之比；$H=5$ s 表示每兆伏安额定容量对应 5 MJ 旋转储能。$H$ 越大，同样的不平衡功率引起的转速与功角变化越平缓。
+
+方程两侧的量纲要分清：$P_m,P_e$ 取同一基准的标幺值，$H$ 用秒，角度用弧度或度须与 $\omega_s$ 口径一致。机械功率在短时间扰动内近似不变，电磁功率则随网络工况与功角快速变化。
+
+\section{同步转矩与功角曲线}
+
+单机对无穷大母线模型中，忽略电阻时电磁功率为
+
+\[
+P_e=\frac{EV}{X_\Sigma}\sin\delta=P_{\max}\sin\delta,
+\]
+
+其中 $E$ 为内电势，$V$ 为无穷大母线电压，$X_\Sigma$ 为内电势到母线的总电抗。$P_{\max}$ 是功角 $90^\circ$ 时的电磁功率峰值。稳态运行点满足 $P_m=P_e$，对应功角 $\delta_0=\arcsin(P_m/P_{\max})$。
+
+小扰动下，功角偏离 $\delta_0$ 时电磁功率变化量 $\Delta P_e\approx S_E\Delta\delta$，$S_E=P_{\max}\cos\delta_0$ 称为\textbf{同步转矩系数}（synchronizing torque coefficient）。$S_E>0$ 时功角偏离会被电磁拉力拉回，系统具有同步稳定能力；$S_E<0$ 时扰动被放大。阻尼项 $D\Delta\omega$ 提供与转速差成正比的制动作用，抑制摇摆幅值；缺乏阻尼时转子会在功角曲线两侧持续振荡，即低频振荡问题。
+
+\section{等面积定则与临界切除角}
+
+故障或线路切除会改变等效电抗，使 $P_{\max}$ 分段变化。故障期间电磁功率下降，$P_m>P_e$，转子加速，功角增大；切除故障后网络恢复，电磁功率上升，转子被制动。\textbf{等面积定则}（equal-area criterion）指出：暂态稳定的条件是故障期间积累的\textbf{加速面积}不大于故障后可能提供的\textbf{减速面积}。
+
+加速面积为
+
+\[
+A_{\mathrm{acc}}=\int_{\delta_0}^{\delta_c}(P_m-P_{\mathrm{II}}(\delta))\,d\delta,
+\]
+
+减速面积为
+
+\[
+A_{\mathrm{dec}}=\int_{\delta_c}^{\delta_{\max}}(P_{\mathrm{III}}(\delta)-P_m)\,d\delta.
+\]
+
+令两者相等，得到\textbf{临界切除角}（critical clearing angle）$\delta_c$；实际切除角小于 $\delta_c$ 才稳定。对应的\textbf{临界切除时间}由摇摆方程从 $\delta_0$ 积到 $\delta_c$ 得到。切除越慢，功角滑过不稳定平衡点的概率越大；这就是故障快速切除对暂态稳定的意义。
 
 \begin{keypoint}
-\kp{一句话}TODO 本章一句话主张。
-\textbf{TODO 要点 1}
-\textbf{TODO 要点 2}
-\textbf{TODO 要点 3}
-\textbf{TODO 要点 4}
-\textbf{TODO 要点 5}
+\kp{转子能否同步，取决于不平衡功率与制动面积的平衡}
+\textbf{功角是转子相对位置}：$\delta$ 为内电势与系统电压的相位差。
+\textbf{摇摆方程由惯性与不平衡功率驱动}：$2H/\omega_s\cdot d^{2}\delta/dt^{2}=P_m-P_e-D\Delta\omega$。
+\textbf{惯性越大变化越平缓}：$H=W_k/S_N$，$H=5$ s 对应单位容量 5 MJ 储能。
+\textbf{电磁功率随功角正弦变化}：$P_e=P_{\max}\sin\delta$，峰值在 $90^\circ$。
+\textbf{同步转矩系数为正才稳定}：$S_E=P_{\max}\cos\delta_0$，负值意味着扰动被放大。
+\textbf{等面积定则判暂态稳定}：加速面积不超过减速面积，切除角须小于临界切除角。
 \end{keypoint}
 
-\section{算例：TODO}
-TODO 具体对象与数字，写清口径。
+\section{算例：单机系统的临界切除角}
 
-\section{深入：TODO}
-TODO 边界、退化与代价。
+口径：单机对无穷大母线，标幺值基准 $S_B=100$ MVA。机械功率 $P_m=0.80$ pu；故障前 $P_{\max,I}=1.50$ pu，故障中 $P_{\max,II}=0.40$ pu，故障切除后 $P_{\max,III}=1.20$ pu；忽略电阻与阻尼，机械功率恒定。初始功角
+
+\[
+\delta_0=\arcsin\frac{0.80}{1.50}\approx 32.2^\circ=0.562\ \mathrm{rad}.
+\]
+
+故障后不稳定平衡点对应的极限功角
+
+\[
+\delta_{\max}=180^\circ-\arcsin\frac{0.80}{1.20}\approx 138.2^\circ=2.412\ \mathrm{rad}.
+\]
+
+按等面积定则，临界切除角满足
+
+\[
+\cos\delta_c=
+\frac{P_m(\delta_{\max}-\delta_0)+P_{\max,III}\cos\delta_{\max}-P_{\max,II}\cos\delta_0}
+{P_{\max,III}-P_{\max,II}}.
+\]
+
+代入数值：$P_m(\delta_{\max}-\delta_0)=0.80\times1.850\approx1.480$，$P_{\max,III}\cos\delta_{\max}=1.20\times(-0.745)\approx-0.894$，$P_{\max,II}\cos\delta_0=0.40\times0.846\approx0.338$，分子 $1.480-0.894-0.338\approx0.248$，分母 $1.20-0.40=0.80$，故
+
+\[
+\cos\delta_c\approx0.310,\qquad \delta_c\approx71.9^\circ.
+\]
+
+即故障切除时功角须小于约 $72^\circ$。结合 $H=5$ s 与摇摆方程积分，可进一步求出临界切除时间；惯性常数越大，从 $\delta_0$ 滑到 $\delta_c$ 所用时间越长，允许的切除时间越宽。假设与边界：经典模型、恒定 $E'$、忽略励磁与调速器动作；多机系统中各转子相互摇摆，等面积定则不再直接适用。
+
+\section{深入：经典模型的边界与稳定分类}
+
+等面积定则建立在单机对无穷大母线、恒定暂态电势、忽略电阻与阻尼的经典假设上。多机系统中机组之间相互构成相对功角，不存在单一无穷大母线，必须用多机摇摆方程做时域仿真，按各转子相对角是否趋于一致判断暂态稳定。励磁系统、调速器、PSS（电力系统稳定器）与柔性装置都会改变电磁功率曲线，把它们忽略不计会偏于保守或给出错误的阻尼结论。
+
+稳定问题通常分三类：\textbf{静态稳定}研究小扰动下是否保持同步，看同步转矩系数符号；\textbf{暂态稳定}研究大扰动（短路、切机、切负荷）后的第一摆与后续摇摆；\textbf{动态稳定}研究长过程中阻尼不足引起的持续振荡。本章的功角模型主要覆盖前两类；电压稳定与功角稳定相互耦合但判据不同，将在第 8 章结合 PV 曲线讨论。
 
 \section{三个常见误解}
-\noindent\textbf{一、“TODO”}TODO 拆解。
-\noindent\textbf{二、“TODO”}TODO 拆解。
-\noindent\textbf{三、“TODO”}TODO 拆解。
+
+\noindent\textbf{一、「惯性越大越好，把机组转子做重就能解决所有稳定问题」。}大惯性延缓功角变化，给保护与控制留出时间，但不改变减速面积；若故障后 $P_{\max}$ 不足，转子最终仍会失步。惯性是缓冲，不是制动能力。
+
+\noindent\textbf{二、「故障切除越快越好，所以切除时间应压到零」。}快速切除确有稳定收益，但断路器有物理灭弧时间，重合闸与保护选择性也要求分级动作；工程上按临界切除时间留出裕度，而不是追求绝对最快。
+
+\noindent\textbf{三、「功角超过 $90^\circ$ 就一定失步」。}$90^\circ$ 是电磁功率峰值点，单机稳态运行不宜超过；暂态摇摆中功角可以短时滑过 $90^\circ$，只要减速面积足够、功角在 $\delta_{\max}$ 之前回摆，系统仍可保持暂态稳定。失步判据是相对角持续增大，不是单看是否越过 $90^\circ$。
 
 \section{五道小练习}
+
 \begin{enumerate}
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
-  \item TODO 练习。提示：TODO 提示。
+  \item 写出摇摆方程，说明 $H$、$D$ 各自代表的作用。提示：$H$ 决定惯性缓冲，$D$ 提供与转速差成正比的阻尼。
+  \item 已知 $P_m=0.6$ pu、$P_{\max}=1.2$ pu，求稳态功角 $\delta_0$。提示：$\delta_0=\arcsin(P_m/P_{\max})$。
+  \item 解释同步转矩系数 $S_E=P_{\max}\cos\delta_0$ 在 $\delta_0>90^\circ$ 时为什么为负。提示：余弦在第二象限为负，电磁拉力随角差增大而减小。
+  \item 用加速面积与减速面积说明：故障后 $P_{\max,III}$ 下降，临界切除角如何变化。提示：减速面积变小，允许的切除角收窄。
+  \item 区分静态稳定、暂态稳定与动态稳定各自研究的扰动类型。提示：小扰动、大扰动第一摆、长过程阻尼振荡。
 \end{enumerate}
 
 \needspace{15\baselineskip}

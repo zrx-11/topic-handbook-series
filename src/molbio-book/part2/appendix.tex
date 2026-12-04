@@ -17,7 +17,17 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\textbf{一、序列长度与几何换算。}输入：碱基对数、B 型螺旋参数（10.5 bp/圈、0.34 nm/bp）。边界：仅适用标准 B 型中性溶液，不计弯曲压缩与超螺旋。代价：构象改变时参数需另查实测值。
+
+\textbf{二、复制时间量级估算。}输入：基因组长度、单叉速率、复制叉数量。边界：匀速推进、无停顿与修复介入，速率取体内量级。代价：估算给出数量级上界，不含起始、引物替换与停滞重启耗时。
+
+\textbf{三、指数扩增估算。}输入：初始模板数、循环数、理想倍增假设。边界：仅指数期成立，后期底物与酶活受限进入平台期。代价：理想倍数为上界，实际产物需以凝胶或定量曲线核对。
+
+\textbf{四、测序覆盖度估算。}输入：读数长度、读数总数、基因组长度。边界：读数均匀分布、无重复浪费、基因组按单倍体长度。代价：平均覆盖掩盖局部贫覆盖，需另报覆盖分布。
+
+\textbf{五、结合饱和度估算。}输入：配体浓度、半占据浓度 $K_d$、Hill 系数 $n$。边界：平衡结合、位点独立，$n$ 为表观系数。代价：协同、竞争与修饰位点需分位点建模。
+
+\textbf{六、酶促初速率估算。}输入：底物浓度、$K_m$、$V_{\max}$。边界：稳态近似、单底物、初速率阶段、酶量远低于底物。代价：多底物、别构调节与产物反馈超出基本方程。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +47,18 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+螺旋每圈碱基数 & $10.5\ \mathrm{bp/圈}$ & B 型标准口径，溶液条件中性\\
+每碱基对轴向上升 & $0.34\ \mathrm{nm}$ & B 型螺旋几何参数\\
+螺距 & $3.4\ \mathrm{nm/圈}$ & 由每圈碱基数乘上升距离\\
+螺旋直径 & 约 $2\ \mathrm{nm}$ & 衍射约束，嘌呤—嘧啶配对填满\\
+细菌复制叉速率 & 约 $1000\ \mathrm{bp/s}$ & 体内延伸量级，含停滞时偏低\\
+真核染色质延伸速率 & 数十至上百 $\mathrm{bp/s}$ & 受模板结构与调控影响\\
+密码子总数 & $64$ & $4^3$，含 61 编码与 3 终止\\
+编码氨基酸种类 & $20$ & 标准密码子表口径\\
+大肠杆菌基因组 & $4.6\times10^6\ \mathrm{bp}$ & 环状基因组参考规模\\
+人类基因组 & 约 $3.2\times10^9\ \mathrm{bp}$ & 参考序列长度量级\\
+高通量短读数长度 & 约 $150\ \mathrm{bp}$ & 第二代平台典型读长示例\\
+核酸—多肽换算比例 & $3\ \mathrm{nt/aa}$ & 三联体密码子口径，终止不计残基\\
 \end{longtable}
 
 % @appendix G
@@ -59,8 +79,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1869–1944 & 核酸化学时期 & 核素分离到碱基、核苷酸与骨架身份厘清\\
+1944–1952 & 遗传物质判定 & 转化酶处理与噬菌体同位素标记收窄候选\\
+1953 & 双螺旋模型 & B 型几何、反向平行与互补配对结构确立\\
+1958–1966 & 法则与密码 & 信息流方向划分到三联体密码表收敛\\
+1970–1977 & 工具与测序 & 限制酶、重组 DNA 与链终止测序并行出现\\
+1983–1988 & PCR 成形 & 循环构想到耐热酶支持自动化连续操作\\
+1990–2003 & 人类基因组计划 & 作图、片段化、测序与组装的工程化分工\\
+2012–2013 & CRISPR–Cas9 工具化 & 离体定点切割推进到哺乳动物细胞编辑\\
+2010s & 单细胞与高通量组学 & 取样粒度从群体平均细化到单个细胞\\
+2020s & 应用部署与规范讨论 & 公开部署事实与未评审结论分层记录\\
 \end{longtable}
 
 % @appendix H
@@ -69,27 +97,27 @@
 
 % 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：900 nt 编码区对应 $900/3=300$ 个氨基酸残基，终止密码子不计入。
+  \item 第 2 章选题：1000 bp 轴向长度 $340\ \mathrm{nm}$，圈数约 $95.2$；20-mer 50\% GC 的 Wallace $T_m=60^\circ\mathrm{C}$。
+  \item 第 3 章选题：双叉口径 $t=4.6\times10^6/(2\times1000)=2300\ \mathrm{s}\approx38.3$ 分钟。
+  \item 第 4 章选题：编码链 5'-ATGCTA-3' 的模板链反向互补，RNA 与编码链对应、T 换 U。
+  \item 第 5 章选题：密码子 $4^3=64$，编码密码子 61，平均冗余 $61/20\approx3.05$。
+  \item 第 6 章选题：$n=2$、$K_d=1$ 时，$[L]=0.5$ 得 $\theta=0.2$，$[L]=2$ 得 $\theta=0.8$。
+  \item 第 7 章选题：$[S]=K_m$ 时 $v=V_{\max}/2$；$V_{\max}=80$、$K_m=4$、$[S]=12$ 时 $v=60\ \mu\mathrm{M/s}$。
+  \item 第 8 章选题：$G=10^7$、$p=10^{-8}$ 时期望错误数 $E=0.1$，平均约 10 代出现一个错误。
+  \item 第 9 章选题：$L=150$、$N=10^8$、$G=3\times10^9$ 时 $C=5\times$；30 循环约 $2^{30}\approx10^9$ 倍。
+  \item 第 10 章选题：Avery 实验中 DNA 酶灭活转化活性是指向核酸的关键条目。
+  \item 第 11 章选题：嘌呤—嘧啶配对正好满足 $2\ \mathrm{nm}$ 直径，同类配对过宽或过窄。
+  \item 第 12 章选题：逆转录属核酸内部转移，未越过蛋白质到核酸的回写边界。
+  \item 第 13 章选题：poly-U 模板得聚苯丙氨酸，对应密码子 UUU；移码实验证明连续三联体。
+  \item 第 14 章选题：限制酶识别固定序列切割，黏性末端靠突出单链互补配对，连接酶补骨架键。
+  \item 第 15 章选题：链终止利用双脱氧核苷酸缺 3' 羟基生成长度梯度，四管对应四种碱基。
+  \item 第 16 章选题：PCR 三步为变性、退火、延伸；$N_0=50$、28 循环理想终产物约 $1.34\times10^{10}$。
+  \item 第 17 章选题：$L=500$、$C=5$、$G=3.2\times10^9$ 时 $N=3.2\times10^7$ 条读数。
+  \item 第 18 章选题：Cas9 只负责切割，序列改写由非同源末端连接或同源重组修复完成。
+  \item 第 19 章选题：群体计数为混合平均，单细胞按标签归回来源细胞，二者丰度不可直接相比。
+  \item 第 20 章选题：编辑报告需补齐位点、修复、脱靶与数据四栏口径，缺栏数字不可跨体系引用。
+  \item 第 21 章选题：跨学科迁移前先核对环节可否拆分、口径可否比较、假设是否成立。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +126,27 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Watson J D, Crick F H C. Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid. Nature, 1953.
+  \item Meselson M, Stahl F W. The Replication of DNA in Escherichia coli. Proceedings of the National Academy of Sciences, 1958.
+  \item Nirenberg M W, Matthaei J H. The Dependence of Cell-Free Protein Synthesis in E. coli upon Naturally Occurring or Synthetic Polyribonucleotides. PNAS, 1961.
+  \item Sanger F, Nicklen S, Coulson A R. DNA Sequencing with Chain-Terminating Inhibitors. PNAS, 1977.
+  \item Saiki R K, et al. Enzymatic Amplification of $\beta$-Globin Genomic Sequences and Restriction Site Analysis for Diagnosis of Sickle Cell Anemia. Science, 1985.
+  \item Jinek M, Chylinski K, Fonfara I, Hauer M, Doudna J A, Charpentier E. A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity. Science, 2012.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Crick F. On Protein Synthesis. Symposia of the Society for Experimental Biology, 1958.
+  \item International Human Genome Sequencing Consortium. Initial Sequencing and Analysis of the Human Genome. Nature, 2001.
+  \item Doudna J A, Charpentier E. The New Frontier of Genome Engineering with CRISPR–Cas9. Science, 2014.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Watson J D, et al. Molecular Biology of the Gene. 教材，基因表达与分子机制主线。
+  \item Alberts B, et al. Molecular Biology of the Cell. 教材，细胞尺度的分子机制整合。
+  \item Krebs J E, Goldstein E S, Kilpatrick S T. Lewin's Genes. 教材，基因结构与表达调控。
+  \item Nelson D L, Cox M M. Lehninger Principles of Biochemistry. 教材，酶动力学与生化基础相邻参考。
 \end{itemize}
 
 % @appendix J
@@ -129,30 +167,45 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+DNA & 脱氧核糖核酸，见部一第 2 章\\
+RNA & 核糖核酸，见部一第 1 章\\
+mRNA & 信使 RNA，翻译模板，见部一第 4 章\\
+tRNA & 转运 RNA，携带氨基酸并以反密码子配对，见部一第 5 章\\
+rRNA & 核糖体 RNA，核糖体组分，见部一第 4 章\\
+cDNA & 互补 DNA，由逆转录合成，见部二第 11 章\\
+PCR & 聚合酶链式反应，见部一第 9 章\\
+Cas9 & CRISPR 相关核酸酶，引导 RNA 定位切割，见部二第 9 章\\
+PAM & 邻近靶点的短序列，切割识别必要条件，见部二第 9 章\\
+ES & 酶—底物复合物，见部一第 7 章\\
+$K_m$ & 米氏常数，半速底物浓度，见部一第 7 章\\
+$V_{\max}$ & 酶饱和最大反应速率，见部一第 7 章\\
+$T_m$ & 熔解温度，半数双链解链温度，见部一第 2 章\\
+bp & 碱基对，双链长度单位\\
+nt & 核苷酸，单链长度单位\\
+$C$ & 测序覆盖度，$C=LN/G$，见部一第 9 章\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：Avery 转化实验的纯度争议}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1944 年发表转化实验，蛋白酶处理不破坏活性、DNA 酶处理灭活活性；样品中残留蛋白质痕迹引发争议；后续体外纯化重组体系重复验证。
+  \item 根因：早期分离体系无法把两类分子在活体中完全分开，酶处理只能排除已知酶作用的组分，不能排除微量未鉴定成分。
+  \item 可迁移教训：判决性实验需写明已排除的干扰范围；证据强度受样品纯度限制，独立体系复核才能补全缺口。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：φX174 测序中的重叠基因}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1977 年 Sanger 团队完成约 5386 nt 病毒基因组全序列；序列分析发现基因重叠与嵌套读码框；早期按非重叠基因划分的预期被修正。
+  \item 根因：小基因组选择压力下序列被重复利用，同一区段可在不同读码框编码不同多肽；读码框概念在第 5 章已交代，序列实测暴露了密度安排。
+  \item 可迁移教训：序列读出结果可能修正结构预期；分析框架（非重叠基因）遇到实测证据时应让位，不预设序列密度上限。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：CRISPR 脱靶率的口径争议}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：2012 年离体切割活性验证，2013 年真核细胞编辑；脱靶检测从候选位点靶向测序扩展到全基因组预测加验证；检出下限与候选范围随方法变化。
+  \item 根因：脱靶事件概率低、位点多，不同检测方法的覆盖范围、测序深度与检出阈值不同；把某一体系数字当成通用常数是口径混淆。
+  \item 可迁移教训：统计类结论必须连同样本范围、阈值与背景一起报告；检测不到不等于不存在，残余不确定性应显式保留。
 \end{itemize}

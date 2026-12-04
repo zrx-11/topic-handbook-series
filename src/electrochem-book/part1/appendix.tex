@@ -1,7 +1,5 @@
 % ============================================================
 %  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
-%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
-%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
 % ============================================================
 \appendix
 \def\CTEXthechapter{附录\ \thechapter}
@@ -26,9 +24,100 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+电极 & electrode & 与外电路相连、接纳或放出电子的电子导体\\
+电解质 & electrolyte & 以离子作为电荷载体的物质\\
+界面 & interface & 电极与电解质接触的窄薄层，电荷转移在此发生\\
+离子导体 & ionic conductor & 依靠阴、阳离子定向迁移导电的材料\\
+电子导体 & electronic conductor & 依靠电子导电的材料，如金属与石墨\\
+外电路 & external circuit & 由导线、仪表、负载或电源组成、电子在其中流动的回路\\
+内电路 & internal circuit & 由电解质与电极界面组成、离子在其中迁移的通路\\
+原电池 & galvanic cell & 依靠自发反应把化学能转化为电能的装置\\
+电解池 & electrolytic cell & 由外部电源输入电能推动非自发反应的装置\\
+半反应 & half-reaction & 在单个电极上发生、只写电子转移的氧化或还原反应\\
+阳极 & anode & 发生氧化反应的电极\\
+阴极 & cathode & 发生还原反应的电极\\
+正极 & positive electrode & 电位较高的一侧电极\\
+负极 & negative electrode & 电位较低的一侧电极\\
+Gibbs 自由能 & Gibbs free energy & 恒温恒压下判断方向与可作功能力的状态函数\\
+反应进度 & extent of reaction & 按计量方程进行反应的物质量，单位为摩尔\\
+可逆过程 & reversible process & 无限接近平衡、每步可沿原路复原的过程\\
+可逆电池 & reversible cell & 开路或电流趋于零、反应与浓差处于平衡的电池\\
+电动势 & electromotive force & 可逆条件下电池两端的电位差，记作 $E$\\
+标准电动势 & standard electromotive force & 各物质处于标准态时电池的电动势，记作 $E^\circ$\\
+电极电位 & electrode potential & 电极相对于选定基准电极的电位差\\
+标准氢电极 & standard hydrogen electrode & 约定电位为零的基准电极，记作 SHE\\
+标准电极电位 & standard electrode potential & 标准态下半反应相对于标准氢电极的平衡电位\\
+还原电位 & reduction potential & 半反应按还原方向查表所得的标准电位\\
+氧化还原电对 & redox couple & 同一元素氧化态与还原态组成的配对\\
+参比电极 & reference electrode & 电位稳定、复现性好、用作测量基准的电极\\
+甘汞电极 & calomel electrode & 汞、甘汞与氯化钾构成的参比电极，记作 SCE\\
+银–氯化银电极 & silver/silver chloride electrode & 镀氯化银银丝浸在氯化钾溶液中的参比电极\\
+液接电势 & liquid junction potential & 两种不同溶液接触界面上由迁移速率差产生的电位差\\
+盐桥 & salt bridge & 用高浓度盐凝胶连通两溶液以压低液接电势的装置\\
+反应商 & reaction quotient & 任意时刻按计量方程写出的活度比，记作 $Q$\\
+活度 & activity & 修正浓度与相互作用后的有效浓度，记作 $a$\\
+Nernst 方程 & Nernst equation & 平衡电位随活度变化的对数方程\\
+浓差电池 & concentration cell & 两侧材料与电对相同、仅活度不同构成的电池\\
+pH & pH & 氢离子活度的负对数，$\mathrm{pH}=-\lg a_{\mathrm{H^+}}$\\
+平衡电位 & equilibrium potential & 开路、正反方向速率相等时的电极电位\\
+电极极化 & electrode polarization & 电极通过净电流后电位偏离平衡值的现象\\
+过电位 & overpotential & 工作电位与平衡电位之差，记作 $\eta$\\
+活化极化 & activation overpotential & 由电子转移步骤能垒引起的过电位\\
+浓差极化 & concentration overpotential & 由反应物向界面扩散不足引起的过电位\\
+欧姆极化 & ohmic overpotential & 由电解质、接触与导线电阻产生的电压降\\
+交换电流密度 & exchange current density & 平衡时正反方向各自的电流密度，记作 $j_0$\\
+电流密度 & current density & 单位电极面积上通过的电流，记作 $j$\\
+对称系数 & transfer coefficient & 描述过电位对正反方向能垒分配比例的参数 $\alpha$\\
+Butler–Volmer 方程 & Butler–Volmer equation & 界面净电流密度随过电位变化的指数差方程\\
+极化曲线 & polarization curve & 电流密度对电位或过电位绘出的关系曲线\\
+Tafel 式 & Tafel equation & 大过电位段过电位对电流密度对数的直线关系\\
+Tafel 斜率 & Tafel slope & 电流每增大十倍所需的过电位增量，记作 $b$\\
+极限扩散电流密度 & limiting diffusion current density & 表面浓度趋零时扩散补给达到的上限电流\\
+扩散系数 & diffusion coefficient & 描述物质扩散能力的常数，单位 $\mathrm{m^2\,s^{-1}}$\\
+扩散层厚度 & diffusion layer thickness & 界面附近浓度从本体降到表面的扩散距离 $\delta$\\
+双电层 & electric double layer & 界面两侧相距极近的反号电荷层\\
+扩散层 & diffuse layer & 反号离子受热运动分散、浓度随距离衰减的外层\\
+紧密层 & compact layer & 紧靠电极、离子排到溶剂化最近距离的内层\\
+特性吸附 & specific adsorption & 离子越过溶剂化层贴到表面的化学性吸附\\
+Debye 长度 & Debye length & 扩散层电位衰减到界面值约 $1/e$ 的特征距离\\
+界面电容 & interfacial capacitance & 界面电荷增量与电位增量之比 $C=dQ/dE$\\
+分解电压 & decomposition voltage & 使电解反应持续进行所需的最小外加电压\\
+法拉第定律 & Faraday's law & 电解产物物质的量与通过电量成正比的定量关系\\
+电流效率 & current efficiency & 实际目标产物量与理论产量之比\\
+电池容量 & capacity & 电池在规定条件下能放出的电量，单位安时\\
+能量密度 & energy density & 单位质量或单位体积所储能量\\
+功率 & power & 单位时间输出的能量，$P=EI$，单位瓦\\
+比功率 & specific power & 单位质量对应的功率\\
+库仑效率 & Coulombic efficiency & 放电容量与充电容量之比\\
+自放电 & self-discharge & 开路状态下容量随时间自然流失\\
+一次电池 & primary battery & 放电后不能通过反向充电复原的电池\\
+二次电池 & secondary battery & 充放电可逆、活性物质两状态循环转换的电池\\
+铅酸电池 & lead–acid battery & 铅、二氧化铅与硫酸体系的蓄电池\\
+镍镉电池 & nickel–cadmium battery & 氢氧化镍正极、镉负极的碱性蓄电池\\
+镍氢电池 & nickel–metal hydride battery & 储氢合金负极替代镉的镍系蓄电池\\
+双电层电容器 & electric double-layer capacitor & 靠界面电荷分离储能的电容型器件\\
+赝电容 & pseudocapacitance & 伴随快速可逆氧化还原行为的电容储能\\
+超级电容器 & supercapacitor & 电化学电容器的统称，功率高、循环寿命长\\
+燃料电池 & fuel cell & 燃料与氧化剂连续供给、化学能连续转化为电能的装置\\
+电催化 & electrocatalysis & 通过电极材料与表面修饰改变反应活化能垒\\
+电化学阻抗谱 & electrochemical impedance spectroscopy & 小幅正弦扰动下按频率测量复阻抗的方法\\
+Nyquist 图 & Nyquist plot & 复阻抗虚部对实部作图的阻抗视图\\
+Bode 图 & Bode plot & 阻抗模与相位角对频率对数作图的视图\\
+溶液电阻 & solution resistance & 电解质与接触产生的欧姆电阻，记作 $R_{\mathrm s}$\\
+电荷转移电阻 & charge-transfer resistance & 对应法拉第反应活化阻力的电阻 $R_{\mathrm{ct}}$\\
+韦伯阻抗 & Warburg impedance & 描述半无限扩散控制的频率相关阻抗 $W$\\
+Randles 电路 & Randles circuit & 溶液电阻串联双电层电容与反应支路的经典等效电路\\
+循环伏安 & cyclic voltammetry & 电位往复扫描并记录电流—电位曲线的方法\\
+伏安图 & voltammogram & 电流对电位作图得到的曲线\\
+极谱 & polarography & 以滴汞电极为工作电极的扩散控制分析方法\\
+旋转圆盘电极 & rotating disk electrode & 匀速旋转、建立稳态对流扩散的圆盘电极\\
+氯碱电解 & chlor-alkali electrolysis & 食盐水电解产出氯、氢与氢氧化钠的工业过程\\
+电解精炼 & electrolytic refining & 粗金属阳极溶解、纯金属阴极析出的提纯过程\\
+电镀 & electroplating & 在工件表面沉积一层金属或合金的表面加工\\
+水电解 & water electrolysis & 把水分解为氢气与氧气的电解过程\\
+嵌入反应 & insertion reaction & 离子在层状或骨架材料中可逆嵌入与脱出的反应\\
+枝晶 & dendrite & 沉积不均匀生长出的针状或枝状金属形貌\\
+固体电解质界面膜 & SEI film & 负极表面允许离子通过、阻挡电子与溶剂分解的膜层\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +138,26 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+自由能与电动势 & $\Delta G=-nFE$\\
+电量与反应进度 & $Q=nF\xi$，$F\approx 96485\ \mathrm{C\,mol^{-1}}$\\
+标准自由能 & $\Delta_{\mathrm r}G^\circ=-nFE^\circ$\\
+Nernst 方程（自然对数） & $E=E^\circ-\dfrac{RT}{nF}\ln Q$\\
+Nernst 方程（298 K） & $E=E^\circ-\dfrac{0.0592}{n}\lg Q$\\
+$n=2$ 浓度斜率 & $0.0592/2=0.0296\ \mathrm{V/dec}$\\
+氢电极电位 & $E=-0.0592\,\mathrm{pH}$（标准氢气压）\\
+平衡常数对接 & $\lg K=nE^\circ/0.0592$（298 K）\\
+过电位定义 & $\eta=E-E_{\mathrm{eq}}$\\
+Butler–Volmer 方程 & $j=j_0\!\left[e^{\alpha nF\eta/RT}-e^{-(1-\alpha)nF\eta/RT}\right]$\\
+小过电位线性近似 & $j\approx j_0nF\eta/RT$\\
+Tafel 式 & $\eta=a+b\lg j$\\
+Tafel 斜率 & $b=\dfrac{2.303RT}{\alpha nF}$\\
+极限扩散电流密度 & $j_L=\dfrac{nFDc}{\delta}$\\
+Debye 长度（1:1 电解质） & $\kappa^{-1}=\sqrt{\dfrac{\varepsilon RT}{2F^2c}}$\\
+法拉第定律 & $m=\dfrac{MIt}{nF}$\\
+电池储能 & $W=EQ$，单位瓦时\\
+电容器储能 & $E=\tfrac12 CU^2$\\
+输出功率 & $P=EI$\\
+串联界面电容 & $1/C_{\mathrm{总}}=1/C_{\mathrm H}+1/C_{\mathrm D}$\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +165,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,34 +178,56 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1790 年代 & Galvani 蛙腿双金属接触实验 & 动物电与接触说争论的起点\\
+1800 & Volta 公布锌铜浸液电堆 & 第一台可重复输出电流的化学电源\\
+1834 & Faraday 电解定律与电极术语定型 & 电量与产物当量定量挂钩\\
+1853 & Helmholtz 平行板双电层模型 & 第一个界面电荷分离图像\\
+1859 & Planté 铅酸蓄电池原型 & 最早的可充电电化学体系之一\\
+1887 & Arrhenius 电解质电离学说 & 离子浓度概念进入溶液理论\\
+1889 & Nernst 电极电位对数方程 & 平衡电位与活度定量对接\\
+1899 & Jungner 镍镉碱性电池 & 镍系二次电池谱系开端\\
+1905 & Tafel 氢析出过电位直线关系 & 电极动力学经验描述起步\\
+1910 & Gouy 扩散层统计描述 & 热运动进入双电层模型\\
+1913 & Chapman 扩散层电容理论整理 & 电容随浓度电位变化得到解释\\
+1922 & Heyrovský 滴汞电极极谱方法 & 扩散控制定量分析方法建立\\
+1924 & Stern 紧密层加扩散层合并模型 & 现代双电层描述骨架定型\\
+1924 & Butler 电位对能垒分配图像 & 电极速率方程的早期基础\\
+1930 年代 & Erdey–Grúz 与 Volmer 速率方程 & Butler–Volmer 方程直接前身\\
+1942–1962 & Levich 对流扩散理论整理 & 旋转圆盘电极传质描述成型\\
+1947 & Randles 可溶扩散体系阻抗电路 & Randles 等效电路确立\\
+1957 & 双电层电容储能早期专利 & 超级电容器构想起点\\
+1959 & Heyrovský 获诺贝尔化学奖（极谱） & 测量方法获得学界承认\\
+1970 年代 & Whittingham 二硫化钛嵌入正极 & 嵌入反应可逆性得到验证\\
+1980 & Goodenough 等报道钴酸锂 & 高电压嵌入正极方向确立\\
+1980 年代 & 镍氢电池进入商品化 & 储氢合金替代镉负极\\
+1991 & Sony 锂离子电池商品化 & 嵌入型二次电池进入便携市场\\
+2019 & 诺贝尔化学奖授予锂离子电池开发 & 表彰 Whittingham、Goodenough、Yoshino\\
+2020 年代 & 碱性与 PEM 电解槽示范部署 & 绿氢装置扩大示范，长期结论待评审\\
 \end{longtable}
 
 % @appendix D
 \chapter{二十条常见误解}
 \markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
 
-% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 「阳极就是正极」：阳阴极按氧化还原定义，正负极按电位高低定义，原电池中两者对应关系相反。
+  \item 「电解质就是酸性溶液」：离子导体包括酸碱盐溶液、熔融盐、离子液体与固体电解质，与酸性无必然联系。
+  \item 「电极只能是金属」：石墨、导电聚合物、掺杂半导体与汞齐都可作电极。
+  \item 「电池电压由反应放热决定」：电压对应自由能下降量，不是焓变；熵变对应的热量不计入可作电功部分。
+  \item 「电动势就是带负载端电压」：电动势是可逆平衡电位差，端电压还要扣极化与欧姆损失。
+  \item 「反应方程翻倍电动势也翻倍」：电动势是强度量，自由能与电子数同比例变化后相除，$E$ 不变。
+  \item 「电极电位是电极本身带的电压」：电位是对基准电极的回路差值，孤立电极没有可定义的读数。
+  \item 「电位越负氧化性越强」：标准电位越正氧化态越易被还原，越负是还原态易被氧化。
+  \item 「换参比电极后电池电动势跟着变」：基准平移只改变读数零点，两电极读数之差不变。
+  \item 「Nernst 方程能算工作端电压」：方程给平衡电位，工作电压另计极化与欧姆压降。
+  \item 「浓度改变会改变标准电位 $E^\circ$」：$E^\circ$ 是标准态常数，浓度只移动当前平衡电位。
+  \item 「$n$ 取出现的电荷数即可」：$n$ 是配平后半反应转移电子摩尔数，价态变化不等于 $n$。
+  \item 「过电位就是内阻造成的损失」：过电位还包括活化能垒与扩散浓差，内阻只对应欧姆极化。
+  \item 「$j_0$ 越大反应速率越快」：$j_0$ 是平衡交换速率，净速率由 $\eta$ 与 $j_0$ 共同决定。
+  \item 「BV 方程能预测高电流平台」：平台由扩散受限决定，须另接极限扩散电流模型。
+  \item 「Tafel 直线适用于全部电流范围」：直线只在中段，低电流为线性区，高电流为扩散平台。
+  \item 「双电层就是表面一层反应物膜」：双电层是电荷与反离子排布，扩散层向外延伸到本体。
+  \item 「电解槽理论分解电压就是实际槽电压」：实际槽电压叠过电位、欧姆与膜电阻，显著高于可逆值。
+  \item 「电池容量就是储存的能量」：容量是安时电量，能量还要乘电压得瓦时。
+  \item 「高能量密度电池放电也快」：能量与功率由不同环节决定，高比能量可能比功率偏低。
 \end{enumerate}

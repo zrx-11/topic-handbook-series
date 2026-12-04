@@ -4,20 +4,13 @@
   "subtitle": "一部关于测量、筛查与群体干预的手册",
   "category": "科学与方法",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "把健康当成群体现象来干预：测量与监测、危险因素与归因、筛查与疫苗、以及政策与公平的权衡。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "公共卫生",
-  "sub": "测量、筛查与群体干预",
-  "order": 121,
-  "boundary": {
-    "with": [
-      "流行病学",
-      "卫生统计"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 108,
+    "bookmarks": 209,
+    "cjk_chars": 65443
+  },
+  "src_hash": "ef4f4093ebfe01b3927afb637599ab23220d132077ee60e4053c3576470629e6"
 }

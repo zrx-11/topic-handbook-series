@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,14 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\begin{enumerate}[itemsep=3pt,topsep=4pt,parsep=0pt]
+  \item \textbf{矩平均估算分子量。} 适用：已知分级分子数与分子量。输入各级分 $N_i$、$M_i$；按 $M_n$、$M_w$ 定义式求矩平均，再算 PDI。边界：级分内部宽度未计入，连续分布须积分。
+  \item \textbf{Carothers 反应程度估算。} 适用：双官能团线形缩聚。输入官能团数比 $r$ 与反应程度 $p$；代入 $\bar X_n=(1+r)/(1+r-2rp)$。边界：只适用线形、无支化的理想体系，凝胶点以上不成立。
+  \item \textbf{自由基速率半次方估算。} 适用：稳态、双基终止的自由基聚合。输入引发效率、引发剂与单体浓度、各速率常数；按 $R_p$ 与 $\nu$ 式估算。边界：链转移、凝胶效应与杂质诱导期需另行修正。
+  \item \textbf{链尺寸统计估算。} 适用：柔性链稀溶液。输入段数 $n$ 与段长 $l$；自由连接链取 $\langle r^2\rangle=nl^2$，回转半径按高斯链换算。边界：良溶剂排除体积与刚性链需换模型。
+  \item \textbf{转变温度与模量估算。} 适用：共混增塑体系与理想交联网络。输入组分质量分数与 $T_g$ 用 Fox 方程；输入交联密度与温度用 $E=3nRT$。边界：填料、缠结与链端贡献未计入。
+  \item \textbf{共聚物组成估算。} 适用：二元共聚。输入投料比与竞聚率 $r_1,r_2$；按 Mayo–Lewis 方程求瞬时组成。边界：转化率升高后投料比漂移，需积分处理。
+\end{enumerate}
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +44,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+聚乙烯 & 高密度 / 低密度 & 密度与支化程度区分，配位路线与高压自由基路线对应。\\
+聚丙烯 & 等规 / 无规 & 立构规整度决定能否结晶，配位催化剂控制。\\
+聚酰胺 & 尼龙 66 / 尼龙 6 & 缩聚单体组合不同，酰胺键密度相近。\\
+聚苯乙烯 & 通用 / 高抗冲 & 本体脆性与橡胶增韧改性的差别。\\
+聚碳酸酯 & 工程塑料 & 透明、抗冲，使用温度介于通用塑料与特种塑料之间。\\
+聚乳酸 & 可降解聚酯 & 原料来自乳酸或丙交酯，水解断链，堆肥条件待核。\\
+聚羟基脂肪酸酯 & 微生物聚酯 & 生物合成储能聚合物，降解条件随品种不同。\\
+导电高分子 & 掺杂共轭聚合物 & 本征共轭加掺杂载流子，导电率量级随掺杂变化。\\
+可控自由基路线 & ATRP / RAFT / SFRP & 可逆失活机制不同，对官能团与金属残留要求不同。\\
+弹性体 & 化学交联 / 热塑性嵌段 & 前者不熔不溶，后者靠物理相分离提供回弹。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +74,43 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1920s & 大分子学说 & 长链共价结构取代胶体聚集假说，动因是黏度与分子量关联证据。\\
+1930s & 缩聚与合成纤维 & 双官能团缩聚体系化，尼龙实现纺丝，动因是材料替代需求。\\
+1930s–1940s & 自由基大宗塑料 & 乙烯基单体自由基聚合工业化，乳液工艺配合战时橡胶替代。\\
+1950s & 配位定向聚合 & 低压聚乙烯与等规聚丙烯出现，催化剂同时控制结构与性能。\\
+1956 & 活性阴离子 & 无终止无转移链端可续加单体，嵌段材料成为可能。\\
+1940s–1960s & 共聚工程 & 竞聚率与组成方程指导序列设计，无规与嵌段材料分化。\\
+1940s–1970s & 溶液与弹性理论 & 溶液热力学、构象统计与橡胶网络理论定型。\\
+1995 & ATRP & 过渡金属可逆失活把自由基聚合纳入可控范围。\\
+1998 & RAFT & 有机硫代羰基可逆转移提供无金属路线，适配单体更广。\\
+2000s–2020s & 可持续高分子 & 生物基单体、可降解聚酯与化学回收并行探索，结论待评审。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 19 条（19 章各选一题），按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：先由单体判断重复单元与残基拼合，再区分主链、侧基与端基；聚合度以重复单元数计，缩聚单体残基不可直接当作重复单元。
+  \item 第 2 章选题：按分子数与质量分别加权求 $M_n$、$M_w$，PDI 为二者之比；两组分例子中长链少数却抬高 $M_w$，窄分布样品 PDI 接近 1。
+  \item 第 3 章选题：$r=1$、$p=0.99$ 代入 Carothers 式得 $\bar X_n=100$；官能团不等摩尔时 $p\to1$ 聚合度受配比上限约束。
+  \item 第 4 章选题：稳态下自由基浓度由引发与终止平衡决定，速率对 $[I]$ 呈半次方；动力学链长随引发剂浓度增大而缩短。
+  \item 第 5 章选题：离子对松紧程度影响增长与副反应；活性聚合中数均聚合度等于单体与引发剂初始物质的量之比。
+  \item 第 6 章选题：自由连接链 $\langle r^2\rangle=nl^2$，均方根随 $\sqrt n$ 增长；回转半径为均方末端距的六分之一开方（高斯链）。
+  \item 第 7 章选题：由 Mark–Houwink 式反算分子量；不同方法对分子量尾端与尺寸的敏感度不同，选型依性能与样品状态。
+  \item 第 8 章选题：Fox 方程用绝对温度按质量分数倒数加和；橡胶模量正比于交联密度与温度，过交联反而降低伸长率。
+  \item 第 9 章选题：Staudinger 主张以长链共价结构解释黏度增长，胶体假说未能说明链长与性能的定量关联。
+  \item 第 10 章选题：Carothers 用双官能团逐步缩合打通聚酰胺路线，等官能度与小分子移出是达到高聚合度的关键。
+  \item 第 11 章选题：自由基工业化依赖引发、增长、终止的稳定可控，乳液与悬浮工艺解决传热与安全问题。
+  \item 第 12 章选题：ZN 催化在金属空位配位插入单体，定向能力来自催化剂结构；活性位点是表面空位而非体相整体。
+  \item 第 13 章选题：活性阴离子链端不终止，续加第二种单体得嵌段；水、氧、二氧化碳会淬灭活性链。
+  \item 第 14 章选题：竞聚率刻画链端偏好，$r_1r_2$ 大小对应交替、无规或嵌段倾向；转化率升高后组成需积分修正。
+  \item 第 15 章选题：构象统计与橡胶弹性理论把链尺寸、网络熵与模量联系起来；理论是理想网络近似，填料缠结另计。
+  \item 第 16 章选题：ATRP 靠过渡金属卤素可逆失活控制链长与分布；金属残留限制其在部分材料中的用途。
+  \item 第 17 章选题：RAFT 经加成–断裂可逆转移维持低自由基浓度，官能团适配面较宽，硫代羰基残基需评估。
+  \item 第 18 章选题：工程塑料选型先看使用温度与载荷，家族差异来自主链刚性、结晶与链间作用；降解分类贯穿全部家族。
+  \item 第 19 章选题：可持续路线分生物基原料与可降解断链两条线索；环境降解表现取决于降解条件与性能匹配，长期数据未评审。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +119,27 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Staudinger H., ``Über Polymerisation'', \textit{Berichte der Deutschen Chemischen Gesellschaft}, 1920.
+  \item Flory P. J., ``Thermodynamics of Crystallization in High Polymers'', \textit{Journal of Chemical Physics}, 1940s 系列论文。
+  \item Szwarc M., ``Living Polymerization'', 苯乙烯阴离子聚合系列报道, 1956。
+  \item Wang J.-S., Matyjaszewski K., ``Atom Transfer Radical Polymerization'', \textit{Macromolecules}, 1995。
+  \item Chiefari J. et al., ``Living Free-Radical Polymerization by Reversible Addition–Fragmentation Chain Transfer'', \textit{Macromolecules}, 1998。
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Matyjaszewski K., ``Atom Transfer Radical Polymerization: Mechanism and Applications'', 综述性总结, 2000s。
+  \item Moad G., Rizzardo E., Solomon D. H., RAFT 聚合机理与进展综述, \textit{Australian Journal of Chemistry} 系列。
+  \item Odian G., 逐步与链式聚合机理比较综述性章节, 见其教材相关版本。
+  \item 导电高分子掺杂与载流子机制综述, 对应 1977 年后 Heeger 等团队工作。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item 潘祖仁，《高分子化学》，化学工业出版社，国内常用教材版本。
+  \item Odian G., \textit{Principles of Polymerization}, Wiley, 经典英文教材。
+  \item Flory P. J., \textit{Principles of Polymer Chemistry}, Cornell University Press, 1953。
+  \item Rubinstein M., Colby R. H., \textit{Polymer Physics}, Oxford University Press, 构象与溶液物理。
 \end{itemize}
 
 % @appendix J
@@ -129,30 +160,48 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$X_n$ & 数均聚合度，部一第 1 章。\\
+$M_n$ & 数均分子量，部一第 2 章。\\
+$M_w$ & 重均分子量，部一第 2 章。\\
+$M_z$ & z 均分子量，部一第 2 章。\\
+PDI & 多分散指数 $M_w/M_n$，部一第 2 章。\\
+$p$ & 反应程度，部一第 3 章。\\
+$r$ & 官能团数之比或竞聚率，部一第 3 章、部二共聚章。\\
+$R_p$ & 自由基聚合速率，部一第 4 章。\\
+$f$ & 引发效率，部一第 4 章。\\
+$k_d,k_p,k_t$ & 引发分解、增长、终止速率常数，部一第 4 章。\\
+$\nu$ & 动力学链长，部一第 4 章。\\
+$\langle r^2\rangle$ & 均方末端距，部一第 6 章。\\
+$R_g$ & 回转半径，部一第 6 章。\\
+$[\eta]$ & 特性黏数，部一第 7 章。\\
+$T_g$ & 玻璃化温度，部一第 8 章。\\
+$E$ & 模量，部一第 8 章。\\
+ATRP & 原子转移自由基聚合，部二第 8 章。\\
+RAFT & 可逆加成–断裂链转移聚合，部二第 9 章。\\
+PHA & 聚羟基脂肪酸酯，部二第 11 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：Staudinger 大分子学说的接受过程}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1920 年前后长链主张提出，先以黏度随分子量增长为依据；1920 年代胶体聚集假说长期并存；后续 X 射线、超离心与端基分析逐步支持共价长链结论，1974 年 Flory 获诺奖为理论体系背书，Staudinger 此前已获诺奖（年份待核）。
+  \item 根因：直接原因是当时缺乏区分长链与胶束聚集体的定量测量；结构性原因是分子尺度超出常规化学表征手段，需新的统计平均口径。
+  \item 可迁移教训：新尺度对象需要配套新的测量量与平均口径，单靠旧方法的定性观察不足以判定结构。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：尼龙 66 的缩聚路线打通}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1929 年 Carothers 受聘杜邦系统研究双官能团缩聚；1935 年实验室合成聚酰胺并完成纺丝测试；1938 年前后进入商品开发与早期销售，后续形成聚酰胺纤维与工程塑料谱系，具体投产日期待核。
+  \item 根因：直接原因是双官能团单体等摩尔反应并移走副产物；结构性原因是逐步聚合的高聚合度受官能团配比与反应程度双重约束，工艺必须同时控制两者。
+  \item 可迁移教训：机理方程中的配比项与反应程度项是独立杠杆，工程放大时不能只盯转化率。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：可控自由基聚合从机理争议到双路线并行}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1995 年 Wang 与 Matyjaszewski、Sawamoto 组分别报道过渡金属体系；1998 年 CSIRO 团队报道 RAFT 有机可逆转移；1990 年代后两条路线各自扩展单体范围，金属残留与硫代残基成为工程取舍点，2020 年代长期应用数据未评审。
+  \item 根因：直接原因是普通自由基双基终止使链长分布变宽；结构性原因是可逆失活机制把短寿命自由基拉回到休眠态，从而同时保留自由基的单体适应性。
+  \item 可迁移教训：控制活性中心寿命是分布控制的关键，机制选择要在官能团容忍、残留与成本之间权衡。
 \end{itemize}

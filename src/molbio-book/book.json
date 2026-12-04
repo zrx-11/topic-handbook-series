@@ -4,20 +4,13 @@
   "subtitle": "一部关于复制、转录与调控的手册",
   "category": "科学与方法",
   "group": "new",
-  "chapters": 21,
+  "chapters": 32,
   "parts": 2,
-  "positioning": "把生命活动还原到分子事件：复制与转录、翻译与调控、修复与重组、以及组学尺度上的测量与解释。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "分子生物学",
-  "sub": "复制、转录与调控",
-  "order": 117,
-  "boundary": {
-    "with": [
-      "遗传学",
-      "生物化学"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 103,
+    "bookmarks": 217,
+    "cjk_chars": 64702
+  },
+  "src_hash": "ec0c4d8df862c52861c6ad4caf55cdf3ee3f28698e3e529d5805b07d5ee1a52e"
 }

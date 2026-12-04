@@ -4,20 +4,13 @@
   "subtitle": "一部关于聚合机理、分子量与链构象的手册",
   "category": "科学与方法",
   "group": "new",
-  "chapters": 19,
+  "chapters": 30,
   "parts": 2,
-  "positioning": "把分子接成长链：聚合反应与机理、分子量与分布、链构象与玻璃化转变、以及交联与降解。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "高分子化学",
-  "sub": "聚合机理、分子量与链构象",
-  "order": 113,
-  "boundary": {
-    "with": [
-      "有机化学",
-      "物理化学"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 93,
+    "bookmarks": 198,
+    "cjk_chars": 53994
+  },
+  "src_hash": "061ba9fe108c668f5a12975e3e8235ae2abaf48ff9acf2bc6c9a6aed46a053d9"
 }

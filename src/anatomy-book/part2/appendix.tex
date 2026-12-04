@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（每章一题，共 20 条）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,14 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\begin{enumerate}[itemsep=3pt,topsep=4pt,parsep=0pt]
+  \item \textbf{方位判定法}：输入一幅标本或影像的朝向，先确认标准姿势与观看方向，再按三轴三切面判定前后、左右、上下；边界是体位与呼吸相改变时方位词不变，投影图像需双方位对照。
+  \item \textbf{层次追踪法}：由体表向体腔逐层记录皮肤、浅筋膜、深筋膜、肌层、骨膜或浆膜壁层；输入为固定标本或断层，边界是各部位厚薄与肌间隔不同，不能跨部位照搬层次顺序。
+  \item \textbf{杠杆力矩估算法}：输入肌力臂、阻力臂与阻力，按 $F_m d_m=F_r d_r$ 求肌力；假设静态平衡、拉力近似垂直，边界是拉力角变斜后力臂取 $l\sin\theta$，多关节肌不适用单杠杆等式。
+  \item \textbf{管径阻力估算法}：输入半径比，按 $R\propto r^{-4}$ 估算阻力与流量变化；假设刚性圆管、层流、牛顿流体，边界是真实血管可舒缩、分支并联，公式只给量级趋势。
+  \item \textbf{体表面积估算法}：输入身高与体重，按 DuBois 公式求 BSA；适用成年人体态，边界是极端肥胖或消瘦者偏差增大，公式不替代局部体表测量。
+  \item \textbf{感觉定位对照法}：输入感觉减退区分布形态，先判断节段型还是周围型，再对照皮节参照点定位神经根；边界是相邻皮节重叠、个体变异，精确定位结合肌力、反射与影像。
+\end{enumerate}
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +44,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+脊柱分节 & 颈 7、胸 12、腰 5、骶骨 1、尾骨 1 & 成人计数，骶尾由椎骨融合而成。\\
+脊神经 & 31 对：颈 8、胸 12、腰 5、骶 5、尾 1 & 按节段发出，后根感觉、前根运动。\\
+脑神经 & 12 对 & 从脑发出，分感觉、运动与混合性质。\\
+皮节参照 & $T_4$ 乳头、$T_{10}$ 脐、$C_6$ 拇指、$L_5$ 踇趾、$S_1$ 足跟外侧 & 体表参照点，个体位置有偏移。\\
+骨形态分类 & 长骨、短骨、扁骨、不规则骨 & 籽骨发生于肌腱内，髌骨最大。\\
+肌分工 & 原动肌、拮抗肌、协同肌、固定肌 & 地位随动作转换，非固定角色。\\
+浆膜腔 & 胸膜腔、心包腔、腹膜腔 & 正常为潜在窄隙，含少量浆液。\\
+HU 代表值 & 空气 −1000、水 0、脂肪约 −100、软组织 +20～+60、骨皮质 +300～+1000 & 标准成像条件下典型范围，受设备与增强影响。\\
+动脉分级 & 大动脉、中动脉、小动脉、微动脉、毛细血管 & 管径逐级变细。\\
+DuBois 公式 & $A=0.007184W^{0.425}H^{0.725}$ & $W$ kg、$H$ cm、$A$ m²，成人估算。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +74,45 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+二世纪 & 盖伦解剖传统 & 以动物解剖著作为权威，文本诵读加演示。\\
+1543 & Vesalius《人体的构造》 & 描述依据转向亲手标本，图谱成为可复核载体。\\
+1628 & Harvey 血液循环环路 & 心为泵，动脉离心静脉向心，通路按上下游记录。\\
+1661 & Malpighi 毛细血管观察 & 显微观察补上动静脉末梢连接，环路结构闭合。\\
+1801 & Bichat 组织分类 & 器官分解为组织成分，通向四类基本组织划分。\\
+1858 & Gray 解剖教材初版 & 系统分篇加固定条目，图文对照体例沿用。\\
+1895 & Röntgen X 射线平片 & 活体投影成像，骨与气体可显影，前后结构叠加。\\
+1921 前后 & 机械体层摄影 & 球管胶片反向运动选层，非选层组织被模糊。\\
+1972 & Hounsfield 临床 CT & 多角度投影重建薄层，HU 尺度确立。\\
+1973–1980 年代 & MRI 梯度成像与全身扫描 & 质子信号成像，软组织断层对比进入临床。\\
+1990 年代 & 三维重建与数字标本 & 断层数据分割重建为三维模型，教学资源数字化。\\
+2020 年代 & 多模态数字存档 & 影像数字化存档、线上教学与数据集并存。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：标准姿势要点为直立、平视、上肢下垂、手掌朝前；手掌朝向决定桡尺侧方位基准。
+  \item 第 2 章选题：腹前壁由浅入深为皮肤、浅筋膜、腹外斜肌、腹内斜肌、腹横肌、腹横筋膜、腹膜外组织、壁腹膜，切开壁腹膜才入腹膜腔。
+  \item 第 3 章选题：屈肘为第三类杠杆，支点为肘，力点为肱二头肌止点，阻力点在手中；肌力按 $F_m=F_r d_r/d_m$ 估算。
+  \item 第 4 章选题：屈肘原动肌为肱二头肌与肱肌，拮抗肌为肱三头肌，固定肌稳定肩胛骨与上臂近端。
+  \item 第 5 章选题：管径缩小 20\% 时 $R'/R=1.25^4\approx2.44$，流量降至约 $0.8^4\approx0.41$。
+  \item 第 6 章选题：脐平面 $T_{10}$、拇指 $C_6$、足跟外侧 $S_1$；先判断节段型还是周围型再定位。
+  \item 第 7 章选题：心尖投影位于左侧第 5 肋间隙锁骨中线内侧；DuBois 公式由身高体重估算体表面积。
+  \item 第 8 章选题：HU 定义以水 0、空气 −1000 为基准；横断面按足侧观摆放，图像左对应患者右。
+  \item 部二第 1 章选题：1543 年 Vesalius《人体的构造》把描述依据改为亲手标本，图谱供后人按图复核。
+  \item 部二第 2 章选题：每搏 70 mL、心率 70 次/分，每分约 4.9 L，每小时约 294 L，量级矛盾支持循环环路。
+  \item 部二第 3 章选题：局部解剖按骨标志先行、由浅入深、管道成束记录；1895 年 BNA 启动名称规整。
+  \item 部二第 4 章选题：教材条目要素为位置、外形、标志、附着肌、毗邻；典型描述之外的变异需标本核对。
+  \item 部二第 5 章选题：平片灰度由衰减差别决定，骨显白、气显黑；前后叠加需双方位对照定位。
+  \item 部二第 6 章选题：体层摄影靠球管胶片反向运动选层，CT 靠多角度投影数学反演重建薄层。
+  \item 部二第 7 章选题：CT 环节为投影采集、反演求解衰减分布、矩阵映射灰度；早期以脑部检查为主。
+  \item 部二第 8 章选题：MRI 信号来自质子弛豫，无 HU 固定刻度；T1、T2 序列下液体与脂肪明暗互换。
+  \item 部二第 9 章选题：数据集最小单元为体素；分割把同一结构体素划出，是三维重建前提。
+  \item 部二第 10 章选题：表皮属上皮组织、真皮属结缔组织；大体记位置毗邻，显微记组织构成。
+  \item 部二第 11 章选题：皮节按神经根、周围神经按神经干划分；根性障碍呈节段条带，周围型沿神经走行。
+  \item 部二第 12 章选题：观察事实与评价结论分开，记不准标待核，无共识结论标未评审。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +121,26 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Vesalius A. De humani corporis fabrica. Basel, 1543.
+  \item Harvey W. Exercitatio anatomica de motu cordis et sanguinis in animalibus. Frankfurt, 1628.
+  \item Gray H, Carter HV. Anatomy: Descriptive and Surgical. London, 1858.
+  \item Röntgen WC. Über eine neue Art von Strahlen. 1895.
+  \item Hounsfield GN. Computerized transverse axial scanning (tomography). British Journal of Radiology, 1973.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Cormack AM. 投影重建内部结构衰减分布的理论研究论文, 1963–1964.
+  \item Lauterbur PC. Image formation by induced local interactions: employing magnetic resonance. Nature, 1973.
+  \item 神经解剖与皮节图谱的临床对照综述，现行版本与编者信息以馆藏目录为准。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item 柏树令, 丁文龙 主编. 系统解剖学. 人民卫生出版社.
+  \item Standring S. Gray's Anatomy: The Anatomical Basis of Clinical Practice. Elsevier.
+  \item Moore KL, Dalley AF, Agur AMR. Clinically Oriented Anatomy. Lippincott Williams \& Wilkins.
+  \item 王怀经, 张绍祥 主编. 局部解剖学. 人民卫生出版社.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +161,43 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+CT & computed tomography，计算机断层成像，见部一第 8 章。\\
+MRI & magnetic resonance imaging，磁共振成像，见部二第 8 章。\\
+HU & Hounsfield unit，CT 衰减刻度单位，见部一第 8 章。\\
+NMR & nuclear magnetic resonance，核磁共振，见部二第 8 章。\\
+CNS & central nervous system，中枢神经系统，见部一第 6 章。\\
+PNS & peripheral nervous system，周围神经系统，见部一第 6 章。\\
+BSA & body surface area，体表面积，见部一第 7 章。\\
+VHP & Visible Human Project，可见人计划数据集，见部二第 9 章。\\
+T1 & T1 加权 MRI 序列，脂肪偏高信号、液体偏低信号。\\
+T2 & T2 加权 MRI 序列，液体偏高信号。\\
+$F_m,d_m$ & 肌力与动力臂，见部一第 3 章杠杆平衡。\\
+$F_r,d_r$ & 阻力与阻力臂，见部一第 3 章杠杆平衡。\\
+$\mu$ & 组织 X 线衰减系数，HU 定义式中使用。\\
+$\eta$ & 流体黏度，Poiseuille 定律中使用。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：上肢麻木被误判为周围神经损伤}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：检查见拇指与前臂外侧感觉减退，小指与前臂内侧正常；初诊按单条终末神经走行描述，后对照皮节地图发现减退区符合 $C_6$ 节段条带，而非跨根的周围型分布。
+  \item 根因：先套用神经走行想象，未先判断障碍边界是节段型还是周围型；皮节地图与周围神经地图混用。
+  \item 可迁移教训：感觉定位先分地图类型，再对照参照点；根性与周围型障碍的边界形态不同，不能按麻木面积直接归类。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：薄层 CT 上小结构被部分容积平均}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：一幅层厚较大的腹部横断面中，细管道与周围软组织灰度接近，边界不清；逐层上下追踪并对照邻近层面后，确认管道连续走行，单层上的模糊来自层内平均。
+  \item 根因：把单层灰度当成单一组织性质，未考虑层厚内多结构信号叠加；缺少连续层面追踪与邻接对照。
+  \item 可迁移教训：断层识别须结合层厚条件、邻接关系与上下连续追踪；小结构灰度异常先排除部分容积效应，再判断病变。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：标本血管变异被误记为标准走行}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：一具教学标本上某动脉分支起点与教材典型位置不同，初记为标准条目；多例对照后确认该走行为个体变异，标准条目仍以常见布局为准。
+  \item 根因：单例所见被直接写入基线描述，未区分常见形态与变异；缺少样本对照与变异标注。
+  \item 可迁移教训：单例解剖或影像所见只能作为变异记录，标准形态需多例对照；引用时注明标本来源与变异情况。
 \end{itemize}

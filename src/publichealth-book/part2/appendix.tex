@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,17 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、率与分母核对。}输入：事件数、人群规模、观察区间。做法：先确认分子结局定义、分母处于风险者范围与区间长度，再计算频率。边界：已患病者不应计入发病率分母；区间不一致的率不能直接比较。代价：口径记录比数值估算更优先。
+
+\noindent\textbf{二、标准化比较。}输入：两组年龄别率与一套标准权重。做法：$R_{\mathrm{std}}=\sum_k w_k r_k$，在同一构成下比较风险。边界：分组率须齐全且稳定，权重两组共用；仅有总事件数时改用间接标准化。代价：标化率用于比较，不描述实际负担。
+
+\noindent\textbf{三、关联指标选择。}输入：研究设计类型与列联表。做法：队列用 RR 与 RD，病例对照用 OR，罕见病条件下 OR 才近似 RR。边界：设计不含源人群随访时不能反推发病率；结局常见时 OR 偏离 RR。代价：指标误用会夸大或缩小关联强度。
+
+\noindent\textbf{四、筛检指标评价。}输入：金标准分组与检测结果。做法：分别计算 Se、Sp 与 PPV、NPV，PPV 按目标人群患病率用贝叶斯式复核。边界：Se、Sp 属方法表现，PPV 随患病率漂移；项目收益须扣除领先时间、长度时间偏倚与过度诊断。
+
+\noindent\textbf{五、归因份额估算。}输入：人群暴露比例 $p$、相对危险度 RR。做法：$PAF=p(RR-1)/(1+p(RR-1))$，因果成立前提下解释为可避免份额。边界：多因素交互下份额不能相加；暴露比例与基线风险随时间变化。代价：关联未达因果标准时 PAF 只能作假设性估算。
+
+\noindent\textbf{六、负担与超额估计。}输入：分年龄死亡、现患与伤残权重，观察与基线死亡数。做法：YLL 按参考寿命表折算，YLD 按人数乘权重乘病程，DALY 合并两项；超额死亡为观察值减预期基线。边界：伤残权重含价值选择，基线须扣除季节与结构波动；超额是规模上限，归因需另证。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +47,18 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+患病率稳态近似 & $P\approx I\cdot D$ & 稳态、人群进出平衡条件下的存量流量关系，部一第 1 章。\\
+直接标准化权重 & $w_k$，$\sum w_k=1$ & 取自标准人口年龄构成，两组共用，部一第 2 章。\\
+RR 参照线 & $RR=1$ 为无关联 & 大于 1 风险升高，小于 1 有保护作用，部一第 3 章。\\
+OR 近似条件 & 结局罕见 & 病例占比低时 $OR\approx RR$，结局常见时偏离，部一第 3 章。\\
+PAF 前提 & 因果成立、无交互 & 消除暴露后暴露者风险降至非暴露水平，部一第 4 章。\\
+Se 与 Sp 用途 & 方法层面区分 & 相对金标准估计，随检测阈值联动，部一第 5 章。\\
+PPV 漂移 & 随患病率 $p$ 升降 & 同一检测在高低患病率人群中阳性负担不同，部一第 5 章。\\
+群体免疫阈值 & $H_c=1-1/R_0$ & 均匀混合、免疫完全持久模型下的覆盖基准，部一第 6 章。\\
+效力与效果 & 试验条件 / 现场条件 & 效力来自对照试验，效果来自现场观察，部一第 6 章。\\
+DALY 构成 & $YLL+YLD$ & 早死损失与伤残损失合并，部一第 7 章。\\
+超额基线 & 同期预期死亡 $D_{\mathrm{exp}}$ & 由历年同期、季节规律与年龄结构拟合，部一第 7 章。\\
+ICER 口径 & 增量成本 / 增量产出 & 两方案间边际健康产出对应的追加投入，部一第 8 章。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +79,46 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+14 世纪 & 港口检疫萌芽 & 到港船只短期隔离等待，措施作用于跨境流动环节。\\
+19 世纪上半叶 & 城市卫生改革 & 供水排污与住房条件进入公共事务，回应工业聚集暴发。\\
+1850 年代 & 分布比较调查 & 病例地图与供水分组比较，把分布证据用于定位暴露。\\
+1837–1933 & 生命统计制度化 & 官方登记、死因归类与生命表逐步覆盖全国人群。\\
+1948–1960 & 慢性病队列方法 & 长期随访确认时序，病例对照与分层调整形成标准框架。\\
+1965 前后 & 因果准则成型 & 关联强度、一致性、时序、梯度等角度写成论证清单。\\
+1967–1980 & 疫苗根除工程 & 环状接种与监测结合，天花成为首个被根除的人类传染病。\\
+1974 起 & 扩大免疫规划 & 儿童常规免疫依托基层卫生体系持续运行。\\
+1978 & 初级卫生保健宣言 & 公平与基层可及性进入国际卫生政策议程。\\
+2003 & 暴发跨国协作 & 病例定义、传播链追踪与国际通报网络完整运行。\\
+2005–2007 & 国际卫生条例修订 & 成员国通报义务与跨境协作安排成文。\\
+2020 年代 & 实时公开与基因组监测 & 病例数据与序列共享常态化，环境监测作为旁证补充。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 20 条（20 章各选一题），verify 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：$P\approx I\times D=0.01\times2=0.02=2\%$；稳态假设下存量为发病率与病程之积，病程延长同样抬高患病率。
+  \item 第 2 章选题：直接标准化 $R_{\mathrm{std}}=\sum w_k r_k$，标准权重取自外部固定构成，两组必须共用同一基准，否则标化率不可比。
+  \item 第 3 章选题：$RR=(40/200)/(20/200)=2.0$，$OR=40\times180/(160\times20)=22.5$；本例为队列设计，OR 仅作对照计算，不替代 RR。
+  \item 第 4 章选题：$PAF=0.3\times(3-1)/(1+0.3\times(3-1))=0.6/1.6=37.5\%$；前提是因果成立、因素间交互暂不计入。
+  \item 第 5 章选题：$PPV=0.95\times0.005/(0.95\times0.005+0.10\times0.995)\approx4.5\%$；检测方法未变，PPV 低来自低患病率背景。
+  \item 第 6 章选题：$H_c=1-1/R_0$，$R_0=3$ 得 66.7\%，$R_0=12$ 得 91.7\%；阈值为简化模型基准，不是达标开关。
+  \item 第 7 章选题：$DALY=YLL+YLD$；YLL 按参考寿命表算早死损失，YLD 为患病人数乘伤残权重乘病程，两者方向不可与 QALY 混用。
+  \item 第 8 章选题：$ICER=(C_B-C_A)/(E_B-E_A)$；不同干预产出单位未统一前，C/E 数值不能直接排序，公平覆盖差距须并列报告。
+  \item 第 9 章选题：Snow 调查三层推理为地图聚集、供水组比较、机制解释；自然对照非随机分组，残余职业与阶层混杂未被分层校正。
+  \item 第 10 章选题：登记覆盖随制度完善扩大，早期低数值含漏报成分；跨年代比较先核对死因分类版本与诊断依据，再读趋势。
+  \item 第 11 章选题：队列按基线吸烟状态分组随访，时序由队列确认；病例对照回溯暴露只算 OR，病因认定靠多类证据汇合而非单研究判决。
+  \item 第 12 章选题：Hill 准则是排除替代解释的角度清单，不是条数投票；缺一条不必然否定因果，全打勾也不自动证明因果。
+  \item 第 13 章选题：总覆盖 50\% 掩盖城乡差距，农村 6 万人中 4.2 万人未覆盖；公平评价必须分组报告率与差距，平均覆盖不代表公平。
+  \item 第 14 章选题：$H_c=1-1/R_0$ 随传播力上升而提高；根除可行性还取决于储存宿主、隐性感染与监测灵敏度，不能照搬天花流程。
+  \item 第 15 章选题：暴发期 $R_t$ 随隔离防护与行为变化，固定 $R_0$ 不能代替现场再生数；回顾性实验室归类不可倒推为当时现场信息。
+  \item 第 16 章选题：跨地区比较先核对病例定义、采样人群与分母口径；测序样本不代表全体感染人群，分支比例只描述已测样本构成。
+  \item 第 17 章选题：$PAF$ 同时取决于危险强度与暴露普及度；高 RR 低普及与中 RR 高普及的人群负担要分别乘以结局总数估算。
+  \item 第 18 章选题：职业队列存在健康工人效应，总体死亡率偏低不排除特定职业病风险；环境暴露低水平广分布，个体暴露常用监测点或模型代理。
+  \item 第 19 章选题：检疫作用于跨境流动，城市工程改善环境暴露；机构专业化使监测调查防控获得稳定编制与法规依据。
+  \item 第 20 章选题：高地位组 8.0\%、低地位组 14.0\%，率差 6.0 个百分点，率比 1.75；公平改善看分组差距收窄，不以平均水平代替。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +127,26 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Snow J. \emph{On the Mode of Communication of Cholera}. 2nd ed. London: John Churchill, 1855.
+  \item Doll R, Hill AB. The mortality of doctors in relation to their smoking habits: a preliminary report. \emph{British Medical Journal}, 1954.
+  \item Wynder EL, Graham EA. Tobacco smoking as a possible etiologic factor in bronchiogenic carcinoma. \emph{Journal of the American Medical Association}, 1950.
+  \item Hill AB. The environment and disease: association or causation? \emph{Proceedings of the Royal Society of Medicine}, 1965, 58: 295–300.
+  \item Chadwick E. \emph{Report on the Sanitary Condition of the Labouring Population of Great Britain}. London, 1842.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Rothman KJ, Greenland S, Lash TL. \emph{Modern Epidemiology}. 3rd ed. Philadelphia: Lippincott Williams \& Wilkins, 2008.
+  \item World Health Organization. \emph{Closing the Gap: Health Equity through Action on the Social Determinants of Health}. Geneva: WHO, 2008.
+  \item Gordis L. Epidemiology and public health surveillance: methods overview. \emph{Epidemiologic Reviews}, 相关综述卷期，供方法脉络对照。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Gordis L. \emph{Epidemiology}. 5th ed. Philadelphia: Elsevier Saunders, 2014.
+  \item Park K. \emph{Park's Textbook of Preventive and Social Medicine}. 25th ed. Jabalpur: M/s Banarsidas Bhanot, 2019.
+  \item Last JM (ed.). \emph{A Dictionary of Epidemiology}. 5th ed. New York: Oxford University Press, 2001.
+  \item Rothman KJ. \emph{Epidemiology: An Introduction}. 2nd ed. New York: Oxford University Press, 2012.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +167,51 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+RR & Relative Risk，相对危险度；首现部一第 3 章。\\
+AR & Attributable Risk，归因危险度百分比，$AR=RR-1$；首现部一第 3 章。\\
+RD & Risk Difference，风险差；首现部一第 3 章。\\
+OR & Odds Ratio，比值比；首现部一第 3 章。\\
+PAF & Population Attributable Fraction，人群归因分数；首现部一第 4 章。\\
+Se & Sensitivity，敏感性；首现部一第 5 章。\\
+Sp & Specificity，特异性；首现部一第 5 章。\\
+PPV & Positive Predictive Value，阳性预测值；首现部一第 5 章。\\
+NPV & Negative Predictive Value，阴性预测值；首现部一第 5 章。\\
+$R_0$ & Basic Reproduction Number，基本再生数；首现部一第 6 章。\\
+$R_t$ & Effective Reproduction Number，有效再生数；首现部一第 6 章。\\
+VE & Vaccine Efficacy，疫苗效力；首现部一第 6 章。\\
+YLL & Years of Life Lost，寿命损失年；首现部一第 7 章。\\
+YLD & Years Lived with Disability，伤残损失年；首现部一第 7 章。\\
+DALY & Disability-Adjusted Life Year，伤残调整寿命年；首现部一第 7 章。\\
+QALY & Quality-Adjusted Life Year，质量调整寿命年；首现部一第 7 章。\\
+ICER & Incremental Cost-Effectiveness Ratio，增量成本效果比；首现部一第 8 章。\\
+C/E & Cost-Effectiveness Ratio，成本效果比；首现部一第 8 章。\\
+EPI & Expanded Programme on Immunization，扩大免疫规划；首现部二第 6 章。\\
+PHEIC & Public Health Emergency of International Concern，国际关注突发公共卫生事件；首现部二第 8 章。\\
+WHO & World Health Organization，世界卫生组织；首现部二第 6 章。\\
+ICD & International Classification of Diseases，国际疾病分类；首现部二第 2 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：1854 年伦敦宽街霍乱调查}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1854 年 8 月底苏活区霍乱病例聚集；Snow 逐户记录住址与饮水来源，标注街区地图；随后比较两家供水公司覆盖人群的霍乱死亡；1855 年出版调查著作。压柄拆除发生在 9 月 8 日前后，疫情在拆除前已开始回落。
+  \item 根因：在病原学尚未建立的条件下，Snow 把病例位置与供水线路对应，用自然分组比较排除部分替代解释；调查受限于登记不全、分组非随机与缺乏实验对照，结论靠分布证据与机制合理性汇合支撑。
+  \item 可迁移教训：当暴露无法人为安排时，自然发生的分布比较是主要证据来源；地图与分组只能定位可疑暴露，因果确认仍需时序、一致性与后续病原证据。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：吸烟与肺癌的证据链形成（1950 年代）}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1950 年 Doll–Hill 与 Wynder–Graham 分别发表病例对照结果；1951 年英国男性医生队列启动随访；1954 年首批队列死亡率分析发表；剂量反应、戒烟回落与多国一致性证据陆续积累，1964 年美国卫生局总监报告汇总认定病因关联。
+  \item 根因：观察性研究不能随机分配吸烟，证据强度来自多套设计相互印证：队列确认时序，病例对照提示信号，分层压缩职业与阶层混杂，梯度与一致性抬高替代解释的成本。回忆偏倚与自报暴露在设计中尽量压低，未能完全消除。
+  \item 可迁移教训：慢性病病因认定是证据汇合过程，不靠单一决定性研究；报告关联必须区分 RR、RD 与 OR 的口径，个体案例不能推翻人群层面的剂量梯度与一致性。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：天花根除工程（1967–1980）}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1967 年 WHO 启动强化根除规划，采用病例搜索与环状接种；1977 年索马里出现最后一例自然感染天花；两年监测未再发现自然病例，1980 年 5 月世界卫生大会宣布全球根除。
+  \item 根因：可行性建立在无人畜储存宿主、接种免疫持久、症状典型易识别与痘苗可靠四个条件上；工程组织把有限疫苗与人力按传播链分布配置，监测—包围—清除流程跨国复制。维持阶段的监测与应急能力并未随病例消失而取消。
+  \item 可迁移教训：根除目标的难度取决于传播条件、隐性感染比例与监测灵敏度，不能把单一疾病的流程直接套到其他疫苗可预防疾病；群体干预的收益含外溢保护，覆盖缺口与免疫异质性需要持续核算。
 \end{itemize}

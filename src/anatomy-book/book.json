@@ -4,20 +4,13 @@
   "subtitle": "一部关于方位、层次与通路的手册",
   "category": "科学与方法",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "把身体拆成可指认的结构：方位术语与层次、骨骼与肌、腔隙与血管神经通路、以及影像断层上的对应。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "解剖学",
-  "sub": "方位、层次与通路",
-  "order": 119,
-  "boundary": {
-    "with": [
-      "生理学",
-      "病理学"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 98,
+    "bookmarks": 209,
+    "cjk_chars": 63240
+  },
+  "src_hash": "714018ec9b83acf82d72ec1007d8ddfa86326d2e6be1af3b66dc983d8719fe90"
 }

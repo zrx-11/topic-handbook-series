@@ -4,20 +4,13 @@
   "subtitle": "一部关于调制、容量与编码的手册",
   "category": "计算与机器",
   "group": "new",
-  "chapters": 21,
+  "chapters": 32,
   "parts": 2,
-  "positioning": "把信息可靠地送过去：信号与频谱、调制与解调、信道容量与编码、以及多址与均衡的工程取舍。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "通信原理",
-  "sub": "调制、容量与编码",
-  "order": 122,
-  "boundary": {
-    "with": [
-      "信号",
-      "信息论"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 108,
+    "bookmarks": 217,
+    "cjk_chars": 66201
+  },
+  "src_hash": "9ff9b65f266b90bbcc58e73461950d21200f98c7ea001203d1786361ced8815b"
 }

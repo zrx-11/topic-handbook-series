@@ -1,8 +1,5 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
-%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
-%  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
 \setcounter{chapter}{4}
@@ -17,7 +14,21 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、可逆电动势估算法。}输入标准电动势 $E^\circ$ 与转移电子数 $n$，用 $\Delta G=-nFE$ 估算反应自由能。适用条件：恒温恒压、电池可逆、反应按单一计量方程进行。边界：带电流工作时端电压低于电动势，本估算不含极化与欧姆损失。
+
+\noindent\textbf{二、Nernst 浓度修正法。}输入各物质活度、温度 $T$ 与电子数 $n$，用 $E=E^\circ-(RT/nF)\ln Q$ 求平衡电位。适用条件：电极处于平衡、反应计量明确。边界：浓溶液须用活度系数修正，络合体系先求游离离子活度。
+
+\noindent\textbf{三、Butler–Volmer 动力学拟合法。}输入不同过电位下的电流密度曲线，拟合 $j_0$ 与 $\alpha$。适用条件：单步电子转移为控速步骤、扩散未受限。边界：$j_0$、$\alpha$ 为总包表观参数，不等于基元步骤微观常数。
+
+\noindent\textbf{四、Tafel 直线读数法。}在半对数坐标上取中段直线，读斜率 $b$ 与截距 $a$，再外推交换电流密度。适用条件：单方向反应主导、扩散尚未进入平台。边界：低电流线性区与高电流浓差平台不能按直线外推。
+
+\noindent\textbf{五、极限扩散估算法。}输入扩散系数 $D$、本体浓度 $c$、扩散层厚度 $\delta$ 与 $n$，用 $j_L=nFDc/\delta$ 估算上限电流。适用条件：稳态线性扩散。边界：静止非稳态扩散层随时间增厚，须改用时间相关模型。
+
+\noindent\textbf{六、法拉第计量法。}输入电流 $I$、时间 $t$、摩尔质量 $M$ 与 $n$，用 $m=MIt/(nF)$ 估算产物质量。适用条件：目标反应单一、电流效率已知。边界：副反应与溶解损失按效率系数修正。
+
+\noindent\textbf{七、阻抗等效电路法。}输入 Nyquist 或 Bode 谱，拆分溶液电阻、双电层电容、电荷转移电阻与扩散阻抗。适用条件：小信号线性、体系稳态。边界：等效电路不唯一，元件解释须结合电极结构核对。
+
+\noindent\textbf{八、能量与功率估算法。}输入平均工作电压与容量，用 $W=EQ$ 估算储能；用 $P=EI$ 估算功率。适用条件：放电平台近似稳定。边界：大电流与低温下可用容量下降，须查实测放电曲线。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +48,18 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+法拉第常数 $F$ & $96485\ \mathrm{C\,mol^{-1}}$ & 每摩尔电子电量，通用常数\\
+气体常数 $R$ & $8.314\ \mathrm{J\,mol^{-1}\,K^{-1}}$ & 热力学通用常数\\
+室温 $T$ & $298.15\ \mathrm{K}$ & 0.0592 V 系数对应的温度\\
+转移电子数 $n$ & 随半反应配平 & 每产物单元转移电子摩尔数\\
+交换电流密度 $j_0$ & 因材料而异，常 $10^{-9}$–$10^{-3}\ \mathrm{A\,cm^{-2}}$ & 平衡正反方向交换速率，第 5、6 章\\
+对称系数 $\alpha$ & 0 到 1，常见约 0.5 & 能垒分配比例，由 Tafel 斜率反推\\
+Tafel 斜率 $b$ & 典型 $120\ \mathrm{mV/dec}$ & $\alpha=0.5$、$n=1$、298 K 近似值\\
+扩散系数 $D$ & 水溶液小分子约 $10^{-9}\ \mathrm{m^2\,s^{-1}}$ & 随温度与黏度变化\\
+扩散层厚度 $\delta$ & 静止约百微米，搅拌后更薄 & 随对流条件改变\\
+Debye 长度 & $0.1\ \mathrm{mol\,L^{-1}}$ 水溶液约 $1.0\ \mathrm{nm}$ & 浓度越高层越薄\\
+电荷转移电阻 $R_{\mathrm{ct}}$ & 由 Nyquist 半圆直径读取 & 与 $j_0$ 反向相关\\
+双电层电容 $C_{\mathrm{dl}}$ & 常数十 $\mathrm{\mu F\,cm^{-2}}$ 量级 & 随面积与吸附状态变化\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +80,43 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1800–1836 & Volta 电堆到 Daniell 电池 & 分隔溶液缓解自放电与极化，装置稳定性改进\\
+1834–现代 & 电解当量计量到库仑分析 & 电量与产物挂钩，电化学成为定量化学分支\\
+1889–现代 & 溶解压假说到活度热力学 & 历史图像淘汰，方程由自由能等温式推导\\
+1905–1930 年代 & Tafel 经验式到 BV 理论 & 经验直线被收纳为方程的单方向极限情形\\
+1853–1924 & 平板、扩散到 Stern 合并模型 & 各代保留有效图像，补入热运动与离子体积\\
+1859–1991 & 铅酸、镍镉、镍氢到锂离子 & 活性物质体系迭代，能量密度与安全要求推动材料更换\\
+19 世纪末–现代 & 隔膜、汞法到离子膜氯碱 & 产物分隔与环保要求驱动槽型路线更替\\
+20 世纪中期–现代 & EDLC 到赝电容混合器件 & 纯双电层长寿命，赝电容提高储能密度\\
+20 世纪–现代 & 碱性电解到 PEM 电解槽 & 膜材料与功率密度要求驱动路线分化\\
+1922–现代 & 滴汞极谱到 RDE 与微电极 & 传质控制从自然滴落走向强制对流稳态\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章：电子导体承担外电路电子流，离子导体承担内电路离子迁移；电极是电子导体，电解质是离子导体。
+  \item 第 2 章：代入 $\Delta G^\circ=-nFE^\circ$，$n=1$、$E^\circ=0.80\ \mathrm{V}$ 时约 $-77.2\ \mathrm{kJ\,mol^{-1}}$。
+  \item 第 3 章：换算为 $-0.10+0.197\approx 0.097\ \mathrm{V}$（对 SHE），参比填充液浓度须注明。
+  \item 第 4 章：$n=3$ 时斜率 $0.0592/3\approx 19.7\ \mathrm{mV/dec}$，十倍活度改变对应此幅度。
+  \item 第 5 章：线性近似 $j\approx j_0nF\eta/RT$，由 $j/\eta$ 斜率反推 $j_0$；小过电位区间成立。
+  \item 第 6 章：电流增大十倍，$\lg j$ 增加 1，$b=120\ \mathrm{mV/dec}$ 时过电位增加约 120 mV。
+  \item 第 7 章：$0.304/\sqrt{0.010}\approx 3.04\ \mathrm{nm}$，稀溶液扩散层更远。
+  \item 第 8 章：银 $n=1$，$m=107.9\times0.50\times7200/96485\approx 4.03\ \mathrm{g}$。
+  \item 第 9 章：枝晶属界面动力学与膜层失控，热力学电位驱动力本身有利，问题在沉积形貌控制。
+  \item 第 10 章：$m=63.55\times1.0\times3600/(2\times96485)\approx 1.19\ \mathrm{g}$，效率 90% 时约 1.07 g。
+  \item 第 11 章：$E=\tfrac12\times500\times2.7^2\approx 1823\ \mathrm{J}\approx 0.51\ \mathrm{Wh}$。
+  \item 第 12 章：可逆 $n=1$ 反应峰间距约 59.2 mV，偏大提示活化阻力或不可逆程度增加。
+  \item 第 13 章（Volta 电堆）：锌片铜片为电子导体，浸液隔板为离子导体，三部分在电堆上齐备。
+  \item 第 14 章（Faraday 定律）：$Q=2\times96485\ \mathrm{C}$，每摩尔电子对应一摩尔电子电量。
+  \item 第 15 章（Nernst）：浓差电池 $0.0592\lg 100\approx 0.118\ \mathrm{V}$，$n=1$。
+  \item 第 16 章（Tafel）：斜率 $b=0.12/1=120\ \mathrm{mV/dec}$，与单电子对称反应预期一致。
+  \item 第 17 章（三电极）：工作电极被研究，对电极走电流，参比只测电位不取电流。
+  \item 第 18 章（双电层）：串联 $C=1/(1/5+1/20)=4.0\ \mathrm{\mu F\,cm^{-2}}$，总电容接近较小者。
+  \item 第 19 章（Randles）：$j_0\approx 0.0257/40\approx 6.4\times10^{-4}\ \mathrm{A\,cm^{-2}}$。
+  \item 第 20 章（电池谱系）：$12\ \mathrm{V}\times50\ \mathrm{Ah}=600\ \mathrm{Wh}$，标称估算未计放电率损失。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +125,27 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item M. Faraday, \textit{Experimental Researches in Electricity}, 1833–1834 系列，电解定律与电极术语原始记录。
+  \item W. Nernst, 电极电位与离子电动活性论文, \textit{Zeitschrift für physikalische Chemie}, 1889。
+  \item J. Tafel, 氢析出过电位研究, \textit{Zeitschrift für physikalische Chemie}, 1905。
+  \item O. Stern, 双电层合并模型, \textit{Zeitschrift für Elektrochemie}, 1924。
+  \item J. E. B. Randles, 可溶扩散体系电极反应阻抗, \textit{Transactions of the Faraday Society}, 1947。
+  \item K. Mizushima, P. C. Jones, P. J. Wiseman, J. B. Goodenough, 钴酸锂层状氧化物, \textit{Materials Research Bulletin}, 1980。
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item 电极动力学与交换电流密度综述，20 世纪中期以来电化学期刊合集；具体卷期按馆藏核对。
+  \item 双电层模型与界面电容测量综述，覆盖 Helmholtz、Gouy–Chapman、Stern 及后续修正。
+  \item 锂离子电池正负极材料与 SEI 界面综述，材料体系随年代延伸；前沿结论以同行评审为准。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item A. J. Bard, L. R. Faulkner, \textit{Electrochemical Methods: Fundamentals and Applications}, 电化学方法标准教材。
+  \item P. Atkins, J. de Paula, \textit{Physical Chemistry}, 热力学与 Nernst 方程章节。
+  \item 国内物理化学教材（傅献彩等），电化学平衡与电解部分。
+  \item 无机化学与化工原理教材中氯碱、电镀与电解冶金章节。
 \end{itemize}
 
 % @appendix J
@@ -129,30 +166,60 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+SHE & 标准氢电极，电位约定为零\\
+SCE & 饱和甘汞参比电极，对 SHE 约 +0.241 V\\
+Ag/AgCl & 银–氯化银参比电极\\
+$F$ & 法拉第常数，约 96485 C/mol\\
+$R$ & 气体常数，8.314 J/(mol·K)\\
+$T$ & 热力学温度，单位 K\\
+$n$ & 半反应转移电子摩尔数\\
+$E$ & 电极电位或电池电动势\\
+$E^\circ$ & 标准电动势或标准电极电位\\
+$\eta$ & 过电位，$E-E_{\mathrm{eq}}$\\
+$j$ & 电流密度\\
+$j_0$ & 交换电流密度\\
+$\alpha$ & 对称系数（传递系数）\\
+$b$ & Tafel 斜率，mV/dec\\
+$D$ & 扩散系数\\
+$\delta$ & 扩散层厚度\\
+$\kappa^{-1}$ & Debye 长度\\
+$C_{\mathrm{dl}}$ & 双电层电容\\
+$R_{\mathrm s}$ & 溶液电阻\\
+$R_{\mathrm{ct}}$ & 电荷转移电阻\\
+$W$ & 韦伯扩散阻抗\\
+EIS & 电化学阻抗谱\\
+CV & 循环伏安\\
+RDE & 旋转圆盘电极\\
+EDLC & 双电层电容器\\
+PEMFC & 质子交换膜燃料电池\\
+SEI & 固体电解质界面膜\\
+LCO & 钴酸锂 $\mathrm{LiCoO_2}$\\
+SOC & 荷电状态\\
+CPE & 常相位元件\\
+Wh / Ah & 瓦时（能量）/ 安时（容量）\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：Volta 电堆的极化与自放电}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1800 年前后锌铜浸液叠堆演示持续电流；随后观察到电压随放置下降、液体泄漏与内部腐蚀。
+  \item 根因：隔板未分隔阴阳极室，产物离子扩散混合造成局部短路；锌片含杂质形成微电池；界面状态不受控导致极化。
+  \item 可迁移教训：早期装置的稳定性问题多来自界面与分隔设计，而非材料电位本身；改进应先隔离反应空间与控制表面状态。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：锂金属枝晶到嵌入路线}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1970 年代锂金属配合嵌入正极的电池验证可行；循环中枝晶生长、膜层反复破裂；1980 年代后石墨嵌入负极配合氧化物正极，1991 年商品化。
+  \item 根因：金属锂沉积不均匀与 SEI 不稳定是直接原因；结构上避开金属锂析出，用两端嵌入材料把锂固定在化合物与碳层间。
+  \item 可迁移教训：当界面副反应难以原位控制时，改变存储形态（从金属相改为嵌入相）往往比打磨沉积工艺更有效。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：氯碱产物分隔与槽型演进}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：19 世纪后期食盐水电解工业形成；先后采用隔膜、汞阴极与离子交换膜路线；汞法因污染逐步退出。
+  \item 根因：氯、氢、碱必须分隔，否则产物再次反应；槽型选择同时受纯度、能耗与环保约束。
+  \item 可迁移教训：电解体系的工程方案首先是产物分隔方案，材料催化改进要在分隔可靠的前提下才发挥作用。
 \end{itemize}

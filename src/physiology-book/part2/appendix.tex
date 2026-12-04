@@ -17,7 +17,17 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、膜电位与平衡电位估算。}输入：各离子两侧浓度、价态与温度。做法：先用 Nernst 方程求单离子平衡电位，再按 GHK 方程以通透系数加权求稳态膜电位。边界：假设稳态、单价离子、膜为均匀被动层，泵的直接电贡献未单独计入。代价：方程给电位偏向与量级，不预测通道开放概率与兴奋时程。
+
+\noindent\textbf{二、循环流量与阻力估算。}输入：心率、每搏输出量、血管半径、黏度与长度。做法：按 $CO=HR\times SV$ 算流量，按 Poiseuille 公式 $R=8\eta L/(\pi r^{4})$ 算阻力，串联相加、并联倒数相加。边界：假设层流、定常流、刚性管壁；真实血液有红细胞变形与血管弹性。代价：模型给阻力量级与半径敏感性，不预测脉动波形。
+
+\noindent\textbf{三、氧输送与气体交换估算。}输入：血红蛋白、血氧饱和度、心输出量。做法：按 $C_aO_2=1.34\,Hb\,SaO_2+0.003\,PaO_2$ 算含量，再乘心输出量得氧输送；用呼吸商判断供能底物构成。边界：假设无异常血红蛋白，未计入动静脉氧差与通气血流失配。代价：估算输送量级，不逐区描述交换效率。
+
+\noindent\textbf{四、基础代谢与体表面积估算。}输入：身高、体重、年龄、性别。做法：按 Du Bois 公式算体表面积，按 Mifflin 或 Harris–Benedict 方程回归 BMR，再除以 BSA 得单位面积代谢强度。边界：经验回归基于群体样本，肌肉量、体脂与激素状态使个体偏离。代价：方程给群体量级，不替代直接测热。
+
+\noindent\textbf{五、反馈增益与调节强度估算。}输入：无调节情形下的扰动幅度、有回路时的残留偏移。做法：按 $G=\Delta\text{输出}/\Delta\text{扰动}$ 算增益，抵消比例为 $1-G$。边界：增益是工作区间内的比值，感受器阈值、滞后与效应器上限未展开。代价：增益描述压制相对量级，不单独反映响应速度与稳定性。
+
+\noindent\textbf{六、单通道电流与群体电流换算。}输入：单通道电导、驱动力、通道数与平均开放概率。做法：按 $I=g(V-E_X)$ 算单通道电流，群体电流为通道数乘开放概率乘单通道电流。边界：假设通道均匀分布、电导恒定，未计入失活状态与亚型差异。代价：换算是量级对照，不替代膜片钳实测记录。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +47,20 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+静息膜电位 & $-60$ 到 $-80\,\mathrm{mV}$ & 典型动物细胞量级，部一第 2 章。\\
+钾平衡电位 & $E_{\mathrm{K}}\approx-90\,\mathrm{mV}$ & 胞外 $5$、胞内 $140\,\mathrm{mmol/L}$ 算例，部一第 2 章。\\
+钠平衡电位 & $E_{\mathrm{Na}}\approx+71\,\mathrm{mV}$ & 胞外 $145$、胞内 $10\,\mathrm{mmol/L}$ 算例，部一第 2 章。\\
+静息心输出量 & 约 $4.9\,\mathrm{L/min}$ & $HR=70$、$SV=70\,\mathrm{mL}$ 算例，部一第 4 章。\\
+典型血压 & $120/80\,\mathrm{mmHg}$，MAP 约 $93\,\mathrm{mmHg}$ & 健康成人静息量级，部一第 4 章。\\
+GFR & 约 $125\,\mathrm{mL/min}$ & 健康成人典型量级，部一第 8 章。\\
+滤过分数 & 约 $0.19$ & $GFR/RPF$，$RPF\approx660\,\mathrm{mL/min}$，部一第 8 章。\\
+动脉血氧含量 & 约 $197\,\mathrm{mL/L}$ & $Hb=150\,\mathrm{g/L}$、$SaO_2=98\%$ 算例，部一第 5 章。\\
+氧输送 & 约 $967\,\mathrm{mL/min}$ & $DO_2=CO\times C_aO_2$ 算例，部一第 5 章。\\
+食物热价 & 糖、蛋白约 $4\,\mathrm{kcal/g}$，脂肪约 $9\,\mathrm{kcal/g}$ & 混合膳食经验口径，部一第 6 章。\\
+体表面积（$70\,\mathrm{kg}$、$170\,\mathrm{cm}$） & 约 $1.81\,\mathrm{m^{2}}$ & Du Bois 公式算例，部一第 6 章。\\
+核心温度区间 & $36.5$–$37.5^\circ\mathrm{C}$ & 健康成人量级，部一第 7 章。\\
+单通道电流 & $1$–$10\,\mathrm{pA}$，电导 $10$–$100\,\mathrm{pS}$ & 典型通道量级，部二第 10 章。\\
+静息呼吸商 & 约 $0.80$ & 混合膳食口径，$V_{CO_2}/V_{O_2}$，部一第 5 章。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +81,44 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1628 & 血液循环论证 & 瓣膜结构、结扎方向与血量估算共同支持闭环路径。\\
+1770s–1780s & 呼吸氧化框架 & 气体化学识别氧气，呼吸归入耗氧产气放热过程。\\
+1850s & 内环境概念 & 糖原实验、灌流与血管神经观察指向环境稳定命题。\\
+1902–1905 & 内分泌通路确立 & 促胰液素实验证明化学信使经血液调节，激素术语提出。\\
+1926–1932 & 稳态概念 & 内环境稳定被界定为靠调节主动维持的状态。\\
+1948 & 控制论引入 & 反馈、扰动、增益与闭环成为跨学科分析语言。\\
+1952 & HH 膜方程模型 & 群体电导分离为钠钾两类，兴奋时程可数值积分。\\
+1976–1980 & 膜片钳单通道记录 & 高阻封接隔离小片膜，离散开关行为被直接观测。\\
+1984–1990s & 分子通道研究 & 通道基因克隆、异源表达与定点突变定位结构功能。\\
+2005 起 & 现代观测与操控 & 光遗传、连续监测与体外模型提高密度与选择性。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：内环境以细胞外液为主，跨膜屏障是细胞膜；负反馈环由感受器、控制中心、效应器三段构成。
+  \item 第 2 章选题：Nernst 方程 $E_X=\frac{RT}{zF}\ln([X]_{\mathrm{out}}/[X]_{\mathrm{in}})$，$z$ 决定符号，平衡电位只取决于浓度、价态与温度。
+  \item 第 3 章选题：上冲由钠内流主导，回落由钾外流主导；HH 膜方程为电荷守恒式，$C_m\,dV/dt$ 等于各离子电流与外加电流代数和。
+  \item 第 4 章选题：$CO=HR\times SV$；Poiseuille 阻力与半径四次方成反比，半径减半阻力增至 16 倍。
+  \item 第 5 章选题：氧主要由血红蛋白结合运输；含量按 $1.34\,Hb\,SaO_2$ 加溶解项估算，氧输送为心输出量乘含量。
+  \item 第 6 章选题：机械消化靠蠕动磨碎推送，化学消化靠酶水解；BMR 在标准基础状态测定，排除活动与食物热效应。
+  \item 第 7 章选题：散热分辐射、传导、对流、蒸发；高温环境下蒸发是唯一可行途径，发热为调定点上移。
+  \item 第 8 章选题：$FF=GFR/RPF$；重吸收从小管液回血液，分泌从血液进小管液；ADH 调节水，醛固酮保钠排钾。
+  \item 第 9 章选题：反射弧为感受器—传入神经—中枢—传出神经—效应器；神经快而定向，内分泌慢而弥散，靶器官由受体分布决定。
+  \item 第 10 章选题：Harvey 依据瓣膜结构、结扎方向与血量数量级论证单向循环；毛细血管由 Malpighi 1661 年显微观察补齐。
+  \item 第 11 章选题：呼吸耗氧、产二氧化碳并释放热量；缓慢燃烧类比成立于气体变化与放热方向，部位与酶促分步后来被修正。
+  \item 第 12 章选题：Bernard 糖原研究揭示肝脏储备释放；内环境是器官工作条件，反馈回路机制由后来系统生理学拆解。
+  \item 第 13 章选题：应急反应由交感与肾上腺髓质协同动员；稳态是区间内动态波动，靠持续调节活动维持。
+  \item 第 14 章选题：电压钳固定膜电位切断耦合循环；钠内向快速电流、钾延迟外向电流，HH 方程组重现完整兴奋时程。
+  \item 第 15 章选题：Hales 以液柱高度把压力变成物理量；P 波心房去极化、QRS 心室去极化、T 波心室复极化。
+  \item 第 16 章选题：Beaumont 胃瘘观察胃液化学作用；热价糖与蛋白约 $4\,\mathrm{kcal/g}$、脂肪约 $9\,\mathrm{kcal/g}$，BMR 方程为群体经验回归。
+  \item 第 17 章选题：促胰液素实验切断神经后入血提取物仍起效，确立化学信使通路；靶器官由受体分布决定。
+  \item 第 18 章选题：负反馈抵消偏差、正反馈加强偏离；控制论提供闭环形式，感受器、通路与效应器仍需实验填入。
+  \item 第 19 章选题：膜片钳高阻封接隔离小片膜、压低漏电流与噪声；群体电导是通道数、开放概率与单通道电导的统计平均。
+  \item 第 20 章选题：通道经 cDNA 克隆、异源表达与定点突变定位结构功能；整体兴奋由多亚型配合，不能归因于单一基因。
+  \item 第 21 章选题：现代监测提高观测密度但有校准口径与时间差；相关不等于因果，未评审假说与待核细节须如实标注。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +127,27 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Harvey W., \emph{Exercitatio Anatomica de Motu Cordis et Sanguinis Animalium}, 1628，血液循环论证。
+  \item Bernard C., \emph{Introduction à l'étude de la médecine expérimentale}, 1865，实验医学与内环境方法。
+  \item Hodgkin A. L., Huxley A. F., 枪乌贼巨轴突动作电位系列论文, \emph{Journal of Physiology}, 1952。
+  \item Bayliss W. M., Starling E. H., 促胰液素与小肠分泌研究, \emph{Journal of Physiology}, 1902。
+  \item Neher E., Sakmann B., 单通道电流记录, \emph{Nature}, 1976。
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item 稳态与负反馈调节综述：感受器—控制中心—效应器回路在体温、血压与血糖中的应用。
+  \item 离子通道门控与单通道动力学综述：电压门控通道状态转变与开放概率测量。
+  \item 内分泌反馈轴综述：下丘脑—垂体—外周腺体链条与激素拮抗协同。
+  \item 整合生理学综述：多回路耦合、变量共享与整体调节中的因果归因方法。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Guyton A. C., Hall J. E., \emph{Textbook of Medical Physiology}，循环、呼吸与体液调节通用教材。
+  \item Boron W. F., Boulpaep E. L., \emph{Medical Physiology}，细胞与器官层次生理学教材。
+  \item 朱大年、王庭槐主编，《生理学》，人民卫生出版社，中文医学院校教材。
+  \item Widmaier E. P. 等，\emph{Vander's Human Physiology}，人体生理与反馈调节入门教材。
 \end{itemize}
 
 % @appendix J
@@ -129,30 +168,45 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+CO & 心输出量（cardiac output），首现部一第 4 章。\\
+HR & 心率（heart rate），首现部一第 4 章。\\
+SV & 每搏输出量（stroke volume），首现部一第 4 章。\\
+MAP & 平均动脉压（mean arterial pressure），首现部一第 4 章。\\
+GFR & 肾小球滤过率（glomerular filtration rate），首现部一第 8 章。\\
+RPF & 肾血浆流量（renal plasma flow），首现部一第 8 章。\\
+FF & 滤过分数（filtration fraction），首现部一第 8 章。\\
+ADH & 抗利尿激素（antidiuretic hormone），首现部一第 8 章。\\
+Hb & 血红蛋白（hemoglobin），首现部一第 5 章。\\
+SaO$_2$ & 血氧饱和度（oxygen saturation），首现部一第 5 章。\\
+RQ & 呼吸商（respiratory quotient），首现部一第 6 章。\\
+BMR & 基础代谢率（basal metabolic rate），首现部一第 6 章。\\
+BSA & 体表面积（body surface area），首现部一第 6 章。\\
+$E_X$ & 离子 $X$ 的平衡电位，首现部一第 2 章。\\
+$g_X$ & 离子 $X$ 的通道电导，首现部一第 3 章。\\
+HH & Hodgkin–Huxley 膜模型，首现部一第 3 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：Harvey 血液循环论证}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1603 年 Fabricius 记录静脉瓣膜；1628 年 Harvey 出版《心血运动论》，以解剖结扎、瓣膜结构与血量估算论证单向闭环；1661 年 Malpighi 显微观察补齐毛细血管连接段。
+  \item 根因：旧体系以外观类比解释血液往返消耗；Harvey 把结构单向性与血量数量级两类独立线索对齐，往返说无法容纳。闭环微细连接在当时分辨率下不可见，属工具边界而非论证失误。
+  \item 可迁移教训：整体过程可以先用结构约束加数量级推断建立路径，待工具进步再补直接观察；推断部分与已见事实应分开表述。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：Hodgkin–Huxley 膜方程模型}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1939 年前后动作电位被记录；1949–1952 年电压钳用于枪乌贼巨轴突，分离钠、钾电流；1952 年系列论文给出膜方程与门控动力学；1963 年 Hodgkin、Huxley、Eccles 获诺贝尔奖。
+  \item 根因：群体记录中电位与电导互相耦合，总电流无法拆分；电压钳固定电位切断反馈循环，使电流归因于电导变化。门控变量是群体开放概率的唯象描述，分子结构留白由后续研究补全。
+  \item 可迁移教训：要拆分耦合在一起的变量，先在实验设计上切断反馈循环；模型刻画群体规律时，应注明尚未覆盖的分子层次边界。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：膜片钳实现单通道记录}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1952 年 HH 模型建立在群体总和电流上；1976 年 Neher 与 Sakmann 报告单通道电流阶梯跳变；1980 年前后高阻封接把记录稳定下来；1991 年两人获诺贝尔奖。
+  \item 根因：单通道皮安级电流被漏电流与噪声掩盖；突破关键是用玻璃微管形成吉欧封接，把小片膜与周围电学隔离，先隔离再记录，而非单纯放大信号。
+  \item 可迁移教训：要看见被平均掩盖的个体行为，先在测量尺度上把对象隔离出来；技术进步常来自解决隔离与噪声问题，而不只是提高增益。
 \end{itemize}

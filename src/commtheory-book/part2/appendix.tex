@@ -1,8 +1,5 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
-%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
-%  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
 \setcounter{chapter}{4}
@@ -17,7 +14,20 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、链路预算估算}
+输入：发射功率 $P_t$、收发天线增益 $G_t,G_r$、路径与系统损耗 $L$、接收门限。边界：平均功率口径，自由空间或经验传播模型，不计瞬时衰落分布。代价：余量只反映平均富余，深衰落时段需另配分集或重传。
+
+\noindent\textbf{二、信道容量估算}
+输入：带宽 $B$、信噪比 $S/N$（换算为倍数）。边界：平稳 AWGN、单天线、无干扰；容量为渐近上限而非可达承诺。代价：实际速率受码长、开销与同步损失约束，估算结果只作参照基线。
+
+\noindent\textbf{三、采样与量化口径估算}
+输入：信号最高频率 $B$、量化位数 $n$。边界：信号严格带限、均匀量化、满幅正弦假设。代价：欠采样产生不可挽回混叠；小信号电平下量化信噪比按实际幅度再打折。
+
+\noindent\textbf{四、调制方案选型}
+输入：受限类型（带宽/功率/时延）、实测信噪比、终端功放与同步能力。边界：AWGN 相干检测为基线，非相干与衰落场景另估损失。代价：高阶调制省带宽但抬高功放线性度要求，相干方案增加载波恢复复杂度。
+
+\noindent\textbf{五、编码方案选型}
+输入：码长、目标误比特率、可接受时延与终端算力。边界：随机错误信道，突发错误需交织配合。代价：码率冗余占用净速率，迭代译码消耗运算量与缓存，错误平层需单独核查。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +47,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+电话语音带宽 & $3.4\ \mathrm{kHz}$ & 电话信道音频段典型口径，采样率 8 kHz。\\
+高保真音频 PCM & $44.1\ \mathrm{kHz}$ / 16 bit & 满幅正弦量化信噪比约 98 dB。\\
+FM 广播最大频偏 & $75\ \mathrm{kHz}$ & 音频上限 15 kHz，卡森带宽约 180 kHz。\\
+自由空间损耗 & 3.5 GHz、1 km 约 103.3 dB & 按 $32.4+20\lg f+20\lg d$ 估算。\\
+AWGN 容量算例 & 20 MHz、20 dB 约 133 Mb/s & $C=B\log_2(1+S/N)$，理想信道口径。\\
+香农能量下限 & $E_b/N_0\approx-1.59\ \mathrm{dB}$ & 宽频低信噪比渐近界限。\\
+16QAM 每符号比特 & 4 bit & 星座 16 点，格雷编码映射。\\
+升余弦滚降系数 & 典型 $0.2$–$0.5$ & 带宽 $B=R_s(1+\alpha)/2$。\\
+5G NR 首版 & 3GPP R15，2018 年冻结 & 编码：数据 LDPC、控制 Polar。\\
+LTE 基础版本 & 3GPP R8，2008 年冻结 & 下行 OFDMA，上行 SC-FDMA。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +77,44 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1920s & 电报传输准则 & 工程经验整理为符号率与带宽的定量关系。\\
+1940s & 噪声统计与最佳接收 & 随机噪声模型成熟，匹配滤波与相干检测成形。\\
+1950–1960s & 分组码与卷积码 & 距离度量与网格译码出现，差错控制走向结构化。\\
+1960–1970s & 扩频与码型设计 & 抗干扰通信推动伪随机序列与准正交码族。\\
+1970–1980s & 模拟蜂窝体制 & 频率复用验证组网容量，FDMA 模拟通话落地。\\
+1990s & Turbo 码与多载波 & 迭代软译码逼近界限，DFT-OFDM 进入 DSL 与 WLAN。\\
+1995–2000s & 窄带到宽带 CDMA & 码分多址商用，功率控制与软切换配套成熟。\\
+2000s & 3G 与链路自适应 & 分组数据推动 AMC、HARQ 与可变调制编码。\\
+2010s & 4G LTE 与 MIMO & OFDMA 成为多址主干，空间分集与复用进入标准。\\
+2018 至今 & 5G NR & LDPC/Polar 分工选型，大规模阵列与新频段扩展。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：$P_r$ 链路预算题——按分贝逐项加减，余量为接收功率高出门限的部分；口径为平均功率账。
+  \item 第 2 章选题：矩形脉冲第一零点 $1/\tau$，脉宽加倍主瓣减半；区分零点、3 dB、99\% 功率三种带宽口径。
+  \item 第 3 章选题：PCM 比特率 $R_b=f_s n$；混叠在采样前由抗混叠滤波压住，量化噪声靠位数与压扩改善。
+  \item 第 4 章选题：升余弦带宽 $B=R_s(1+\alpha)/2$；ISI 是波形拖尾叠加，靠均衡收拢，眼图反映余量与定时容限。
+  \item 第 5 章选题：FM 卡森带宽 $2(\Delta f+f_m)$；角度调制以带宽换抗噪，低信噪比时受门限效应约束。
+  \item 第 6 章选题：$E_s/N_0=(E_b/N_0)\log_2 M$；高进制省带宽但提高所需比特能量，相干检测需载波恢复。
+  \item 第 7 章选题：$C=B\log_2(1+S/N)$；容量是渐近上限，编码增益须连同码率开销一起报出。
+  \item 第 8 章选题：纠错能力 $t=\lfloor(d_{\min}-1)/2\rfloor$；软判决保留幅度置信度，交织只打散突发错误。
+  \item 第 9 章选题：自由空间损耗 $32.4+20\lg f+20\lg d$；分集对抗深衰落，多址在正交复用与码型共享间取舍。
+  \item 第 10 章选题：电报准则与采样定理共用带限工具，分别回答符号排列与波形还原；$R_s=2B$ 为理想极限。
+  \item 第 11 章选题：Shannon 五段抽象区分信源编码与信道编码；容量公式提供统一比较基准，定理为存在性结论。
+  \item 第 12 章选题：匹配滤波冲激响应为波形时间反转，白噪声下最大信噪比正比 $2E_b/N_0$；相干与非相干取舍跟随同步能力。
+  \item 第 13 章选题：分组码按独立分组、卷积码带记忆；维特比译码在网格上保留各状态最优路径分支。
+  \item 第 14 章选题：扩频处理增益按展宽倍数 $10\lg(B/R)$；码分软容量由干扰水平约束，远近效应靠功率控制缓解。
+  \item 第 15 章选题：蜂窝容量来自空间频率复用；模拟 FDMA 保密弱、容量受限，数字体制可加密纠错与波形再生。
+  \item 第 16 章选题：Turbo 码并行级联加交织，SISO 译码器迭代交换外信息；代价是长帧时延、译码运算量与错误平层。
+  \item 第 17 章选题：OFDM 子载波间隔 $\Delta f=1/T_u$，CP 在保护间隔内吸收多径；代价是固定开销与峰均比约束。
+  \item 第 18 章选题：CDMA 软容量不占固定信道块；功率控制平衡到达功率，软切换先连后断降低掉话。
+  \item 第 19 章选题：MIMO 分集抗衰落、复用提速率；复用增益受信道秩数与天线相关性约束。
+  \item 第 20 章选题：5G 数据信道 LDPC 适配长帧并行译码，控制信道 Polar 适配短块规则结构；未评审方向不作趋势判断。
+  \item 第 21 章选题：当代方案按带宽、功率、时延复杂度三类约束折中；先判约束类型，再查对应公式与权衡线。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +123,26 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item H. Nyquist, Certain Topics in Telegraph Transmission Theory, Transactions of the AIEE, 1928.
+  \item C. E. Shannon, A Mathematical Theory of Communication, Bell System Technical Journal, 27(3), 27(4), 1948.
+  \item R. W. Hamming, Error Detecting and Error Correcting Codes, Bell System Technical Journal, 29(2), 1950.
+  \item R. G. Gallager, Low-Density Parity-Check Codes, MIT Press, 1962.
+  \item C. Berrou, A. Glavieux, P. Thitimajshima, Near Error-Correcting Coding and Decoding: Turbo-Codes, IEEE International Conference on Communications, 1993.
 \end{itemize}
 
-\noindent\textbf{二、综述}
+\noindent\textbf{二、综述与经典论文}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item A. J. Viterbi, Error Bounds for Convolutional Codes and an Asymptotically Optimum Decoding Algorithm, IEEE Transactions on Information Theory, 13(2), 1967.
+  \item S. B. Weinstein, P. M. Ebert, Data Transmission by Frequency-Division Multiplexing Using the Discrete Fourier Transform, Proceedings of the IEEE, 59, 1971.
+  \item E. Arikan, Channel Polarization: A Method for Constructing Capacity-Achieving Codes, IEEE Transactions on Information Theory, 55(7), 2009.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item J. G. Proakis, M. Salehi, Communication Systems Engineering, 2nd ed., Pearson, 2002.
+  \item B. P. Lathi, Z. Ding, Modern Digital and Analog Communication Systems, 4th ed., Oxford University Press, 2009.
+  \item S. Haykin, Communication Systems, 4th ed., John Wiley \& Sons, 2001.
+  \item 樊昌信、曹丽娜，《通信原理》，国防工业出版社。
 \end{itemize}
 
 % @appendix J
@@ -116,7 +150,7 @@
 \markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
 
 \begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
-\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\caption{缩写 / 符号 → 全称与说明}\label{tab:abbrJ}\\
 \toprule
 \theadrow
 \textbf{缩写 / 符号} & \textbf{全称与说明}\\
@@ -129,30 +163,49 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+AWGN & 加性高斯白噪声，见第 1 章信道与噪声一节。\\
+SNR & 信噪比，信号功率与噪声功率之比。\\
+PCM & 脉冲编码调制，采样—量化—编码方案。\\
+NRZ / RZ & 不归零码 / 归零码，二进制基带波形。\\
+ISI & 码间串扰，符号拖尾在采样点形成的干扰。\\
+AM / DSB / SSB / VSB & 幅度调制 / 双边带抑制载波 / 单边带 / 残留边带。\\
+FM / PM & 调频 / 调相，角度调制两类。\\
+PSK / ASK / FSK & 相移 / 幅移 / 频移键控。\\
+QAM / QPSK & 正交幅度调制 / 四相相移键控。\\
+BER & 误比特率，错误比特占比。\\
+MIMO & 多入多出，收发多天线技术。\\
+FDMA / TDMA / CDMA / OFDMA & 频分 / 时分 / 码分 / 正交频分多址。\\
+OFDM & 正交频分复用，多载波波形体制。\\
+LDPC / Polar & 低密度奇偶校验码 / 极化码。\\
+FSPL & 自由空间路径损耗。\\
+CP & 循环前缀，OFDM 符号前端保护间隔。\\
+HARQ & 混合自动重传，出错帧快速补发机制。\\
+MCS & 调制编码方案，链路自适应选择的级别集合。\\
+$E_b/N_0$ & 比特能量对噪声谱密度之比。\\
+$B$ & 信道带宽，单位 Hz。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：模拟蜂窝容量逼近上限后转向数字体制}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1983 年 AMPS 模拟 FDMA 商用，1991 年 GSM 数字蜂窝开通；1980 年代用户量上升后，模拟线路容量与保密问题集中暴露。
+  \item 根因：模拟波形无法实施数字压缩与纠错，失真随中继累积；频谱效率受模拟调制限制，忙时碎片不可调剂。
+  \item 可迁移教训：体制瓶颈先定位到承载方式层，再评估器件与编码条件；网络层概念（复用距离、切换）被新体制整体继承。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：Turbo 码把编码工作点推近香农界限}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1960 年代分组码与卷积码距界限明显；1993 年 Berrou 等提出并行级联加迭代软译码；1990 年代后期 LDPC 被重新评估。
+  \item 根因：长码块统计平均、软判决信息利用、外信息迭代收敛三者共同作用；此前器件算力付不起多轮软译码。
+  \item 可迁移教训：逼近理论界限需要算法与计算能力同时成熟；编码增益必须连同码率、时延与译码复杂度一起评价。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：OFDM 在宽带多径信道中替代单载波均衡}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1967 年并行传输分析，1971 年 DFT 实现多载波；1995 年前后 DMT 进入 ADSL，1999 年 802.11a 采用 OFDM。
+  \item 根因：宽带单载波均衡要补偿整条宽频带弥散，复杂度高；多载波把问题分到窄带子信道，配合 CP 吸收多径。
+  \item 可迁移教训：波形选择跟随信道弥散程度与终端约束；多载波以固定 CP 开销换均衡简化，并非全场景最优。
 \end{itemize}

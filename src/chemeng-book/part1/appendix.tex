@@ -26,9 +26,101 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+化学工程 & chemical engineering & 把实验室反应放大为工业装置的工程学科\\
+过程 & process & 物料从进料到排出经历的一连串操作\\
+流程 & flowsheet & 按顺序连接设备与流股的框图\\
+衡算 & balance & 对划定边界清点守恒量的方法\\
+控制体 & control volume & 衡算所划定的边界\\
+基准 & basis & 衡算所依据的那份给定数量\\
+物料衡算 & material balance & 清点质量与各组分摩尔收支的衡算\\
+能量衡算 & energy balance & 清点焓、热量与功收支的衡算\\
+物性 & property & 由物质种类与温度压力决定的可测性质\\
+流股变量 & stream variable & 流量、组成、温度、压力等流股参数\\
+设备参数 & equipment parameter & 反应器体积、面积、板数等设计量\\
+摩尔分数 & mole fraction & 组分摩尔数占总摩尔数的比例\\
+质量分数 & mass fraction & 组分质量占总质量的比例\\
+摩尔流量 & molar flow rate & 单位时间通过截面的摩尔数\\
+假设 & assumption & 为简化模型写明的条件取舍\\
+总物料衡算 & overall material balance & 稳态下流入总质量等于流出总质量\\
+组分衡算 & component balance & 对单个组分列账并计入净生成项\\
+化学计量 & stoichiometry & 反应方程式中各物质的定量比例关系\\
+化学计量系数 & stoichiometric coefficient & 方程式中各物质前的系数\\
+转化率 & conversion & 已反应原料占初始原料的比例\\
+选择性 & selectivity & 生成目标产物所耗原料占消耗总量的比例\\
+收率 & yield & 目标产物相对进料原料的产出比例\\
+循环流 & recycle stream & 分离后送回反应器的未反应物料流\\
+排放 & purge & 为控制惰性组分积累而排出的小股流\\
+混合节点 & mixing point & 多股流合并的位置\\
+焓 & enthalpy & 给定温压下的热力学状态函数\\
+基准温度 & reference temperature & 人为规定焓值零点的温度\\
+热量 & heat & 由温差驱动穿过边界的能量\\
+功 & work & 泵功、搅拌功、轴功等能量形式\\
+热容 & heat capacity & 单位物质温度升高一度所需热量\\
+显热 & sensible heat & 温度变化引起的焓变\\
+潜热 & latent heat & 相变温度不变时相态改变的焓变\\
+相变焓 & enthalpy of phase change & 发生相变时单位物质的焓差\\
+反应热 & heat of reaction & 按计量方程反应一摩尔进度的焓变\\
+黏度 & viscosity & 流体抵抗剪切变形的物性\\
+Newton 黏性定律 & Newton's viscosity law & 切应力与速度梯度成正比的关系\\
+层流 & laminar flow & 质点沿平行流线分层运动的形态\\
+湍流 & turbulent flow & 质点存在随机脉动与旋涡掺混的形态\\
+雷诺数 & Reynolds number & 密度流速尺度与黏度合成的流型判据\\
+压降 & pressure drop & 流体流动必须克服损失的压力\\
+填充床 & packed bed & 反应器或塔内装填固体颗粒的床层\\
+Ergun 方程 & Ergun equation & 固定床压降梯度的黏性与惯性关联式\\
+导热 & conduction & 物质内部由温差驱动的热量传递\\
+导热系数 & thermal conductivity & 度量材料导热能力的物性\\
+Fourier 导热定律 & Fourier's law & 热流密度与温度梯度成正比反向的关系\\
+对流换热 & convective heat transfer & 流体流过壁面时与壁面的热量交换\\
+热边界层 & thermal boundary layer & 壁面附近温度梯度集中的薄层\\
+膜系数 & film coefficient & 描述对流换热强度的系数 $h$\\
+辐射换热 & radiative heat transfer & 以电磁波形式发射吸收的热量传递\\
+黑度 & emissivity & 灰体表面发射辐射能力的系数\\
+扩散 & diffusion & 组分由浓度梯度驱动的分子迁移\\
+扩散系数 & diffusion coefficient & 度量扩散快慢的物性 $D$\\
+Fick 扩散定律 & Fick's first law & 扩散通量与浓度梯度成正比反向的关系\\
+对流传质 & convective mass transfer & 流动减薄边界膜后的组分迁移\\
+传质系数 & mass transfer coefficient & 描述对流传质强度的系数 $k_c$\\
+双膜理论 & two-film theory & 相间传质拆为两相膜与界面平衡的图像\\
+总传质系数 & overall mass transfer coefficient & 折算到同一推动力基准的传质系数\\
+传质单元 & transfer unit & 浓度变化等于推动力均值的一段塔高\\
+反应器 & reactor & 提供给定温度浓度停留条件的反应设备\\
+连续搅拌釜式反应器 & CSTR & 釜内充分混合、出口浓度均匀的理想连续釜\\
+平推流反应器 & PFR & 流体轴向推进、无轴向混合的理想管式反应器\\
+停留时间 & residence time & 反应器体积与进料体积流量之比\\
+空时 & space time & 同停留时间，反应器体积比进料流量\\
+反应速率 & reaction rate & 单位体积内反应物消耗的速率\\
+活化能 & activation energy & 速率常数温度敏感性的能量参数 $E_a$\\
+指前因子 & pre-exponential factor & Arrhenius 方程中的频率因子 $A$\\
+Arrhenius 关系 & Arrhenius equation & 速率常数随温度指数变化的关系式\\
+Damköhler 数 & Damköhler number & 反应速率与输送速率之比的无量纲数\\
+放大准则 & scale-up criterion & 放大时保持相似的无量纲数或参数\\
+分离 & separation & 借助性质差异把组分分开的操作\\
+相平衡 & phase equilibrium & 相间传递净速率为零的状态\\
+精馏 & distillation & 多次汽化冷凝实现分离的操作\\
+理论级 & theoretical stage & 一次达到相平衡的理想接触级\\
+回流比 & reflux ratio & 塔顶回流量与产品流量之比\\
+反馈控制 & feedback control & 按已出现偏差产生调节作用的回路控制\\
+设定值 & set point & 工艺规定的被控变量目标值\\
+扰动 & disturbance & 进料、环境与负荷等引起工况变化的因素\\
+过程动态 & process dynamics & 被控变量随时间变化的规律\\
+单元操作 & unit operation & 跨产品共通的物理操作类别\\
+状态函数 & state function & 数值只取决于状态的热力学函数\\
+相对挥发度 & relative volatility & 两组分挥发能力之比\\
+吸收 & absorption & 用液体溶剂溶解气相目标组分的分离\\
+萃取 & extraction & 用第二液相抽出目标组分的分离\\
+膜分离 & membrane separation & 靠膜两侧透过速率差异的分离\\
+过程强化 & process intensification & 用紧凑构型缩短传递距离减小存量的方向\\
+分布式控制系统 & DCS & 控制分散现场、监视集中控制室的系统\\
+模型预测控制 & MPC & 用过程模型预测未来输出并优化调节的控制\\
+PID 控制 & PID control & 比例积分微分调节规律\\
+停留时间分布 & residence time distribution & 不同年龄微元离开装置的比例分布\\
+分离序列 & separation sequence & 多组分混合物的切割先后顺序\\
+热集成 & heat integration & 全厂层面匹配冷热物流回收热量\\
+状态方程 & equation of state & 描述压力体积温度组成关系的方程\\
+逸度 & fugacity & 修正气相非理想性的热力学量\\
+活度系数 & activity coefficient & 修正液相非理想性的系数\\
+恒沸物 & azeotrope & 气液组成相同、普通精馏无法跨过的混合物\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +141,27 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+稳态总物料衡算 & $\sum_i F_{m,in,i}=\sum_j F_{m,out,j}$\\
+稳态组分衡算 & $F_{A,in}-F_{A,out}+R_A=0$\\
+转化率 & $X_A=(n_{A,0}-n_A)/n_{A,0}$\\
+收率 & $Y=X_A\cdot S$\\
+开放体系能量衡算 & $\sum H_{out}-\sum H_{in}=Q-W$\\
+显热负荷 & $\Delta H=F C_p(T_2-T_1)$\\
+Newton 黏性定律 & $\tau=\mu\,du/dy$\\
+雷诺数 & $Re=\rho u d/\mu$\\
+管路沿程压降 & $\Delta P=f\,\dfrac{L}{d}\dfrac{\rho u^2}{2}$\\
+Ergun 方程 & $\dfrac{\Delta P}{L}=150\dfrac{\mu(1-\varepsilon)^2u}{d_p^2\varepsilon^3}+1.75\dfrac{\rho(1-\varepsilon)u^2}{d_p\varepsilon^3}$\\
+Fourier 导热定律 & $q=-\lambda\,dT/dx$\\
+对流换热 & $q=h(T_w-T_f)$\\
+辐射净热流 & $q=\varepsilon\sigma(T^4-T_0^4)$\\
+Fick 扩散定律 & $J=-D\,dc/dx$\\
+对流传质 & $j=k_c\Delta c$\\
+CSTR 设计方程 & $\tau=\dfrac{C_{A0}-C_A}{-r_A}$\\
+PFR 设计方程 & $\tau=\displaystyle\int_{C_A}^{C_{A0}}\dfrac{dC_A}{-r_A}$\\
+一级 PFR 空时 & $\tau=\dfrac{1}{k}\ln\dfrac{1}{1-X}$\\
+Arrhenius 关系 & $k=A\,e^{-E_a/(RT)}$\\
+一级反应 Damköhler 数 & $Da=k\tau$\\
+理想二元平衡 & $y^*=\alpha x/[1+(\alpha-1)x]$\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +169,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表（年份以一手文献为准，存疑处见正文标注）}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,34 +182,55 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1822 & Fourier 发表导热解析理论 & 导热定律与温度分布方程定型\\
+1855 & Fick 提出扩散第一定律 & 扩散通量与浓度梯度关系建立\\
+1876--1878 & Gibbs 发表非均相平衡研究 & 相律与化学势平衡条件定型\\
+1883 & Reynolds 流型实验 & 层流湍流区分与雷诺数判据形成\\
+1887 & Davis 在曼彻斯特讲授化工系列讲座 & 物理操作分类的早期积累\\
+1901 & Davis 出版化工手册 & 操作分类以可查阅条目固化\\
+1915 & Little 提交单元操作报告 & 单元操作概念作为教学框架提出\\
+1922 & 英国化学工程师学会成立 & 职业资格与行业标准起步\\
+1923 & Walker、Lewis、McAdams 出版化工原理教材 & 单元操作与定量衡算编入教材体系\\
+1923 & Lewis 与 Randall 出版热力学 & 化学热力学整理为工程可用体系\\
+1925 & McCabe 与 Thiele 提出精馏图解法 & 理论级与操作线图解计数定型\\
+1934 & Chilton 与 Colburn 提出 $J$ 因子类比 & 换热传质与摩擦建立经验对应\\
+1937 & Damköhler 发表流动与反应耦合论文 & 反应与输送速率的无量纲比较起步\\
+1952 & Ergun 提出填充床压降关联式 & 床层黏性与惯性损失合成计算式\\
+1953 & Danckwerts 提出停留时间分布描述 & 非理想流动成为可测量对象\\
+1957 & Bird、Stewart、Lightfoot 出版《Transport Phenomena》 & 三类传递统一为方程体系\\
+1960 & Loeb 与 Sourirajan 研制反渗透膜 & 膜分离进入工业水处理阶段\\
+1962 & Levenspiel 出版化学反应工程教材 & 反应器选型与流动模型系统化\\
+1968 & Rudd 与 Watson 出版过程工程策略 & 流程结构作为系统设计对象\\
+1976--1981 & MIT ASPEN 流程模拟项目 & 物性数据库与单元模型整合成模拟器\\
+1975 & 首批商用分布式控制系统出现 & 控制分散与监视集中的结构定型\\
+1978--1980 & 早期模型预测控制算法发表 & 多变量协调控制进入工业试用\\
+2000 & Stankiewicz 与 Moulijn 阐述过程强化方向 & 紧凑构型与传递强化成为系统方向\\
+2006 & ISO 14064 温室气体核算标准发布 & 排放核算有公开标准框架\\
 \end{longtable}
 
 % @appendix D
 \chapter{二十条常见误解}
 \markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
 
-% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 「化工就是放大烧杯里的反应」：放大还要安排分离、循环、换热与输送，装置失败常败在物理操作环节。
+  \item 「衡算闭合就说明设计成立」：账平只说明物量能量收支无算术矛盾，转化率、传热与流动仍需分别判断。
+  \item 「基准随便选不影响结论」：基准决定计数口径，中途换基准不换算会出现单位与数量级错误。
+  \item 「转化率越高收率一定越高」：选择性下降时转化率升高反而压低收率，两个因子必须同时看。
+  \item 「反应后总摩尔数守恒」：总质量守恒，总摩尔数随反应计量关系改变，气相装置摩尔流量进出不等。
+  \item 「循环流越多越节约原料」：循环放大入口流量与分离负荷，还会积累惰性组分，循环比受设备能力约束。
+  \item 「焓可以测量绝对值」：工程上只算相对基准的焓差，脱离基准谈焓值没有意义。
+  \item 「温度不变就没有焓变」：相变、溶解与混合在恒温下也有焓变，只算显热会漏掉潜热与混合热。
+  \item 「黏度是密度属性，温度影响不大」：黏度随温度显著变化，液体与气体趋势相反，取数须对齐温度。
+  \item 「管路越粗越省」：粗管省泵耗但增投资，管径按年度投资与能耗之和的经济区间选择。
+  \item 「填充床压降只与流速有关」：颗粒直径、空隙率与床高都进压降，结块堵塞会显著抬高压降。
+  \item 「选材只看导热系数」：总热阻由串联各段合成，控制热阻常在膜系数或污垢层，不只在壁材。
+  \item 「膜系数是流体物性」：膜系数依赖流速、流型与几何，换工况必须重新估算。
+  \item 「传质慢只是扩散系数小」：先判断控制侧在哪个膜，再决定提速、改填料还是换介质。
+  \item 「界面两侧浓度相等」：界面满足相平衡关系，气相分压与液相浓度由平衡曲线对应，数值通常不同。
+  \item 「速率常数是物质属性，查表即可」：速率常数随温度与机理改变，须由实验拟合活化能与指前因子。
+  \item 「按几何等比例放大性能就相似」：放大后换热面、混合时间与停留分布都不保持相似。
+  \item 「塔板加多就能分出任意纯度」：级数受平衡极限约束，近沸与恒沸物系需要分离剂或其他方法。
+  \item 「反馈控制可以提前消除扰动」：反馈在偏差出现后动作，可预见的大扰动要配前馈。
+  \item 「上了高级控制系统装置就能自动最优」：模型精度、仪表可靠性与工艺约束仍是前提，执行层不可靠时上层落空。
 \end{enumerate}

@@ -4,20 +4,13 @@
   "subtitle": "一部关于相图、组织与热处理的手册",
   "category": "科学与方法",
   "group": "new",
-  "chapters": 19,
+  "chapters": 30,
   "parts": 2,
-  "positioning": "从矿石到可用的金属：冶炼与还原、相图与组织、扩散与相变、以及力学性能与热处理。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "冶金学",
-  "sub": "相图、组织与热处理",
-  "order": 116,
-  "boundary": {
-    "with": [
-      "物理化学",
-      "凝聚态物理"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 95,
+    "bookmarks": 198,
+    "cjk_chars": 59252
+  },
+  "src_hash": "4c596322dfbac66568a456be18743358c18fe600104806d94484ea29ddec81ab"
 }

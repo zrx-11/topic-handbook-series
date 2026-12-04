@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,14 +17,20 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\begin{itemize}
+  \item \textbf{饱和区电流估算}：输入为 $\mu_n C_{ox}$、$W/L$、$V_{GS}$、$V_{th}$；用 $I_D=\tfrac12\mu_n C_{ox}(W/L)(V_{GS}-V_{th})^2$ 得微安量级电流。适用条件：长沟道一级模型、饱和区；边界：忽略体效应、沟道长度调制与温度系数，短沟道器件须用紧凑模型。
+  \item \textbf{门延迟与互连 RC 估算}：输入负载电容 $C$、驱动电流 $I_D$、电源 $V_{DD}$ 得门特征时间 $\tau=CV_{DD}/I_D$；输入互连 $R$、$C$ 得 $t_{pd}=0.69RC$。适用条件：方案阶段量级比较；边界：恒流近似与集总 RC 不替代库延迟表与寄生提取。
+  \item \textbf{周期约束核算}：输入 $t_{cq}$、$t_{logic}$、$t_{setup}$、$t_{skew}$，按 $T\ge t_{cq}+t_{logic}+t_{setup}+t_{skew}$ 得 $T_{min}$ 与 $f_{max}$；另按 $t_{logic}\ge t_{hold}-t_{skew}$ 查保持约束。适用条件：同步路径；边界：跨时钟域接口不套同一周期不等式。
+  \item \textbf{功耗分解估算}：动态功耗 $P_{dyn}=\alpha C V_{DD}^2 f$，漏电功耗 $P_{leak}=I_{leak}V_{DD}$；分别统计翻转节点电容、活动性与截止泄漏。适用条件：平均功耗量级；边界：短路电流单列附加项，漏电须在最坏角高温场景复核。
+  \item \textbf{良率与出片量估算}：输入裸片面积 $A$、缺陷密度 $D$，按 $Y=e^{-AD}$ 得良率，合格片数为可切片数乘良率。适用条件：缺陷独立均匀的泊松一阶模型；边界：未计入缺陷聚集、组装良率与可修复结构，精确预测以实测回填。
+\end{itemize}
 
 % @appendix F
 \chapter{参数与对照表}
 \markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
 
 \begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
-\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\caption{参数 / 级别 / 口径对照（示例量级，非某一工艺实测）}\label{tab:paramF}\\
 \toprule
 \theadrow
 \textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
@@ -37,8 +43,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+电源电压 & 示例 $V_{DD}=1.2\,\mathrm{V}$ & 一级算例口径，真实值由工艺库给定。\\
+阈值电压 & 示例 $V_{th}=0.3$–$0.5\,\mathrm{V}$ & 随工艺角与器件类型变化，见器件模型文件。\\
+迁移率电容积 & 示例 $\mu_n C_{ox}=100\,\mu\mathrm{A}/\mathrm{V}^2$ & 算例标称值，SS/FF 角另给离散范围。\\
+活动性因子 & 示例 $\alpha=0.10$–$0.15$ & 每周期有效翻转比例，按模块场景统计。\\
+缺陷密度 & 示例 $D=0.3$–$0.5\,\mathrm{cm}^{-2}$ & 良率模型输入，随工艺成熟度下降。\\
+互连电阻 & 示例 $R=1\,\mathrm{k}\Omega$ & 单段集总口径，长线按分布网络另算。\\
+互连电容 & 示例 $C=10\,\mathrm{fF}$ & 含线间与衬底电容的集总值。\\
+单鳍驱动电流 & 示例 $I_{fin}=80\,\mu\mathrm{A}$ & FinFET 档位化口径，真实值由模型给定。\\
+工艺角组合 & TT / SS / FF（含 FS、SF） & 标称、慢角、快角，配合电压温度检查。\\
+噪声容限 & 由 $V_{IL}$、$V_{IH}$、$V_{OL}$、$V_{OH}$ 界定 & 直流口径，动态毛刺另按波形分析。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +73,43 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1947–1959 & 分立晶体管与单片雏形 & 点接触、结型器件成熟，平面工艺支撑共衬底集成。\\
+1960s & SSI / MSI 平面工艺 & 光刻扩散重复制造，门级集成与手工版图并存。\\
+1971–1979 & 微处理器与 NMOS & 单片可编程核心出现，NMOS 高密度伴随静态电流。\\
+1980s & CMOS 主流化与 VLSI 自动化 & 低静态功耗胜出，标准单元、综合与布局布线普及。\\
+1990s & 铜互连与低 k 介质 & 互连 RC 取代门延迟成为长路径瓶颈，材料分别压电阻电容。\\
+2000s & 缩放放缓与功耗墙 & 电压阈值受泄漏下限卡住，性能路线转向并行多核。\\
+2011 起 & FinFET 三维栅控 & 平面栅控不足，多面包围鳍片恢复短沟道控制。\\
+2010s & 2.5D / 3D 先进封装 & 封装承担裸片间互连，存储与计算邻近集成。\\
+2020s & 芯粒与片间互连标准 & 异构集成公开部署，UCIe 等开放规范进入讨论阶段。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 20 条（20 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：饱和区 $I_D=\tfrac12\mu_n C_{ox}(W/L)(V_{GS}-V_{th})^2$，代入 $\mu_n C_{ox}=100$、$W/L=10$、$V_{ov}=0.8\,\mathrm{V}$ 得 $320\,\mu\mathrm{A}$。
+  \item 第 2 章选题：SS 角 $\mu_n C_{ox}=80$、$V_{th}=0.5\,\mathrm{V}$，$I_D=\tfrac12\times80\times10\times0.7^2=196\,\mu\mathrm{A}$，约为 TT 的 $0.61$ 倍。
+  \item 第 3 章选题：两管串联电阻相加，单位尺寸下拉为 $2R$；各管加宽一倍后每管电阻 $R/2$，串联仍为 $R$。
+  \item 第 4 章选题：$t_{pd}=0.69RC=0.69\times10^3\times10\times10^{-15}=6.9\,\mathrm{ps}$。
+  \item 第 5 章选题：$T_{min}=0.3+1.8+0.2+0.1=2.4\,\mathrm{ns}$，$f_{max}\approx417\,\mathrm{MHz}$；$2.5\,\mathrm{ns}$ 周期余量 $0.1\,\mathrm{ns}$。
+  \item 第 6 章选题：$P_{dyn}=0.1\times10\times10^{-12}\times1.0^2\times10^9=1.0\,\mathrm{mW}$；漏电 $P_{leak}=I_{leak}V_{DD}$ 单列。
+  \item 第 7 章选题：$Y=e^{-1.0\times0.5}=e^{-0.5}\approx60.7\%$；面积减半后 $Y=e^{-0.25}\approx77.9\%$。
+  \item 第 8 章选题：单向量 $2N/f=2\times1000/10^8=20\,\mu\mathrm{s}$，$200$ 向量合计约 $4\,\mathrm{ms}$。
+  \item 第 9 章选题：点接触与双极靠少数载流子注入，MOS 靠栅压控沟道；早期器件不能套用阈值沟道模型。
+  \item 第 10 章选题：平面工艺以氧化、光刻开窗、扩散、金属互连完成同面隔离，一致性与良率由此改善。
+  \item 第 11 章选题：按单芯片 4 门、系统 200 门估算需 50 块；MSI 单芯片 100 门时约需 2 块，板级互连随之减少。
+  \item 第 12 章选题：微处理器把控制逻辑做成指令驱动，同一芯片靠程序完成不同任务；片上集成核心，存储接口仍在片外。
+  \item 第 13 章选题：NMOS 输出低电平时负载管与导通下拉管形成直通通路；互补 CMOS 稳态总有一管截止。
+  \item 第 14 章选题：标准单元等高宽可变，库给定功能、尺寸、负载与延迟模型；综合输入为行为描述加约束，输出为门级网表。
+  \item 第 15 章选题：铜降电阻项、低 k 降电容项；$R=2.0\,\mathrm{k}\Omega$、$C=20\,\mathrm{fF}$ 时 $t_{pd}\approx27.6\,\mathrm{ps}$。
+  \item 第 16 章选题：$V_{th}$ 受亚阈值泄漏下限约束不能等比下降，电压失去下压空间，密度频率推高功耗密度形成功耗墙。
+  \item 第 17 章选题：FinFET 沟道为竖立薄鳍片，栅极多面包围；单鳍 $80\,\mu\mathrm{A}$ 时 $320\,\mu\mathrm{A}$ 需 4 只鳍片。
+  \item 第 18 章选题：2.5D 中介层横向并排缩短连线，3D 垂直堆叠利用垂直方向；跨裸片路径仍有时序、供电与热约束。
+  \item 第 19 章选题：异构集成各模块适配不同工艺，代价是片间接口与封装复杂度；跨厂商互换成熟度属未评审事项。
+  \item 第 20 章选题：设计单位从晶体管、单元实例、网表到 IP 模块逐级上移，底层延迟功耗权衡口径不变；工具接管重复劳动，约束设定与验收仍由设计者负责。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +118,24 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item R. H. Dennard, F. H. Gaensslen, H. N. Yu, V. L. Rideout, E. Bassous, A. R. LeBlanc, Design of ion-implanted MOSFET's with very small physical dimensions, IEEE Journal of Solid-State Circuits, 1974.
+  \item G. E. Moore, Cramming More Components onto Integrated Circuits, Electronics, vol. 38, no. 8, 1965.
+  \item J. S. Kilby, 集成电路早期集成方案相关专利与公司记录, 1958；R. N. Noyce, 半导体器件与片上互连相关专利, 1959。
+  \item F. Faggin, T. Hoff, M. Shima 等, Intel 4004 微处理器设计相关技术记录与数据手册, 1971。
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item 数字集成电路工艺与电路发展综述，见 IEEE Proceedings 及固态电路会议历年回顾性论文。
+  \item 互连缩放与铜、低 k 介质工艺综述，见 1990 年代后期器件与互连技术会议文献。
+  \item 低功耗设计与泄漏控制综述，见 2000 年代电路与系统领域综述文章。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item J. M. Rabaey, A. P. Chandrakasan, B. Nikolic, Digital Integrated Circuits, Pearson。
+  \item N. H. E. Weste, D. Money Harris, CMOS VLSI Design: A Circuits and Systems Perspective, Pearson。
+  \item D. A. Hodges, H. G. Jackson, R. Saleh, Analysis and Design of Digital Integrated Circuits, McGraw-Hill。
 \end{itemize}
 
 % @appendix J
@@ -116,7 +143,7 @@
 \markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
 
 \begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
-\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\caption{缩写 / 符号 → 全称与说明}\label{tab:abbrJ}\\
 \toprule
 \theadrow
 \textbf{缩写 / 符号} & \textbf{全称与说明}\\
@@ -129,30 +156,45 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+MOSFET & 金属–氧化物–半导体场效应管，见部一 1.2。\\
+nMOS / pMOS & n 沟道 / p 沟道 MOS 管，见部一 1.2。\\
+CMOS & 互补金属–氧化物–半导体，见部一 1.3。\\
+PVT & 工艺、电压、温度条件组合，见部一 2.3。\\
+SSI / MSI & 小规模 / 中规模集成，见部二第 2 章。\\
+VLSI & 超大规模集成，见部二第 5 章。\\
+DfT & 可测性设计，见部一 8.3。\\
+BIST & 内建自测试，见部一 8.3。\\
+STA & 静态时序分析，见部一 5.2。\\
+D2D & 裸片到裸片互连，见部二第 10 章。\\
+UCIe & 通用芯粒互连开放规范联盟，见部二第 10 章。\\
+IP & 知识产权核，可复用功能模块，见部二第 12 章。\\
+RTL & 寄存器传输级描述，见部二第 12 章。\\
+HDL & 硬件描述语言，见部一 1.1。\\
+DIBL & 漏致势垒降低，短沟道效应之一，见部二第 8 章。\\
+AOI / OAI & 与–或–非 / 或–与–非复合门，见部一 3.2。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：Intel 4004 的手工布局与单片可编程范式}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1971 年 4004 作为 4 位微处理器推出，面向计算器项目；片上约两千余只晶体管，存储器与接口在片外；设计以手工掩模版图完成，无综合与自动布局布线。
+  \item 根因：片上规模刚够容纳指令控制与寄存器组，可编程控制逻辑第一次收进单片；板级逻辑芯片数量由此减少，但单管安排仍依赖设计者经验，验证主要靠仿真与样片调试。
+  \item 可迁移教训：范式转折先解决「核心能否进单片」，指标领先是另一回事；理解早期器件不能套用现代 MOS 模型，跨年代比较必须对齐工艺与电路族口径。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：NMOS 静态功耗推动 CMOS 路线更替}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1970 年代 NMOS 及 HMOS 广泛用于早期处理器，结构简单密度高；集成度上升后输出低电平的直通静态电流累加，散热与待机压力增大；1980 年代 CMOS 在处理器与逻辑产品中逐步成为主流。
+  \item 根因：NMOS 上拉为负载结构，稳态存在持续通路；互补 CMOS 成对管稳态总有一管截止，静态电流只剩漏电。CMOS 早期 pMOS 加宽、面积密度偏弱，是在功耗成为主要矛盾后用面积与部分速度换取低静态。
+  \item 可迁移教训：工艺路线更替由主要矛盾转移拉动，不是单项器件性能碾压；比较不同电路族功耗，必须先确认稳态通路结构，再分动态与漏电两项算账。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：大单片良率约束下的多裸片封装}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：2010 年代高性能产品采用 2.5D 中介层并排与 3D 垂直堆叠，计算裸片与高带宽存储邻近布置；芯粒化思路随后在 2020 年代进入公开标准讨论，UCIe 联盟于 2022 年成立。
+  \item 根因：单片面积增大使缺陷暴露面上升，良率按指数模型下降；拆成小裸片改善单片良率，各模块还可适配不同工艺。代价是片间接口、封装互连与测试诊断开支增加，跨厂商互换成熟度仍属未评审事项。
+  \item 可迁移教训：拆分收益要与接口、封装、测试成本同口径比较；系统最终良率是裸片良率、组装良率与互连可靠性的逐级乘积，封装集成不是把芯片简单拼在一起。
 \end{itemize}

@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,23 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、黑体谱峰与总辐射估计。}
+输入表面温度 $T$ 与半径 $R$；适用条件恒星表面近似局部热平衡。由 Wien 定律 $\lambda_{\max}=2.898\times10^{-3}/T$ 定峰位，由 $L=4\pi R^2\sigma T^4$ 估总光度。边界：尘埃、发射线天体与同步辐射幂律谱不能套单一温度；温度误差按四次方传到光度。
+
+\noindent\textbf{二、距离模数反推。}
+输入视星等 $m$ 与绝对星等 $M$；适用条件无消光点源。$m-M=5\lg d-5$，反解 $d=10^{(m-M+5)/5}$ pc。边界：面亮度源不适用点源反比平方；消光未改正时距离系统性偏远。
+
+\noindent\textbf{三、视向速度换算。}
+输入谱线观测波长 $\lambda$ 与固有波长 $\lambda_0$；适用条件 $|v_r|\ll c$。$z=(\lambda-\lambda_0)/\lambda_0$，$v_r=cz$。边界：高红移须用相对论 Doppler 因子或宇宙学距离关系；引力红移与膨胀红移需分层剥离。
+
+\noindent\textbf{四、主序寿命量级估算。}
+输入质量 $M$ 与光度 $L$；适用条件主序稳定烧氢阶段。$\tau\propto M/L$，结合 $L\propto M^{3.5}$ 得 $\tau\propto M^{-2.5}$。边界：忽略质量损失、核心烧氢比例与丰度影响，精确年龄需演化模型积分。
+
+\noindent\textbf{五、吸积能量账。}
+输入光度 $L$ 与效率 $\eta$；适用条件致密天体邻域一阶模型。$L_{\rm acc}=\eta\dot Mc^2$，致密邻域 $\eta\sim0.1$，反推质量转移率。边界：效率随自旋、轨道半径与辐射模式变化，黑洞无实体表面，最内稳定轨道以内能量不外传。
+
+\noindent\textbf{六、Hubble 速度对照。}
+输入距离 $d$ 与 $H_0$；适用条件近邻低红移。$v=H_0d$，$H_0\approx70\ \mathrm{km\,s^{-1}\,Mpc^{-1}}$。边界：$z$ 较大时 $v=cz$ 不能直读为局部速度，需宇宙学模型换算距离；近邻样本先剥离本动速度。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +53,21 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+真空光速 & $c=2.998\times10^8\ \mathrm{m/s}$ & 国际常数，全书统一取值。\\
+引力常数 & $G=6.674\times10^{-11}\ \mathrm{N\,m^2/kg^2}$ & 牛顿引力常数。\\
+Stefan–Boltzmann 常数 & $\sigma=5.670\times10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$ & 单位面积辐射功率系数。\\
+太阳质量 & $M_\odot=1.989\times10^{30}\ \mathrm{kg}$ & 算残骸尺度与吸积率用。\\
+太阳半径 & $R_\odot=6.957\times10^8\ \mathrm{m}$ & 光度与半径对照基准。\\
+太阳光度 & $L_\odot=3.83\times10^{26}\ \mathrm{W}$ & 由 $L=4\pi R_\odot^2\sigma T_\odot^4$ 算得。\\
+太阳有效温度 & $T_\odot=5772\ \mathrm{K}$ & 黑体近似，峰波长约 502 nm。\\
+秒差距 & $1\ \mathrm{pc}\approx3.086\times10^{16}\ \mathrm{m}\approx3.26$ 光年 & 视差 $1''$ 对应距离。\\
+Hubble 常数 & $H_0\approx70\ \mathrm{km\,s^{-1}\,Mpc^{-1}}$ & 现代常用取值区间中值，测量仍有分歧。\\
+Chandrasekhar 极限 & $M_{\rm Ch}\approx1.4\,M_\odot$ & 电子简并压支撑上限，随成分小幅浮动。\\
+Schwarzschild 半径 & $1\,M_\odot$ 对应约 $2.95\ \mathrm{km}$ & $r_s=2GM/c^2$，正比于质量。\\
+中子星质量区间 & 约 $1.4$–$2.5\,M_\odot$ & 上限由核物态方程约束，精确值待核。\\
+中子星半径 & 约 $10$–$20\ \mathrm{km}$ & 典型值取 12 km 做量级对照。\\
+氢聚变质量亏损 & 约 $0.7\%$ & 四质子合成氦核的静能转化比例。\\
+吸积效率 & $\eta\sim0.1$ 量级 & 致密邻域一阶值，随几何与自旋变化。\\
 \end{longtable}
 
 % @appendix G
@@ -46,7 +75,7 @@
 \markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
 
 \begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
-\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\caption{天体物理认识演进对照（带年份）}\label{tab:lineageG}\\
 \toprule
 \theadrow
 \textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
@@ -59,37 +88,46 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1802–1814 & 目视棱镜光谱 & 从七色印象到暗线坐标记录，狭缝与望远镜改进分辨。\\
+1838 & 几何视差测距 & 首批恒星距离测得，距离阶梯有了几何基准。\\
+1859 & 光谱定律 & 实验室线表与天体谱线对照，成分证认方法成立。\\
+1905–1913 & 光谱分类与 H–R 图 & 温度序列与光度分布收拢到同一坐标。\\
+1912 & 周光关系 & 变星周期标定光度，河外距离获得标准烛光。\\
+1918–1920 & 银河系尺度测量 & 太阳偏离银心，星团分布定出系统中心。\\
+1929 & Hubble 定律 & 速度随距离线性增长，膨胀关系进入观测天文学。\\
+1939 & 核产能模型 & pp 链与 CNO 循环闭合恒星长期发光的能量账。\\
+1957 & 元素合成框架 & 重元素分 s、r 过程与恒星燃烧通道。\\
+1963 & 类星体证认 & 高红移致密亮源归入活动星系核与吸积解释。\\
+1967–1968 & 脉冲星证认 & 中子星从理论预言变为计时观测样本。\\
+1998 & 加速膨胀观测 & Ia 超新星远端偏差提示膨胀加快，暗能量问题提出。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 20 条（20 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：$500\ \mathrm{nm}$ 对应 $\nu=c/\lambda\approx6.0\times10^{14}\ \mathrm{Hz}$；Wien 定律给出 $10000\ \mathrm{K}$ 峰波长约 290 nm，相对太阳峰向短波移动。
+  \item 第 2 章选题：$m=10.0$、$M=5.0$ 时模数 5，$d=10^{(5+5)/5}=100\ \mathrm{pc}$；通量比按 $10^{0.4\Delta m}$ 计算。
+  \item 第 3 章选题：$\Delta\lambda=0.5\ \mathrm{nm}$、$\lambda_0=500.7\ \mathrm{nm}$，$z\approx1.0\times10^{-3}$，红移；$v_r=cz$ 得约 $300\ \mathrm{km/s}$ 量级。
+  \item 第 4 章选题：平衡方程 $dP/dr=-Gm\rho/r^2$，负号表示压强向外递减；对流在辐射梯度超过绝热梯度时接管。
+  \item 第 5 章选题：$5\,M_\odot$ 时 $L/L_\odot=5^{3.5}\approx279$，寿命比 $5/279\approx0.018$，主序寿命大幅缩短。
+  \item 第 6 章选题：太阳质量对应 $r_s\approx2.95\ \mathrm{km}$；白矮星靠电子简并压，中子星靠中子简并压与核力。
+  \item 第 7 章选题：$\eta=0.1$ 时每公斤释放 $0.1c^2\approx9.0\times10^{15}\ \mathrm{J/kg}$；角动量守恒使物质铺成开普勒转动的盘。
+  \item 第 8 章选题：$\pi=0.5''$ 时 $d=2\ \mathrm{pc}$，约 6.5 光年；$P=10$ 天造父 $M\approx-4.13$。
+  \item 第 9 章选题：视差与距离互为倒数；周年视差以一年为周期，自行表现为长期线性漂移。
+  \item 第 10 章选题：钠双线 589.0/589.6 nm 对应太阳 D 线；多线同时匹配才排除波长巧合。
+  \item 第 11 章选题：G2 位于 G 型中段；同温半径 10 倍时光度 100 倍，纵轴高度由半径拉开。
+  \item 第 12 章选题：$P=30$ 天 $M\approx-5.46$；零点偏 1 等距离按 $10^{1/5}\approx1.58$ 倍平移。
+  \item 第 13 章选题：消光使视星等偏大、模数偏大、距离偏远；大辩论分歧根源是距离标尺未校准。
+  \item 第 14 章选题：$H_0=70$、$d=200\ \mathrm{Mpc}$ 时 $v=1.4\times10^4\ \mathrm{km/s}$；高红移须宇宙学模型换算。
+  \item 第 15 章选题：氢聚变质量亏损约 $0.7\%$；CNO 约随 $T^{16}$，主导高温大质量星核心。
+  \item 第 16 章选题：铁峰之后聚变净吸热；重元素由 s、r 中子俘获过程合成。
+  \item 第 17 章选题：$z=0.158$ 时 $v\approx4.74\times10^4\ \mathrm{km/s}$，低红移近似对应约 677 Mpc。
+  \item 第 18 章选题：$P=0.033\ \mathrm{s}$、$R=12\ \mathrm{km}$ 赤道速度约 $2.3\times10^3\ \mathrm{km/s}$；$1.4\,M_\odot$ 的 $r_s\approx4.1\ \mathrm{km}$。
+  \item 第 19 章选题：Ia 烛光先由光变曲线定 $M$ 再由 $m$ 算距离；偏暗 0.2 等距离偏远约 1.10 倍。
+  \item 第 20 章选题：$d=200\ \mathrm{Mpc}$、$H_0=70$ 时 $v=1.4\times10^4\ \mathrm{km/s}$；加速是观测事实，暗能量本质未决。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +136,28 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item H. Leavitt, Periods of 25 Variable Stars in the Small Magellanic Cloud, Harvard College Observatory Circular 173 (1912).
+  \item E. Hubble, A Relation between Distance and Radial Velocity among Extra-Galactic Nebulae, Proceedings of the National Academy of Sciences 15 (1929), 168–173.
+  \item H. A. Bethe, Energy Production in Stars, Physical Review 55 (1939), 434–456.
+  \item E. M. Burbidge, G. R. Burbidge, W. A. Fowler, F. Hoyle, Synthesis of the Elements in Stars, Reviews of Modern Physics 29 (1957), 547–650.
+  \item M. Schmidt, 3C 273: A Star-like Object with Large Red-shift, Nature 197 (1963), 1040.
+  \item A. Riess et al., Observational Evidence from Supernovae for an Accelerating Universe, Astronomical Journal 116 (1998), 1009–1038.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item W. Baade, 恒星演化与星族划分相关综述，见其 1950 年代威尔逊山报告与后续文集，年份以原始发表为准。
+  \item R. P. Kirshner, The Extravagant Universe: Exploding Stars, Dark Energy, and the Accelerating Cosmos, Princeton University Press, 2002.
+  \item 脉冲星与中子星观测综述：Lorimer、Kramer 等计时与双中子星研究论文，具体卷页以原始文献为准。
+  \item 活动星系核统一模型综述：Antonucci 及后续 AGN 观测评述，1990 年代起版本。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item B. W. Carroll, D. A. Ostlie, An Introduction to Modern Astrophysics, 2nd ed., Pearson, 2017.
+  \item F. H. Shu, The Physical Universe: An Introduction to Astronomy, University Science Books, 1982.
+  \item B. Ryden, Introduction to Cosmology, 2nd ed., Cambridge University Press, 2017.
+  \item D. Maoz, Astrophysics in a Nutshell, Princeton University Press, 2007.
 \end{itemize}
 
 % @appendix J
@@ -116,7 +165,7 @@
 \markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
 
 \begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
-\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\caption{缩写 / 符号 → 全称与说明}\label{tab:abbrJ}\\
 \toprule
 \theadrow
 \textbf{缩写 / 符号} & \textbf{全称与说明}\\
@@ -129,30 +178,53 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$c$ & 真空光速，见部一第 1 章。\\
+$\lambda,\nu$ & 波长与频率，见部一第 1 章。\\
+$\sigma$ & Stefan–Boltzmann 常数，见部一第 1 章。\\
+$L$ & 光度，见部一第 1 章。\\
+$m, M$ & 视星等与绝对星等，见部一第 2 章。\\
+$d$ & 距离，以 pc 或 Mpc 计，见部一第 2、8 章。\\
+$z$ & 红移，见部一第 3 章。\\
+$v_r$ & 视向速度，见部一第 3 章。\\
+$G$ & 引力常数，见部一第 4 章。\\
+$\rho, P, T$ & 密度、压强、温度，见部一第 4 章。\\
+$M_\odot$ & 太阳质量单位，见部一第 6 章。\\
+$L_\odot$ & 太阳光度单位，见部一第 1 章。\\
+$R_\odot$ & 太阳半径单位，见部一第 1 章。\\
+$r_s$ & Schwarzschild 半径，见部一第 6 章。\\
+$\eta$ & 吸积效率，见部一第 7 章。\\
+$\dot M$ & 质量转移率，见部一第 7 章。\\
+$H_0$ & Hubble 常数，见部一第 8 章。\\
+pp & 质子—质子链，见部一第 5 章。\\
+CNO & 碳氮氧循环，见部一第 5 章。\\
+SMC / LMC & 小麦哲伦云 / 大麦哲伦云，见部二第 5 章。\\
+SNIa & Ia 型超新星，见部二第 12 章。\\
+AGN & 活动星系核，见部二第 10 章。\\
+QSO & 类星体（准星体），见部二第 10 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：3C 273 从恒星状点源到高红移类星体}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1950 年代 3C 射电源表标出位置；光学证认为恒星状暗蓝点；1963 年 Schmidt 认出宽线为已知谱线红移后位置，$z\approx0.158$；后续深场分解出宿主星系与喷流。
+  \item 根因：直接原因是光谱证认把难归属亮线对齐到红移谱线；结构性原因是缺少距离标定时，点源形态支持近邻猜测，红移证认改变了距离与尺度判断。
+  \item 可迁移教训：形态与亮度不能单独定距离；先确定距离归属，能源类型判断才有约束。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：脉冲星信号到中子星身份}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1967 年 Bell 从射电记录注意到规则周期信号；排除设备与地面干扰后发表；灯塔模型把周期与中子星自转对接；1968 年蟹状星云脉冲星把残骸与超新星遗迹相连。
+  \item 根因：直接原因是短周期稳定信号要求致密结构；结构性原因是中子星预言早已存在，但常规测光无法识别，射电窗口提供了可观测身份。
+  \item 可迁移教训：理论预言的天体常等待新观测窗口被发现；周期、尺度与结构强度三者要互相核对。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：1998 年加速膨胀的偏差链}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：Ia 超新星被校准为远端烛光；两个团队分别测得高红移超新星偏暗；1998 年报告膨胀加速；2000 年代后微波背景与成团数据加入复核；2011 年相关发现获诺贝尔奖。
+  \item 根因：直接原因是远端距离—红移关系偏离匀速模型；结构性原因是近端烛光零点、消光与群体演化偏差需大样本对照压低，驱动成分本身未被直接观测。
+  \item 可迁移教训：观测效应与模型解释分层报告；标准模型简洁不等于成分本质已查明，未评审结论不作定论。
 \end{itemize}
+

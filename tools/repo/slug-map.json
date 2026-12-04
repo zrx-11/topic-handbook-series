@@ -812,6 +812,90 @@
     "group": "new"
   },
   {
+    "order": "111",
+    "name": "凝聚态物理",
+    "slug": "condensedmatter-book",
+    "file": "condensedmatter-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "112",
+    "name": "天体物理",
+    "slug": "astrophysics-book",
+    "file": "astrophysics-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "113",
+    "name": "高分子化学",
+    "slug": "polymerchem-book",
+    "file": "polymerchem-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "114",
+    "name": "电化学",
+    "slug": "electrochem-book",
+    "file": "electrochem-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "115",
+    "name": "化学工程",
+    "slug": "chemeng-book",
+    "file": "chemeng-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "116",
+    "name": "冶金学",
+    "slug": "metallurgy-book",
+    "file": "metallurgy-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "117",
+    "name": "分子生物学",
+    "slug": "molbio-book",
+    "file": "molbio-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "118",
+    "name": "生理学",
+    "slug": "physiology-book",
+    "file": "physiology-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "119",
+    "name": "解剖学",
+    "slug": "anatomy-book",
+    "file": "anatomy-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "120",
+    "name": "病理学",
+    "slug": "pathology-book",
+    "file": "pathology-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "121",
+    "name": "公共卫生",
+    "slug": "publichealth-book",
+    "file": "publichealth-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "122",
+    "name": "通信原理",
+    "slug": "commtheory-book",
+    "file": "commtheory-book.pdf",
+    "group": "new"
+  },
+  {
     "order": "140",
     "name": "数学建模",
     "slug": "mathmodel-book",

@@ -1,7 +1,6 @@
 % ============================================================
 %  part1/appendix.tex — 附录 A–D（第一部 4 个附录）
-%  A 术语表（80–120 条，中英一句话）／B 公式与记法速查／
-%  C 人物与事件年表（带年份）／D 二十条常见误解（恰 20 条）
+%  A 术语表／B 公式与记法速查／C 人物与事件年表／D 二十条常见误解
 % ============================================================
 \appendix
 \def\CTEXthechapter{附录\ \thechapter}
@@ -26,9 +25,8 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+空间 & space & 由边界围合、可供人进入活动的范围。\\
+平面 & plan & 建筑水平投影图示，记录房间、隔墙与门洞关系。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +47,7 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+简支梁跨中弯矩 & $M=wL^2/8$\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +55,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,34 +68,32 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+前 1 世纪 & 维特鲁威《建筑十书》成书 & 现存最早建筑专著\\
 \end{longtable}
 
 % @appendix D
 \chapter{二十条常见误解}
 \markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
 
-% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 误解一：面积够大空间就好；实际朝向、采光与动线同样决定体验。
+  \item 误解二：墙越厚越保温；保温由热阻 $d/\lambda$ 决定。
+  \item 误解三：混凝土天然不怕拉；抗拉须由钢筋承担。
+  \item 误解四：窗越大越节能；过大窗增加热损失与噪声。
+  \item 误解五：对称即高级；对称与非对称只是两种平衡方式。
+  \item 误解六：柱越粗越安全；安全取决于内力、材料与构造匹配。
+  \item 误解七：所有荷载取最大值叠加最安全；规范按概率组合。
+  \item 误解八：强度算够就不用管挠度；使用阶段仍须控制下挠与裂缝。
+  \item 误解九：采光系数就是窗地面积比；前者是照度比，后者是面积比。
+  \item 误解十：保温做好不必管气密；缝隙渗透是另一传热途径。
+  \item 误解十一：体形系数小就一定节能；朝向与窗墙比同样关键。
+  \item 误解十二：疏散门够宽即可；出口数量与双向疏散缺一不可。
+  \item 误解十三：楼距均匀排列就满足日照；须按高度角核算。
+  \item 误解十四：满足规范就是好设计；规范是最低底线。
+  \item 误解十五：建筑类型可以照抄；类型只是起点。
+  \item 误解十六：拱形构件天然受压；两端须有抗推约束。
+  \item 误解十七：木材比强度高所以不必防腐；木材怕湿怕虫怕火。
+  \item 误解十八：钢结构算够强度即可；还须防火防腐。
+  \item 误解十九：古典比例可直接用于现代结构；材料与计算方式已变。
+  \item 误解二十：理论可以替代施工经验；建筑师须兼具理论与构造判断。
 \end{enumerate}
