@@ -980,6 +980,41 @@
     "group": "new"
   },
   {
+    "order": "135",
+    "name": "伦理学",
+    "slug": "ethics-book",
+    "file": "ethics-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "136",
+    "name": "修辞学",
+    "slug": "rhetoric-book",
+    "file": "rhetoric-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "137",
+    "name": "传播学",
+    "slug": "communication-book",
+    "file": "communication-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "138",
+    "name": "教育学",
+    "slug": "education-book",
+    "file": "education-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "139",
+    "name": "金融学",
+    "slug": "finance-book",
+    "file": "finance-book.pdf",
+    "group": "new"
+  },
+  {
     "order": "140",
     "name": "数学建模",
     "slug": "mathmodel-book",

@@ -4,20 +4,13 @@
   "subtitle": "一部关于媒介、框架与效果的手册",
   "category": "社会与人文",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "研究信息如何在社会中流动：编码与解码、媒介与技术、议程与框架、以及效果研究的范式更替。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "传播学",
-  "sub": "媒介、框架与效果",
-  "order": 137,
-  "boundary": {
-    "with": [
-      "修辞学",
-      "社会学"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 99,
+    "bookmarks": 209,
+    "cjk_chars": 63099
+  },
+  "src_hash": "8b43443aeff3dceb873ad014bf6861b5cb64839e3479534b72b4c0b52caa0b1e"
 }

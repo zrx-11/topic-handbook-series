@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,15 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\begin{enumerate}[itemsep=3pt,topsep=4pt,parsep=0pt]
+  \item \textbf{现值折现法}：输入为现金流金额、时点与折现率；适用跨期估值，边界是现金流估计误差被远处幂次放大；代价是对折现率与增长率高度敏感。
+  \item \textbf{年金与永续估值}：输入为支付额、期限、利率或增长率；适用规律现金流与长期资产近似；边界是现金流规律一旦打破就要逐笔折现；代价是增长永续在 $g$ 接近 $r$ 时极不稳定。
+  \item \textbf{均值—方差组合优化}：输入为期望收益、方差与协方差矩阵；适用组合构造与风险分解；边界是单期方差不刻画偏斜与厚尾；代价是高维输入估计误差被优化放大。
+  \item \textbf{CAPM 风险补偿估计}：输入为无风险利率、市场溢价与贝塔；适用均衡期望收益基准；边界是一致预期与可分散假设逐条松动；代价是输出为长期期望，不是短期目标价。
+  \item \textbf{VaR 与压力测试}：输入为持有期、置信水平、波动与相关结构；适用日常风险监控与极端情景补充；边界是正态近似低估厚尾与联动；代价是分位数之外的损失幅度不被描述。
+  \item \textbf{杠杆与临界分析}：输入为 EBIT、利息支出与现金流稳定性；适用偿债能力与资本结构判断；边界是未计入困境间接成本与再融资条件；代价是杠杆反馈在压力期相互强化。
+  \item \textbf{因子归因}：输入为因子暴露与因子收益；适用业绩分解与组合风险定位；边界是因子清单受样本与数据挖掘影响；代价是因子拥挤后历史溢价可能衰减。
+\end{enumerate}
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +45,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+VaR 置信水平 & 95\%，分位数系数 1.645 & 标准正态单侧分位数，日度或区间口径需注明。\\
+VaR 置信水平 & 99\%，分位数系数 2.33 & 更严格尾部口径，对应更宽损失估计。\\
+久期口径 & 麦考利久期 / 修正久期 & 修正久期 $D^*=D/(1+y)$，用于价格一阶近似。\\
+利率口径 & 名义利率 / 实际利率 & 经费雪等式换算，现金流口径须与利率口径配对。\\
+波动率口径 & 历史波动率 / 隐含波动率 & 历史样本估计与市场报价反推，两者含义不同。\\
+杠杆口径 & 资产 / 资本 & 金融机构常用倍数表示，非金融企业看利息保障倍数。\\
+组合约束 & 允许卖空 / 禁止卖空 & 约束不同，可行域与最优权重不同。\\
+收益平均口径 & 算术平均 / 几何平均 & 描述过去用几何，估计期望用算术，不可混用。\\
+相关性区间 & $[-1,1]$ & 相关系数无量纲，协方差带量纲。\\
+费用口径 & 被动产品 / 主动产品 & 比较须含费率、价差与跟踪误差后的净收益。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +75,46 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1900 & 随机价格描述 & Bachelier 用扩散过程描述价格摆动，概率建模方向确立。\\
+1930s & 利率决定理论 & Fisher 分解时间补偿与投资机会，名义实际口径系统化。\\
+1952 & 均值—方差组合 & Markowitz 把分散化写成优化问题，组合语言成形。\\
+1958 & 资本结构基准 & MM 无关性命题标出理想条件，后续研究逐条放松假设。\\
+1964 & 单因子均衡定价 & CAPM 以贝塔与市场溢价定价，风险补偿可跨资产比较。\\
+1973 & 无套利期权定价 & Black–Scholes 用对冲组合复制损益，衍生品估值闭式化。\\
+1970s & 有效性检验范式 & Fama 信息分层与事件研究，异象解释进入实证日程。\\
+1979–1990 & 行为金融系统化 & 前景理论与噪声交易者模型补齐心理与套利约束通道。\\
+1993–2000s & 多因子定价 & 规模、价值、动量因子扩展单贝塔基准，归因框架细化。\\
+2008 后 & 宏观审慎监管 & 危机暴露杠杆—流动性反馈，监测对象扩展到系统层面。\\
+2010s & 被动产品扩张 & 低费率与透明化推动指数基金与 ETF 规模上升。\\
+2020s & 新资产与新工具 & 数字资产配套环节成形，生成式工具进入研究流程，结论待评审。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 20 条（20 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：两年后 200 元、折现率 6\%，$PV=200/1.06^2\approx178.00$ 元；提示先算折现因子再乘现金流。
+  \item 第 2 章选题：永续支付 20 元、折现率 5\%，$PV=20/0.05=400$ 元；增长 2\% 时用 $20/(0.05-0.02)\approx666.7$ 元。
+  \item 第 3 章选题：零息债券期限 5 年，只有到期一笔现金流，久期等于剩余期限 5 年。
+  \item 第 4 章选题：相关系数为 0 时协方差项为零，组合方差按权重平方相加，再开方得标准差。
+  \item 第 5 章选题：$R_f=2.5\%$、$E(R_m)=9\%$、$\beta=1.1$，溢价 6.5\%，$E(R_i)=2.5\%+1.1\times6.5\%\approx9.65\%$。
+  \item 第 6 章选题：NPV 为正且 IRR 高于门槛才接受；互斥项目排序冲突时以 NPV 衡量股东财富。
+  \item 第 7 章选题：弱式有效对应历史交易信息；分析 K 线预测涨跌不构成半强式检验对象。
+  \item 第 8 章选题：VaR $=1.645\times1.5\%\times500\approx12.34$ 万元；厚尾下实际尾部损失可能更高。
+  \item 第 9 章选题：费雪等式 $1.05/1.02-1\approx2.94\%$ 为实际利率；长期均衡关系不直接预测短期利率。
+  \item 第 10 章选题：两资产零相关组合方差按 $w_A^2\sigma_A^2+w_B^2\sigma_B^2$ 计算，标准差开方。
+  \item 第 11 章选题：贝塔 $=\Cov/\sigma_m^2$，度量联动而非自身波动；市场组合不可观测影响检验。
+  \item 第 12 章选题：BS 的 $d_1$ 含对数价格比与波动项，$d_2=d_1-\sigma\sqrt{T}$；波动率上升提高看涨价值。
+  \item 第 13 章选题：事件研究先定窗口与基准，再算超额收益并观察后续延续；单样本不能判定市场形态。
+  \item 第 14 章选题：MM 命题以无税无成本信息充分为前提，现实结构通过税盾与困境成本影响价值。
+  \item 第 15 章选题：损失厌恶表现为卖盈持亏；实验室偏差与真实资金决策存在距离。
+  \item 第 16 章选题：因子模型把收益分解为因子暴露、因子收益与特有残差；稳健因子需样本外延续。
+  \item 第 17 章选题：资本 100 亿、资产 1000 亿，杠杆 10 倍；资产跌 5\% 损失 50 亿，资本降至 50 亿。
+  \item 第 18 章选题：被动配置挂靠有效性判断，主动价值按扣费后风险调整超额收益评价。
+  \item 第 19 章选题：组合 2000 万、日标准差 3\%，95\% VaR $=1.645\times3\%\times2000\approx98.7$ 万元。
+  \item 第 20 章选题：生成式工具可辅助整理起草，交易与授信决定须人工核对后签核；长期影响待证据积累。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +123,29 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Markowitz, H.《Portfolio Selection》，《Journal of Finance》7(1)，1952。
+  \item Sharpe, W. F.《Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk》，《Journal of Finance》19(3)，1964。
+  \item Black, F. 与 Scholes, M.《The Pricing of Options and Corporate Liabilities》，《Journal of Political Economy》81(3)，1973。
+  \item Fama, E. F.《Efficient Capital Markets: A Review of Theory and Empirical Work》，《Journal of Finance》25(2)，1970。
+  \item Modigliani, F. 与 Miller, M. H.《The Cost of Capital, Corporation Finance and the Theory of Investment》，《American Economic Review》48(3)，1958。
+  \item Kahneman, D. 与 Tversky, A.《Prospect Theory: An Analysis of Decision under Risk》，《Econometrica》47(2)，1979。
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Fama, E. F.《Efficient Capital Markets: II》，《Journal of Finance》46(5)，1991。
+  \item Schwert, G. W.《Anomalies and Market Efficiency》，《Handbook of the Economics of Finance》，2003。
+  \item De Bondt, W. 与 Thaler, R.《Does the Stock Market Overreact?》，《Journal of Finance》40(3)，1985。
+  \item Brunnermeier, M. K.《Deciphering the Liquidity and Credit Crunch 2007–2008》，《Journal of Economic Perspectives》23(1)，2009。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Brealey, R. A., Myers, S. C. 与 Allen, F.《Principles of Corporate Finance》，McGraw-Hill。
+  \item Bodie, Z., Kane, A. 与 Marcus, A. J.《Investments》，McGraw-Hill。
+  \item Cochrane, J. H.《Asset Pricing》，Princeton University Press。
+  \item Hull, J. C.《Options, Futures, and Other Derivatives》，Pearson。
+  \item Damodaran, A.《Investment Valuation》，Wiley。
 \end{itemize}
 
 % @appendix J
@@ -129,30 +166,48 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+PV & 现值，未来现金流折回今天的价值，见第 1 章。\\
+FV & 终值，一笔钱按利率滚存后的价值，见第 1 章。\\
+NPV & 净现值，增量现金流折现减初始投资，见第 6 章。\\
+IRR & 内部收益率，使 NPV 为零的折现率，见第 2、6 章。\\
+YTM & 到期收益率，债券现金流现值等于价格的折现率，见第 2、3 章。\\
+APR & 名义年利率，期间利率乘计息次数，见第 2 章。\\
+EAR & 有效年利率，计入复利频率的年化利率，见第 2 章。\\
+CAPM & 资本资产定价模型，见第 5 章与部二第 4 章。\\
+SML & 证券市场线，CAPM 的贝塔—期望收益直线，见第 5 章。\\
+VaR & 在险价值，给定置信水平的损失分位数，见第 8 章。\\
+DFL & 财务杠杆系数，$EBIT/(EBIT-I)$，见第 8 章。\\
+ETF & 交易所交易基金，见部二第 11 章。\\
+$\beta_i$ & 资产 $i$ 对市场组合的敏感度，见第 5 章。\\
+$\sigma$ & 收益率标准差，组合或资产波动度量，见第 4 章。\\
+$\Cov(R_A,R_B)$ & 两资产收益协方差，见第 4 章。\\
+$\rho_{AB}$ & 相关系数，归一到 $[-1,1]$，见第 4 章。\\
+$R_f$ & 无风险利率，见第 5 章。\\
+$E(R_m)$ & 市场组合期望收益，见第 5 章。\\
+$N(\cdot)$ & 标准正态分布函数，见部二第 5 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：2008 年次贷与雷曼破产}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：2007 年次贷违约率上升，证券化产品减值；2008 年 3 月贝尔斯登被收购，9 月 15 日雷曼兄弟申请破产，此后 AIG 获得支持，全球融资市场收紧。
+  \item 根因：直接原因是房价转向后抵押资产减值；结构性原因是高杠杆、短期融资错配与流动性螺旋相互强化，风险模型在厚尾与相关性上升条件下失效。
+  \item 可迁移教训：单项风险度量不能替代系统层面监测，资本缓冲、流动性约束与处置机制必须与杠杆周期配套。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：1998 年长期资本管理公司套利失败}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：LTCM 以债券套利与相对价值交易为策略，1998 年俄罗斯债务违约引发市场避险，流动性价差走阔，组合短期大额亏损，最终由华尔街机构联合纾困。
+  \item 根因：直接原因是价差逆向扩大导致账面损失；结构性原因是高杠杆放大小幅价差波动，资金期限短于价值回归周期，套利者在回归前面临平仓压力。
+  \item 可迁移教训：理论上的无风险套利在现实中承担噪声交易者风险与融资约束，杠杆与资金期限必须匹配估值回归所需时间。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：1999–2000 年互联网泡沫}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1990 年代后期科技股价格快速上涨，新股估值脱离盈利基础；2000 年市场转向，高估值股票大幅回撤，此后数年行业消化前期估值。
+  \item 根因：直接原因是乐观情绪推高价格；结构性原因是羊群与代表性偏差、叙事支撑下的定价偏离，套利受限使偏离持续到情绪反转。
+  \item 可迁移教训：价格持续偏离不能证明价值成立，评价资产要回到现金流与风险补偿口径，区分趋势情绪与基本面改善。
 \end{itemize}

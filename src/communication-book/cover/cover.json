@@ -1,5 +1,7 @@
 {
   "title": "传播学",
   "subtitle": "一部关于媒介、框架与效果的手册",
-  "category": "社会与人文"
+  "group": "new",
+  "category": "社会与人文",
+  "note": "标题页正文现内联于 main.tex（legacy）；封面元数据以本文件为准。"
 }
