@@ -966,6 +966,20 @@
     "group": "new"
   },
   {
+    "order": "133",
+    "name": "人类学",
+    "slug": "anthropology-book",
+    "file": "anthropology-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "134",
+    "name": "法学",
+    "slug": "law-book",
+    "file": "law-book.pdf",
+    "group": "new"
+  },
+  {
     "order": "140",
     "name": "数学建模",
     "slug": "mathmodel-book",

@@ -1932,6 +1932,34 @@
     "ok": true
   },
   {
+    "order": 133,
+    "no": "133",
+    "name": "人类学",
+    "slug": "anthropology-book",
+    "file": "anthropology-book.pdf",
+    "path": "./pdf/anthropology-book.pdf",
+    "pages": 101,
+    "bookmarks": 209,
+    "url": "",
+    "bytes": 918493,
+    "md5": "6e6731e74f0c96216b0f23032517f878",
+    "ok": true
+  },
+  {
+    "order": 134,
+    "no": "134",
+    "name": "法学",
+    "slug": "law-book",
+    "file": "law-book.pdf",
+    "path": "./pdf/law-book.pdf",
+    "pages": 92,
+    "bookmarks": 199,
+    "url": "",
+    "bytes": 870314,
+    "md5": "a9f2dd5f8adc5378c2690d044e850c78",
+    "ok": true
+  },
+  {
     "order": 140,
     "no": "140",
     "name": "数学建模",

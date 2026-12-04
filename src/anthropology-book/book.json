@@ -4,20 +4,13 @@
   "subtitle": "一部关于田野、亲属与仪式的手册",
   "category": "社会与人文",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "通过长时间在场理解他者：田野方法与参与观察、亲属与交换、仪式与象征、以及文化相对主义的边界。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "人类学",
-  "sub": "田野、亲属与仪式",
-  "order": 133,
-  "boundary": {
-    "with": [
-      "社会学",
-      "语言学"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 101,
+    "bookmarks": 209,
+    "cjk_chars": 65001
+  },
+  "src_hash": "01f6bbe1745329a954100e5066c40698da747a6499cf5d034a840dfd64156896"
 }

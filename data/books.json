@@ -5,7 +5,7 @@
     "data/pdf-links.json",
     "data/interref.json"
   ],
-  "count": 139,
+  "count": 141,
   "books": [
     {
       "order": "00-1",
@@ -2520,6 +2520,40 @@
       "deps": [],
       "src_hash": "84215a5aa5f5056d3ed33ade7b82ed905502f041b57336cced0eb6f711c8c628",
       "cjk_chars": 62728
+    },
+    {
+      "order": "133",
+      "no": "133",
+      "slug": "anthropology-book",
+      "name": "人类学",
+      "category": "社会与人文",
+      "group": "new",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 176,
+      "pages": 101,
+      "bookmarks": 209,
+      "positioning": "一部关于田野、亲属与仪式的手册",
+      "deps": [],
+      "src_hash": "01f6bbe1745329a954100e5066c40698da747a6499cf5d034a840dfd64156896",
+      "cjk_chars": 65001
+    },
+    {
+      "order": "134",
+      "no": "134",
+      "slug": "law-book",
+      "name": "法学",
+      "category": "社会与人文",
+      "group": "new",
+      "parts": 2,
+      "chapters": 31,
+      "sections": 166,
+      "pages": 92,
+      "bookmarks": 199,
+      "positioning": "一部关于法源、要件与解释的手册",
+      "deps": [],
+      "src_hash": "f71a02c59f0568241dc6eebbb8d8d4d54c74e872b369ee6e50ec29c6e8707294",
+      "cjk_chars": 60398
     },
     {
       "order": "140",

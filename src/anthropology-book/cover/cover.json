@@ -1,5 +1,7 @@
 {
   "title": "人类学",
   "subtitle": "一部关于田野、亲属与仪式的手册",
-  "category": "社会与人文"
+  "group": "new",
+  "category": "社会与人文",
+  "note": "标题页正文现内联于 main.tex（legacy）；封面元数据以本文件为准。"
 }

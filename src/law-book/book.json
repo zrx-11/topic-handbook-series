@@ -4,20 +4,13 @@
   "subtitle": "一部关于法源、要件与解释的手册",
   "category": "社会与人文",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "把规范写成可适用的推理：法源与效力、构成要件与解释方法、责任与救济、以及案例与成文的互动。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "法学",
-  "sub": "法源、要件与解释",
-  "order": 134,
-  "boundary": {
-    "with": [
-      "伦理学",
-      "政治学"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 92,
+    "bookmarks": 199,
+    "cjk_chars": 60398
+  },
+  "src_hash": "f71a02c59f0568241dc6eebbb8d8d4d54c74e872b369ee6e50ec29c6e8707294"
 }
