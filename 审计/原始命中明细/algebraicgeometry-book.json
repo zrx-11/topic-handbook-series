@@ -5,5 +5,311 @@
   "bare": 0,
   "rate": 0.0,
   "detail": []
+ },
+ "M2": {
+  "chapters": 21,
+  "missing_total": 0,
+  "rows": [
+   {
+    "chapter": "从多项式方程组到零点集",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "理想与坐标环",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "Hilbert 零点定理与根理想",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "不可约簇、维数与诺特性质",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "射影空间与齐次坐标",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "Bézout 定理与平面曲线相交",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "椭圆曲线与群律",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "局部化与概形入口",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "层与上同调入口",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1637：Descartes 把曲线写成方程",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1851–1857：Riemann 与代数函数的几何化",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1870 年代：Kronecker 与消元传统",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1882：Dedekind–Weber 与理想论几何",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1893：Hilbert 基定理与零点定理",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1920 年代：Noether 环与理想分解",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1930 年代：Zariski 拓扑与严格化",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1940 年代：André–Weil 与抽象域上的几何",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1955：Serre 的凝聚层 FAC",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1960：EGA 与概形语言",
+    "file": "ch10.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1970 年代：上同调、Weil 猜想与模空间",
+    "file": "ch11.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1980 年代：镜像对称入口与当代观察",
+    "file": "ch12.tex",
+    "missing": []
+   }
+  ],
+  "dangling": 84,
+  "dangling_detail": [
+   {
+    "ch": "从多项式方程组到零点集",
+    "sentence": " 零点集是多项式方程的几何替身 多项式环记录代数侧的约束：k[x_1, ,x_n] 的元素是带系数的单项式之和"
+   },
+   {
+    "ch": "从多项式方程组到零点集",
+    "sentence": " 仿射空间提供点的座位：k^n 上的点通过赋值接受多项式约束"
+   },
+   {
+    "ch": "从多项式方程组到零点集",
+    "sentence": " 公共零点集由理想决定：V(I) 是所有 f I 同时取零的点"
+   },
+   {
+    "ch": "从多项式方程组到零点集",
+    "sentence": " 消失理想是反向映射：I(X) 由全体在 X 上恒零的多项式组成"
+   },
+   {
+    "ch": "从多项式方程组到零点集",
+    "sentence": " 两条映射不互为逆映射：I 与 V 之间的偏差要靠根理想与零点定理补齐"
+   },
+   {
+    "ch": "理想与坐标环",
+    "sentence": " 坐标环把几何对象记录成交换环 理想是约束的代数单位：和、交、积、商对应不同的集合运算"
+   },
+   {
+    "ch": "理想与坐标环",
+    "sentence": " 商环模掉消失关系：R/I 中两元素等价当且仅当差落在 I 里"
+   },
+   {
+    "ch": "理想与坐标环",
+    "sentence": " 整环对应不可约簇：坐标环无非零零除子是不可约性的代数判据"
+   },
+   {
+    "ch": "理想与坐标环",
+    "sentence": " 几何映射对应反向环同态：X Y 拉回函数给出 k[Y] k[X]"
+   },
+   {
+    "ch": "Hilbert 零点定理与根理想",
+    "sentence": " 零点定理把理想与零点集的对应钉死 根式收集幂次落入理想的元素： I=\\r:r^m I\\"
+   },
+   {
+    "ch": "Hilbert 零点定理与根理想",
+    "sentence": " 强定理补消失理想：I(V(I))= I，几何只认根理想"
+   },
+   {
+    "ch": "Hilbert 零点定理与根理想",
+    "sentence": " 定理依赖代数闭域：非代数闭域上结论要先扩域再套用"
+   },
+   {
+    "ch": "不可约簇、维数与诺特性质",
+    "sentence": " 不可约性与维数把代数集拆成可比较的块 Zariski 拓扑以代数集为闭集：并交由理想的积与和对应"
+   },
+   {
+    "ch": "不可约簇、维数与诺特性质",
+    "sentence": " 不可约集不能拆成两真闭子集之并：代数闭域上等价于消失理想为素理想"
+   },
+   {
+    "ch": "不可约簇、维数与诺特性质",
+    "sentence": " 主分解给出不可约分支：每个孤立素理想对应一块几何分支"
+   },
+   {
+    "ch": "不可约簇、维数与诺特性质",
+    "sentence": " 维数由素理想链长度定义：点零维、曲线一维、曲面二维"
+   },
+   {
+    "ch": "不可约簇、维数与诺特性质",
+    "sentence": " 诺特环保证链有限：坐标环都是诺特环，分解与生成元有限"
+   },
+   {
+    "ch": "射影空间与齐次坐标",
+    "sentence": " 射影空间把方向补成点，方程必须齐次 射影空间是一维方向的集合： P^n 由 k^n+1 0 模标量等价得到"
+   },
+   {
+    "ch": "射影空间与齐次坐标",
+    "sentence": " 齐次坐标带整体缩放：(x_0: :x_n) 的代表元可乘任意非零标量"
+   },
+   {
+    "ch": "射影空间与齐次坐标",
+    "sentence": " 齐次多项式零点与代表元无关：F( x)= ^dF(x)，非齐次式不能定义射影方程"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 110,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 1,
+  "rate": 0.05,
+  "detail": [
+   {
+    "ch": "1637：Descartes 把曲线写成方程",
+    "kind": "verified",
+    "sentence": "1637：Descartes 把曲线写成方程 第 1 章 1637：Descartes 把曲线写成方程第 1 章 1637：Descartes 把曲线写成方程 代数几何的谱系起点通常放在 1637 年，即 Descartes 出版《几何学》"
+   },
+   {
+    "ch": "1637：Descartes 把曲线写成方程",
+    "kind": "unsourced",
+    "sentence": "Descartes 的《La Géométrie》作为《谈谈方法》（Discours de la méthode）的附录在莱顿出版，全书以法文写成而非拉丁文；"
+   },
+   {
+    "ch": "1851–1857：Riemann 与代数函数的几何化",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1851 年博士论文。"
+   },
+   {
+    "ch": "1870 年代：Kronecker 与消元传统",
+    "kind": "verified",
+    "sentence": "Kronecker 在 1870 年代前后处理代数量的算术理论，把方程组、因子分解与公共根放在同一套代数框架内。"
+   },
+   {
+    "ch": "1882：Dedekind–Weber 与理想论几何",
+    "kind": "verified",
+    "sentence": "1882：Dedekind–Weber 与理想论几何 第 4 章 1882：Dedekind–Weber 与理想论几何第 4 章 1882：Dedekind–Weber 与理想论几何 Riemann 曲面的结论长期用复分析语言表述，1882"
+   },
+   {
+    "ch": "1882：Dedekind–Weber 与理想论几何",
+    "kind": "verified",
+    "sentence": "格局判断 从现有材料看，1882 年这步翻译之所以必要，是因为 Riemann 曲面证明中混用了解析存在性论证，结论的几何内容与证明工具缠在一起。"
+   },
+   {
+    "ch": "1893：Hilbert 基定理与零点定理",
+    "kind": "verified",
+    "sentence": "二、1893 年零点定理论文。"
+   },
+   {
+    "ch": "1920 年代：Noether 环与理想分解",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、Noether 1921 年环中理想论文。"
+   },
+   {
+    "ch": "1930 年代：Zariski 拓扑与严格化",
+    "kind": "cited",
+    "sentence": "1930 年代：Zariski 拓扑与严格化 第 7 章 1930 年代：Zariski 拓扑与严格化第 7 章 1930 年代：Zariski 拓扑与严格化 20 世纪初的代数几何文献混杂直觉论证与不严格定义，1930 年代一批数学家把簇"
+   },
+   {
+    "ch": "1930 年代：Zariski 拓扑与严格化",
+    "kind": "verified",
+    "sentence": "Oscar Zariski 在 1930 年代发表关于有理轨迹、代数函数与簇定义的系列论文，系统整理不可约性、有理映射与稠密性表述；"
+   },
+   {
+    "ch": "1940 年代：André–Weil 与抽象域上的几何",
+    "kind": "verified",
+    "sentence": "1940 年代：André–Weil 与抽象域上的几何 第 8 章 1940 年代：André–Weil 与抽象域上的几何第 8 章 1940 年代：André–Weil 与抽象域上的几何 经典代数几何以复数域为默认舞台，1940 年代的公"
+   },
+   {
+    "ch": "1940 年代：André–Weil 与抽象域上的几何",
+    "kind": "verified",
+    "sentence": "后续 Serre 1955 年凝聚层论文正是在这一成熟框架上加入层工具，而非另起炉灶。"
+   },
+   {
+    "ch": "1940 年代：André–Weil 与抽象域上的几何",
+    "kind": "verified",
+    "sentence": "三、Weil 1949 年猜想。"
+   },
+   {
+    "ch": "1940 年代：André–Weil 与抽象域上的几何",
+    "kind": "verified",
+    "sentence": "指出 1940 年代框架尚未提供的两类整体工具。"
+   },
+   {
+    "ch": "1955：Serre 的凝聚层 FAC",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、Serre 1955 年 FAC 论文。"
+   },
+   {
+    "ch": "1960：EGA 与概形语言",
+    "kind": "verified",
+    "sentence": "深入：EGA 的成书过程与学术脉络 EGA 是 Grothendieck 主持、多位合作者参与的长编著作，1960 年起在 IHÉS 出版通报上分卷发表；"
+   },
+   {
+    "ch": "1960：EGA 与概形语言",
+    "kind": "verified",
+    "sentence": "1956 年 GAGA 的代数—解析对照在概形框架中保留为复数域特例。"
+   },
+   {
+    "ch": "1970 年代：上同调、Weil 猜想与模空间",
+    "kind": "verified",
+    "sentence": "需要限定：1970 年代成果多为框架与标志性定理，不构成完备理论。"
+   },
+   {
+    "ch": "1970 年代：上同调、Weil 猜想与模空间",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、Deligne 1973 年 Weil 猜想证明。"
+   },
+   {
+    "ch": "1970 年代：上同调、Weil 猜想与模空间",
+    "kind": "verified",
+    "sentence": "上同调体系与模空间框架把 1960 年代总装的概形语言用到新问题上，但其多数专门结果在后续年代才完备。"
+   }
+  ]
  }
 }

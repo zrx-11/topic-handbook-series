@@ -5,5 +5,306 @@
   "bare": 0,
   "rate": 0.0,
   "detail": []
+ },
+ "M2": {
+  "chapters": 20,
+  "missing_total": 0,
+  "rows": [
+   {
+    "chapter": "复数与复平面",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "复变函数、极限与连续",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "复可微与解析性",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "初等解析函数",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "复积分与 Cauchy 定理",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "Cauchy 积分公式与解析函数的刚性",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "幂级数、Taylor 展开与 Laurent 展开",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "留数定理与共形映射",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1799 前后：复积分问题的浮现",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1825：Cauchy 积分定理",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1831：Gauss 的复平面",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1851：Riemann 面与映射定理",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1866：Weierstrass 的幂级数体系",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1876：处处不可微的连续函数",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1890s：Mittag-Leffler 定理与极点结构",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1890s：Picard 定理与例外值",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1907：Koebe 单叶函数",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1916：Bieberbach 猜想与系数估计",
+    "file": "ch10.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1979：de Branges 证明之路（1984 定稿）",
+    "file": "ch11.tex",
+    "missing": []
+   },
+   {
+    "chapter": "解析延拓与整体函数的边界",
+    "file": "ch12.tex",
+    "missing": []
+   }
+  ],
+  "dangling": 84,
+  "dangling_detail": [
+   {
+    "ch": "复数与复平面",
+    "sentence": " 共轭与模由 z z=x^2+y^2 联系：除法与模长都靠共轭实现"
+   },
+   {
+    "ch": "复数与复平面",
+    "sentence": " 模是到原点的距离：|z-w| 即两点欧氏距离，三角不等式成立"
+   },
+   {
+    "ch": "复数与复平面",
+    "sentence": " 复平面把代数翻译成位置：点、向量、曲线与区域都在同一套坐标上讨论"
+   },
+   {
+    "ch": "复变函数、极限与连续",
+    "sentence": " 复变函数是一对实二元函数打包成的平面映射 复变函数拆成实部与虚部：f=u+iv，u,v 是定义在平面上的实函数"
+   },
+   {
+    "ch": "复变函数、极限与连续",
+    "sentence": " 复极限要求路径无关：任意方式逼近 z_0，函数值都进入同一 圆盘"
+   },
+   {
+    "ch": "复变函数、极限与连续",
+    "sentence": " 连续是极限等于函数值：连续函数保持连通像与紧集像"
+   },
+   {
+    "ch": "复变函数、极限与连续",
+    "sentence": " 一致连续的 与点无关：紧集上连续蕴含一致连续"
+   },
+   {
+    "ch": "复变函数、极限与连续",
+    "sentence": " 区域是开且连通的集合：邻域可绕、折线可达，是后续解析讨论的默认定义域"
+   },
+   {
+    "ch": "复可微与解析性",
+    "sentence": " CR 方程是可微的必要条件：u_x=v_y，u_y=-v_x"
+   },
+   {
+    "ch": "复可微与解析性",
+    "sentence": " 解析是邻域内处处可微：单点可微不等于解析，整函数在全平面解析"
+   },
+   {
+    "ch": "复可微与解析性",
+    "sentence": " 解析函数分量都是调和函数：实部虚部满足 u= v=0"
+   },
+   {
+    "ch": "初等解析函数",
+    "sentence": " 三角由指数定义：恒等式与导数保留，虚轴上取值可任意大"
+   },
+   {
+    "ch": "初等解析函数",
+    "sentence": " 复对数多值： z= |z|+i z，各值相差 2 i k"
+   },
+   {
+    "ch": "初等解析函数",
+    "sentence": " 幂函数经对数定义：整数次幂单值，分数次幂有有限多个值"
+   },
+   {
+    "ch": "初等解析函数",
+    "sentence": " 分支是人为切开的约定：支点内在，支割线可选，局部导数公式不变"
+   },
+   {
+    "ch": "复积分与 Cauchy 定理",
+    "sentence": " 闭曲线积分是否为零，由解析性与区域单连通共同决定 复积分沿曲线参数化： _C f\\,dz= _a^b f(z(t))z'(t)\\,dt"
+   },
+   {
+    "ch": "复积分与 Cauchy 定理",
+    "sentence": " ML 不等式估计积分上界：模长不超过被积函数最大值乘曲线长度"
+   },
+   {
+    "ch": "复积分与 Cauchy 定理",
+    "sentence": " Cauchy 定理要求单连通：解析函数沿单连通域内简单闭曲线积分为零"
+   },
+   {
+    "ch": "复积分与 Cauchy 定理",
+    "sentence": " 路径无关等价于闭曲线积分为零：单连通域内解析函数必有原函数"
+   },
+   {
+    "ch": "Cauchy 积分公式与解析函数的刚性",
+    "sentence": " 内部值由边界积分决定，解析函数没有局部自由 Cauchy 公式用围道积分表示内部值：f(z_0)= 12 i _C f(z)/(z-z_0)dz"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 61,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 1,
+  "rate": 0.05,
+  "detail": [
+   {
+    "ch": "1799 前后：复积分问题的浮现",
+    "kind": "verified",
+    "sentence": "复数进入积分号的早期形态 1814 年前后，Cauchy 在提交给法国科学院的定积分论文中，系统处理了实定积分沿复边界换路的问题。"
+   },
+   {
+    "ch": "1799 前后：复积分问题的浮现",
+    "kind": "unsourced",
+    "sentence": "Cauchy 向法国科学院提交《Mémoire sur les intégrales définies》，处理实定积分在复区间边界上的换路；"
+   },
+   {
+    "ch": "1825：Cauchy 积分定理",
+    "kind": "verified",
+    "sentence": "1825：Cauchy 积分定理 第 2 章 1825：Cauchy 积分定理第 2 章 1825：Cauchy 积分定理 上一章记录了路径依赖的现象，1825 年前后 Cauchy 把现象收进一条定理：解析函数在单连通区域内沿简单闭曲线的"
+   },
+   {
+    "ch": "1825：Cauchy 积分定理",
+    "kind": "cited",
+    "sentence": "《Mémoire sur les intégrales définies entre des limites imaginaires》发表于 1825 年，处理复极限之间的定积分与闭回路关系，是 Cauchy 积分定理的一手文献。"
+   },
+   {
+    "ch": "1831：Gauss 的复平面",
+    "kind": "verified",
+    "sentence": "Argand 1806 年出版小册子《Essai sur une manière de représenter les quantités imaginaires》，以平面作图解释虚数运算，后来被称为阿冈图。"
+   },
+   {
+    "ch": "1831：Gauss 的复平面",
+    "kind": "verified",
+    "sentence": "二、1806 年 Argand 小册子。"
+   },
+   {
+    "ch": "1831：Gauss 的复平面",
+    "kind": "judgment",
+    "sentence": "格局判断 本书判断：复数几何化在 1800 年前后由多条线索独立完成，说明这一步是分析内部压力推出来的，而不是某位数学家的突发奇想。"
+   },
+   {
+    "ch": "1851：Riemann 面与映射定理",
+    "kind": "verified",
+    "sentence": "这一双向关系是 1907 年 Koebe 单叶函数研究的思想背景。"
+   },
+   {
+    "ch": "1851：Riemann 面与映射定理",
+    "kind": "judgment",
+    "sentence": "格局判断 本书判断：Riemann 1851 年工作的格局意义，是把复分析从「算积分、展开级数」的局部技术，提升为研究区域、曲面与对应关系的整体理论。"
+   },
+   {
+    "ch": "1866：Weierstrass 的幂级数体系",
+    "kind": "verified",
+    "sentence": "二、1894 年起文集出版。"
+   },
+   {
+    "ch": "1876：处处不可微的连续函数",
+    "kind": "verified",
+    "sentence": "Weierstrass 1872 年在柏林科学院宣读处处不可微连续函数级数；"
+   },
+   {
+    "ch": "1890s：Mittag-Leffler 定理与极点结构",
+    "kind": "verified",
+    "sentence": "G. Mittag-Leffler 在《Acta Mathematica》1882 年创刊前后发表极点部分分式展开工作，1884 年前后定理成形；"
+   },
+   {
+    "ch": "1890s：Picard 定理与例外值",
+    "kind": "verified",
+    "sentence": "二、1897 年前后大定理。"
+   },
+   {
+    "ch": "1907：Koebe 单叶函数",
+    "kind": "verified",
+    "sentence": "1907 年前后 Koebe 系统研究这类映射，给出畸变估计与像域边界的几何约束。"
+   },
+   {
+    "ch": "1916：Bieberbach 猜想与系数估计",
+    "kind": "verified",
+    "sentence": "1916 年 Bieberbach 提出猜想：规范化单叶函数 f(z)=z+a_2z^2+ 的系数满足 |a_n| n，等号由 Koebe 函数达到。"
+   },
+   {
+    "ch": "1916：Bieberbach 猜想与系数估计",
+    "kind": "verified",
+    "sentence": "L. Bieberbach 1916 年提出规范化单叶函数系数 |a_n| n 的猜想，同年发表面积定理相关结果；"
+   },
+   {
+    "ch": "1916：Bieberbach 猜想与系数估计",
+    "kind": "verified",
+    "sentence": "这一格局判断基于早期已证的低阶结果与 Loewner 方法范围，不预设 1979 年后的证明结论。"
+   },
+   {
+    "ch": "1979：de Branges 证明之路（1984 定稿）",
+    "kind": "verified",
+    "sentence": "1923 年 Loewner 用这条路线证明 |a_3| 3，方法显示出动态参数化处理系数的潜力。"
+   },
+   {
+    "ch": "1979：de Branges 证明之路（1984 定稿）",
+    "kind": "verified",
+    "sentence": "三条线索分别来自不同时期，在 1979–1984 年合成统一论证。"
+   },
+   {
+    "ch": "1979：de Branges 证明之路（1984 定稿）",
+    "kind": "verified",
+    "sentence": "二、1984 年定稿与复核。"
+   }
+  ]
  }
 }

@@ -5,5 +5,306 @@
   "bare": 0,
   "rate": 0.0,
   "detail": []
+ },
+ "M2": {
+  "chapters": 20,
+  "missing_total": 0,
+  "rows": [
+   {
+    "chapter": "相对性原理与光速",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "Lorentz 变换与运动学效应",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "四维时空与间隔",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "四维动量与质能关系",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "等效原理与引力红移",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "弯曲时空入门：度规与测地线",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "Schwarzschild 解与经典检验",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "Einstein 方程与引力波",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1887：Michelson–Morley 以太漂移实验",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1905：Einstein 与狭义相对论的建立",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1908：Minkowski 把时空合并",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1907–1911：等效原理与引力入门",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1912–1915：走向弯曲几何的路线",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1915：Einstein 场方程的定稿",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1919：日食观测与光线偏折验证",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1959：Pound–Rebka 地面引力红移实验",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1957–1964：引力波是否携带能量的争议",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1974：Hulse–Taylor 双脉冲星与间接证据",
+    "file": "ch10.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2015：LIGO 直接探测引力波",
+    "file": "ch11.tex",
+    "missing": []
+   },
+   {
+    "chapter": "本册的边界：经典时空与相邻议题的分工",
+    "file": "ch12.tex",
+    "missing": []
+   }
+  ],
+  "dangling": 84,
+  "dangling_detail": [
+   {
+    "ch": "相对性原理与光速",
+    "sentence": " 相对性原理要求惯性系平权，光速不变要求放弃公共时间 惯性系是牛顿第一定律成立的参考系：不受外力者保持静止或匀速直线运动"
+   },
+   {
+    "ch": "相对性原理与光速",
+    "sentence": " 伽利略变换把时间写成公共量：t'=t，速度按 u'=u-v 线性合成"
+   },
+   {
+    "ch": "相对性原理与光速",
+    "sentence": " 麦克斯韦理论给出真空光速 c：c=1/ _0 _0 2.998 10^8\\ m/s"
+   },
+   {
+    "ch": "相对性原理与光速",
+    "sentence": " Michelson–Morley 测不到以太风：零结果使「光相对以太传播」的假设失去直接支持"
+   },
+   {
+    "ch": "相对性原理与光速",
+    "sentence": " 狭义相对性原理把平权推广到全部物理定律：力学与电磁学共用同一套惯性系规则"
+   },
+   {
+    "ch": "相对性原理与光速",
+    "sentence": " 光速不变原理与光源运动无关：各惯性系中真空光速恒为 c，速度不能线性相加"
+   },
+   {
+    "ch": "Lorentz 变换与运动学效应",
+    "sentence": " Lorentz 变换用 把时间与空间耦合，钟慢尺缩都是跨系测量 Lorentz 因子定义为 =1/ 1-v^2/c^2：v=0.8c 时 =5/3"
+   },
+   {
+    "ch": "Lorentz 变换与运动学效应",
+    "sentence": " Lorentz 变换耦合时空坐标：t'= (t-vx/c^2)，时间差依赖空间位置"
+   },
+   {
+    "ch": "Lorentz 变换与运动学效应",
+    "sentence": " 固有时是同地钟读数：运动系测得 t= ，运动钟显得更慢"
+   },
+   {
+    "ch": "Lorentz 变换与运动学效应",
+    "sentence": " 固有长度收缩为 L=L_0/ ：收缩只沿运动方向，垂直方向不变"
+   },
+   {
+    "ch": "Lorentz 变换与运动学效应",
+    "sentence": " 同时性是相对的：异地同时在另一系一般不同时，不存在公共「现在」"
+   },
+   {
+    "ch": "Lorentz 变换与运动学效应",
+    "sentence": " 速度合成带分母 1-uv/c^2：u=c 合成后仍是 c，两亚光速速度合成不超光速"
+   },
+   {
+    "ch": "四维时空与间隔",
+    "sentence": " 时空整体才是不变量的承载者，间隔按符号划分因果区域 事件用 (ct,x,y,z) 标记，质点历史连成世界线"
+   },
+   {
+    "ch": "四维时空与间隔",
+    "sentence": " Minkowski 时空把时间与空间合并为四维流形，Lorentz 变换是其中的坐标重投影"
+   },
+   {
+    "ch": "四维时空与间隔",
+    "sentence": " 间隔 ds^2=c^2dt^2-dx^2-dy^2-dz^2 在变换下不变"
+   },
+   {
+    "ch": "四维时空与间隔",
+    "sentence": " 类时、类空、类光分别对应 ds^2>0,<0,=0，分别允许同地、同时或光连接"
+   },
+   {
+    "ch": "四维时空与间隔",
+    "sentence": " 光锥划定因果边界：锥外事件不能与本事件交换不超光速的信号"
+   },
+   {
+    "ch": "四维时空与间隔",
+    "sentence": " 四维矢量按 Lorentz 规则整体变换，其内积是跨系不变量"
+   },
+   {
+    "ch": "四维动量与质能关系",
+    "sentence": " 零静质量粒子满足 E=pc 且只能以 c 运动；有质量质点永远达不到光速"
+   },
+   {
+    "ch": "四维动量与质能关系",
+    "sentence": " 换算路径为 =E/mc^2、v/c=pc/E，实验由动量与能量互推速度"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 69,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 1,
+  "rate": 0.05,
+  "detail": [
+   {
+    "ch": "相对性原理与光速",
+    "kind": "cited",
+    "sentence": "1887 年 Michelson 与 Morley 用干涉仪测量这一差别，预期条纹移动量与 v^2/c^2 成正比，实测却接近零（详见部二第 1 章）。"
+   },
+   {
+    "ch": "1887：Michelson–Morley 以太漂移实验",
+    "kind": "verified",
+    "sentence": "1887 年 Michelson 与 Morley 用一台干涉仪测量顺风与逆风方向的光速差，预期看到可计算的条纹移动，实测却接近零。"
+   },
+   {
+    "ch": "1887：Michelson–Morley 以太漂移实验",
+    "kind": "verified",
+    "sentence": "说实验「直接导致」相对论诞生，是把后来的理论回望投射回了 1887 年。"
+   },
+   {
+    "ch": "1887：Michelson–Morley 以太漂移实验",
+    "kind": "verified",
+    "sentence": "说明为什么 1905 年的两条公设使「测不到以太风」成为自然推论，而不是反常。"
+   },
+   {
+    "ch": "1905：Einstein 与狭义相对论的建立",
+    "kind": "verified",
+    "sentence": "同年他还完成博士论文与光电效应、布朗运动等论文，1905 年史称「奇迹年」。"
+   },
+   {
+    "ch": "1908：Minkowski 把时空合并",
+    "kind": "verified",
+    "sentence": "1908 年 Minkowski 在一次学术演讲中把时间与三维空间合并为四维流形，用不变间隔刻画事件，狭义相对论由此获得几何语言。"
+   },
+   {
+    "ch": "1908：Minkowski 把时空合并",
+    "kind": "verified",
+    "sentence": "若停留在 1905 年的变换式语言，这种推广不容易被看出。"
+   },
+   {
+    "ch": "1907–1911：等效原理与引力入门",
+    "kind": "verified",
+    "sentence": "1911 年时它只是从原理推出的猜想，天体光谱上的红移混杂了多普勒与膨胀效应，难以单独辨认。"
+   },
+   {
+    "ch": "1907–1911：等效原理与引力入门",
+    "kind": "verified",
+    "sentence": "补这两项需要微分几何与张量工具，是 1912–1915 年的攻关内容（部二第 5、6 章）。"
+   },
+   {
+    "ch": "1907–1911：等效原理与引力入门",
+    "kind": "verified",
+    "sentence": "1911 年偏折减半值并非疏忽，而是框架尚缺空间曲率的必然结果。"
+   },
+   {
+    "ch": "1912–1915：走向弯曲几何的路线",
+    "kind": "unsourced",
+    "sentence": "本册同《微分几何》册在曲率张量一侧分工，不在此重复全套形式体系。"
+   },
+   {
+    "ch": "1915：Einstein 场方程的定稿",
+    "kind": "verified",
+    "sentence": "11 月的方程竞争 1915 年夏秋，Einstein 发现 Entwurf 方程不能给出水星进动的正确残差，也不满足他期望的协变性。"
+   },
+   {
+    "ch": "1919：日食观测与光线偏折验证",
+    "kind": "verified",
+    "sentence": "1919：日食观测与光线偏折验证 第 7 章 1919：日食偏折验证第 7 章 1919：日食偏折验证 场方程 1915 年定稿后，光线掠日偏折是最易被天文观测分辨的预言：牛顿类比给出约 0.875''，广义相对论给出 1.75''。"
+   },
+   {
+    "ch": "1919：日食观测与光线偏折验证",
+    "kind": "cited",
+    "sentence": "后世有人重测原始底片，结论多认为数据方向仍支持相对论，但 1919 年报告的误差带比当时公开语气更宽。"
+   },
+   {
+    "ch": "1919：日食观测与光线偏折验证",
+    "kind": "cited",
+    "sentence": "三个常见误解 一、「1919 年底片毫无误差，干净利落地测出 1.75 角秒」。"
+   },
+   {
+    "ch": "1959：Pound–Rebka 地面引力红移实验",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1958 年穆斯堡尔效应。"
+   },
+   {
+    "ch": "1957–1964：引力波是否携带能量的争议",
+    "kind": "verified",
+    "sentence": "1960 年代初，Bondi 等人通过孤立系统向外辐射的几何模型说明：源损失的能量与远处波携带的能量相互对应，辐射反应使源轨道或形态改变。"
+   },
+   {
+    "ch": "1957–1964：引力波是否携带能量的争议",
+    "kind": "verified",
+    "sentence": "Hermann Bondi 1960 年在《Proceedings of the Royal Society》发表关于孤立系统引力辐射的工作，给出向外辐射与源能量损失对应的模型；"
+   },
+   {
+    "ch": "1974：Hulse–Taylor 双脉冲星与间接证据",
+    "kind": "verified",
+    "sentence": "直接波形探测要等到 2015 年 LIGO（部二后文相应章节）。"
+   },
+   {
+    "ch": "2015：LIGO 直接探测引力波",
+    "kind": "cited",
+    "sentence": "直接探测的意义 直接探测补上了引力波检验链的最后一环：1957–1964 年理论澄清携能，1974 年双脉冲星给出轨道衰减间接证据，2015 年记录到真实波形。"
+   }
+  ]
  }
 }
