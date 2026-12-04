@@ -4,20 +4,13 @@
   "subtitle": "一部关于结构、阶层与社会网络的手册",
   "category": "社会与人文",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "把「社会」当成可研究的对象：结构与行动、阶层与流动、组织与网络、以及定量与质性方法的分工。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "社会学",
-  "sub": "结构、阶层与社会网络",
-  "order": 132,
-  "boundary": {
-    "with": [
-      "统计",
-      "经济学"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 103,
+    "bookmarks": 209,
+    "cjk_chars": 62728
+  },
+  "src_hash": "84215a5aa5f5056d3ed33ade7b82ed905502f041b57336cced0eb6f711c8c628"
 }

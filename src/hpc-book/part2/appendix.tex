@@ -17,7 +17,17 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\textbf{一、理论峰值估算。}输入：核数 $N_{\mathrm{core}}$、频率 $f$、单周期 FLOP 数 $w$；边界：额定频率、流水线满载、数据在片上；代价：不含访存等待与降频。估 $\mathrm{FLOPS}_{\mathrm{peak}}=N_{\mathrm{core}} f w$，再以实测算利用率 $\eta$。
+
+\textbf{二、roofline 受限判别。}输入：峰值 $P$、带宽 $B$、负载强度 $I$；边界：单层近似，未计延迟与拓扑争用；代价：只给方向不预测秒数。算拐点 $I^{*}=P/B$，$I<I^{*}$ 判访存受限，$I>I^{*}$ 判计算受限。
+
+\textbf{三、扩展效率估算。}输入：可并行比例 $p$、执行流数 $n$；边界：串行比例视为恒定，未计通信与竞争增长；代价：实测曲线比公式更陡。Amdahl 算固定规模加速比，Gustafson 算固定时间标度加速，效率 $E=S/n$。
+
+\textbf{四、通信步数与延迟估算。}输入：进程数 $n$、端到端延迟 $L$、消息间隙 $g$；边界：树形最短路径，忽略拥塞排队；代价：真实网络 $L$ 不是常数。步数 $k=\lceil\log_2 n\rceil$，延迟项约 $kL$，批量消息另计 $g$ 约束。
+
+\textbf{五、求和误差界估算。}输入：元素个数 $n$、机器精度 $\varepsilon$、绝对值和；边界：最坏上界，实际偏差随量级分布；代价：存在大量抵消时有效位数损失更重。朴素界随 $n$ 线性，成对界随 $\log_2 n$ 增长。
+
+\textbf{六、检查点开销估算。}输入：状态体量、检查点频率、带宽与存储 I/O；边界：独立组件失效假设，忽略相关失效；代价：保存占计算段时间，重启另有排队。先估单次写入量与频率，再折入整机扩展效率。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +47,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+双精度浮点 & 64 位，每元素 8 字节 & IEEE 754 双精度口径\\
+单精度浮点 & 32 位，每元素 4 字节 & IEEE 754 单精度口径\\
+FP16 & 16 位，指数 5、尾数 10 & 半精度格式定义\\
+BF16 & 16 位，指数 8、尾数 7 & 兼容单精度动态范围\\
+FP8 & 8 位，如 E4M3、E5M2 & 窄位宽格式，精度范围受限\\
+L1 缓存容量 & 数十 KB 量级 & 典型器件公开手册区间\\
+L2 缓存容量 & 数百 KB 量级 & 典型器件公开手册区间\\
+FMA 计数 & 每条乘加按 2 FLOP & 标准基准统计口径\\
+双精度机器精度 & $\varepsilon\approx2.22\times10^{-16}$ & IEEE 754 双精度\\
+集合通信结构 & 树形 / 环形骨架 & 步数随进程数对数增长\\
 \end{longtable}
 
 % @appendix G
@@ -59,8 +77,17 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1976 & Cray-1 向量机 & 把并行做进指令宽度，流水线吞吐连续数组\\
+1983 & Cosmic Cube & 验证超立方体分布式多处理器协作\\
+1985 & iPSC 与 Connection Machine & 商用并行机与细粒度并行两条路线\\
+1989 & PVM 消息环境 & 异构主机组成虚拟并行机的先行实践\\
+1993 & Top500 与 LINPACK & 统一基准口径，公开排名超算性能\\
+1994 & MPI-1 标准 & 消息传递接口与语义跨机型统一\\
+1997 & OpenMP 规范 & 共享内存线程并行以指示语组织\\
+2001 & 片内多核处理器 & 频率受功耗墙约束，转向核数扩吞吐\\
+2007 & CUDA 平台 & GPU 开放用于通用数值计算\\
+2012 & Titan GPU 集群 & 加速器进入国家级超算部署\\
+2022 & Frontier Exascale 级系统 & 整机峰值进入 $10^{18}$ FLOP/s 量级\\
 \end{longtable}
 
 % @appendix H
@@ -69,27 +96,27 @@
 
 % 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：峰值 $64\times2.5\times16=2560$ GFLOP/s，即 2.56 TFLOP/s；利用率为实测除以峰值。
+  \item 第 2 章选题：AMAT 为 $h c_1+(1-h)c_2$；带宽延迟积为 $B\cdot L$，再除以元素字节数得并发元素数。
+  \item 第 3 章选题：拐点 $I^{*}=P/B$；强度低于拐点属访存受限，高于拐点属计算受限。
+  \item 第 4 章选题：任务并行分派独立工作单元，数据并行把同一操作施加到不同分片；线程共享地址空间，进程地址空间独立。
+  \item 第 5 章选题：Amdahl $S(n)=1/[(1-p)+p/n]$，渐近上限 $1/(1-p)$；效率 $E=S/n$。
+  \item 第 6 章选题：树形步数 $\log_2 n$，延迟项约 $kL$；LogP 参数为 $L,o,g,P$。
+  \item 第 7 章选题：成对求和误差界随 $\log_2 n$ 增长；浮点加法不满足结合律，归约次序影响末位。
+  \item 第 8 章选题：GEMM 强度约 $N/12$ FLOP/Byte；块尺寸受 $3B^{2}\cdot8\le C_{\mathrm{cache}}$ 约束。
+  \item 第 9 章选题：调优循环为测量、假设、改动、复测；一次只改一处以便归因，基线需固定口径。
+  \item 第 10 章选题：向量流水线一条指令处理一串元素；向量化前提是无依赖、连续访问、规则下标。
+  \item 第 11 章选题：超立方体直径 $\log_2 n$，网格直径约行列边长之和；通信频繁分片应映射到物理相邻节点。
+  \item 第 12 章选题：基准利用率为 $R_{\max}/P$；规则稠密负载高利用率不能外推到不规则应用。
+  \item 第 13 章选题：MPI 分点对点与集合通信；标准统一语义，不消除延迟带宽等网络约束。
+  \item 第 14 章选题：集群软件栈分操作系统、通信数学库、应用三层；商品化组装受网络与系统噪声约束。
+  \item 第 15 章选题：多核转向源于频率墙与单核 ILP 上限；OpenMP 用指示语组织线程分片与同步。
+  \item 第 16 章选题：GPU 以高吞吐取向靠大量线程掩盖访存延迟；核函数按 SPMD 启动，块内共享、块间经全局内存交换。
+  \item 第 17 章选题：异构节点 CPU 管控制与不规则逻辑，加速器承担批量并行；跨节点集合通信步数随节点数对数增长。
+  \item 第 18 章选题：整机 MTTF 约为组件 MTTF 除以组件数；检查点频率权衡回退损失与写入开销。
+  \item 第 19 章选题：Exascale 指 $10^{18}$ FLOP/s 量级；能效与峰值并列，规划目标不等于已部署读数。
+  \item 第 20 章选题：BF16 保动态范围、牺牲尾数；混合精度分层使用格式，条件数大的问题不宜盲目降精度。
+  \item 第 21 章选题：HPC 与 AI 在异构硬件与软件栈上交汇，但数值精度要求与受限类型不同；未定型分工只记现状。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +125,25 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Amdahl, G. M., “Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities”, AFIPS Conference Proceedings, 1967.
+  \item Dongarra, J. J., Moler, C. B., Bunch, J. R., Stewart, G. W., LINPACK Users' Guide, SIAM, 1979.
+  \item MPI Forum, MPI: A Message-Passing Interface Standard, 1994 年首版，后续版本见官方文档。
+  \item Cray Research Inc., Cray-1 Computer System Hardware Reference Manual, 1976.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Top500 项目历年榜单与系统统计，TOP500 官方网站，用于对照公开部署的 $R_{\max}$ 与配置。
+  \item Hennessy, J. L., Patterson, D. A., 体系结构相关章节中关于流水线、多核与存储器层次的综述性论述。
+  \item 关于 GPU 通用计算编程模型与存储器层次的公开综述材料，用于对照 CUDA 类平台结构。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Grama, A., Karypis, G., Kumar, V., Gupta, A., Introduction to Parallel Computing, Addison-Wesley.
+  \item Kumar, V., Grama, A., Gupta, A., Karypis, G., Introduction to Parallel Computing 并行算法与设计部分。
+  \item Trefethen, L. N., Bau, D., Numerical Linear Algebra, SIAM，数值稳定性与条件数基础。
+  \item Patterson, D. A., Hennessy, J. L., Computer Organization and Design，处理器与存储层次基础教材。
 \end{itemize}
 
 % @appendix J
@@ -129,30 +164,46 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+FLOP & 浮点操作，一次加法或乘法（部一第 1 章）\\
+FLOPS & 每秒浮点操作数，峰值口径见第 1 章\\
+ILP & 指令级并行，单芯片流水线重叠（部一第 1 章）\\
+FMA & 融合乘加，$a\times b+c$，按 2 FLOP 计（部一第 1 章）\\
+AMAT & 平均访存时间，两层期望耗时（部一第 2 章）\\
+BDP & 带宽延迟积，$B\cdot L$（部一第 2 章）\\
+SPMD & 单程序多数据，同一代码不同分片（部一第 4 章）\\
+MPI & 消息传递接口标准（部二第 4 章）\\
+PVM & 并行虚拟机，早期消息环境（部二第 4 章）\\
+HPL & HPC Linpack，大规模 LINPACK 实现（部二第 3 章）\\
+GPU & 图形处理器，高并行吞吐器件（部二第 7 章）\\
+CUDA & NVIDIA GPU 通用计算平台（部二第 7 章）\\
+MTTF & 平均无故障时间（部二第 9 章）\\
+FP16 / BF16 / FP8 & 16 位与 8 位低精度浮点格式（部二第 11 章）\\
+GEMM & 通用稠密矩阵乘法算子（部一第 8 章）\\
+OpenMP & 共享内存并行编程接口（部二第 6 章）\\
+$L,o,g,P$ & LogP 模型延迟、开销、间隙、进程数（部一第 6 章）\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：Cray-1 向量流水与带宽匹配}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1972 年 Cray Research 创立，1976 年首台 Cray-1 交付洛斯阿拉莫斯国家实验室；机型围绕向量流水线与紧凑封装设计，服务规则科学计算负载。
+  \item 根因：设计前提是数组操作规则、可向量化，收益来自硬件宽度与连续数据供给的匹配；一旦负载存在递归依赖或不规则下标，流水难以填满。
+  \item 可迁移教训：专用结构的性能优势来自与负载模式匹配，评估新硬件先看目标负载的局部性与依赖结构，而不只看器件峰值。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：超立方体互连的进程映射}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1983 年 Caltech Cosmic Cube 验证超立方体多处理器，1985 年商用并行机沿用此类拓扑；设计重点从单芯片速度转向处理器间连线与消息跳数。
+  \item 根因：多处理器规模扩大后，网络直径与链路带宽成为整机性能约束；通信频繁的进程若映射到物理远离位置，实际路径拉长，集合通信步数叠加延迟。
+  \item 可迁移教训：并行算法必须对照互连拓扑划分与映射，减少跨节点交换；拓扑选型同时受布线、信号与成本约束，理论直径不是唯一依据。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：GPU 集群的异构分工与传输瓶颈}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：2007 年 CUDA 开放 GPU 通用计算，2012 年前后加速器进入国家级超算；节点内 CPU 加 GPU，节点间经高速互连组成集群，软件栈分层成熟。
+  \item 根因：移植失败常源于把加速器当更快的 CPU：规则批量片段之外的串行、传输与跨节点通信仍主导总时间；低强度负载被主机到设备搬运开销抵消。
+  \item 可迁移教训：异构性能定位要分器件与层级测量，数据布局与片上复用先于核函数优化；跨器件数据边界与同步点是独立于器件峰值的设计对象。
 \end{itemize}

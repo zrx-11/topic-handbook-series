@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,15 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、距离与近邻估算。}适用条件：实例可表示为可比向量，属性尺度已对齐；输入为实例对或查询向量；边界是名义列需分型编码，高维下距离集中，结论需在留出近邻上复核。
+
+\noindent\textbf{二、划分聚类（k-means 类）。}适用条件：簇近似球形、大小接近，数值属性为主；输入为实例矩阵与预设簇数；边界是对初始簇心与异常点敏感，非球形簇应换密度方法，簇数由肘部法或轮廓系数辅助判断。
+
+\noindent\textbf{三、密度聚类（DBSCAN 类）。}适用条件：簇形状不规则、存在显式噪声点；输入为距离矩阵或可算邻域；边界是密度不均的数据单一参数难适应，$\varepsilon$ 与 MinPts 需按点集量级标定。
+
+\noindent\textbf{四、频繁模式与规则。}适用条件：离散条目集合的共现统计；输入为事务库与支持度阈值；边界是组合爆炸需先验剪枝，置信度须配提升度，小样本共现比值不稳。
+
+\noindent\textbf{五、异常检测与评估。}适用条件：正常主体可界定、异常样本稀缺；输入为属性矩阵与参照基线；边界是准确率被多数类撑高，须看召回与误报率，阈值按漏判与误报代价权衡。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +45,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+距离范数 & $p=1$ 曼哈顿，$p=2$ 欧氏 & $p$ 越大最大维差距越突出。\\
+标准化口径 & 减均值除标准差 & 列间尺度均衡后再算距离。\\
+k-means 簇数 & $k$ 由肘部法、轮廓系数选定 & 目标下降拐点与分组分明程度对照。\\
+DBSCAN 邻域 & $\varepsilon$、MinPts & $k$-距离图辅助估半径，阈值含点自身。\\
+主成分维数 & 前 $r$ 个方向 & 按累计方差解释比选定。\\
+规则阈值 & 支持度、置信度、提升度 & 普遍性、条件覆盖、超出基线三分工。\\
+异常 z 阈值 & 双侧 $|z|\ge 3$ & 以近似正态与稳健估计为前提。\\
+交叉验证折数 & $k=5$ 或 $10$ & 大 $k$ 偏差小方差大，小 $k$ 反之。\\
+$L_2$ 强度 & $\lambda\ge 0$ & 越大系数收缩越强，验证集选定。\\
+滑动窗口 & 窗口长度 $W$、衰减因子 $\alpha$ & 近期加权，$\alpha$ 越小遗忘越快。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +75,43 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1901–1933 & 主成分脉络 & 从几何形式到方差最大化表述，投影降维有了数学基础。\\
+1957–1967 & 划分聚类与近邻 & k-means 迭代划分与最近邻规则进入方法体系。\\
+1970–1985 & 近似计数与索引 & 哈希基数估计与空间索引为大规模检索铺垫。\\
+1992 & 数据仓库成型 & 面向主题的多维模型为挖掘提供分析出口。\\
+1993–1995 & 关联规则与 Apriori & 共现写成规则，先验原理压缩候选枚举。\\
+1996 & 可扩展聚类 & BIRCH 摘要树与 DBSCAN 密度判据应对规模压力。\\
+1997–2002 & 集成与图挖掘 & Boosting、随机森林成型；频繁子图与社区发现展开。\\
+2000–2010 & 流数据与异常综述 & 有限内存在线框架，异常类型与方法系统分类。\\
+2008–2016 & 嵌入与深度聚类 & 词嵌入、t-SNE 普及，表示学习与聚类联合优化。\\
+2020 年代 & 模型辅助特征与表学习 & 预训练模型介入特征与表示，复核口径沿用划分规范。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：观测单位是被单独比较的实体；字段类型先于算法选择，缺失值不是零。
+  \item 第 2 章选题：欧氏距离 $d_2=\sqrt{\sum(x_j-y_j)^2}$；余弦只看方向，标准化是距离可比的前提。
+  \item 第 3 章选题：k-means 交替分配与更新，目标 $J$ 单调下降但不保证全局最优；簇心是均值向量。
+  \item 第 4 章选题：核心点邻域点数达 MinPts，沿密度相连扩张成簇，噪声点不并入最近簇。
+  \item 第 5 章选题：方差解释比为前 $r$ 个特征值占总和比例；PCA 保方差不保判别信息。
+  \item 第 6 章选题：支持度是事务占比，置信度是条件概率，提升度对照独立基线；先验原理只适用支持度。
+  \item 第 7 章选题：$z=(x-\mu)/\sigma$；异常评估看召回与误报，整体准确率在不平衡下无分辨力。
+  \item 第 8 章选题：期望误差分解为偏差平方、方差与不可约噪声；$L_2$ 以 $\lambda$ 收缩系数换方差下降。
+  \item 第 9 章选题（部二第 1 章）：Apriori 逐层生成候选、先剪枝再计数；规则三度量分工评估强度。
+  \item 第 10 章选题（部二第 2 章）：大规模聚类受距离矩阵 $n^2$ 膨胀制约，摘要树与密度法走可扫描路线。
+  \item 第 11 章选题（部二第 3 章）：高维距离趋于集中，应对路线是子空间、选列或投影，样本配比是根因。
+  \item 第 12 章选题（部二第 4 章）：频繁子图要对齐节点边与标号，社区沿边密度成团，图嵌入把拓扑转坐标。
+  \item 第 13 章选题（部二第 5 章）：流数据有限内存，滑动窗口与衰减计数维护近期模式，评估按时间割裂。
+  \item 第 14 章选题（部二第 6 章）：Bagging 压方差，Boosting 压偏差；不平衡场景必须分少数类报告指标。
+  \item 第 15 章选题（部二第 7 章）：嵌入保邻近关系而非方差，近邻检索在嵌入空间按余弦或欧氏完成。
+  \item 第 16 章选题（部二第 8 章）：深度聚类联合优化表示与分组，结果对种子敏感，需重复运行看一致性。
+  \item 第 17 章选题（部二第 9 章）：孤立森林按切分路径隔离异常；解释要回到原始字段与具体偏离。
+  \item 第 18 章选题（部二第 10 章）：模型派生特征仍受类型尺度约束，生成样本不接触测试折。
+  \item 第 19 章选题（部二第 11 章）：样本偏差不随量消失，漂移分概念漂移与数据漂移，治理是闭环。
+  \item 第 20 章选题（部二第 12 章）：规则、向量、表示三代载体分层共存，度量与评估纪律一脉相承。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +120,27 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Agrawal R., Imielinski T., Swami A., Mining Association Rules between Sets of Items in Large Databases, ACM SIGMOD, 1993.
+  \item Agrawal R., Srikant R., Fast Algorithms for Mining Association Rules, Proc. VLDB, 1994.
+  \item Ester M., Kriegel H.-P., Sander J., Xu X., A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise, KDD, 1996.
+  \item MacQueen J., Some Methods for Classification and Analysis of Multivariate Observations, Proc. Berkeley Symp. Math. Stat. Prob., 1967.
+  \item Breiman L., Random Forests, Machine Learning, 45(1), 2001.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Chandola V., Banerjee A., Kumar V., Anomaly Detection: A Survey, ACM Computing Surveys, 2009.
+  \item Gama J., A Survey on Data Stream Mining, ACM Computing Surveys, 2010.
+  \item Bengio Y., Courville A., Vincent P., Representation Learning: A Review and New Perspectives, IEEE TPAMI, 2015.
+  \item Mehrabi N. et al., A Survey on Bias and Fairness in Machine Learning, 2018（版本与卷次按原文复核）.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Han J., Kamber M., Pei J., Data Mining: Concepts and Techniques（《数据挖掘：概念与技术》）.
+  \item Tan P.-N., Steinbach M., Kumar V., Introduction to Data Mining（《数据挖掘导论》）.
+  \item Hastie T., Tibshirani R., Friedman J., The Elements of Statistical Learning.
+  \item Duda R., Hart P., Stork D., Pattern Classification, 2nd ed., Wiley, 2001.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +161,44 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$\mathbf{X}$ & 数据矩阵，$n\times d$，首现部一第 1 章。\\
+$\mathbf{x}_i$ & 第 $i$ 条实例向量，首现部一第 1 章。\\
+$d(\mathbf{x},\mathbf{y})$ & 实例对距离，首现部一第 2 章。\\
+$\boldsymbol{\mu}_k$ & 第 $k$ 簇簇心，首现部一第 3 章。\\
+$J$ & k-means 簇内平方距离和目标，首现部一第 3 章。\\
+$\mathbf{\Sigma}$ & 协方差矩阵，首现部一第 5 章。\\
+$\lambda_j$ & 协方差矩阵第 $j$ 个特征值，首现部一第 5 章。\\
+$\operatorname{supp}$ & 支持度，首现部一第 6 章。\\
+$\operatorname{conf}$ & 规则置信度，首现部一第 6 章。\\
+$\operatorname{lift}$ & 规则提升度，首现部一第 6 章。\\
+$z$ & 标准化偏离分数，首现部一第 7 章。\\
+$F_1$ & 精确率与召回率的调和平均，首现部一第 8 章。\\
+APriori & 先验原理逐层枚举算法，首现部一第 6 章。\\
+OLAP & 联机分析处理，首现部二第 2 章。\\
+LOF & 局部离群因子，首现部一第 7 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：超市购物篮关联规则梳理}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：结账记录先按条目清洗去重，构造事务库；统计单条目与条目对支持度，再生成高一层候选；规则算出置信度与提升度后交业务复核。
+  \item 根因：早期报告只按置信度排序，把本来就常见的后件误判为强关联；未对照支持度基线，规则清单区分度不足。
+  \item 可迁移教训：共现规则必须三个度量并列报告，阈值与口径随事务库规模记录；高支持度常识共现不能直接当成可行动发现。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：会员客户分群与画像}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：客户表先做字段类型核对与标准化，先跑划分聚类得到粗分组，再用密度判据检查边界与噪声；轮廓系数辅助定簇数，结论回到属性解释。
+  \item 根因：初期未标准化，消费金额列主导距离，聚出的簇实际只是高低消费分组；换密度方法后才识别出形状不规则的成团客户。
+  \item 可迁移教训：度量口径先于算法选择，簇含义必须回到原始属性陈述；分组整齐不等于业务可解释，留出复核不可省略。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：交易流水异常监控}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：以正常流水建立统计与距离基线，z 分数与近邻距离配合筛出可疑名单；名单交人工确认，结果回流更新基线，定期监控分布漂移。
+  \item 根因：一度追求高召回，名单量过大导致核查积压；异常标签稀缺时整体准确率被多数类撑高，掩盖了漏判与误报的真实水平。
+  \item 可迁移教训：异常阈值按两类错误代价权衡，评估必须分少数类看召回与误报；上线后基线需随漂移维护，反馈闭环决定长期可靠性。
 \end{itemize}

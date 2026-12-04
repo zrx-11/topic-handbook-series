@@ -26,9 +26,111 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+反馈矩阵 & feedback matrix & 由用户对物品的反馈记录汇总成的稀疏表。\\
+评分矩阵 & rating matrix & 显式评分填入用户–物品格子形成的矩阵 $R$。\\
+显式反馈 & explicit feedback & 用户主动给出的评价，如五星评分与点赞。\\
+隐式反馈 & implicit feedback & 行为留下的痕迹，如点击、浏览、购买、收藏。\\
+二部图 & bipartite graph & 用户与物品两类节点、行为为边的图结构。\\
+度数 & degree & 节点连接的边数，用户度为其反馈物品数。\\
+稀疏率 & sparsity ratio & 空格子占全部用户–物品格子的比例。\\
+召回 & recall & 从全量目录中初筛一小批候选物品的环节。\\
+重排 & reranking & 在粗排之后结合多样性与规则调整清单次序的环节。\\
+协同过滤 & collaborative filtering & 只依赖行为共现、不使用物品内容属性的推荐路线。\\
+用户邻域 & user neighborhood & 与目标用户口味相近的其他用户集合。\\
+物品邻域 & item neighborhood & 与目标物品行为相近的其他物品集合。\\
+余弦相似度 & cosine similarity & 两向量点积除以模长乘积的方向相似度。\\
+Pearson 相关系数 & Pearson correlation & 扣除各自均值后衡量起伏一致程度的相关系数。\\
+共同评分 & co-rated items & 两个用户或两件物品共同产生反馈的对象集合。\\
+邻域预测 & neighborhood prediction & 由邻居样本加权汇总得到的反馈预测。\\
+加权平均 & weighted average & 按相似度或权重汇总各邻居贡献的预测方式。\\
+矩阵分解 & matrix factorization & 把评分矩阵近似为用户与物品低维内积乘积的方法。\\
+隐向量 & latent vector & 模型从行为中学出、承担因子位置的低维表示。\\
+低秩近似 & low-rank approximation & 用少量因子维数近似大矩阵的结构视角。\\
+偏置项 & bias term & 剥离全局均值、用户习惯与物品口碑的附加参数。\\
+正则化 & regularization & 约束参数幅度、防止小样本过拟合的惩罚项。\\
+正则系数 & regularization coefficient & 控制正则项强度的超参数 $\lambda$。\\
+梯度下降 & gradient descent & 沿误差梯度反传方向逐步更新参数的优化方法。\\
+学习率 & learning rate & 单步参数更新幅度的系数 $\eta$。\\
+物品特征 & item features & 描述物品本身的类别型与数值型属性。\\
+内容画像 & item profile & 一件物品全部特征构成的属性表示。\\
+用户画像 & user profile & 由用户历史接触物品特征汇总成的偏好向量。\\
+类别型特征 & categorical feature & 取值在有限枚举内的属性，如类别与品牌。\\
+数值型特征 & numerical feature & 可取连续尺度的属性，如价位与评分。\\
+TF-IDF & term frequency–inverse document frequency & 词频乘以逆文档频率的文本词项权重。\\
+词项 & term & 文本切分后参与表示的基本词汇单位。\\
+文本表示 & text representation & 把变长文本压进固定维度特征空间的方式。\\
+内容过滤 & content-based filtering & 依据物品属性与用户画像做匹配的推荐路线。\\
+会话 & session & 一段连续时间内围绕同一目标的行为记录序列。\\
+长期历史 & long-term history & 跨越多段会话、刻画稳定偏好的行为汇总。\\
+时间衰减 & time decay & 按行为距当前的时间间隔压低旧记录权重的做法。\\
+马尔可夫链 & Markov chain & 下一步分布只依赖当前状态的序列模型。\\
+转移概率 & transition probability & 从当前物品转移到下一物品的条件概率。\\
+n-gram 特征 & n-gram feature & 用最近若干物品的组合作为转移条件的特征。\\
+上下文特征 & context features & 描述行为发生环境的时段、地点、设备等信号。\\
+排序学习 & learning to rank & 以物品先后关系为优化对象的建模口径。\\
+逐点口径 & pointwise ranking & 对单个用户–物品对单独打分的排序口径。\\
+成对口径 & pairwise ranking & 比较两件物品先后关系的排序口径。\\
+清单口径 & listwise ranking & 以整份清单排列为优化对象的排序口径。\\
+BPR & Bayesian personalized ranking & 基于三元组成对偏好的排序损失框架。\\
+三元组 & triplet & 由用户、正样本、对照样本构成的 $(u,i,j)$ 样本。\\
+负采样 & negative sampling & 从未交互物品中按规则抽取对照样本的环节。\\
+位置偏差 & position bias & 前排物品因位置显眼而获得额外点击的偏差。\\
+逆倾向加权 & inverse propensity weighting & 按曝光倾向概率放大低曝光样本分量的校正。\\
+倾向概率 & propensity score & 某物品在某用户处获得曝光的估计概率。\\
+探索与利用 & exploration–exploitation & 试探新候选与沿用当前最优之间的权衡。\\
+多臂老虎机 & multi-armed bandit & 在回报累计与信息获取之间分配尝试次数的框架。\\
+UCB & upper confidence bound & 用平均回报加不确定奖励计算候选优先级的策略。\\
+冷启动 & cold start & 新用户、新物品或新目录缺少行为记录的问题。\\
+数据稀疏 & data sparsity & 反馈记录只覆盖极小部分用户–物品格子的状态。\\
+收缩估计 & shrinkage estimate & 小样本估计向全局均值拉回的统计方法。\\
+样本均值 & sample mean & 已有反馈记录的算术平均。\\
+全局均值 & global mean & 全体已观测反馈的平均水平 $\mu$。\\
+先验 & prior & 样本不足时借力的基准信息或等效样本强度。\\
+覆盖率 & coverage & 被推荐清单实际出现过的物品占目录比例。\\
+流行度偏置 & popularity bias & 清单持续偏向热门物品的结构性倾向。\\
+多样性 & diversity & 清单内部物品类别与选项的分散程度。\\
+基尼系数 & Gini coefficient & 按物品被推荐次数排序衡量分布集中程度的指标。\\
+RMSE & root mean squared error & 平方误差均值再开方的回归精度指标。\\
+MAE & mean absolute error & 预测与实际偏差绝对值平均的回归指标。\\
+Recall@K & recall at K & 前 $K$ 个候选中命中相关物品占全部相关物品的比例。\\
+precision@K & precision at K & 前 $K$ 个候选中相关物品占清单长度的比例。\\
+DCG & discounted cumulative gain & 按位置折损累计相关度的排序增益。\\
+NDCG & normalized discounted cumulative gain & DCG 除以理想排序 IDCG 的归一化指标。\\
+相关度 & relevance & 物品与用户偏好匹配程度的分级标注。\\
+留出集 & held-out set & 评估时保留、不参与训练的反馈样本集合。\\
+时序切分 & temporal split & 按时间先后划分训练段与评估段的方式。\\
+反馈回路 & feedback loop & 清单改变曝光、曝光回流再训练的闭环过程。\\
+离线评估 & offline evaluation & 在历史留出集上复算指标的评估方式。\\
+在线实验 & online experiment & 接入真实流量、按分组对照观察行为的实验。\\
+长期跟踪 & long-term tracking & 跨周期观察留存、复访与生态分布的评估。\\
+因子分解机 & factorization machine & 用隐向量内积刻画二阶特征交叉的模型。\\
+二阶交叉 & second-order interaction & 两类特征取值同时出现时的搭配贡献。\\
+嵌入 & embedding & 类别或对象映射到低维连续向量的表示。\\
+神经协同过滤 & neural collaborative filtering & 用神经网络结构替代内积的协同过滤模型。\\
+记忆路径 & memorization path & 复现历史共现搭配的模型分支。\\
+泛化路径 & generalization path & 延伸到未共现特征搭配的模型分支。\\
+注意力 & attention mechanism & 按候选与历史的匹配动态分配权重的结构。\\
+图传播 & graph propagation & 沿二部图邻居方向迭代聚合节点嵌入的过程。\\
+图嵌入 & graph embedding & 在图结构上学习出的节点向量表示。\\
+过度平滑 & over-smoothing & 多层传播后相邻节点嵌入趋于一致的现象。\\
+迁移学习 & transfer learning & 把一个域学到的表示或参数用于另一域的方法。\\
+跨域推荐 & cross-domain recommendation & 借助相关目录数据补足目标目录稀疏节点的推荐。\\
+混合系统 & hybrid system & 内容、协同、规则多路并联的推荐链路结构。\\
+反事实评估 & counterfactual evaluation & 估计未曝光物品若被展示会获得何种反馈的评估。\\
+过滤气泡 & filter bubble & 个性化持续收窄用户接触内容范围的担忧表述。\\
+公平性 & fairness & 不同群体获得曝光与机会是否均衡的议题口径。\\
+分组对照 & group comparison & 按用户或物品属性分组比较指标的观察方式。\\
+可解释推荐 & explainable recommendation & 推荐理由可被用户与审核者追溯的要求。\\
+生成式推荐 & generative recommendation & 由模型生成候选、描述或理由的推荐形态。\\
+大模型 & large language model & 大规模预训练模型，在推荐中承担表征或打分组件。\\
+长尾 & long tail & 行为稀少、曝光不足的物品与用户群体。\\
+候选清单 & candidate list & 召回与排序之后呈现给用户的物品集合。\\
+个性化 & personalization & 依据个体历史与特征生成差异化推荐的过程。\\
+离线指标 & offline metric & 在历史留出集上计算的精度或排序指标。\\
+在线对照 & online control & 实验分组之间当期行为指标的比较。\\
+分布漂移 & distribution shift & 线上用户兴趣与目录相对训练集发生的变化。\\
+嵌入表 & embedding table & 存储全部对象嵌入向量的参数表。\\
+推理延迟 & inference latency & 单次推荐打分从计算到返回的时间预算。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +151,28 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+反馈三元组 & $(u,i,r)$：用户 $u$ 对物品 $i$ 的反馈值 $r$。\\
+稀疏率 & $1-|\Omega|/(|U||I|)$，$\Omega$ 为已观测反馈集合。\\
+余弦相似度 & $\cos(u,v)=\dfrac{\sum_{i\in I_{uv}}r_{ui}r_{vi}}{\sqrt{\sum r_{ui}^2}\sqrt{\sum r_{vi}^2}}$。\\
+Pearson 相关 & $\operatorname{corr}(u,v)=\dfrac{\sum(r_{ui}-\bar r_u)(r_{vi}-\bar r_v)}{\sqrt{\sum(r_{ui}-\bar r_u)^2}\sqrt{\sum(r_{vi}-\bar r_v)^2}}$。\\
+邻域预测 & $\hat r_{ui}=\bar r_u+\dfrac{\sum_{v\in N(u)}\operatorname{sim}(u,v)(r_{vi}-\bar r_v)}{\sum_{v\in N(u)}|\operatorname{sim}(u,v)|}$。\\
+分解内积 & $\hat r_{ui}=p_u^\top q_i=\sum_{k=1}^d p_{uk}q_{ik}$。\\
+带偏置分解 & $\hat r_{ui}=\mu+b_u+b_i+p_u^\top q_i$。\\
+分解目标 & $\min_{p,q,b}\sum_{(u,i)\in\Omega}(r_{ui}-\hat r_{ui})^2+\lambda\sum\|p_u\|^2+\lambda\sum\|q_i\|^2$。\\
+梯度更新 & $p_u\leftarrow p_u+\eta(2e_{ui}q_i-2\lambda p_u)$，$e_{ui}=r_{ui}-\hat r_{ui}$。\\
+TF-IDF 权重 & $w_{t,d}=\mathrm{tf}(t,d)\,\mathrm{idf}(t)$，$\mathrm{idf}(t)=\ln(N/\mathrm{df}(t))$。\\
+时间衰减 & $w(t)=\exp(-\lambda\Delta t)$，$\Delta t$ 为距当前间隔。\\
+马尔可夫转移 & $P(i_t=j\mid i_{t-1}=i)=P(j\mid i)$。\\
+BPR 损失 & $L_{\mathrm{BPR}}=-\sum_{(u,i,j)}\ln\sigma(\hat x_{ui}-\hat x_{uj})+\lambda\|\Theta\|^2$。\\
+IPS 加权损失 & $L_{\mathrm{IPS}}=\sum_{(u,i)\in\mathcal{O}}\dfrac{o_{ui}}{p_{ui}}(y_{ui}-\hat y_{ui})^2$。\\
+UCB 分数 & $\mathrm{UCB}_i=\bar x_i+\sqrt{\dfrac{2\ln t}{n_i}}$。\\
+收缩估计 & $\hat r_i=\dfrac{n_i\bar r_i+\alpha\mu}{n_i+\alpha}$。\\
+RMSE & $\sqrt{\dfrac{1}{|\Omega|}\sum(r_{ui}-\hat r_{ui})^2}$。\\
+MAE & $\dfrac{1}{|\Omega|}\sum|r_{ui}-\hat r_{ui}|$。\\
+Recall@K & $|\{\text{前 }K\text{ 中相关物品}\}|/|\{\text{全部相关物品}\}|$。\\
+DCG@K & $\mathrm{DCG@K}=\sum_{k=1}^K\mathrm{rel}_k/\log_2(k+1)$。\\
+NDCG@K & $\mathrm{NDCG@K}=\mathrm{DCG@K}/\mathrm{IDCG@K}$。\\
+二阶 FM & $\hat y(x)=w_0+\sum_i w_i x_i+\sum_{i<j}\langle v_i,v_j\rangle x_ix_j$。\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +180,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{推荐系统大事年表（1992–2020 年代）}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,8 +193,25 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1992 & Goldberg、Nichols、Oki、Terry 发表 Tapestry 论文（CACM 35(12)） & 协同过滤名称成形，他人批注用于信息筛选。\\
+1994 & Resnick 等人发表 GroupLens 论文（CSCW） & 邻域加权预测形成完整评分链路，开放架构可复用。\\
+1996 & GroupLens 项目公开 MovieLens 评分数据集 & 长期开放的基准数据支撑了后续邻域与分解研究。\\
+1990 年代中后期 & Usenet 新闻组成为早期公开评分实验场景 & 显式低门槛评分支撑了用户邻域研究。\\
+2003 & Linden、Smith、York 发表 Amazon 物品到物品推荐（IEEE Internet Computing） & 物品邻域在大规模商业目录落地，二值行为信号进入工程实践。\\
+2005 & Adomavicius 与 Tuzhilin 发表推荐系统综述（IEEE TKDE） & 技术路线分类与扩展方向被系统梳理。\\
+2006 & Netflix Prize 启动，公开亿级电影评分数据 & 大规模可重复比较的推荐竞赛平台出现。\\
+2006 & Funk 公开基于矩阵分解的 FunkSVD 式推导 & 因子分解用于评分预测的路线被广泛传播。\\
+2009 & Rendle 等人提出 BPR（UAI） & 成对排序目标与隐式反馈口径对齐。\\
+2009 & BellKor's Pragmatic Chaos 赢得 Netflix Prize 大奖 & 多模型融合与因子分解成为榜单主流方案。\\
+2010 & Rendle 提出因子分解机 FM（ICDM） & 低秩因子思想推广到一般特征二阶交叉。\\
+2016 & Hidasi 等人提出循环会话推荐 GRU4Rec & 深度序列模型进入会话推荐场景。\\
+2016 & Cheng 等人提出 Wide\&Deep（DLRS） & 记忆与泛化两路联合训练的深度结构成型。\\
+2017 & He 等人提出神经协同过滤（WWW） & 神经网络结构被用于替代协同过滤内积。\\
+2018 & Zhou 等人提出深度兴趣网络 DIN（KDD） & 注意力按候选动态加权用户历史物品。\\
+2019 & 神经图协同过滤一类图推荐工作发表 & 二部图嵌入传播进入推荐研究视野。\\
+2010 年代后期 & 排序指标与反事实评估研究增多 & 评估从精度回归扩展到清单次序与曝光偏差校正。\\
+2020 年代初 & 预训练文本表示被用于物品与用户侧建模 & 跨场景语义补充进入推荐特征体系。\\
+2020 年代中期 & 大模型作为表征、打分与生成组件的研究出现 & 生成式推荐成为公开讨论方向，结论多为小规模实验。\\
 \end{longtable}
 
 % @appendix D
@@ -81,24 +220,24 @@
 
 % 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 「推荐系统就是预测用户打几分」。评分预测只是口径之一，排序与转化预测对应不同损失与指标。
+  \item 「没有评分就无法推荐」。隐式行为与物品属性、上下文都可作为兜底信号，冷启动阶段尤其依赖侧信息。
+  \item 「行为记录等于真实偏好」。行为是有噪观测，受位置、价格与可得性影响，不能直接标定好恶。
+  \item 「相似度高就说明口味相同」。相似度只在共同样本上统计接近，样本少时可能由偶然一致造成。
+  \item 「余弦和 Pearson 算出来应当差不多」。余弦比较绝对向量方向，Pearson 扣除均值比较起伏，口径不同结果可相反。
+  \item 「ItemCF 靠物品标签找相似」。ItemCF 相似度来自共同购买浏览，属协同过滤；标签文本匹配是内容路线。
+  \item 「隐式反馈里没点击的就是负样本」。未点击包含未曝光情形，直接当负例会把曝光偏差学进模型。
+  \item 「隐因子就是物品标签的另一种写法」。隐因子由共现学出，分量混合多种语义，不可逐项命名。
+  \item 「内积越高说明用户越喜欢这件物品」。内积是适配度估计，受偏置、流行度与样本覆盖影响。
+  \item 「因子维度越高模型越好」。维度增加带来过拟合风险，最优维度由验证集选择，不是规模竞赛。
+  \item 「TF-IDF 权重越高说明词项越重要」。权重是相对当前目录的区分度，换一批文档同一词项 idf 会变。
+  \item 「新物品靠内容就能被精准推荐」。内容特征只解决能否上桌，匹配精度仍需行为积累后细化。
+  \item 「序列推荐就是回放最近浏览」。序列模型预测下一步候选，依据转移规律与前缀意图，不等于记录重演。
+  \item 「行为越近就一定越重要」。近期与长期信号各管一段，衰减系数由数据决定，过快衰减会丢掉有效旧偏好。
+  \item 「排序模型就是把回归分数排个序」。成对与清单口径直接优化先后关系，损失与样本构造都不同于逐点回归。
+  \item 「加了 IPS 权重模型就无偏了」。IPS 只校正可估曝光倾向，流行度与选择混杂不在其覆盖范围。
+  \item 「新用户注册完就能个性化推荐」。无行为记录时只能靠属性、场景与热门兜底，个性化随行为积累提高。
+  \item 「清单越杂多样性越好」。多样性以相关边界为前提，打散到无关物品是牺牲精度而非增加多样。
+  \item 「RMSE 越低推荐就越准」。RMSE 衡量分数拟合，不代表头部召回与清单排序质量。
+  \item 「离线验证通过就可以上线」。离线复现不了曝光机制与分布迁移，仍需在线对照与长期跟踪。
 \end{enumerate}

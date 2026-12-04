@@ -4,20 +4,13 @@
   "subtitle": "一部关于访存层次、并行与性能建模的手册",
   "category": "计算与机器",
   "group": "new",
-  "chapters": 21,
+  "chapters": 32,
   "parts": 2,
-  "positioning": "把算力真正用满：访存层次与浮点峰值、并行模型与通信、数值算法的稳定性、以及性能建模与调优。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "高性能计算",
-  "sub": "访存层次、并行与性能建模",
-  "order": 131,
-  "boundary": {
-    "with": [
-      "体系结构",
-      "数值分析"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 101,
+    "bookmarks": 217,
+    "cjk_chars": 57834
+  },
+  "src_hash": "585884531d8c382ef6ae0417a68adcc642f3c7a9e1ce743fe5d062398e8820c4"
 }

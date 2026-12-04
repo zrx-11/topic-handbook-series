@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,17 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、在场强度核算。}输入：田野月数、每周在场天数、每天在场小时数、活动覆盖类型。做法：在场小时数 $H=$ 月数 $\times$ 周数/月 $\times$ 天数/周 $\times$ 小时/天。边界：只计实际进入现场时段，不含路上与驻地整理；日历时长与强度分开记录。代价：小时数是投入量，不直接等于理解深度。
+
+\noindent\textbf{二、编码一致性核算。}输入：两名编码者对同一批片段的编码结果。做法：计算实际一致率 $p_o$ 与机遇一致率 $p_e$，代入 $\kappa=(p_o-p_e)/(1-p_e)$。边界：$\kappa$ 衡量同框架下的人际一致，不证明框架唯一正确；类别数量影响 $p_e$，报告须同时给出 $p_o$ 与 $p_e$。代价：单编码者框架无法区分材料结构与个人偏好。
+
+\noindent\textbf{三、资料饱和判别。}输入：按顺序收集的访谈或观察记录。做法：逐轮记录新增编码数，连续多轮新增为 0（或可忽略）且范畴关系不再变化，判为饱和。边界：同质群体饱和较早，内部差异大的群体需覆盖不同辈分、阶层与地区；饱和不阻止补充例证。代价：样本量不按人数硬凑。
+
+\noindent\textbf{四、亲属称谓二维分类。}输入：本地称谓用法与谱系记录。做法：先按世代分长辈、同辈、晚辈，再按支系分父系、母系、直系、旁系，记录合并与区分。边界：称谓格局不等于亲近程度，义务范围另看继嗣规则与互助记录。代价：跨文化比较不能套用自身亲属范畴。
+
+\noindent\textbf{五、互惠类型判别。}输入：往来双方的记账方式、对等预期与关系性质。做法：不计即时对等归普遍互惠，期限内大致对等归平衡互惠，一方取利对立归负互惠。边界：同一往来可含混合成分，应分别记录；分类不按物品市价。代价：关系变化后互惠类型随之改变。
+
+\noindent\textbf{六、相对主义评议口径。}输入：习俗记录、成员说法与伤害线索。做法：先还原脉络与功能，再区分惯例差异与伤害剥夺，最后只就伤害、自主与尊严作评议。边界：不以研究者生活偏好作为评判依据；信息不足时先补充材料。代价：理解阶段与评判阶段须分开。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +47,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+在场时长 & 12 个月、每周 5 天、每天 6 小时 & 在场约 1560 小时，部一第 2 章算例。\\
+Cohen 系数 & $\kappa=0.70$（算例） & $p_o=0.85$、$p_e=0.50$，部一第 3 章算例。\\
+饱和样本 & 30 次访谈口径 & 第 25–30 次连续新增编码为 0 判饱和，部一第 3 章。\\
+互惠类型 & 普遍／平衡／负 & 按对等预期与关系性质归类，部一第 5 章。\\
+仪式阶段 & 分离／阈限／聚合 & 过渡仪式三阶段框架，部一第 6 章。\\
+相对论版本 & 强决定论／弱影响论 & 强弱版本区分与三层检验，部一第 7 章。\\
+交换整合 & 互惠／再分配／市场 & 三种方式可并存，部二第 10 章。\\
+继嗣规则 & 父系／母系／双边 & 归属链条与义务范围，部一第 4 章。\\
+伦理底线 & 伤害、自主、尊严 & 最小交集判据的评议范围，部一第 8 章。\\
+田野节点 & 多点民族志 & 每节点基本在场，节点间口径可比，部二第 8 章。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +77,44 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1871–1877 & 古典进化论 & 习俗按蒙昧到文明单线排序，以欧洲现状为成熟终点。\\
+1883–1920 年代 & 历史特殊论 & 强调本地历史与接触借用，反对普遍阶段与种族等级。\\
+1922 & 参与观察成形 & 长期驻在、本地语言与把握成员观点成为民族志纪律。\\
+1925 & 礼物研究 & 馈赠义务与联盟关系进入交换分析中心。\\
+1922–1940 年代 & 结构—功能论 & 制度作为社会结构部分维持整合，世系与仪式分析展开。\\
+1949–1960 年代 & 结构主义 & 亲属与神话按对立、中介与转换范畴作形式比较。\\
+1950–1970 年代 & 象征与解释人类学 & 意义网络与深描成为对象，成员理解进入分析中心。\\
+1986 & 写文化反思 & 民族志文本权威、声音层次与表征政治被系统审查。\\
+1995–2000 年代 & 多点民族志 & 田野单位从地点扩展到跨节点联系网络与流动追踪。\\
+2020 年代 & 数字民族志 & 线上线下交织进入现场，伦理准则仍在形成中。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 20 条（20 章各选一题），verify 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：文化三判据为传承性、共享性、规范性；流行做法若缺共享性与规范性，只记为新近做法，不判为稳定文化要素。
+  \item 第 2 章选题：按 $12\times4.33\times5\times6\approx1560$ 小时核算在场强度，日历时长与在场强度分开记录，覆盖宽度另计。
+  \item 第 3 章选题：代入 $\kappa=(0.85-0.50)/(1-0.50)=0.70$；扣除机遇后一致性较高，报告须同时给出 $p_o$ 与 $p_e$。
+  \item 第 4 章选题：$\triangle$ 男、$\bigcirc$ 女、$=$ 配偶、纵线亲子；称谓先分世代再分支系，Ego 为参照点。
+  \item 第 5 章选题：邻里换工属普遍或平衡互惠，集市买卖属市场逻辑；区分依据是记账方式、对等预期与关系性质。
+  \item 第 6 章选题：成年礼分离为脱离旧身份，阈限为传授考验过渡，聚合为以新身份回归；三段齐备才标志过渡完成。
+  \item 第 7 章选题：检验先做词汇对照，再做语法对照，最后以中立同类的行为任务对照，控制教育与生活经验混杂。
+  \item 第 8 章选题：最小交集三步为还原脉络、区分差异与伤害、只就伤害自主尊严评议；不以生活偏好作依据。
+  \item 第 9 章选题：Tylor 文化定义的习得惯例部分被沿用，单线阶梯框架被放弃；理解先于评判的立场与本书第 1 章衔接。
+  \item 第 10 章选题：历史特殊论先重建本地接触与借用证据，不凭外观相似归为平行阶段；种族、语言、文化三者分离。
+  \item 第 11 章选题：库拉往来属平衡互惠与声望竞争混合；长期回赠义务与荣誉地位竞争并存，功能记录兼顾物品流向与成员说法。
+  \item 第 12 章选题：世系同时组织归属、冲突平衡与认同；世系内部存在分化，不能写成均质统一行动者。
+  \item 第 13 章选题：联姻结构分析是形式范畴层次，谱系记录是经验描述层次；二者互补，不能把称谓直接当结构本身。
+  \item 第 14 章选题：深描区分动作背后的意图、约定与情境；证据来自在场观察、当事人说明与场合约定，缺一项则降级为推测。
+  \item 第 15 章选题：民族志权威由文本策略与学科惯例建立；声音层次须分辨成员原话、作者概括与材料观察。
+  \item 第 16 章选题：多点设计沿联系链条设节点，每节点记录在场天数、接触对象与活动类型，口径可比后再比较。
+  \item 第 17 章选题：联姻联盟靠后续往来更新，规则在日常执行中有变通也有约束；女性说法单独采集，避免男性视角遮蔽。
+  \item 第 18 章选题：互惠、再分配、市场三种整合方式可并存；判断主导方式看大部分生活资料通过哪条渠道流动。
+  \item 第 19 章选题：话语分析看话轮、立场与叙事框架；称谓在具体对话中被使用并调整关系位置，两层分析互补。
+  \item 第 20 章选题：数字田野线上材料分层记录说法、判断与观察，公开内容不等于全部表达；伦理结论未评审，待核条款以当时文本为准。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +123,27 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item E. B. Tylor, \emph{Primitive Culture: Researches into the Development of Mythology, Philosophy, Religion, Art, and Custom}. John Murray, 1871.
+  \item B. Malinowski, \emph{Argonauts of the Western Pacific}. Routledge, 1922.
+  \item A. R. Radcliffe-Brown, \emph{The Andaman Islanders}. Cambridge University Press, 1922.
+  \item M. Mauss, \emph{Essai sur le don: Forme et raison de l'échange dans les sociétés archaïques}. 1925.
+  \item E. E. Evans-Pritchard, \emph{The Nuer: A Description of the Modes of Livelihood and Political Institutions of a Nilotic People}. Oxford University Press, 1940.
+  \item C. Lévi-Strauss, \emph{Les structures élémentaires de la parenté}. Presses Universitaires de France, 1949.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item A. Kuper, \emph{Anthropology and Anthropologists: The Modern British School}. 3rd ed., Routledge, 1996.
+  \item A. Kuper, \emph{Culture: The Anthropologists' Account}. Harvard University Press, 1999.
+  \item J. Clifford, G. Marcus (eds.), \emph{Writing Culture: The Poetics and Politics of Ethnography}. University of California Press, 1986.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item C. P. Kottak, \emph{Anthropology: The Exploration of Human Diversity}. 17th ed., McGraw-Hill, 2021.
+  \item A. Barnard, \emph{Anthropology: A Very Short Introduction}. Oxford University Press, 2006.
+  \item 庄孔韶 主编：《人类学概论》，中国人民大学出版社，2009 年。
+  \item A. Strathern, \emph{Kinship, Law and the Uncertainties of Tradition}. Cambridge University Press, 2005.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +164,42 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+Ego & 自我参照点，谱系与称谓围绕的中心，首现部一第 4 章。\\
+$\triangle$ & 谱系男性符号，首现部一第 4 章。\\
+$\bigcirc$ & 谱系女性符号，首现部一第 4 章。\\
+$=$ & 配偶联结符号，首现部一第 4 章。\\
+$\kappa$ & Cohen 系数，编码一致性度量，首现部一第 3 章。\\
+$p_o$ & 实际一致率，首现部一第 3 章。\\
+$p_e$ & 机遇一致率，首现部一第 3 章。\\
+$H$ & 在场小时数，首现部一第 2 章。\\
+\textbf{KP} & keypoint 结构块要点，各章正文末。\\
+民族志 & ethnography，长期在场的整体描述与解释，首现部一第 1 章。\\
+多点民族志 & multi-sited ethnography，跨节点追踪联系网络，首现部一第 2 章。\\
+深描 & thick description，意图与约定层次的描述方法，首现部二第 6 章。\\
+写文化 & Writing Culture，1986 年民族志反思文集，首现部二第 7 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：古典进化论从兴起到被修正}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1871 年 Tylor《原始文化》给出文化定义并提出单线阶段；1877 年 Morgan《古代社会》三分蒙昧、野蛮、文明；1883 年起 Boas 一派以本地历史脉络批评单线排序；20 世纪初阶段框架被历史特殊论整体取代。
+  \item 根因：早期材料多为二手记述，脱离本地脉络比较；框架以欧洲现状为成熟终点，把文化差异读作发展先后。文化定义被沿用，等级排序被放弃。
+  \item 可迁移教训：一个概念框架中可沿用的部分（文化整体对象）与被否定的部分（等级阶梯）要分开记录；方法结论的边界由材料条件决定，不随学派声誉自动成立。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：参与观察方法的确立与位置问题遗留}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1914–1918 年 Malinowski 在新几内亚长期居留；1922 年《西太平洋的航海者》出版，长期驻在与本地语言成为民族志范本；其身后田野日记公开，显示现场偏见与关系压力；1986 年写文化反思系统审查研究者位置与文本权威。
+  \item 根因：长期在场改变了资料生成方式，但研究者被接纳的位置、接触范围与解释偏差并未自动消除；早期民族志把驻在本身当作客观性保证。
+  \item 可迁移教训：方法纪律要覆盖在场、记录、编码与写作全过程；研究者位置带来的材料偏向必须被交代，而不是假定驻在即可抵消。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：礼物互惠与嵌入视角的形成}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1925 年 Mauss《礼物》提出给予、接受、回赠义务；1944 年 Polanyi 提出经济嵌入与互惠、再分配、市场三分；1972 年 Sahlins 把互惠类型与亲属距离、生计条件相联系；后世研究记录市场进入后两类逻辑并存。
+  \item 根因：市场模型被推广为唯一普遍模型，忽略往来首先由亲属义务与象征组织；嵌入视角纠正普遍逐利预设，但不否认价格契约与利益计算的现实作用。
+  \item 可迁移教训：分析经济往来先记录物品在什么关系中、按什么规则流动；义务逻辑与交易逻辑应分别估量，不能把一方还原成另一方。
 \end{itemize}

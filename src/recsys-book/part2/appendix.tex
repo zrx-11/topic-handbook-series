@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,17 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、邻域相似度判别。}输入：两个用户或两件物品的共同反馈向量。做法：余弦比较向量方向，Pearson 扣除个人均值后比较起伏。边界：共同样本过少时相似度方差大，应设件数门槛或折扣。代价：邻域预测是局部加权平均，表达不了跨维度协同结构。
+
+\noindent\textbf{二、分解模型拟合。}输入：已观测反馈集合、因子维度 $d$、正则系数 $\lambda$。做法：随机梯度下降逐条样本更新用户与物品向量及偏置项，目标为平方误差加正则。边界：新节点无样本起点，小样本物品向量易被顶长。代价：隐因子不可直接命名，解释需回指邻居或属性。
+
+\noindent\textbf{三、成对排序训练。}输入：用户、正样本、对照样本三元组。做法：最大化正样本与对照样本的打分差，损失取 sigmoid 对数项加正则。边界：未交互物品只作对照，不标定为低分；负采样口径影响长尾边界。代价：成对方法不优化整份清单次序。
+
+\noindent\textbf{四、收缩估计。}输入：小样本均值 $\bar r$、样本数 $n$、全局均值 $\mu$、先验强度 $\alpha$。做法：按 $(n\bar r+\alpha\mu)/(n+\alpha)$ 拉回估计。边界：先验若被热门主导，冷门物品被一并压向大众口碑。代价：收缩压低小样本摆动，也压低小样本间正常区分。
+
+\noindent\textbf{五、倾向加权校正。}输入：已曝光样本、曝光倾向 $p_{ui}$。做法：损失按 $1/p_{ui}$ 加权，放大低曝光样本分量。边界：倾向只覆盖已知曝光偏差，流行度与选择混杂不在其中；倾向估计过低时需截断权重。代价：极端权重会放大单条噪声样本。
+
+\noindent\textbf{六、清单排序评估。}输入：候选清单与相关标注。做法：计算 Recall@K、precision@K、NDCG@K，并辅以覆盖率与基尼系数。边界：离线样本仍受曝光筛选，$K$ 与相关度口径不同则数值不可比。代价：离线指标不反映在线长期行为与生态分布。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +47,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+因子维度 & $d$，常用数十到数百 & 低秩近似的因子个数，部一第 3 章。\\
+正则系数 & $\lambda$，约束因子幅度 & 防止小样本过拟合，部一第 3 章目标函数。\\
+学习率 & $\eta$，单步更新幅度 & 梯度下降超参数，过大易震荡，部一第 3 章。\\
+先验强度 & $\alpha$，等效先验样本数 & 收缩估计中向全局均值借力的强度，部一第 7 章。\\
+邻域个数 & $K$，近邻样本上限 & 邻域预测取权重最高的 $K$ 个邻居，部一第 2 章。\\
+时间衰减系数 & $\lambda_t$，$e^{-\lambda_t\Delta t}$ & 控制旧行为权重下降速度，部一第 5 章。\\
+倾向权重上限 & $1/p_{ui}$ 的截断值 & 防止低倾向样本权重失控，部一第 6 章。\\
+负采样口径 & 从未交互物品抽样 & 对照样本来源规则，决定偏好边界，部一第 6 章。\\
+UCB 探索系数 & 标准式取 $2$ & 不确定奖励项 $\sqrt{2\ln t/n_i}$，部一第 6 章。\\
+清单长度 & $K$，展示位数量 & 排序指标的截断位置，部一第 8 章。\\
 \end{longtable}
 
 % @appendix G
@@ -46,7 +64,7 @@
 \markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
 
 \begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
-\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\caption{方法流派演进对照（带年份）}\label{tab:lineageG}\\
 \toprule
 \theadrow
 \textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
@@ -59,37 +77,44 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1992 & Tapestry 批注过滤 & 他人判断接入个人信息筛选，协同过滤问题框架成形。\\
+1994 & GroupLens 邻域原型 & 相似度加权邻居预测落地，开放架构支持算法替换。\\
+2003 & 物品到物品协同过滤 & 相似度离线预计算，适配大规模商业目录与二值行为。\\
+2006–2009 & Netflix Prize 因子时期 & 正则分解加偏置成为主力，多模型融合取得领先。\\
+2009 & BPR 成对排序 & 目标从拟合分数转为拟合物品先后，对齐隐式反馈。\\
+2010 & 因子分解机 FM & 低秩因子推广到一般特征二阶交叉，上下文并入稀疏模型。\\
+2016 & 深度序列与 Wide\&Deep & 循环网络建模会话，记忆与泛化两路联合训练。\\
+2017 & 神经协同过滤 & 神经网络结构替代内积，嵌入表示进入推荐排序。\\
+2018–2019 & 注意力与图传播 & 动态加权历史，二部图上多层嵌入聚合。\\
+2020 年代 & 大模型推荐探索 & 预模型承担表征、打分与生成组件，结论多为小规模实验。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 20 条（20 章各选一题），verify 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 部一第 1 章选题：稀疏率为 $1-8000/(200\times100)=0.60$，平均用户度 $8000/200=40$，平均物品度 $8000/100=80$；先算总格子数再除以记录数。
+  \item 部一第 2 章选题：余弦为点积除以两模长乘积；Pearson 先求两人均值再取偏离向量，两者口径不同，结果可出现方向反差。
+  \item 部一第 3 章选题：偏置分解预测为 $\mu+b_u+b_i+p_u^\top q_i$；$\mu$ 剥离全局水平，$b_u$ 剥离用户习惯，$b_i$ 剥离物品口碑。
+  \item 部一第 4 章选题：idf 为 $\ln(N/\mathrm{df})$；全体文档共有的通用词 df 等于 $N$，idf 趋近零，不承担区分作用。
+  \item 部一第 5 章选题：转移概率为各后继物品次数除以出发总次数；衰减权重 $w=e^{-\lambda_t\Delta t}$，间隔越远权重越低。
+  \item 部一第 6 章选题：BPR 损失在打分差为正时 sigmoid 接近 $1$、对数项趋零，排反时差为负、损失增大；梯度抬高正样本、压低对照样本。
+  \item 部一第 7 章选题：收缩估计为 $(3\times4.5+4\times3.6)/(3+4)\approx3.99$，样本项与先验项按样本量加权，样本越少先验比重越大。
+  \item 部一第 8 章选题：RMSE 为平方误差均值开方，MAE 为绝对值误差平均；RMSE 对大误差惩罚更重，二者都不衡量排序位置。
+  \item 部二第 1 章选题：Tapestry 中阅读者、文档、批注分别对应三元组 $(u,i,r)$ 的三个位置；主动过滤设规则，被动过滤辅助浏览。
+  \item 部二第 2 章选题：邻域预测先算邻居偏离自身均值，再按相似度加权汇总，最后拉回目标用户均值；避免邻居整体偏高偏低带偏估计。
+  \item 部二第 3 章选题：Jaccard 相似度为交集元素数除以并集元素数；物品邻域可离线缓存，在线只汇总历史物品近邻。
+  \item 部二第 4 章选题：因子模型融合时各部件预测按权重组合，互补误差方向；融合权重本身需在验证集上选择，不能固定拍定。
+  \item 部二第 5 章选题：成对目标只要求正样本排在对照之前，不把对照标定为低分；负采样规则影响长尾物品的排序边界。
+  \item 部二第 6 章选题：二阶 FM 主效应为截距加线性权重，交叉项由隐向量内积给出；FM 只直接建模二阶交互，高阶搭配需深度结构。
+  \item 部二第 7 章选题：记忆路复现历史共现，泛化路延伸未共现搭配；两路合并打分，深度模型的嵌入与梯度更新仍沿用分解框架。
+  \item 部二第 8 章选题：注意力权重由匹配分经指数归一化得到，匹配最强的历史物品权重最高；图传播一跳聚合邻居嵌入，低度物品缺少平滑信息。
+  \item 部二第 9 章选题：迁移成立需两域有共通偏好维度；群体与语义差异过大时源域偏差被复制，效果可能不如单域先验。
+  \item 部二第 10 章选题：RMSE 不反映头部召回，Recall@K 与 NDCG@K 补足排序次序；反事实 IPS 只校正可估曝光倾向，不处理流行度偏差。
+  \item 部二第 11 章选题：偏见与样本覆盖不均同源，稀疏群体表示不稳；分组对照前须排除样本量、活跃时段与物品供给的混杂，不能把差距直接记为模型偏见。
+  \item 部二第 12 章选题：大模型在公开研究中承担表征、打分与生成三类角色；离线实验不能直接推出线上收益，部署效果与具体提升幅度待核。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +123,26 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item D. Goldberg, D. Nichols, B. M. Oki, D. Terry, Using Collaborative Filtering to Weave an Information Tapestry. \emph{Communications of the ACM} 35(12), 1992.
+  \item P. Resnick, N. Iacovou, M. Suchak, P. Bergstrom, J. Riedl, GroupLens: An Open Architecture for Collaborative Filtering of Netnews. \emph{Proc. CSCW}, 1994.
+  \item G. Linden, B. Smith, J. York, Amazon.com Recommendations: Item-to-Item Collaborative Filtering. \emph{IEEE Internet Computing} 7(1), 2003.
+  \item S. Rendle, C. Freudenthaler, Z. Gantner, L. Schmidt-Thieme, BPR: Bayesian Personalized Ranking from Implicit Feedback. \emph{Proc. UAI}, 2009.
+  \item S. Rendle, Factorization Machines. \emph{Proc. IEEE ICDM}, 2010.
+  \item Y. Koren, R. Bell, C. Volinsky, Matrix Factorization Techniques for Recommender Systems. \emph{IEEE Computer} 42(8), 2009.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+ \item G. Adomavicius, A. Tuzhilin, Toward the Next Generation of Recommender Systems: A Survey of Available Techniques and Possible Extensions. \emph{IEEE TKDE} 17(6), 2005.
+  \item X. Su, T. M. Khoshgoftaar, A Survey of Collaborative Filtering Techniques. \emph{Advances in Artificial Intelligence}, 2009.
+  \item F. Ricci, L. Rokach, B. Shapira (eds.), \emph{Recommender Systems Handbook}. Springer, 2015.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item D. Jannach, M. Zanker, A. Felfernig, G. Friedrich, \emph{Recommender Systems: An Introduction}. Cambridge University Press, 2010.
+  \item 项亮，《推荐系统实践》。人民邮电出版社，2012。
+  \item J. Leskovec, A. Rajaraman, J. D. Ullman, \emph{Mining of Massive Datasets}. Cambridge University Press（关联规则与大规模数据章节）。
 \end{itemize}
 
 % @appendix J
@@ -129,30 +163,49 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+MF & Matrix Factorization，矩阵分解；首现部一第 3 章。\\
+FM & Factorization Machine，因子分解机；首现部二第 6 章。\\
+BPR & Bayesian Personalized Ranking，贝叶斯个性化排序；首现部一第 6 章。\\
+NCF & Neural Collaborative Filtering，神经协同过滤；首现部二第 7 章。\\
+DIN & Deep Interest Network，深度兴趣网络；首现部二第 8 章。\\
+ItemCF & Item-based Collaborative Filtering，物品邻域协同过滤；首现部一第 2 章。\\
+UserCF & User-based Collaborative Filtering，用户邻域协同过滤；首现部一第 2 章。\\
+RMSE & Root Mean Squared Error，均方根误差；首现部一第 8 章。\\
+MAE & Mean Absolute Error，平均绝对误差；首现部一第 8 章。\\
+NDCG & Normalized Discounted Cumulative Gain，归一化折损累计增益；首现部一第 8 章。\\
+DCG & Discounted Cumulative Gain，折损累计增益；首现部一第 8 章。\\
+IDCG & Ideal DCG，理想排序折损累计增益；首现部一第 8 章。\\
+IPS & Inverse Propensity Score，逆倾向加权；首现部一第 6 章。\\
+UCB & Upper Confidence Bound，置信上界策略；首现部一第 6 章。\\
+TF-IDF & Term Frequency–Inverse Document Frequency，词频逆文档频率；首现部一第 4 章。\\
+$\Omega$ & 已观测反馈集合；首现部一第 3 章。\\
+$p_u,q_i$ & 用户与物品隐向量；首现部一第 3 章。\\
+$\mu,b_u,b_i$ & 全局均值、用户偏置、物品偏置；首现部一第 3 章。\\
+$\lambda,\eta,\alpha$ & 正则系数、学习率、先验强度；首现部一第 3、7 章。\\
+LLM & Large Language Model，大语言模型；首现部二第 12 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：Netflix Prize 上的因子模型融合}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：2006 年 10 月公开亿级电影评分并设百万美元奖金；前期邻域与启发式融合占有一席之地，中后段正则矩阵分解成为主力；2009 年 BellKor's Pragmatic Chaos 达到门槛赢得大奖，方案为因子、邻域与回归部件加权集成。
+  \item 根因：大规模可重复比较的榜单让全局结构建模的优势显现；偏置分解剥离了均值与口碑偏移，因子向量承担配对适配。融合抵消了单模型系统误差，但榜单口径锁定在 RMSE，排序质量与长期体验不在竞赛目标内。
+  \item 可迁移教训：稳定靠前的方案多是部件组合而非单一模型；评估口径决定模型优化方向，回归精度提升不等于清单体验改善。部件互补性与融合权重都需验证集支持，不能固定拍定。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：位置偏差与逆倾向加权校正}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：线上日志长期只记录已曝光物品的行为，前排高点击被部分归因于偏好；2010 年代前后，基于倾向的无偏评估研究提出按曝光概率加权样本，IPS 成为推荐去偏的常用工具。具体公开部署的校正收益数字口径不一，标注待核。
+  \item 根因：样本经过展示机制选择，未曝光反馈缺失，直接训练会把位置效应学进偏好模型；倾向可估时，$1/p_{ui}$ 加权在期望上还原更无偏的估计。倾向估计过低时权重失控，需截断上限。
+  \item 可迁移教训：偏差校正只覆盖可识别、可估计的偏差来源；流行度偏差与回路分化不能靠 IPS 解决。评估模型时先要追问样本经过了哪些选择机制，再决定加权口径。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：新物品冷启动的收缩兜底}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：邻域原型时期已发现新物品缺少共现、邻居稀少；因子模型阶段新物品向量缺少起点；工程上先以内容属性与全局均值兜底，少量行为积累后再并入个性化模型。收缩估计把小样本均分拉向全局均值，样本补足后逐步信任样本。
+  \item 根因：协同参数依赖行为共现，无记录即无参数依据；小样本均值方差大，直接排序会被两三条偶然评分左右。先验强度控制借力程度，过强压平区分度，过弱保留噪声。
+  \item 可迁移教训：冷启动是结构性长期问题，不会随模型换代消失；评估须按新老节点切片统计，整体精度被活跃段拉高时会掩盖新段短板。早期曝光人群选择会固化进物品长期形象，需与探索机制一并设计。
 \end{itemize}

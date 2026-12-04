@@ -26,9 +26,110 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+时钟频率 & clock frequency & 处理器时钟每秒振荡次数，记作 $f$，单位 GHz。\\
+时钟周期 & clock cycle & 相邻两次振荡的时间，$T=1/f$。\\
+指令级并行 & ILP & 单处理器内多条指令在流水线各段重叠执行。\\
+向量宽度 & vector width & 一条向量指令一次处理的元素个数。\\
+超标量 & superscalar & 每个周期可同时发出多条独立指令的结构。\\
+浮点操作 & FLOP & 一次浮点加法、乘法或乘加分量。\\
+融合乘加 & FMA & 一条指令完成 $a\times b+c$，口径上常按 2 个 FLOP 计。\\
+浮点峰值 & peak FLOPS & 满载理想条件下每秒完成的浮点操作数。\\
+浮点利用率 & floating-point utilization & 实测 FLOPS 与理论峰值之比 $\eta$。\\
+基准程序 & benchmark & 为比较机器性能而设计的固定负载。\\
+存储层次 & memory hierarchy & 寄存器、cache、主存由近到远的层级结构。\\
+局部性 & locality & 程序倾向于重复访问相近数据的性质。\\
+时间局部性 & temporal locality & 刚访问过的数据很可能再次被访问。\\
+空间局部性 & spatial locality & 被访问数据相邻的数据接着被访问。\\
+缓存 & cache & 处理器与主存之间的高速小容量数据副本缓冲。\\
+寄存器 & register & 离执行部件最近、由编译器分配的存储层。\\
+访存延迟 & memory latency & 从发出访问请求到首个数据到达的时间。\\
+访存带宽 & memory bandwidth & 单位时间内能搬运的数据量。\\
+带宽延迟积 & bandwidth-delay product & 带宽与延迟的乘积，衡量在途数据量。\\
+命中率 & hit rate & 访问在当前层级命中的比例 $h$。\\
+缺失率 & miss rate & 访问未命中当前层级的比例 $1-h$。\\
+平均访存时间 & AMAT & 两层结构下一次访问的期望耗时。\\
+算术强度 & arithmetic intensity & 浮点操作数与搬运字节数之比 $I$。\\
+拐点 & ridge point & roofline 中带宽线与峰值线相交的强度。\\
+计算受限 & compute-bound & 强度高于拐点、性能贴近峰值线的状态。\\
+访存受限 & memory-bound & 强度低于拐点、性能贴近带宽线的状态。\\
+并行粒度 & parallel granularity & 一次并行工作单元的大小。\\
+线程 & thread & 进程内的一条独立执行流，共享进程地址空间。\\
+进程 & process & 操作系统调度的独立执行单元，拥有独立地址空间。\\
+任务并行 & task parallelism & 把彼此独立的工作单元分派给不同执行流。\\
+数据并行 & data parallelism & 同一套操作施加到数据的不同分片上。\\
+共享内存 & shared memory & 多执行流访问同一地址空间的模型。\\
+分布式内存 & distributed memory & 各流只持本地内存、跨流靠显式通信的模型。\\
+单程序多数据 & SPMD & 所有流运行同一程序、按各自分片推进的模型。\\
+多程序多数据 & MPMD & 各执行流执行不同程序的模型。\\
+加速比 & speedup & 单流耗时与多流耗时之比 $S$。\\
+Amdahl 定律 & Amdahl's law & 固定规模下加速比随执行流数变化的定律。\\
+Gustafson 定律 & Gustafson's law & 固定时间、规模随核数扩展的标度加速关系。\\
+强扩展 & strong scaling & 固定问题规模、增加执行流看加速比。\\
+弱扩展 & weak scaling & 固定单流负载、同比例放大规模看保效。\\
+扩展效率 & parallel efficiency & 加速比与执行流数之比 $E=S/n$。\\
+点对点通信 & point-to-point & 两个执行流之间的消息发送与接收。\\
+集合通信 & collective communication & 一组执行流共同参与的标准通信操作。\\
+广播 & broadcast & 由一个发送方把同一份数据送到全体。\\
+归约 & reduce & 把各流局部结果按指定运算合并为全局结果。\\
+栅栏 & barrier & 要求所有流到达该点后才继续的同步操作。\\
+LogP 模型 & LogP model & 用 $L,o,g,P$ 刻画并行机通信能力的模型。\\
+条件数 & condition number & 问题解对输入扰动的敏感程度。\\
+舍入误差 & round-off error & 有限位浮点表示引起的运算偏差。\\
+截断误差 & truncation error & 有限步近似替代无限过程带来的偏差。\\
+后向误差 & backward error & 解作为邻近输入精确解时的输入偏差。\\
+朴素求和 & sequential summation & 按固定次序逐项累加的求和方式。\\
+成对求和 & pairwise summation & 两两配对合并、递归到单值的求和方式。\\
+数值稳定性 & numerical stability & 算法在舍入扰动下不放大误差的性质。\\
+可重复性 & reproducibility & 同输入不同调度下结果逐位一致的性质。\\
+通用稠密矩阵乘 & GEMM & 标准稠密矩阵乘法算子 $C\leftarrow AB+C$。\\
+分块 & blocking & 把大数组切成固定子块以驻留缓存的方法。\\
+工作集 & working set & 一段时间内被反复访问的数据集合。\\
+墙钟时间 & wall-clock time & 从启动到结束经历的真实时间。\\
+CPU 时间 & CPU time & 处理器在任务上实际执行的累计时间。\\
+性能计数器 & performance counter & 处理器提供的硬件事件统计。\\
+剖析 & profiling & 按时间或事件把程序行为分解到函数与循环。\\
+紧耦合 & tightly coupled & 处理器共享较近存储与互连的系统形态。\\
+松耦合 & loosely coupled & 各处理器持本地存储、跨单元显式通信的形态。\\
+互连拓扑 & topology & 处理器与链路的连接形状。\\
+超立方体 & hypercube & 按位编号相连、直径为 $\log_2 n$ 的拓扑。\\
+网格 & mesh & 节点排成二维阵列、邻点横向纵向相连的拓扑。\\
+LINPACK 基准 & LINPACK benchmark & 围绕稠密线性方程组求解的性能测试。\\
+HPC Linpack & HPL & 面向大规模并行机的 LINPACK 实现。\\
+消息传递接口 & MPI & 消息传递的标准规范，定义通信原语与语义。\\
+并行虚拟机 & PVM & 早期把异构主机组成虚拟并行机的消息环境。\\
+Beowulf 集群 & Beowulf cluster & 用商品化通用计算机与网络组装的并行集群。\\
+OpenMP & OpenMP & 面向共享内存机器的并行编程接口。\\
+内存一致性 & memory consistency & 多核心读写共享内存时可见次序的规则。\\
+图形处理器 & GPU & 原为图形渲染设计的高并行吞吐处理器。\\
+CUDA & CUDA & NVIDIA 提供的 GPU 通用计算平台与编程模型。\\
+核函数 & kernel & GPU 上由大量线程启动执行的并行函数。\\
+线程束 & warp & GPU 中按单指令多数据方式推进的线程调度单位。\\
+检查点 & checkpoint & 运行中定期保存当前状态到稳定存储的机制。\\
+重启 & restart & 故障后从最近检查点恢复状态继续计算。\\
+百亿亿次 & Exascale & 峰值算力达 $10^{18}$ FLOP/s 量级的系统级别。\\
+能效 & energy efficiency & 单位电能提供的浮点运算量。\\
+半精度 & FP16 & 16 位浮点格式，指数 5 位、尾数 10 位。\\
+bfloat16 & BF16 & 16 位浮点格式，指数 8 位、尾数 7 位。\\
+8 位浮点 & FP8 & 位宽 8 位的浮点格式，如 E4M3、E5M2。\\
+混合精度 & mixed precision & 同一算法中混用不同精度格式的做法。\\
+动态范围 & dynamic range & 格式可表示数值的最大与最小量级跨度。\\
+尾数 & mantissa & 浮点数中表示有效数字的位段。\\
+指数位 & exponent bits & 浮点数中表示量级的位段。\\
+功耗墙 & power wall & 给定散热条件下不能无限提频的边界。\\
+动态调频 & dynamic frequency scaling & 接近热功耗边界时降低频率的机制。\\
+结合律 & associativity & 运算次序不同结果不变的性质；浮点加法不严格满足。\\
+稀疏矩阵 & sparse matrix & 非零元分布不规则、复用度低的矩阵。\\
+向量流水线 & vector pipeline & 一条指令连续处理一串元素的流水线。\\
+增量检查点 & incremental checkpoint & 只记录自上次以来变化部分的检查点。\\
+镜像检查点 & full-image checkpoint & 保存完整状态的检查点。\\
+代理负载 & proxy workload & 用于代表真实应用评估性能的测试负载。\\
+故障域 & fault domain & 一次失效可能波及的系统范围。\\
+任务迁移 & task migration & 把受影响任务迁到健康节点的容错手段。\\
+多副本 & replication & 在另一节点保存冗余状态的容错方式。\\
+数学库 & math library & 封装常用稠密与稀疏算子的标准程序库。\\
+性能建模 & performance modeling & 用已知上限推可达区间的分析方法。\\
+瓶颈 & bottleneck & 关键路径上主导等待时间的约束环节。\\
+基线 & baseline & 改动前固定口径下测得的初始性能。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +150,27 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+时钟周期 & $T=1/f$\\
+浮点峰值 & $\mathrm{FLOPS}_{\mathrm{peak}}=N_{\mathrm{core}}\,f\,w$\\
+浮点利用率 & $\eta=\mathrm{FLOPS}_{\mathrm{measured}}/\mathrm{FLOPS}_{\mathrm{peak}}$\\
+算术强度 & $I=\mathrm{FLOP}/\mathrm{Byte}$\\
+roofline 拐点 & $I^{*}=P/B$\\
+带宽线上限 & $\mathrm{FLOPS}=I\cdot B$\\
+峰值线上限 & $\mathrm{FLOPS}=P$\\
+两层 AMAT & $\mathrm{AMAT}=h\,c_1+(1-h)\,c_2$\\
+带宽延迟积 & $\mathrm{BDP}=B\cdot L$\\
+Amdahl 加速比 & $S(n)=1/[(1-p)+p/n]$\\
+Amdahl 渐近上限 & $S_{\infty}=1/(1-p)$\\
+Gustafson 标度加速比 & $S'(n)=p\,n+(1-p)$\\
+扩展效率 & $E=S/n$\\
+树形集合通信步数 & $k=\lceil\log_2 n\rceil$\\
+LogP 四参数 & $L$ 延迟，$o$ 本地开销，$g$ 消息间隙，$P$ 进程数\\
+朴素求和误差界 & $|E_{\mathrm{naive}}|\le (n-1)\varepsilon\sum|x_i|$\\
+成对求和误差界 & $|E_{\mathrm{pair}}|\le \varepsilon\lceil\log_2 n\rceil\sum|x_i|$\\
+GEMM 强度 & $I(N)\approx N/12\ \mathrm{FLOP/Byte}$\\
+分块容量约束 & $3B^{2}\cdot 8\le C_{\mathrm{cache}}$\\
+整机故障间隔 & $\mathrm{MTTF}_{\mathrm{sys}}\approx \mathrm{MTTF}_{i}/N$\\
+能效 & $\eta_E=\mathrm{FLOPS}/P_{\mathrm{sys}}$\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +178,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,8 +191,27 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1967 & Gene Amdahl 提出串行段约束的加速比分析 & Amdahl 定律成为多处理器设计参照\\
+1972 & Cray Research 创立 &  Seymour Cray 团队转向专用向量机研制\\
+1976 & Cray-1 交付洛斯阿拉莫斯国家实验室 & 向量流水线路线的代表机型\\
+1979 & LINPACK 软件包与基准起步 & 稠密线性代数测试传统的开端\\
+1983 & Caltech Cosmic Cube 研制 & 超立方体分布式并行机早期验证\\
+1985 & Intel iPSC 与 Connection Machine CM-1 推出 & 商用并行机与细粒度并行两条路线\\
+1989 & PVM 在橡树岭与田纳西大学开发 & 虚拟并行机消息环境先行实践\\
+1991 & Linus Torvalds 发布 Linux 内核雏形 & 集群节点通用操作系统逐步普及\\
+1993 & Top500 榜单起步 & 超算性能有了公开排名口径\\
+1992 & MPI Forum 形成 & 着手制定与机型无关的消息传递标准\\
+1994 & MPI-1 标准发布；Beowulf 项目启动 & 消息标准化与商品化组装两条路线并行\\
+1997 & OpenMP 首版规范；MPI-2 扩充 & 共享内存并行与消息标准各自演进\\
+2001 & IBM POWER4 双核处理器 & 早期片内多核商用代表\\
+2006 & NVIDIA G80 统一着色器架构 & GPU 通用计算的硬件基础\\
+2007 & CUDA 通用计算平台公开 & GPU 通用编程不必迂回图形 API\\
+2010 & NVIDIA Fermi 架构推出 & 片上存储与线程调度改进\\
+2012 & Titan 加速集群投产 & GPU 进入顶级超算行列的代表部署\\
+2018 & MLPerf 基准启动；BF16 进入深度学习栈 & AI 负载基准与低精度实践扩展\\
+2022 & Frontier 成为公开 Exascale 级代表；FP8 进入讨论 & 百亿亿次量级部署与更窄格式探索\\
+2023 & Aurora 系统部署 & 多厂商加速器进入国家级集群\\
+2020s & HPC 与 AI 集群在硬件与栈上交汇 & 共用底座与负载差异并存\\
 \end{longtable}
 
 % @appendix D
@@ -81,24 +220,24 @@
 
 % 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 主频越高算力越强：算力是核数、频率与单周期工作量的乘积，向量宽度同样关键。
+  \item 理论峰值就是程序能跑到的速度：峰值是满载上限，实测受访存、依赖与串行段约束。
+  \item 一条 FMA 只算一个 FLOP：标准口径乘加按 2 个 FLOP 计，混口径会失真。
+  \item 内存够大就不用管局部性：容量解决装得下，访问快慢仍由局部性决定。
+  \item 带宽越高延迟就越低：带宽与延迟由不同因素决定，二者不互为倒数。
+  \item cache 命中与否对总时间影响不大：慢层代价高出快层许多，缺失率小幅上升即拉高 AMAT。
+  \item 程序慢一定是算力不够：访存受限负载即便峰值很高，执行部件也在空等数据。
+  \item 算术强度由硬件决定：强度是算法与数据布局的属性，可由复用与重构提高。
+  \item 一个程序的受限类型固定不变：重构算法、更换带宽或改变精度后，受限侧可能转移。
+  \item 线程和进程只是叫法不同：线程共享进程地址空间，进程地址空间相互独立。
+  \item 共享内存模型一定比分布式快：竞争同步与跨节点规模各有约束，优劣对照硬件判断。
+  \item 数据并行就是把任务复制多份：数据并行复制操作作用于不同分片，与任务并行来源不同。
+  \item 核数翻倍耗时至少减半：串行段不随核数减少，加速比受 Amdahl 天花板约束。
+  \item Amdahl 定律证明并行没有前途：它只刻画固定规模视角，固定时间放大规模是另一视角。
+  \item 弱扩展表现好则强扩展一定好：两类扩展口径不同，效率要分别度量。
+  \item 集合通信就是所有进程两两互发：集合操作按树形或环形骨架分层推进，步数远少于配对。
+  \item 网络带宽够大通信就不耗时：延迟与消息间隙仍占时间，小消息瓶颈常在等待。
+  \item 浮点加法满足结合律：有限位浮点每次舍入，不同求和次序结果可以不同。
+  \item 条件数大只是精度问题、不影响并行设计：病态问题解的可靠度受限，并行架构替代不了正则化。
+  \item 矩阵乘是纯计算问题不用管访存：低强度写法仍受带宽限制，数据组织是性能主要来源之一。
 \end{enumerate}
