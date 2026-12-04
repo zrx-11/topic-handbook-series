@@ -1,5 +1,7 @@
 {
   "title": "建筑学",
   "subtitle": "一部关于空间、结构与建造的手册",
-  "category": "工程与建造"
+  "group": "new",
+  "category": "工程与建造",
+  "note": "标题页正文现内联于 main.tex（legacy）；封面元数据以本文件为准。"
 }

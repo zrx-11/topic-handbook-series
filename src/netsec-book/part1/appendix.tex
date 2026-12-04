@@ -26,9 +26,105 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+保密 & Confidentiality & 报文内容只对授权方可读，对手截获密文得不到有意义明文。\\
+完整性 & Integrity & 报文未被未授权改动、插入或删除，篡改可被接收方检出。\\
+认证 & Authentication & 通信方可核验对方声称的身份，而不是默认报文来自署名方。\\
+不可否认 & Non-repudiation & 一方事后不能否认发出过某报文，通常依赖第三方可验的数字签名。\\
+可用性 & Availability & 授权方在需要时能够访问系统与数据，拒绝服务攻击针对此目标。\\
+对手模型 & Adversary model & 关于对手身份、能力与可见材料的一组明确假设，分能看到什么、能做什么、要达到什么目的。\\
+唯密文攻击 & Ciphertext-only attack & 对手只持有截获密文的可见材料档位。\\
+已知明文攻击 & Known-plaintext attack & 对手持有若干明密文对的可见材料档位。\\
+选择明文攻击 & Chosen-plaintext attack & 对手可自选明文并得到对应密文的可见材料档位。\\
+选择密文攻击 & Chosen-ciphertext attack & 对手可自选密文并获得解密结果的可见材料档位。\\
+被动对手 & Passive adversary & 只监听与分析、不改动信道的对手。\\
+主动对手 & Active adversary & 可拦截、重放、伪造、拼接报文甚至冒充一方的对手。\\
+密码原语 & Cryptographic primitive & 可单独调用的基础构件，如分组加密、哈希、MAC、签名与密钥交换函数。\\
+协议 & Protocol & 多方按约定次序交换报文的规则序列，把原语编排为复合任务。\\
+安全归约 & Security reduction & 若存在攻破协议的对手即可攻破底层原语或难题，从而把协议安全归结为原语安全。\\
+口令熵 & Password entropy & 口令在字符空间中的不确定性，$H=L\log_2 N$，单位比特。\\
+对称加密 & Symmetric encryption & 加密与解密使用同一密钥 $k$ 的体制。\\
+分组密码 & Block cipher & 把明文切成固定长度块、逐块做可逆置换的分组加密骨架。\\
+流密码 & Stream cipher & 用密钥流逐比特或逐字节与明文组合的加密骨架。\\
+混淆 & Confusion & 使密钥与密文关系复杂化的一轮设计手段。\\
+扩散 & Diffusion & 使明文一个改动散布到多个密文块的一轮设计手段。\\
+AES & Advanced Encryption Standard & 现行主流分组密码标准，分组 128 比特，密钥 128/192/256 位，轮数 10/12/14。\\
+工作模式 & Mode of operation & 把分组密码扩展到任意长报文的规则序列，如 ECB、CBC、CTR。\\
+初始化向量 & Initialization vector, IV & 模式规定的随机或不可预测输入，不要求保密但同密钥下不得复用。\\
+填充 & Padding & 把末块补齐到分组长度的内容，解密后须可识别并剥离。\\
+哈希函数 & Hash function & 把任意长报文映射为固定长度摘要的公开函数，不持有密钥。\\
+摘要 & Digest & 哈希函数输出的固定长度比特串。\\
+抗原像 & Preimage resistance & 给定随机目标摘要，找不到对应报文的性质。\\
+抗第二原像 & Second-preimage resistance & 给定已知报文，找不到另一不同报文同摘要的性质。\\
+抗碰撞 & Collision resistance & 对手自由挑选两条消息，找不到同摘要消息对的性质。\\
+消息认证码 & Message authentication code, MAC & 带共享密钥的认证函数，签发可核验标签。\\
+标签 & Tag & MAC 或 AEAD 随报文附上的认证校验值。\\
+HMAC & Hash-based MAC & 基于哈希函数双层嵌套构造 MAC 的标准结构。\\
+带认证的加密 & Authenticated encryption with associated data, AEAD & 一次调用同时产出密文与认证标签、先验标签后解密的构造。\\
+关联数据 & Associated data & 不保密但纳入标签计算的报头、序号、版本等字段。\\
+认证因子 & Authentication factor & 证明身份所依据的类别，分知识、持有、固有三类。\\
+知识因子 & Something you know & 只有主体知道的秘密，如口令、PIN。\\
+持有因子 & Something you have & 主体持有的物件，如硬件令牌、手机验证码。\\
+固有因子 & Something you are & 主体生理或行为特征，如指纹、面部识别。\\
+多因素认证 & Multi-factor authentication, MFA & 同时使用两类及以上不同性质因子的认证方式。\\
+盐 & Salt & 每条口令随机生成的唯一附加串，使相同口令摘要不同，抵御批量彩虹表。\\
+挑战响应 & Challenge-response & 认证方发随机挑战值，被认证方用密钥或私钥计算响应回送核验。\\
+挑战值 & Challenge & 挑战响应协议中由认证方发出的随机一次性数值。\\
+会话认证 & Session authentication & 握手通过后用会话密钥保护后续报文并核验新鲜性的过程。\\
+公钥证书 & Public-key certificate & 绑定主体身份与公钥、由签发方私钥签名的数据结构。\\
+证书颁发机构 & Certification authority, CA & 受信任、为主体签发证书的第三方机构。\\
+信任链 & Trust chain & 从实体证书逐级追溯到签发 CA 证书的层级序列。\\
+信任锚 & Trust anchor & 核验方本地预先信任的根证书，是信任链追溯终点。\\
+公钥 & Public key & 可公开分发、用于加密或验签的密钥。\\
+私钥 & Private key & 由主体独自保密、用于解密或签名的密钥。\\
+陷门单向函数 & Trapdoor one-way function & 正向易算、逆算需陷门信息、掌握陷门可反向求解的函数。\\
+离散对数问题 & Discrete logarithm problem, DLP & 由群元素 $g^a$ 求私密指数 $a$ 的困难问题。\\
+生成元 & Generator & 模乘法群中可生成群元素的基准元素 $g$。\\
+模幂 & Modular exponentiation & 求 $g^a\bmod p$ 的运算，常用平方乘算法完成。\\
+大整数分解 & Integer factorization & 由模数 $n=pq$ 反推素因子 $p$、$q$ 的困难问题。\\
+数字签名 & Digital signature & 私钥对报文摘要签发、公钥可核验的认证机制，支持不可否认。\\
+密钥交换 & Key exchange & 通信双方在信道上协商出同一共享密钥的协议过程。\\
+前向保密 & Forward secrecy & 每轮会话用临时密钥对、会后销毁，长期私钥泄露不回溯解开旧会话。\\
+RSA & Rivest–Shamir–Adleman & 依托大整数分解困难的公钥体制，可加密可签名。\\
+模数 & Modulus & RSA 中 $n=pq$ 的乘积，其比特位数即密钥长度口径。\\
+握手 & Handshake & 传业务报文前交换密码参数、身份材料与密钥素材的协议阶段。\\
+密码套件 & Cipher suite & 会话所用对称算法、哈希、密钥交换与认证算法的组合。\\
+一次往返 & One-RTT, 1-RTT & 在一个来回内完成协商、认证与建钥的握手方式。\\
+密钥派生函数 & Key derivation function, KDF & 从共享秘密材料派生多条会话密钥的函数。\\
+HKDF & HMAC-based KDF & 分提取与扩展两步的常用密钥派生函数。\\
+会话状态 & Session state & 握手后双方维护的会话密钥、序号、参数、身份与新鲜性记录。\\
+重放 & Replay & 对手截获旧报文后重新发送，企图让接收方当成新报文处理。\\
+新鲜性 & Freshness & 报文属于本次会话、非旧消息的性质，由挑战、时间戳或序号保证。\\
+序列号 & Sequence number & 为会话报文编号的单调递增数值，支撑乱序重排与重放检出。\\
+协议状态机 & Protocol state machine & 把协议划分为有限状态、按规定消息迁移、非法消息拒绝的模型。\\
+攻击面 & Attack surface & 系统中可被对手触及与利用的入口、接口与痕迹总和。\\
+中间人攻击 & Man-in-the-middle, MITM & 对手居于双方信道之间，分别冒充两侧身份并可偷听篡改。\\
+降级攻击 & Downgrade attack & 对手篡改版本或套件协商，迫使双方退回旧协议或弱算法。\\
+边界校验 & Bounds checking & 对输入长度、偏移与缓冲区容量做一致性核对。\\
+越界读取 & Out-of-bounds read & 按报文声称长度访问缓冲区之外内存的缺陷，可带出敏感材料。\\
+填充预言机 & Padding oracle & 服务端对填充正误给出可区分响应，供对手逐字节探测密文。\\
+侧信道 & Side channel & 算法运算在物理或运行层面留下的伴随痕迹，不改动输入输出。\\
+时序攻击 & Timing attack & 测量不同输入下运算耗时差异的侧信道手段。\\
+功耗分析 & Power analysis & 测量设备供电波动提取密钥信息的侧信道手段。\\
+故障注入 & Fault injection & 通过电压、时钟或环境干扰诱导错误运算的攻击手段。\\
+供应链攻击 & Supply-chain attack & 在软件到达部署方之前污染开发、构建或分发环节的攻击。\\
+依赖链 & Dependency chain & 应用从上游源码、第三方库、包管理器到构建产物的来源序列。\\
+投毒 & Poisoning & 在依赖包、更新镜像或构建产物中植入恶意内容的行为。\\
+安全强度 & Security strength & 体制在给定对手模型与资源上界下抵抗突破的量级刻度。\\
+纵深防御 & Defense in depth & 布置多层相互独立防线，单层失效不直接导致全局失守。\\
+最小权限 & Least privilege & 主体只持有完成职责所需的最小访问范围。\\
+密钥生命周期 & Key lifecycle & 密钥从生成、分发、存储、使用、轮换到销毁的完整阶段。\\
+密钥轮换 & Key rotation & 按周期或怀疑泄露后更换密钥，限制单钥保护范围与时长。\\
+残余风险 & Residual risk & 采取设防措施后仍然保留的风险，须写明依据与复核条件。\\
+包过滤 & Packet filtering & 逐报文检查地址、端口、协议类型并按规则放行丢弃的无状态过滤。\\
+状态检测 & Stateful inspection & 在过滤之外维护连接状态表，后续报文须匹配已有状态才放行。\\
+零信任 & Zero trust & 信任依据从网络位置转向每次访问的身份、设备与权限的访问思路。\\
+可信执行环境 & Trusted execution environment, TEE & 硬件隔离出的受保护执行区域，区外特权软件不能直接读取篡改。\\
+远程证明 & Remote attestation & 依赖方核验远端 TEE 内运行代码与配置的过程，测量值由硬件签名回报。\\
+硬件信任根 & Root of trust & 设备启动链中最先被信任的最小度量与验证组件。\\
+后量子密码 & Post-quantum cryptography, PQC & 在经典计算机上抵抗量子攻击、依托格/哈希/编码等新难题的密码体制。\\
+先收集后解密 & Harvest now, decrypt later, HNDL & 对手现在截获长期密文，待未来量子能力可用时回溯解密的威胁情景。\\
+混合交换 & Hybrid key exchange & 一轮内并行经典临时交换与后量子封装、共同派生会话密钥的过渡方案。\\
+生日问题 & Birthday problem & 一定数量消息下出现同摘要对的概率问题，决定抗碰撞门槛约 $2^{n/2}$。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +145,26 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+口令熵 & $H=\log_2 N^L=L\log_2 N$，$N$ 字符集大小，$L$ 长度，空间 $N^L=2^H$。\\
+对称加解密 & $C=E_k(P)$，$P=D_k(C)$，$E_k$ 与 $D_k$ 共用密钥 $k$。\\
+CBC 链式 & $C_0=\mathrm{IV}$，$C_i=E_k(P_i\oplus C_{i-1})$，$P_i=D_k(C_i)\oplus C_{i-1}$。\\
+CTR 密钥流 & $C_i=P_i\oplus s_i$，密钥流由计数器加密生成，可并行解密。\\
+哈希摘要 & $h=H(m)$，$H$ 为公开哈希函数，输出 $n$ 位摘要。\\
+碰撞概率 & $P_{\mathrm{coll}}\approx 1-\exp(-q^2/2^n)$，$q$ 条消息，$n$ 位摘要。\\
+碰撞门槛 & 过半消息量 $q\approx 2^{n/2}$；抗原像门槛 $2^n$。\\
+MAC 标签 & $\mathrm{tag}=\mathrm{Mac}_k(m)$，接收方用同一密钥重算比对。\\
+HMAC & $\mathrm{HMAC}_k(m)=H((k\oplus\mathrm{opad})\Vert H((k\oplus\mathrm{ipad})\Vert m))$。\\
+RSA 模数 & $n=pq$，$\varphi(n)=(p-1)(q-1)$。\\
+RSA 密钥关系 & $ed\equiv 1\pmod{\varphi(n)}$，$e$ 公开，$d$ 私密。\\
+RSA 加解密 & $c=m^e\bmod n$；$m=c^d\bmod n$。\\
+DH 共享密钥 & $A=g^a$，$B=g^b$，$K=B^a=A^b=g^{ab}\bmod p$。\\
+强度档位对照 & 128 比特对称强度约对应 3072 比特 RSA、256 比特 ECC。\\
+攻击优势 & $\mathrm{Adv}=\Pr[\text{猜对}]-1/2$，即超出随机猜测基线的幅度。\\
+穷举期望时间 & $T\approx 2^{b-1}/r$，$b$ 密钥位数，$r$ 尝试速率（次/秒）。\\
+HKDF 提取 & $\mathrm{PRK}=\mathrm{HKDF\text{-}Extract}(\mathrm{salt},\mathrm{IKM})$。\\
+HKDF 扩展 & $\mathrm{OKM}=\mathrm{HKDF\text{-}Expand}(\mathrm{PRK},\mathrm{info},L)$。\\
+盐与口令摘要 & 存储 $\mathrm{H}(\mathrm{salt}\Vert\text{口令})$，盐每条随机唯一。\\
+密钥空间 & $2^b$ 个候选，平均命中在中段取 $2^{b-1}$ 次尝试。\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +172,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,34 +185,57 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1973 & NBS 公开征集数据加密标准 & 推动对称加密形成公开标准参照。\\
+1974 & IBM 提出 Lucifer 算法 & DES 的直接前身方案。\\
+1976 & Diffie 与 Hellman 发表《New Directions in Cryptography》 & 提出公钥思想与 DH 密钥交换结构。\\
+1977 & RSA 方案设计完成；DES 作为 FIPS 46 发布 & 公钥构造与首个公开分组标准同年定型。\\
+1978 & RSA 论文发表；Merkle 发表不安全信道安全通信 & 公钥加密与独立协商路线见诸文献。\\
+1983 & MIT Project Athena 启动 & Kerberos 集中式网络认证由此发端。\\
+1988 & Morris 蠕虫在互联网扩散 & 暴露主机互信与横向扩散问题，推动隔离讨论。\\
+1988 & Kerberos 第四版成型 & 票据与会话密钥结构在局域网环境落地。\\
+1993 & Kerberos 第五版由 RFC 1510 发布 & 协议结构与跨域能力得到规范整理。\\
+1995 & Netscape 发布 SSL 2.0 & Web 传输安全进入浏览器工程实践。\\
+1996 & SSL 3.0 成形 & 握手与证书结构为后续 TLS 奠定基础。\\
+1997 & HMAC 定为 RFC 2104；NIST 启动 AES 征集 & 带密钥认证构造标准化，对称换代启动。\\
+1999 & AES 选出五名决赛者；三重 DES 过渡 & 旧体制退役过渡与新算法评估并行。\\
+2000 & NIST 选定 Rijndael 为 AES 候选 & 新一代分组密码方案落定。\\
+2001 & AES 作为 FIPS 197 正式发布 & 对称分组标准完成换代交接。\\
+2004 & MD5 等哈希函数实际碰撞结果公布 & 推动完整性与认证职责收回带密钥机制。\\
+2007 & GCM 认证加密模式成为 NIST SP 800-38D & 带认证加密获得标准模式参照。\\
+2010 & Kindervag 提出零信任概念框架 & 信任依据从网络位置转向身份与策略。\\
+2013 & Intel SGX 公布 & 处理器内置隔离执行环境进入工程视野。\\
+2015 & ChaCha20-Poly1305 定为 RFC 7539 & 流密码与专用 MAC 组合成为常用 AEAD。\\
+2017 & SHA-1 实际碰撞演示（SHAttered） & 抗碰撞用途上 SHA-1 退出新设计。\\
+2018 & TLS 1.3 由 RFC 8446 发布 & 一次往返握手，移除静态 RSA 密钥传输位置。\\
+2019 & 机密计算联盟成立 & 推动受保护计算的通用接口与实践。\\
+2020 & NIST SP 800-207 发布；SolarWinds 更新事件披露 & 零信任架构成参考结构，供应链风险进入主线视野。\\
+2022 & NIST 选定首批四个后量子算法 & 后量子标准从评估走向选定节点。\\
+2024 & FIPS 203/204/205 发布；XZ Utils 后门披露 & 首批后量子正式标准落地，供应链投毒再受关注。\\
 \end{longtable}
 
 % @appendix D
 \chapter{二十条常见误解}
 \markboth{附录 D\quad 二十条常见误解}{附录 D\quad 二十条常见误解}
 
-% 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 「报文经过加密，系统就是安全的」。加密只对应保密目标，不保证身份真实、报文未改或服务可用，五类目标须分别设防。
+  \item 「对手越聪明越难防，安全主要靠选更复杂的算法」。对手约束首先是资源与可见材料，多数突破走实现、弱随机数与配置失误，而非攻破数学结构。
+  \item 「完整性是保密性的副产品，加密过的报文改不了」。加密不自动检测改动，重放与拼接仍可发生，完整性须由 MAC 或签名承担。
+  \item 「密钥越长算法越安全，模式用哪个无所谓」。模式决定长报文是否泄露结构，ECB 下长密钥也遮盖不了块级重复，二者是并列两道关。
+  \item 「IV 是保密参数，泄露等于密钥泄露」。IV 不要求保密，规范要求不可预测且不复用；真正泄密来自同密钥下 IV 或计数器区间重复。
+  \item 「对称加密能够抵御中间人冒充」。对称体制解决明文保密，不核验身份；中间人可截获重放，冒充须靠认证协议与签名。
+  \item 「哈希就是一种加密，拿到摘要可以解密原文」。哈希是单向压缩函数，不持密钥、不设逆运算，找原文属抗原像问题而非解密。
+  \item 「摘要长度 $n$ 位，抗原像与抗碰撞门槛都是 $2^n$」。碰撞受生日问题支配，门槛约 $2^{n/2}$，只有抗原像按全长 $2^n$ 计。
+  \item 「报文后附一段裸哈希就能校验篡改」。裸哈希无密钥，伪造者可改报文重算摘要，完整性标签必须由 MAC 或签名签发。
+  \item 「强口令就等于强身份认证」。口令只是知识因子，可被钓鱼或复用泄露；单因子强度再高也不替代多因素安排。
+  \item 「证书就是一段公钥，保存下来即可」。证书价值在于身份与公钥的签名绑定，离开签发链与有效期检查，裸公钥不说明属于谁。
+  \item 「登录认证通过一次，后面整条会话都自动可信」。握手只证明初始身份，会话期间仍需密钥保护与新鲜性检查，中途冒充要靠会话认证识别。
+  \item 「公钥算法比对称加密高级，应当用公钥加密全部报文」。公钥解决分发与签名，单比特成本与密钥长度更高，工程惯例是公钥协商会话密钥、对称保护批量数据。
+  \item 「DH 交换完成，就确认了对面身份」。纯 DH 只协商共享秘密，中间人可分别协商，身份核验须叠加证书链或签名挑战。
+  \item 「RSA 安全是因为大数乘法算不动」。安全依托分解 $n=pq$ 困难，正向乘法本来就快，真正门槛在已知素数反推。
+  \item 「标准协议经过公开评审，实现出来自然没有漏洞」。评审覆盖规范设计，不覆盖逐行代码的边界核对与错误分支，多数真实事故是实现缺陷。
+  \item 「侧信道只有物理接触设备才遇到，远程服务不涉及」。远程可测响应时间、重试与错误差异，时序信号不需接触硬件，恒定时间纪律对网络服务同样必要。
+  \item 「供应链风险属于采购环节，与协议设计无关」。供应链改变软件来源与更新渠道的信任前提，来源签名与依赖最小化是协议工程纪律的一部分。
+  \item 「安全是产品装上就有的永久属性」。安全状态随攻击进展、配置漂移与依赖更新变化，需要持续核对威胁模型与残余风险。
+  \item 「残余风险应当降到零，否则方案不合格」。零残余风险在现实约束下不存在，工程上是评估可能性与影响后有依据地接受剩余风险并写明复核条件。
 \end{enumerate}

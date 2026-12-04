@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,17 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、标幺值基准归算。}输入：元件有名值参数、厂家给定额定基准下的电抗标幺值、系统选定的 $S_B$ 与 $U_B$。做法：先按 $Z_B=U_B^{2}/S_B$ 求基准阻抗，有名值除以 $Z_B$ 得标幺值；厂家参数按 $X_{\mathrm{pu,sys}}=X_{\mathrm{pu,rated}}(S_B/S_N)(U_N^{2}/U_B^{2})$ 换算。边界：暂态与次暂态电抗须在同一基准下给出；变压器采用非额定分接头时按实际变比修正。代价：标幺值必须连同基准一起报告，脱离基准的数字没有物理意义。
+
+\noindent\textbf{二、线路电压降落近似估算。}输入：线路串联阻抗 $R+jX$、末端功率 $P_2+jQ_2$、末端电压 $U_2$。做法：纵分量 $\Delta U=(P_2R+Q_2X)/U_2$，横分量 $\delta U=(P_2X-Q_2R)/U_2$，末端电压幅值按相量合成。边界：近似式 $U_2\approx U_1-(PR+QX)/U$ 只在 $X\gg R$、功角小时成立；配电网 $R/X$ 比值高时电阻项与横分量不能略。代价：近似式用于快速校核，深跌落与低电压工况须回到完整相量计算。
+
+\noindent\textbf{三、潮流迭代与残差校验。}输入：网络拓扑、元件参数、节点注入条件。做法：组装 $Y_{\mathrm{bus}}$，按 PQ／PV／平衡节点分类，牛顿-拉夫逊法用雅可比矩阵修正电压，收敛判据取功率残差小于 $10^{-3}\sim10^{-4}$ pu。边界：PV 节点无功越限后转 PQ 节点固定无功为限值；不收敛多对应电压越限、无功不足或网络孤岛，不是算法偶然失败。代价：潮流只给稳态工况，不含转子摇摆与励磁调节动态。
+
+\noindent\textbf{四、戴维南等值短路电流估算。}输入：故障前电压 $U_f$、从故障点看进去的系统等值阻抗 $Z_{th}$。做法：次暂态短路电流 $I''_k=U_f/|Z_{th}|$，冲击电流 $i_{sh}=k_{sh}\sqrt2 I''_k$；不对称故障按对称分量法把三个序网在故障端口串并联连接。边界：金属性短路、忽略负荷与过渡电阻；电动机近端反馈电流需另计。代价：结果为稳态等值与包络值，不替代保护动作后的全波形暂态仿真。
+
+\noindent\textbf{五、保护整定与灵敏度校验。}输入：最大、最小运行方式下的短路电流、最大负荷电流、可靠系数与返回系数。做法：动作电流 $I_{op}=K_{rel}K_{ss}I_{L,\max}/K_{re}$，灵敏度 $K_{sen}=I_{k,\min}/I_{op}$，近后备与远后备分别对照规程下限。边界：定值依赖运行方式估计，网络发展与新电源接入后须定期复核；过渡电阻、负荷阻抗与振荡对距离保护测量有影响。代价：灵敏性与可靠性、选择性与速动性相互制约，不能把动作门槛一味压低。
+
+\noindent\textbf{六、PV 曲线电压裕度估算。}输入：固定网络下逐步加重负荷得到的一族运行点。做法：找到鼻点 $P_{\max}$、$U_{\max\mathrm{点}}$，功率裕度 $M_P=(P_{\max}-P_0)/P_0$，电压口径裕度 $M_U=(U_0-U_{\max\mathrm{点}})/U_0$。边界：鼻点下支不作为可行运行方式；曲线按恒定功率因数加重，未计负荷动态与低压切负荷动作。代价：静态裕度回答当前工况离鼻点多远，扰动后能否恢复要靠长时间尺度仿真。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +47,20 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+系统基准容量 & $S_B=100$ MVA & 工程常用统一基准，部一第 1 章算例口径。\\
+220 kV 级基准阻抗 & $Z_B=484\,\Omega$ & $U_B=220$ kV、$S_B=100$ MVA 时 $Z_B=U_B^{2}/S_B$，部一第 1 章。\\
+220 kV 级基准电流 & $I_B\approx262.4$ A & $I_B=S_B/(\sqrt{3}U_B)$，部一第 1 章。\\
+常见输电电压等级 & 220 / 330 / 500 / 750 / 1000 kV & 跨区干线可达 750 kV 乃至 1000 kV，部一第 1 章。\\
+配电网用户端电压 & 380 V / 220 V & 经 110、35、10 kV 逐级降压到用户端，部一第 1 章。\\
+稳态电压允许偏差 & 常用 $\pm5\%$ & 各节点电压落在额定值允许偏差内，部一第 3 章。\\
+距离保护 I 段 & $Z_{set,I}\approx0.80\,Z_L$ & 躲开下一线路出口，保护本线约 80\% 长度，部一第 7 章。\\
+保护灵敏度下限 & 近后备 1.3～1.5；远后备 1.2 & 按最小短路电流校验，低于下限须调整定值，部一第 7 章。\\
+冲击系数 & $k_{sh}=1.8$ & 远离电源的大电阻回路可取 1.3～1.5，部一第 6 章。\\
+保护时限级差 & 约 $0.3\sim0.5$ s & 上一级动作时限比下一级大一个级差以保选择性，部一第 7 章。\\
+潮流收敛阈值 & $10^{-3}\sim10^{-4}$ pu & 功率残差或电压修正量进入该量级判为收敛，部一第 4 章。\\
+同步稳定判据 & $S_E=P_{\max}\cos\delta_0>0$ & 小扰动下同步转矩系数为正才具有同步稳定能力，部一第 5 章。\\
+弱网短路比示例 & $SCR$ 由 3.0 降到 1.5 以下 & 比值低为弱网工况，具体限值以现行并网规程为准，部二第 11 章。\\
+线路充电无功 & $Q_C=U^{2}B$ & 轻载长线路可能超过传输的感性无功，部一第 2 章。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +81,45 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1882 & 直流集中供电 & Edison 直流电站把发电、电缆、负荷与表计组织成低压并联系统，受换向器与铜耗限定在小半径。\\
+1890s & 多相交流与输电竞争 & Tesla 感应电机专利、劳芬—法兰克福试验与尼亚加拉工程凑齐变压、电动机与多相同步成套条件。\\
+1920s & 高压输电与区域联网 & 输电电压抬升到 110 kV 及以上，城市电网经联络线并列，互济共享备用；跨区调度体系稍后形成。\\
+1930–1950s & 控制概念进入电网 & 调速器与励磁调节普及，Wiener 控制论提供反馈语言，交流计算台用模拟网络校核潮流与稳定。\\
+1960s & 计算机潮流与最优潮流 & Ward–Hale 数字潮流、稀疏矩阵技术使大规模节点可解；Carpentier 提出含网络约束的最优潮流模型。\\
+1970s & 事故教训与保护准则 & 1965 北美停电、1977 纽约停电推动保护配合与稳定准则修订，N-1 校核成为安全基线。\\
+1980s & 直流输电与柔性交流装置 & 晶闸管阀取代汞弧阀，HVDC 与 FACTS 把可控变流装置放入输电网络，装置动态进入分析框架。\\
+1990s & 放松管制与电力市场 & 英国电力池、美国能源政策法推动厂网分离与开放接入，节点电价计入网络阻塞约束。\\
+2000s & 风电光伏与分布式电源 & 欧洲陆上风电批量建设，并网导则补充故障穿越与功率控制要求；分布式电源接入配电网。\\
+2010s & 新能源基地与柔性直流 & 特高压骨干通道建设，VSC 柔直示范工程建成，基地外送与消纳口径成为规划重点。\\
+2020s & 构网型变流器与新型系统 & 跟网型在弱网下的局限进入视野，构网控制与新型电力系统处于研究、示范与标准研制并行阶段。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 20 条（20 章各选一题），verify 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：取 $S_B=100$ MVA、$U_B=110$ kV，$Z_B=110^{2}/100=121\,\Omega$，$I_B=100/(\sqrt3\times110)\approx0.525$ kA；基准量随基准容量与基准电压一同确定。
+  \item 第 2 章选题：$S_N=120$ MVA、$u_k\%=10.5$ 归算到 $S_B=100$ MVA，$X_{T,\mathrm{pu}}=0.105\times100/120\approx0.0875$；厂家参数须先归算到系统基准再入网。
+  \item 第 3 章选题：$R=8\,\Omega$、$X=30\,\Omega$，末端 $P=50$ MW、$Q=20$ MVAr、$U=110$ kV，纵分量 $\Delta U=(50\times8+20\times30)/110\approx9.09$ kV；无功流过电抗是压降主因。
+  \item 第 4 章选题：$z=0.05+j0.15$ pu，$|z|^{2}=0.025$，$y=(0.05-j0.15)/0.025=2-j6$ pu；支路导纳由阻抗取倒数得到。
+  \item 第 5 章选题：$P_m=0.6$ pu、$P_{\max}=1.2$ pu，稳态功角 $\delta_0=\arcsin(0.6/1.2)=30^\circ$；运行点满足 $P_m=P_e$。
+  \item 第 6 章选题：$Z_{th}=0.10+j0.30$ pu，$|Z_{th}|\approx0.316$ pu，$I''_{k,\mathrm{pu}}=1.00/0.316\approx3.16$ pu；短路电流由故障点等值阻抗决定。
+  \item 第 7 章选题：$I_{L,\max}=260$ A、$K_{rel}=1.2$、$K_{ss}=1.3$、$K_{re}=0.85$，$I_{op}=1.2\times1.3/0.85\times260\approx478$ A；灵敏度按最小短路电流与动作电流之比校验。
+  \item 第 8 章选题：两机组微增率 $0.05P_1+15$、$0.04P_2+20$，总负荷 250 MW，联立等微增率与 $P_1+P_2=250$，得 $P_1\approx166.7$ MW、$P_2\approx83.3$ MW；达到出力限值的机组按边界运行。
+  \item 第 9 章选题：相同传输功率下电压由 110 V 提到 220 V，电流降为一半，$I^{2}R$ 线路损耗降为四分之一；早期直流高损耗是低压大电流的结果，不是直流原理固有缺陷。
+  \item 第 10 章选题：$P$ 与 $\cos\varphi$ 固定时 $I\propto1/U$，导线截面比为电压比平方的倒数；提高电压等级是降低铜耗的根本途径。
+  \item 第 11 章选题：忽略电阻时 $P\approx EU\sin\delta/X$，在功角与电抗固定下 $P\propto U^{2}$；联网后多电源互济、负荷峰值错开共享装机。
+  \item 第 12 章选题：系统单位调节功率 $K=K_G+K_L$，频率偏差 $\Delta f=-\Delta P/K$；调速器本地闭环数秒响应，AGC 调整设定值恢复额定频率。
+  \item 第 13 章选题：潮流给定网络与注入求电压幅值、相角与支路功率；最优潮流在潮流方程、支路限额、电压与出力限值约束内调整注入使目标最优，两者求解对象不同。
+  \item 第 14 章选题：N-1 校核中断开一回线路后，剩余线路潮流增大，与该线限额比较；过载后后备保护动作，励磁、调速与负荷特性改变临界切除时间与边界。
+  \item 第 15 章选题：直流换流器触发滞后消耗无功，动态无功补偿容量约为传输功率的数成；HVDC 直流侧不要求两端同步并列，无相对功角。
+  \item 第 16 章选题：竞争均衡下各机组边际成本相等，成本曲线由报价替代；阻塞时节点电价分化，价差反映潮流约束的影子成本。
+  \item 第 17 章选题：风机转子动能不直接响应电网频率，接入后系统等效惯量 $H$ 减小；新能源出力波动来自预测误差、爬坡、故障脱网与无功支撑多重因素。
+  \item 第 18 章选题：消纳率 $=$（可发电 $-$ 弃发）/ 可发电；通道周期长于电源装机，容量不足时只能限制出力，并网导则对功率控制、故障穿越与电压支撑提出要求。
+  \item 第 19 章选题：跟网型经锁相环跟踪电网相位输出电流；构网型直接控制端口电压幅值与相位，对外近似电势源；短路比 $SCR=S_{ac}/S_{conv}$，比值低为弱网。
+  \item 第 20 章选题：网架先满足 N-1 与短路容量要求，再比较投资与损耗；规划场景覆盖高峰、低谷、检修与极端天气，调度优化与稳定限额、切除预案分层衔接。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +128,27 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Ward J B, Hale H W. Digital Computer Solution of Power Flow Problems. \emph{AIEE Transactions, Power Apparatus and Systems}, 1956.
+  \item Carpentier J. Contribution to the Economic Dispatch Problem. \emph{Bulletin de la Société Française des Électriciens}, 1962.
+  \item Wiener N. \emph{Cybernetics: or Control and Communication in the Animal and the Machine}. Cambridge: MIT Press, 1948.
+  \item Hingorani N G. Power Electronics in Electric Utility Systems. \emph{IEEE} 刊物论文，1988 年前后提出 FACTS 概念；原始表述以期刊论文为准。
+  \item Western Systems Coordinating Council. Report on the July 2 and August 10, 1996 Disturbances in the Western Interconnection. WSCC 事后报告，1996.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Hingorani N G, Gyugyi L. \emph{Understanding FACTS: Concepts and Technology of Flexible AC Transmission Systems}. New York: IEEE Press, 2000.
+  \item Kundur P, Paserba J, Ajjarapu V, et al. Definition and Classification of Power System Stability. \emph{IEEE/CIGRE Joint Task Force Report}, IEEE Transactions on Power Systems, 2004.
+  \item Taylor C W. \emph{Power System Voltage Stability}. New York: McGraw-Hill, 1994.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Grainger J J, Stevenson W D. \emph{Power System Analysis}. New York: McGraw-Hill, 1994.
+  \item Kundur P. \emph{Power System Stability and Control}. New York: McGraw-Hill, 1994.
+  \item Bergen A R, Vittal V. \emph{Power System Analysis}. 2nd ed. Upper Saddle River: Prentice Hall, 2000.
+  \item 陈珩. 《电力系统稳态分析》. 北京：中国电力出版社.
+  \item 贺家李, 宋从矩. 《电力系统继电保护原理》. 北京：中国电力出版社.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +169,53 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$P$ & Active Power，有功功率，单位 MW；首现部一第 1 章。\\
+$Q$ & Reactive Power，无功功率，单位 MVAr；首现部一第 1 章。\\
+$S$ & Apparent Power，视在功率，单位 MVA；首现部一第 1 章。\\
+p.u. & Per-Unit，标幺值；首现部一第 1 章。\\
+$S_B$ & Base Capacity，基准容量；首现部一第 1 章。\\
+$U_B$ & Base Voltage，基准电压；首现部一第 1 章。\\
+$Z_B$ & Base Impedance，基准阻抗，$Z_B=U_B^{2}/S_B$；首现部一第 1 章。\\
+PQ & PQ Bus，给定 $P,Q$ 的负荷节点；首现部一第 4 章。\\
+PV & PV Bus，给定 $P,U$ 的发电机母线节点；首现部一第 4 章。\\
+$Y_{\mathrm{bus}}$ & Bus Admittance Matrix，节点导纳矩阵；首现部一第 4 章。\\
+OPF & Optimal Power Flow，最优潮流；首现部二第 5 章。\\
+HVDC & High-Voltage Direct Current，高压直流输电；首现部二第 7 章。\\
+VSC-HVDC & Voltage-Source Converter HVDC，柔性直流输电；首现部二第 10 章。\\
+FACTS & Flexible AC Transmission System，柔性交流输电系统；首现部二第 7 章。\\
+SVC & Static Var Compensator，静止无功补偿器；首现部一第 3 章。\\
+SVG / STATCOM & Static Synchronous Compensator，静止同步补偿器；首现部一第 3 章。\\
+TCSC & Thyristor Controlled Series Capacitor，可控串联补偿；首现部二第 7 章。\\
+UPFC & Unified Power Flow Controller，统一潮流控制器；首现部二第 7 章。\\
+LMP & Locational Marginal Price，节点电价；首现部二第 8 章。\\
+AGC & Automatic Generation Control，自动发电控制（二次调频）；首现部一第 8 章。\\
+PSS & Power System Stabilizer，电力系统稳定器；首现部一第 5 章。\\
+DER & Distributed Energy Resource，分布式电源；首现部二第 9 章。\\
+N-1 & 单一元件断开后剩余网络仍须安全的校核准则；首现部一第 8 章。\\
+SCR & Short Circuit Ratio，短路比，$SCR=S_{ac}/S_{conv}$；首现部二第 11 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：1965 年北美东北部大停电}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1965 年 11 月 9 日，加拿大安大略与美国东北部部分区域发生大面积停电，线路故障与保护配合问题相继引发连锁动作，影响范围横跨多州多省；具体负荷损失与恢复时长见官方事故报告，不同转述数字有出入，记不准处待核。
+  \item 根因：直接原因是单回线路故障后保护定值与网络运行方式配合不当；结构性原因是跨区互联加深后，潮流转移与重载通道在故障中放大，区域间稳定准则与备用协调尚未跟上联网规模。
+  \item 可迁移教训：联网收益与耦合风险同时上升；保护配合、稳定限额与备用安排必须按事故后潮流校核，而不能只看正常运行方式。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：1977 年纽约市停电}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1977 年 7 月纽约市遭遇雷暴，相继发生线路故障与保护动作，形成长时间停电；事故复盘关注雷击、潮流转移与保护配合环节，报告原文为一手材料，恢复时长与负荷数字以官方报告为准。
+  \item 根因：直接原因是雷暴引起多重线路跳闸；结构性原因是供电通道重载、无功支撑偏紧，故障后潮流转移把剩余通道推向极限，保护相继动作导致城市供电被切断。
+  \item 可迁移教训：气象触发只是起点，扩大范围取决于通道潮流、无功裕度与保护动作次序；复盘要区分触发事件与使扰动扩大的结构性条件。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：1996 年美国西部两次停电}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1996 年 7 月与 8 月，美国西部 WSCC 互联系统先后发生两次大面积停电，暴露长距离输电通道重载、电压稳定与振荡问题；北美西部电网随后修订稳定准则与运行限额，事件记录见 WSCC 事后报告。
+  \item 根因：直接原因是通道故障后功角与电压失稳发展；结构性原因是远距离送电重载、无功补偿不足，经典稳定分析对连锁过程与电压稳定耦合覆盖不足，运行限额偏宽。
+  \item 可迁移教训：稳定问题要同时看功角、电压与振荡三类表现；准则修订来自事故后实测轨迹，运行限额必须留有稳定裕度，不能按稳态潮流单点校核。
 \end{itemize}

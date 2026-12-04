@@ -4,20 +4,13 @@
   "subtitle": "一部关于潮流、稳定与保护的手册",
   "category": "计算与机器",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "把电能从厂送到户：潮流与电压、稳定与故障、继电保护与调度、以及新能源接入带来的不确定性。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "电力系统",
-  "sub": "潮流、稳定与保护",
-  "order": 124,
-  "boundary": {
-    "with": [
-      "控制论",
-      "电力电子"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 109,
+    "bookmarks": 209,
+    "cjk_chars": 58481
+  },
+  "src_hash": "449d20e9d7e647a2b646ce42d381b6566b0c1e870dcdc1897975ebc55c2cf9eb"
 }

@@ -896,6 +896,41 @@
     "group": "new"
   },
   {
+    "order": "123",
+    "name": "集成电路设计",
+    "slug": "icdesign-book",
+    "file": "icdesign-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "124",
+    "name": "电力系统",
+    "slug": "powersystem-book",
+    "file": "powersystem-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "125",
+    "name": "建筑学",
+    "slug": "archi-book",
+    "file": "archi-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "126",
+    "name": "城市规划",
+    "slug": "urbanplan-book",
+    "file": "urbanplan-book.pdf",
+    "group": "new"
+  },
+  {
+    "order": "127",
+    "name": "交通工程",
+    "slug": "trafficeng-book",
+    "file": "trafficeng-book.pdf",
+    "group": "new"
+  },
+  {
     "order": "140",
     "name": "数学建模",
     "slug": "mathmodel-book",

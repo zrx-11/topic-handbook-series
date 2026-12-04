@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,15 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、对称密钥穷举估算。}输入密钥位数 $b$ 与尝试速率 $r$（次/秒），候选空间 $2^b$，平均命中在中段 $2^{b-1}$ 次尝试，期望时间 $T\approx 2^{b-1}/r$。适用条件：对手只在猜测密钥、结构本身无已知捷径；边界：若攻击走实现缺陷、弱随机数或口令复用，此估算不成立。
+
+\noindent\textbf{二、口令熵与空间估算。}取字符集大小 $N$ 与长度 $L$，熵 $H=L\log_2 N$，空间 $N^L=2^H$。适用条件：字符在集合内均匀独立选取；边界：人记忆规律、词典片段与站点复用会使实际熵低于公式值，须另按候选字典缩小空间。
+
+\noindent\textbf{三、生日碰撞门槛估算。}摘要 $n$ 位、消息 $q$ 条时碰撞概率 $P\approx 1-\exp(-q^2/2^n)$，过半门槛 $q\approx 2^{n/2}$。适用条件：对手可自由挑选消息；边界：抗原像仍按全长 $2^n$，不按半长计，两类门槛不可混用。
+
+\noindent\textbf{四、安全强度档位折算。}按公开对照口径，128 比特对称强度约对应 3072 比特 RSA、256 比特 ECC。适用条件：体制无已知结构性捷径；边界：折算随分析进展调整，选型须以现行标准文档为准，记不准的参数标注待核。
+
+\noindent\textbf{五、攻击面分层盘点。}按协议层、实现层、侧信道层、供应链层分别列出可被触及的入口、接口与痕迹，逐层标注已有控制与残余风险。适用条件：清单来自可核验的部署配置与代码路径；边界：盘点只覆盖已识别面，新接口与新依赖出现后须复核。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +45,15 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+AES 分组与轮次 & 分组 128 比特；密钥 128/192/256 位；轮数 10/12/14 & 分组固定，轮次随密钥档位变化，见 FIPS 197。\\
+对称强度对照 & 128 比特 ≈ RSA 3072 位 ≈ ECC 256 位 & 公开对照口径见 NIST SP 800-57。\\
+摘要长度用途 & 128 位档：抗碰撞门槛 $2^{64}$ 量级；256 位档：门槛 $2^{128}$ 量级 & 长摘要用于新设计，旧短档仅做兼容评估。\\
+MAC / AEAD 标签 & 典型标签 128 位上下 & 标签过短放大伪造概率，长度由规范与场景口径定。\\
+RSA 模数档位 & 2048 位、3072 位、4096 位 & 位数对应不同强度档位，2048 位的长期用途按现行标准复核。\\
+分组长度对照 & DES 分组 64 位；AES 分组 128 位 & 分组长度影响模式下的结构暴露，不与密钥长度混算。\\
+认证因子类别 & 知识因子、持有因子、固有因子 & 多因素须跨类别组合，同类多个不构成多因素。\\
+密钥生命周期 & 生成、分发、存储、使用、轮换、销毁 & 各阶段分别有控制与复核记录。\\
+后量子标准分工 & ML-KEM 封装、ML-DSA 签名、SLH-DSA 哈希签名、FN-DSA 格签名 & 2024 年首批正式标准分工，FN-DSA 截点仍在制定。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +74,49 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1976 & Diffie–Hellman 方案 & 公开提出公钥思想与离散对数上的交换结构。\\
+1977 & RSA 设计；DES 发布 & 公钥加密构造与对称分组标准同年定型。\\
+1978 & RSA 论文见刊 & 公钥可用于加密与签名的完整构造公开。\\
+1983 & Kerberos 启动 & 面向局域网的集中票据认证进入工程实践。\\
+1988 & Morris 蠕虫；Kerberos v4 & 暴露主机互信扩散问题，票据结构落地。\\
+1993 & Kerberos v5（RFC 1510） & 跨域与协议结构得到规范整理。\\
+1995–1996 & SSL 2.0 / 3.0 & Web 传输安全进入浏览器，握手与证书结构成形。\\
+1997 & HMAC（RFC 2104）；AES 征集 & 带密钥认证标准化，对称换代启动。\\
+1999 & 3DES 过渡；AES 决赛 & 旧体制退役过渡与新算法评估并行。\\
+2001 & AES（FIPS 197） & 对称分组完成换代交接。\\
+2004 & MD5 碰撞公布 & 推动完整性与认证职责收回带密钥机制。\\
+2010 & 零信任概念提出 & 信任依据从网络位置转向身份与策略。\\
+2013 & SGX 公布 & 处理器隔离执行环境进入工程视野。\\
+2017 & SHA-1 碰撞演示 & 抗碰撞用途上 SHA-1 退出新设计。\\
+2018 & TLS 1.3（RFC 8446） & 一次往返握手，移除静态 RSA 传输位置。\\
+2022 / 2024 & 后量子选定与 FIPS 203/204/205 & 后量子从评估走向选定，首批正式标准落地。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：安全目标分保密、完整性、认证、不可否认、可用性五类，对手模型要写明可见材料与主动/被动身份；不能以「防住聪明对手」代替约束描述。
+  \item 第 2 章选题：对称加密共用同一密钥，分组密码按块置换；CBC 链式依赖 IV，同密钥下 IV 不复用；模式选择与密钥长度是两道并列的关。
+  \item 第 3 章选题：哈希单向无密钥；抗原像门槛 $2^n$，抗碰撞门槛约 $2^{n/2}$；完整性须由 MAC 或签名签发，裸哈希可被重算绕过。
+  \item 第 4 章选题：认证因子分知识、持有、固有三类，跨类别组合才构成多因素；证书把身份与公钥签名绑定，核验要回到信任锚并查有效期与用途。
+  \item 第 5 章选题：RSA 依托大整数分解，DH 依托离散对数；公钥协商临时共享秘密，会话用对称体制保护批量数据；纯 DH 不核验身份，须叠加签名或证书。
+  \item 第 6 章选题：握手先协商套件、交换身份材料与密钥素材，再派生会话密钥；会话期间靠会话密钥、序号与新鲜性检查防重放，一次往返以减少来回为目标。
+  \item 第 7 章选题：攻击面分协议层、实现层、侧信道层、供应链层；中间人、降级、重放是协议层路线，越界读取与填充预言机是实现层路线，时序与功耗是侧信道路线。
+  \item 第 8 章选题：安全是随时间变化的状态；纵深防御布多层独立防线，最小权限限制范围，残余风险须评估可能性与影响后有依据接受并写明复核条件。
+  \item 第 9 章选题：1976 年 DH 把公开信道上的共享协商变为可行，难点归到离散对数；它本身不做身份认证，后续协议在此之上叠加证书与签名。
+  \item 第 10 章选题：1977 年 RSA 与 DES 并行定型；RSA 解决分发与签名，DES 承担批量对称加密；56 位密钥的可穷举性随专用硬件进展成为共识。
+  \item 第 11 章选题：Kerberos 用票据与会话密钥把认证集中到第三方；跨域信任沿票证委托链传递；第三方集中也带来单点与密钥保管风险。
+  \item 第 12 章选题：防火墙从包过滤到状态检测，按地址端口协议与连接状态过滤；分区压缩直接互信面，但边界位置本身会随业务搬移。
+  \item 第 13 章选题：TLS 在 Web 场景把证书链、套件协商与会话密钥串成握手；版本与套件协商须防降级；实现事故多在边界核对与错误分支，不在规范数学结构。
+  \item 第 14 章选题：AES 征集以公开评审选优；分组 128 比特、轮次随密钥档位变化；标准选定不等于实现天然无缺陷。
+  \item 第 15 章选题：碰撞公布改变了短摘要在完整性上的定位；可否认篡改的职责收回到 MAC 与签名；抗碰撞失效不代表抗原像同时失效。
+  \item 第 16 章选题：零信任把信任依据从网段位置转向每次访问的身份、设备与权限；位置只作为上下文信号；默认拒绝与逐项授权是配套口径。
+  \item 第 17 章选题：供应链攻击在代码到达部署方之前污染开发、构建或分发环节；来源签名、依赖最小化与物料清单覆盖上游来源判断；校验链路不单独识别维护者被冒用。
+  \item 第 18 章选题：先收集后解密情景要求现在就评估长期密文；混合交换一轮内并行经典临时交换与后量子封装；未完成标准不写成已淘汰，状态按选定、发布、部署区分。
+  \item 第 19 章选题：TEE 在硬件隔离区内保护运行时状态，远程证明回报测量摘要与签名；三态分别由静态加密、信道加密与 TEE 覆盖，一类加密不能替代其余两态。
+  \item 第 20 章选题：长时段看攻防不对称稳定存在：一方找一条路径即可，另一方须守住全部面；标准进展、事故教训与架构迁移是谱系判断的三条依据，趋势走向留待后续观察。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +125,27 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item W. Diffie, M. Hellman, \emph{New Directions in Cryptography}, IEEE Transactions on Information Theory, 1976.
+  \item R. Rivest, A. Shamir, L. Adleman, \emph{A Method for Obtaining Digital Signatures and Public-Key Cryptosystems}, Communications of the ACM, 1978.
+  \item NIST, FIPS 197 \emph{Advanced Encryption Standard}, 2001.
+  \item IETF, RFC 8446 \emph{The Transport Layer Security (TLS) Protocol Version 1.3}, 2018.
+  \item NIST, FIPS 203 / 204 / 205（ML-KEM、ML-DSA、SLH-DSA）, 2024.
 \end{itemize}
 
-\noindent\textbf{二、综述}
+\noindent\textbf{二、综述与标准文档}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item NIST SP 800-57 Part 1, \emph{Recommendation for Key Management: General}.
+  \item NIST SP 800-207, \emph{Zero Trust Architecture}, 2020.
+  \item IETF RFC 7457, \emph{Summarizing Known Attacks on Transport Layer Security (TLS) and Datagram TLS (DTLS)}, 2015.
+  \item A. J. Menezes, P. C. van Oorschot, S. A. Vanstone, \emph{Handbook of Applied Cryptography}, CRC Press, 1997.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item J. Katz, Y. Lindell, \emph{Introduction to Modern Cryptography}, Chapman \& Hall/CRC.
+  \item D. Stinson, \emph{Cryptography: Theory and Practice}, CRC Press.
+  \item W. Stallings, \emph{Cryptography and Network Security: Principles and Practice}, Pearson.
+  \item H. Delfs, H. Knebl, \emph{Introduction to Cryptography: Principles and Applications}, Springer.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +166,49 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+AES & Advanced Encryption Standard，分组 128 比特的现行对称标准（部一 2 章）。\\
+MAC & Message Authentication Code，带共享密钥的消息认证码（部一 3 章）。\\
+HMAC & Hash-based MAC，基于哈希双层嵌套的 MAC 构造（部一 3 章）。\\
+AEAD & Authenticated Encryption with Associated Data，带认证的加密（部一 3 章）。\\
+IV & Initialization vector，工作模式规定的不可预测输入（部一 2 章）。\\
+CA & Certification authority，签发公钥证书的受信第三方（部一 4 章）。\\
+DLP & Discrete logarithm problem，离散对数困难问题（部一 5 章）。\\
+RSA & Rivest–Shamir–Adleman，依托大整数分解的公钥体制（部一 5 章）。\\
+DH & Diffie–Hellman，离散对数上的公开密钥交换（部一 5 章）。\\
+KDF & Key derivation function，从共享秘密派生会话密钥的函数（部一 6 章）。\\
+HKDF & HMAC-based KDF，提取与扩展两步的派生函数（部一 6 章）。\\
+MFA & Multi-factor authentication，多因素认证（部一 4 章）。\\
+MITM & Man-in-the-middle，居于信道两侧冒充的中间人攻击（部一 7 章）。\\
+TLS & Transport Layer Security，Web 场景的传输层安全协议（部二 5 章）。\\
+SSL & Secure Sockets Layer，TLS 的前身协议系列（部二 5 章）。\\
+TEE & Trusted execution environment，硬件隔离的受保护执行环境（部二 11 章）。\\
+PQC & Post-quantum cryptography，后量子密码体制（部二 10 章）。\\
+HNDL & Harvest now, decrypt later，先收集后解密的回溯威胁情景（部二 10 章）。\\
+FIPS & Federal Information Processing Standards，美国联邦信息处理标准系列（部二 2 章）。\\
+RFC & Request for Comments，IETF 公开标准文档系列（部二 5 章）。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：Heartbleed（CVE-2014-0160）}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：2014 年 4 月，OpenSSL 心跳扩展在公开披露中被指出可越界读取内存，版本线与影响范围见官方公告；披露后受影响版本打补丁，受影响私钥与会话密钥按口径轮换。
+  \item 根因：直接原因是心跳报文声称长度与缓冲区实际容量之间缺少一致性核对，属实现层边界校验缺失；结构性原因是复杂密码库中边界错误不易被规范评审覆盖，敏感内存与正常数据共处同一地址空间。
+  \item 可迁移教训：协议规范正确不等于实现安全，边界核对、错误分支与内存隔离是独立防线；事故后除补丁外，须把曾暴露的长期与会话密钥纳入轮换口径。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：SolarWinds 更新事件（2020）}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：2020 年 12 月起，一批企业级软件更新被公开披露夹带未经授权内容；后续复盘聚焦构建与分发环节的异常，受影响组织按清单排查安装范围。具体入侵路径与时间节点以官方复盘为准，个别细节待核。
+  \item 根因：直接原因是更新软件在到达部署方之前的构建与分发环节被污染；结构性原因是部署方默认信任上游更新渠道，对构建来源、签名身份与物料清单的独立核验不足。
+  \item 可迁移教训：供应链信任是来源信任，不仅是产物校验；来源签名、依赖最小化、构建可追溯与异常发布检测须与产物摘要校验并列布置。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：XZ Utils 后门事件（CVE-2024-30962）}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：2024 年 3 月，XZ Utils 候选发布版本在公开测试与集成环境中被发现夹带针对 SSH 链路的异常构造；受影响候选版本未进入主流稳定发行渠道，具体包版本号与受影响范围以安全公告为准。
+  \item 根因：直接原因是上游维护过程中混入了长期经营的异常账号与构造代码；结构性原因是开源依赖的人工信任判断、合并审查与自动化测试在复杂依赖链上存在缺口。
+  \item 可迁移教训：上游账号与提交历史本身也是攻击面；依赖选型要评估维护者与供应链风险，关键路径保留可复现构建与独立测试，发现异常可快速回退版本。
 \end{itemize}

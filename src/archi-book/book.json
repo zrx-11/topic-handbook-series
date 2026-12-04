@@ -4,20 +4,13 @@
   "subtitle": "一部关于空间、结构与建造的手册",
   "category": "工程与建造",
   "group": "new",
-  "chapters": 19,
+  "chapters": 30,
   "parts": 2,
-  "positioning": "把空间做成可居住的构造：形式与类型、结构与材料、光与气候、以及规范与建造过程的约束。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "建筑学",
-  "sub": "空间、结构与建造",
-  "order": 125,
-  "boundary": {
-    "with": [
-      "城市规划",
-      "结构工程"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 95,
+    "bookmarks": 198,
+    "cjk_chars": 63906
+  },
+  "src_hash": "6e56ae29df604adf7f11401ef2782b77df942ddfd6e2837711d4679e7224d134"
 }

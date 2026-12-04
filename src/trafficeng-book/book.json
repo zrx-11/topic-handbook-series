@@ -4,20 +4,13 @@
   "subtitle": "一部关于流量、通行能力与信号的手册",
   "category": "工程与建造",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "让车与人流通过：流量与速度与密度的关系、通行能力与服务水平、信号与交叉口、以及需求管理与仿真。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "交通工程",
-  "sub": "流量、通行能力与信号",
-  "order": 127,
-  "boundary": {
-    "with": [
-      "城市规划",
-      "运筹"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 98,
+    "bookmarks": 209,
+    "cjk_chars": 56774
+  },
+  "src_hash": "8530826c1999a78c8c31be2c5ab47bbcf9572cce0d7093b30b720c58680b1b3a"
 }

@@ -134968,6 +134968,5365 @@
       "pdf_ready": true
     },
     {
+      "no": "123",
+      "group": "正编",
+      "slug": "icdesign-book",
+      "name": "集成电路设计",
+      "category": "计算与机器",
+      "pdf": "./pdf/icdesign-book.pdf",
+      "positioning": "一部关于CMOS 逻辑、时序与功耗的手册",
+      "pages": 101,
+      "bookmarks": 209,
+      "parts": [
+        {
+          "title": "第I 部 第一部　概念与工具",
+          "page": 7,
+          "chapters": [
+            {
+              "title": "第一章  从晶体管到逻辑门",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 设计层级：从器件到架构",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 MOS 晶体管：开关、阈值与三个端",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 反相器：互补 CMOS 的第一个门",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：饱和区 nMOS 的漏极电流",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：开关模型的边界与代价",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 三个常见误解",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 五道小练习",
+                  "page": 10,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  器件模型与工艺角",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 三个工作区与一级模型",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 迁移率、氧化层电容与宽长比",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 工艺角与 PVT 条件",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：同一管子在 TT、SS、FF 三个角的电流对比",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：模型精度与角覆盖的边界",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 三个常见误解",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 五道小练习",
+                  "page": 14,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  CMOS 组合逻辑：门电路与晶体管网络",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 互补网络：上拉与下拉的对偶",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 常用门：与非、或非与复合门",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 扇入、扇出与结构约束",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：两输入 NAND 的下拉电阻与尺寸补偿",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：互补结构的退化与替代代价",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 三个常见误解",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 五道小练习",
+                  "page": 18,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  延迟：门延迟与 RC 互连",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 门延迟：对负载电容充放电",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 互连 RC 延迟",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 路径延迟的级联与负载",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：两级门加一段互连的路径延迟预算",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：近似方法的边界与缓冲器代价",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 三个常见误解",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 五道小练习",
+                  "page": 21,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  时序：时钟、约束与流水线",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 时序元件：锁存器与触发器",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 时钟周期约束",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 时钟偏斜与关键路径",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：一条同步路径的周期与余量",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：约束口径与异步边界",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 三个常见误解",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 五道小练习",
+                  "page": 24,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  功耗：动态、漏电与功耗约束",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 动态功耗：翻转、电容与电压",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 漏电功耗与亚阈值泄漏",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 功耗—延迟权衡",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：一块示例芯片的功耗分解估算",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：估算口径与场景边界",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 三个常见误解",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 五道小练习",
+                  "page": 27,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  噪声、可靠性与良率",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 噪声容限与电平判决",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 可靠性与失效机理",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 良率模型与面积权衡",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：面积与缺陷密度对良率的影响",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：模型边界与可靠性口径",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 三个常见误解",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 五道小练习",
+                  "page": 30,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  验证、测试与可测性设计",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 验证与测试的分工",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 仿真、形式验证与覆盖",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 可测性设计：扫描链与故障模型",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：扫描链测试时间估算",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：验证完备性与测试边界",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 三个常见误解",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 五道小练习",
+                  "page": 34,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 A  术语表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 B  公式与记法速查",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 C  人物与事件年表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 D  二十条常见误解",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        },
+        {
+          "title": "第II 部 第二部　谱系与判断",
+          "page": 45,
+          "chapters": [
+            {
+              "title": "第一章  1947–1958：从点接触晶体管到单片集成",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 点接触晶体管：贝尔实验室的第一只放大器件",
+                  "page": 46,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 平面工艺与单片集成的雏形",
+                  "page": 46,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 从分立器件到单片：设计对象的变化",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：早期分立时代的器件数量口径",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：早期器件与现代 MOS 的口径边界",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 史料注：三处细节",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 格局判断",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.8 三个常见误解",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.9 五道小练习",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.10 在本册里的落点",
+                  "page": 49,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  1960 年代：平面工艺、Moore 定律与 SSI",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 平面工艺让批量制造成为可能",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 Moore 定律：集成度增长的经验观察",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 SSI 到 MSI：门级集成与早期设计方式",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：SSI 阶段的门数与板级规模对照",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：经验规律的边界与工艺口径",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 史料注：三处细节",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 格局判断",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 三个常见误解",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.9 五道小练习",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.10 在本册里的落点",
+                  "page": 53,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  1971：Intel 4004 与微处理器时代",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 4004 的规格与构成",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 微处理器把计算收进一颗芯片",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 早期掩模设计与手工布局",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：早期处理器的片上规模与片外配套",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：范式意义与技术口径的区分",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 史料注：三处细节",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 格局判断",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 三个常见误解",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.9 五道小练习",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.10 在本册里的落点",
+                  "page": 57,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  1970 年代到 1980 年代：NMOS 到 CMOS 的路线更替",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 NMOS 的静态功耗代价",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 互补结构的低静态功耗优势",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 CMOS 成为主流工艺的过程",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：NMOS 静态电流与 CMOS 稳态电流的量级对照",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：路线选择的约束与遗留口径",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 史料注：三处细节",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 格局判断",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 三个常见误解",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.9 五道小练习",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.10 在本册里的落点",
+                  "page": 61,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  1980 年代：VLSI、设计自动化与标准单元",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 复杂度爆炸与设计分工",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 标准单元库与逻辑综合",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 版图自动布局布线",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：标准单元流程下的门数与单元复用",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：自动化边界与库依赖",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 史料注：三处细节",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 格局判断",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 三个常见误解",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.9 五道小练习",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.10 在本册里的落点",
+                  "page": 65,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  1990 年代：铜互连、低 k 介质与互连瓶颈",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 铝到铜的替换",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 低 k 介质与电容下降",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 互连延迟成为路径主体",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：铜与低 k 对一条互连 RC 的量级改善",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：工艺改善的边界与耦合问题",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 史料注：三处细节",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 格局判断",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 三个常见误解",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.9 五道小练习",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.10 在本册里的落点",
+                  "page": 69,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  2000 年代：缩放放缓、功耗墙与泄漏",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 Dennard 缩放及其假设",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 缩放放缓与功耗墙",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 泄漏崛起与多核方向",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：电压缩放对动态功耗的影响",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：缩放论述的口径与并行边界",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 史料注：三处细节",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 格局判断",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 三个常见误解",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.9 五道小练习",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.10 在本册里的落点",
+                  "page": 73,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  2011：FinFET 与三维栅控",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 短沟道效应与栅控难度",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 FinFET 的结构与栅控方式",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 三维器件对电路设计的影响",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：鳍片数量与驱动能力的档位关系",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：结构收益的边界与模型口径",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 史料注：三处细节",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 格局判断",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 三个常见误解",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.9 五道小练习",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.10 在本册里的落点",
+                  "page": 77,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  2010 年代：先进封装与 Chiplet 萌芽",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 封装从外壳走向载体",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 2.5D 与 3D 集成",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 芯粒拆分的早期形态",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：单片与拆分方案的良率量级对照",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：封装集成的边界与成本口径",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 史料注：三处细节",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 格局判断",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.8 三个常见误解",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.9 五道小练习",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.10 在本册里的落点",
+                  "page": 81,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十章  2020 年代：Chiplet、异构集成与互连标准",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "10.1 异构集成与芯粒分工",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.2 互连标准与公开讨论",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.3 已观测事实与结论边界",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.4 算例：片间接口的链路预算口径",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.5 深入：标准化的前提与遗留问题",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.6 史料注：三处细节",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.7 格局判断",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.8 三个常见误解",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.9 五道小练习",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.10 在本册里的落点",
+                  "page": 85,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十一章  良率、测试成本与芯片经济学",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "11.1 面积、良率与出片成本",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.2 测试成本与分仓",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.3 冗余与可修复设计的经济账",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.4 算例：出片良率与单颗合格片成本量级",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.5 深入：成本估算模型的边界与口径差异",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.6 史料注：三处细节",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.7 格局判断",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.8 三个常见误解",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.9 五道小练习",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.10 在本册里的落点",
+                  "page": 89,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十二章  设计方法谱系收口：抽象层级如何被工具重写",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "12.1 从手工版图到 RTL 与综合",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "12.2 IP 复用与设计层级再分层",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "12.3 本册谱系的收口判断",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "12.4 算例：方法演变对应的设计单位对照",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "12.5 深入：方法演进的适用边界",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "12.6 史料注：三处细节",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "12.7 格局判断",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "12.8 三个常见误解",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "12.9 五道小练习",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "12.10 在本册里的落点",
+                  "page": 93,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 E  方法与估算",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 F  参数与对照表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 G  进程与谱系对照",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 H  练习答案选",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 I  参考文献与延伸阅读",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 J  缩写与符号索引",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "chapters": [],
+      "pdf_ready": true
+    },
+    {
+      "no": "124",
+      "group": "正编",
+      "slug": "powersystem-book",
+      "name": "电力系统",
+      "category": "计算与机器",
+      "pdf": "./pdf/powersystem-book.pdf",
+      "positioning": "一部关于潮流、稳定与保护的手册",
+      "pages": 109,
+      "bookmarks": 209,
+      "parts": [
+        {
+          "title": "第I 部 第一部　概念与工具",
+          "page": 7,
+          "chapters": [
+            {
+              "title": "第一章  电力系统的构成与基准",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 从厂到户：系统的分层",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 三相交流与功率表示",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 标幺值与基准换算",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：100 MVA、220 kV 基准下的阻抗与电流",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：基准选取与多电压级归算的边界",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 三个常见误解",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 五道小练习",
+                  "page": 10,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  发电机、变压器与线路的元件模型",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 发电机与变压器模型",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 输电线路的等值模型",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 负荷与等值阻抗",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：变压器归算与 200 km 线路  型参数",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：模型简化的代价与适用条件",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 三个常见误解",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 五道小练习",
+                  "page": 14,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  电压降落与无功平衡",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 电压降落与线路传输功率",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 无功平衡与电压约束",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 调压手段与效果",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：150 km 线路的电压降落与偏差",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：近似式的适用条件与调压代价",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 三个常见误解",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 五道小练习",
+                  "page": 17,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  潮流计算：节点、方程与求解",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 节点分类与导纳矩阵",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 潮流方程与求解",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 潮流结果与运行指标",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：两节点网络的导纳矩阵与残差校验",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：潮流模型的边界与病态工况",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 三个常见误解",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 五道小练习",
+                  "page": 21,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  功角稳定与转子摇摆",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 转子运动与摇摆方程",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 同步转矩与功角曲线",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 等面积定则与临界切除角",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：单机系统的临界切除角",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：经典模型的边界与稳定分类",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 三个常见误解",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 五道小练习",
+                  "page": 24,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  短路故障与序分量分析",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 三相短路与戴维南等值",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 序分量与不对称故障",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 短路电流的效应与限制",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：220 kV 母线三相短路电流",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：短路计算的口径与近似边界",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 三个常见误解",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 五道小练习",
+                  "page": 28,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  继电保护的配置与整定",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 保护的基本要求与配置",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 电流保护与距离保护",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 整定计算与灵敏度校验",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：过电流保护整定与灵敏度校验",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：整定口径的边界与保护误动拒动",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 三个常见误解",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 五道小练习",
+                  "page": 32,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  调度、经济分配与电压稳定",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 有功平衡与频率控制",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 经济调度与约束",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 电压稳定与 PV 曲线",
+                  "page": 35,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：两机组等微增率分配与电压裕度",
+                  "page": 35,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：调度优化的边界与不确定性",
+                  "page": 36,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 三个常见误解",
+                  "page": 36,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 五道小练习",
+                  "page": 36,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 A  术语表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 B  公式与记法速查",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 C  人物与事件年表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 D  二十条常见误解",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        },
+        {
+          "title": "第II 部 第二部　谱系与判断",
+          "page": 50,
+          "chapters": [
+            {
+              "title": "第一章  1882：Edison 的直流集中供电",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 Pearl Street 电站与直流配电结构",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 直流方案的电压与输送边界",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 交流竞争到来之前的直流位置",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：110 V 直流配电的压降半径",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：直流路线被放弃的技术原因与未走通的分支",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 史料注：三处细节",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 格局判断",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "1.8 三个常见误解",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "1.9 五道小练习",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "1.10 在本册里的落点",
+                  "page": 54,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  1890 年代：多相交流与输电竞争",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 Tesla 感应电机与多相交流",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 Westinghouse 的输电工程",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 交流胜出的成套条件",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：电压等级对导线截面的影响",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：交流早期方案的不成熟之处",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 史料注：三处细节",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 格局判断",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 三个常见误解",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "2.9 五道小练习",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "2.10 在本册里的落点",
+                  "page": 58,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  1920 年代：高压输电与区域联网",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 高压输电的经济动因",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 联网与同步运行",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 跨区互联的新问题",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：电压等级与传输能力对照",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：联网收益的边界与早期认识条件",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 史料注：三处细节",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 格局判断",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 三个常见误解",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "3.9 五道小练习",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "3.10 在本册里的落点",
+                  "page": 61,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  1930—1950 年代：控制概念进入电网",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 频率与有功控制概念",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 稳定问题的早期认识",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 控制理论与计算工具的引入",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：单位调节功率与频率偏差",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：早期模型与工具的适用边界",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 史料注：三处细节",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 格局判断",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 三个常见误解",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "4.9 五道小练习",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "4.10 在本册里的落点",
+                  "page": 65,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  1960 年代：计算机潮流与最优潮流",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 计算机潮流的到来",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 最优潮流的提出",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 计算能力改变规划与运行",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：潮流迭代残差与最优潮流约束",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：数值方法的边界与数据依赖",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 史料注：三处细节",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 格局判断",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 三个常见误解",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "5.9 五道小练习",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "5.10 在本册里的落点",
+                  "page": 69,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  1970 年代：事故教训与保护准则",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 故障分析与保护标准化",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 互联大电网的事故教训",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 稳定与安全准则的形成",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：潮流转移与过载校验",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：准则覆盖不到的故障路径",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 史料注：三处细节",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 格局判断",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 三个常见误解",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "6.9 五道小练习",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "6.10 在本册里的落点",
+                  "page": 73,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  1980 年代：直流输电与柔性交流装置",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 高压直流输电",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 FACTS 与可控网络装置",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 电力电子进入网络侧",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：直流与交流通道的功率口径对照",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：装置选型的边界与工程代价",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 史料注：三处细节",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 格局判断",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 三个常见误解",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "7.9 五道小练习",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "7.10 在本册里的落点",
+                  "page": 77,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  1990 年代：放松管制与电力市场",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 电力市场的结构变迁",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 定价与调度分离",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 市场与可靠性的权衡",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：报价排序与边际出清",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：市场模型的边界与制度依赖",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 史料注：三处细节",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 格局判断",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 三个常见误解",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "8.9 五道小练习",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "8.10 在本册里的落点",
+                  "page": 81,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  2000 年代：风电、光伏与分布式电源",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 风电并网的早期经验",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 光伏与分布式电源",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 低惯量与爬坡问题",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：风电场出力波动与备用口径",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：早期经验的适用阶段边界",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 史料注：三处细节",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 格局判断",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "9.8 三个常见误解",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "9.9 五道小练习",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "9.10 在本册里的落点",
+                  "page": 86,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十章  2010 年代：新能源基地与柔性直流",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "10.1 高比例可再生能源情景",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "10.2 柔性直流与基地外送",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "10.3 并网导则与运行考核",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "10.4 算例：基地外送通道与消纳口径",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "10.5 深入：基地模式的边界与未决环节",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "10.6 史料注：三处细节",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "10.7 格局判断",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "10.8 三个常见误解",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "10.9 五道小练习",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "10.10 在本册里的落点",
+                  "page": 89,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十一章  2020 年代：构网型变流器与新型系统",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "11.1 构网型变流器的提出",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "11.2 新型电力系统的公开讨论",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "11.3 未决问题与评审状态",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "11.4 算例：两类变流器控制口径对照",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "11.5 深入：观测事实与推断结论的分界",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "11.6 史料注：三处细节",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "11.7 格局判断",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "11.8 三个常见误解",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "11.9 五道小练习",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "11.10 在本册里的落点",
+                  "page": 93,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十二章  谱系收束：不确定性下的规划与运行",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "12.1 不确定性下的规划",
+                  "page": 95,
+                  "match": "title"
+                },
+                {
+                  "title": "12.2 运行方式与风险分层",
+                  "page": 95,
+                  "match": "title"
+                },
+                {
+                  "title": "12.3 本书谱系收束",
+                  "page": 95,
+                  "match": "title"
+                },
+                {
+                  "title": "12.4 算例：规划场景与备用口径对照",
+                  "page": 96,
+                  "match": "title"
+                },
+                {
+                  "title": "12.5 深入：收束框架的适用边界",
+                  "page": 96,
+                  "match": "title"
+                },
+                {
+                  "title": "12.6 史料注：三处细节",
+                  "page": 96,
+                  "match": "title"
+                },
+                {
+                  "title": "12.7 格局判断",
+                  "page": 97,
+                  "match": "title"
+                },
+                {
+                  "title": "12.8 三个常见误解",
+                  "page": 97,
+                  "match": "title"
+                },
+                {
+                  "title": "12.9 五道小练习",
+                  "page": 97,
+                  "match": "title"
+                },
+                {
+                  "title": "12.10 在本册里的落点",
+                  "page": 97,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 E  方法与估算",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 F  参数与对照表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 G  进程与谱系对照",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 H  练习答案选",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 I  参考文献与延伸阅读",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 J  缩写与符号索引",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "chapters": [],
+      "pdf_ready": true
+    },
+    {
+      "no": "125",
+      "group": "正编",
+      "slug": "archi-book",
+      "name": "建筑学",
+      "category": "工程与建造",
+      "pdf": "./pdf/archi-book.pdf",
+      "positioning": "一部关于空间、结构与建造的手册",
+      "pages": 95,
+      "bookmarks": 198,
+      "parts": [
+        {
+          "title": "第I 部 第一部　概念与工具",
+          "page": 7,
+          "chapters": [
+            {
+              "title": "第一章  空间、尺度与序列",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 从房间到平面：空间的基本单元",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 尺度、比例与模数",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 序列、动线与场所感",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：一间居室的尺度校核",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：空间感受中不可计算的部分",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 三个常见误解",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 五道小练习",
+                  "page": 10,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  形式与类型",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 平面、体量与立面",
+                  "page": 11,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 建筑类型与功能组织",
+                  "page": 11,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 形式语言：对称、韵律与拓扑",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：一所 24 班中学的功能排布",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：类型的边界与形式的代价",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 三个常见误解",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 五道小练习",
+                  "page": 13,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  结构体系与受力",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 荷载路径：板、梁、柱、墙",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 梁的弯矩与截面估算",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 拱、墙与框架：结构选型",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：一根 6 m 跨简支梁的弯矩与梁高",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：估算的适用边界与退化情形",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 三个常见误解",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 五道小练习",
+                  "page": 16,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  材料与构造",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 砖、木、石：传统材料",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 混凝土与钢材：近代材料",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 构造层次与连接",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：两种墙体的自重对比",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：材料性能的边界与代价",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 三个常见误解",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 五道小练习",
+                  "page": 19,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  荷载与结构验算",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 恒载、活载与作用",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 荷载组合与分项系数",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 内力、变形与配筋验算",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：一块住宅楼板的荷载组合",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：组合规则的适用边界",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 三个常见误解",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 五道小练习",
+                  "page": 22,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  光与视线",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 自然光：侧窗、天窗与采光系数",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 眩光、视线与私密性",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 人工照明的基本量",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：窗地比 1/5 的采光估算",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：估算的边界与采光代价",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 三个常见误解",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 五道小练习",
+                  "page": 25,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  围护结构与热工",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 热阻与传热系数",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 气密、防潮与围护构造",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 体形系数与节能限值",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：200 mm 混凝土墙的 U 值与复合保温墙",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：热工指标的适用边界",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 三个常见误解",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 五道小练习",
+                  "page": 28,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  规范、疏散与日照",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 规范体系与设计依据",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 疏散宽度与安全出口",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 日照间距",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：千人场所的疏散宽度与 18 m 住宅日照间距",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：指标口径与规范的适用边界",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 三个常见误解",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 五道小练习",
+                  "page": 33,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 A  术语表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 B  公式与记法速查",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 C  人物与事件年表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 D  二十条常见误解",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        },
+        {
+          "title": "第II 部 第二部　谱系与判断",
+          "page": 42,
+          "chapters": [
+            {
+              "title": "第一章  前 1 世纪：维特鲁威与古典建筑",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 维特鲁威与《建筑十书》",
+                  "page": 43,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 坚固、适用、美观三原则",
+                  "page": 43,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 古典比例与柱式",
+                  "page": 44,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：按柱径估算柱高",
+                  "page": 44,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：文本流传与知识边界",
+                  "page": 44,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 史料注：三处细节",
+                  "page": 45,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 格局判断",
+                  "page": 45,
+                  "match": "title"
+                },
+                {
+                  "title": "1.8 三个常见误解",
+                  "page": 45,
+                  "match": "title"
+                },
+                {
+                  "title": "1.9 五道小练习",
+                  "page": 46,
+                  "match": "title"
+                },
+                {
+                  "title": "1.10 在本册里的落点",
+                  "page": 46,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  15 世纪：文艺复兴与 Alberti",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 从手抄本到印刷本：知识载体的变化",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 Alberti 与《论建筑》",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 中心式平面、比例秩序与穹顶",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：一座中心式大厅的尺度推算",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：文本权威的边界与退化情形",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 史料注：三处细节",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 格局判断",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 三个常见误解",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "2.9 五道小练习",
+                  "page": 50,
+                  "match": "title"
+                },
+                {
+                  "title": "2.10 在本册里的落点",
+                  "page": 50,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  17–19 世纪：学院派与巴黎美院",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 学院教育与制图训练",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 柱式秩序与立面构图",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 类型、方案评议与体系边界",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：一组立面开间的比例推算",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：规范训练的代价与退化情形",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 史料注：三处细节",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 格局判断",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 三个常见误解",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "3.9 五道小练习",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "3.10 在本册里的落点",
+                  "page": 54,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  1850s–1900s：钢筋混凝土与高层建筑",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 铸铁、钢材与近代材料前提",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 钢筋混凝土的成型与构造",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 高层建筑：框架、电梯与荷载累积",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：6 m 跨钢筋混凝土楼盖梁",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：早期铁构与混凝土的边界条件",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 史料注：三处细节",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 格局判断",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 三个常见误解",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "4.9 五道小练习",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "4.10 在本册里的落点",
+                  "page": 58,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  1920s：现代主义与 CIAM",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 工业生产与新功能要求",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 现代建筑的形式原则",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 CIAM 与城市层面的纲领",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：架空柱网与连续窗带的平面校核",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：原则的地域条件与批评边界",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 史料注：三处细节",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 格局判断",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 三个常见误解",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "5.9 五道小练习",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.10 在本册里的落点",
+                  "page": 63,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  1945–1960s：战后重建与住宅工业化",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 战后住房缺口与标准化建造",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 集合住宅与结构体系选择",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 规范底线：疏散、日照与基本设备",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：住宅组团的疏散宽度与日照间距",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：标准化的边界与住宅批评",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 史料注：三处细节",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 格局判断",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 三个常见误解",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.9 五道小练习",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.10 在本册里的落点",
+                  "page": 67,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  1950s：预应力与薄壳",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 预应力原理与受拉控制",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 大跨薄壳与曲面结构",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 结构理性与结构表达",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：普通梁与预应力梁的梁高对比",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：工艺边界与退化情形",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 史料注：三处细节",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 格局判断",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 三个常见误解",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "7.9 五道小练习",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.10 在本册里的落点",
+                  "page": 71,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  1960s–1970s：后现代与类型学",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 对现代主义单一形式的反思",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 类型学与城市形态研究",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 符号、历史元素与形式多元化",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：一座沿街住宅的类型归类",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：历史引用的边界与类型方法的局限",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 史料注：三处细节",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 格局判断",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 三个常见误解",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "8.9 五道小练习",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.10 在本册里的落点",
+                  "page": 75,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  1990s：数字设计与参数化",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 计算机绘图与三维模型",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 参数化设计与几何生成",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 性能模拟与设计反馈",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：参数化柱网与窗地比模拟校核",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：数字模型的边界与退化情形",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 史料注：三处细节",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 格局判断",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "9.8 三个常见误解",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.9 五道小练习",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.10 在本册里的落点",
+                  "page": 79,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十章  2010s：BIM 与装配式建造",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "10.1 集成模型与多专业协同",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "10.2 装配式建造与构件互换",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "10.3 模型信息从设计到运维的衔接",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "10.4 算例：装配式墙板的模数排布与构件统计",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "10.5 深入：体系适用边界与信息风险",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.6 史料注：三处细节",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.7 格局判断",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.8 三个常见误解",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "10.9 五道小练习",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.10 在本册里的落点",
+                  "page": 83,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十一章  2020s：低碳建筑与既有改造",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "11.1 碳排放约束与节能设计",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "11.2 围护升级与热工复核",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "11.3 存量更新：性能提升与使用延续",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "11.4 算例：既有混凝土墙加保温后的 U 值",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "11.5 深入：改造条件的不确定性与指标边界",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.6 史料注：三处细节",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "11.7 格局判断",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.8 三个常见误解",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.9 五道小练习",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.10 在本册里的落点",
+                  "page": 87,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 E  方法与估算",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 F  参数与对照表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 G  进程与谱系对照",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 H  练习答案选",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 I  参考文献与延伸阅读",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 J  缩写与符号索引",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "chapters": [],
+      "pdf_ready": true
+    },
+    {
+      "no": "126",
+      "group": "正编",
+      "slug": "urbanplan-book",
+      "name": "城市规划",
+      "category": "工程与建造",
+      "pdf": "./pdf/urbanplan-book.pdf",
+      "positioning": "一部关于用地、密度与更新的手册",
+      "pages": 102,
+      "bookmarks": 210,
+      "parts": [
+        {
+          "title": "第I 部 第一部　概念与工具",
+          "page": 7,
+          "chapters": [
+            {
+              "title": "第一章  城市作为可干预的系统",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 城市与规划的对象",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 尺度层级：从区域到地块",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 规划作为干预：目标、约束与反馈",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：一个 5 km² 片区的规划尺度校核",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：规划能干预什么、不能干预什么",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 三个常见误解",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 五道小练习",
+                  "page": 10,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  用地分类与土地使用结构",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 用地分类体系",
+                  "page": 11,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 功能分区与土地使用结构",
+                  "page": 11,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 混合度及其熵度量",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：一个三类用途片区的混合度熵",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：分类口径的刚性与弹性",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 三个常见误解",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 五道小练习",
+                  "page": 13,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  密度与开发强度",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 强度指标族：容积率、建筑密度、绿地率",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 容积率与建筑密度的换算",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 层数、空地与日照约束",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：10 万 m² 用地、30 万 m² 建筑的强度换算",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：强度指标之间的耦合与独立",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 三个常见误解",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 五道小练习",
+                  "page": 17,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  人口预测与规模校核",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 人口口径：常住人口、户籍人口与就业岗位",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 趋势外推与成分法",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 增长率模型与规模校核",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：年增 1%、十年后的人口规模",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：预测误差与口径漂移",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 三个常见误解",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 五道小练习",
+                  "page": 21,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  交通与出行结构",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 出行生成与交通系统",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 方式分担与出行结构",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 可达性与步行圈估算",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：步行圈覆盖人口与分担率校核",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：可达性指标的口径依赖",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 三个常见误解",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 五道小练习",
+                  "page": 24,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  公共服务设施与配套标准",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 设施层级与配套体系",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 千人指标测算",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 服务半径与覆盖校核",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：10 万人片区的床位与学位配置",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：标准的刚性与地域差异",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 三个常见误解",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 五道小练习",
+                  "page": 27,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  增长边界与土地供给",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 城市增长边界的概念",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 边界内土地供给测算",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 供需平衡与弹性预留",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：边界内可开发用地与建筑供给",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：边界的失效情形与调整条件",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 三个常见误解",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 五道小练习",
+                  "page": 31,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  更新再开发与规划工具的失效",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 更新再开发的类型",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 容积率奖励与开发补偿",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 日照与退线约束下的净地计算",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 规划工具的边界与失效条件",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 算例：一个更新地块的奖励容积率与净地",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 深入：更新测算与新增地块的差别",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 三个常见误解",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 五道小练习",
+                  "page": 35,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 A  术语表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 B  公式与记法速查",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 C  人物与事件年表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 D  二十条常见误解",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        },
+        {
+          "title": "第II 部 第二部　谱系与判断",
+          "page": 46,
+          "chapters": [
+            {
+              "title": "第一章  前工业城市与规划思想的源头",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 营城传统与形制秩序",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 工业革命前后的城市拥挤",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 卫生改革与早期公共干预",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：19 世纪工人片区的密度粗估",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：早期材料能说明什么、不能说明什么",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 史料注：三处细节",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 格局判断",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.8 三个常见误解",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.9 五道小练习",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "1.10 在本册里的落点",
+                  "page": 50,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  田园城市：受控规模的自足城镇",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 拥挤之外：城乡磁体的提出",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 模型结构：规模、圈层与配套",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 从理想模型到新城谱系",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：一座三万人示范城镇的配套粗估",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：模型哪些部分可量化、哪些部分是制度主张",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 史料注：三处细节",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 格局判断",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 三个常见误解",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "2.9 五道小练习",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "2.10 在本册里的落点",
+                  "page": 54,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  邻里单位：以日常出行组织社区",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 街道分割与社区安全问题",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 邻里单位的原则结构",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 后续演变：人车分流与社区规划",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：一个小学服务单元的覆盖校核",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：邻里单位指标与社会假设的边界",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 史料注：三处细节",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 格局判断",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 三个常见误解",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "3.9 五道小练习",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "3.10 在本册里的落点",
+                  "page": 58,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  雅典宪章：现代主义的功能分区纲领",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 现代主义运动与功能分析框架",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 功能分区的系统化安排",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 宪章的影响与后来的修正",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：四类功能片区的结构与混合度对照",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：功能拆解方法的适用边界",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 史料注：三处细节",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 格局判断",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 三个常见误解",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "4.9 五道小练习",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "4.10 在本册里的落点",
+                  "page": 62,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  战后重建与新城运动",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 战后住房短缺与重建规划",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 新城运动的结构特征",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 新城规模与配套的校核方法",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：一座十万人新城的十年规模与配套",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：新城自足性的实现条件",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 史料注：三处细节",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 格局判断",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 三个常见误解",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "5.9 五道小练习",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "5.10 在本册里的落点",
+                  "page": 66,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  雅各布斯与城市多样性",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 对大规模清除与单一功能的批评",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 城市多样性的四个条件",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 方法贡献与适用边界",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：街区尺度与步行路径、混合度对照",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：多样性主张能解决什么、不能解决什么",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 史料注：三处细节",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 格局判断",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 三个常见误解",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "6.9 五道小练习",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "6.10 在本册里的落点",
+                  "page": 70,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  增长管理与环境影响评价",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 郊区蔓延与增长管理",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 环境影响评价的进入",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 从工程控制到系统约束",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：边界内供给校核与环境容量反推",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：约束工具的适用条件与退化情形",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 史料注：三处细节",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 格局判断",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 三个常见误解",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "7.9 五道小练习",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "7.10 在本册里的落点",
+                  "page": 74,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  区划制度与市场导向规划",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 区划制度的起源与结构",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 奖励区划与强度工具化",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 市场导向规划及其批评",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：一个奖励地块的强度与净地校核",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：区划工具的刚性边界",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 史料注：三处细节",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 格局判断",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 三个常见误解",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "8.9 五道小练习",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "8.10 在本册里的落点",
+                  "page": 78,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  新城市主义与公共交通导向开发",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 新城市主义的原则结构",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 公共交通导向开发",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 强度、分担率与适用条件",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：一个站点圈层的覆盖人口与强度对照",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：形态主张与交通绩效的边界",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 史料注：三处细节",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 格局判断",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "9.8 三个常见误解",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "9.9 五道小练习",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "9.10 在本册里的落点",
+                  "page": 82,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十章  可持续城市与紧凑城市",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "10.1 可持续议题进入城市规划",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.2 密度与紧凑的校核口径",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "10.3 从形态指标到绩效核算",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.4 算例：两种密度片区的紧凑度对照",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "10.5 深入：高密度的边界与退化情形",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.6 史料注：三处细节",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.7 格局判断",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.8 三个常见误解",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "10.9 五道小练习",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "10.10 在本册里的落点",
+                  "page": 86,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十一章  存量更新与城市再开发",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "11.1 从增量扩张到存量更新",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.2 产权、安置与社会约束",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "11.3 存量地块的校核方法",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.4 算例：一个更新地块的奖励容积率与净地",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "11.5 深入：更新测算与新增地块的差别",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.6 史料注：三处细节",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.7 格局判断",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "11.8 三个常见误解",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "11.9 五道小练习",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "11.10 在本册里的落点",
+                  "page": 90,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十二章  十五分钟城市与数字治理",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "12.1 十五分钟城市的主张",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "12.2 规划反馈的数据化",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "12.3 已观测事实与待评审结论",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "12.4 算例：生活圈覆盖人口与配套校核",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "12.5 深入：可达性目标的约束与数据口径",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "12.6 史料注：三处细节",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "12.7 格局判断",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "12.8 三个常见误解",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "12.9 五道小练习",
+                  "page": 94,
+                  "match": "title"
+                },
+                {
+                  "title": "12.10 在本册里的落点",
+                  "page": 94,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 E  方法与估算",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 F  参数与对照表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 G  进程与谱系对照",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 H  练习答案选",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 I  参考文献与延伸阅读",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 J  缩写与符号索引",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "chapters": [],
+      "pdf_ready": true
+    },
+    {
+      "no": "127",
+      "group": "正编",
+      "slug": "trafficeng-book",
+      "name": "交通工程",
+      "category": "工程与建造",
+      "pdf": "./pdf/trafficeng-book.pdf",
+      "positioning": "一部关于流量、通行能力与信号的手册",
+      "pages": 98,
+      "bookmarks": 209,
+      "parts": [
+        {
+          "title": "第I 部 第一部　概念与工具",
+          "page": 7,
+          "chapters": [
+            {
+              "title": "第一章  交通流三参数：流量、速度、密度",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 流量：单位时间通过的车辆数",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 速度：地点速度与空间平均速度",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 密度、车头时距与车头间距",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：一段城市干道的 15 分钟断面观测",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：三参数的时间切片与空间切片",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 三个常见误解",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 五道小练习",
+                  "page": 10,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  速度–密度关系与交通流基本图",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 Greenshields 线性模型",
+                  "page": 11,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 最大流量与临界密度",
+                  "page": 11,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 其他速度–密度模型与模型选择",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：一条城市快速路的最大流量估算",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：线性模型的退化情形与代价",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 三个常见误解",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 五道小练习",
+                  "page": 13,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  通行能力、饱和流率与服务水平",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 饱和流率与当量折算",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 通行能力与流量–容量比",
+                  "page": 15,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 HCM 服务水平分级",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：一条三车道城市干道的能力与负荷",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：能力估算的边界与退化",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 三个常见误解",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 五道小练习",
+                  "page": 17,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  信号控制与交叉口配时",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 相位、周期与有效绿灯",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 饱和度与绿信比分配",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 Webster 最优周期",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：两相位交叉口的最优周期",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：公式假设与失效条件",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 三个常见误解",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 五道小练习",
+                  "page": 20,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  排队、延误与跟驰",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 排队论模型：M/M/1",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 交叉口延误",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 跟驰模型与车头时距分布",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：瓶颈入口道的 M/M/1 等待",
+                  "page": 23,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：解析模型的假设边界",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 三个常见误解",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 五道小练习",
+                  "page": 24,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  出行需求、阻抗与行程时间可靠性",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 需求与 OD 表",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 BPR 阻抗函数",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 行程时间与可靠性指标",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：一条走廊的 BPR 行程时间与缓冲预留",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：阻抗函数的适用边界",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 三个常见误解",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 五道小练习",
+                  "page": 28,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  行人流与慢行交通",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 行人交通流三参数",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 行人设施通行能力",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 自行车与混行设施",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：一段换乘通道的行人密度与宽度校核",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：慢行分析的边界与代价",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 三个常见误解",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 五道小练习",
+                  "page": 31,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  观测手段、仿真与模型验证",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 断面观测与数据来源",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 微观、中观与宏观仿真",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 标定、验证与不确定性",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：信号交叉口微观仿真的标定与复核",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：仿真的边界与常见失效",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 三个常见误解",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 五道小练习",
+                  "page": 34,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 A  术语表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 B  公式与记法速查",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 C  人物与事件年表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 D  二十条常见误解",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        },
+        {
+          "title": "第II 部 第二部　谱系与判断",
+          "page": 42,
+          "chapters": [
+            {
+              "title": "第一章  1910–1940：汽车入城与交通控制的早期制度化",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 机动车增长与道路改造",
+                  "page": 43,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 标志、标线与信号的早期形态",
+                  "page": 43,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 交通工程作为职业领域的形成",
+                  "page": 43,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：早期交叉口的冲突清点",
+                  "page": 44,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：早期经验方案的边界",
+                  "page": 44,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 史料注：三处细节",
+                  "page": 44,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 格局判断",
+                  "page": 45,
+                  "match": "title"
+                },
+                {
+                  "title": "1.8 三个常见误解",
+                  "page": 45,
+                  "match": "title"
+                },
+                {
+                  "title": "1.9 五道小练习",
+                  "page": 45,
+                  "match": "title"
+                },
+                {
+                  "title": "1.10 在本册里的落点",
+                  "page": 46,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  1950：HCM 首版与通行能力体系",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 通行能力概念的系统化",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 服务水平思想的提出",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 手册方法的传播与修订传统",
+                  "page": 47,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：三车道干道能力与服务水平对照",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：手册方法的适用边界",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 史料注：三处细节",
+                  "page": 48,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 格局判断",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 三个常见误解",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "2.9 五道小练习",
+                  "page": 49,
+                  "match": "title"
+                },
+                {
+                  "title": "2.10 在本册里的落点",
+                  "page": 49,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  1958：Webster 信号配时",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 延误最小化与周期公式",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 绿信比分配与损失时间",
+                  "page": 51,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 公式的流传与适用修正",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：两相位交叉口周期与绿灯分摊",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：推导假设与后来的偏离",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 史料注：三处细节",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 格局判断",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 三个常见误解",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "3.9 五道小练习",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "3.10 在本册里的落点",
+                  "page": 54,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  1955–1961：交通流波动与跟驰模型",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 车流波动理论",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 跟驰模型的刺激–反应形式",
+                  "page": 55,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 微观规则与宏观关系的衔接",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：瓶颈前的排队波速估算",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：模型假设与经验检验",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 史料注：三处细节",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 格局判断",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 三个常见误解",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "4.9 五道小练习",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "4.10 在本册里的落点",
+                  "page": 58,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  1960 年代后期：基本图定型与模型比较",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 速度–密度经验模型群",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 观测方法与数据基础",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 模型选择的工程口径",
+                  "page": 59,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：同一散点上的三种模型对照",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：定型阶段的遗留问题",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 史料注：三处细节",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 格局判断",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 三个常见误解",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "5.9 五道小练习",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "5.10 在本册里的落点",
+                  "page": 61,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  1970 年代：需求管理、HOV 与公交优先",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 能源约束与需求侧思路",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 高乘载车道与拼车组织",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 公交优先措施的工程定位",
+                  "page": 63,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：通勤走廊的 HOV 与普通车道负荷对照",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：需求措施的适用条件与代价",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 史料注：三处细节",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 格局判断",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 三个常见误解",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "6.9 五道小练习",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "6.10 在本册里的落点",
+                  "page": 66,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  1980 年代：四阶段规划模型与 OD 调查",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 出行生成与分布",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 方式划分与交通分配",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 调查技术与模型标定",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：分区 OD 到路段流量的链条推演",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：序列近似与反馈缺口",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 史料注：三处细节",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 格局判断",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 三个常见误解",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "7.9 五道小练习",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "7.10 在本册里的落点",
+                  "page": 69,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  1990 年代：ITS 与自适应信号控制",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 智能交通系统的兴起",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 协调控制与感应控制",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 检测技术进入控制回路",
+                  "page": 71,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：协调走廊的周期与绿波校核",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：自适应方法的边界与代价",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 史料注：三处细节",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 格局判断",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 三个常见误解",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "8.9 五道小练习",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "8.10 在本册里的落点",
+                  "page": 74,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  2000 年代：仿真平台与手册方法迭代",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 微观仿真软件工程化",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 HCM 版本更新与方法扩展",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 评价指标从能力到可靠性",
+                  "page": 75,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：节点改造方案的仿真比选",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：工具细化不等于结论可靠",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 史料注：三处细节",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 格局判断",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "9.8 三个常见误解",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "9.9 五道小练习",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "9.10 在本册里的落点",
+                  "page": 77,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十章  2010 年代：网联车与轨迹大数据",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "10.1 浮动车与轨迹数据普及",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "10.2 网联车辆的通信与协同",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "10.3 数据驱动的状态估计",
+                  "page": 79,
+                  "match": "title"
+                },
+                {
+                  "title": "10.4 算例：轨迹数据估计走廊行程时间可靠性",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "10.5 深入：大数据方法的适用边界",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "10.6 史料注：三处细节",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "10.7 格局判断",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "10.8 三个常见误解",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "10.9 五道小练习",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "10.10 在本册里的落点",
+                  "page": 81,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十一章  2020 年代：自动驾驶与出行即服务",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "11.1 自动驾驶道路测试的观测事实",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "11.2 MaaS 与一体化出行组织",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "11.3 未决问题与证据分级",
+                  "page": 83,
+                  "match": "title"
+                },
+                {
+                  "title": "11.4 算例：新技术方案的指标对照框架",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "11.5 深入：当前阶段的判断边界",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "11.6 史料注：三处细节",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "11.7 格局判断",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "11.8 三个常见误解",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "11.9 五道小练习",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "11.10 在本册里的落点",
+                  "page": 86,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十二章  谱系收口：工程判断的权衡边界与本册分工",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "12.1 控制粒度的演变",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "12.2 证据分级与保守取值",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "12.3 与城市规划、运筹的分工",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "12.4 算例：一套走廊方案的证据分层核对",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "12.5 深入：工程史的非线性与本册局限",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "12.6 史料注：三处细节",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "12.7 格局判断",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "12.8 三个常见误解",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "12.9 五道小练习",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "12.10 在本册里的落点",
+                  "page": 90,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 E  方法与估算",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 F  参数与对照表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 G  进程与谱系对照",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 H  练习答案选",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 I  参考文献与延伸阅读",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 J  缩写与符号索引",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "chapters": [],
+      "pdf_ready": true
+    },
+    {
       "no": "140",
       "group": "正编",
       "slug": "mathmodel-book",
@@ -136051,9 +141410,9 @@
     }
   ],
   "counts": {
-    "book": 129,
-    "part": 258,
-    "chapter": 3981,
-    "section": 21524
+    "book": 134,
+    "part": 268,
+    "chapter": 4135,
+    "section": 22395
   }
 }

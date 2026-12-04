@@ -4,20 +4,13 @@
   "subtitle": "一部关于用地、密度与更新的手册",
   "category": "工程与建造",
   "group": "new",
-  "chapters": 20,
+  "chapters": 31,
   "parts": 2,
-  "positioning": "把城市当成可干预的系统：用地与密度、交通与设施、增长边界与更新、以及规划的工具与失效。",
   "deps": [],
-  "metrics": {},
-  "src_hash": "",
-  "name": "城市规划",
-  "sub": "用地、密度与更新",
-  "order": 126,
-  "boundary": {
-    "with": [
-      "建筑学",
-      "交通工程"
-    ],
-    "note": "分工见各册部二落点表与本书定位。"
-  }
+  "metrics": {
+    "pages": 102,
+    "bookmarks": 210,
+    "cjk_chars": 66697
+  },
+  "src_hash": "06b5688694c8f57bbeea1dd49617a7966a2fab69d09f3f690eea3cba2d916a40"
 }

@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,15 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\noindent\textbf{一、片区总量校核。}输入：规划人口、用地结构与平均强度。做法：先按人口模型确定规模，再用 $G_{\text{供}}=A_{\text{可开发}}\cdot\overline{\mathrm{FAR}}$ 估算建筑容量，与需求对照供需比。边界：平均强度须按用地类别加权，不可取各类上限均值；代价是供给为可建上限，实际开发节奏由市场决定。
+
+\noindent\textbf{二、设施配套测算。}输入：常住人口、千人指标与设施层级。做法：$N=(P/1000)q$ 推算床位、学位等总量，再按服务半径做覆盖校核。边界：人口口径须与生活配套一致，城市级设施共享部分应扣除；代价是指标为一般情形下限，人口结构变化时取值要调整。
+
+\noindent\textbf{三、步行可达性粗估。}输入：半径 $R$、片区平均密度 $\rho$。做法：$A=\pi R^2$，$P_{\text{圈}}=\rho A$ 估算圈内人口。边界：几何圆未扣除路网弯曲、水系与封闭大院阻隔；代价是覆盖人口不等于实际使用人数，精确校核须按路网等时圈。
+
+\noindent\textbf{四、用途混合度量。}输入：各类用途面积占比 $p_i$。做法：计算混合度熵 $H=-\sum p_i\ln p_i$，必要时按 $H'=H/\ln n$ 归一化。边界：熵不区分类别性质，须与用途清单并读；代价是占比口径改变（面积、建筑面积或岗位），结果不可直接比较。
+
+\noindent\textbf{五、更新地块净地与奖励核算。}输入：项目红线面积、代征与退让比例、基准 FAR 与奖励幅度。做法：先扣代征道路、绿地与退让得净地，再乘奖励后 FAR 得可建总量，并校核日照间距与保留建筑分摊。边界：奖励基数口径（用地或净地）各地不同；代价是安置、加固与改造成本须单列，不并入强度指标。
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +45,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+步行服务半径 & $R=800$–$1000\ \mathrm{m}$ & 日常设施步行可达范围，部一第 5 章步行圈估算。\\
+小学服务半径 & $R\approx500\ \mathrm{m}$ & 小区层级设施覆盖校核，部一第 6 章。\\
+人口密度示例 & $1.0$ 万人/$\mathrm{km^2}$ & 片区建设用地平均粗估值，非实测标准。\\
+居住建筑人均标准 & $32$–$35\ \mathrm{m^2/人}$ & 需求侧估算示例，本地取值以现行标准为准。\\
+医疗床位指标 & $4$–$5$ 床/千人 & 一般配套标准示例，分项结构须单独校核。\\
+学位指标 & $35$–$40$ 学位/千人 & 按学龄段分项，笼统套用总指标会掩盖缺口。\\
+间距系数 & $k\approx1.1$–$1.2$ & 随纬度与日照标准变化，$D=Hk$，部一第 3 章。\\
+绿地率示例 & $30\%$–$35\%$ & 地块开放空间下限，与建筑密度分别核算。\\
+平均容积率区间 & $1.2$–$1.5$ & 片区规划目标口径，站点周边可高于片区均值。\\
+增长率示例 & $r=0.5\%$–$1.5\%$ & 复利模型假设，须给高、中、低三套区间。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +75,47 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+前 5 世纪—19 世纪 & 营城形制传统 & 方格路网与礼制秩序提供预先安排经验，无现代指标体系。\\
+1842–1848 & 公共卫生改革 & 卫生调查与法规把干预对象扩展到片区环境与基础设施。\\
+1898–1919 & 田园城市运动 & 规模受控、绿带环绕与配套自足，演化为卫星城与新城思路。\\
+1916–1961 & 区划制度形成 & 用途与强度分区落地为地块规则，奖励区划引入公共对价。\\
+1928–1933 & 现代主义规划 & CIAM 与雅典宪章确立功能分区框架，居住工作游憩交通分列。\\
+1944–1960 年代 & 战后新城实践 & 疏解中心区人口，岗位居住平衡，公共交通走廊组织组团。\\
+1961–1977 & 多样性批评与修正 & 雅各布斯批评单一功能，马丘比丘宪章重提混合与社会维度。\\
+1969–1973 & 增长管理与环评 & 边界控制与环境影响评价进入决策，约束线制度化。\\
+1987–1992 & 可持续议程 & 环境、社会、经济目标并列，城市纳入全球发展议程。\\
+1993 起 & 新城市主义与 TOD & 步行尺度、混合用途与站点高强度开发结合。\\
+2000 年代 & 紧凑城市 & 密度、混合与短出行作为降低资源消耗的空间策略。\\
+2010 年代 & 存量规划 & 更新替代大规模扩张，产权、安置与成本进入校核。\\
+2016 起 & 十五分钟城市与数字治理 & 日常可达成为目标，反馈线由出行与设施数据支撑。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 20 条（20 章各选一题），verify 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：规划四类对象为用地、强度、交通设施与空间关系；例子可分别对应地块边界、容积率、学校道路与毗邻布局，四类互相制约。
+  \item 第 2 章选题：三类用途占比 $0.50,0.30,0.20$，$H\approx1.030\ \text{nat}$，最大熵 $\ln3\approx1.099$，$H'\approx0.937$；单一用途 $H=0$。
+  \item 第 3 章选题：$A=10^5\ \mathrm{m^2}$、$G=3\times10^5\ \mathrm{m^2}$，$\mathrm{FAR}=3.0$；密度 $30\%$ 时基底 $30\,000\ \mathrm{m^2}$，平均层数 $10$ 层。
+  \item 第 4 章选题：$P_{10}=20.0\times1.01^{10}\approx22.1$ 万人，约为基期 $1.105$ 倍；增长率须拆自然增长与机械增长并给区间。
+  \item 第 5 章选题：$R=0.8\ \mathrm{km}$ 时 $A\approx2.01\ \mathrm{km^2}$，密度 $1.0$ 万人/$\mathrm{km^2}$ 覆盖约 $2.01$ 万人；半径按平方增长，覆盖人口非线性增加。
+  \item 第 6 章选题：$10$ 万人按 $5$ 床/千人得 $500$ 张床；学位 $40$/千人得 $4000$ 个；共享城市级设施部分应先扣除。
+  \item 第 7 章选题：可开发用地 $800\ \mathrm{ha}$、平均 FAR $1.5$，供给 $1200$ 万 $\mathrm{m^2}$；居住需求 $1050$ 万 $\mathrm{m^2}$，加配套 $300$ 万后供需比约 $0.89$，存在缺口。
+  \item 第 8 章选题：净地 $4.0\ \mathrm{ha}$，奖励后 FAR $2.3$，可建 $92\,000\ \mathrm{m^2}$；日照间距 $D=21\times1.2=25.2\ \mathrm{m}$，进深不足则强度不能全部落地。
+  \item 第 9 章选题：田园城市三磁体结合城市就业机会与乡村环境条件；规模受控使步行通勤与配套组织成为可能，绿带限制建设外溢。
+  \item 第 10 章选题：单元 $1.5$ 万人、学位 $38$/千人，学位 $570$ 个；单校 $2000$ 名学生约需三所学校，半径覆盖须叠加检查空隙。
+  \item 第 11 章选题：四类功能占比 $0.45,0.25,0.20,0.10$，$H\approx1.338\ \text{nat}$，$H'\approx0.965$；熵高不代表宜居，须配合毗邻与干扰判断。
+  \item 第 12 章选题：新城 $10$ 万人、$r=1\%$，十年后约 $11.05$ 万人；床位 $500$ 张，步行圈覆盖约 $2.01$ 万人，其余由组团设施与公交覆盖。
+  \item 第 13 章选题：小街区混合片区 $H\approx1.222\ \text{nat}$，单一居住 $H=0$；前者时段人流交错，后者人流集中在早晚，活力差别来自结构条件。
+  \item 第 14 章选题：可开发 $650\ \mathrm{ha}$、FAR $1.4$，供给 $910$ 万 $\mathrm{m^2}$；需求 $980$ 万 $\mathrm{m^2}$，供需比约 $0.93$；环境容量反推人口上限低于目标时须下调目标。
+  \item 第 15 章选题：净地 $4.8\ \mathrm{ha}$，奖励后 FAR $2.3$，可建 $110\,400\ \mathrm{m^2}$；日照间距 $25.2\ \mathrm{m}$，奖励基数口径须写明。
+  \item 第 16 章选题：站点半径 $0.9\ \mathrm{km}$、密度 $1.1$ 万人/$\mathrm{km^2}$，面积约 $2.54\ \mathrm{km^2}$，覆盖约 $2.79$ 万人；强度须对照班次与接驳条件校核。
+  \item 第 17 章选题：$2.0\ \mathrm{km^2}$ 片区密度 $1.5$ 万人/$\mathrm{km^2}$ 得 $3.0$ 万人；步行圈 $2.01\ \mathrm{km^2}$ 覆盖约 $3.02$ 万人，配套与交通负荷同步上升。
+  \item 第 18 章选题：用地 $6.0\ \mathrm{ha}$ 扣代征道路 $0.8$、绿地 $0.5$ 得净地 $4.7\ \mathrm{ha}$；基准 FAR $1.8$、奖励 $0.25$，奖励后总建筑面积按净地乘 $2.05$ 核算。
+  \item 第 19 章选题：半径 $0.9\ \mathrm{km}$、密度 $1.2$ 万人/$\mathrm{km^2}$，面积约 $2.54\ \mathrm{km^2}$，覆盖约 $3.05$ 万人；床位 $5$ 床/千人约 $153$ 张，几何覆盖不等于使用人数。
+  \item 第 20 章选题：区分已观测的标准部署与未评审的绩效结论；生活圈标准发布属前者，数据改善出行结构的因果结论属后者，须后续观测评审。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +124,25 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Ebenezer Howard, \emph{Garden Cities of To-morrow}. London, 1902（1898 年初版 *To-morrow: A Peaceful Path to Real Reform*）.
+  \item Jane Jacobs, \emph{The Death and Life of Great American Cities}. Random House, 1961.
+  \item CIAM / Le Corbusier, \emph{The Athens Charter}. 1933 年会议文本，英译本 Grossman, 1973.
+  \item Peter Calthorpe, \emph{The Next American Metropolis: Ecology, Community, and the American Dream}. Princeton Architectural Press, 1993.
+  \item UIA, 《马丘比丘宪章》（Charter of Machu Picchu）, 1977 年利马会议文件.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Peter Hall, \emph{Cities in Civilization: Culture, Innovation, and Urban Order}. Pantheon, 1998.
+  \item Matthew Carmona, Tim Heath, Taner Oc, Steven Tiesdell, \emph{Public Places Urban Spaces: The Dimensions of Urban Design}. Architectural Press, 2010.
+  \item 吴良镛：《人居环境科学导论》，中国建筑工业出版社，2001.
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item 同济大学建筑与城市规划学院主编：《城市规划原理》（第四版），中国建筑工业出版社，2010.
+  \item Kevin Lynch, \emph{The Image of the City}. MIT Press, 1961.
+  \item John M. Levy, \emph{Contemporary Urban Planning}. Pearson, 10th edition.
 \end{itemize}
 
 % @appendix J
@@ -129,30 +163,47 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+FAR & floor area ratio，容积率，建筑面积与用地面积之比；首现部一第 3 章。\\
+UGB & urban growth boundary，城市增长边界；首现部一第 7 章。\\
+TOD & transit-oriented development，公共交通导向开发；首现部二第 9 章。\\
+TND & traditional neighborhood development，传统邻里开发；首现部二第 9 章。\\
+CNU & Congress for the New Urbanism，新城市主义大会；首现部二第 9 章。\\
+NEPA & National Environmental Policy Act，美国《国家环境政策法》；首现部二第 7 章。\\
+EIA & environmental impact assessment，环境影响评价；首现部二第 7 章。\\
+CIAM & Congrès Internationaux d'Architecture Modernes，现代建筑师国际会议；首现部二第 4 章。\\
+$P_0,\ P_t$ & 基期人口与第 $t$ 年人口，复利模型记法；首现部一第 4 章。\\
+$r$ & 年均增长率，含自然增长与机械增长；首现部一第 4 章。\\
+$q$ & 千人指标，每千名人口配置的设施数量；首现部一第 6 章。\\
+$R$ & 服务半径或步行圈半径；首现部一第 5 章。\\
+$\rho$ & 人口密度，单位用地人口数；首现部一第 4 章。\\
+$H$ & 混合度熵，$H=-\sum p_i\ln p_i$；首现部一第 2 章。\\
+$H'$ & 归一化混合度，$H/\ln n$；首现部一第 2 章。\\
+$k$ & 日照间距系数，随纬度与日照标准变化；首现部一第 3 章。\\
+$G_{\text{供}}$ & 边界内可供给建筑面积；首现部一第 7 章。\\
+$\Delta\mathrm{FAR}$ & 容积率奖励幅度；首现部一第 8 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：Letchworth 田园城市示范城}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：1898 年 Howard 出版田园城市著作；1903 年 Letchworth 在英格兰赫特福德郡启动建设，由 Howard 与 Unwin、Parker 等参与规划；1919 年 Welwyn 作为第二座示范城跟进。
+  \item 根因：工业城市拥挤、卫生恶化与地价高昂，改革者希望结合城市就业机会与乡村环境；直接原因是缺少规模受控、配套自足的聚居样板，结构性原因是土地持有与住房供给由市场过程主导。
+  \item 可迁移教训：规模与配套必须相称，外围开放空间需要用途管制配合；理想模型的土地制度设想不能脱离本地条件移植，指标校核先于形态参照。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：大伦敦规划与战后新城疏解}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1944 年 Abercrombie 主持大伦敦规划，提出绿带与外围卫星城镇；1946 年英国《新城法》通过，Stevenage 等第一批新城启动；1950 年代 Vällingby 等公交走廊郊区新城在斯德哥尔摩建成。
+  \item 根因：中心区住房损毁与人口过度集中，存量用地难以消化新增人口；直接原因是缺少成体系的外围安置与岗位安排，结构性原因是基础设施与公共投资需要按区域统筹。
+  \item 可迁移教训：新城成败取决于岗位导入、交通走廊与长期运营，而非图纸结构；本地配套与城市级设施共享要双向计入负荷，边界控制须有许可与投入范围配合。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：斯德哥尔摩 Vällingby 公交导向郊区片区}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：1950 年代 Vällingby 依托地铁走廊建设，站点周边集中布置商业、办公与公共服务，居住组团沿走廊展开；其后 TOD 思路在 1993 年 Calthorpe 著作中被系统阐述并扩散。
+  \item 根因：郊区蔓延依赖小汽车、街道活力不足；直接原因是站点与周边用途脱节，结构性原因是用地布局与交通设施未成对安排。
+  \item 可迁移教训：高强度开发须绑定班次稳定的走廊与连续步行接驳；用地与交通一侧缺位，另一侧的强度布局难以改善分担结构，站点圈层仍要校核承载与配套。
 \end{itemize}

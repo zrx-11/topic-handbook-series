@@ -1,7 +1,7 @@
 % ============================================================
 %  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
 %  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
-%  H 练习答案选（21 条，每章一题）／I 参考文献三层／
+%  H 练习答案选（20 条，每章一题）／I 参考文献三层／
 %  J 缩写与符号索引／K 案例复盘（三例）
 % ============================================================
 \appendix
@@ -17,7 +17,14 @@
 \chapter{方法与估算}
 \markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
 
-\TODO{按主题列出本册用到的估算方法 / 判别口径；每条给适用条件、输入与边界。}
+\begin{itemize}
+  \item \textbf{断面流量换算}：输入时段 $T$ 内通过车辆数 $N$，输出小时流量 $q=3600N/T$；边界为短时段峰值须换算口径，混合车流先折算当量；代价是未包含车型与干扰修正。
+  \item \textbf{基本图能力估算}：输入自由流速度 $v_f$ 与阻塞密度 $k_j$，输出临界密度、临界速度与最大流量 $q_{\max}=v_f k_j/4$；边界为线性模型中等密度段贴合较好，端点须本地标定；代价是不描述信号瞬态。
+  \item \textbf{Webster 周期配时}：输入各相位流量比 $y_i$ 与总损失 $L$，输出 $C_0=(1.5L+5)/(1-Y)$ 与绿信比分摊；边界为低饱和、到达均匀条件；代价是高饱和度段须改用排队长度约束。
+  \item \textbf{M/M/1 排队估算}：输入到达率 $\lambda$ 与服务率 $\mu$，输出排队长 $L_q=\rho^2/(1-\rho)$ 与等待 $W_q=\rho/(\mu-\lambda)$；边界为泊松到达、指数服务、单服务台；代价是信号阻断型进口道应改用信号延误算法。
+  \item \textbf{BPR 阻抗估算}：输入自由流时间 $t_0$ 与负荷比 $v/c$，输出路段行程时间 $t=t_0[1+\alpha(v/c)^\beta]$；边界为确定性均值关系，不输出波动与排队；代价是 $v/c>1$ 不宜继续外推。
+  \item \textbf{仿真标定与验证}：输入现状观测样本，先调主导参数拟合排队与行程时间，再用独立样本复核；边界为模型只在标定状态域内有效；代价是参数自由度高时须约束取值防止过拟合。
+\end{itemize}
 
 % @appendix F
 \chapter{参数与对照表}
@@ -37,8 +44,16 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{参数} & \TODO{口径 / 出处}\\
-\TODO{条目 2} & \TODO{参数} & \TODO{口径 / 出处}\\
+单车道理想饱和流率 & 1800 pcu/h/车道 & 理想条件参照值，实际按宽度、干扰与车型修正。\\
+BPR 阻抗参数 & $\alpha=0.15$，$\beta=4$ & 美国公路局常用缺省值，本地须回归标定。\\
+自由流速度 & 由限速与道路几何决定 & 车流稀疏时车辆选择的行驶速度。\\
+阻塞密度 & 由车型与车间距习惯决定 & 速度归零的密度，基本图上端点。\\
+信号周期损失 & 各相位起动损失加清空时间 & Webster 周期公式输入 $L$。\\
+混合车当量系数 & 重车 1.5–3.0（随坡度车长） & 折算为小客车当量的系数区间。\\
+步行速度 & 混合年龄段 1.1–1.2 m/s & 青年群体 1.4–1.5 m/s，随人群构成变化。\\
+服务水平等级 & A–F 六级 & HCM 按密度分级，辅以速度与 $v/c$ 校核。\\
+排队稳定条件 & 各相位饱和度 $x_i<1$ & 高于 1 表示需求超能力，排队持续累积。\\
+行人设施单位宽度能力 & 按目标服务水平反推 & 单位人/(h·m)，取值随密度等级变化。\\
 \end{longtable}
 
 % @appendix G
@@ -59,37 +74,46 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
-\TODO{年份} & \TODO{名称} & \TODO{变化与动因}\\
+1910–1940 & 早期标志标线与信号实践 & 回应混行事故与秩序混乱，先定路权再谈优化。\\
+1935 & Greenshields 能力观测 & 观测散点归纳速度–密度关系，经验基本图起步。\\
+1950 & HCM 首版 & 通行能力与服务水平成为系统化分析框架。\\
+1955–1956 & 波动理论与冲击波 & 连续介质方法解释排队回溯与起动波。\\
+1958 & Webster 信号配时 & 最优周期解析式与绿信比按比分摊。\\
+1961 & GM 非线性跟驰模型 & 微观刺激–反应规则与宏观流态衔接。\\
+1970 & 需求管理与 HOV、公交优先 & 能源约束下把对策对象扩展到需求与方式。\\
+1980 & 四阶段规划模型 & 需求预测分步化：生成、分布、方式、分配。\\
+1990 & ITS 与感应协调控制 & 检测数据进入控制回路，走向区域自适应。\\
+2000 & 微观仿真与手册修订 & 仿真工程化，HCM 扩展多方式与节点分析。\\
+2010 & 浮动车轨迹与网联研究 & 状态感知大样本化，车车车路协同试验。\\
+2020 & 自动驾驶测试与 MaaS 试点 & 新技术受限定区域试验，结论按证据分级。\\
 \end{longtable}
 
 % @appendix H
 \chapter{练习答案选}
 \markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
 
-% 注意：本附录必须恰 21 条（21 章各选一题），newbook-check 按 enumerate 条目数核验。
+% 注意：本附录必须恰 20 条（20 章各选一题），verify 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{第 1 章选题：答案要点。}
-  \item \TODO{第 2 章选题：答案要点。}
-  \item \TODO{第 3 章选题：答案要点。}
-  \item \TODO{第 4 章选题：答案要点。}
-  \item \TODO{第 5 章选题：答案要点。}
-  \item \TODO{第 6 章选题：答案要点。}
-  \item \TODO{第 7 章选题：答案要点。}
-  \item \TODO{第 8 章选题：答案要点。}
-  \item \TODO{第 9 章选题：答案要点。}
-  \item \TODO{第 10 章选题：答案要点。}
-  \item \TODO{第 11 章选题：答案要点。}
-  \item \TODO{第 12 章选题：答案要点。}
-  \item \TODO{第 13 章选题：答案要点。}
-  \item \TODO{第 14 章选题：答案要点。}
-  \item \TODO{第 15 章选题：答案要点。}
-  \item \TODO{第 16 章选题：答案要点。}
-  \item \TODO{第 17 章选题：答案要点。}
-  \item \TODO{第 18 章选题：答案要点。}
-  \item \TODO{第 19 章选题：答案要点。}
-  \item \TODO{第 20 章选题：答案要点。}
-  \item \TODO{第 21 章选题：答案要点。}
+  \item 第 1 章选题：15 分钟通过 96 辆，小时流量 $q=96\times4=384$ 辆/h，平均车头时距 $3600/384=9.375$ s。
+  \item 第 2 章选题：$v_f=80$、$k_j=100$ 时 $k_c=50$ 辆/km，$v_c=40$ km/h，$q_{\max}=80\times100/4=2000$ 辆/h。
+  \item 第 3 章选题：四车道 $c=4\times1800-400=6800$ pcu/h，$q=6000$ 时 $v/c\approx0.88$，接近饱和。
+  \item 第 4 章选题：$y_1=600/1800=0.333$，$y_2=360/1800=0.20$，$Y=0.533$，$C_0=(1.5\times10+5)/(1-0.533)\approx42.8$ s。
+  \item 第 5 章选题：$\mu=1500$、$\lambda=1200$，$\rho=0.8$，$L_q=0.64/0.2=3.2$ 辆，$W_q=0.8/300=0.00267$ h $\approx9.6$ s。
+  \item 第 6 章选题：$t_0=15$ min，$v/c=0.6$ 时 $0.6^4=0.1296$，$t=15\times(1+0.15\times0.1296)\approx15.29$ min。
+  \item 第 7 章选题：宽 5 m、10 分钟 300 人，$q_p=1800$ 人/h，单位宽度 360 人/(h·m)，$k_p=1800/(1.25\times3600)=0.40$ 人/$m^2$。
+  \item 第 8 章选题：标定先调自由流速度、饱和流率、跟驰灵敏度与损失时间，再用独立样本核对排队与行程时间偏差。
+  \item 第 9 章选题：早期道路改造分车行空间、人行分离、转角视距三类，分别回应混行、交汇与视距矛盾。
+  \item 第 10 章选题：通行能力是条件化最大产出，服务水平是运行质量分级；能力由流率刻画，等级由密度对照。
+  \item 第 11 章选题：Webster 周期 $C_0=(1.5L+5)/(1-Y)$，低需求覆盖损失，高需求时分母趋零，拉长周期收益有限。
+  \item 第 12 章选题：波速 $w=(q_2-q_1)/(k_2-k_1)$，$w<0$ 表示排队向上游回溯；跟驰公式含反应延迟 $T$ 与间距 $\Delta x$。
+  \item 第 13 章选题：模型比较看标定误差、端点合理性与参数可解释性；拟合漂亮但端点失真者不能用于能力估算。
+  \item 第 14 章选题：HOV 评价看人均通过量与整体延误；需求不足时专用道闲置会损失整体能力。
+  \item 第 15 章选题：四阶段为生成、分布、方式划分、分配；BPR 把路段负荷折成行程序时间进入分配。
+  \item 第 16 章选题：感应控制按到达调单点绿灯，协调控制对齐相邻周期成绿波；检测失效须退回定时备份。
+  \item 第 17 章选题：微观仿真处理信号起伏、多车道交织与行人冲突；可靠性须长窗口样本估计高分位数。
+  \item 第 18 章选题：浮动车须核对设备覆盖率与车型、目的偏斜；网联协同混行效果待长期观测。
+  \item 第 19 章选题：证据分已观测事实、标注条件的仿真试验、未评审设想三层；混行能力变化缺规模化数据前不下结论。
+  \item 第 20 章选题：方法叠加而非替代；定时配时是自适应备份，基本图是仿真校核基准，证据不足时取值保守。
 \end{enumerate}
 
 % @appendix I
@@ -98,17 +122,24 @@
 
 \noindent\textbf{一、一手文献}
 \begin{itemize}
-  \item \TODO{作者，《标题》，年份 / 出处。}
+  \item Greenshields, B. D., et al., "A Study of Traffic Capacity", Highway Research Board Proceedings, 1935.
+  \item Webster, F. V., Traffic Signal Settings, Road Research Technical Paper No. 39, HMSO, London, 1958.
+  \item Lighthill, M. J., Whitham, G. B., "On Kinematic Waves II. A Theory of Traffic Flow on Long Crowded Roads", Proceedings of the Royal Society A, 1955.
+  \item Gazis, D. C., Herman, R., Rothery, R. B., "Nonlinear Car-Following Theory of Steady-State Traffic Flow", Operations Research, 1961.
 \end{itemize}
 
 \noindent\textbf{二、综述}
 \begin{itemize}
-  \item \TODO{作者，综述标题，年份。}
+  \item Transportation Research Board, Highway Capacity Manual（HCM）各版本，通行能力与服务水平方法综述性规范文本。
+  \item 跟驰模型与宏观交通流理论综述，散见 Transportation Research 系列期刊；具体卷期与篇目待核。
+  \item 行程时间可靠性与缓冲指数研究综述，运输工程领域文献；具体首倡篇目待核。
 \end{itemize}
 
 \noindent\textbf{三、教材}
 \begin{itemize}
-  \item \TODO{作者，教材名，版本 / 出版社。}
+  \item Roess, R. P., Prassas, E. S., McShane, W. R., Traffic Engineering, 4th edition, Pearson.
+  \item May, A. D., Traffic Flow Fundamentals, Prentice-Hall, 1990.
+  \item 任福田等，《交通工程学》，人民交通出版社（版本印次待核）。
 \end{itemize}
 
 % @appendix J
@@ -129,30 +160,45 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{缩写} & \TODO{全称 / 说明，标注首现章节}\\
+$q$ & 流量，单位辆/h 或 pcu/h，首现部一第 1 章。\\
+$v$ & 速度，空间平均速度，单位 km/h，首现部一第 1 章。\\
+$k$ & 密度，单位辆/km，首现部一第 1 章。\\
+pcu / PCU & 小客车当量，passenger car unit，首现部一第 1 章。\\
+HCM & 道路通行能力手册，Highway Capacity Manual，首现部一第 3 章。\\
+LOS & 服务水平，level of service，首现部一第 3 章。\\
+HOV & 高乘载车辆，high-occupancy vehicle，首现部二第 6 章。\\
+MaaS & 出行即服务，Mobility as a Service，首现部二第 11 章。\\
+ITS & 智能交通系统，intelligent transportation systems，首现部二第 8 章。\\
+OD & 起终点矩阵，origin–destination，首现部一第 6 章。\\
+BPR & 美国公路局阻抗函数，Bureau of Public Roads，首现部一第 6 章。\\
+M/M/1 & 泊松到达、指数服务单服务台排队模型，首现部一第 5 章。\\
+SCOOT & 绿信比周期偏移优化协调系统，首现部二第 8 章。\\
+SCATS & 悉尼自适应交通系统，首现部二第 8 章。\\
+V2V & 车与车通信，vehicle-to-vehicle，首现部二第 10 章。\\
+BI & 缓冲指数，buffer index，首现部一第 6 章。\\
 \end{longtable}
 
 % @appendix K
 \chapter{案例复盘}
 \markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
 
-\noindent\textbf{案例一：\TODO{案例名}}
+\noindent\textbf{案例一：信号交叉口排队溢出上游路段}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{对其他主题同样成立的一条。}
+  \item 时间线：早高峰进口道流量持续高于饱和流率，队列在数周期内累积，越过停止线延伸至上游相邻交叉口，诱发二次排队与锁死。
+  \item 根因：直接原因是相位有效绿灯不足；结构性原因是需求超能力后仍按单点延误配时，未设置排队长度与溢出约束，相邻交叉口协调缺失。
+  \item 可迁移教训：高饱和度路口配时目标应从延误最小转为限制排队溢出；控制优化不能创造通行能力，供需缺口须由需求侧措施分担。
 \end{itemize}
 
-\noindent\textbf{案例二：\TODO{案例名}}
+\noindent\textbf{案例二：高乘载车道利用率不足}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：通勤走廊设置 HOV 专用道后，专用车流量偏低，普通车道接近饱和，整体车道效率未达预期，监控与越线管理成本偏高。
+  \item 根因：直接原因是走廊合乘出行基数不足；结构性原因是选址前未调查合乘潜力与方向需求，专用空间在低需求下成为闲置资源。
+  \item 可迁移教训：需求侧设施必须以客流调查为前提；评价 HOV 要看人均通过量而非专用道自身速度，需求不足时应预留改作普通车道的条件。
 \end{itemize}
 
-\noindent\textbf{案例三：\TODO{案例名}}
+\noindent\textbf{案例三：微观仿真参数过拟合}
 \begin{itemize}
-  \item 时间线：\TODO{经过与节点。}
-  \item 根因：\TODO{直接原因与结构性原因。}
-  \item 可迁移教训：\TODO{可迁移的一条。}
+  \item 时间线：仿真在标定工作日样本上排队与行程时间贴合良好，换到另一组观测后偏差明显放大，方案比选排序出现翻转。
+  \item 根因：直接原因是跟驰与期望间距参数调得过细；结构性原因是标定与验证使用同批数据，参数自由度未受约束，模型记住了局部波动。
+  \item 可迁移教训：标定与验证必须分离，主导参数优先、次要参数约束取值；敏感性分析中方案排序翻转即说明结论依赖该参数，须补观测再定。
 \end{itemize}

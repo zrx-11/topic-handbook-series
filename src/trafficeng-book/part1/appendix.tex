@@ -26,9 +26,101 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{术语 1} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 2} & \TODO{english} & \TODO{一句话定义}\\
-\TODO{术语 3} & \TODO{english} & \TODO{一句话定义}\\
+流量 & flow, volume & 单位时段通过道路某一断面的车辆数。\\
+地点速度 & spot speed & 车辆在某一断面某一瞬间的行驶速度。\\
+时间平均速度 & time-mean speed & 通过断面各车地点速度的算术平均。\\
+空间平均速度 & space-mean speed & 某一时刻某一长度路段上车辆速度的平均。\\
+密度 & density & 单位长度路段上存在的车辆数。\\
+车头间距 & spacing & 同向相邻两车之间的距离。\\
+车头时距 & time headway & 同向相邻两车通过同一断面的时间差。\\
+自由流速度 & free-flow speed & 车流稀疏时车辆选择的行驶速度。\\
+阻塞密度 & jam density & 速度降为零时的密度。\\
+临界密度 & critical density & 最大流量所对应的密度。\\
+稳定流 & stable flow & 低于临界密度、流量随密度上升的状态。\\
+不稳定流 & unstable flow & 高于临界密度、流量随密度下降的状态。\\
+基本图 & fundamental diagram & 三参数关系在流量–密度等坐标上画出的曲线。\\
+饱和流率 & saturation flow rate & 绿灯连续通过状态下的小时当量流量。\\
+小客车当量 & passenger car equivalent & 大型车折算为小客车的换算系数。\\
+当量流量 & equivalent flow & 折算为小客车口径后的流量。\\
+通行能力 & capacity & 给定条件下道路单位时间能通过的最大当量流量。\\
+流量–容量比 & volume-to-capacity ratio & 实际当量流量与通行能力之比。\\
+服务水平 & level of service & 按运行质量对交通流状态划分的等级。\\
+相位 & phase & 一个周期内同时获得通行权的车流放行时段。\\
+周期 & cycle length & 信号灯色完整轮换一周所经历的时间。\\
+有效绿灯 & effective green & 当量用于车辆通过停止线的绿灯时间。\\
+绿信比 & green ratio & 某相位有效绿灯与周期之比。\\
+流量比 & flow ratio & 相位当量流量与饱和流率之比。\\
+饱和度 & degree of saturation & 相位实际负荷与有效绿灯通过能力之比。\\
+Webster 最优周期 & Webster optimal cycle & 延误近似最小化下的周期解析式。\\
+损失时间 & lost time & 每周期各相位起动损失与清空时间之和。\\
+排队系统 & queueing system & 由到达过程、服务过程与队列规则组成的系统。\\
+M/M/1 模型 & M/M/1 queue & 单服务台、泊松到达、指数服务的排队模型。\\
+服务强度 & utilization & 到达率与服务率之比。\\
+平均排队长度 & average queue length & 队列中等待服务的平均车辆数。\\
+平均等待时间 & average waiting time & 车辆在队列中等待通过的平均时间。\\
+延误 & delay & 车辆行程中因交通条件损失的时间。\\
+控制延误 & control delay & 由信号或停车标志造成的延误。\\
+排队延误 & queue delay & 车辆在队列中等待通过的累计时间。\\
+运行延误 & running delay & 行驶受阻造成的时间损失。\\
+跟驰模型 & car-following model & 描述后车随前车运动调整行为的微观模型。\\
+反应延迟 & reaction delay & 后车调整滞后于前车变化的时间。\\
+灵敏度 & sensitivity & 跟驰反应对刺激强度的放大系数。\\
+期望间距 & desired spacing & 跟驰状态下驾驶员期望保持的间距。\\
+移位负指数分布 & shifted negative exponential & 最小时距之上超额时距的负指数分布。\\
+出行需求 & travel demand & 一定时段各起终点之间产生的出行量。\\
+OD 表 & origin–destination matrix & 分区之间出行交换量组成的矩阵。\\
+阻抗 & impedance & 路径选择中衡量路径代价的量。\\
+BPR 阻抗函数 & BPR impedance function & 路段行程时间随负荷变化的常用函数。\\
+行程时间可靠性 & travel time reliability & 行程时间不超过可接受水平的概率。\\
+缓冲指数 & buffer index & 第 95 分位与中位行程时间之差相对中位的比例。\\
+计划时间指数 & planning time index & 第 95 分位行程时间与自由流时间之比。\\
+行人流量 & pedestrian flow & 单位时段通过的行人数。\\
+行人密度 & pedestrian density & 单位面积内的行人数。\\
+断面观测 & section observation & 记录车辆通过某断面时刻与速度的观测。\\
+轨迹观测 & trajectory observation & 记录单车位置随时间变化的观测。\\
+交通仿真 & traffic simulation & 按模型推演车流运行的计算方法。\\
+宏观仿真 & macroscopic simulation & 把车流当作连续流体的网络分配仿真。\\
+中观仿真 & mesoscopic simulation & 把车辆分组按集结消散规则推演的仿真。\\
+微观仿真 & microscopic simulation & 逐车推演跟驰换道行为的仿真。\\
+标定 & calibration & 用观测数据调整模型参数使输出贴合实测。\\
+验证 & validation & 用独立样本检验模型预测能力。\\
+不确定性 & uncertainty & 输入、参数与结构简化带来的结论分散。\\
+高乘载车道 & HOV lane & 专供达到乘员数标准车辆使用的车道。\\
+拼车 & carpool & 多人合乘一辆车完成同一方向出行。\\
+公交优先 & transit priority & 以设施与信号保障公交运行速度与准点。\\
+出行生成 & trip generation & 按用地、人口与岗位预测分区出行量。\\
+出行分布 & trip distribution & 把生成量分配到分区对之间的过程。\\
+方式划分 & mode split & 把出行拆成不同交通方式的步骤。\\
+交通分配 & traffic assignment & 把 OD 量加载到网络并选择路径的过程。\\
+感应控制 & actuated signal control & 按进口道检测调整绿灯的单点控制。\\
+协调控制 & coordinated signal control & 相邻路口周期对齐形成绿波的控制。\\
+自适应信号控制 & adaptive signal control & 按实时流量滚动优化周期与绿灯的区域控制。\\
+智能交通系统 & intelligent transportation systems & 通信、检测、计算与交通工程结合的系统统称。\\
+浮动车 & probe vehicle & 携带定位设备持续回传位置速度的运行车辆。\\
+网联车辆 & connected vehicle & 实现车车、车路信息交换的车辆。\\
+出行即服务 & Mobility as a Service & 多方式整合为统一订购调度的出行服务。\\
+波动理论 & kinematic wave theory & 以运动学波描述密度扰动传播的宏观理论。\\
+冲击波 & shock wave & 两种车流状态间断处的扰动传播。\\
+当量车 & passenger car unit & 折算后的标准小客车单位。\\
+高峰小时系数 & peak hour factor & 高峰小时流率与小时流量之间的修正系数。\\
+交织区 & weaving section & 不同方向车流合流分流相互交织的路段。\\
+匝道 & ramp & 连接主线与集散道路的进出通道。\\
+绿波带 & green wave band & 协调控制下车队连续通过的时段窗口。\\
+事件检测 & incident detection & 对事故、抛锚等异常交通状态的自动识别。\\
+出行链 & trip chain & 一次出行中各方式与换乘衔接的完整过程。\\
+换乘 & transfer & 出行过程中从一种方式转到另一种方式。\\
+慢行交通 & slow mobility & 步行与自行车等低速出行方式的统称。\\
+自行车道 & bicycle lane & 专供自行车行驶的车道。\\
+人行横道 & crosswalk & 供行人横穿道路的专用通道。\\
+排队溢出 & queue spillback & 排队向上游路段回溯蔓延的现象。\\
+行程时间 & travel time & 车辆通过给定路径或路段所用时间。\\
+平衡分配 & equilibrium assignment & 考虑拥挤反馈使路径阻抗趋于平衡的分配。\\
+需求管理 & demand management & 调节出行方式、时间与空间分布的措施。\\
+方式转移 & mode shift & 出行从小汽车转向其他方式的变化。\\
+安全距离 & safety distance & 规范或保守设定的跟车最小间距。\\
+公交专用道 & bus lane & 专供公交车辆行驶的车道。\\
+用地 & land use & 城市土地的使用性质与开发强度。\\
+岗位 & employment & 就业岗位数量，出行生成的输入之一。\\
 \end{longtable}}
 
 % @appendix B
@@ -49,8 +141,28 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{条目 1} & \TODO{公式 / 记法}\\
-\TODO{条目 2} & \TODO{公式 / 记法}\\
+三参数恒等式 & $q=kv$，流量等于密度乘以速度。\\
+流量时段换算 & $q=3600N/T$，$N$ 为 $T$ 秒内通过车辆数。\\
+车头时距与流量 & $\bar h_t=3600/q$。\\
+车头间距与密度 & $k=1000/\bar s$，单位辆/km。\\
+线性速度–密度 & $v=v_f(1-k/k_j)$。\\
+临界密度 & $k_c=k_j/2$。\\
+最大流量 & $q_{\max}=v_f k_j/4$。\\
+Greenberg 对数模型 & $v=v_m\ln(k_j/k)$。\\
+Underwood 指数模型 & $v=v_f\exp(-k/k_m)$。\\
+车道通行能力 & $c=n s_0-\Delta c$。\\
+流量–容量比 & $v/c=q/c$。\\
+相位流量比 & $y_i=q_i/s_i$。\\
+流量比之和 & $Y=\sum_i y_i$。\\
+绿信比 & $\lambda_i=g_i/C$。\\
+Webster 最优周期 & $C_0=(1.5L+5)/(1-Y)$。\\
+排队服务强度 & $\rho=\lambda/\mu$。\\
+M/M/1 平均排队长 & $L_q=\rho^2/(1-\rho)$。\\
+M/M/1 平均等待 & $W_q=\rho/(\mu-\lambda)$。\\
+BPR 阻抗函数 & $t=t_0[1+\alpha(v/c)^\beta]$。\\
+缓冲指数 & $BI=(T_{95}-T_{50})/T_{50}$。\\
+波动间断波速 & $w=(q_2-q_1)/(k_2-k_1)$。\\
+跟驰刺激–反应 & $a_n(t+T)=\alpha\,v_n(t+T)\Delta v_n/\Delta x_n(t)$。\\
 \end{longtable}
 
 % @appendix C
@@ -58,7 +170,7 @@
 \markboth{附录 C\quad 人物与事件年表}{附录 C\quad 人物与事件年表}
 
 \begin{longtable}{@{}p{1.6cm}p{8.9cm}p{4.85cm}@{}}
-\caption{大事年表（起止年份待 outline 定）}\label{tab:chronC}\\
+\caption{大事年表}\label{tab:chronC}\\
 \toprule
 \theadrow
 \textbf{年} & \textbf{事件} & \textbf{意义}\\
@@ -71,8 +183,32 @@
 \endhead
 \bottomrule
 \endlastfoot
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
-\TODO{年份} & \TODO{事件} & \TODO{意义}\\
+1868 & 伦敦出现为道口设计的燃汽发光信号 & 信号装置的早期形态，与后世电动信号原理不同。\\
+1914 & 美国克利夫兰投入早期电动机动车信号 & 交叉口轮换放行方向的实践开端。\\
+1930 & 交通工程职业组织逐步形成（具体年份待核） & 道路工程中分化出交通方向的专门共同体。\\
+1935 & Greenshields 发表交通能力观测研究 & 以观测散点归纳速度与密度关系，基本图先声。\\
+1950 & 《道路通行能力手册》首版出版 & 通行能力与服务水平分析框架系统化。\\
+1950 & Reuschel 提出车辆跟随早期表述 & 跟驰建模的前驱工作之一。\\
+1953 & Pipes 发表交通动力学分析 & 以安全间距规则描述车队队列。\\
+1955 & Lighthill 与 Whitham 发表拥挤道路车流理论 & 运动学波方法进入交通流分析。\\
+1956 & Richards 提出高速公路车流冲击波描述 & 间断波与排队回溯获得理论解释。\\
+1958 & Webster 发表信号配时技术报告 & 给出最优周期公式与绿信比分摊方法。\\
+1959 & Greenberg 提出对数速度–密度模型 & 拥挤段非线性模型代表（年份待核）。\\
+1961 & Underwood 提出指数速度–密度模型 & 自由流段过渡的指数形式（年份待核）。\\
+1961 & Gazis、Herman、Rothery 提出非线性跟驰模型 & GM 跟驰理论，微观建模的代表形式。\\
+1970 & 英国 SCOOT 协调控制系统开始发展（年代待核） & 区域协调信号控制的早期系统。\\
+1970 & 澳大利亚 SCATS 系统在悉尼发展（年代待核） & 自适应区域信号控制代表之一。\\
+1973 & 石油供应约束推动需求侧对策讨论 & 需求管理与节能出行进入政策视野。\\
+1970 & 高乘载车道与拼车组织在通勤走廊出现 & 以空间奖励提高车辆乘员效率。\\
+1980 & 四阶段规划模型推广为标准流程 & 需求预测形成分步可审计的模型链。\\
+1992 & VISSIM 微观仿真软件开发（年份待核） & 仿真工具进入工程评价实践。\\
+1990 & 智能交通系统议题在多国研究与实践中展开 & 检测通信计算接入控制回路。\\
+2000 & 通行能力手册持续修订并扩展分析对象 & 匝道、交织与多方式逐步纳入。\\
+2010 & 浮动车轨迹大数据成为常规数据源 & 状态感知从断面抽样走向全程记录。\\
+2010 & 网联车辆研究与车路协同示范推进 & 车车车路信息交换进入试验阶段。\\
+2013 & 赫尔辛基 MaaS 试点项目开展（年份待核） & 一体化出行服务的早期实践之一。\\
+2020 & 多级自动驾驶在限定区域道路测试 & 试验事实不等于常规混行成熟。\\
+2020 & MaaS 在部分城市开展平台试点 & 多方式统一组织的阶段性经验。\\
 \end{longtable}
 
 % @appendix D
@@ -81,24 +217,24 @@
 
 % 注意：本附录必须恰 20 条，newbook-check 按 enumerate 条目数核验。
 \begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
-  \item \TODO{误解 1：靶句 + 为什么不成立。}
-  \item \TODO{误解 2。}
-  \item \TODO{误解 3。}
-  \item \TODO{误解 4。}
-  \item \TODO{误解 5。}
-  \item \TODO{误解 6。}
-  \item \TODO{误解 7。}
-  \item \TODO{误解 8。}
-  \item \TODO{误解 9。}
-  \item \TODO{误解 10。}
-  \item \TODO{误解 11。}
-  \item \TODO{误解 12。}
-  \item \TODO{误解 13。}
-  \item \TODO{误解 14。}
-  \item \TODO{误解 15。}
-  \item \TODO{误解 16。}
-  \item \TODO{误解 17。}
-  \item \TODO{误解 18。}
-  \item \TODO{误解 19。}
-  \item \TODO{误解 20。}
+  \item 「流量大就一定堵车」：拥堵是速度与密度状态，高流量自由流仍可能畅通，须结合速度判断。
+  \item 「平均车速就是一半车更快一半车更慢」：那是中位数含义；时间平均与空间平均都是均值，权重方式不同。
+  \item 「密度就是流量除以限速」：密度由 $k=q/v$ 反算，$v$ 取实际空间平均速度而非法定限速。
+  \item 「基本图顶点就是道路实际保证通过量」：顶点是理想条件理论估算，实际能力要扣减干扰、大车与坡度损失。
+  \item 「流量下降说明路上车变少」：拥挤段密度升高时流量反降，因速度掉得比密度涨得快。
+  \item 「线性速度–密度模型是物理定律」：它是经验一阶近似，其他模型在不同区段各有依据。
+  \item 「车道越多总通行能力按车道数正比增加」：换道交织与外侧干扰造成边际递减，须扣条件损失。
+  \item 「服务水平 A 级说明道路设计成功」：LOS 只反映运行质量，不判断用地、公交或需求管理得失。
+  \item 「绿灯越长越好」：绿灯加长挤占其他相位，周期过长时损失占比与等待同时上升。
+  \item 「有效绿灯就是绿灯显示秒数」：有效绿灯扣起动损失、补清空余量，与灯色时长不是同一量。
+  \item 「Webster 周期是延误最小的万能周期」：公式只在低饱和、到达均匀的近似域内接近最优。
+  \item 「排队越长说明服务效率越低」：排队长可来自到达高峰，效率要看饱和度与延误，不能只量队列。
+  \item 「延误等于车辆停了多久」：延误还含减速加速损失，停驶时间只是控制延误的一部分。
+  \item 「跟驰距离就是安全距离」：行为间距由反应与灵敏度决定，安全距离是规范保守设定，口径不同。
+  \item 「行程时间短的路一定被最多人选」：路径选择比较综合阻抗，可靠性与费用同样影响决策。
+  \item 「BPR 参数是道路标准值」：$\alpha$、$\beta$ 是回归标定值，须按本地观测调整。
+  \item 「平均行程时间达标就说明走廊可靠」：均值掩盖尾部波动，可靠性要看高分位数与缓冲指数。
+  \item 「仿真越精细结论越可靠」：颗粒度不决定可信度，输入错误会被精细输出放大，验证才是关键。
+  \item 「轨迹样本多就代表全体车流」：浮动车存在设备与人群偏斜，覆盖率不足不能直接外推。
+  \item 「自动驾驶测试表现代表未来常规道路能力」：测试受围栏与受控条件约束，混行效果需长期独立观测。
 \end{enumerate}

@@ -1,0 +1,216 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+\noindent\textbf{一、房间尺度校核。}输入：轴线开间、进深、墙体厚度与抹灰厚度、固定家具尺寸。做法：先扣墙厚与抹灰得净尺寸，再乘得使用面积，沿进深排入家具后复核通行剩余。边界：净尺寸而非轴线尺寸；轮椅与儿童使用另有尺寸系列。代价：家具与隔墙扣除后，面积达标房间仍可能偏挤。
+
+\noindent\textbf{二、梁弯矩与截面估算。}输入：跨度 $L$、均布线荷载 $w$。做法：简支梁跨中弯矩按 $M=wL^2/8$，梁高按 $1/10$–$1/12$ 跨度初估，再放回净高与吊顶空间校核。边界：仅适用满跨均布简支梁；集中荷载、悬臂与固定梁须另算。代价：经验梁高是方案量级，正式截面须按配筋、挠度与裂缝验算。
+
+\noindent\textbf{三、围护热阻与 $U$ 值估算。}输入：各层厚度 $d$ 与导热系数 $\lambda$。做法：单层热阻 $R=d/\lambda$，多层热阻相加，$U=1/R_{\mathrm{tot}}$。边界：稳态平壁口径，不计表面换热阻与受潮影响。代价：材料参数有离散性，受潮后 $\lambda$ 上升，$U$ 值恶化。
+
+\noindent\textbf{四、采光与窗地比估算。}输入：房间地面面积、窗洞面积、朝向与遮挡。做法：先算窗地比，再按经验区间估采光系数与室内照度。边界：窗地比不替代逐点采光计算；玻璃透射、反射与室外遮挡另计。代价：大窗同时增加热损失、噪声与夏季得热。
+
+\noindent\textbf{五、疏散宽度估算。}输入：疏散人数 $N$、百人宽度指标 $w$。做法：总净宽 $W=Nw/100$，再分配到楼梯、走道与出口，校核出口数量与双向疏散。边界：指标随建筑类别、层数与耐火等级变化；平台折减与门扇重叠另计。代价：总宽够而门数不足时，瓶颈仍卡在个别出口。
+
+\noindent\textbf{六、日照间距估算。}输入：前排有效遮挡高度 $H$、纬度 $\varphi$、太阳赤纬 $\delta$。做法：高度角 $h=90^\circ-|\varphi-\delta|$，间距 $D=H\cot h$。边界：正午正面遮挡的简化几何模型；逐时日照、侧前方遮挡与高差另计。代价：间距估算只用于方案排距，验收以日照分析为准。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{参数 / 级别 / 口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+普通混凝土容重 & $\gamma_c\approx25\ \mathrm{kN/m^3}$ & 结构层自重计算，部一第 4 章。\\
+砌体容重 & $\gamma_m\approx18\ \mathrm{kN/m^3}$ & 烧结砌体典型量级，部一第 4 章。\\
+混凝土导热系数 & $\lambda_c\approx1.51\ \mathrm{W/(m\cdot K)}$ & 密实材料典型值，部一第 7 章。\\
+保温材料导热系数 & $\lambda_i\approx0.040\ \mathrm{W/(m\cdot K)}$ & 低导热保温板量级，部一第 7 章。\\
+住宅楼面活载 & $Q\approx2.0\ \mathrm{kN/m^2}$ & 住宅标准值，部一第 5 章。\\
+梁高跨比 & $1/10$–$1/12$ & 普通混凝土楼盖梁方案估算，部一第 3 章。\\
+百人宽度指标 & $0.65$–$1.00\ \mathrm{m/百人}$ & 随类别与耐火等级变化，部一第 8 章。\\
+采光系数经验区间 & $2\%$–$3\%$ & 侧窗窗地比约 1/5 的普通房间，部一第 6 章。\\
+窗地面积比 & 约 $1/5$ & 方案阶段快速指标，部一第 6 章。\\
+扶手高度 & 约 $0.90\ \mathrm{m}$ & 人体动作反推，部一第 1 章。\\
+门洞净高 & $2.00\ \mathrm{m}$ 以上 & 人体动作反推下限，部一第 1 章。\\
+桌高 & 约 $0.75\ \mathrm{m}$ & 坐姿动作参照，部一第 1 章。\\
+基本组合系数 & $1.3G+1.5Q$ & 恒载与活载分项系数示意，部一第 5 章。\\
+混凝土墙自重算例 & $0.150\times25=3.75\ \mathrm{kN/m^2}$ & 150 mm 混凝土墙面荷载，部一第 4 章。\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{标准 / 流派 / 版本演进对照（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+前 1 世纪 & 维特鲁威传统 & 选址、平面、柱式、材料与施工写成可读论述。\\
+15 世纪 & 文艺复兴理论 & 古典文本重读与实地测量结合，建筑师与工匠分工。\\
+17–19 世纪 & 学院派传统 & 制图、方案竞赛与评议形成可传授的建筑教育。\\
+1850s–1900s & 铁构与钢筋混凝土 & 材料抗拉能力与近代力学计算结合，框架高层出现。\\
+1920s & 现代主义与 CIAM & 承重围护分离，功能原则从单体扩展到城市纲领。\\
+1945–1960s & 战后住宅工业化 & 数量与工期压力推动标准单元、预制构件与底线指标。\\
+1950s & 预应力与薄壳 & 预压应力改善受拉表现，曲面受压覆盖大跨空间。\\
+1960s–70s & 后现代与类型学 & 反思单一形式，类型原型与城市肌理重新进入分析。\\
+1990s & 数字设计与参数化 & 三维模型、规则生成与性能模拟进入设计过程。\\
+2010s & BIM 与装配式 & 集成模型多专业协同，构件工厂生产现场拼装。\\
+2020s & 低碳与存量更新 & 碳排放约束与既有改造成为新增设计条件。\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+% 注意：本附录必须恰 19 条（19 章各选一题），verify 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 第 1 章选题：轴线 4.20 m、进深 3.60 m，墙体 200 mm、双面抹灰各 20 mm，净开间约 3.96 m、净进深约 3.36 m，使用面积约 13.3 m²；先扣墙厚与抹灰再相乘。
+  \item 第 2 章选题：24 班、每班 45 人，学生总数 1080 人；普通教室 54 m² 一间时，教室总面积 $24\times54=1296\ \mathrm{m^2}$。
+  \item 第 3 章选题：$L=6\ \mathrm{m}$、$w=10\ \mathrm{kN/m}$，$M=wL^2/8=45\ \mathrm{kN\cdot m}$；梁高按 $1/10$–$1/12$ 取 500–600 mm。
+  \item 第 4 章选题：240 mm 砌体墙面荷载 $0.240\times18=4.32\ \mathrm{kN/m^2}$，150 mm 混凝土墙 $0.150\times25=3.75\ \mathrm{kN/m^2}$；容重与厚度相乘才能比较自重。
+  \item 第 5 章选题：120 mm 混凝土板加 1.0 kN/m² 面层，恒载 $G=4.00\ \mathrm{kN/m^2}$；基本组合 $1.3G+1.5Q=8.20\ \mathrm{kN/m^2}$。
+  \item 第 6 章选题：$50\ \mathrm{m^2}$ 房间按窗地比 1/5，窗洞面积 $10.0\ \mathrm{m^2}$；采光是否达标仍须按采光系数逐点核算。
+  \item 第 7 章选题：200 mm 混凝土 $R_c\approx0.133$，复合 100 mm 保温后 $R_{\mathrm{tot}}\approx2.63\ \mathrm{m^2\cdot K/W}$，$U\approx0.38\ \mathrm{W/(m^2\cdot K)}$。
+  \item 第 8 章选题：1000 人、0.75 m/百人，$W=7.5\ \mathrm{m}$；按 1.50 m 净宽门需 5 樘，并保证双向疏散。
+  \item 第 9 章选题：三原则为坚固（firmitas）、适用（utilitas）、美观（venustas），次序为结构前提、功能组织、视觉协调依次展开。
+  \item 第 10 章选题：柱距 4.0 m、柱径为柱距十二分之一约 0.33 m，柱高按 8 倍约 2.7 m；古典比例只作立面参照，不替代结构校核。
+  \item 第 11 章选题：$36.0\ \mathrm{m}$ 立面分三等跨，每跨 12.0 m；跨内两个开间时开间约 6.0 m；柱式比例与模数同属基准推算，服务对象不同。
+  \item 第 12 章选题：混凝土承担压力、钢筋承担拉力，钢筋布置在受拉一侧并满足锚固；节点靠钢筋锚固与整体浇筑成型。
+  \item 第 13 章选题：架空柱、自由平面、自由立面来自框架骨架与围护分离；横长窗改善侧面采光，窗墙比须兼顾热损失与噪声。
+  \item 第 14 章选题：700 人、0.75 m/百人，$W=5.25\ \mathrm{m}$，两部楼梯各分担约 2.63 m；标准层排布先定户型与模数网格。
+  \item 第 15 章选题：$L=9.0\ \mathrm{m}$、$w=12\ \mathrm{kN/m}$，$M=121.5\ \mathrm{kN\cdot m}$；普通梁高 750–900 mm，预应力梁可压低截面，锚固区与反拱另算。
+  \item 第 16 章选题：联排原型面宽受限、进深串联，公共房间靠前、私密房间靠后；先保连通关系，再按当代功能调整变体。
+  \item 第 17 章选题：柱距 4.80 m、10 跨，面宽 48.0 m；进深两跨各 6.0 m，标准层约 576 m²；参数改变后柱网、面积与窗洞面积联动更新。
+  \item 第 18 章选题：面宽 28.8 m、板宽 2.40 m，外墙板 12 块；单块面积 $2.40\times2.80=6.72\ \mathrm{m^2}$，接缝与节点灌浆密封在详图阶段处理。
+  \item 第 19 章选题：200 mm 混凝土外加 100 mm 保温，$R_{\mathrm{tot}}\approx2.63\ \mathrm{m^2\cdot K/W}$，$U\approx0.38\ \mathrm{W/(m^2\cdot K)}$；改造先识别承重构件，再按现行规范复核疏散与围护。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item Vitruvius, \emph{De architectura}（《建筑十书》，前 1 世纪；标准校注本与通行多种中译本）。
+  \item Leon Battista Alberti, \emph{De re aedificatoria}. Florence, 1485.
+  \item Le Corbusier, \emph{Vers une architecture}. Paris, 1923.
+  \item Robert Venturi, \emph{Complexity and Contradiction in Architecture}. Museum of Modern Art, 1966.
+  \item Aldo Rossi, \emph{L'architettura della città}. Marsilio, 1966.
+  \item CIAM, \emph{La Charte d'Athènes}（1933 年会议结论整理文本，版本与译本以文献目录为准）。
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item Nikolaus Pevsner, \emph{An Outline of European Architecture}. Penguin, 多次修订再版。
+  \item Banister Fletcher, \emph{A History of Architecture}. 多次修订再版的通史教材。
+  \item 陈志华：《外国建筑史》，中国建筑工业出版社（教材通行版本，版次以馆藏为准）。
+  \item 罗小未：《外国近现代建筑史》，中国建筑工业出版社（近现代部分综述）。
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item 建筑构造通用教材（如李必瑜等编《建筑构造》，中国建筑工业出版社，版次以馆藏为准）。
+  \item 混凝土结构与结构力学通用教材，梁弯矩、配筋与挠度验算部分。
+  \item 建筑物理通用教材，采光、热工与隔声章节。
+  \item 民用建筑设计通则与现行建筑设计规范汇编，作为指标口径依据。
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与首现章节}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+BIM & Building Information Modeling，建筑信息模型；首现部二第 10 章。\\
+CIAM & Congrès International d'Architecture Moderne，国际现代建筑协会；首现部二第 5 章。\\
+$M$ & 弯矩，单位 kN·m；首现部一第 3 章。\\
+$V$ & 剪力，单位 kN；首现部一第 3 章。\\
+$L$ & 跨度；首现部一第 3 章。\\
+$w$ & 均布线荷载，单位 kN/m；首现部一第 3 章。\\
+$R$ & 材料层热阻，单位 m²·K/W；首现部一第 7 章。\\
+$U$ & 传热系数，单位 W/(m²·K)；首现部一第 7 章。\\
+$\lambda$ & 导热系数，单位 W/(m·K)；首现部一第 7 章。\\
+$C$ & 采光系数，$C=E_{\mathrm{in}}/E_{\mathrm{out}}$；首现部一第 6 章。\\
+$S$ & 体形系数，$S=A_{\mathrm{env}}/V$；首现部一第 7 章。\\
+$D$ & 日照间距；首现部一第 8 章。\\
+$H$ & 前排遮挡建筑有效高度；首现部一第 8 章。\\
+$G$ & 恒载；首现部一第 5 章。\\
+$Q$ & 活载；首现部一第 5 章。\\
+$N$ & 疏散人数；首现部一第 8 章。\\
+$w$（疏散） & 百人宽度指标，单位 m/百人；首现部一第 8 章。\\
+$\varphi$ & 地理纬度；首现部一第 8 章。\\
+$\delta$ & 太阳赤纬；首现部一第 8 章。\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：1436 年佛罗伦萨主教堂穹顶}
+\begin{itemize}
+  \item 时间线：15 世纪初教堂穹顶尺寸已定而施工方案悬置；布鲁内莱斯基经罗马遗迹测量与模型论证，提出双壳与砖砌鱼鳞砌法；1436 年穹顶封顶。具体施工年份与构件尺寸以工程史文献为准，细节待核。
+  \item 根因：砖石材料耐压不耐拉，大直径穹顶以曲面受压传力，下部鼓座与墩柱共同抵抗水平推力；不依赖现代整体浇筑与钢材，依靠经验、模型与材料特性判断成型。
+  \item 可迁移教训：大跨构件先匹配材料受力方式；结构方案要在模型与实物条件下论证，边界抗推约束不能省略；古代经验结论须放回当时施工手段理解。
+\end{itemize}
+
+\noindent\textbf{案例二：1851 年伦敦水晶宫}
+\begin{itemize}
+  \item 时间线：1851 年万国博览会临近开幕，帕克斯顿提出铸铁柱、预制木梁与玻璃围护的方案，以标准构件在数月内拼装完成；展后建筑迁移重建，构件模数与装配方式影响后续铁构厂房。
+  \item 根因：铸铁与木材可在工厂预制、现场互换拼装，标准构件把现场工序压缩为吊装与连接；大空间主要依靠框架骨架承重，外墙转为轻薄围护。
+  \item 可迁移教训：构件互换与模数网格是工业化建造的组织基础；标准构件适合重复度高、工期紧的工程；预制方案仍须校核节点连接与围护性能。
+\end{itemize}
+
+\noindent\textbf{案例三：战后集合住宅与预制大板体系}
+\begin{itemize}
+  \item 时间线：1945 年以后城市住房缺口推动大规模重建；1950 年代预制墙板、楼板在工厂生产、现场拼装，标准户型按模数重复布置；1960 年代起，单调布局与公共空间不足受到批评，推动后续布局调整。具体项目与装配率数据待核。
+  \item 根因：数量与工期压力是体系选择的主因；标准化与预制提高建造速度，疏散宽度、日照间距与设备配套按规范底线校核；代价是户型灵活性与邻里交往被压缩。
+  \item 可迁移教训：大规模建设先守住安全与居住底线指标；标准方案必须结合朝向、地形与场地调整；构件重复度低时预制经济性下降，体系选择要回到工期、造价与使用条件权衡。
+\end{itemize}
