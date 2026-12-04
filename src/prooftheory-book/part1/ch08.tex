@@ -8,7 +8,7 @@
 
 \textbf{第一不完备性定理}（first incompleteness theorem）的结构：设 $T$ 是递归可公理化、包含足够初等算术的形式系统。若 $T$ 一致，则存在句子 $G_T$，使得 $T\nvdash G_T$；在更强的 $\omega$-一致性条件下，也有 $T\nvdash\neg G_T$。$G_T$ 是一个在标准模型中为真、但 $T$ 内不可证的句子。
 
-构造经过\textbf{对角线引理}（diagonal lemma）：对任意给定的算术公式 $\mathcal R(x)$，存在句子 $\theta$，使 $T$ 证明 $\theta\leftrightarrow\mathcal R(\overline{\ulcorner\theta\urcorner})$，即 $\theta$ 断定自己的编号满足关系 $\mathcal R$。取 $\mathcal R(x)$ 为「编号 $x$ 的公式在 $T$ 中不可证」，就得到自指句 $G_T$：它说「我在 $T$ 中不可证」。
+构造经过\textbf{对角线引理}（diagonal lemma）：对任意给定的算术公式 $\mathcal R(x)$，存在句子 $\theta$，使 $T$ 证明 $\theta\leftrightarrow\mathcal R(\overline{\ulcorner\theta\urcorner})$，即 $\theta$ 断定自己的编号满足关系 $\mathcal R$。取 $\mathcal R(x)$ 为「编号 $x$ 的公式在 $T$ 中不可证」，就得到自指句 $G_T$；所谓自指句，是指断定自身编号满足某算术谓词的句子，它说「我在 $T$ 中不可证」。
 
 论证分两步。若 $T\vdash G_T$，则按可证性谓词的编码表示，系统内部能核对出这个证明，从而推出 $G_T$ 的否定；与一致性冲突，因此 $T\nvdash G_T$。至于 $G_T$ 的否定，否定它等于断定 $G_T$ 有证明；在 $\omega$-一致性排除「证明存在性被误判」的条件下，$T$ 同样证不出 $\neg G_T$。$G_T$ 的真值在标准模型上为真，这一判断来自元语言层面的模型对照，不是系统内部证明。
 
@@ -22,9 +22,9 @@
 
 \section{Löb 条件与可证性逻辑 \texorpdfstring{$\mathrm{GL}$}{GL}}
 
-把可证性写成模态算子 $\Box\varphi$，表示「$\varphi$ 在 $T$ 中可证」。\textbf{Löb 条件}（Löb conditions）是可证性谓词满足的三条基本性质。第一，\textbf{必要性}：若 $T\vdash\varphi$，则 $T\vdash\Box\varphi$，定理的可证性本身可被核对。第二，\textbf{分配律}：$\Box(\varphi\to\psi)\to(\Box\varphi\to\Box\psi)$，可证蕴涵与可证前件给出可证后件。第三，\textbf{正反思辨}：$\Box\varphi\to\Box\Box\varphi$，可证性本身的可证性可被内部表述。
+把可证性写成模态算子 $\Box\varphi$，表示「$\varphi$ 在 $T$ 中可证」。\textbf{Löb 条件}（Löb conditions）是可证性谓词满足的三条基本性质。第一，\textbf{必要性}（necessitation），是指定理的可证性本身可被内部核对的性质：若 $T\vdash\varphi$，则 $T\vdash\Box\varphi$。第二，\textbf{分配律}：$\Box(\varphi\to\psi)\to(\Box\varphi\to\Box\psi)$，可证蕴涵与可证前件给出可证后件。第三，\textbf{正反思辨}：$\Box\varphi\to\Box\Box\varphi$，可证性本身的可证性可被内部表述。
 
-\textbf{可证性逻辑 $\mathrm{GL}$}（Gödel–Löb 系统）是刻画可证性算子的模态逻辑，公理包含分配律 $K$、正反思辨 $4$，以及\textbf{Löb 公理}
+\textbf{可证性逻辑 $\mathrm{GL}$}（Gödel–Löb 系统）是刻画可证性算子的模态逻辑，公理包含分配律 $K$、正反思辨 $4$，以及\textbf{Löb 公理}（Löb axiom），即刻画可证谓词自省模式的核心公理
 \[
 \Box(\Box p\to p)\to\Box p,
 \]

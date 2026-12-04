@@ -37,7 +37,9 @@
       "pages": 78,
       "bookmarks": 201,
       "positioning": "从机器码到 Rust，一部用抽象换控制的历史",
-      "deps": [],
+      "deps": [
+        "sys-book"
+      ],
       "src_hash": "70308f9759d8690a6777b1298940737db5b585612d85046215fffc3c7bfd419f",
       "cjk_chars": 33288
     },
@@ -54,9 +56,7 @@
       "pages": 79,
       "bookmarks": 159,
       "positioning": "从冒泡到 FFT：一部用复杂度换可行性的历史",
-      "deps": [
-        "pre-math"
-      ],
+      "deps": [],
       "src_hash": "7b6339c9a47854e07d9bbf16cb68c002401ea4a9fec01b4e152c9431e95285a1",
       "cjk_chars": 19031
     },
@@ -73,7 +73,13 @@
       "pages": 81,
       "bookmarks": 190,
       "positioning": "从一个约定的记号，到把意义写成向量",
-      "deps": [],
+      "deps": [
+        "being-book",
+        "info-book",
+        "ism-book",
+        "ontology-book",
+        "think-book"
+      ],
       "src_hash": "401df7985e65d8898454f39a6380507d6bb8ae14a274ea927f934e0d2d25cf7a",
       "cjk_chars": 34890
     },
@@ -90,9 +96,7 @@
       "pages": 66,
       "bookmarks": 200,
       "positioning": "从批处理到虚拟内存：把硬件包装成抽象",
-      "deps": [
-        "pre-algo"
-      ],
+      "deps": [],
       "src_hash": "94765ca0763ed56f8f625084ec8182f6884738ac6613d340ef380706260edccc",
       "cjk_chars": 18308
     },
@@ -109,7 +113,10 @@
       "pages": 74,
       "bookmarks": 189,
       "positioning": "从三段论到形式化数学，系统怎样被刻画与推翻",
-      "deps": [],
+      "deps": [
+        "combgraph-book",
+        "quantum-book"
+      ],
       "src_hash": "ed53b78847521bb1336396a1691afb3cb154cb0f1b978d7273c2a5d82ee9c35e",
       "cjk_chars": 30518
     },
@@ -126,10 +133,7 @@
       "pages": 66,
       "bookmarks": 184,
       "positioning": "从感知机到缩放定律：一部把智能拆成任务的历史",
-      "deps": [
-        "pre-algo",
-        "prob-book"
-      ],
+      "deps": [],
       "src_hash": "ce264e7b949ac608180d934a3b0e3e62124d8f07c979e3e6012ab53b4a7cc34d",
       "cjk_chars": 17707
     },
@@ -146,7 +150,9 @@
       "pages": 74,
       "bookmarks": 188,
       "positioning": "从图书馆的卡片，到向量库里最近邻的那一条",
-      "deps": [],
+      "deps": [
+        "prob-book"
+      ],
       "src_hash": "370780f30dbb2c34281e35afeca78107938e26b4c0f40e8166f63eb8a923989b",
       "cjk_chars": 36299
     },
@@ -163,10 +169,7 @@
       "pages": 91,
       "bookmarks": 168,
       "positioning": "从手工特征到卷积核，再到注意力接管",
-      "deps": [
-        "pre-ai",
-        "matrix-book"
-      ],
+      "deps": [],
       "src_hash": "24454d9c8b9a1175668477bf474679a1824e13b2fdbb828467fce71486c11314",
       "cjk_chars": 23267
     },
@@ -183,7 +186,15 @@
       "pages": 74,
       "bookmarks": 189,
       "positioning": "从替代原型的表示，到可调用、可治理的近似系统",
-      "deps": [],
+      "deps": [
+        "data-book",
+        "measure-book",
+        "nonlinear-book",
+        "optimization-book",
+        "science-book",
+        "sys-book",
+        "tool-book"
+      ],
       "src_hash": "e2aa9fd119b5b4e6f1e879b6e1f4a59ddc3a2b80fd7664a4e5f7def5ee94a335",
       "cjk_chars": 37834
     },
@@ -200,10 +211,7 @@
       "pages": 174,
       "bookmarks": 474,
       "positioning": "一个注意力算子的十三年，和一个容器的九次改装",
-      "deps": [
-        "pre-math",
-        "pre-algo"
-      ],
+      "deps": [],
       "src_hash": "c86583ace3a225937eb10790c00c36dd331289cae81647ec91d3296e8a858e78",
       "cjk_chars": 65803
     },
@@ -220,7 +228,10 @@
       "pages": 73,
       "bookmarks": 189,
       "positioning": "从插线的电子管机器，到封装里的加速器",
-      "deps": [],
+      "deps": [
+        "computer-book",
+        "proxy-book"
+      ],
       "src_hash": "ad353a49f77117e73cedfc84799e350838131a557e226b8320469a74b43a07c1",
       "cjk_chars": 30629
     },
@@ -238,7 +249,8 @@
       "bookmarks": 189,
       "positioning": "从占满房间的一台机器，到桌面、机房与机柜",
       "deps": [
-        "cpu-book"
+        "cpu-book",
+        "sys-book"
       ],
       "src_hash": "a4b98661ad6f16bb3f016bf5c2e94a1d8bc7bb321c34d32e751643388a5aabbf",
       "cjk_chars": 36616
@@ -256,7 +268,13 @@
       "pages": 76,
       "bookmarks": 190,
       "positioning": "每一次结构选择，都明码标着代价",
-      "deps": [],
+      "deps": [
+        "boundary-book",
+        "ism-book",
+        "oss-book",
+        "sys-book",
+        "tri-book"
+      ],
       "src_hash": "088a79be53d5ed337f86a5c637f636d6b51e0533b0dd8663479e89a2f86d9caa",
       "cjk_chars": 31970
     },
@@ -274,6 +292,8 @@
       "bookmarks": 180,
       "positioning": "从把消息变成符号，到在噪声里把符号送过去",
       "deps": [
+        "conv-book",
+        "proxy-book",
         "sign-book"
       ],
       "src_hash": "03503135aefd16375348c848a34527e70ed88c70f1b82dd67a6428785dc430ac",
@@ -293,6 +313,7 @@
       "bookmarks": 191,
       "positioning": "从一台转发机，到贴着每个请求的入口层",
       "deps": [
+        "boundary-book",
         "cpu-book",
         "info-book"
       ],
@@ -313,8 +334,12 @@
       "bookmarks": 201,
       "positioning": "从一次「切开」，到进程、租户与模型之间的接口",
       "deps": [
+        "agent-book",
         "arch-book",
-        "proxy-book"
+        "oss-book",
+        "proxy-book",
+        "sys-book",
+        "tri-book"
       ],
       "src_hash": "71b9396f202e1d2ddce774703a77b171a1dbaefb2f2eb06441fa0a785c9b3f96",
       "cjk_chars": 38326
@@ -333,11 +358,14 @@
       "bookmarks": 180,
       "positioning": "从「整体大于部分之和」，到可解释、可治理的系统",
       "deps": [
+        "agent-book",
         "arch-book",
         "boundary-book",
         "computer-book",
         "lang-book",
-        "model-book"
+        "llm-book",
+        "model-book",
+        "nonlinear-book"
       ],
       "src_hash": "972738a80a0cbb03f1f89329fa3c09b57ef13e30b5bc58442a3729ce617e92a8",
       "cjk_chars": 32947
@@ -356,7 +384,8 @@
       "bookmarks": 189,
       "positioning": "从弦振动的叠加，到算子在芯片上的每一次滑动",
       "deps": [
-        "info-book"
+        "info-book",
+        "nonlinear-book"
       ],
       "src_hash": "0c78ce34cd704b3203805ddcdfa348fdba3f73b9f088227e49547b0e9cecc0c7",
       "cjk_chars": 27623
@@ -374,7 +403,11 @@
       "pages": 75,
       "bookmarks": 186,
       "positioning": "从一张系数表，到硅片上的矩阵乘指令",
-      "deps": [],
+      "deps": [
+        "measure-book",
+        "nonlinear-book",
+        "optimization-book"
+      ],
       "src_hash": "0b7335897d197b6e34f0915a090a9a4e7cd56035f3f802316ba5e1d4dcb00185",
       "cjk_chars": 26596
     },
@@ -413,6 +446,7 @@
       "deps": [
         "conv-book",
         "matrix-book",
+        "measure-book",
         "model-book",
         "sys-book"
       ],
@@ -454,7 +488,11 @@
       "bookmarks": 189,
       "positioning": "从把自然写成方程，到把方法本身做成制度",
       "deps": [
-        "model-book"
+        "hist-book",
+        "meta-book",
+        "method-book",
+        "model-book",
+        "oss-book"
       ],
       "src_hash": "8b5ce619f9007fd8e06131f38e4aa6d1802092e79cba69ec249f37279e478105",
       "cjk_chars": 32573
@@ -493,7 +531,8 @@
       "positioning": "从哲学统摄下的七艺，到 AI 对三种知识形态的重排",
       "deps": [
         "arch-book",
-        "boundary-book"
+        "boundary-book",
+        "hist-book"
       ],
       "src_hash": "cc383a430e26b77f45223ae8a8f57eec91733818821a1f667b3080be32216d79",
       "cjk_chars": 40339
@@ -512,7 +551,10 @@
       "bookmarks": 201,
       "positioning": "从打磨一块石器，到把决策交给一个会被调用的工具",
       "deps": [
-        "model-book"
+        "agent-book",
+        "model-book",
+        "oss-book",
+        "think-book"
       ],
       "src_hash": "6b1dca4c4bf7a985f697b8a4275ea89fa8c9632b3c050bf56d83b6ee95adc692",
       "cjk_chars": 40135
@@ -550,6 +592,8 @@
       "bookmarks": 190,
       "positioning": "从追问什么存在，到把世界切成可计算的类",
       "deps": [
+        "being-book",
+        "meta-book",
         "sign-book"
       ],
       "src_hash": "a86e72ff53cc99fe0b4422455594f4e32e04f36998d685c4d5f127a488f1b032",
@@ -569,6 +613,9 @@
       "bookmarks": 183,
       "positioning": "从追问「作为存在的存在」，到重画问题疆域",
       "deps": [
+        "being-book",
+        "hist-book",
+        "ism-book",
         "ontology-book",
         "science-book"
       ],
@@ -610,6 +657,9 @@
       "bookmarks": 184,
       "positioning": "从三段论，到机器思维之争",
       "deps": [
+        "agent-book",
+        "halluc-book",
+        "llm-book",
         "sign-book",
         "tool-book"
       ],
@@ -630,6 +680,7 @@
       "bookmarks": 205,
       "positioning": "系统为什么自信地生成不存在的东西，人为什么把它当真",
       "deps": [
+        "llm-book",
         "think-book"
       ],
       "src_hash": "5beaf8f19db6528b72c8084d273441d680c6e7c8457fc9fdf4c65f9d15d7152e",
@@ -673,7 +724,8 @@
         "boundary-book",
         "sys-book",
         "think-book",
-        "tool-book"
+        "tool-book",
+        "vibe-book"
       ],
       "src_hash": "0cfeef7dbfd88ac5974b6986cb8d1b05c824b55414966804cd568eb1232fa839",
       "cjk_chars": 40562
@@ -774,9 +826,7 @@
       "pages": 70,
       "bookmarks": 189,
       "positioning": "",
-      "deps": [
-        "pre-math"
-      ],
+      "deps": [],
       "src_hash": "254dbf2647e88a408f898db2c094f0fe249347b062d0d87912dcdbe46cc71417",
       "cjk_chars": 27474
     },
@@ -793,9 +843,7 @@
       "pages": 76,
       "bookmarks": 201,
       "positioning": "",
-      "deps": [
-        "pre-math"
-      ],
+      "deps": [],
       "src_hash": "d8430a9bde17a53a7ddf16604f95b444f093bbe421ed75fb732c8b374daaebf9",
       "cjk_chars": 32949
     },
@@ -812,9 +860,7 @@
       "pages": 75,
       "bookmarks": 189,
       "positioning": "",
-      "deps": [
-        "pre-math"
-      ],
+      "deps": [],
       "src_hash": "9765800b5f6a57e719a340157f52821a7c13650ebbfd8e15acad06fc94064852",
       "cjk_chars": 34459
     },
@@ -831,10 +877,7 @@
       "pages": 69,
       "bookmarks": 180,
       "positioning": "",
-      "deps": [
-        "geo-book",
-        "calc-book"
-      ],
+      "deps": [],
       "src_hash": "c6c68d6d4b65ae2f1de3119e923bbc4d0262a8c1488e3dd9a111649460a44d95",
       "cjk_chars": 27778
     },
@@ -868,10 +911,7 @@
       "pages": 70,
       "bookmarks": 190,
       "positioning": "",
-      "deps": [
-        "prob-book",
-        "calc-book"
-      ],
+      "deps": [],
       "src_hash": "7262583dd0bc7e2da242e9b00e9c93bdabe2ca533f5467d386e2c21c092e5f35",
       "cjk_chars": 30176
     },
@@ -888,10 +928,7 @@
       "pages": 69,
       "bookmarks": 195,
       "positioning": "",
-      "deps": [
-        "calc-book",
-        "matrix-book"
-      ],
+      "deps": [],
       "src_hash": "d90c0e0d55febb00066e735fd960cda4d675b083987e9a76356ccba81adb1d9e",
       "cjk_chars": 24161
     },
@@ -908,10 +945,7 @@
       "pages": 57,
       "bookmarks": 186,
       "positioning": "",
-      "deps": [
-        "csci-book",
-        "logic-book"
-      ],
+      "deps": [],
       "src_hash": "64170de6acd96b495451bd74fb88a5d7966640aafb368d2aa7ddb6d9890e4ee0",
       "cjk_chars": 17628
     },
@@ -928,10 +962,7 @@
       "pages": 56,
       "bookmarks": 169,
       "positioning": "",
-      "deps": [
-        "calc-book",
-        "matrix-book"
-      ],
+      "deps": [],
       "src_hash": "05a8d1aad909fba302ea1404072e7855c020e4cd5a6e8675f37579c51f95c830",
       "cjk_chars": 14639
     },
@@ -948,10 +979,7 @@
       "pages": 56,
       "bookmarks": 189,
       "positioning": "",
-      "deps": [
-        "csci-book",
-        "sys-book"
-      ],
+      "deps": [],
       "src_hash": "187cd943b46c34c724d020f14c289597f126b413276ce20cfcb88fcd08124616",
       "cjk_chars": 15774
     },
@@ -968,10 +996,7 @@
       "pages": 55,
       "bookmarks": 194,
       "positioning": "",
-      "deps": [
-        "sys-book",
-        "cpu-book"
-      ],
+      "deps": [],
       "src_hash": "c31f2ea9ce4f034f2ec4588e026a4a041b2db321aece6bc5a706a6a5a7f3c44a",
       "cjk_chars": 15144
     },
@@ -988,7 +1013,9 @@
       "pages": 101,
       "bookmarks": 220,
       "positioning": "",
-      "deps": [],
+      "deps": [
+        "algebra-book"
+      ],
       "src_hash": "5aa7ac63a4fa231a53599a6a6a189fdc7acc8f8183594f6be8b3f8bfd7b9a00f",
       "cjk_chars": 50059
     },
@@ -1006,6 +1033,7 @@
       "bookmarks": 209,
       "positioning": "",
       "deps": [
+        "combgraph-book",
         "matrix-book",
         "model-book"
       ],
@@ -1026,6 +1054,7 @@
       "bookmarks": 229,
       "positioning": "",
       "deps": [
+        "combgraph-book",
         "number-book"
       ],
       "src_hash": "c18e2e4df437119d021a8929567229c2d55580bbccf50b15703f0abe4f18bddf",
@@ -1046,6 +1075,7 @@
       "positioning": "",
       "deps": [
         "algebra-book",
+        "formal-book",
         "logic-book",
         "optimization-book"
       ],
@@ -1103,10 +1133,7 @@
       "pages": 98,
       "bookmarks": 212,
       "positioning": "",
-      "deps": [
-        "index-book",
-        "lang-book"
-      ],
+      "deps": [],
       "src_hash": "7ad469e3a041ce0f087d348cb80a42e52b0386be82ce82e70bae189ac336064f",
       "cjk_chars": 51668
     },
@@ -1123,10 +1150,7 @@
       "pages": 97,
       "bookmarks": 212,
       "positioning": "",
-      "deps": [
-        "logic-book",
-        "lang-book"
-      ],
+      "deps": [],
       "src_hash": "f58d2dfe26014e8234f9d224dad3caf53fe67faeb3be41764739015da48f7eaa",
       "cjk_chars": 54509
     },
@@ -1143,10 +1167,7 @@
       "pages": 105,
       "bookmarks": 212,
       "positioning": "",
-      "deps": [
-        "prob-book",
-        "optimization-book"
-      ],
+      "deps": [],
       "src_hash": "3bd842f30eec143d56cdc9f2517aa3fede26115f6168cf2595a1b74feeea44fb",
       "cjk_chars": 54902
     },
@@ -1163,10 +1184,7 @@
       "pages": 84,
       "bookmarks": 212,
       "positioning": "",
-      "deps": [
-        "bio-book",
-        "prob-book"
-      ],
+      "deps": [],
       "src_hash": "20ba414b1c5500dbebc9c965cae4d02ecb5db2d7de53d46b56ef077336a22bb1",
       "cjk_chars": 43199
     },
@@ -1183,9 +1201,7 @@
       "pages": 84,
       "bookmarks": 212,
       "positioning": "",
-      "deps": [
-        "chem-book"
-      ],
+      "deps": [],
       "src_hash": "f064c0fdd79b9226f15d7eae9deabb3fd0996ec0df21467edea813dd21f2ce73",
       "cjk_chars": 43705
     },
@@ -1202,9 +1218,7 @@
       "pages": 84,
       "bookmarks": 212,
       "positioning": "",
-      "deps": [
-        "phys-book"
-      ],
+      "deps": [],
       "src_hash": "0984c9bf09063d9ecf3a2286392a8b39a7a5e0ac81e958b44d8528a7a0001e55",
       "cjk_chars": 44241
     },
@@ -1221,9 +1235,7 @@
       "pages": 95,
       "bookmarks": 212,
       "positioning": "",
-      "deps": [
-        "calc-book"
-      ],
+      "deps": [],
       "src_hash": "8197c2dd2155fe4b7007d2d09439c5b2db8462fb5d175e8dd8ec8da37f01f21d",
       "cjk_chars": 47422
     },
@@ -1733,7 +1745,9 @@
       "pages": 93,
       "bookmarks": 209,
       "positioning": "一部关于分离、连锁与群体频率的手册",
-      "deps": [],
+      "deps": [
+        "cellbio-book"
+      ],
       "src_hash": "0f8cbdc4d38e2b1996b9c2fe2c3914abb3926d5c9ec8192a17695c4fa1ccd641",
       "cjk_chars": 55173
     },
@@ -1750,7 +1764,9 @@
       "pages": 95,
       "bookmarks": 198,
       "positioning": "一部关于代谢、生长与致病的手册",
-      "deps": [],
+      "deps": [
+        "cellbio-book"
+      ],
       "src_hash": "25aa29130cc18db482d25833361300bb60b7fb4291aa1a44b17aa684c776f854",
       "cjk_chars": 60812
     },
@@ -2009,8 +2025,8 @@
       "bookmarks": 198,
       "positioning": "一部关于函子、伴随与极限的手册",
       "deps": [],
-      "src_hash": "a1dad8480517c0837b8b6436d1c3be99e88465fdb12dac17b2874bd5773bf1c0",
-      "cjk_chars": 55150
+      "src_hash": "d0451a1546ea467233c63a413c9572751214c7cda6406de314098143c0f5523d",
+      "cjk_chars": 55428
     },
     {
       "order": "104",
@@ -2022,12 +2038,12 @@
       "parts": 2,
       "chapters": 31,
       "sections": 170,
-      "pages": 98,
+      "pages": 99,
       "bookmarks": 203,
       "positioning": "一部关于依值类型与命题即类型的手册",
       "deps": [],
-      "src_hash": "35cb88ff74e41af3d4e25148ec6d685b93cb116b5e6864b25ffe0495f6ffbf09",
-      "cjk_chars": 52954
+      "src_hash": "9fd075b58f9383686335bd3f2fab30d06c03613d6bf329fd50480e2febdee14d",
+      "cjk_chars": 53206
     },
     {
       "order": "105",
@@ -2043,8 +2059,8 @@
       "bookmarks": 198,
       "positioning": "一部关于形式系统、切消与不完备性的手册",
       "deps": [],
-      "src_hash": "94e624bea5d30e4e2a38477e9fb5045f28231d8290c4142383600557d723ab02",
-      "cjk_chars": 55485
+      "src_hash": "075ab5c3ad8fb649578fce6efc4f50c363e0f8695375367fa1a60948306ac13e",
+      "cjk_chars": 55728
     },
     {
       "order": "106",
@@ -2060,8 +2076,8 @@
       "bookmarks": 217,
       "positioning": "一部关于同伦、同调与上同调的手册",
       "deps": [],
-      "src_hash": "69700317cbd068d93998b6a1d952fd92d1420d9d2a5088621f180d8b8ab8515c",
-      "cjk_chars": 58439
+      "src_hash": "550eb8483c9f6773ab538878a9ed010772679bb02700b48d87a10abe9a62f789",
+      "cjk_chars": 58696
     },
     {
       "order": "107",
@@ -2077,8 +2093,8 @@
       "bookmarks": 209,
       "positioning": "一部关于Fourier 变换、卷积与算子的手册",
       "deps": [],
-      "src_hash": "79cdc8a7c3a285470ceb3035cc6aa88e5de06475a2bfa37bfa274a1f29f381b2",
-      "cjk_chars": 51456
+      "src_hash": "ef80a4ac89fbceaba04f20fe87038a55a7865e29e3791fa986effb056f5e9e72",
+      "cjk_chars": 51752
     },
     {
       "order": "108",
@@ -2094,8 +2110,8 @@
       "bookmarks": 217,
       "positioning": "一部关于态、算符与测量的手册",
       "deps": [],
-      "src_hash": "bd3298c44e02ad820246a5956e9c41cba24c4e6a24b9cce8dcc60dca76fab67d",
-      "cjk_chars": 55316
+      "src_hash": "debf590d25e832ecfc285499f399d8c2f6c923ce27eebab35efff1ac0a238923",
+      "cjk_chars": 55694
     },
     {
       "order": "109",
@@ -2124,12 +2140,12 @@
       "parts": 2,
       "chapters": 31,
       "sections": 176,
-      "pages": 103,
+      "pages": 107,
       "bookmarks": 209,
       "positioning": "一部关于守恒律、边界层与湍流的手册",
       "deps": [],
-      "src_hash": "8355a8d5394e6ae3aa316582d0f5b582091bec47f17838cbe1c975991990c7b8",
-      "cjk_chars": 55322
+      "src_hash": "ee8cc2be37b09b9f1a9c6d3b246e5c6332c3c25cc61bd3e49597be03b63e3c8e",
+      "cjk_chars": 55849
     },
     {
       "order": "111",
@@ -2145,8 +2161,8 @@
       "bookmarks": 217,
       "positioning": "一部关于能带、相变与超导的手册",
       "deps": [],
-      "src_hash": "8c78216dbdd360000e66e1810b62f59f1f6487eb6418d41a5e77d7acef70396a",
-      "cjk_chars": 61771
+      "src_hash": "249b1bfb607adbbc3fea0de07fda751736ed7b2bafa1eb3b02b4e59eeec305ba",
+      "cjk_chars": 61993
     },
     {
       "order": "112",
@@ -2162,8 +2178,8 @@
       "bookmarks": 209,
       "positioning": "一部关于辐射、恒星结构与宇宙距离的手册",
       "deps": [],
-      "src_hash": "4a29926b77776f796c9edcbdac40f3f593682f06bb3c279eda05be83acf6d15d",
-      "cjk_chars": 52728
+      "src_hash": "be1a3566886b299c45fc1cbbfc0b9d8e9c8519c78ac7637306c2023d29ac1ded",
+      "cjk_chars": 53084
     },
     {
       "order": "113",
@@ -2179,8 +2195,8 @@
       "bookmarks": 198,
       "positioning": "一部关于聚合机理、分子量与链构象的手册",
       "deps": [],
-      "src_hash": "061ba9fe108c668f5a12975e3e8235ae2abaf48ff9acf2bc6c9a6aed46a053d9",
-      "cjk_chars": 53994
+      "src_hash": "d5e3467db1bcd35d4b60fc6c5b06f4c9a1a58a6f895cc98c11134119ae73b936",
+      "cjk_chars": 54264
     },
     {
       "order": "114",
@@ -2213,8 +2229,8 @@
       "bookmarks": 210,
       "positioning": "一部关于衡算、传递与反应器的手册",
       "deps": [],
-      "src_hash": "4b05079885d01cb0ae8592b4fc8f96b3040fe744f934936793844a1dc7189618",
-      "cjk_chars": 61009
+      "src_hash": "8676bcc43f18643828e7dc23cb1a369fc1826ae871f297e3f754348f6a852a06",
+      "cjk_chars": 61241
     },
     {
       "order": "116",
@@ -2298,8 +2314,8 @@
       "bookmarks": 213,
       "positioning": "一部关于损伤、炎症与肿瘤的手册",
       "deps": [],
-      "src_hash": "eff3691f0baf2dbbc972831fcb718d0535989f098ec6f4a3d600976ba0fbbf55",
-      "cjk_chars": 61957
+      "src_hash": "45ebbb3640777b15b171402230e10ecf3ce86a9093ca77940773f1c5200a516e",
+      "cjk_chars": 62232
     },
     {
       "order": "121",
@@ -2332,8 +2348,8 @@
       "bookmarks": 217,
       "positioning": "一部关于调制、容量与编码的手册",
       "deps": [],
-      "src_hash": "9ff9b65f266b90bbcc58e73461950d21200f98c7ea001203d1786361ced8815b",
-      "cjk_chars": 66201
+      "src_hash": "f25322f75386fc3659143cd324b1cfadad033bcab78b3a4631b041bb9bd6413c",
+      "cjk_chars": 66486
     },
     {
       "order": "123",
@@ -2349,8 +2365,8 @@
       "bookmarks": 209,
       "positioning": "一部关于CMOS 逻辑、时序与功耗的手册",
       "deps": [],
-      "src_hash": "73576971bc54dfdaaec8fc29ad13bbbf1750151060dea0b12e315b053ec6bfe4",
-      "cjk_chars": 61400
+      "src_hash": "cd83ffb11f8e7b137a14391508f069140839f51fee1c7a0bb303afdc47135f31",
+      "cjk_chars": 61781
     },
     {
       "order": "124",
@@ -2362,12 +2378,12 @@
       "parts": 2,
       "chapters": 31,
       "sections": 176,
-      "pages": 109,
+      "pages": 110,
       "bookmarks": 209,
       "positioning": "一部关于潮流、稳定与保护的手册",
       "deps": [],
-      "src_hash": "449d20e9d7e647a2b646ce42d381b6566b0c1e870dcdc1897975ebc55c2cf9eb",
-      "cjk_chars": 58481
+      "src_hash": "2abfecf31b36f81e0faf0d84e97f46c28731f58bdf47eaf4999a3ee8f73b6b90",
+      "cjk_chars": 59221
     },
     {
       "order": "125",
@@ -2400,8 +2416,8 @@
       "bookmarks": 210,
       "positioning": "一部关于用地、密度与更新的手册",
       "deps": [],
-      "src_hash": "06b5688694c8f57bbeea1dd49617a7966a2fab69d09f3f690eea3cba2d916a40",
-      "cjk_chars": 66697
+      "src_hash": "a390d309f80a4de36fbe782890ea43afabf5a1b2f8a07804b8a439bfb8216a9e",
+      "cjk_chars": 66886
     },
     {
       "order": "127",
@@ -2417,8 +2433,8 @@
       "bookmarks": 209,
       "positioning": "一部关于流量、通行能力与信号的手册",
       "deps": [],
-      "src_hash": "8530826c1999a78c8c31be2c5ab47bbcf9572cce0d7093b30b720c58680b1b3a",
-      "cjk_chars": 56774
+      "src_hash": "ceaa899233af196716ae02b4be62e114471ba11bf8d6c4a551da687258c4b933",
+      "cjk_chars": 57166
     },
     {
       "order": "128",
@@ -2434,8 +2450,8 @@
       "bookmarks": 209,
       "positioning": "一部关于威胁模型、密码与协议的手册",
       "deps": [],
-      "src_hash": "3906e715cf3726ddb4065b7d88dbe4166dffb0fd9d7c2597174f54199c716e88",
-      "cjk_chars": 64969
+      "src_hash": "939cca52a313290ba83d50e131adcd52857507e17dc88ca6d013a0acc2f36fb3",
+      "cjk_chars": 65243
     },
     {
       "order": "129",
@@ -2447,12 +2463,12 @@
       "parts": 2,
       "chapters": 31,
       "sections": 176,
-      "pages": 97,
+      "pages": 98,
       "bookmarks": 209,
       "positioning": "一部关于聚类、降维与模式发现的手册",
       "deps": [],
-      "src_hash": "fcadece38ca051a76282b54a63df87d49000af97dc62cf614a0cdc15c9f74115",
-      "cjk_chars": 58649
+      "src_hash": "ff6a1834cc9d8d05ab2eeec730605e06694e8f5fc01d07afa1b03945a8973a9c",
+      "cjk_chars": 58929
     },
     {
       "order": "130",
@@ -2464,12 +2480,12 @@
       "parts": 2,
       "chapters": 31,
       "sections": 177,
-      "pages": 103,
+      "pages": 104,
       "bookmarks": 210,
       "positioning": "一部关于协同过滤、排序与评估的手册",
       "deps": [],
-      "src_hash": "a1eab77f87f3314ac8d0738874e161d078fe11a633f88aa1a7c6411ad7230273",
-      "cjk_chars": 62457
+      "src_hash": "a1c226c4b29b8315699008014fd871ed9c86522eb5ee9de060fefc37561d6087",
+      "cjk_chars": 63017
     },
     {
       "order": "131",
@@ -2481,12 +2497,12 @@
       "parts": 2,
       "chapters": 32,
       "sections": 183,
-      "pages": 101,
+      "pages": 102,
       "bookmarks": 217,
       "positioning": "一部关于访存层次、并行与性能建模的手册",
       "deps": [],
-      "src_hash": "585884531d8c382ef6ae0417a68adcc642f3c7a9e1ce743fe5d062398e8820c4",
-      "cjk_chars": 57834
+      "src_hash": "ac052338a78f2cc14f038046983ec9ce1bf5b812e448acd68db3359d80cc796b",
+      "cjk_chars": 58184
     },
     {
       "order": "132",
@@ -2502,8 +2518,8 @@
       "bookmarks": 209,
       "positioning": "一部关于结构、阶层与社会网络的手册",
       "deps": [],
-      "src_hash": "7ae3eb7cbb34f9f2cde712d41f6d3e903e90c13bf57a3f84661519bf4ac87a51",
-      "cjk_chars": 62728
+      "src_hash": "0d0485adf9d8f54e0c9e374815366e0dd7af1621fa1272cbdd74e8fc23ca1584",
+      "cjk_chars": 63158
     },
     {
       "order": "133",
@@ -2536,8 +2552,8 @@
       "bookmarks": 199,
       "positioning": "一部关于法源、要件与解释的手册",
       "deps": [],
-      "src_hash": "f71a02c59f0568241dc6eebbb8d8d4d54c74e872b369ee6e50ec29c6e8707294",
-      "cjk_chars": 60398
+      "src_hash": "8cd00c88f4326e2dae679fcdb5083e93af12d5798f22b5ffc18110d3fc0b6a62",
+      "cjk_chars": 60537
     },
     {
       "order": "135",
@@ -2553,8 +2569,8 @@
       "bookmarks": 198,
       "positioning": "一部关于规范理论、元伦理与应用的手册",
       "deps": [],
-      "src_hash": "b6160320610a54cc8a2e0e955ffbae47878ca4540c91895aa9d56ce92c8c2193",
-      "cjk_chars": 63545
+      "src_hash": "c55a2f3de4c34265754943a7070b282ee8eb3e9badea40f3b188f76ae8f2d81b",
+      "cjk_chars": 63849
     },
     {
       "order": "136",
@@ -2587,8 +2603,8 @@
       "bookmarks": 209,
       "positioning": "一部关于媒介、框架与效果的手册",
       "deps": [],
-      "src_hash": "8b43443aeff3dceb873ad014bf6861b5cb64839e3479534b72b4c0b52caa0b1e",
-      "cjk_chars": 63099
+      "src_hash": "bab190833cfccc698a8712e0acb4ff6871524c56eea30257e36025501676366d",
+      "cjk_chars": 63535
     },
     {
       "order": "138",
@@ -2604,8 +2620,8 @@
       "bookmarks": 209,
       "positioning": "一部关于学习、课程与评价的手册",
       "deps": [],
-      "src_hash": "f0d89d4df83e0aa53f2fa1afb2bf079d0cc5fa79cc293e03be2e0b5c6d7b94f7",
-      "cjk_chars": 70774
+      "src_hash": "23a808e8afb76e2d3eb0997e3d8cb3130350aeebf861901308aaa76660a35ce9",
+      "cjk_chars": 71223
     },
     {
       "order": "139",
@@ -2621,8 +2637,8 @@
       "bookmarks": 209,
       "positioning": "一部关于现值、定价与风险的手册",
       "deps": [],
-      "src_hash": "836ca2a7b297ef68f9c3218f46e250b8f0d6e38d8e1141214ce9826e234c4828",
-      "cjk_chars": 59925
+      "src_hash": "8ce598db38ee8455d70b83c8364845b02398ee9b111760b0cadbbfa3b52678cb",
+      "cjk_chars": 60188
     },
     {
       "order": "140",
@@ -2638,8 +2654,8 @@
       "bookmarks": 209,
       "positioning": "一部关于优化、动力系统与统计建模的手册",
       "deps": [],
-      "src_hash": "8cc759c057feb4d2b6e41c5ae7dee1a27c9dc10949036ec7ccb4415926e685c0",
-      "cjk_chars": 59311
+      "src_hash": "f2abafd699aa5eefe631fac42931f4fd29bf98ee5cc605aa6fbf8fc0d0c027b7",
+      "cjk_chars": 59653
     }
   ]
 }

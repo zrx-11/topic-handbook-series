@@ -6,7 +6,7 @@
 
 \section{平均方法与 Reynolds 分解}
 
-\textbf{Reynolds 分解}（Reynolds decomposition）把瞬时速度写成平均量与脉动量之和：
+\textbf{Reynolds 分解}（Reynolds decomposition）是把瞬时速度写成平均量与脉动量之和的分解：
 \[
 \vec u(\vec x,t)=\overline{\vec u}(\vec x)+\vec u'(\vec x,t),
 \]
@@ -20,7 +20,7 @@
 
 平均动量方程的结构为：平均惯性项等于平均压强梯度、黏性应力与 Reynolds 应力之和。Reynolds 应力由脉动量乘积构成，不在平均速度与压强这些平均变量中显式出现；方程因此不再封闭。这就是\textbf{湍流闭合问题}（closure problem）：不补充应力模型，平均方程无法单独求解。
 
-闭合路线分几类：零方程模型用代数关系把应力与当地平均应变率挂钩；一方程模型输运湍动能；二方程模型再输运一个耗散或长度尺度量。各类模型都引入经验常数，适用范围有限。直接数值模拟绕开闭合近似，直接解瞬时 N–S，但计算量随 $Re$ 急剧上升。
+闭合路线分几类：零方程模型，即只用代数关系把应力与当地平均应变率挂钩的模型；一方程模型输运湍动能；二方程模型再输运一个耗散或长度尺度量。各类模型都引入经验常数，适用范围有限。直接数值模拟绕开闭合近似，直接解瞬时 N–S，但计算量随 $Re$ 急剧上升。
 
 闭合缺口说明：湍流困难不在写不出方程，而在平均之后信息缺失。统计方法能给出脉动强度、相关与谱分布，却不能从平均场自动推出应力；模型与实测仍是工程预测的必要环节。
 
@@ -67,9 +67,9 @@ Taylor 冻结假设把时间脉动折算为空间结构，适用于平均流速�
 
 \noindent\textbf{一、1895 年 Reynolds 平均理论。}Osborne Reynolds 在 1895 年论文《On the dynamical theory of incompressible viscous fluids and the determination of the criterion》中给出速度平均—脉动分解与平均方程，导出 Reynolds 应力项，是湍流统计处理的起点；分解代数此后成为湍流模型的标准骨架。
 
-\noindent\textbf{二、1920–1935 年 Taylor 统计工作。}Geoffrey Ingram Taylor 在 1921 年起发表一系列湍流扩散与统计理论论文，引入两点相关函数与湍流扩散分析；1935 年《Statistical theory of turbulence》系列把能谱与均匀湍流系统化，风洞与大气观测由此获得理论对照语言。
+\noindent\textbf{二、1920–1935 年（即 Taylor 统计湍流工作的年代）Taylor 统计工作。}Geoffrey Ingram Taylor 在 1921 年起发表一系列湍流扩散与统计理论论文，引入两点相关函数与湍流扩散分析；1935 年《Statistical theory of turbulence》系列把能谱与均匀湍流系统化，风洞与大气观测由此获得理论对照语言。
 
-\noindent\textbf{三、1938 年 Karman–Howarth 方程。}Theodor von Kármán 与 Leslie Howarth 1938 年给出均匀各向同性湍流的相关函数演化方程，把统计平均与非线性惯性项的传递关系写成方程；这一方向为 1941 年 Kolmogorov 局部相似理论准备了背景。
+\noindent\textbf{三、1938 年（即 Karman–Howarth 给出各向同性湍流相关函数演化方程之年）Karman–Howarth 方程。}Theodor von Kármán 与 Leslie Howarth 1938 年给出均匀各向同性湍流的相关函数演化方程，把统计平均与非线性惯性项的传递关系写成方程；这一方向为 1941 年 Kolmogorov 局部相似理论准备了背景。
 
 \section{格局判断}
 

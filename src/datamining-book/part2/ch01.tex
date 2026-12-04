@@ -2,7 +2,7 @@
 \chapter{1993：关联规则与 Apriori 的诞生}
 \markboth{第 1 章\quad 1993 关联规则与 Apriori}{第 1 章\quad 1993 关联规则与 Apriori}
 
-1990 年代初，超市结账记录与事务数据库开始积累，一个此前在统计与数据库之间很少被单独提出的问题变得具体：在大量并发条目里，哪些组合反复出现，哪些条目倾向于互相带动。1993 年前后，关联规则作为一类明确的挖掘任务被提出，先验原理与逐层计数给出了可在大库上运行的枚举框架。本章回到这套方法成形时的问题形态、技术选择与度量口径，看它把「共现」从直觉变成了可计算的规则清单。
+1990 年代初，即 20 世纪 90 年代前期，超市结账记录与事务数据库开始积累，一个此前在统计与数据库之间很少被单独提出的问题变得具体：在大量并发条目里，哪些组合反复出现，哪些条目倾向于互相带动。1993 年前后，关联规则作为一类明确的挖掘任务被提出，先验原理与逐层计数给出了可在大库上运行的枚举框架。本章回到这套方法成形时的问题形态、技术选择与度量口径，看它把「共现」从直觉变成了可计算的规则清单。
 
 \section{事务库上的规则问题}
 
@@ -53,7 +53,7 @@ Apriori 框架默认数据是静态的离散条目集合。条目之间没有顺
 
 \noindent\textbf{一、1993 年 SIGMOD 的关联规则论文。}Agrawal、Imielinski、Swami 在 1993 年 ACM SIGMOD 会议发表《Mining Association Rules between Sets of Items in Large Databases》，把购物篮共现表述为条目集合上的规则问题，支持度与置信度框架在这篇论文中成形。
 
-\noindent\textbf{二、1994 年 Apriori 算法论文。}Agrawal 与 Srikant 在 1994 年《Proceedings of the 20th Very Large Data Bases Conference》发表《Fast Algorithms for Mining Association Rules》，给出先验原理与逐层候选生成的完整算法，Apriori 这一名称由此沿用。
+\noindent\textbf{二、1994 年，即 Apriori 算法问世之年的论文。}Agrawal 与 Srikant 在 1994 年《Proceedings of the 20th Very Large Data Bases Conference》发表《Fast Algorithms for Mining Association Rules》，给出先验原理与逐层候选生成的完整算法，Apriori 这一名称由此沿用。
 
 \noindent\textbf{三、1995 至 1996 年序列模式延伸。}Srikant 与 Agrawal 在 1995 年发表序列模式挖掘工作，把共现从同一事务内延伸到跨事务的时间顺序；这条延伸后来与流数据、路径挖掘汇合，具体年份与卷次可按原始论文复核，记不准处标待核。
 

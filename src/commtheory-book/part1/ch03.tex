@@ -18,7 +18,7 @@ f_s\ge 2B.
 
 \section{量化：把连续取值压进有限电平}
 
-\textbf{量化}（quantization）是指把每个样本的连续取值映射到有限个预先规定的\textbf{量化电平}上的操作；相邻电平之差称为\textbf{量化间隔} $\Delta$。映射产生的误差 $e=x-\hat{x}$ 称为\textbf{量化误差}，其平均功率即\textbf{量化噪声}（quantization noise）。均匀量化在满幅范围内等分电平，间隔 $\Delta=2V_{\mathrm{pp}}/2^{n}$，$n$ 为每个样本的位数，$V_{\mathrm{pp}}$ 为峰峰值。
+\textbf{量化}（quantization）是指把每个样本的连续取值映射到有限个预先规定的\textbf{量化电平}上的操作；相邻电平之差称为\textbf{量化间隔} $\Delta$。映射产生的误差 $e=x-\hat{x}$ 称为\textbf{量化误差}，其平均功率即\textbf{量化噪声}（quantization noise）。所谓均匀量化，是指在满幅范围内等分电平的量化方式，间隔 $\Delta=2V_{\mathrm{pp}}/2^{n}$，$n$ 为每个样本的位数，$V_{\mathrm{pp}}$ 为峰峰值。
 
 满幅正弦信号、均匀量化假设下，量化噪声功率近似为 $\Delta^{2}/12$，信号功率为 $V_{\mathrm{pp}}^{2}/8$，两者相比并换算成分贝：
 \[

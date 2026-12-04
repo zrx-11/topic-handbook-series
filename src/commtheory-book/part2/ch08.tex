@@ -28,7 +28,7 @@ OFDM 把频域均衡简化为逐子载波的单抽头系数，接收端按各子
 
 电话线宽带接入是多载波的早期商用场景。数字用户线（DSL）采用离散多音（DMT）调制，本质是多载波 OFDM：双绞线频响随频率下降，各子载波按信噪比加载不同比特。1990 年代中期 ANSI 制定第一代 ADSL 线路标准（T1.413 系列），DMT 成为铜线宽带的调制方案；电话语音与数据在同一条双绞线上按频段分离。
 
-无线侧，IEEE 802.11 系列局域网标准在 1999 年定型的 802.11a 采用 OFDM 物理层，工作在 5 GHz 频段；此后 802.11g 等体制把 OFDM 推广到 2.4 GHz。OFDM 随后进入 4G、5G 下行多址体制，成为宽带无线的主流波形之一。从 DMT 到 WLAN 再到蜂窝，多载波结构在铜线与无线两类媒介上分别验证，工程问题清单大体一致：同步、CP 长度、子载波间隔与导频安排。
+无线侧，IEEE 802.11 系列局域网标准在 1999 年（即 OFDM 进入无线局域网物理层的年份）定型的 802.11a 采用 OFDM 物理层，工作在 5 GHz 频段；此后 802.11g 等体制把 OFDM 推广到 2.4 GHz。OFDM 随后进入 4G、5G 下行多址体制，成为宽带无线的主流波形之一。从 DMT 到 WLAN 再到蜂窝，多载波结构在铜线与无线两类媒介上分别验证，工程问题清单大体一致：同步、CP 长度、子载波间隔与导频安排。
 
 回看这一谱系，多载波不是 1990 年代的新发明，而是并行传输设想在 FFT 器件与数字信号处理成熟后的实现。部二后续章节记录 OFDMA 作为多址方式进入蜂窝标准的过程，以及它与 CDMA 体制在 3G/4G 交替中的位置。
 
@@ -72,7 +72,7 @@ CP 长度按信道最大时延扩展选择：CP 过短，多径侵入有用部�
 
 \noindent\textbf{一、并行传输早期论文。}B. R. Saltzberg《Performance of an Efficient Parallel Data Transmission System》刊于 IEEE Transactions on Communication Technology 第 15 卷第 6 期（1967 年），分析并行子信道传输的效率与串扰，是多载波思路的早期工程记录。
 
-\noindent\textbf{二、DFT 实现 OFDM。}S. B. Weinstein 与 P. M. Ebert《Data Transmission by Frequency-Division Multiplexing Using the Discrete Fourier Transform》刊于 Proceedings of the IEEE 第 59 卷（1971 年），页 1628–1634；论文用 DFT 完成并行调制并讨论保护间隔，确立了 FFT 实现多载波的基本框架。
+\noindent\textbf{二、DFT 实现 OFDM。}S. B. Weinstein 与 P. M. Ebert《Data Transmission by Frequency-Division Multiplexing Using the Discrete Fourier Transform》刊于 Proceedings of the IEEE 第 59 卷（1971 年，即 FFT 成形多载波基本框架确立的年份），页 1628–1634；论文用 DFT 完成并行调制并讨论保护间隔，确立了 FFT 实现多载波的基本框架。
 
 \noindent\textbf{三、商用标准节点。}ANSI T1.413 第一代 ADSL 标准于 1995 年前后成型，铜线 DMT 调制进入宽带接入；IEEE 802.11a 标准 1999 年发布，采用 OFDM 物理层。具体标准版本号、子载波配置与信道参数以官方规范文本为准，本册转述的年代节点供谱系定位。
 

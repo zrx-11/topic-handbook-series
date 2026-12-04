@@ -14,7 +14,7 @@
 
 \section{密钥派生与会话状态}
 
-\textbf{密钥派生函数}（key derivation function，KDF）是指从一个共享秘密材料派生多条会话密钥的函数。典型结构分两步：先从输入密钥材料与盐提取出主秘密，再由主秘密结合上下文标签扩展出各条具体密钥。以 HKDF 为例，
+\textbf{密钥派生函数}（key derivation function，KDF）是指从一个共享秘密材料派生多条会话密钥的函数。典型结构分两步：先从输入密钥材料与盐提取出主秘密，再由主秘密结合上下文标签扩展出各条具体密钥。以 HKDF（HMAC-based key derivation function，基于 HMAC 的提取扩展式密钥派生函数）为例，
 \[
 \mathrm{PRK}=\mathrm{HKDF\text{-}Extract}(\mathrm{salt},\mathrm{IKM}),\qquad
 \mathrm{OKM}=\mathrm{HKDF\text{-}Expand}(\mathrm{PRK},\mathrm{info},L),

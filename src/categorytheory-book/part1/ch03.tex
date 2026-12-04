@@ -26,7 +26,7 @@ G(f)\circ\alpha_A=\alpha_B\circ F(f).
 
 \section{自然变换的复合与函子范畴}
 
-自然变换可以两种方式复合。\textbf{垂直复合}：给定 \(\alpha:F\Rightarrow G\)、\(\beta:G\Rightarrow H\)，逐对象取复合 \((\beta\circ\alpha)_A=\beta_A\circ\alpha_A:FA\to HA\)，得到 \(\beta\circ\alpha:F\Rightarrow H\)；自然性由两个方块拼接交换得到。\textbf{水平复合}：给定函子 \(F,G:\mathcal{C}\to\mathcal{D}\)、\(F',G':\mathcal{D}\to\mathcal{E}\) 与自然变换 \(\alpha:F\Rightarrow G\)、\(\alpha':F'\Rightarrow G'\)，复合出 \(F'F\Rightarrow G'G\)，分量为 \(G'(\alpha_A)\circ\alpha'_{FA}\)（等价的另一路径由自然性保证重合）。
+自然变换可以两种方式复合。\textbf{垂直复合}，是指同一对函子位置上两条自然变换沿分量逐对象复合：给定 \(\alpha:F\Rightarrow G\)、\(\beta:G\Rightarrow H\)，逐对象取复合 \((\beta\circ\alpha)_A=\beta_A\circ\alpha_A:FA\to HA\)，得到 \(\beta\circ\alpha:F\Rightarrow H\)；自然性由两个方块拼接交换得到。\textbf{水平复合}，是指两个函子经中间函子复合时自然变换沿函子层复合：给定函子 \(F,G:\mathcal{C}\to\mathcal{D}\)、\(F',G':\mathcal{D}\to\mathcal{E}\) 与自然变换 \(\alpha:F\Rightarrow G\)、\(\alpha':F'\Rightarrow G'\)，复合出 \(F'F\Rightarrow G'G\)，分量为 \(G'(\alpha_A)\circ\alpha'_{FA}\)（等价的另一路径由自然性保证重合）。
 
 把范畴 \(\mathcal{C}\) 到 \(\mathcal{D}\) 的函子当作对象，函子间的自然变换当作箭头，得到\textbf{函子范畴}（functor category）\([\mathcal{C},\mathcal{D}]\)，也记作 \(\mathcal{D}^{\mathcal{C}}\)。单位箭头是恒等自然变换，分量为各对象的单位态射；复合即垂直复合，结合律与单位律由分量层的等式传递。函子范畴把第 1 章「范畴与函子构成范畴」的观察落实为具体对象。
 
@@ -44,7 +44,7 @@ G(f)\circ\alpha_A=\alpha_B\circ F(f).
 
 \section{算例：集合范畴上的对角自然变换}
 
-取 \(\mathbf{Set}\) 上的恒等函子 \(\mathrm{id}\) 与乘积函子 \(P(X)=X\times X\)。定义自然变换 \(\delta:\mathrm{id}\Rightarrow P\)，分量 \(\delta_X:X\to X\times X\)，\(\delta_X(x)=(x,x)\)。核验自然性：对函数 \(f:X\to Y\)，左边 \(P(f)\circ\delta_X\) 把 \(x\) 送向 \((f(x),f(x))\)；右边 \(\delta_Y\circ f\) 把 \(x\) 送向 \((f(x),f(x))\)，两边重合，方块交换。
+取 \(\mathbf{Set}\) 上的恒等函子 \(\mathrm{id}\) 与乘积函子 \(P(X)=X\times X\)；这里的积（product）即由两个对象配两条收回箭头、满足唯一中介条件的对象。定义自然变换 \(\delta:\mathrm{id}\Rightarrow P\)，分量 \(\delta_X:X\to X\times X\)，\(\delta_X(x)=(x,x)\)。核验自然性：对函数 \(f:X\to Y\)，左边 \(P(f)\circ\delta_X\) 把 \(x\) 送向 \((f(x),f(x))\)；右边 \(\delta_Y\circ f\) 把 \(x\) 送向 \((f(x),f(x))\)，两边重合，方块交换。
 
 口径写明：\(X\) 为任意集合，\(X\times X\) 为有序对集合，\(f\) 为普通函数；不要求 \(X\) 有限，也不要求 \(\delta_X\) 可逆。计数对照：若 \(X\) 有 \(n\) 个元素，则 \(X\times X\) 有 \(n^2\) 个有序对，\(\delta_X\) 的像有 \(n\) 个对角元；\(n=2\) 时 \(X\times X=\{(0,0),(0,1),(1,0),(1,1)\}\)，对角像为 \(\{(0,0),(1,1)\}\)，共 2 个元素。
 

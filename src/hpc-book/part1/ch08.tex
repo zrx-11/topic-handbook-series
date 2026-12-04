@@ -6,7 +6,7 @@
 
 \section{稠密矩阵乘的算术强度}
 
-\textbf{GEMM}（general matrix multiply）是指通用稠密矩阵乘法 $C\leftarrow A B+C$ 的标准算子。设三个方阵阶数为 $N$，乘法与加法合计约 $2N^{3}$ 个 FLOP；被访问的矩阵元素约 $3N^{2}$ 个，双精度每元素 8 字节。按主存流量口径，算术强度为
+\textbf{GEMM}（general matrix multiply）是指通用稠密矩阵乘，即标准稠密矩阵乘法算子 $C\leftarrow A B+C$。设三个方阵阶数为 $N$，乘法与加法合计约 $2N^{3}$ 个 FLOP；被访问的矩阵元素约 $3N^{2}$ 个，双精度每元素 8 字节。按主存流量口径，算术强度为
 
 \[
 I(N)\approx \frac{2N^{3}}{3N^{2}\times 8}=\frac{N}{12}\ \mathrm{FLOP/Byte}.

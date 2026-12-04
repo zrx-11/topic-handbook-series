@@ -6,7 +6,7 @@
 
 \section{方差、协方差与主成分}
 
-先把数据中心化：每个属性减去自身均值，得到 $\tilde{\mathbf{x}}_i=\mathbf{x}_i-\bar{\mathbf{x}}$。\textbf{协方差矩阵}（covariance matrix）$\mathbf{\Sigma}$ 的第 $j,k$ 元记两列的协方差 $\sigma_{jk}=\frac{1}{n-1}\sum_i\tilde{x}_{ij}\tilde{x}_{ik}$，对角元是各列方差。协方差矩阵概括数据在哪些方向上一起变化。
+先把数据中心化：所谓中心化，是指每个属性减去自身均值的预处理步骤，得到 $\tilde{\mathbf{x}}_i=\mathbf{x}_i-\bar{\mathbf{x}}$。\textbf{协方差矩阵}（covariance matrix）$\mathbf{\Sigma}$ 的第 $j,k$ 元记两列的协方差 $\sigma_{jk}=\frac{1}{n-1}\sum_i\tilde{x}_{ij}\tilde{x}_{ik}$，对角元是各列方差。协方差矩阵概括数据在哪些方向上一起变化。
 
 \textbf{主成分}（principal component）是一组两两正交的投影方向：第一主成分指向数据中方差最大的方向，第二主成分与第一正交、在剩余方向上方差最大，依此类推。把协方差矩阵作特征分解
 \[
