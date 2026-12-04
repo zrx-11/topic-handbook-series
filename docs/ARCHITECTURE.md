@@ -12,7 +12,7 @@ topic-handbook-series/
 ├── .gitattributes         tex/json/md 强制 LF；pdf/png/zip 二进制
 ├── .nojekyll              Pages 关闭 Jekyll
 ├── index.html             已发布单文件阅读器（线上成品，不被 make 目标覆盖）
-├── pdf/                   44 册分册 PDF（已发布成品，路径不可改）
+├── pdf/                   146 册分册 PDF（已发布成品，路径不可改）
 ├── catalog/               总编目录版 PDF（已发布成品）
 ├── data/
 │   ├── books.json         书目台账（脚本合成，含 src_hash/cjk_chars/指标）
@@ -22,7 +22,7 @@ topic-handbook-series/
 ├── src/
 │   ├── _template/         新册骨架（去正文）
 │   ├── _shared/macros.tex 系列宏单一真源
-│   └── <slug>/            44 册 LaTeX 源码 + book.json + cover/
+│   └── <slug>/            146 册 LaTeX 源码 + book.json + cover/
 ├── tools/
 │   ├── common.py          路径/JSON/dry-run/问题定位公共库
 │   ├── env/               环境检查

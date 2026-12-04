@@ -21,7 +21,7 @@
 | Markdown 包 | `handbook-md-vault.zip`（含 `.obsidian` 最小配置与 canvas）；`handbook-md-only.zip`（去配置变体，两个算一类） | 星云卡片 Markdown |
 | 可复现源码包 | `handbook-latex-src.zip` | 必须含 `src/` 全量、`tools/`、`Makefile`、`docs/`、`data/`、`requirements.txt`，缺一不算 |
 
-- `handbook-pdf-44.zip`（44 册 PDF 打包）可保留，标为「可选」。
+- `handbook-pdf-<N>.zip`（按当前册数命名的全量 PDF 打包）可保留，标为「可选」。
 - 资产命名 ASCII；notes 三行导览模板见 `docs/release-notes-template.md`。
 - 当前版本：未发 v1.1.0；`make release` 仅 dry-run 预演打包内容与校验和。
 

@@ -62,7 +62,7 @@ make check-env    # 严格检查，缺必需项退出非 0
 
 - 机器：AMD EPYC 9Y24，2 vCPU，3.9 GiB 内存；Debian，TeX Live 2022/dev，pandoc 3.1.8，Python 3.12.11。
 - 单册两遍 xelatex 实测：matrix-book 43.7 s（70 页 / 184 书签）。
-- 全量 44 册：本轮未逐册编译；按单册约 44 s 线性外推约 32 min（未实测，标记为估算）。
+- 全量 146 册：本轮未逐册编译；按单册约 44 s 线性外推约 32 min（未实测，标记为估算）。
 - 合并 matrix-book + measure-book：两遍编译后 140 页 / 366 书签。
 
 ## 4. 阅读器 / 目录 / 星云（`tools/reader/`、`tools/catalog/`、`tools/vault/`）
