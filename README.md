@@ -1,6 +1,6 @@
 # 主题手册系列（146 册）
 
-146 册主题手册的正文版（已删去元话语与过程性说明），源工程基于统一 LaTeX 母版，分为前史六卷与正编一百四十册两组。仓库内附一个单文件 HTML 阅读器：在 Pages 首页或本地浏览器打开 `index.html` 即可按册翻阅、全文检索，点 PDF 按钮打开对应分册。
+146 册主题手册的正文版（已删去元话语与过程性说明），源工程基于统一 LaTeX 母版，按学科递进分为九卷。仓库内附一个单文件 HTML 阅读器：在 Pages 首页或本地浏览器打开 `index.html` 即可按册翻阅、全文检索，点 PDF 按钮打开对应分册。
 
 本仓库同时是**可复现工程**：克隆后按下面的命令能把校验、构建、台账重建跑一遍并接着做。工程约定见 [AGENTS.md](AGENTS.md)。
 
@@ -30,9 +30,13 @@ make check        # 结构与清单自检，纯源码/数据，不需要 TeX/pan
 
 ## 目录导航
 
-### 146 册清单
+### 146 册清单（按九卷学科递进）
 
-> 页数、书签只在 `docs/STATUS.md` 作为事实记录，不作为验收依据；下表只给分册 PDF 入口。
+> 页数、书签只在 `docs/STATUS.md` 作为事实记录，不作为验收依据；下表按卷分组，只给分册 PDF 入口。
+
+#### 前史六卷（6 册）
+
+> 从数学、算法到 Transformer 的六卷前史，交代全系列的共同语言。
 
 | 编号 | 册名 | PDF |
 | --- | --- | --- |
@@ -42,11 +46,125 @@ make check        # 结构与清单自检，纯源码/数据，不需要 TeX/pan
 | 00-4 | 人工智能 | [PDF](./pdf/pre-ai.pdf) |
 | 00-5 | 卷积神经网络 | [PDF](./pdf/pre-cnn.pdf) |
 | 00-6 | 从注意力到 Transformer | [PDF](./pdf/pre-combined.pdf) |
+
+#### 数学与形式（32 册）
+
+> 集合、数论、代数、分析、几何、拓扑、逻辑与范畴，构成后面各卷的形式底座。
+
+| 编号 | 册名 | PDF |
+| --- | --- | --- |
+| 58 | 无穷 | [PDF](./pdf/infinity-book.pdf) |
+| 59 | 集合 | [PDF](./pdf/set-book.pdf) |
+| 45 | 数论 | [PDF](./pdf/number-book.pdf) |
+| 47 | 代数 | [PDF](./pdf/algebra-book.pdf) |
+| 48 | 组合与图论 | [PDF](./pdf/combgraph-book.pdf) |
+| 14 | 矩阵 | [PDF](./pdf/matrix-book.pdf) |
+| 15 | 概率 | [PDF](./pdf/prob-book.pdf) |
+| 39 | 统计 | [PDF](./pdf/stat-book.pdf) |
+| 16 | 线性与非线性 | [PDF](./pdf/nonlinear-book.pdf) |
+| 17 | 测度 | [PDF](./pdf/measure-book.pdf) |
+| 34 | 微积分 | [PDF](./pdf/calc-book.pdf) |
+| 36 | 几何 | [PDF](./pdf/geo-book.pdf) |
+| 37 | 拓扑 | [PDF](./pdf/topo-book.pdf) |
+| 75 | 微分几何 | [PDF](./pdf/diffgeo-book.pdf) |
+| 100 | 复分析 | [PDF](./pdf/complexanalysis-book.pdf) |
+| 101 | 实分析 | [PDF](./pdf/realanalysis-book.pdf) |
+| 61 | 泛函 | [PDF](./pdf/functional-book.pdf) |
+| 62 | 算子 | [PDF](./pdf/operator-book.pdf) |
+| 40 | 方程 | [PDF](./pdf/eqn-book.pdf) |
+| 78 | 动力系统 | [PDF](./pdf/dynsys-book.pdf) |
+| 76 | 随机过程 | [PDF](./pdf/stoch-book.pdf) |
+| 77 | 表示论 | [PDF](./pdf/represent-book.pdf) |
+| 103 | 范畴论 | [PDF](./pdf/categorytheory-book.pdf) |
+| 104 | 类型论 | [PDF](./pdf/typetheory-book.pdf) |
+| 105 | 证明论 | [PDF](./pdf/prooftheory-book.pdf) |
+| 102 | 代数几何 | [PDF](./pdf/algebraicgeometry-book.pdf) |
+| 106 | 代数拓扑 | [PDF](./pdf/algtop-book.pdf) |
+| 107 | 调和分析 | [PDF](./pdf/harmonicanalysis-book.pdf) |
+| 41 | 复杂性 | [PDF](./pdf/complex-book.pdf) |
+| 53 | 博弈论 | [PDF](./pdf/game-book.pdf) |
+| 140 | 数学建模 | [PDF](./pdf/mathmodel-book.pdf) |
+| 35 | 计算科学 | [PDF](./pdf/csci-book.pdf) |
+
+#### 语言、逻辑与符号（8 册）
+
+> 编程语言、符号、逻辑、索引、语义学、语言学与目录学，讨论意义如何被编码与检索。
+
+| 编号 | 册名 | PDF |
+| --- | --- | --- |
 | 01 | 编程语言 | [PDF](./pdf/lang-book.pdf) |
 | 02 | 符号 | [PDF](./pdf/sign-book.pdf) |
 | 03 | 逻辑 | [PDF](./pdf/logic-book.pdf) |
 | 04 | 索引 | [PDF](./pdf/index-book.pdf) |
 | 05 | 模型 | [PDF](./pdf/model-book.pdf) |
+| 52 | 语义学 | [PDF](./pdf/semantics-book.pdf) |
+| 91 | 语言学 | [PDF](./pdf/linguistics-book.pdf) |
+| 92 | 目录学 | [PDF](./pdf/bibliography-book.pdf) |
+
+#### 自然科学（35 册）
+
+> 从科学总论进入物理、化学、生物、医学与心理学，按物质层次由简到繁。
+
+| 编号 | 册名 | PDF |
+| --- | --- | --- |
+| 18 | 科学 | [PDF](./pdf/science-book.pdf) |
+| 19 | 方法论 | [PDF](./pdf/method-book.pdf) |
+| 20 | 理·工·文 | [PDF](./pdf/tri-book.pdf) |
+| 21 | 工具性 | [PDF](./pdf/tool-book.pdf) |
+| 57 | 物理学 | [PDF](./pdf/phys-book.pdf) |
+| 93 | 力学 | [PDF](./pdf/mechanics-book.pdf) |
+| 94 | 热力学与统计物理 | [PDF](./pdf/thermo-book.pdf) |
+| 95 | 电动力学 | [PDF](./pdf/electro-book.pdf) |
+| 96 | 光学 | [PDF](./pdf/optics-book.pdf) |
+| 108 | 量子力学 | [PDF](./pdf/quantummech-book.pdf) |
+| 109 | 相对论 | [PDF](./pdf/relativity-book.pdf) |
+| 110 | 流体力学 | [PDF](./pdf/fluidmech-book.pdf) |
+| 111 | 凝聚态物理 | [PDF](./pdf/condensedmatter-book.pdf) |
+| 112 | 天体物理 | [PDF](./pdf/astrophysics-book.pdf) |
+| 56 | 化学 | [PDF](./pdf/chem-book.pdf) |
+| 86 | 分析化学 | [PDF](./pdf/analchem-book.pdf) |
+| 97 | 有机化学 | [PDF](./pdf/orgchem-book.pdf) |
+| 98 | 物理化学 | [PDF](./pdf/physchem-book.pdf) |
+| 113 | 高分子化学 | [PDF](./pdf/polymerchem-book.pdf) |
+| 114 | 电化学 | [PDF](./pdf/electrochem-book.pdf) |
+| 115 | 化学工程 | [PDF](./pdf/chemeng-book.pdf) |
+| 116 | 冶金学 | [PDF](./pdf/metallurgy-book.pdf) |
+| 55 | 生物学 | [PDF](./pdf/bio-book.pdf) |
+| 87 | 遗传学 | [PDF](./pdf/genetics-book.pdf) |
+| 88 | 微生物学 | [PDF](./pdf/microbio-book.pdf) |
+| 99 | 细胞生物学 | [PDF](./pdf/cellbio-book.pdf) |
+| 117 | 分子生物学 | [PDF](./pdf/molbio-book.pdf) |
+| 89 | 生态学 | [PDF](./pdf/ecology-book.pdf) |
+| 54 | 神经科学 | [PDF](./pdf/neuro-book.pdf) |
+| 118 | 生理学 | [PDF](./pdf/physiology-book.pdf) |
+| 119 | 解剖学 | [PDF](./pdf/anatomy-book.pdf) |
+| 120 | 病理学 | [PDF](./pdf/pathology-book.pdf) |
+| 121 | 公共卫生 | [PDF](./pdf/publichealth-book.pdf) |
+| 73 | 流行病学 | [PDF](./pdf/epi-book.pdf) |
+| 90 | 心理学 | [PDF](./pdf/psych-book.pdf) |
+
+#### 工程与建造（9 册）
+
+> 半导体、通信、集成电路、电力、建筑、城市与交通，把原理落到可建造的系统。
+
+| 编号 | 册名 | PDF |
+| --- | --- | --- |
+| 83 | 半导体器件 | [PDF](./pdf/semidevice-book.pdf) |
+| 122 | 通信原理 | [PDF](./pdf/commtheory-book.pdf) |
+| 123 | 集成电路设计 | [PDF](./pdf/icdesign-book.pdf) |
+| 124 | 电力系统 | [PDF](./pdf/powersystem-book.pdf) |
+| 125 | 建筑学 | [PDF](./pdf/archi-book.pdf) |
+| 126 | 城市规划 | [PDF](./pdf/urbanplan-book.pdf) |
+| 127 | 交通工程 | [PDF](./pdf/trafficeng-book.pdf) |
+| 84 | 控制论 | [PDF](./pdf/cybernetics-book.pdf) |
+| 85 | 机器人学 | [PDF](./pdf/robotics-book.pdf) |
+
+#### 计算与机器（32 册）
+
+> 处理器、系统、网络、数据库、软件工程、数据与高性能计算，构成数字机器的完整栈。
+
+| 编号 | 册名 | PDF |
+| --- | --- | --- |
 | 06 | 处理器 | [PDF](./pdf/cpu-book.pdf) |
 | 07 | 计算机 | [PDF](./pdf/computer-book.pdf) |
 | 08 | 架构 | [PDF](./pdf/arch-book.pdf) |
@@ -55,55 +173,14 @@ make check        # 结构与清单自检，纯源码/数据，不需要 TeX/pan
 | 11 | 边界 | [PDF](./pdf/boundary-book.pdf) |
 | 12 | 系统 | [PDF](./pdf/sys-book.pdf) |
 | 13 | 卷积 | [PDF](./pdf/conv-book.pdf) |
-| 14 | 矩阵 | [PDF](./pdf/matrix-book.pdf) |
-| 15 | 概率 | [PDF](./pdf/prob-book.pdf) |
-| 16 | 线性与非线性 | [PDF](./pdf/nonlinear-book.pdf) |
-| 17 | 测度 | [PDF](./pdf/measure-book.pdf) |
-| 18 | 科学 | [PDF](./pdf/science-book.pdf) |
-| 19 | 方法论 | [PDF](./pdf/method-book.pdf) |
-| 20 | 理·工·文 | [PDF](./pdf/tri-book.pdf) |
-| 21 | 工具性 | [PDF](./pdf/tool-book.pdf) |
-| 22 | 量子计算 | [PDF](./pdf/quantum-book.pdf) |
-| 23 | 本体论 | [PDF](./pdf/ontology-book.pdf) |
-| 24 | 形而上学 | [PDF](./pdf/meta-book.pdf) |
-| 25 | 存在 | [PDF](./pdf/being-book.pdf) |
-| 26 | 思维 | [PDF](./pdf/think-book.pdf) |
-| 27 | 幻觉 | [PDF](./pdf/halluc-book.pdf) |
-| 28 | 大语言模型 | [PDF](./pdf/llm-book.pdf) |
-| 29 | 智能体 | [PDF](./pdf/agent-book.pdf) |
-| 30 | Vibe Coding | [PDF](./pdf/vibe-book.pdf) |
-| 31 | 开源 | [PDF](./pdf/oss-book.pdf) |
-| 32 | 历史 | [PDF](./pdf/hist-book.pdf) |
-| 33 | 主义 | [PDF](./pdf/ism-book.pdf) |
-| 34 | 微积分 | [PDF](./pdf/calc-book.pdf) |
-| 35 | 计算科学 | [PDF](./pdf/csci-book.pdf) |
-| 36 | 几何 | [PDF](./pdf/geo-book.pdf) |
-| 37 | 拓扑 | [PDF](./pdf/topo-book.pdf) |
-| 38 | 密码学 | [PDF](./pdf/crypto-book.pdf) |
-| 39 | 统计 | [PDF](./pdf/stat-book.pdf) |
-| 40 | 方程 | [PDF](./pdf/eqn-book.pdf) |
-| 41 | 复杂性 | [PDF](./pdf/complex-book.pdf) |
 | 42 | 数值分析 | [PDF](./pdf/numerics-book.pdf) |
 | 43 | 编译原理 | [PDF](./pdf/compiler-book.pdf) |
 | 44 | 分布式系统 | [PDF](./pdf/dist-book.pdf) |
-| 45 | 数论 | [PDF](./pdf/number-book.pdf) |
 | 46 | 最优化 | [PDF](./pdf/optimization-book.pdf) |
-| 47 | 代数 | [PDF](./pdf/algebra-book.pdf) |
-| 48 | 组合与图论 | [PDF](./pdf/combgraph-book.pdf) |
 | 49 | 形式化验证 | [PDF](./pdf/formal-book.pdf) |
 | 50 | 数据 | [PDF](./pdf/data-book.pdf) |
 | 51 | 检索与图谱 | [PDF](./pdf/ir-kg-book.pdf) |
-| 52 | 语义学 | [PDF](./pdf/semantics-book.pdf) |
-| 53 | 博弈论 | [PDF](./pdf/game-book.pdf) |
-| 54 | 神经科学 | [PDF](./pdf/neuro-book.pdf) |
-| 55 | 生物学 | [PDF](./pdf/bio-book.pdf) |
-| 56 | 化学 | [PDF](./pdf/chem-book.pdf) |
-| 57 | 物理学 | [PDF](./pdf/phys-book.pdf) |
-| 58 | 无穷 | [PDF](./pdf/infinity-book.pdf) |
-| 59 | 集合 | [PDF](./pdf/set-book.pdf) |
 | 60 | 可计算性 | [PDF](./pdf/computability-book.pdf) |
-| 61 | 泛函 | [PDF](./pdf/functional-book.pdf) |
-| 62 | 算子 | [PDF](./pdf/operator-book.pdf) |
 | 63 | 编码理论 | [PDF](./pdf/coding-book.pdf) |
 | 64 | 并发与并行 | [PDF](./pdf/concurrency-book.pdf) |
 | 65 | 存储 | [PDF](./pdf/storage-book.pdf) |
@@ -111,68 +188,40 @@ make check        # 结构与清单自检，纯源码/数据，不需要 TeX/pan
 | 67 | 图形学 | [PDF](./pdf/graphics-book.pdf) |
 | 68 | 信号 | [PDF](./pdf/signal-book.pdf) |
 | 69 | 虚拟化 | [PDF](./pdf/virtualization-book.pdf) |
-| 70 | 机器学习理论 | [PDF](./pdf/mltheory-book.pdf) |
-| 71 | 强化学习 | [PDF](./pdf/rl-book.pdf) |
-| 72 | 经济学 | [PDF](./pdf/econ-book.pdf) |
-| 73 | 流行病学 | [PDF](./pdf/epi-book.pdf) |
-| 74 | 音乐理论 | [PDF](./pdf/music-book.pdf) |
-| 75 | 微分几何 | [PDF](./pdf/diffgeo-book.pdf) |
-| 76 | 随机过程 | [PDF](./pdf/stoch-book.pdf) |
-| 77 | 表示论 | [PDF](./pdf/represent-book.pdf) |
-| 78 | 动力系统 | [PDF](./pdf/dynsys-book.pdf) |
 | 79 | 网络协议 | [PDF](./pdf/netproto-book.pdf) |
 | 80 | 数据库系统 | [PDF](./pdf/dbsys-book.pdf) |
 | 81 | 软件工程 | [PDF](./pdf/se-book.pdf) |
 | 82 | 程序分析 | [PDF](./pdf/proganalysis-book.pdf) |
-| 83 | 半导体器件 | [PDF](./pdf/semidevice-book.pdf) |
-| 84 | 控制论 | [PDF](./pdf/cybernetics-book.pdf) |
-| 85 | 机器人学 | [PDF](./pdf/robotics-book.pdf) |
-| 86 | 分析化学 | [PDF](./pdf/analchem-book.pdf) |
-| 87 | 遗传学 | [PDF](./pdf/genetics-book.pdf) |
-| 88 | 微生物学 | [PDF](./pdf/microbio-book.pdf) |
-| 89 | 生态学 | [PDF](./pdf/ecology-book.pdf) |
-| 90 | 心理学 | [PDF](./pdf/psych-book.pdf) |
-| 91 | 语言学 | [PDF](./pdf/linguistics-book.pdf) |
-| 92 | 目录学 | [PDF](./pdf/bibliography-book.pdf) |
-| 93 | 力学 | [PDF](./pdf/mechanics-book.pdf) |
-| 94 | 热力学与统计物理 | [PDF](./pdf/thermo-book.pdf) |
-| 95 | 电动力学 | [PDF](./pdf/electro-book.pdf) |
-| 96 | 光学 | [PDF](./pdf/optics-book.pdf) |
-| 97 | 有机化学 | [PDF](./pdf/orgchem-book.pdf) |
-| 98 | 物理化学 | [PDF](./pdf/physchem-book.pdf) |
-| 99 | 细胞生物学 | [PDF](./pdf/cellbio-book.pdf) |
-| 100 | 复分析 | [PDF](./pdf/complexanalysis-book.pdf) |
-| 101 | 实分析 | [PDF](./pdf/realanalysis-book.pdf) |
-| 102 | 代数几何 | [PDF](./pdf/algebraicgeometry-book.pdf) |
-| 103 | 范畴论 | [PDF](./pdf/categorytheory-book.pdf) |
-| 104 | 类型论 | [PDF](./pdf/typetheory-book.pdf) |
-| 105 | 证明论 | [PDF](./pdf/prooftheory-book.pdf) |
-| 106 | 代数拓扑 | [PDF](./pdf/algtop-book.pdf) |
-| 107 | 调和分析 | [PDF](./pdf/harmonicanalysis-book.pdf) |
-| 108 | 量子力学 | [PDF](./pdf/quantummech-book.pdf) |
-| 109 | 相对论 | [PDF](./pdf/relativity-book.pdf) |
-| 110 | 流体力学 | [PDF](./pdf/fluidmech-book.pdf) |
-| 111 | 凝聚态物理 | [PDF](./pdf/condensedmatter-book.pdf) |
-| 112 | 天体物理 | [PDF](./pdf/astrophysics-book.pdf) |
-| 113 | 高分子化学 | [PDF](./pdf/polymerchem-book.pdf) |
-| 114 | 电化学 | [PDF](./pdf/electrochem-book.pdf) |
-| 115 | 化学工程 | [PDF](./pdf/chemeng-book.pdf) |
-| 116 | 冶金学 | [PDF](./pdf/metallurgy-book.pdf) |
-| 117 | 分子生物学 | [PDF](./pdf/molbio-book.pdf) |
-| 118 | 生理学 | [PDF](./pdf/physiology-book.pdf) |
-| 119 | 解剖学 | [PDF](./pdf/anatomy-book.pdf) |
-| 120 | 病理学 | [PDF](./pdf/pathology-book.pdf) |
-| 121 | 公共卫生 | [PDF](./pdf/publichealth-book.pdf) |
-| 122 | 通信原理 | [PDF](./pdf/commtheory-book.pdf) |
-| 123 | 集成电路设计 | [PDF](./pdf/icdesign-book.pdf) |
-| 124 | 电力系统 | [PDF](./pdf/powersystem-book.pdf) |
-| 125 | 建筑学 | [PDF](./pdf/archi-book.pdf) |
-| 126 | 城市规划 | [PDF](./pdf/urbanplan-book.pdf) |
-| 127 | 交通工程 | [PDF](./pdf/trafficeng-book.pdf) |
 | 128 | 网络安全 | [PDF](./pdf/netsec-book.pdf) |
 | 129 | 数据挖掘 | [PDF](./pdf/datamining-book.pdf) |
 | 130 | 推荐系统 | [PDF](./pdf/recsys-book.pdf) |
 | 131 | 高性能计算 | [PDF](./pdf/hpc-book.pdf) |
+| 22 | 量子计算 | [PDF](./pdf/quantum-book.pdf) |
+
+#### 智能与技术社会（9 册）
+
+> 机器学习、强化学习、大模型、智能体与开源文化，讨论智能如何被工程化。
+
+| 编号 | 册名 | PDF |
+| --- | --- | --- |
+| 70 | 机器学习理论 | [PDF](./pdf/mltheory-book.pdf) |
+| 71 | 强化学习 | [PDF](./pdf/rl-book.pdf) |
+| 28 | 大语言模型 | [PDF](./pdf/llm-book.pdf) |
+| 29 | 智能体 | [PDF](./pdf/agent-book.pdf) |
+| 30 | Vibe Coding | [PDF](./pdf/vibe-book.pdf) |
+| 31 | 开源 | [PDF](./pdf/oss-book.pdf) |
+| 38 | 密码学 | [PDF](./pdf/crypto-book.pdf) |
+| 32 | 历史 | [PDF](./pdf/hist-book.pdf) |
+| 33 | 主义 | [PDF](./pdf/ism-book.pdf) |
+
+#### 社会与人文（10 册）
+
+> 经济、音乐、社会、人类、法律、伦理、修辞、传播、教育与金融，回到人与制度。
+
+| 编号 | 册名 | PDF |
+| --- | --- | --- |
+| 72 | 经济学 | [PDF](./pdf/econ-book.pdf) |
+| 74 | 音乐理论 | [PDF](./pdf/music-book.pdf) |
 | 132 | 社会学 | [PDF](./pdf/sociology-book.pdf) |
 | 133 | 人类学 | [PDF](./pdf/anthropology-book.pdf) |
 | 134 | 法学 | [PDF](./pdf/law-book.pdf) |
@@ -181,7 +230,18 @@ make check        # 结构与清单自检，纯源码/数据，不需要 TeX/pan
 | 137 | 传播学 | [PDF](./pdf/communication-book.pdf) |
 | 138 | 教育学 | [PDF](./pdf/education-book.pdf) |
 | 139 | 金融学 | [PDF](./pdf/finance-book.pdf) |
-| 140 | 数学建模 | [PDF](./pdf/mathmodel-book.pdf) |
+
+#### 哲学与存在（5 册）
+
+> 本体论、形而上学、存在、思维与幻觉，收束全系列对“何为实在”的追问。
+
+| 编号 | 册名 | PDF |
+| --- | --- | --- |
+| 23 | 本体论 | [PDF](./pdf/ontology-book.pdf) |
+| 24 | 形而上学 | [PDF](./pdf/meta-book.pdf) |
+| 25 | 存在 | [PDF](./pdf/being-book.pdf) |
+| 26 | 思维 | [PDF](./pdf/think-book.pdf) |
+| 27 | 幻觉 | [PDF](./pdf/halluc-book.pdf) |
 
 ### 文档
 
@@ -191,6 +251,7 @@ make check        # 结构与清单自检，纯源码/数据，不需要 TeX/pan
 - [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)：需求台账（来源 + 状态）
 - [docs/DECISIONS.md](docs/DECISIONS.md)：ADR 取舍记录
 - [docs/HANDOFF.md](docs/HANDOFF.md)：当前状态 / 未决项 / 坑清单
+- [docs/SERIES-MAP.md](docs/SERIES-MAP.md)：九卷结构、逐卷书目、前后衔接与推荐阅读路径
 - [docs/STATUS.md](docs/STATUS.md)：146 册逐册台账（脚本生成；页数、书签仅作记录）
 - [docs/CAPABILITY.md](docs/CAPABILITY.md)：三渠道与能力边界
 - [docs/EDITING.md](docs/EDITING.md)：改版式 / 改结构 / 合并 / 换输出
@@ -222,7 +283,7 @@ make check        # 结构与清单自检，纯源码/数据，不需要 TeX/pan
 
 ## 目录版
 
-`catalog/catalog-146.pdf` 是全系列总编目录版（155 页）：四级条目为 146 册 / 292 部 / 4506 章 / 24487 节，另附概念索引。它只承担目录与检索定位，不含分册正文。
+`catalog/catalog-146.pdf` 是全系列总编目录版（155 页，按九卷编排）：四级条目为 146 册 / 292 部 / 4506 章 / 24487 节，另附概念索引。它只承担目录与检索定位，不含分册正文。
 
 ## 本地编译
 

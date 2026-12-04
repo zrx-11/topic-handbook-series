@@ -18,9 +18,11 @@ def esc(s):
 def main():
     ap = argparse.ArgumentParser(); add_dry_run(ap); args = ap.parse_args()
     doc = load_json("tools/catalog/catalog_paged.json")
+    smap = load_json("data/series-map.json")
+    vmap = smap["books"]
     def _k(b):
-        v = str(b.get("no", "0")).split("-")[0]
-        return int(v) if v.isdigit() else 0
+        v = vmap.get(b.get("slug"), {})
+        return (v.get("volume_order", 99), v.get("seq", 999), str(b.get("no", "")))
     books = sorted([b for b in doc["books"] if b.get("parts")], key=_k)
     n = len(books)
     out = path("catalog", f"catalog-{n}.pdf")
@@ -66,14 +68,16 @@ def main():
          r"\newunicodechar{Ω}{\ensuremath{\Omega}}",
          r"\begin{document}",
          r"\begin{center}{\Huge\bfseries 主题手册系列}\\[6pt]",
-         rf"{{\large 目录版 · {n} 册}}\\[2pt]{{\small 册 / 部 / 章 / 节与页码}}\end{{center}}",
+         rf"{{\large 目录版 · {len(smap['volumes'])} 卷 {n} 册}}\\[2pt]{{\small 按学科递进编排 · 册 / 部 / 章 / 节与页码}}\end{{center}}",
          r"\vspace{6pt}\hrule\vspace{10pt}"]
-    cur_cat = None
+    cur_vol = None
     for b in books:
-        cat = b.get("category", "")
-        if cat != cur_cat:
-            cur_cat = cat
-            L.append(rf"\vspace{{6pt}}{{\large\bfseries\color{{mute}} {esc(cat)}}}\par\vspace{{2pt}}")
+        vv = vmap.get(b.get("slug"), {})
+        vol = vv.get("volume", "")
+        if vol != cur_vol:
+            cur_vol = vol
+            vt = next((v["title"] for v in smap["volumes"] if v["id"] == vol), "")
+            L.append(rf"\vspace{{10pt}}{{\Large\bfseries {esc(vt)}}}\par\vspace{{2pt}}")
         L.append(rf"\textbf{{第 {esc(str(b.get('no','')))} 册\quad {esc(b.get('name',''))}}}"
                  rf"\hfill{{\small\color{{mute}}{esc(str(b.get('pages','')))} 页 · {esc(str(b.get('bookmarks','')))} 书签}}")
         for pi, part in enumerate(b.get("parts", []), 1):
