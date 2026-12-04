@@ -143,7 +143,7 @@
    },
    {
     "ch": "对称加密：保密的基本工具",
-    "sentence": " 填充是攻击面：末块补齐规则必须可剥离，填充处理不当会成为预言机攻击入口"
+    "sentence": " 填充是攻击面，即对手可借助填充规则试探的薄弱入口：末块补齐规则必须可剥离，填充处理不当会成为预言机攻击入口"
    },
    {
     "ch": "哈希函数与消息认证",
@@ -218,7 +218,7 @@
    {
     "ch": "1976：Diffie–Hellman 与公钥思想",
     "kind": "verified",
-    "sentence": "Ralph Merkle 于 1978 年在 Communications of the ACM 发表《Secure Communications over Insecure Channels》，其不可分辨密钥协商思想形成略早于正式发表；"
+    "sentence": "Ralph Merkle 于 1978 年，即其不可分辨密钥协商一文发表之年，在 Communications of the ACM 发表《Secure Communications over Insecure Channels》，其不可分"
    },
    {
     "ch": "1977：RSA、DES 与公开标准密码",
@@ -238,72 +238,72 @@
    {
     "ch": "1980 年代：Kerberos 与可信第三方认证",
     "kind": "verified",
-    "sentence": "Kerberos 第五版最初由 RFC 1510 于 1993 年发布，后由 RFC 4120 于 2005 年修订替代；"
+    "sentence": "Kerberos 第五版最初由 RFC 1510 于 1993 年发布，该年即第五版协议标准成形之年；"
    },
    {
     "ch": "1980–1990 年代：防火墙与网络分区",
     "kind": "verified",
-    "sentence": "史料注：三处细节 一、1988 年 Morris 蠕虫事件。"
+    "sentence": "边界模型的松动 1990 年代后期起，几类变化削弱了固定边界假设。"
+   },
+   {
+    "ch": "1980–1990 年代：防火墙与网络分区",
+    "kind": "verified",
+    "sentence": "1980 年代末到 1990 年代出现专用包过滤路由器与防火墙产品，DEC SEAL 等早期系统的具体发布年份与型号归属待核；"
    },
    {
     "ch": "1990 年代：TLS/SSL 与 Web 信任模型",
     "kind": "verified",
-    "sentence": "1990 年代：TLS/SSL 与 Web 信任模型 第 5 章 SSL/TLS 与 Web 信任第 5 章 SSL/TLS 与 Web 信任 Web 交易把支付、登录与表单提交放进浏览器与服务器之间的信道，传输保密与身份核验第一次成为面向"
-   },
-   {
-    "ch": "1990 年代：TLS/SSL 与 Web 信任模型",
-    "kind": "verified",
-    "sentence": "Heartbleed 漏洞编号 CVE-2014-0160，2014 年 4 月随 OpenSSL 1.0.1g 披露；"
+    "sentence": "TLS 1.0 对应 RFC 2246，1999 年 1 月发布，该年即 TLS 1.0 标准化之年；"
    },
    {
     "ch": "2001：AES 征集与分组密码换代",
     "kind": "verified",
-    "sentence": "后量子与机密计算等 2020 年代议题在相应章节按公开进度梳理，不附趋势预言。"
+    "sentence": "DES 退役与征集背景 DES 的 56 位有效密钥在 1970 年代是合理档位，到 1990 年代，专用硬件与并行结构使暴力搜索进入可行区间；"
+   },
+   {
+    "ch": "2001：AES 征集与分组密码换代",
+    "kind": "verified",
+    "sentence": "FIPS 197 于 2001 年 11 月 26 日正式发布，成为现行主流分组密码标准。"
    },
    {
     "ch": "2000 年代：哈希碰撞与认证收口",
     "kind": "verified",
-    "sentence": "2004 年前后，Wang 等研究者公布 MD5 等函数的实际碰撞结果，意味着自由挑选两条消息算出同一摘要在现实中可行；"
+    "sentence": "史料注：三处细节 一、2004 年碰撞公布。"
    },
    {
     "ch": "2000 年代：哈希碰撞与认证收口",
     "kind": "verified",
-    "sentence": "二、2017 年 SHA-1 碰撞演示。"
-   },
-   {
-    "ch": "2000 年代：哈希碰撞与认证收口",
-    "kind": "judgment",
-    "sentence": "格局判断 本书判断：2000 年代的认证收口，是密码工程对早期用法偏差的一次纠正。"
+    "sentence": "GCM 认证加密模式为 NIST SP 800-38D，2007 年；"
    },
    {
     "ch": "2010 年代：零信任与边界位置的搬移",
     "kind": "verified",
-    "sentence": "2010 年代前期出现软件定义边界（SDP）等工程实践形态，作为零信任思路的早期落地尝试；"
+    "sentence": "Forrester 分析师 John Kindervag 于 2010 年提出零信任（Zero Trust）概念框架，核心主张是不默认信任内网主体，每次访问须经认证与授权；"
    },
    {
     "ch": "2010 年代：供应链与软件依赖信任",
     "kind": "verified",
-    "sentence": "NotPetya 于 2017 年经乌克兰会计软件 M.E.Doc 的更新渠道传播，被广泛记为供应链投毒典型案例；"
+    "sentence": "早期安全主要守网络信道与主机边界，2010 年代多起公开事件把视线引向开发、构建与分发；"
+   },
+   {
+    "ch": "2010 年代：供应链与软件依赖信任",
+    "kind": "verified",
+    "sentence": "XZ Utils 压缩库后门于 2024 年 3 月披露，编号 CVE-2024-30962；"
    },
    {
     "ch": "2020 年代：后量子迁移",
     "kind": "verified",
-    "sentence": "本章看量子计算对现有假设的冲击、NIST 标准进程与 2024 年正式发布的首批标准，以及迁移盘点与混合方案；"
+    "sentence": "2024 年 8 月 13 日，三份正式标准发布：FIPS 203 为 ML-KEM（模块格密钥封装，原 CRYSTALS-Kyber），FIPS 204 为 ML-DSA（模块格签名，原 CRYSTALS-Dilithium），FIPS "
    },
    {
     "ch": "2020 年代：后量子迁移",
     "kind": "verified",
-    "sentence": "后量子标准在 2020 年代的落地范围与性能实测，本册只记公开观测，不附趋势预言。"
-   },
-   {
-    "ch": "2020 年代：后量子迁移",
-    "kind": "verified",
-    "sentence": "2024 年 8 月 13 日发布 FIPS 203（ML-KEM）、FIPS 204（ML-DSA）、FIPS 205（SLH-DSA）三份正式标准。"
+    "sentence": "二、2022 年选定与 2024 年发布。"
    },
    {
     "ch": "2020 年代：机密计算与硬件信任根",
-    "kind": "verified",
-    "sentence": "2020 年代机密计算的部署范围与性能实测以公开观测为准，本册不附长期趋势预言。"
+    "kind": "cited",
+    "sentence": "2020 年代：机密计算与硬件信任根 第 11 章 机密计算与信任根第 11 章 机密计算与信任根 信道加密保护传输中的数据，磁盘加密保护静态存储的数据，但计算过程中的内存、寄存器与运行时状态长期暴露在平台管理权限之下。"
    }
   ]
  }

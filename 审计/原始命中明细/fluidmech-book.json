@@ -5,5 +5,306 @@
   "bare": 0,
   "rate": 0.0,
   "detail": []
+ },
+ "M2": {
+  "chapters": 20,
+  "missing_total": 0,
+  "rows": [
+   {
+    "chapter": "流体与连续介质模型",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "流场的两种描述",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "质量守恒：连续性方程",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "动量守恒：Euler 方程与 Navier–Stokes 方程",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "Bernoulli 方程与能量账",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "量纲分析与相似准则",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "管内层流与低雷诺数绕流",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "边界层、外部绕流与明渠",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1738：Bernoulli 与流体能量账",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1755：Euler 方程与无黏场方程",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1822–1845：黏性方程的成形",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1840 年代：Hagen 与 Poiseuille 的管流实验",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1851：Stokes 低雷诺数绕流阻力",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1883：Reynolds 转捩实验",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1904：Prandtl 边界层概念",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1920 年代：湍流统计与 Reynolds 分解",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1941：Kolmogorov 局部各向同性与能谱律",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1960 年代：数值计算与湍流模型谱系",
+    "file": "ch10.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1990 年代：LES 与 DNS 的工程化",
+    "file": "ch11.tex",
+    "missing": []
+   },
+   {
+    "chapter": "本册未结清的问题与处理边界",
+    "file": "ch12.tex",
+    "missing": []
+   }
+  ],
+  "dangling": 79,
+  "dangling_detail": [
+   {
+    "ch": "流体与连续介质模型",
+    "sentence": " 流体的研究对象是连续介质上的场，不是单个分子 流体靠持续变形区分于固体：静止流体内部不能残留切应力，残余切向力会驱动流动直到平衡"
+   },
+   {
+    "ch": "流体与连续介质模型",
+    "sentence": " 连续介质假设抹掉分子间隙：流体质点尺度介于宏观几何尺度与分子平均自由程之间，密度等宏观量逐点定义"
+   },
+   {
+    "ch": "流体与连续介质模型",
+    "sentence": " Newton 流体满足线性切应力律： = \\, du/ dy，比例系数为动力黏度"
+   },
+   {
+    "ch": "流体与连续介质模型",
+    "sentence": " 液气黏度随温度反向变化：液体升温黏度下降，气体升温黏度上升，选型与判流态前先核对物性"
+   },
+   {
+    "ch": "流体与连续介质模型",
+    "sentence": " 假设失效有明确尺度边界：特征尺度接近平均自由程时，连续介质模型不再适用"
+   },
+   {
+    "ch": "流场的两种描述",
+    "sentence": " 流动既可按质点跟踪，也可按空间场记账，物质导数是换算桥梁 Lagrangian 描述跟踪质点历史：以初始标记编号质点，记录位置随时间的变化"
+   },
+   {
+    "ch": "流场的两种描述",
+    "sentence": " 迹线、流线、脉线分属三种图像：定常时三者重合，非定常时必须区分"
+   },
+   {
+    "ch": "流场的两种描述",
+    "sentence": " 定常与均匀互不相同：定常指不随时间变，均匀指不随空间变，两个条件可分别成立"
+   },
+   {
+    "ch": "流场的两种描述",
+    "sentence": " 物质导数拆成局部项加对流项： D/ Dt= / t+ u ，质点加速度由此从场算出"
+   },
+   {
+    "ch": "流场的两种描述",
+    "sentence": " 定常流动仍可有对流加速度：质点沿程从低速区进入高速区，加速度来自空间梯度而非时间变化"
+   },
+   {
+    "ch": "质量守恒：连续性方程",
+    "sentence": " 质量守恒在场方程中表现为连续性方程，不可压缩时退化为速度无散 Reynolds 输运定理连接随体团与固定控制体：变化率等于内部积蓄率加边界净通量"
+   },
+   {
+    "ch": "质量守恒：连续性方程",
+    "sentence": " 连续性方程微分形式为 _t + ( u)=0，记账质量收支"
+   },
+   {
+    "ch": "质量守恒：连续性方程",
+    "sentence": " 不可压缩条件下退化为 u=0，指质点密度不变，而非全场密度相等"
+   },
+   {
+    "ch": "质量守恒：连续性方程",
+    "sentence": " 一维定常管流满足 _1A_1v_1= _2A_2v_2，不可压时 A_1v_1=A_2v_2"
+   },
+   {
+    "ch": "质量守恒：连续性方程",
+    "sentence": " 截面收窄速度增大：流量守恒决定速度与截面积成反比"
+   },
+   {
+    "ch": "质量守恒：连续性方程",
+    "sentence": " 间断处微分形式失效：有激波或自由面破碎时，应改用积分形式记账"
+   },
+   {
+    "ch": "动量守恒：Euler 方程与 Navier–Stokes 方程",
+    "sentence": " 动量守恒给出场方程：无黏为 Euler，黏性为 Navier–Stokes 外力分体积力与面力：重力等体积力按质量计，压强与切应力通过接触面传递"
+   },
+   {
+    "ch": "动量守恒：Euler 方程与 Navier–Stokes 方程",
+    "sentence": " Euler 方程描述无黏理想流体： \\, D u/ Dt=- p+ g，壁面可滑移"
+   },
+   {
+    "ch": "动量守恒：Euler 方程与 Navier–Stokes 方程",
+    "sentence": " N–S 方程补上黏性扩散项： \\, D u/ Dt=- p+ ^2 u+ g"
+   },
+   {
+    "ch": "动量守恒：Euler 方程与 Navier–Stokes 方程",
+    "sentence": " 无滑移条件是黏性流动的壁面边界：壁面处流体速度与壁面速度一致，无黏方程给不出切应力"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 55,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 0,
+  "rate": 0.0,
+  "detail": [
+   {
+    "ch": "1738：Bernoulli 与流体能量账",
+    "kind": "verified",
+    "sentence": "1738：Bernoulli 与流体能量账 第 1 章 1738：Bernoulli 与流体能量账第 1 章 1738：Bernoulli 与流体能量账 1738 年 Daniel Bernoulli 出版《Hydrodynamica》，把"
+   },
+   {
+    "ch": "1738：Bernoulli 与流体能量账",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1738 年原著。"
+   },
+   {
+    "ch": "1738：Bernoulli 与流体能量账",
+    "kind": "verified",
+    "sentence": "Evangelista Torricelli 早在 1643 年已给出孔口出流速度 v= 2gh；"
+   },
+   {
+    "ch": "1738：Bernoulli 与流体能量账",
+    "kind": "verified",
+    "sentence": "在本册里的落点 @p4.43cmp4.43cmp6.55cm@ 本部节 & 部一节 & 需要什么\\\\ 1.1 18 世纪的水力问题与 Bernoulli 的记账 & 部一 5.1 沿流线的 Bernoulli 方程 & 以现代能量账作为对照"
+   },
+   {
+    "ch": "1755：Euler 方程与无黏场方程",
+    "kind": "verified",
+    "sentence": "Leonhard Euler，《Principes généraux du mouvement des fluides》，载《Mémoires de l'Académie Royale des Sciences et Belles-Lett"
+   },
+   {
+    "ch": "1822–1845：黏性方程的成形",
+    "kind": "verified",
+    "sentence": "Stokes 的黏性本构与方程 Stokes 在 1845 年（即其由应力对称性重推黏性流体方程之年）的论文中，从应力张量各向同性与法向、切向应力的对称关系出发，推导黏性流体的运动方程。"
+   },
+   {
+    "ch": "1822–1845：黏性方程的成形",
+    "kind": "verified",
+    "sentence": "Claude-Louis Navier，《Sur les lois du mouvement des fluides》，载《Mémoires de l'Académie Royale des Sciences de l'Institut d"
+   },
+   {
+    "ch": "1840 年代：Hagen 与 Poiseuille 的管流实验",
+    "kind": "verified",
+    "sentence": "1840 年代实验先得到 R^4 管流定律，后与黏性解析解合流 实验背景来自供水与生理研究：Poiseuille 研究毛细管血流，Hagen 测量玻璃管水流。"
+   },
+   {
+    "ch": "1840 年代：Hagen 与 Poiseuille 的管流实验",
+    "kind": "verified",
+    "sentence": "二、1840–1846 年（即 Poiseuille 系统测量细管流量之年段）Poiseuille 研究。"
+   },
+   {
+    "ch": "1851：Stokes 低雷诺数绕流阻力",
+    "kind": "verified",
+    "sentence": "Stokes 解与阻力公式 Stokes 在 1851 年研究摆锤在流体中的阻尼时，求解了匀速运动刚性圆球的蠕动流。"
+   },
+   {
+    "ch": "1851：Stokes 低雷诺数绕流阻力",
+    "kind": "verified",
+    "sentence": "George Gabriel Stokes，《On the effect of the internal friction of fluids on the motion of pendulums》，载《Transactions of th"
+   },
+   {
+    "ch": "1883：Reynolds 转捩实验",
+    "kind": "verified",
+    "sentence": "1883 年 Reynolds 用染色线显示转捩，并以 Re 刻画临界条件 染色线实验区分两种流态：低速分层平顺为层流，高速掺混破碎为湍流。"
+   },
+   {
+    "ch": "1883：Reynolds 转捩实验",
+    "kind": "verified",
+    "sentence": "Reynolds 在 1895 年《On the dynamical theory of incompressible viscous fluids and the determination of the criterion》中，给出速度"
+   },
+   {
+    "ch": "1904：Prandtl 边界层概念",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1904 年海德堡报告。"
+   },
+   {
+    "ch": "1920 年代：湍流统计与 Reynolds 分解",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1895 年 Reynolds 平均理论。"
+   },
+   {
+    "ch": "1920 年代：湍流统计与 Reynolds 分解",
+    "kind": "verified",
+    "sentence": "1935 年《Statistical theory of turbulence》系列把能谱与均匀湍流系统化，风洞与大气观测由此获得理论对照语言。"
+   },
+   {
+    "ch": "1941：Kolmogorov 局部各向同性与能谱律",
+    "kind": "verified",
+    "sentence": "1941 年 Kolmogorov 提出局部各向同性假设，给出惯性子区能谱按波数 -5/3 次幂衰减的著名定律。"
+   },
+   {
+    "ch": "1941：Kolmogorov 局部各向同性与能谱律",
+    "kind": "verified",
+    "sentence": "Kolmogorov 本人在 1962 年也对原始理论作了间歇性修正；"
+   },
+   {
+    "ch": "1941：Kolmogorov 局部各向同性与能谱律",
+    "kind": "verified",
+    "sentence": "Andrey Nikolaevich Kolmogorov，《Локальная структура турбулентности в несжимаемом вязком потоке》（不可压缩黏性流中湍流的局部结构），载《Доклад"
+   },
+   {
+    "ch": "1941：Kolmogorov 局部各向同性与能谱律",
+    "kind": "verified",
+    "sentence": "Kolmogorov 在 1962 年论文中考虑小尺度脉动的间歇性，对 1941 年自相似假设作了修正；"
+   }
+  ]
  }
 }

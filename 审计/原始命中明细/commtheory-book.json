@@ -5,5 +5,311 @@
   "bare": 0,
   "rate": 0.0,
   "detail": []
+ },
+ "M2": {
+  "chapters": 21,
+  "missing_total": 0,
+  "rows": [
+   {
+    "chapter": "通信系统模型：消息、信号、信道与噪声",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "频谱：把波形拆成频率分量",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "采样、量化与脉冲编码",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "基带传输：奈奎斯特准则与码间串扰",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "模拟调制：幅度与角度调制",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "数字调制：从 BPSK 到 MQAM",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "信道容量：香农定理与可达速率",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "差错控制编码基础",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "链路预算、衰落与多址接入",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1924–1928：Nyquist 与电报速率的带宽问题",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1948：Shannon 把容量写成一个公式",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1940s–1950s：相干检测与匹配滤波",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1950s–1960s：分组码、卷积码与差错控制",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1960s–1970s：扩频与码分多址的前身",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1970s–1980s：模拟蜂窝到数字蜂窝的过渡",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1993：Turbo 码与逼近香农界限",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1995–2000：OFDM 与多载波走向商用",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2000s：3G、CDMA 与链路自适应",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2010s：4G LTE、OFDMA 与多天线",
+    "file": "ch10.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2010s 末–2020s：5G、LDPC/Polar 与大规模天线",
+    "file": "ch11.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2020s 观察：容量、时延与复杂度的当代取舍",
+    "file": "ch12.tex",
+    "missing": []
+   }
+  ],
+  "dangling": 87,
+  "dangling_detail": [
+   {
+    "ch": "通信系统模型：消息、信号、信道与噪声",
+    "sentence": " 模拟与数字的分界在取值是否离散：采样去掉时间连续性，量化去掉取值连续性，两步不能合并"
+   },
+   {
+    "ch": "通信系统模型：消息、信号、信道与噪声",
+    "sentence": " 带宽是信道能通过的频率范围，决定波形通过信道时高频成分被滤掉多少"
+   },
+   {
+    "ch": "频谱：把波形拆成频率分量",
+    "sentence": " 频谱是波形在频率轴上的记账方式，滤波与损伤都在频域相乘 周期信号用傅里叶级数分解：基波 f_0 与各次谐波按幅度、相位叠加还原波形"
+   },
+   {
+    "ch": "频谱：把波形拆成频率分量",
+    "sentence": " 线性系统输出频谱为 X(f)H(f)：信道的衰减与相位偏移都读自频率响应"
+   },
+   {
+    "ch": "频谱：把波形拆成频率分量",
+    "sentence": " 白噪声指谱密度平坦，幅度分布另由高斯假设给出，两者不是同一层性质"
+   },
+   {
+    "ch": "采样、量化与脉冲编码",
+    "sentence": " 混叠不可事后挽回：高于 f_s/2 的分量折叠进基带，采样前须接抗混叠滤波"
+   },
+   {
+    "ch": "采样、量化与脉冲编码",
+    "sentence": " 均匀量化噪声功率近似 ^2/12，满幅正弦信噪比约 6.02n+1.76 dB，每多 1 位改善 6 dB"
+   },
+   {
+    "ch": "采样、量化与脉冲编码",
+    "sentence": " 小信号量化信噪比恶化，压扩通过非线性电平分配改善小信号表现"
+   },
+   {
+    "ch": "采样、量化与脉冲编码",
+    "sentence": " 数字判决以离散电平为对象，未越界的干扰不影响重建，这是数字传输抗噪的来源之一"
+   },
+   {
+    "ch": "基带传输：奈奎斯特准则与码间串扰",
+    "sentence": " 带宽决定符号率上限，滚降与均衡是在极限附近留余量 比特率与符号率由进制数连接：R_b=R_s _2 M，二进制下两者数值相等"
+   },
+   {
+    "ch": "基带传输：奈奎斯特准则与码间串扰",
+    "sentence": " NRZ 省带宽、RZ 突出定时，双极性以正负电平表示符号，波形选择先受耦合与高频约束"
+   },
+   {
+    "ch": "基带传输：奈奎斯特准则与码间串扰",
+    "sentence": " 理想低通无串扰上限 R_s=2B，奈奎斯特带宽为 B=R_s/2"
+   },
+   {
+    "ch": "基带传输：奈奎斯特准则与码间串扰",
+    "sentence": " 升余弦按 B=R_s(1+ )/2 占用带宽，滚降系数用额外带宽换定时宽容度"
+   },
+   {
+    "ch": "基带传输：奈奎斯特准则与码间串扰",
+    "sentence": " ISI 是信号自身拖尾叠加，与噪声成因不同，可由均衡抵消"
+   },
+   {
+    "ch": "基带传输：奈奎斯特准则与码间串扰",
+    "sentence": " 眼图张开度同时反映噪声余量与定时容限，是比较链路成形方案的直观指标"
+   },
+   {
+    "ch": "模拟调制：幅度与角度调制",
+    "sentence": " DSB 去载波提功率效率，SSB 压到 f_m 带宽，两者都需相干解调"
+   },
+   {
+    "ch": "模拟调制：幅度与角度调制",
+    "sentence": " 角度调制以带宽换抗噪，但存在门限效应，低信噪比下优势消失"
+   },
+   {
+    "ch": "模拟调制：幅度与角度调制",
+    "sentence": " 方案好坏依赖给定约束：带宽、功率、解调复杂度与失真要求一起决定取舍"
+   },
+   {
+    "ch": "数字调制：从 BPSK 到 MQAM",
+    "sentence": " 星座点距离决定抗噪，高进制省带宽但付出信噪比代价 PSK、ASK、FSK 分别改相位、幅度、频率，QAM 同时安排 I、Q 两路电平"
+   },
+   {
+    "ch": "数字调制：从 BPSK 到 MQAM",
+    "sentence": " 星座图用欧氏距离表示抗噪能力，格雷编码使相邻点只差 1 比特"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 72,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 0,
+  "rate": 0.0,
+  "detail": [
+   {
+    "ch": "差错控制编码基础",
+    "kind": "verified",
+    "sentence": "逼近容量的码族 1993 年以后，编码理论出现一组能在低信噪比下逼近香农极限的码族。"
+   },
+   {
+    "ch": "1924–1928：Nyquist 与电报速率的带宽问题",
+    "kind": "verified",
+    "sentence": "这一思路在 1948 年被 Shannon 接过去，发展为信道容量与信息度量，两部工作之间的承接关系将在本章末尾对照安排与后续章节展开。"
+   },
+   {
+    "ch": "1924–1928：Nyquist 与电报速率的带宽问题",
+    "kind": "verified",
+    "sentence": "Nyquist 发表《Certain Factors Affecting Telegraph Speed》，刊于 Bell System Technical Journal，讨论电报速度与线路参数、脉冲形状的关系，是 1928 年准则的前期"
+   },
+   {
+    "ch": "1948：Shannon 把容量写成一个公式",
+    "kind": "verified",
+    "sentence": "两条路线在部一编码一章分别交代，而在 1948 年的论文里，它们第一次被放在同一个通信模型中定位。"
+   },
+   {
+    "ch": "1948：Shannon 把容量写成一个公式",
+    "kind": "verified",
+    "sentence": "1948 年没有现代调制与编码，电话信道上的实际数字速率远低于 33.9 kb/s；"
+   },
+   {
+    "ch": "1948：Shannon 把容量写成一个公式",
+    "kind": "verified",
+    "sentence": "Warren Weaver 1949 年在同一本 Bell System Technical Journal 撰写《Recent Contributions to the Mathematical Theory of Communicati"
+   },
+   {
+    "ch": "1940s–1950s：相干检测与匹配滤波",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、North 1943 年（即白噪声下最大输出信噪比接收滤波方案提出的年份）匹配滤波报告。"
+   },
+   {
+    "ch": "1950s–1960s：分组码、卷积码与差错控制",
+    "kind": "verified",
+    "sentence": "这一章看汉明距离怎样成为纠错能力的度量，分组码族在 1960 年代扩展出哪些代数结构，卷积码又怎样借助网格图与维特比译码进入实用。"
+   },
+   {
+    "ch": "1950s–1960s：分组码、卷积码与差错控制",
+    "kind": "verified",
+    "sentence": "卷积码配合软判决，在 1970–1990 年代的卫星、移动通信中成为主流纠错方案之一。"
+   },
+   {
+    "ch": "1950s–1960s：分组码、卷积码与差错控制",
+    "kind": "verified",
+    "sentence": "I. S. Reed 与 G. Solomon《Polynomial Codes over Certain Fields》刊于 Journal of the Society for Industrial and Applied Mathem"
+   },
+   {
+    "ch": "1960s–1970s：扩频与码分多址的前身",
+    "kind": "verified",
+    "sentence": "1970 年代的卫星与实验链路已经验证多码型共用频段的可行性，但完整的商用蜂窝码分体制要等到 1990 年代 IS-95 与第三代移动通信标准。"
+   },
+   {
+    "ch": "1960s–1970s：扩频与码分多址的前身",
+    "kind": "cited",
+    "sentence": "1960–1970 年代军事与卫星通信研究广泛试验扩频抗干扰体制，相关技术报告多属内部文献；"
+   },
+   {
+    "ch": "1970s–1980s：模拟蜂窝到数字蜂窝的过渡",
+    "kind": "verified",
+    "sentence": "这些局限在 1980 年代用户量上升后成为明确压力，推动研究数字蜂窝方案。"
+   },
+   {
+    "ch": "1970s–1980s：模拟蜂窝到数字蜂窝的过渡",
+    "kind": "verified",
+    "sentence": "GSM 由欧洲数字移动通信标准组织（ETSI 前身）在 1980 年代制定，1991 年在芬兰商用开通；"
+   },
+   {
+    "ch": "1993：Turbo 码与逼近香农界限",
+    "kind": "verified",
+    "sentence": "编码史在 1993 年出现的转折点，不是某一个码取代另一个码，而是译码范式从硬判决路径搜索转向软信息迭代交换。"
+   },
+   {
+    "ch": "1993：Turbo 码与逼近香农界限",
+    "kind": "judgment",
+    "sentence": "本书判断：1993 年的转折意义在于证明「软信息迭代」是逼近容量的可行范式，而不在于 Turbo 码本身成为唯一最优解；"
+   },
+   {
+    "ch": "1995–2000：OFDM 与多载波走向商用",
+    "kind": "verified",
+    "sentence": "B. R. Saltzberg《Performance of an Efficient Parallel Data Transmission System》刊于 IEEE Transactions on Communication Tech"
+   },
+   {
+    "ch": "2000s：3G、CDMA 与链路自适应",
+    "kind": "verified",
+    "sentence": "WCDMA 由 3GPP 在 R99 版本中定型，1999 年前后冻结基础规范；"
+   },
+   {
+    "ch": "2010s：4G LTE、OFDMA 与多天线",
+    "kind": "verified",
+    "sentence": "3GPP 第 8 版（Release 8）于 2008 年前后冻结 LTE 物理层与核心框架规范，后续 R9、R10 增强多天线与载波聚合；"
+   },
+   {
+    "ch": "2010s 末–2020s：5G、LDPC/Polar 与大规模天线",
+    "kind": "cited",
+    "sentence": "数据信道 LDPC 与控制信道 Polar 5G 编码选型在 2016 年前后的 3GPP 评估中确定：数据信道采用 LDPC 码，控制信道采用 Polar 码。"
+   }
+  ]
  }
 }

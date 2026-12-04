@@ -5,5 +5,313 @@
   "bare": 0,
   "rate": 0.0,
   "detail": []
+ },
+ "M2": {
+  "chapters": 20,
+  "missing_total": 0,
+  "rows": [
+   {
+    "chapter": "传播：一条消息的旅程",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "香农–韦弗模型：要素、噪声与冗余",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "编码、解码与意义",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "传播者：把关与信源可信度",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "受众：需求、满足与画像",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "媒介与技术",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "传播效果与测量",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "反馈、把关与传播伦理",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1948：Lasswell 五要素模型",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1949：Shannon–Weaver 信息论模型",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1960s：议程设置",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1970s：框架理论",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1980s：接收分析与霍尔编码解码",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "两级传播与意见领袖",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "沉默的螺旋",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "涵化理论：长期接触与世界观",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "知识沟假说",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "使用与满足：受众能动的确立",
+    "file": "ch10.tex",
+    "missing": []
+   },
+   {
+    "chapter": "平台化与算法分发：排序、注意力与治理",
+    "file": "ch11.tex",
+    "missing": []
+   },
+   {
+    "chapter": "生成式内容：合成信息与可信度边界",
+    "file": "ch12.tex",
+    "missing": []
+   }
+  ],
+  "dangling": 88,
+  "dangling_detail": [
+   {
+    "ch": "传播：一条消息的旅程",
+    "sentence": " 符号是传播的中介：声音、文字、图像、姿态只有在共享约定下才指代意义"
+   },
+   {
+    "ch": "传播：一条消息的旅程",
+    "sentence": " 信号到达不等于意义接收：送达与理解是两件事，差距需要专门的环节去解释"
+   },
+   {
+    "ch": "传播：一条消息的旅程",
+    "sentence": " 五环节构成传播链：信源、信息、信道、受众、反馈，反馈使传播成为回路"
+   },
+   {
+    "ch": "传播：一条消息的旅程",
+    "sentence": " 层次之间可以接力：同一条消息可在组织、大众与人际网络之间依次流转"
+   },
+   {
+    "ch": "香农–韦弗模型：要素、噪声与冗余",
+    "sentence": " 噪声单列一项：混进信道的额外信号，要逐段检查其来源与类型"
+   },
+   {
+    "ch": "香农–韦弗模型：要素、噪声与冗余",
+    "sentence": " 熵度量意外程度：H=- p_i _2 p_i，预料之中的话信息含量低"
+   },
+   {
+    "ch": "香农–韦弗模型：要素、噪声与冗余",
+    "sentence": " 信道容量约束供给：版面、时长、流位决定能进入渠道的内容条数"
+   },
+   {
+    "ch": "香农–韦弗模型：要素、噪声与冗余",
+    "sentence": " 噪声分信道、语义、语境三类：来源不同，对策不可混用"
+   },
+   {
+    "ch": "编码、解码与意义",
+    "sentence": " 意义有外延与内涵两层：字面指称之外，附带联想与评价色彩"
+   },
+   {
+    "ch": "编码、解码与意义",
+    "sentence": " 编码是翻译意图，解码是还原意义：两端规则不自动对齐"
+   },
+   {
+    "ch": "编码、解码与意义",
+    "sentence": " 不对称来自符号选择、语境缺失与关注框架：三方面各有损耗"
+   },
+   {
+    "ch": "编码、解码与意义",
+    "sentence": " 多义是常态，协商靠反馈：没有回路的公开传播只能沉淀各自解读"
+   },
+   {
+    "ch": "编码、解码与意义",
+    "sentence": " 解码取向有连续谱：从顺接、协商到对抗，不是同意与反对两极"
+   },
+   {
+    "ch": "传播者：把关与信源可信度",
+    "sentence": " 传播者是多层把关的位置，可信度由专长与可信赖共同构成 把关分布在多层环节：选题、筛选、改写、排序、转发，各有取舍标准"
+   },
+   {
+    "ch": "传播者：把关与信源可信度",
+    "sentence": " 可信度是受众判断：专长性与可信赖性两个维度可以相互分离"
+   },
+   {
+    "ch": "传播者：把关与信源可信度",
+    "sentence": " 可信度随证据与披露变化：新记录、利益披露会修正既有判断"
+   },
+   {
+    "ch": "传播者：把关与信源可信度",
+    "sentence": " 利益相关影响可信估计：主动披露与可核查证据可部分恢复可信"
+   },
+   {
+    "ch": "受众：需求、满足与画像",
+    "sentence": " 受众是带需求主动选择内容的使用者，接收差异有稳定来源 使用与满足转向受众一侧：研究人用媒介做什么，满足是选择行为的中介"
+   },
+   {
+    "ch": "受众：需求、满足与画像",
+    "sentence": " 分众按特征或需求划分群体：卷入度高低影响信息搜寻与判断方式"
+   },
+   {
+    "ch": "受众：需求、满足与画像",
+    "sentence": " 接收差异来自经验、立场、情境：三方面共同塑造理解与评价"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 110,
+  "forward_bad": 1,
+  "detail": [
+   {
+    "ch": "传播：一条消息的旅程",
+    "ref": "第2章",
+    "cur": 1,
+    "ctx": "描述性的骨架，不预设任何一条环节占主导。第 2 章将引入工程模型，把信源一侧的编码与信道上"
+   }
+  ]
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 0,
+  "rate": 0.0,
+  "detail": [
+   {
+    "ch": "受众：需求、满足与画像",
+    "kind": "verified",
+    "sentence": "这一视角的早期形态可追溯到 1940 年代对广播听众的研究，系统化表述在 1970 年代形成，后文第 10 章将梳理它在效果研究谱系中的位置。"
+   },
+   {
+    "ch": "1948：Lasswell 五要素模型",
+    "kind": "verified",
+    "sentence": "Lasswell, H. D.《The Structure and Function of Communication in Society》，收入 L. Bryson 主编的《The Communication of Ideas》，Har"
+   },
+   {
+    "ch": "1948：Lasswell 五要素模型",
+    "kind": "verified",
+    "sentence": "评价这一模型时，应把它放回 1948 年的问题清单，不用后来的范式标准要求当年的框架；"
+   },
+   {
+    "ch": "1949：Shannon–Weaver 信息论模型",
+    "kind": "verified",
+    "sentence": "二、1949 年合著成书。"
+   },
+   {
+    "ch": "1949：Shannon–Weaver 信息论模型",
+    "kind": "verified",
+    "sentence": "1949 年的模型仍是工程通信的基础理论，这一点不因社会科学的借用而改变。"
+   },
+   {
+    "ch": "1960s：议程设置",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1972 年 Chapel Hill 研究。"
+   },
+   {
+    "ch": "1960s：议程设置",
+    "kind": "verified",
+    "sentence": "Cohen, B. C.《The Press and Foreign Policy》，Princeton University Press 1963 年出版。"
+   },
+   {
+    "ch": "1970s：框架理论",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、Goffman 1974 年的框架分析（即从日常经验组织角度讨论框架归类情境的社会学著作）。"
+   },
+   {
+    "ch": "1970s：框架理论",
+    "kind": "cited",
+    "sentence": "三、Entman 1993 年的澄清论文（即给出框架选择与凸显经典界定的纲领性文献）。"
+   },
+   {
+    "ch": "1980s：接收分析与霍尔编码解码",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、Hall 1973 年论文与 1980 年文集（即编码解码模型从油印稿进入文集广泛讨论的两个节点）。"
+   },
+   {
+    "ch": "1980s：接收分析与霍尔编码解码",
+    "kind": "verified",
+    "sentence": "Morley, D.《The \"Nationwide\" Audience: Structure and Decoding》，British Film Institute 1980 年出版。"
+   },
+   {
+    "ch": "两级传播与意见领袖",
+    "kind": "cited",
+    "sentence": "两级传播与意见领袖 第 6 章 两级传播与意见领袖第 6 章 两级传播与意见领袖 早期效果研究曾设想大众媒介直接击中受众，1940 年代的选举研究修正了这一图像：消息先到达人群中的活跃分子，再由他们转述给周围的人。"
+   },
+   {
+    "ch": "两级传播与意见领袖",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1944 年《人民的选择》（即 Lazarsfeld 等人基于伊利县选民追踪、修正大众直接击中图像的选举研究）。"
+   },
+   {
+    "ch": "两级传播与意见领袖",
+    "kind": "verified",
+    "sentence": "Katz, E. 与 Lazarsfeld, P. F.《Personal Influence: The Part Played by People in the Flow of Mass Communications》，Free Pres"
+   },
+   {
+    "ch": "沉默的螺旋",
+    "kind": "verified",
+    "sentence": "二、1980 年德文原著。"
+   },
+   {
+    "ch": "涵化理论：长期接触与世界观",
+    "kind": "verified",
+    "sentence": "1960 年代末起，Gerbner 等人的文化指标项目沿这一方向测量电视接触与现实判断之间的关联。"
+   },
+   {
+    "ch": "涵化理论：长期接触与世界观",
+    "kind": "cited",
+    "sentence": "Gerbner, G. 与 Gross, L.《Living with Television: The Violence Profile》，刊于 Journal of Communication 第 26 卷第 2 期（1976），页 17"
+   },
+   {
+    "ch": "知识沟假说",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1970 年知识沟论文。"
+   },
+   {
+    "ch": "知识沟假说",
+    "kind": "verified",
+    "sentence": "1990 年代后期起，接入差距与使用差距先后成为政策与研究议题；"
+   },
+   {
+    "ch": "使用与满足：受众能动的确立",
+    "kind": "verified",
+    "sentence": "1940 年代已有对广播听众与报纸读者的动机记录，1970 年代 Katz、Blumler 与 Gurevitch 把零散观察整理为系统研究纲领：受众出于不同需求主动接触媒介，满足程度调节后续选择。"
+   }
+  ]
  }
 }

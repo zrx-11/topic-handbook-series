@@ -10,5 +10,301 @@
     "ctx": "。给定 \\(f:A X\\)、\\(g:B X\\)，唯一合并函数 \\(h\\) 在标签 1 上取 \\(f\\)、标签 2 上取 \\(g\\)。 口径写明：元素个数按集合基数计，不交并通过标签"
    }
   ]
+ },
+ "M2": {
+  "chapters": 19,
+  "missing_total": 0,
+  "rows": [
+   {
+    "chapter": "范畴：对象与箭头",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "函子：结构之间的映射",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "自然变换：函子之间的映射",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "Yoneda 引理与可表函子",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "积、余积与极限",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "伴随函子：两侧 Hom 的自然等价",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "单子、Kleisli 范畴与代数",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "同构、等价与范畴的大小",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1942–1945：自然等价与范畴公理化",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1958：Kan 延伸与伴随的统一",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1958：Grothendieck 拓扑与层范畴",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1960 年代：Lawvere 函子语义与范畴基础",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1963：Mac Lane 一致性与交换图论证",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1971：Mac Lane 教科书与标准记号定型",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1970 年代：单子、三元组与代数理论",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1980 年代：笛卡尔闭范畴与类型解释",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1990 年代：高阶范畴与弱等价",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2000–2010：导出、层叠与类型论实现",
+    "file": "ch10.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2020 年代：观测事实、用途与边界",
+    "file": "ch11.tex",
+    "missing": []
+   }
+  ],
+  "dangling": 57,
+  "dangling_detail": [
+   {
+    "ch": "范畴：对象与箭头",
+    "sentence": " 范畴只保留箭头规则，对象内部结构退居其次 四要素缺一不可：对象、态射、复合与单位态射，结合律与单位律是仅有的两条等式公理"
+   },
+   {
+    "ch": "范畴：对象与箭头",
+    "sentence": " 局部小是常态：要求每个 Hom 集是集合；对象类可以是真类，小范畴则要求整体是集合"
+   },
+   {
+    "ch": "范畴：对象与箭头",
+    "sentence": " 幺半群即单对象范畴：乘法对应复合，单位元对应单位态射；群是每个箭头可逆的单对象范畴"
+   },
+   {
+    "ch": "范畴：对象与箭头",
+    "sentence": " 反范畴反转全部箭头：对偶命题把方向反过来陈述，复合规则保持不变"
+   },
+   {
+    "ch": "范畴：对象与箭头",
+    "sentence": " 态射不必是函数：具体范畴以函数为态射，一般范畴的箭头可以是次序关系或代数元素"
+   },
+   {
+    "ch": "函子：结构之间的映射",
+    "sentence": " 反变即反范畴上的共变：箭头方向整体翻转，复合等式相应改为 \\(F(g f)=F(f) F(g)\\)"
+   },
+   {
+    "ch": "函子：结构之间的映射",
+    "sentence": " Hom 函子分两侧：\\( Hom(A,-)\\) 共变，\\( Hom(-,A)\\) 反变，取值都在 \\( Set\\)"
+   },
+   {
+    "ch": "函子：结构之间的映射",
+    "sentence": " 忠实看单射、完全看满射：二者作用在 Hom 映射上，与对象层是否覆盖是不同问题"
+   },
+   {
+    "ch": "函子：结构之间的映射",
+    "sentence": " 遗忘与自由成对出现：遗忘函子取底层结构，自由函子加生成元与关系，后文相应章节以伴随统一表述"
+   },
+   {
+    "ch": "自然变换：函子之间的映射",
+    "sentence": " 自然同构分量可逆：各分量为同构，逆分量合起来是反向自然变换"
+   },
+   {
+    "ch": "自然变换：函子之间的映射",
+    "sentence": " 自然同构弱于函子相等：不要求逐点相同，只要求对象层同构；范畴陈述多取自然同构形式"
+   },
+   {
+    "ch": "自然变换：函子之间的映射",
+    "sentence": " 两种复合：垂直复合逐对象拼接，水平复合跨函子搬运，二者由自然性方块协调"
+   },
+   {
+    "ch": "自然变换：函子之间的映射",
+    "sentence": " 双重对偶是标准自然同构：有限维上 \\( id D^2\\)，无限维分量退化为单射"
+   },
+   {
+    "ch": "Yoneda 引理与可表函子",
+    "sentence": " Yoneda 引理把自然变换全体收回函子在一点处的取值 可表即自然同构于 Hom 函子：共变版本 \\(F Hom(A,-)\\)，\\(A\\) 是表示对象"
+   },
+   {
+    "ch": "Yoneda 引理与可表函子",
+    "sentence": " 核心双射：\\( Nat( Hom(A,-),F) F(A)\\)，反变版本对称成立"
+   },
+   {
+    "ch": "Yoneda 引理与可表函子",
+    "sentence": " 对象由箭头整体确定：Hom 表示自然同构的两个对象在范畴内同构"
+   },
+   {
+    "ch": "Yoneda 引理与可表函子",
+    "sentence": " 表示对象不唯一：同一可表函子的两个表示对象互为同构"
+   },
+   {
+    "ch": "积、余积与极限",
+    "sentence": " 等化子记录平行箭头相等之处；拉回记录公共落点，并推是其对偶的粘合构造"
+   },
+   {
+    "ch": "积、余积与极限",
+    "sentence": " 余极限是泛余锥：方向与极限相反，余积、并推都是特例"
+   },
+   {
+    "ch": "积、余积与极限",
+    "sentence": " 泛性质给唯一性：中介箭头被条件钉住，构造形式随范畴改变"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 70,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 0,
+  "rate": 0.0,
+  "detail": [
+   {
+    "ch": "1942–1945：自然等价与范畴公理化",
+    "kind": "verified",
+    "sentence": "这一章回到 1942 至 1945 年的问题情境，看四要素公理化如何从具体拓扑与代数需求中长出；"
+   },
+   {
+    "ch": "1942–1945：自然等价与范畴公理化",
+    "kind": "verified",
+    "sentence": "1960 年代 Lawvere 把理论与模型译成范畴与函子；"
+   },
+   {
+    "ch": "1942–1945：自然等价与范畴公理化",
+    "kind": "verified",
+    "sentence": "当时没有伴随函子定理，没有范畴等价的判别标准，Yoneda 引理要到 1954 年前后才成形；"
+   },
+   {
+    "ch": "1942–1945：自然等价与范畴公理化",
+    "kind": "cited",
+    "sentence": "S. Eilenberg 与 S. Mac Lane 发表《General Theory of Natural Equivalences》，刊于 Transactions of the American Mathematical Socie"
+   },
+   {
+    "ch": "1942–1945：自然等价与范畴公理化",
+    "kind": "cited",
+    "sentence": "在本册里的落点 @p4.43cmp4.43cmp6.55cm@ 本部节 & 部一节 & 需要什么\\\\ 1.1 代数拓扑提出的问题 & 部一 1.2 常见范畴：集合、群与偏序 & 先有具体范畴作为拓扑与代数构造的落脚点\\\\ 1.2 1945 "
+   },
+   {
+    "ch": "1958：Kan 延伸与伴随的统一",
+    "kind": "cited",
+    "sentence": "D. M. Kan 发表《Adjoint functors》，刊于 Transactions of the American Mathematical Society 第 87 卷（1958），页 294–329；"
+   },
+   {
+    "ch": "1958：Grothendieck 拓扑与层范畴",
+    "kind": "verified",
+    "sentence": "历史分层上，1958 年前后的工作集中在层与拓扑的范畴化；"
+   },
+   {
+    "ch": "1958：Grothendieck 拓扑与层范畴",
+    "kind": "verified",
+    "sentence": "SGA1 研讨班报告（1960–1961 年）把层、拓扑与 étale 态射纳入系统表述；"
+   },
+   {
+    "ch": "1960 年代：Lawvere 函子语义与范畴基础",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1963 年博士论文。"
+   },
+   {
+    "ch": "1963：Mac Lane 一致性与交换图论证",
+    "kind": "verified",
+    "sentence": "历史整理上，Mac Lane 1963 年论文处理自然结合性与交换性的协调；"
+   },
+   {
+    "ch": "1971：Mac Lane 教科书与标准记号定型",
+    "kind": "verified",
+    "sentence": "教材成书的取舍 1971 年初版教材的写作目标，是把当时已可有效使用的范畴概念交给其他领域的数学研究者，而不是写成范畴论专著。"
+   },
+   {
+    "ch": "1971：Mac Lane 教科书与标准记号定型",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1971 年初版。"
+   },
+   {
+    "ch": "1970 年代：单子、三元组与代数理论",
+    "kind": "verified",
+    "sentence": "1960 年代中期，Eilenberg 与 Moore、Kleisli 分别给出单子的两种伴随分解；"
+   },
+   {
+    "ch": "1970 年代：单子、三元组与代数理论",
+    "kind": "cited",
+    "sentence": "S. Eilenberg 与 H. Moore 发表《Adjoint Triples and Completions》，刊于 Illinois Journal of Mathematics 第 9 卷（1965），页 381–398；"
+   },
+   {
+    "ch": "1980 年代：笛卡尔闭范畴与类型解释",
+    "kind": "verified",
+    "sentence": "程序语义对接 1970 年代起，证明助手与程序语言研究需要严格的意义模型；"
+   },
+   {
+    "ch": "1980 年代：笛卡尔闭范畴与类型解释",
+    "kind": "verified",
+    "sentence": "W. A. Howard 的《The Formulae-as-Types Notion of a Construction》笔记 1960 年代末在研究者间流传，1980 年收入致 H. B. Curry 的纪念文集；"
+   },
+   {
+    "ch": "1990 年代：高阶范畴与弱等价",
+    "kind": "verified",
+    "sentence": "1990 年代，即高阶范畴与弱等价问题重新活跃的时期，高阶范畴与同伦类型问题重新成为活跃方向：n-范畴、弱 n-范畴的多种定义并行发展，模型范畴工具被用于组织高阶代数构造。"
+   },
+   {
+    "ch": "1990 年代：高阶范畴与弱等价",
+    "kind": "cited",
+    "sentence": "D. G. Quillen 1967 年出版《Homotopical Algebra》，Springer 讲义数学系列第 100 卷，系统提出模型范畴三类箭头与提升、分解公理，是同伦范畴化的一手文献。"
+   },
+   {
+    "ch": "2000–2010：导出、层叠与类型论实现",
+    "kind": "verified",
+    "sentence": "导出范畴与三角结构 导出范畴（derived category）由 Grothendieck 与 Verdier 在 1960 年代引入，把链复形范畴按拟同构局部化。"
+   },
+   {
+    "ch": "2000–2010：导出、层叠与类型论实现",
+    "kind": "verified",
+    "sentence": "2013 年前后，高等研究院组织的同伦类型论书稿公开流传，把 \\( \\) 演算、类型等价与高阶范畴结构并置处理。"
+   }
+  ]
  }
 }

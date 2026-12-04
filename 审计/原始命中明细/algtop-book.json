@@ -5,5 +5,311 @@
   "bare": 0,
   "rate": 0.0,
   "detail": []
+ },
+ "M2": {
+  "chapters": 21,
+  "missing_total": 0,
+  "rows": [
+   {
+    "chapter": "同伦：连续形变与道路的等价类",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "基本群：环路的乘法与逆",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "覆叠空间：提升与覆叠变换",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "van Kampen 定理：基本群的合并算法",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "链复形与同调群：从边界到商群",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "经典空间的同调计算",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "Euler 特征：同调的定量读数",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "上同调与杯积：对偶的乘法结构",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "函子性与不动点定理",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1895：Poincaré 的分析位置",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1900 年代：同调定义与群表示的整理",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1925：Hopf 映射度与 Hopf 纤维化",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1931：Hurewicz 同伦群与同伦—同调联系",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1935：Čech 上同调与对偶方向",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1945：Eilenberg–Steenrod 公理化",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1950 年代：谱序列与正合序列算法",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1957：Bott 周期性定理",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1960 年代：K-理论与广义上同调",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "球面同伦群与 Whitehead 映射",
+    "file": "ch10.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1980–2000：代数拓扑与低维几何的合流",
+    "file": "ch11.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2000 年代：持续同调与数据形状",
+    "file": "ch12.tex",
+    "missing": []
+   }
+  ],
+  "dangling": 81,
+  "dangling_detail": [
+   {
+    "ch": "同伦：连续形变与道路的等价类",
+    "sentence": " 道路同伦钉住端点：两端点在形变中不动，由此得到道路的等价类"
+   },
+   {
+    "ch": "同伦：连续形变与道路的等价类",
+    "sentence": " 形变收缩收进子空间：i r id_X 且 r i= id_A，收缩方向明确"
+   },
+   {
+    "ch": "同伦：连续形变与道路的等价类",
+    "sentence": " 同伦等价是双向互逆的同伦：g f id_X、f g id_Y，同胚必同伦等价"
+   },
+   {
+    "ch": "同伦：连续形变与道路的等价类",
+    "sentence": " 可缩空间等价于单点：恒等映射可连续滑到常值映射，凸集、实心圆盘都是可缩的"
+   },
+   {
+    "ch": "同伦：连续形变与道路的等价类",
+    "sentence": " 基点钉住起点：带基点的同伦在形变中固定基点，是后续群运算的前提"
+   },
+   {
+    "ch": "基本群：环路的乘法与逆",
+    "sentence": " 基本群把环路同伦类组织成群 环路首尾相接： 先 后 ，逆元 ^-1 反向行走"
+   },
+   {
+    "ch": "基本群：环路的乘法与逆",
+    "sentence": " 群元素是同伦类：运算定义在道路同伦类上，常值环路为单位元"
+   },
+   {
+    "ch": "基本群：环路的乘法与逆",
+    "sentence": " 圆周基本群同构于整数： _1(S^1) Z，同构映射是缠绕数"
+   },
+   {
+    "ch": "基本群：环路的乘法与逆",
+    "sentence": " 缠绕数在同伦下不变：提升端点必须取整，连续形变不能改变圈数"
+   },
+   {
+    "ch": "基本群：环路的乘法与逆",
+    "sentence": " 高维球面单连通：n 2 时 _1(S^n)=0，环路可避开一点落入可缩子集"
+   },
+   {
+    "ch": "覆叠空间：提升与覆叠变换",
+    "sentence": " 覆叠在局部复制底空间，提升由初值唯一决定 覆叠映射局部同胚：平凡化邻域的原像分成多层，每层同胚映到邻域"
+   },
+   {
+    "ch": "覆叠空间：提升与覆叠变换",
+    "sentence": " 纤维是离散点集：p^-1(b) 中各点分属互不相交的开层"
+   },
+   {
+    "ch": "覆叠空间：提升与覆叠变换",
+    "sentence": " 同伦也可提升：同伦提升引理把形变过程整体抬到覆叠层"
+   },
+   {
+    "ch": "覆叠空间：提升与覆叠变换",
+    "sentence": " 覆叠变换保持投影：p h=p，变换群在层内对称地移动纤维"
+   },
+   {
+    "ch": "覆叠空间：提升与覆叠变换",
+    "sentence": " 通用覆叠单连通：其覆叠变换群对应整个基本群 _1(B)"
+   },
+   {
+    "ch": "van Kampen 定理：基本群的合并算法",
+    "sentence": " van Kampen 把空间分解翻译成群的混合自由积 自由积无跨群关系： Z* Z 的字由 a,b 交替组成，二者不交换"
+   },
+   {
+    "ch": "van Kampen 定理：基本群的合并算法",
+    "sentence": " 定理要求两块与交集道路连通：交集多分支时合并规则要另行补充路径"
+   },
+   {
+    "ch": "van Kampen 定理：基本群的合并算法",
+    "sentence": " 圆束基本群是两个自由生成元： _1(S^1 S^1) Z* Z"
+   },
+   {
+    "ch": "van Kampen 定理：基本群的合并算法",
+    "sentence": " 环面基本群是交换群 Z^2：两条方向环路满足 ab=ba"
+   },
+   {
+    "ch": "van Kampen 定理：基本群的合并算法",
+    "sentence": " 射影平面基本群是二阶循环群： _1( RP^2) Z/2 Z，关系 a^2=1"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 166,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 0,
+  "rate": 0.0,
+  "detail": [
+   {
+    "ch": "1895：Poincaré 的分析位置",
+    "kind": "verified",
+    "sentence": "1895：Poincaré 的分析位置 第 1 章 1895 Poincaré 分析位置第 1 章 1895 Poincaré 分析位置 现代代数拓扑通常把起点定在 1895 年，即 Poincaré 发表长篇论文《分析位置》（Analys"
+   },
+   {
+    "ch": "1895：Poincaré 的分析位置",
+    "kind": "verified",
+    "sentence": "1895 年的胞腔分解没有边缘算子矩阵，也没有核与像的秩语言。"
+   },
+   {
+    "ch": "1895：Poincaré 的分析位置",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1895 年《Analysis Situs》的出处。"
+   },
+   {
+    "ch": "1895：Poincaré 的分析位置",
+    "kind": "cited",
+    "sentence": "三个常见误解 一、「1895 年论文已经定义了同调群」。"
+   },
+   {
+    "ch": "1900 年代：同调定义与群表示的整理",
+    "kind": "verified",
+    "sentence": "Tietze 在 1908 年整理拓扑不变量与流形基本群的表示方法，给出表示之间变换的基本规则。"
+   },
+   {
+    "ch": "1900 年代：同调定义与群表示的整理",
+    "kind": "verified",
+    "sentence": "1900 年代积累的曲面表示样本，为后续字问题与组合群论提供了材料；"
+   },
+   {
+    "ch": "1900 年代：同调定义与群表示的整理",
+    "kind": "judgment",
+    "sentence": "格局判断 本书判断：1900 年代的整理工作选择了「先收集样本、再提炼规则」的路线。"
+   },
+   {
+    "ch": "1925：Hopf 映射度与 Hopf 纤维化",
+    "kind": "verified",
+    "sentence": "1931 年 Hopf 纤维化与 _3(S^2) 1931 年，Hopf 给出连续映射 h:S^3 S^2，后世称为 Hopf 纤维化（Hopf fibration）。"
+   },
+   {
+    "ch": "1925：Hopf 映射度与 Hopf 纤维化",
+    "kind": "verified",
+    "sentence": "Luitzen Brouwer 在 1912 年前后发展映射度理论并用于不动点定理；"
+   },
+   {
+    "ch": "1931：Hurewicz 同伦群与同伦—同调联系",
+    "kind": "verified",
+    "sentence": "Witold Hurewicz 在 1935 年至 1936 年间发表关于同伦群与同调群关系的系列论文，陈述连通条件下的同构定理；"
+   },
+   {
+    "ch": "1935：Čech 上同调与对偶方向",
+    "kind": "verified",
+    "sentence": "1935 莫斯科会议与上同调雏形 1935 年前后，国际拓扑会议与同期论文集中出现了用「在链上取值的函数」描述空间不变量的方案。"
+   },
+   {
+    "ch": "1935：Čech 上同调与对偶方向",
+    "kind": "cited",
+    "sentence": "Eduard Čech 在 1935 年发表以开覆盖神经为基础的上同调工作，是上同调独立成形的代表性文献；"
+   },
+   {
+    "ch": "1945：Eilenberg–Steenrod 公理化",
+    "kind": "cited",
+    "sentence": "公理表述在 1945 年前后已形成，教材是其定型文献。"
+   },
+   {
+    "ch": "1950 年代：谱序列与正合序列算法",
+    "kind": "verified",
+    "sentence": "长正合序列成为系统工具 后文部一第 9 章给出对子空间 (X,A) 的长正合序列： \\[ H_n(A) H_n(X) H_n(X,A) H_n-1(A) . \\] 1940 年代以后，这条序列成为同调计算的标准工序：先从两侧已知群读出相邻群"
+   },
+   {
+    "ch": "1950 年代：谱序列与正合序列算法",
+    "kind": "verified",
+    "sentence": "二、Serre 1951 年纤维丛同调论文。"
+   },
+   {
+    "ch": "1957：Bott 周期性定理",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、Bott 1957 年论文。"
+   },
+   {
+    "ch": "1960 年代：K-理论与广义上同调",
+    "kind": "verified",
+    "sentence": "Grothendieck 在 1957 年证明广义 Riemann–Roch 定理时引入这一构造，用于登记向量丛的整体分类。"
+   },
+   {
+    "ch": "1960 年代：K-理论与广义上同调",
+    "kind": "verified",
+    "sentence": "Michael Atiyah 与 Friedrich Hirzebruch 1961 年前后系统构造 K-理论，发表相关讲义与论文，把 K^0,K^1 组织成广义上同调；"
+   },
+   {
+    "ch": "球面同伦群与 Whitehead 映射",
+    "kind": "verified",
+    "sentence": "Hiroshi Toda 在 1950 至 1960 年代推进球面同伦群高阶条目推算，1962 年出版相关专著整理乘积与括号关系；"
+   },
+   {
+    "ch": "1980–2000：代数拓扑与低维几何的合流",
+    "kind": "verified",
+    "sentence": "三维流形几何化纲领把流形分解为带几何结构的块，Thurston 在 1970 至 1980 年代推进曲面与三维结构的对照；"
+   }
+  ]
  }
 }

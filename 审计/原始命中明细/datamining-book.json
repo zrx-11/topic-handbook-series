@@ -5,5 +5,306 @@
   "bare": 0,
   "rate": 0.0,
   "detail": []
+ },
+ "M2": {
+  "chapters": 20,
+  "missing_total": 0,
+  "rows": [
+   {
+    "chapter": "从大表到模式：数据挖掘的问题结构",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "相似度与距离：把「相近」写成可算的量",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "聚类：划分方法与 k-means",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "聚类：层次结构与密度簇",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "降维：主成分分析",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "频繁模式：项集、规则与 Apriori",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "异常检测：找出不合拍的实例",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "评估与过拟合的控制",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1993：关联规则与 Apriori 的诞生",
+    "file": "ch01.tex",
+    "missing": []
+   },
+   {
+    "chapter": "1996：可扩展聚类与数据仓库",
+    "file": "ch02.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2000 年代前期：高维数据与维数灾难",
+    "file": "ch03.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2000 年代中期：图挖掘与社会网络",
+    "file": "ch04.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2000 年代后期：流数据与在线挖掘",
+    "file": "ch05.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2010 年代前后：集成方法与评估成熟",
+    "file": "ch06.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2010 年代前期：表示学习与嵌入",
+    "file": "ch07.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2010 年代中期：深度聚类与表征联合",
+    "file": "ch08.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2010 年代后期：可解释性与异常检测落地",
+    "file": "ch09.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2020 年代前期：大模型辅助特征与表学习",
+    "file": "ch10.tex",
+    "missing": []
+   },
+   {
+    "chapter": "2020 年代：数据条件、偏差与漂移治理",
+    "file": "ch11.tex",
+    "missing": []
+   },
+   {
+    "chapter": "谱系收束：模式定义的三次迁移",
+    "file": "ch12.tex",
+    "missing": []
+   }
+  ],
+  "dangling": 90,
+  "dangling_detail": [
+   {
+    "ch": "从大表到模式：数据挖掘的问题结构",
+    "sentence": " 挖掘的对象是记录之间可比较的结构，而不是单条记录 观测单位是被比较的最小实体：一条记录对应一个实例，属性是它被记录下来的侧面"
+   },
+   {
+    "ch": "从大表到模式：数据挖掘的问题结构",
+    "sentence": " 数据矩阵把表写成 n d 的向量集合：每行一个实例向量，可比性来自同列口径一致"
+   },
+   {
+    "ch": "从大表到模式：数据挖掘的问题结构",
+    "sentence": " 模式必须能迁移到新数据：只在样本内部成立的划分是描述，不是可行动规律"
+   },
+   {
+    "ch": "从大表到模式：数据挖掘的问题结构",
+    "sentence": " 描述性与预测性是两类任务：前者摆结构，后者估目标，评估口径不同"
+   },
+   {
+    "ch": "从大表到模式：数据挖掘的问题结构",
+    "sentence": " 字段类型先于算法选择：名义、序数、区间、比率分别约束可用的统计量与距离"
+   },
+   {
+    "ch": "从大表到模式：数据挖掘的问题结构",
+    "sentence": " 预处理口径随结论一起交付：编码、填补、标准化改变了后续度量看到的表"
+   },
+   {
+    "ch": "相似度与距离：把「相近」写成可算的量",
+    "sentence": " 欧氏与曼哈顿是闵可夫斯基距离的特例：p=2 走直线，p=1 走街区"
+   },
+   {
+    "ch": "相似度与距离：把「相近」写成可算的量",
+    "sentence": " 未标准化时距离被大尺度列主导：先标准化，再谈度量均衡"
+   },
+   {
+    "ch": "相似度与距离：把「相近」写成可算的量",
+    "sentence": " 余弦只看方向不看长度：夹角一致即相似，适合构成型数据"
+   },
+   {
+    "ch": "相似度与距离：把「相近」写成可算的量",
+    "sentence": " 集合型数据用杰卡德：共有元素占并集比例，购物篮与标签适用"
+   },
+   {
+    "ch": "相似度与距离：把「相近」写成可算的量",
+    "sentence": " 混合属性需分型合并：连续、序数、名义分别计算再加权"
+   },
+   {
+    "ch": "聚类：划分方法与 k-means",
+    "sentence": " k-means 用簇心与平方距离定义紧凑，也把形状偏好写进了目标 簇是内部相近、组间相离的实例集合，划分要求互斥且覆盖全体"
+   },
+   {
+    "ch": "聚类：划分方法与 k-means",
+    "sentence": " 簇心是簇内均值向量，是几何位置，不一定是真实记录"
+   },
+   {
+    "ch": "聚类：划分方法与 k-means",
+    "sentence": " 目标 J 是簇内平方距离之和，分配与更新两步交替压低它"
+   },
+   {
+    "ch": "聚类：划分方法与 k-means",
+    "sentence": " 迭代单调下降只保证停止，最终结果可能是局部最优，多初值可缓解"
+   },
+   {
+    "ch": "聚类：划分方法与 k-means",
+    "sentence": " 平方距离重罚远点，k-means 对异常点与非球形簇敏感"
+   },
+   {
+    "ch": "聚类：划分方法与 k-means",
+    "sentence": " 簇数靠肘部法或轮廓系数辅助判断，业务可解释性仍是最终口径"
+   },
+   {
+    "ch": "聚类：层次结构与密度簇",
+    "sentence": " 层次法给嵌套树，密度法按邻域紧密度成团并排除噪声 层次聚类产出树状图，凝聚自底向上合并，分裂自顶向下拆分"
+   },
+   {
+    "ch": "聚类：层次结构与密度簇",
+    "sentence": " 链距决定簇间远近：单链易拉长，全链偏球形，平均链居中"
+   },
+   {
+    "ch": "聚类：层次结构与密度簇",
+    "sentence": " 密度法能识别任意形状簇，代价是邻域半径与最少点数两个参数"
+   }
+  ]
+ },
+ "M3": {
+  "refs": 64,
+  "forward_bad": 0,
+  "detail": []
+ },
+ "M5": {
+  "sample": 20,
+  "unsourced": 0,
+  "rate": 0.0,
+  "detail": [
+   {
+    "ch": "1993：关联规则与 Apriori 的诞生",
+    "kind": "cited",
+    "sentence": "1993：关联规则与 Apriori 的诞生 第 1 章 1993 关联规则与 Apriori第 1 章 1993 关联规则与 Apriori 1990 年代初，即 20 世纪 90 年代前期，超市结账记录与事务数据库开始积累，一个此前在统"
+   },
+   {
+    "ch": "1993：关联规则与 Apriori 的诞生",
+    "kind": "verified",
+    "sentence": "Agrawal 与 Srikant 在 1994 年《Proceedings of the 20th Very Large Data Bases Conference》发表《Fast Algorithms for Mining Associ"
+   },
+   {
+    "ch": "1996：可扩展聚类与数据仓库",
+    "kind": "cited",
+    "sentence": "密度与层次的工程化 DBSCAN 在 1996 年成形，判据是 -邻域内点数达到 MinPts：核心点、边界点、噪声点按邻域关系扩张成簇。"
+   },
+   {
+    "ch": "1996：可扩展聚类与数据仓库",
+    "kind": "verified",
+    "sentence": "二、1996 年 DBSCAN 论文。"
+   },
+   {
+    "ch": "1996：可扩展聚类与数据仓库",
+    "kind": "verified",
+    "sentence": "格局判断 从现有材料看，1996 年聚类方法的改造方向由硬件条件决定，而不是由数学偏好决定：内存装不下全矩阵，算法就必须设计成一次扫描、留紧凑摘要；"
+   },
+   {
+    "ch": "2000 年代前期：高维数据与维数灾难",
+    "kind": "cited",
+    "sentence": "Guttman 1984 年发表《R-Tree: A Dynamic Index Structure for Spatial Searching》，为空间与多维数据设计索引结构；"
+   },
+   {
+    "ch": "2000 年代中期：图挖掘与社会网络",
+    "kind": "verified",
+    "sentence": "把节点压成低维向量、再在向量空间找近邻，是后来 图嵌入（graph embedding）的基本思路，2000 年代中期已有基于谱方法与随机游走的雏形工作。"
+   },
+   {
+    "ch": "2000 年代中期：图挖掘与社会网络",
+    "kind": "verified",
+    "sentence": "三、1998 年小世界网络与 1999 年，即 PageRank 方法发表之年。"
+   },
+   {
+    "ch": "2000 年代后期：流数据与在线挖掘",
+    "kind": "cited",
+    "sentence": "史料注：三处细节 一、2000 年高速数据流挖掘。"
+   },
+   {
+    "ch": "2000 年代后期：流数据与在线挖掘",
+    "kind": "verified",
+    "sentence": "Bloom 1970 年提出布隆过滤器判断集合成员；"
+   },
+   {
+    "ch": "2010 年代前后：集成方法与评估成熟",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、1997 年，即 AdaBoost 框架提出之年。"
+   },
+   {
+    "ch": "2010 年代前后：集成方法与评估成熟",
+    "kind": "cited",
+    "sentence": "交叉验证在统计与机器学习文献中长期使用，2000 年代随模型选择研究普及；"
+   },
+   {
+    "ch": "2010 年代前期：表示学习与嵌入",
+    "kind": "verified",
+    "sentence": "二、2008 年 t-SNE。"
+   },
+   {
+    "ch": "2010 年代中期：深度聚类与表征联合",
+    "kind": "verified",
+    "sentence": "史料注：三处细节 一、2016 年深度嵌入聚类。"
+   },
+   {
+    "ch": "2010 年代中期：深度聚类与表征联合",
+    "kind": "verified",
+    "sentence": "Schroff、Kalenichenko、Philbin 2015 年发表 FaceNet 与三元组损失工作，用同类拉近、异类推远训练人脸嵌入，是度量学习深度化的代表；"
+   },
+   {
+    "ch": "2010 年代后期：可解释性与异常检测落地",
+    "kind": "verified",
+    "sentence": "Breunig、Kriegel、Ng、Sander 2000 年在 SIGMOD 会议发表《LOF: Identifying Density-Based Local Outliers》，用局部邻域密度与周围密度之比判异常。"
+   },
+   {
+    "ch": "2020 年代前期：大模型辅助特征与表学习",
+    "kind": "cited",
+    "sentence": "表格基础模型的公开观测 面向表格数据的学习模型在 2020 年代前后出现：有的把类别嵌入与数值变换组织成 Transformer 结构，有的在大规模表语料上预训练再迁移到具体任务。"
+   },
+   {
+    "ch": "2020 年代前期：大模型辅助特征与表学习",
+    "kind": "verified",
+    "sentence": "二、2021 年表格 Transformer 表示。"
+   },
+   {
+    "ch": "2020 年代：数据条件、偏差与漂移治理",
+    "kind": "cited",
+    "sentence": "2020 年代的工程实践把数据治理提到与算法并列的位置：标注质量、样本代表性、漂移监控成为挖掘交付的固定环节。"
+   },
+   {
+    "ch": "2020 年代：数据条件、偏差与漂移治理",
+    "kind": "verified",
+    "sentence": "Mehrabi 等人 2018 年发表《A Survey on Bias and Fairness in Machine Learning》，整理偏差来源、公平定义与度量框架；"
+   }
+  ]
  }
 }
