@@ -1,0 +1,16 @@
+{
+  "slug": "derivative-book",
+  "title": "导数",
+  "subtitle": "一部关于瞬时变化、微分结构与优化应用的手册",
+  "category": "数学与形式",
+  "group": "new",
+  "chapters": 30,
+  "parts": 2,
+  "deps": [],
+  "metrics": {
+    "pages": 103,
+    "bookmarks": 198,
+    "cjk_chars": 56474
+  },
+  "src_hash": "872db5fa8f7b5b31c77df053360bab7a4b8d387205b6fa696435833fb48cda9c"
+}

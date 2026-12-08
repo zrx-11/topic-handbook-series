@@ -154285,12 +154285,1038 @@
       ],
       "chapters": [],
       "pdf_ready": true
+    },
+    {
+      "no": "141",
+      "group": "正编",
+      "slug": "derivative-book",
+      "name": "导数",
+      "category": "数学与形式",
+      "pdf": "./pdf/derivative-book.pdf",
+      "positioning": "一部关于瞬时变化、微分结构与优化应用的手册",
+      "pages": 103,
+      "bookmarks": 198,
+      "parts": [
+        {
+          "title": "第I 部 概念与工具",
+          "page": 7,
+          "chapters": [
+            {
+              "title": "第一章  变化率：从平均速度到瞬时速度",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 平均变化率与差商",
+                  "page": 8,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 割线趋于切线",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 瞬时速度：一个具体例子",
+                  "page": 9,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：自由落体在三段区间上的平均速度",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：间隔为零的退化与逼近的代价",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 三个常见误解",
+                  "page": 10,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 五道小练习",
+                  "page": 10,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  导数的定义与几何意义",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 导数的极限定义",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 可导与连续",
+                  "page": 12,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 导函数与切线方程",
+                  "page": 13,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：x2 在 x=3 处的导数与切线",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：导数不存在的各类情形",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 三个常见误解",
+                  "page": 14,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 五道小练习",
+                  "page": 15,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  求导法则：和、积、商与链式",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 和差与数乘法则",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 积法则与商法则",
+                  "page": 16,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 链式法则",
+                  "page": 17,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：三条法则在具体点上的数值代入",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：法则的适用条件与套层代价",
+                  "page": 18,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 三个常见误解",
+                  "page": 19,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 五道小练习",
+                  "page": 19,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  高阶导数与 Taylor 展开",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 高阶导数与记号",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 Taylor 多项式",
+                  "page": 20,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 Lagrange 余项与误差界",
+                  "page": 21,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：用四阶展开估计 e0.1 并核对误差",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：局部逼近的边界与余项代价",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 三个常见误解",
+                  "page": 22,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 五道小练习",
+                  "page": 23,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  隐函数、反函数与参数方程",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 隐函数求导",
+                  "page": 24,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 反函数求导",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 参数方程与相关变化率",
+                  "page": 25,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：圆的切线与面积增长率",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：退化情形、分支选择与可导边界",
+                  "page": 26,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 三个常见误解",
+                  "page": 27,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 五道小练习",
+                  "page": 27,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  微分、线性化与误差估计",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 微分与线性主部",
+                  "page": 28,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 线性化近似",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 误差传播",
+                  "page": 29,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：平方根估值与面积限差",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：可导边界、余项代价与近似口径",
+                  "page": 30,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 三个常见误解",
+                  "page": 31,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 五道小练习",
+                  "page": 31,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  极值、凸性与函数图像",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 极值的必要条件与二阶判据",
+                  "page": 32,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 凸性与拐点",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 作图流程与读图",
+                  "page": 33,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：f(x)=x3-3x 在 [-2,2] 上的全貌",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：判据失效、不可导点与局部全局之别",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 三个常见误解",
+                  "page": 34,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 五道小练习",
+                  "page": 35,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  多元导数：偏导、梯度与 Jacobian",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 偏导数与全微分",
+                  "page": 36,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 梯度与方向导数",
+                  "page": 37,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 Jacobian 与多元链式",
+                  "page": 37,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：二元函数的梯度、方向导数与平面映射",
+                  "page": 38,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：可微边界、退化映射与维数匹配",
+                  "page": 39,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 三个常见误解",
+                  "page": 39,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 五道小练习",
+                  "page": 39,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 A  术语表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 B  公式与记法速查",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 C  人物与事件年表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 D  二十条常见误解",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        },
+        {
+          "title": "第II 部 谱系与判断",
+          "page": 51,
+          "chapters": [
+            {
+              "title": "第一章  古代切线：Euclid、Archimedes 与 Oresme",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "1.1 Euclid 笔下的圆切线",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "1.2 Archimedes 抛物线弓形的穷竭求积",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "1.3 Oresme 的形态幅度与匀加速运动",
+                  "page": 52,
+                  "match": "title"
+                },
+                {
+                  "title": "1.4 算例：弓形面积与匀加速位移数值",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "1.5 深入：直观雏形与严格导数之间的距离",
+                  "page": 53,
+                  "match": "title"
+                },
+                {
+                  "title": "1.6 史料注：三处细节",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "1.7 格局判断",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "1.8 三个常见误解",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "1.9 五道小练习",
+                  "page": 54,
+                  "match": "title"
+                },
+                {
+                  "title": "1.10 在本册里的落点",
+                  "page": 55,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第二章  17 世纪：Fermat、Descartes、Newton、Leibniz",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "2.1 Fermat 的充分接近与极值求法",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "2.2 Descartes 的法线与圆求切",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "2.3 Newton 流数与 Leibniz 微分记号",
+                  "page": 56,
+                  "match": "title"
+                },
+                {
+                  "title": "2.4 算例：分点极值、圆切线与流数比",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "2.5 深入：四条路线的并行与缝隙",
+                  "page": 57,
+                  "match": "title"
+                },
+                {
+                  "title": "2.6 史料注：三处细节",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "2.7 格局判断",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "2.8 三个常见误解",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "2.9 五道小练习",
+                  "page": 58,
+                  "match": "title"
+                },
+                {
+                  "title": "2.10 在本册里的落点",
+                  "page": 59,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第三章  18 世纪：Euler、Lagrange 与分析的形式化",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "3.1 Euler 把指数与三角纳入解析展开",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "3.2 幂函数微分的一般形式",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "3.3 Lagrange 的幂级数定义与余项",
+                  "page": 60,
+                  "match": "title"
+                },
+                {
+                  "title": "3.4 算例：sin1 的截断近似与误差口径",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "3.5 深入：形式化的高度与循环论证",
+                  "page": 61,
+                  "match": "title"
+                },
+                {
+                  "title": "3.6 史料注：三处细节",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "3.7 格局判断",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "3.8 三个常见误解",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "3.9 五道小练习",
+                  "page": 62,
+                  "match": "title"
+                },
+                {
+                  "title": "3.10 在本册里的落点",
+                  "page": 63,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第四章  19 世纪：Cauchy、Weierstrass 与极限严格化",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "4.1 Cauchy 的极限口径与导数定义",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "4.2 中值定理与差商估计",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "4.3 Weierstrass 反例与逼近定理",
+                  "page": 64,
+                  "match": "title"
+                },
+                {
+                  "title": "4.4 算例：- 验证、中值差商与反例参数",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "4.5 深入：严格化重估旧结论",
+                  "page": 65,
+                  "match": "title"
+                },
+                {
+                  "title": "4.6 史料注：三处细节",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "4.7 格局判断",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "4.8 三个常见误解",
+                  "page": 66,
+                  "match": "title"
+                },
+                {
+                  "title": "4.9 五道小练习",
+                  "page": 67,
+                  "match": "title"
+                },
+                {
+                  "title": "4.10 在本册里的落点",
+                  "page": 67,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第五章  20 世纪：Fréchet、Gateaux 与流形上的微分",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "5.1 从极限定义到线性算子",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "5.2 沿固定方向的 Gateaux 导数",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "5.3 流形上的切映射",
+                  "page": 68,
+                  "match": "title"
+                },
+                {
+                  "title": "5.4 算例：f(x,y)=x2y 在 (1,2) 处的 Fréchet 导数",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "5.5 深入：强弱层级与适用边界",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "5.6 史料注：三处细节",
+                  "page": 69,
+                  "match": "title"
+                },
+                {
+                  "title": "5.7 格局判断",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "5.8 三个常见误解",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "5.9 五道小练习",
+                  "page": 70,
+                  "match": "title"
+                },
+                {
+                  "title": "5.10 在本册里的落点",
+                  "page": 71,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第六章  非标准分析与自动微分",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "6.1 为无穷小恢复地位：非标准分析",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "6.2 双数与前向模式",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "6.3 反向模式：从输出回传",
+                  "page": 72,
+                  "match": "title"
+                },
+                {
+                  "title": "6.4 算例：f(x)=x2sinx 在 x=1 处的双数展开与回传",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "6.5 深入：与符号微分、数值差分的分界",
+                  "page": 73,
+                  "match": "title"
+                },
+                {
+                  "title": "6.6 史料注：三处细节",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "6.7 格局判断",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "6.8 三个常见误解",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "6.9 五道小练习",
+                  "page": 74,
+                  "match": "title"
+                },
+                {
+                  "title": "6.10 在本册里的落点",
+                  "page": 75,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第七章  数值微分与科学计算",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "7.1 有限差分与截断误差",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "7.2 步长与舍入误差",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "7.3 Richardson 外推与误差阶提升",
+                  "page": 76,
+                  "match": "title"
+                },
+                {
+                  "title": "7.4 算例：sinx 在 x=1 处的中心差商",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "7.5 深入：噪声、光滑性与可用边界",
+                  "page": 77,
+                  "match": "title"
+                },
+                {
+                  "title": "7.6 史料注：三处细节",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "7.7 格局判断",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "7.8 三个常见误解",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "7.9 五道小练习",
+                  "page": 78,
+                  "match": "title"
+                },
+                {
+                  "title": "7.10 在本册里的落点",
+                  "page": 79,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第八章  导数在物理：速度、加速度与场",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "8.1 速度与加速度：运动学中的两次求导",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "8.2 一维场：势与力的关系",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "8.3 梯度形式：场与等势面",
+                  "page": 80,
+                  "match": "title"
+                },
+                {
+                  "title": "8.4 算例：匀加速运动与径向电场",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "8.5 深入：平均量、瞬时量与测量边界",
+                  "page": 81,
+                  "match": "title"
+                },
+                {
+                  "title": "8.6 史料注：三处细节",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "8.7 格局判断",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "8.8 三个常见误解",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "8.9 五道小练习",
+                  "page": 82,
+                  "match": "title"
+                },
+                {
+                  "title": "8.10 在本册里的落点",
+                  "page": 83,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第九章  导数在优化：梯度下降与凸优化",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "9.1 极值条件与导数的方向信息",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "9.2 梯度下降：沿下降方向迭代",
+                  "page": 84,
+                  "match": "title"
+                },
+                {
+                  "title": "9.3 凸函数、一阶条件与 Newton 法对照",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "9.4 算例：二次抛物线上的梯度下降",
+                  "page": 85,
+                  "match": "title"
+                },
+                {
+                  "title": "9.5 深入：步长、凸性与方法边界",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "9.6 史料注：三处细节",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "9.7 格局判断",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "9.8 三个常见误解",
+                  "page": 86,
+                  "match": "title"
+                },
+                {
+                  "title": "9.9 五道小练习",
+                  "page": 87,
+                  "match": "title"
+                },
+                {
+                  "title": "9.10 在本册里的落点",
+                  "page": 87,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十章  导数在经济学：边际、弹性与最优化",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "10.1 边际量：导数作为增量比率",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "10.2 需求价格弹性：相对变化之比",
+                  "page": 88,
+                  "match": "title"
+                },
+                {
+                  "title": "10.3 厂商最优化：MR 等于 MC",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "10.4 算例：线性需求下的弹性与利润",
+                  "page": 89,
+                  "match": "title"
+                },
+                {
+                  "title": "10.5 深入：局部口径、离散边际与模型边界",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "10.6 史料注：三处细节",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "10.7 格局判断",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "10.8 三个常见误解",
+                  "page": 90,
+                  "match": "title"
+                },
+                {
+                  "title": "10.9 五道小练习",
+                  "page": 91,
+                  "match": "title"
+                },
+                {
+                  "title": "10.10 在本册里的落点",
+                  "page": 91,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "第十一章  导数在机器学习：反向传播与自动微分",
+              "is_appendix": false,
+              "sections": [
+                {
+                  "title": "11.1 计算图与复合函数",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "11.2 反向传播：链式法则的逐层累积",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "11.3 自动微分与参数更新",
+                  "page": 92,
+                  "match": "title"
+                },
+                {
+                  "title": "11.4 算例：两层 Sigmoid 网络的前向与反向",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "11.5 深入：前向模式、数值微分与退化",
+                  "page": 93,
+                  "match": "title"
+                },
+                {
+                  "title": "11.6 史料注：三处细节",
+                  "page": 94,
+                  "match": "title"
+                },
+                {
+                  "title": "11.7 格局判断",
+                  "page": 94,
+                  "match": "title"
+                },
+                {
+                  "title": "11.8 三个常见误解",
+                  "page": 94,
+                  "match": "title"
+                },
+                {
+                  "title": "11.9 五道小练习",
+                  "page": 95,
+                  "match": "title"
+                },
+                {
+                  "title": "11.10 在本册里的落点",
+                  "page": 95,
+                  "match": "title"
+                }
+              ]
+            },
+            {
+              "title": "附录 E  方法与估算",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 F  参数与对照表",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 G  进程与谱系对照",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 H  练习答案选",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 I  参考文献与延伸阅读",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 J  缩写与符号索引",
+              "is_appendix": true,
+              "sections": []
+            },
+            {
+              "title": "附录 K  案例复盘",
+              "is_appendix": true,
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "chapters": [],
+      "pdf_ready": true
     }
   ],
   "counts": {
-    "book": 146,
-    "part": 292,
-    "chapter": 4506,
-    "section": 24487
+    "book": 147,
+    "part": 294,
+    "chapter": 4536,
+    "section": 24653
   }
 }

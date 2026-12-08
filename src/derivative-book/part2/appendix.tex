@@ -1,0 +1,223 @@
+% ============================================================
+%  part2/appendix.tex — 附录 E–K（第二部 7 个附录）
+%  E 方法与估算／F 参数与对照表／G 进程与谱系对照／
+%  H 练习答案选（19 条，每章一题）／I 参考文献三层／
+%  J 缩写与符号索引／K 案例复盘（三例）
+% ============================================================
+\appendix
+\setcounter{chapter}{4}
+\renewcommand{\thechapter}{\Alph{chapter}}
+\renewcommand{\theHchapter}{IIA\Alph{chapter}}
+\setcounter{section}{0}
+\makeatletter\renewcommand{\@chapapp}{\appendixname}\makeatother
+\def\CTEXthechapter{附录\ \thechapter}
+\appstyle
+
+% @appendix E
+\chapter{方法与估算}
+\markboth{附录 E\quad 方法与估算}{附录 E\quad 方法与估算}
+
+本册出现的估算集中在三类：用极限求瞬时量、用 Taylor 余项估近似误差、用线性主部估传播误差。三类方法的共同前提是先固定口径，再谈精度：口径不清，精度没有意义。
+
+\noindent\textbf{一、差商到极限的两步估法。}给定函数与点，先写出差商 $\dfrac{f(x_0+h)-f(x_0)}{h}$，把 $h$ 的幂次整理出来，再令 $h\to0$。适用条件是差商在去心邻域内有定义；边界是分段点、绝对值折点与分母零点，这些位置要分别算左右极限。输入是函数式与展开点，输出是一个数与它的成立条件。
+
+\noindent\textbf{二、Taylor 余项估误差。}用 $T_n$ 代替 $f$ 时，误差由 $|R_n(x)|=\left|\dfrac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}\right|$ 控制。条件是 $f$ 在区间上 $n+1$ 阶可导；边界是收敛半径，超出半径展开不收敛。实操上先估 $|f^{(n+1)}|$ 的上界，再把 $|x-x_0|^{n+1}$ 代入，得到一个可直接与容差比较的数。
+
+\noindent\textbf{三、微分作线性化。}$\Delta y\approx dy=f'(x_0)\Delta x$ 的适用条件是 $\Delta x$ 足够小、$f'$ 在 $x_0$ 附近变化不快；边界是强非线性点，那里二阶项主导，线性化误差与 $\Delta x^2$ 同阶。估算时把相对误差写成 $\left|\dfrac{f''}{2f'}\Delta x\right|$，超过容差就提高阶数。
+
+\noindent\textbf{四、隐函数与反函数的转写。}解不出 $y$ 时对等式两边求导，得 $F_x+F_y y'=0$；反函数则用 $\left(f^{-1}\right)'(y)=1/f'(x)$。条件是 $F_y\ne0$ 与 $f'\ne0$；边界是这些量取零的点，那里曲线可能出现竖直切线或分支交汇。
+
+\noindent\textbf{五、方向导数与梯度选方向。}$D_{\mathbf u}f=\nabla f\cdot\mathbf u$ 把「往哪个方向变化最快」变成一个内积最大化问题，答案是 $\mathbf u=\nabla f/\|\nabla f\|$，最大变化率 $\|\nabla f\|$。条件是 $f$ 在该点可微；边界是不可微点与约束边界，那里要改用次梯度或 KKT 条件。
+
+\noindent\textbf{六、数值微分的步长权衡。}中心差商的总误差约为 $\dfrac{h^2}{6}|f'''|+\dfrac{\epsilon}{h}$，两项随 $h$ 一增一减，最优步长 $h\approx\left(\dfrac{3\epsilon}{|f'''|}\right)^{1/3}$，双精度下量级约 $10^{-5}$。条件是函数足够光滑、函数值误差可控；边界是病态函数与高振荡函数。
+
+\noindent\textbf{七、梯度下降的步长与收敛。}对 $L$-光滑函数，$\eta<2/L$ 保证迭代不发散，二次函数上的误差每步乘 $|1-\eta L|$。条件是梯度可算且 Lipschitz；边界是非凸、病态（条件数大）与噪声梯度，那里需要动量、预条件或递减步长。
+
+% @appendix F
+\chapter{参数与对照表}
+\markboth{附录 F\quad 参数与对照表}{附录 F\quad 参数与对照表}
+
+\begin{longtable}{@{}p{3.6cm}p{5.0cm}p{6.7cm}@{}}
+\caption{关键参数、级别与口径对照}\label{tab:paramF}\\
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{对象} & \textbf{参数或级别} & \textbf{口径与出处}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+中心差商 & 误差 $O(h^2)$，最优 $h\approx\epsilon^{1/3}$ & 截断项 $\frac{h^2}{6}f'''$ 与舍入项 $\epsilon/h$ 平衡，见部二第 7 章\\
+前向差商 & 误差 $O(h)$ & 一阶截断，$-\frac{h}{2}f''(\xi)$\\
+Richardson 外推 & 由 $O(h^2)$ 提到 $O(h^4)$ & 两种步长线性组合消去 $h^2$ 项\\
+Taylor 展开 & $n$ 阶，误差 $O(h^{n+1})$ & Lagrange 余项，见部一第 4 章\\
+梯度下降 & 步长 $\eta<2/L$ & $L$ 为梯度 Lipschitz 常数，二次函数精确判据\\
+梯度下降收敛 & 每步误差乘 $|1-\eta L|$ & 二次函数；一般光滑凸函数为 $1-O(\eta\mu)$\\
+Newton 法 & 局部二次收敛 & 需 $f''\ne0$ 且初值在解附近\\
+二阶判据 & $f''>0$ 极小；$f''<0$ 极大；$f''=0$ 失效 & 失效时看更高阶导数或一阶导数变号\\
+凸性判别 & $f''\ge0$ 凸；$f''\le0$ 凹 & 区间性质，须整段验证\\
+反函数定理 & $\det J\ne0$ 局部可逆 & 多元情形用 Jacobian 行列式\\
+logistic 导数 & $\sigma'=\sigma(1-\sigma)\le\frac14$ & 反向传播中逐层相乘，见部二第 11 章\\
+需求弹性 & $|E_d|>1$ 富有；$|E_d|<1$ 缺乏 & 点弹性 $E_d=\frac{dQ}{dP}\frac{P}{Q}$，见部二第 10 章\\
+边际收益 & $MR=P\left(1+\frac{1}{E_d}\right)$ & 由 $R=PQ$ 对 $Q$ 求导推得\\
+自动微分代价 & 前向约 2–3 倍、反向约 4 倍前向计算量 & 量级估计，随实现与图结构变化\\
+\end{longtable}
+
+% @appendix G
+\chapter{进程与谱系对照}
+\markboth{附录 G\quad 进程与谱系对照}{附录 G\quad 进程与谱系对照}
+
+\begin{longtable}{@{}p{2.2cm}p{5.4cm}p{7.7cm}@{}}
+\caption{导数概念的谱系演进（带年份）}\label{tab:lineageG}\\
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{时段} & \textbf{名称或版本} & \textbf{关键变化与动因}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+约前 300 & 希腊几何的切线 & 切线定义为只与曲线接触的直线，靠作图而非计算\\
+约 1350 & Oresme 的形态幅度 & 把变化率画成高度，用面积表示累积量\\
+1636--1637 & Fermat adequality、Descartes 法线法 & 代数化切线：极值令差商为零，切线靠重根\\
+1665--1687 & Newton 流数法 & 以时间为自变量，导数成为运动学的量\\
+1684--1700 & Leibniz 微分记号 & $dy/dx$ 使微分法则可机械运算，分析形式化起步\\
+1748--1797 & Euler 与 Lagrange & 函数成为独立对象，导数可由幂级数定义\\
+1821--1823 & Cauchy 的极限定义 & 差商极限取代无穷小实体，严格化开始\\
+1872 & Weierstrass 的病态函数 & 连续与可导彻底分离，ε-δ 语言成形\\
+1911--1913 & Fréchet 与 Gateaux 导数 & 从有限维推广到赋范空间，变分法获得统一语言\\
+1911--1936 & 流形上的切映射 & Weyl 内蕴切空间，Whitney 切丛表述：坐标无关的导数\\
+1960--1966 & Robinson 非标准分析 & 超实数重建无穷小，逻辑上自洽\\
+1974--1986 & 反向传播 & 链式法则在计算图上反向累积，多层网络可训练\\
+2010--2020 & 自动微分框架 & 求导成为运行时默认能力，手写梯度退居教学\\
+\end{longtable}
+
+% @appendix H
+\chapter{练习答案选}
+\markboth{附录 H\quad 练习答案选}{附录 H\quad 练习答案选}
+
+% 注意：本附录必须恰 19 条（19 章各选一题），newbook-check 按 enumerate 条目数核验。
+\begin{enumerate}[itemsep=2pt,topsep=4pt,parsep=0pt]
+  \item 按 $s(t)=4.9t^2$，$[2,2.001]$ 上 $h=0.001$，平均速度为 $19.6+4.9\times0.001=19.6049$ 米每秒；$h$ 缩小十倍，平均值向 $19.6$ 靠近一位小数。
+  \item 用定义：$\dfrac{(1+h)^2-1}{h}=\dfrac{2h+h^2}{h}=2+h$，令 $h\to0$ 得 $f'(1)=2$。
+  \item 逐项用幂法则：$(x^3)'=3x^2$，$(2x)'=2$，故 $(x^3+2x)'=3x^2+2$；在 $x=1$ 处取值为 $5$。
+  \item $e^x=1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+R_3$，即 $1+x+\frac{x^2}{2}+\frac{x^3}{6}+R_3$，$R_3=\dfrac{e^{\xi}}{4!}x^4$。
+  \item 两边对 $x$ 求导得 $2x+2y\,y'=0$，故 $\dfrac{dy}{dx}=-\dfrac{x}{y}$；在 $(4,3)$ 处为 $-\dfrac43$，切线斜率即 $-\dfrac43$。
+  \item $y'=2x$，$x=3$ 处 $y'=6$，故 $dy=6\,dx$；$dx=0.1$ 时 $dy=0.6$，而真实增量 $\Delta y=3.1^2-9=0.61$，差 $0.01$ 为二阶小量。
+  \item $f'(x)=3x^2-3=3(x-1)(x+1)$，驻点 $x=\pm1$；$f''(x)=6x$，$f''(-1)=-6<0$ 故 $x=-1$ 取极大值 $2$，$f''(1)=6>0$ 故 $x=1$ 取极小值 $-2$。
+  \item $f_x=2xy$，$f_y=x^2+3y^2$；在 $(1,2)$ 处 $f_x=4$、$f_y=13$，全微分 $df=4\,dx+13\,dy$。
+  \item Euclid 口径下切线与圆只交于切点。若切线与过切点的半径不垂直，则半径在该点的垂线会与切线夹出一个锐角，沿切线微移会得到圆内一点，与「只交一点」矛盾，故必垂直。
+  \item $f(x+e)=f(x)+e(b-2x)-e^2$。令 $f(x+e)\approx f(x)$，相减得 $e(b-2x-e)=0$；除以 $e$ 并令 $e\to0$，得 $b-2x=0$，即 $x=b/2$，最大乘积 $b^2/4$，$b=10$ 时为 $25$。
+  \item 左边 $\dfrac{d}{dx}e^{ix}=ie^{ix}=i(\cos x+i\sin x)=-\sin x+i\cos x$；右边求导为 $-\sin x+i\cos x$。比较虚部得 $(\sin x)'=\cos x$，比较实部得 $(\cos x)'=-\sin x$。
+  \item $|(2x+1)-7|=2|x-3|$。对任意 $\varepsilon>0$，取 $\delta=\varepsilon/2$：当 $0<|x-3|<\delta$ 时 $|(2x+1)-7|<\varepsilon$，故极限为 $7$。
+  \item 一元情形 $f(x+h)=f(x)+f'(x)h+o(|h|)$，线性算子 $A$ 就是乘以 $f'(x)$ 的映射，即 $Ah=f'(x)h$；这与差商极限定义等价。
+  \item 非标准写法：$f'(x)=\operatorname{st}\left(\dfrac{f(x+\varepsilon)-f(x)}{\varepsilon}\right)$，其中 $\varepsilon$ 为非零无穷小；$\operatorname{st}$ 取标准部分，把有限的超实数映到与之无限接近的唯一实数。
+  \item 向前差商 $\dfrac{f(x+h)-f(x)}{h}$ 的截断误差为 $-\dfrac{h}{2}f''(\xi)$，一阶；中心差商 $\dfrac{f(x+h)-f(x-h)}{2h}$ 的截断误差为 $\dfrac{h^2}{6}f'''(\xi)$，二阶，$h^2$ 项在对称展开中相消。
+  \item $v(t)=s'(t)=6t+2$，$a(t)=s''(t)=6$；$t=2$ 时 $v=14$ 米每秒、$s=16$ 米，加速度恒为 $6$ 米每二次方秒。
+  \item $f'(x)=2x+2$，更新式 $x_{k+1}=x_k-\eta(2x_k+2)$；驻点满足 $2x+2=0$，即 $x=-1$，$f''=2>0$ 故为极小点，最小值 $f(-1)=-1$。
+  \item $\dfrac{dQ}{dP}=-2$；$P=20$ 时 $Q=60$，$E_d=-2\times\dfrac{20}{60}\approx-0.667$，$|E_d|<1$，属缺乏弹性：提价百分之一，需求减少不到百分之一。
+  \item 前向通路：$z=wx$，$\hat y=v\sigma(z)$，$L=\tfrac12(\hat y-y)^2$；取 $x=2$、$w=3$、$v=1$、$y=1$，得 $z=6$、$\sigma(6)\approx0.9975$、$\hat y\approx0.9975$、$L\approx3.1\times10^{-6}$，梯度再由反向通路逐层回传。
+\end{enumerate}
+
+% @appendix I
+\chapter{参考文献与延伸阅读}
+\markboth{附录 I\quad 参考文献与延伸阅读}{附录 I\quad 参考文献与延伸阅读}
+
+\noindent\textbf{一、一手文献}
+\begin{itemize}
+  \item Newton, I., \emph{Philosophiæ Naturalis Principia Mathematica}, 1687（极限比与流数的原始表述）。
+  \item Leibniz, G. W., ``Nova methodus pro maximis et minimis'', \emph{Acta Eruditorum}, 1684（微分记号首次公开）。
+  \item Euler, L., \emph{Introductio in analysin infinitorum}, 1748（$e^{ix}=\cos x+i\sin x$ 与初等函数求导）。
+  \item Cauchy, A.-L., \emph{Résumé des leçons sur le calcul infinitésimal}, 1823（差商极限定义与中值定理）。
+  \item Weierstrass, K., 1872 年柏林科学院演讲中给出的处处连续不可导函数（后由 du Bois-Reymond 整理传播，转引需核版本）。
+  \item Robinson, A., \emph{Non-standard Analysis}, North-Holland, 1966（超实数与标准部分）。
+\end{itemize}
+
+\noindent\textbf{二、综述}
+\begin{itemize}
+  \item Fréchet, M., ``Sur la notion de différentielle'', \emph{C. R. Acad. Sci. Paris}, 152 (1911), 845--847（线性主部定义）；``Sur quelques points du calcul fonctionnel'', \emph{Rendiconti del Circolo Matematico di Palermo}, 22 (1906), 1--74（度量空间与泛函语言）。
+  \item Baydin, A. G., Pearlmutter, B. A., Radul, A. A., Siskind, J. M., ``Automatic Differentiation in Machine Learning: a Survey'', \emph{JMLR} 18, 2018（自动微分方法分类与代价比较）。
+  \item Griewank, A., Walther, A., \emph{Evaluating Derivatives}, 2nd ed., SIAM, 2008（计算图、前向与反向模式的系统处理）。
+\end{itemize}
+
+\noindent\textbf{三、教材}
+\begin{itemize}
+  \item Spivak, M., \emph{Calculus}, 4th ed., Publish or Perish, 2008（极限与导数的严格入门）。
+  \item Rudin, W., \emph{Principles of Mathematical Analysis}, 3rd ed., McGraw-Hill, 1976（ε-δ 与中值定理的标准处理）。
+  \item Apostol, T. M., \emph{Mathematical Analysis}, 2nd ed., Addison-Wesley, 1974（多元微分与 Jacobian）。
+  \item Boyd, S., Vandenberghe, L., \emph{Convex Optimization}, Cambridge University Press, 2004（凸性与梯度法）。
+  \item Nocedal, J., Wright, S. J., \emph{Numerical Optimization}, 2nd ed., Springer, 2006（数值微分、Newton 法与收敛率）。
+  \item Varian, H. R., \emph{Microeconomic Analysis}, 3rd ed., Norton, 1992（边际、弹性与最优化）。
+\end{itemize}
+
+% @appendix J
+\chapter{缩写与符号索引}
+\markboth{附录 J\quad 缩写与符号索引}{附录 J\quad 缩写与符号索引}
+
+\begin{longtable}{@{}p{3.4cm}p{11.9cm}@{}}
+\caption{缩写 / 符号 → 全称与说明}\label{tab:abbrJ}\\
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endfirsthead
+\toprule
+\theadrow
+\textbf{缩写 / 符号} & \textbf{全称与说明}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$f'(x)$ & 一阶导数，差商极限；首见部一第 2 章\\
+$f''(x)$ & 二阶导数，一阶导数的导数；首见部一第 4 章\\
+$\dfrac{dy}{dx}$ & Leibniz 记号，导数作为整体记号；首见部一第 2 章\\
+$\dfrac{\partial f}{\partial x}$ & 偏导数，其余变量视为常数；首见部一第 8 章\\
+$df$ & 全微分，线性主部；首见部一第 6 章\\
+$\nabla f$ & 梯度，偏导数组成的向量；首见部一第 8 章\\
+$J$ & Jacobian 矩阵，多元映射的导数；首见部一第 8 章\\
+$D_{\mathbf u}f$ & 沿单位方向 $\mathbf u$ 的方向导数；首见部一第 8 章\\
+$T_n(x)$ & $n$ 阶 Taylor 多项式；首见部一第 4 章\\
+$R_n(x)$ & Taylor 余项；首见部一第 4 章\\
+$\varepsilon$-$\delta$ & 极限的严格定义语言；首见部二第 4 章\\
+$O(h)$ / $o(h)$ & 同阶 / 高阶小量记号；首见部一第 6 章\\
+$\eta$ & 学习率（步长）；首见部二第 9 章\\
+$L$ & 梯度 Lipschitz 常数；首见部二第 9 章\\
+$\sigma$ & logistic 函数 $\frac{1}{1+e^{-z}}$；首见部二第 11 章\\
+$\hat y$ & 模型预测值；首见部二第 11 章\\
+$E_d$ & 需求价格弹性；首见部二第 10 章\\
+$MR$ & 边际收益；首见部二第 10 章\\
+AD & automatic differentiation，自动微分；首见部二第 6 章\\
+\end{longtable}
+
+% @appendix K
+\chapter{案例复盘}
+\markboth{附录 K\quad 案例复盘}{附录 K\quad 案例复盘}
+
+\noindent\textbf{案例一：Berkeley 的「消失的量」与严格化}
+\begin{itemize}
+  \item 时间线：1734 年 Berkeley 发表《分析家》，质问流数法中无穷小「既为零又不为零」；1821–1823 年 Cauchy 用极限重写导数与连续；1870 年代 Weierstrass 用 $\varepsilon$-$\delta$ 完成算术化。
+  \item 根因：直接原因是以「无穷小量」作实体的运算缺少逻辑依据；结构性原因是 17–18 世纪的分析以算法有效为先，缺少把「无限接近」写成量词的语言。
+  \item 可迁移教训：一个方法能算出正确结果，不等于它的对象已经定义清楚；先有可计算的记号、后有严格的定义，是常见顺序，反过来把记号当定义会留下被追问的漏洞。
+\end{itemize}
+
+\noindent\textbf{案例二：数值微分的步长选错，精度反而下降}
+\begin{itemize}
+  \item 时间线：用中心差商估 $\cos 1$，$h$ 从 $10^{-2}$ 缩到 $10^{-3}$ 时误差按 $h^2$ 下降；继续缩到 $10^{-8}$ 时误差反升到 $10^{-8}$ 量级，有效数字被相减抵消。
+  \item 根因：直接原因是把「步长越小越准」当成单调规律；结构性原因是总误差含截断项 $\frac{h^2}{6}f'''$ 与舍入项 $\epsilon/h$ 两部分，只优化一边必然在另一边付出代价。
+  \item 可迁移教训：任何近似都要先写出误差的两个来源再选参数，最优值通常出现在两项相等处，而不是参数的端点。
+\end{itemize}
+
+\noindent\textbf{案例三：反向传播从论文到框架默认}
+\begin{itemize}
+  \item 时间线：1974 年 Werbos 博士论文给出反向累积梯度的做法；1986 年 Rumelhart、Hinton 与 Williams 在《Nature》给出清晰表述与实验；2010 年代自动微分成为主流框架的默认求导方式。
+  \item 根因：直接原因是多层网络需要高效梯度；结构性原因是链式法则在计算图上的反向遍历把代价从指数级压到与节点数同阶，而这一优势要等算力与数据规模到位才显出价值。
+  \item 可迁移教训：一个算法在数学上成立与在工程上成为默认，中间隔着实现代价；评估方法时要同时看渐近代价与常数因子，后者常决定它是否被采用。
+\end{itemize}

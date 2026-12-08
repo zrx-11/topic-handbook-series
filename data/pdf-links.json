@@ -2042,5 +2042,19 @@
     "bytes": 917692,
     "md5": "c55dc0e0924af9a3808e7c982d9a6bfa",
     "ok": true
+  },
+  {
+    "order": 141,
+    "no": "141",
+    "name": "导数",
+    "slug": "derivative-book",
+    "file": "derivative-book.pdf",
+    "path": "./pdf/derivative-book.pdf",
+    "pages": 103,
+    "bookmarks": 198,
+    "url": "",
+    "bytes": 901589,
+    "md5": "6ec89e8a41c39ebfa15ec41198745e97",
+    "ok": true
   }
 ]

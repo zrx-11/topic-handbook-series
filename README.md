@@ -1,6 +1,6 @@
-# 主题手册系列（146 册）
+# 主题手册系列（147 册）
 
-146 册主题手册的正文版（已删去元话语与过程性说明），源工程基于统一 LaTeX 母版，按学科递进分为九卷。仓库内附一个单文件 HTML 阅读器：在 Pages 首页或本地浏览器打开 `index.html` 即可按册翻阅、全文检索，点 PDF 按钮打开对应分册。
+147 册主题手册的正文版（已删去元话语与过程性说明），源工程基于统一 LaTeX 母版，按学科递进分为九卷。仓库内附一个单文件 HTML 阅读器：在 Pages 首页或本地浏览器打开 `index.html` 即可按册翻阅、全文检索，点 PDF 按钮打开对应分册。
 
 本仓库同时是**可复现工程**：克隆后按下面的命令能把校验、构建、台账重建跑一遍并接着做。工程约定见 [AGENTS.md](AGENTS.md)。
 
@@ -30,7 +30,7 @@ make check        # 结构与清单自检，纯源码/数据，不需要 TeX/pan
 
 ## 目录导航
 
-### 146 册清单（按九卷学科递进）
+### 147 册清单（按九卷学科递进）
 
 > 页数、书签只在 `docs/STATUS.md` 作为事实记录，不作为验收依据；下表按卷分组，只给分册 PDF 入口。
 
@@ -47,7 +47,7 @@ make check        # 结构与清单自检，纯源码/数据，不需要 TeX/pan
 | 00-5 | 卷积神经网络 | [PDF](./pdf/pre-cnn.pdf) |
 | 00-6 | 从注意力到 Transformer | [PDF](./pdf/pre-combined.pdf) |
 
-#### 数学与形式（32 册）
+#### 数学与形式（33 册）
 
 > 集合、数论、代数、分析、几何、拓扑、逻辑与范畴，构成后面各卷的形式底座。
 
@@ -64,6 +64,7 @@ make check        # 结构与清单自检，纯源码/数据，不需要 TeX/pan
 | 16 | 线性与非线性 | [PDF](./pdf/nonlinear-book.pdf) |
 | 17 | 测度 | [PDF](./pdf/measure-book.pdf) |
 | 34 | 微积分 | [PDF](./pdf/calc-book.pdf) |
+| 141 | 导数 | [PDF](./pdf/derivative-book.pdf) |
 | 36 | 几何 | [PDF](./pdf/geo-book.pdf) |
 | 37 | 拓扑 | [PDF](./pdf/topo-book.pdf) |
 | 75 | 微分几何 | [PDF](./pdf/diffgeo-book.pdf) |
@@ -252,7 +253,7 @@ make check        # 结构与清单自检，纯源码/数据，不需要 TeX/pan
 - [docs/DECISIONS.md](docs/DECISIONS.md)：ADR 取舍记录
 - [docs/HANDOFF.md](docs/HANDOFF.md)：当前状态 / 未决项 / 坑清单
 - [docs/SERIES-MAP.md](docs/SERIES-MAP.md)：九卷结构、逐卷书目、前后衔接与推荐阅读路径
-- [docs/STATUS.md](docs/STATUS.md)：146 册逐册台账（脚本生成；页数、书签仅作记录）
+- [docs/STATUS.md](docs/STATUS.md)：147 册逐册台账（脚本生成；页数、书签仅作记录）
 - [docs/CAPABILITY.md](docs/CAPABILITY.md)：三渠道与能力边界
 - [docs/EDITING.md](docs/EDITING.md)：改版式 / 改结构 / 合并 / 换输出
 
@@ -283,7 +284,7 @@ make check        # 结构与清单自检，纯源码/数据，不需要 TeX/pan
 
 ## 目录版
 
-`catalog/catalog-146.pdf` 是全系列总编目录版（155 页，按九卷编排）：四级条目为 146 册 / 292 部 / 4506 章 / 24487 节，另附概念索引。它只承担目录与检索定位，不含分册正文。
+`catalog/catalog-147.pdf` 是全系列总编目录版（156 页，按九卷编排）：四级条目为 147 册 / 294 部 / 4536 章 / 24653 节，另附概念索引。它只承担目录与检索定位，不含分册正文。
 
 ## 本地编译
 

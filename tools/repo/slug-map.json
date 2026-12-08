@@ -1020,5 +1020,12 @@
     "slug": "mathmodel-book",
     "file": "mathmodel-book.pdf",
     "group": "new"
+  },
+  {
+    "order": "141",
+    "name": "导数",
+    "slug": "derivative-book",
+    "file": "derivative-book.pdf",
+    "group": "new"
   }
 ]
